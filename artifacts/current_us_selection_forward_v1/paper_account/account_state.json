@@ -1,0 +1,93 @@
+{
+  "account_id": "PAPER-50000",
+  "account_type": "PAPER",
+  "currency": "USD",
+  "real_trading": false,
+  "initial_cash": 50000.0,
+  "cash": 26194.430201621068,
+  "realized_pnl": 0.0,
+  "total_fees": 3.5648419999999996,
+  "lots": [
+    {
+      "lot_id": "DAILY-2026-11-25-SN-L1",
+      "ticker": "SN",
+      "strategy": "TREND",
+      "shares": 10,
+      "cost_per_share": 232.651553,
+      "opened_at": "2026-11-30T03:45:22.250440Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-EXEL-L2",
+      "ticker": "EXEL",
+      "strategy": "TREND",
+      "shares": 37,
+      "cost_per_share": 67.29338745945947,
+      "opened_at": "2026-11-30T03:45:22.250958Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-CART-L3",
+      "ticker": "CART",
+      "strategy": "TREND",
+      "shares": 43,
+      "cost_per_share": 57.717282840212086,
+      "opened_at": "2026-11-30T03:45:22.250958Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-KNSA-L4",
+      "ticker": "KNSA",
+      "strategy": "TREND",
+      "shares": 24,
+      "cost_per_share": 101.0503794439901,
+      "opened_at": "2026-11-30T03:45:22.251470Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-QLYS-L5",
+      "ticker": "QLYS",
+      "strategy": "TREND",
+      "shares": 12,
+      "cost_per_share": 196.50766455192056,
+      "opened_at": "2026-11-30T03:45:22.251470Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-IPAR-L6",
+      "ticker": "IPAR",
+      "strategy": "TREND",
+      "shares": 17,
+      "cost_per_share": 142.74221012872675,
+      "opened_at": "2026-11-30T03:45:22.251986Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-ULTA-L7",
+      "ticker": "ULTA",
+      "strategy": "TREND",
+      "shares": 3,
+      "cost_per_share": 643.0783043224284,
+      "opened_at": "2026-11-30T03:45:22.251986Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-AAPL-L8",
+      "ticker": "AAPL",
+      "strategy": "TREND",
+      "shares": 7,
+      "cost_per_share": 355.80807956555174,
+      "opened_at": "2026-11-30T03:45:22.252611Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-GRDN-L9",
+      "ticker": "GRDN",
+      "strategy": "TREND",
+      "shares": 47,
+      "cost_per_share": 52.143805419167386,
+      "opened_at": "2026-11-30T03:45:22.253203Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-25-PG-L10",
+      "ticker": "PG",
+      "strategy": "TREND",
+      "shares": 14,
+      "cost_per_share": 173.3419137254028,
+      "opened_at": "2026-11-30T03:45:22.253203Z"
+    }
+  ],
+  "updated_at": "2026-11-30T03:45:22.253719Z"
+}
