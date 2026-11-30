@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-27",
+  "day": 1,
+  "of_valid_days": 20,
+  "status": "PILOT_OK",
+  "pilot_coverage": 1.0,
+  "full_universe": "FULL_UNIVERSE_STALE",
+  "pilot_count": 100,
+  "watch_count": 10,
+  "watchlist": [
+    {
+      "ticker": "SN",
+      "price": 236.97999572753906,
+      "score": 96.24664937310851
+    },
+    {
+      "ticker": "KNSA",
+      "price": 103.2249984741211,
+      "score": 94.29213250433025
+    },
+    {
+      "ticker": "KYMR",
+      "price": 175.52999877929688,
+      "score": 89.86640726329442
+    },
+    {
+      "ticker": "QLYS",
+      "price": 206.3300018310547,
+      "score": 86.41758196169971
+    },
+    {
+      "ticker": "FIGS",
+      "price": 22.59000015258789,
+      "score": 85.344615235205
+    },
+    {
+      "ticker": "ELF",
+      "price": 112.9800033569336,
+      "score": 84.88168433599468
+    },
+    {
+      "ticker": "GCT",
+      "price": 66.29000091552734,
+      "score": 83.12360662868639
+    },
+    {
+      "ticker": "IPAR",
+      "price": 142.58999633789062,
+      "score": 81.98846251615065
+    },
+    {
+      "ticker": "LTH",
+      "price": 48.38999938964844,
+      "score": 81.5007116557866
+    },
+    {
+      "ticker": "CART",
+      "price": 57.599998474121094,
+      "score": 81.03285776048422
+    }
+  ],
+  "buys": [
+    {
+      "ticker": "KYMR",
+      "shares": 14,
+      "fill_price": 175.61776377868654,
+      "notional": 2458.6486929016114,
+      "total_cost": 1.5829519914552754
+    },
+    {
+      "ticker": "FIGS",
+      "shares": 111,
+      "fill_price": 22.601295152664186,
+      "notional": 2508.7437619457246,
+      "total_cost": 1.675878008468748
+    },
+    {
+      "ticker": "ELF",
+      "shares": 22,
+      "fill_price": 113.03649335861206,
+      "notional": 2486.802853889465,
+      "total_cost": 1.5994460369263197
+    },
+    {
+      "ticker": "GCT",
+      "shares": 37,
+      "fill_price": 66.32314591598511,
+      "notional": 2453.956398891449,
+      "total_cost": 1.5875760169372937
+    },
+    {
+      "ticker": "LTH",
+      "shares": 51,
+      "fill_price": 48.41419438934326,
+      "notional": 2469.123913856506,
+      "total_cost": 1.5993979844358583
+    }
+  ],
+  "sells": [
+    {
+      "ticker": "ULTA",
+      "shares": 3,
+      "fill_price": 642.17875,
+      "notional": 1926.53625,
+      "realized_pnl": -3.089258614035145
+    },
+    {
+      "ticker": "AAPL",
+      "shares": 7,
+      "fill_price": 358.36073854064944,
+      "notional": 2508.525169784546,
+      "realized_pnl": 17.464816207186505
+    },
+    {
+      "ticker": "PG",
+      "shares": 14,
+      "fill_price": 172.7735706100464,
+      "notional": 2418.829988540649,
+      "realized_pnl": -8.360873512753832
+    }
+  ],
+  "cash": 20667.987821298502,
+  "market_value": 29579.18989944458,
+  "total_equity": 50247.177720743086,
+  "return_since_start": 0.004943554414861717,
+  "spy_return": 0.016213192297017676,
+  "relative": -0.011269637882155958,
+  "daily_drawdown": 0.0,
+  "max_drawdown": 0.0,
+  "equity_points": 2,
+  "positions": 12,
+  "fees_total": 6.623009163011498,
+  "forward": [
+    {
+      "ticker": "SN",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "KNSA",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "KYMR",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "QLYS",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "FIGS",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "ELF",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "GCT",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "IPAR",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "LTH",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    },
+    {
+      "ticker": "CART",
+      "ret_5d": NaN,
+      "ret_10d": NaN,
+      "ret_20d": NaN,
+      "ret_40d": NaN
+    }
+  ],
+  "note": "Forward horizons PENDING; no trading day after 11/27 has completed. Strategy frozen; no changes."
+}
