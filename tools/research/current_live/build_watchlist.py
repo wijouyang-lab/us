@@ -9,6 +9,9 @@ DATA=ROOT/"data/research/current_live_v1"
 OUT=Path(os.environ.get("CURRENT_OUT",str(ROOT/"artifacts/current_us_selection_forward_v1")))
 OUT.mkdir(parents=True,exist_ok=True)
 p=pd.read_parquet(DATA/"daily_14m.parquet"); e=pd.read_parquet(DATA/"etf_1y.parquet"); u=pd.read_csv(DATA/"unified_selection_v1_1.csv")
+pilot_mode=__import__("os").environ.get("PILOT_ONLY")=="1"
+if pilot_mode:
+    pt=pd.read_csv(DATA/"pilot_universe_100.csv"); p=p[p.ticker.isin(set(pt.ticker))]
 p["Date"]=pd.to_datetime(p.Date); e["Date"]=pd.to_datetime(e.Date)
 last=p.Date.max(); spy=e[e.ticker=="SPY"].set_index("Date").Close.sort_index()
 # pivots
@@ -87,7 +90,7 @@ for x in ["why","risk"]:
     if x=="why": cand["why"]=cand.apply(why,axis=1)
     else: cand["risk"]=cand.apply(risk,axis=1)
 # snapshot: content-hash immutable, same date rerun with different data creates new version
-snap={"asof":last.date().isoformat(),"generated_at":"2026-11-27T17:30:00+08:00","algorithm":"current_watch.v1","params":{"price_min":5,"adv20_min":2000000,"pos52_min":0.75,"score_min":50,"max_names":10},"status":status,"coverage":{"prices":len(adj.columns),"spy_last":spy.index[-1].date().isoformat(),"latest":last.date().isoformat()},"signals":cand.drop(columns=["eligible","complete"]).to_dict("records")}
+snap={"asof":last.date().isoformat(),"generated_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),"algorithm":"current_watch.v1","params":{"price_min":5,"adv20_min":2000000,"pos52_min":0.75,"score_min":50,"max_names":10},"status":status,"coverage":{"prices":len(adj.columns),"spy_last":spy.index[-1].date().isoformat(),"latest":last.date().isoformat(),"mode":"PILOT_100" if pilot_mode else "FULL_UNIVERSE"},"signals":cand.drop(columns=["eligible","complete"]).to_dict("records")}
 b=json.dumps(snap,sort_keys=True,separators=(",",":")).encode(); h=hashlib.sha256(b).hexdigest()[:10]
 (OUT/"snapshots").mkdir(exist_ok=True)
 snap_path=OUT/"snapshots"/f"signal_{last.date().isoformat()}_{h}.json"

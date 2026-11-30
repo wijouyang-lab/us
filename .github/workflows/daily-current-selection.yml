@@ -1,0 +1,36 @@
+name: Daily Current Selection & Paper
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 22 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: daily-current-selection
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy pyarrow yfinance
+      - name: Refresh prices
+        run: python tools/research/current_live/update_prices.py
+      - name: Build watchlist
+        run: python tools/research/current_live/build_watchlist.py
+      - name: Paper execution
+        run: python tools/research/current_live/paper_trader.py
+      - name: Forward tracker
+        run: python tools/research/current_live/track_forward.py
+      - name: Publish page data
+        run: python tools/research/current_live/publish.py
+      - name: Commit generated state
+        run: |
+          git config user.name dsh-bot
+          git config user.email dsh-bot@users.noreply.github.com
+          git add data/research/current_live_v1 artifacts/current_us_selection_forward_v1 dashboard/data/current_watch.json dashboard/data/current_watch.sha256
+          git diff --cached --quiet || git commit -m "chore: daily current selection + paper"
+          git pull --rebase
+          git push

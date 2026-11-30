@@ -1,0 +1,16 @@
+{
+  "status": "STALE",
+  "target_pool": 5501,
+  "requested": 5500,
+  "returned": 5462,
+  "success": false,
+  "failed": 5500,
+  "valid_1125": 5462,
+  "coverage_1125": 0.9929,
+  "latest_date": "2026-11-25",
+  "spy_latest": "2026-11-27",
+  "coverage_pct": 0.0,
+  "min_coverage": 0.95,
+  "reason": "full 11/27 refresh not accepted; 11/25 valid snapshot preserved",
+  "action": "preserved previous valid data; no new trades"
+}
