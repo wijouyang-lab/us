@@ -1581,6 +1581,14 @@
     aiEl.innerHTML=ai;
     var p=DATA&&DATA.paper;
     if(!p || !p.available){ pEl.innerHTML='<div class="hs-empty">暂无可靠 Paper Trading 数据</div>'; return; }
+    if(p.status && p.status!=='ok'){
+      var e='<div class="hs-alert">账本状态异常 / 数据不可用：'+esc(p.status)+'</div>';
+      e+='<div class="hs-row"><span>Pending</span><b>'+esc(String(p.pending))+'</b></div>';
+      e+='<div class="hs-row"><span>Expired</span><b>'+esc(String(p.expired))+'</b></div>';
+      e+='<div class="hs-row"><span>EOD</span><b>'+esc(p.eod_status==='valid'?(p.last_eod||'暂无'):(p.eod_status==='invalid'?'状态异常':'尚无有效 EOD 完成记录'))+'</b></div>';
+      if(p.errors) e+='<div class="hs-note">'+esc(p.errors.join('; '))+'</div>';
+      pEl.innerHTML=e; return;
+    }
     var h='<div class="hs-row"><span>Initial</span><b>'+esc(p.initial_capital==null?'暂无可靠数据':'$'+Number(p.initial_capital).toFixed(2))+'</b></div>';
     h+='<div class="hs-row"><span>Cash estimate</span><b>'+esc(p.cash_estimate==null?'暂无可靠数据':'$'+Number(p.cash_estimate).toFixed(2))+'</b></div>';
     h+='<div class="hs-row"><span>Basis</span><b>'+esc(p.cash_basis||'暂无')+'</b></div>';

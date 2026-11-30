@@ -3374,7 +3374,7 @@ def _read_intraday_bars(ticker: str):
 
 def build_paper_status(data_dir: Path) -> dict:
     """Read-only Paper status. Never reads the long-term account or writes ledgers."""
-    import csv as _csv, math as _math
+    import csv as _csv, math as _math, re as _re
     base=Path(data_dir); ledger=base/"portfolio_paper_transactions.csv"
     obs=base/"portfolio_paper_observation_dates.csv"; state=base/"portfolio_paper_eod_state.json"
     try:
@@ -3388,61 +3388,99 @@ def build_paper_status(data_dir: Path) -> dict:
          "latest_fill":None,"last_eod":None,"eod_status":"missing",
          "observation_days":None,"observation_status":"missing",
          "realized_pnl":None,"status":"unavailable","note":"No reliable Paper valuation/PnL source"}
-    if not ledger.exists():
-        return out
+    if not ledger.exists(): return out
     try: rows=list(_csv.DictReader(ledger.open(encoding="utf-8-sig",newline="")))
     except Exception as exc:
         out["status"]="ledger_unreadable"; out["note"]=f"Paper ledger unreadable: {type(exc).__name__}"; return out
     if initial is None:
         out["status"]="initial_capital_unavailable"; return out
-    out["available"]=True; cash=initial; open_pos={}; errors=[]; latest=None
-    def num(v):
+    out["available"]=True; cash=initial; open_pos={}; errors=[]; latest=None; seen_ids=set(); seen_rows=set()
+    ALLOWED={"PENDING","EXPIRED","VOID","BUY","SELL"}
+    def num(v, allow_empty=False):
+        if v is None or str(v).strip()=="":
+            return 0.0 if allow_empty else None
         try:
-            x=float(v)
-            return x if _math.isfinite(x) else None
+            x=float(v); return x if _math.isfinite(x) else None
         except (TypeError,ValueError): return None
+    def valid_date(v):
+        t=str(v or "")
+        if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}",t): return False
+        try: dt.date.fromisoformat(t); return True
+        except ValueError: return False
     for r in rows:
         action=(r.get("Action") or "").strip().upper(); ticker=(r.get("Ticker") or "").strip().upper()
+        if action not in ALLOWED:
+            errors.append(f"unknown_action:{action or 'EMPTY'}:{ticker or '?'}"); continue
+        tid=(r.get("Txn_ID") or "").strip()
+        if tid:
+            if tid in seen_ids: errors.append(f"duplicate_txn_id:{tid}")
+            seen_ids.add(tid)
+        else:
+            sig=(ticker,action,str(r.get("Shares") or ""),str(r.get("Entry_Price") or ""),str(r.get("Exit_Price") or ""))
+            if sig in seen_rows: errors.append(f"duplicate_blank_txn:{ticker}:{action}")
+            seen_rows.add(sig)
         if action=="PENDING": out["pending"]+=1; continue
         if action=="EXPIRED": out["expired"]+=1; continue
         if action=="VOID": continue
-        if action not in ("BUY","SELL"): continue
         sh=num(r.get("Shares")); px=num(r.get("Entry_Price") if action=="BUY" else r.get("Exit_Price"))
-        fee=num(r.get("Entry_Commission") if action=="BUY" else r.get("Exit_Commission")) or 0.0
-        if not ticker or sh is None or px is None or sh<=0 or px<=0 or fee<0:
+        raw_fee=r.get("Entry_Commission") if action=="BUY" else r.get("Exit_Commission")
+        fee=num(raw_fee, allow_empty=True)
+        if not ticker or sh is None or px is None or sh<=0 or px<=0 or fee is None or fee<0:
             errors.append(f"invalid_{action}:{ticker or '?'}"); continue
         if action=="BUY":
             cash-=sh*px+fee; open_pos[ticker]=open_pos.get(ticker,0)+sh
             latest={"ticker":ticker,"date":r.get("Entry_Date"),"price":px,"shares":sh}
         else:
             held=open_pos.get(ticker,0)
-            if sh>held+1e-9: errors.append(f"oversell:{ticker}")
+            if sh>held+1e-9:
+                errors.append(f"oversell:{ticker}")
+                # still account mathematically, but cash will be marked unreliably below
             cash+=sh*px-fee; open_pos[ticker]=max(0.0,held-sh)
             if open_pos[ticker]<=1e-9: open_pos.pop(ticker,None)
             latest={"ticker":ticker,"date":r.get("Exit_Date"),"price":px,"shares":sh}
-    out["cash_estimate"]=round(cash,2); out["latest_fill"]=latest
-    out["positions"]=[{"ticker":k,"shares":round(v,4)} for k,v in sorted(open_pos.items()) if v>0]
     if cash < -1e-6: errors.append("negative_cash")
-    out["status"]="ok" if not errors else "ledger_anomaly"
-    if errors: out["errors"]=errors
-    try:
-        if state.exists():
+    out["latest_fill"]=latest
+    out["positions"]=[{"ticker":k,"shares":round(v,4)} for k,v in sorted(open_pos.items()) if v>0]
+    if errors:
+        out["status"]="ledger_anomaly"; out["errors"]=errors
+        out["cash_estimate"]=None  # do not present a misleading cash number
+    else:
+        out["status"]="ok"; out["cash_estimate"]=round(cash,2)
+    # EOD state: same strict schema as paper_eod_guard.py.
+    if not state.exists():
+        out["eod_status"]="missing"
+    else:
+        try:
             st=json.loads(state.read_text(encoding="utf-8"))
-            if isinstance(st,dict) and isinstance(st.get("last_completed_et_date"),str):
-                out["last_eod"]=st["last_completed_et_date"]; out["eod_status"]="valid"
-            else: out["eod_status"]="invalid"
-        else: out["eod_status"]="missing"
-    except Exception: out["eod_status"]="invalid"
-    try:
-        if obs.exists():
-            orows=list(_csv.DictReader(obs.open(encoding="utf-8-sig",newline="")))
+            allowed={"last_completed_et_date","completed_at_utc","run_id"}
+            if not isinstance(st,dict) or set(st)-allowed: raise ValueError("schema")
+            d=st.get("last_completed_et_date")
+            if not isinstance(d,str) or not valid_date(d): raise ValueError("date")
+            if dt.date.fromisoformat(d)>dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo("America/New_York")).date(): raise ValueError("future")
+            if "completed_at_utc" in st:
+                v=st["completed_at_utc"]
+                if not isinstance(v,str) or not _re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)",v): raise ValueError("generated")
+            if "run_id" in st and not isinstance(st["run_id"],str): raise ValueError("run_id")
+            out["last_eod"]=d; out["eod_status"]="valid"
+        except Exception:
+            out["eod_status"]="invalid"
+    # Observation dates: any nonempty malformed date makes the file invalid.
+    if not obs.exists():
+        out["observation_status"]="missing"
+    else:
+        try:
+            obs_text=obs.read_text(encoding="utf-8-sig")
+            if any(not line.strip() for line in obs_text.splitlines()[1:]): raise ValueError("empty Run_Date")
+            rd=_csv.DictReader(obs_text.splitlines())
+            if "Run_Date" not in (rd.fieldnames or []): raise ValueError("missing Run_Date")
             dates=[]
-            for x in orows:
-                try: dt.date.fromisoformat(str(x.get("Run_Date") or ""))
-                except Exception: continue
-                dates.append(str(x["Run_Date"]))
+            for x in rd:
+                t=(x.get("Run_Date") or "").strip()
+                if not valid_date(t): raise ValueError("bad Run_Date")
+                dates.append(t)
             out["observation_days"]=len(set(dates)); out["observation_status"]="ok"
-    except Exception: out["observation_status"]="invalid"
+        except Exception:
+            out["observation_status"]="invalid"
     return out
 
 def build_portfolio(data_dir: Path):

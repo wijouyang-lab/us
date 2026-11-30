@@ -25,10 +25,23 @@
   decision inputs, oversold); Strategy Lab retains its page link.
 - No source data file is removed.
 
+## Mobile verification
+
+Playwright viewport checks at 320, 375, 390, 430 and 1280 px:
+
+```text
+scrollWidth == innerWidth at every width
+document body width == viewport width
+10 ia-block containers present
+Today card present
+```
+
+All 10 blocks stack at mobile widths; the legacy market-indicator tables use
+internal horizontal scrolling where necessary, not global page clipping.
+
 ## Remaining caveats
 
-- Mobile legacy market-indicator internals still require a follow-up responsive
-  pass; new IA cards are stacked and width-constrained.
+- Mobile screenshots are full-page and very tall; use the files directly.
 - The UI is a local preview, not deployed.
 
 ## Data behavior

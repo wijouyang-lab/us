@@ -79,3 +79,49 @@ def test_ten_home_blocks_exist_and_unique():
     ids=["iaSystem","iaMarket","iaAI","iaToday","iaPaper","iaLT","iaNews","iaReview","iaOptions","iaResearch"]
     for x in ids: assert html.count('id="'+x+'"')==1, x
     assert html.count("class=\"ia-block\"")==10
+
+
+HDR="Txn_ID,Ticker,Action,Shares,Entry_Price,Exit_Price,Entry_Commission,Exit_Commission,Entry_Date,Exit_Date\n"
+
+def _write_ledger(tmp_path, body):
+    (tmp_path/"portfolio_paper_transactions.csv").write_text(HDR+body,encoding="utf-8")
+
+def test_commission_rules(tmp_path):
+    for fee in ("0","", "1.5"):
+        _write_ledger(tmp_path, f"b,AAA,BUY,10,100,,{fee},,2026-11-02,\n")
+        s=build_paper_status(tmp_path); assert s["status"]=="ok", fee
+    for fee in ("abc","nan","inf","-1"):
+        _write_ledger(tmp_path, f"b,AAA,BUY,10,100,,{fee},,2026-11-02,\n")
+        s=build_paper_status(tmp_path); assert s["status"]=="ledger_anomaly", fee
+        assert s["cash_estimate"] is None
+
+def test_unknown_and_empty_action_are_anomaly(tmp_path):
+    for act in ("DIVIDEND",""):
+        _write_ledger(tmp_path, f"x,AAA,{act},10,100,,0,,2026-11-02,\n")
+        s=build_paper_status(tmp_path); assert s["status"]=="ledger_anomaly"; assert any("unknown_action" in e for e in s["errors"])
+
+def test_oversell_and_negative_cash_null_cash(tmp_path):
+    _write_ledger(tmp_path, "s,AAA,SELL,5,,110,0,0,,\n")
+    s=build_paper_status(tmp_path); assert s["status"]=="ledger_anomaly"; assert s["cash_estimate"] is None
+
+def test_eod_state_strict(tmp_path):
+    _write_ledger(tmp_path, "p,AAA,PENDING,,,,,,,\n")
+    state=tmp_path/"portfolio_paper_eod_state.json"
+    state.write_text('{"last_completed_et_date":"2026-2-1"}',encoding="utf-8")
+    assert build_paper_status(tmp_path)["eod_status"]=="invalid"
+    state.write_text('{"last_completed_et_date":"2099-01-01"}',encoding="utf-8")
+    assert build_paper_status(tmp_path)["eod_status"]=="invalid"
+    state.write_text('{"last_completed_et_date":"2026-01-02","unknown":1}',encoding="utf-8")
+    assert build_paper_status(tmp_path)["eod_status"]=="invalid"
+
+def test_observation_strict(tmp_path):
+    _write_ledger(tmp_path, "p,AAA,PENDING,,,,,,,\n")
+    obs=tmp_path/"portfolio_paper_observation_dates.csv"
+    obs.write_text("Run_Date\n2026-01-02\n2026-01-02\n",encoding="utf-8")
+    s=build_paper_status(tmp_path); assert s["observation_days"]==1 and s["observation_status"]=="ok"
+    obs.write_text("Run_Date\n2026-02-30\n",encoding="utf-8")
+    assert build_paper_status(tmp_path)["observation_status"]=="invalid"
+    obs.write_text("NotDate\n2026-01-02\n",encoding="utf-8")
+    assert build_paper_status(tmp_path)["observation_status"]=="invalid"
+    obs.write_text("Run_Date\n\n",encoding="utf-8")
+    assert build_paper_status(tmp_path)["observation_status"]=="invalid"
