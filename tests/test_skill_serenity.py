@@ -454,7 +454,7 @@ def test_all_fail_does_not_write(tmp_path, monkeypatch):
 
 
 def test_script_mode_import_resolves():
-    """回归：以 `python skills/run_serenity.py` 运行时 clawsocket_compat 必须可导入。"""
+    """回归：以 `python skills/run_serenity.py` 运行时 ai_provider 必须可导入。"""
     script = REPO_ROOT / "skills" / "run_serenity.py"
     code = (
         "import importlib.util,sys,os;"
@@ -463,19 +463,19 @@ def test_script_mode_import_resolves():
         f"sys.path.insert(0, r'{script.parent}');"
         f"spec=importlib.util.spec_from_file_location('rr', r'{script}');"
         "m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);"
-        "import clawsocket_compat;print('OK')"
+        "import ai_provider;print('OK')"
     )
     proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0 and "OK" in proc.stdout, (
-        f"脚本模式下 clawsocket_compat 无法导入。\nstdout={proc.stdout}\nstderr={proc.stderr}")
+        f"脚本模式下 ai_provider 无法导入。\nstdout={proc.stdout}\nstderr={proc.stderr}")
 
 
 def test_clawsocket_import_is_deferred():
     src = (REPO_ROOT / "skills" / "run_serenity.py").read_text(encoding="utf-8")
     for line in src.splitlines():
-        if line.startswith("from clawsocket_compat") or line.startswith("import clawsocket_compat"):
-            raise AssertionError(f"clawsocket_compat 出现在模块级：{line!r}")
-    assert any(l.lstrip().startswith("from clawsocket_compat") for l in src.splitlines())
+        if line.startswith("from ai_provider") or line.startswith("import ai_provider"):
+            raise AssertionError(f"ai_provider 出现在模块级：{line!r}")
+    assert any(l.lstrip().startswith("from ai_provider") for l in src.splitlines())
 
 
 # --------------------------------------------------------------------------- #

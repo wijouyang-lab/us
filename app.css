@@ -778,3 +778,7 @@ button{font-family:inherit}
 #pilot100Card details summary{cursor:pointer;color:#666;font-size:12px}
 .mi-ai-sec{margin-top:4px}
 
+
+#runtimeStrip .rt-item:nth-child(3){display:none}
+#systemHealthCard table{width:100%;border-collapse:collapse;font-size:12px}
+#systemHealthCard td,#systemHealthCard th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}

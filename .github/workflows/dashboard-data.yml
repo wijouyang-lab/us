@@ -1,8 +1,7 @@
 name: Dashboard Data Refresh
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -72,7 +71,7 @@ jobs:
     env:
       # 明确声明：本 Workflow 与 AI 无关，仅作审计留痕
       DASHBOARD_AI_ENABLED: "false"
-      # fetch_runtimes.py 读取 scan/review/evolve 最近成功 run（只读 actions:read）
+      # fetch_runtimes.py 读取 scan/review 最近成功 run（只读 actions:read）
       GITHUB_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
       # 与 scan.yml 一致：开启后 dashboard_export 才会读 portfolio_50000_target.csv
@@ -102,7 +101,7 @@ jobs:
 
       - name: Fetch workflow runtimes
         run: |
-          # 读取 scan/review/evolve 最近一次成功 run 的时间与 head_sha（只读，绝不覆盖成功时间）
+          # 读取 scan/review 最近一次成功 run 的时间与 head_sha（只读，绝不覆盖成功时间）
           python dashboard/fetch_runtimes.py > dashboard/data/runtimes.json
           cat dashboard/data/runtimes.json
 
@@ -121,7 +120,6 @@ jobs:
         continue-on-error: true
 
       - name: Install openai SDK (oversold AI)
-        # ai_router 的 ClawSocket 路径依赖 openai SDK；requirements-production 未包含，
         # 单独补装。装不上不影响规则候选，AI 字段会缺失并显示 pending。
         run: python -m pip install "openai>=1.0,<3"
         continue-on-error: true
@@ -135,8 +133,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Fetch macro indicators (11 items)
@@ -164,8 +160,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Translate news headlines (cache + AI)
@@ -174,8 +168,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Verify serenity research priorities (online)
@@ -252,7 +244,7 @@ jobs:
 
       - name: Export verified dividend quality sample
         # Reads existing research JSON only. No SEC request, no SEC_USER_AGENT,
-        # no scan/review/evolve. Missing sources preserve the committed snapshot.
+        # no scan/review. Missing sources preserve the committed snapshot.
         run: python scripts/export_dividend_quality_dashboard.py
 
       - name: Validate JSON
@@ -376,3 +368,5 @@ jobs:
             git diff --cached --stat || true
             exit 1
           fi
+
+

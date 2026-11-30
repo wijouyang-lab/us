@@ -1,8 +1,7 @@
 name: 美股盘后复盘
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -58,9 +57,6 @@ jobs:
           TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
           EMAIL_ACCOUNT: ${{ secrets.EMAIL_ACCOUNT }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: deepseek-flash
           ENABLE_AI_REASON_BACKFILL: "1"
         run: python review.py
 
@@ -184,3 +180,5 @@ jobs:
           echo "::error::复盘数据无法推送到 main（已重试 5 次）"
           git status --porcelain
           exit 1
+
+

@@ -24,7 +24,7 @@ dashboard/data/dashboard_data.json
 
 硬性约束（本阶段）
 ------------------
-1. 不修改 scan.py / review.py / evolve.py / scan_us_option_engine.py / strategy_params.json
+1. 不修改 scan.py / review.py / scan_us_option_engine.py / strategy_params.json
 2. 不改变任何选股 / 评分 / 止损 / Review / Options 逻辑
 3. 不执行 scan.py 主程序、不触发完整 Scan
 4. 不调用任何 GPT / AI 接口（AI 六段文本留到下一阶段）
@@ -2987,7 +2987,7 @@ def _read_model_usage(data_dir: Path):
       · 文件不存在（三支 workflow 都还没跑过 / 记录被清理）→ 返回哨兵，
         调用方**不注入键** ⇒ dashboard_data.json 与加此功能之前逐字节一致。
       · 文件存在但解析失败 → 返回 None（前端隐藏 model 小字，但保留「键存在」这一事实）。
-      · 文件正常 → 返回其 dict（{scan|review|evolve: {model, requested, fallback, updated_at}}）。
+      · 文件正常 → 返回其 dict（{scan|review: {model, requested, fallback, updated_at}}）。
 
     路径与 `clawsocket_compat.write_model_usage()` 的落盘位置一致
     （`<data-dir>/dashboard/data/model_usage.json`）。
@@ -3815,7 +3815,7 @@ def main(argv=None):
     ap.add_argument("--no-mirror", action="store_true",
                     help="兼容旧参数（当前已是默认行为）：不写入 us-market-terminal 同步副本")
     ap.add_argument("--runtimes", default=None,
-                    help="GitHub Actions workflow 运行元数据 JSON 路径（scan/review/evolve 最近成功 run），"
+                    help="GitHub Actions workflow 运行元数据 JSON 路径（scan/review 最近成功 run），"
                          "由 dashboard/fetch_runtimes.py 生成；缺失时输出 runtimes=null")
     args = ap.parse_args(argv)
 
@@ -4074,7 +4074,7 @@ def main(argv=None):
     # ---- HISTORY ----
     history = build_history(review_rows, notes)
 
-    # ---- workflow runtimes（scan/review/evolve 最近成功 run，来自 GitHub Actions API）----
+    # ---- workflow runtimes（scan/review 最近成功 run，来自 GitHub Actions API）----
     runtimes = None
     if args.runtimes:
         rt_path = Path(args.runtimes)

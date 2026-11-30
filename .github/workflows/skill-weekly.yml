@@ -1,8 +1,7 @@
 name: skill-weekly
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -57,8 +56,6 @@ jobs:
         if: env.ENABLE_SKILL_SERENITY == '1'
         run: python skills/run_serenity.py
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           # 段 3：启用联网 tool loop（web_search / ticker_news / company_facts）。
           # 工具失败会降级为 online_degraded；整体失败自动回退离线（mode=offline_screening，结果仍可用）。
           SERENITY_ONLINE: "1"
@@ -100,3 +97,5 @@ jobs:
           fi
           echo "::error::serenity 数据无法推送到 main（已重试 5 次）"
           exit 1
+
+

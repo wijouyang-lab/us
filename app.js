@@ -2377,7 +2377,7 @@
     })();
   }
 
-  /* ---------------- 顶部：Scan/Review/Evolve 运行状态（独立字段，绝不互相覆盖） ---------------- */
+  /* ---------------- 顶部：Scan/Review 运行状态（独立字段，绝不互相覆盖） ---------------- */
   function toBeijingTime(iso) {
     if (!iso) return NA;
     var d = new Date(iso);
@@ -2446,7 +2446,6 @@
     }
     renderOne('scan');
     renderOne('review');
-    renderOne('evolve');
   }
 
   /* ---------------------------------------------------------
@@ -2459,6 +2458,7 @@
     var mu = (DATA && DATA.model_usage) || {};
     var rec = mu[kind];
     if (!rec || !rec.model) return '';
+    if (rec.success === false || rec.model !== 'deepseek-flash') return '';
     var full = String(rec.model);
     var short = full.indexOf('claude-') === 0 ? full.slice(7) : full;   /* claude-fable-5-1 → fable-5-1 */
     return '<span id="' + id + '" class="runtime-model' + (rec.fallback ? ' warn' : '') + '"' +

@@ -49,7 +49,7 @@ from pending_csv import PendingCsvError, read_pending_csv
 # ============================================================
 
 _missing_env = [
-    k for k in ("CLAWSOCKET_API_KEY", "CLAWSOCKET_BASE_URL")
+    k for k in ("DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL")
     if not os.environ.get(k)
 ]
 if _missing_env:
@@ -2926,7 +2926,7 @@ backfill_review_milestones()
 backfill_rec_price()
 
 
-from clawsocket_compat import ClawSocketClient, set_context, write_model_usage
+from ai_provider import DeepSeekClient, set_context, write_model_usage
 
 # --- 运行时模型使用记录（dashboard runtime 条展示「中转站实际返回了什么模型」）---
 # review.py 是顶层脚本（无 main()、无 __main__ 守卫），本文件第一处真实 AI 调用在下方，
@@ -3014,9 +3014,9 @@ def backfill_pending_reasons(data_dir="."):
     )
 
     try:
-        client = ClawSocketClient(
-            api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-            base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+        client = DeepSeekClient(
+            api_key=os.environ.get("DEEPSEEK_API_KEY"),
+            base_url=os.environ.get("DEEPSEEK_BASE_URL"),
         )
         with client.messages.stream(
             model=TARGET_MODEL,
@@ -3974,8 +3974,8 @@ recent_option_recommendations = load_recent_option_recommendations()
 ai_html = ""
 try:
     client = anthropic.Anthropic(
-        api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-        base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+        api_key=os.environ.get("DEEPSEEK_API_KEY"),
+        base_url=os.environ.get("DEEPSEEK_BASE_URL"),
     )
     prompt = f"""
 你是顶级量化风控总监。

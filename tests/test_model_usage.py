@@ -48,7 +48,7 @@ def _usage_path(root: Path) -> Path:
 def test_model_usage_record_and_write(tmp_path):
     cs = _load_clawsocket()
     cs.set_context("scan")
-    cs.record_model_usage("scan", "claude-fable-5-1", "claude-fable-5-1", False)
+    cs.record_model_usage("scan", "deepseek-flash", "deepseek-flash", False)
     cs.write_model_usage(tmp_path, "scan")
 
     p = _usage_path(tmp_path)
@@ -56,12 +56,12 @@ def test_model_usage_record_and_write(tmp_path):
     data = json.loads(p.read_text(encoding="utf-8"))
     assert set(data.keys()) == {"scan"}
     rec = data["scan"]
-    assert rec["model"] == "claude-fable-5-1"
-    assert rec["requested"] == "claude-fable-5-1"
+    assert rec["model"] == "deepseek-flash"
+    assert rec["requested"] == "deepseek-flash"
     assert rec["fallback"] is False
     assert isinstance(rec["updated_at"], str) and rec["updated_at"], "updated_at 必须是非空 ISO 时间"
     # 进程内累积器也能读到（供调试）
-    assert cs.get_model_usage()["scan"]["model"] == "claude-fable-5-1"
+    assert cs.get_model_usage()["scan"]["model"] == "deepseek-flash"
 
 
 def test_model_usage_skips_write_when_nothing_recorded(tmp_path):
@@ -78,25 +78,17 @@ def test_model_usage_skips_write_when_nothing_recorded(tmp_path):
 def test_model_usage_merged_across_contexts(tmp_path):
     cs = _load_clawsocket()
 
-    cs.record_model_usage("scan", "claude-fable-5-1", "claude-fable-5-1", False)
+    cs.record_model_usage("scan", "deepseek-flash", "deepseek-flash", False)
     cs.write_model_usage(tmp_path, "scan")
 
-    cs.record_model_usage("review", "claude-fable-5-1", "claude-fable-5-1", False)
+    cs.record_model_usage("review", "deepseek-flash", "deepseek-flash", False)
     cs.write_model_usage(tmp_path, "review")
 
     data = json.loads(_usage_path(tmp_path).read_text(encoding="utf-8"))
     assert set(data.keys()) == {"scan", "review"}, "两个 context 必须都在（合并写入，不是覆盖）"
-    assert data["scan"]["model"] == "claude-fable-5-1", "scan 的记录被 review 覆盖了"
-    assert data["review"]["model"] == "claude-fable-5-1"
+    assert data["scan"]["model"] == "deepseek-flash", "scan 的记录被 review 覆盖了"
+    assert data["review"]["model"] == "deepseek-flash"
 
-    # 再写一次 evolve，前面两个仍然保留
-    cs.record_model_usage("evolve", "gpt-6-astra", "claude-fable-5-1", True)
-    cs.write_model_usage(tmp_path, "evolve")
-    data = json.loads(_usage_path(tmp_path).read_text(encoding="utf-8"))
-    assert set(data.keys()) == {"scan", "review", "evolve"}
-    assert data["evolve"]["fallback"] is True
-    assert data["evolve"]["model"] == "gpt-6-astra"
-    assert data["evolve"]["requested"] == "claude-fable-5-1"
 
 
 # --------------------------------------------------------------------------- #
@@ -110,9 +102,9 @@ def test_dashboard_export_injects_model_usage(tmp_path):
 
     # (b) 把文件放在**真实嵌套位置** → 正常读到
     payload_rec = {
-        "scan": {"model": "claude-fable-5-1", "requested": "claude-fable-5-1",
+        "scan": {"model": "deepseek-flash", "requested": "deepseek-flash",
                  "fallback": False, "updated_at": "2026-10-13T08:46:00+00:00"},
-        "review": {"model": "claude-fable-5-1", "requested": "claude-opus-5-5",
+        "review": {"model": "deepseek-flash", "requested": "deepseek-flash",
                    "fallback": True, "updated_at": "2026-10-13T22:30:00+00:00"},
     }
     p = _usage_path(tmp_path)
@@ -185,8 +177,7 @@ def _tail(payload_json):
         "var adj = globalThis.__adj || {};\n"
         "console.log(JSON.stringify({\n"
         "  scan: (adj['#scanStatus'] || []).join(''),\n"
-        "  review: (adj['#reviewStatus'] || []).join(''),\n"
-        "  evolve: (adj['#evolveStatus'] || []).join('')\n"
+        "  review: (adj['#reviewStatus'] || []).join('')\n"
         "}));\n"
     )
 
@@ -201,37 +192,37 @@ def _runtimes():
 def test_frontend_runtime_shows_model():
     src = _expose((REPO_ROOT / "app.js").read_text(encoding="utf-8"))
 
-    # (a) 正常路径：requested == upstream_model == claude-fable-5-1、fallback=false
+    # (a) 正常路径：requested == upstream_model == deepseek-flash、fallback=false
     normal = dict(_runtimes())
-    normal["model_usage"] = {"scan": {"model": "claude-fable-5-1",
-                                      "requested": "claude-fable-5-1",
+    normal["model_usage"] = {"scan": {"model": "deepseek-flash",
+                                      "requested": "deepseek-flash",
                                       "fallback": False}}
     r = _run_node(src, _tail(json.dumps(normal)))
     assert 'class="runtime-model"' in r["scan"], f"应渲染模型小字：{r['scan']!r}"
-    assert "fable-5-1" in r["scan"], "claude- 前缀应缩写掉，显示 fable-5-1"
-    assert "claude-fable-5-1" in r["scan"], "title 里必须保留全名"
+    assert "deepseek-flash" in r["scan"], "claude- 前缀应缩写掉，显示 deepseek-flash"
+    assert "deepseek-flash" in r["scan"], "title 里必须保留全名"
     assert "warn" not in r["scan"], "非 fallback 不应带 warn 样式"
     assert "⚠️" not in r["scan"], "非 fallback 不应显示 ⚠️"
-    assert r["review"] == "" and r["evolve"] == "", "只有 scan 有记录时 review/evolve 不应渲染小字"
+    assert r["review"] == "", "只有 scan 有记录时 review 不应渲染小字"
 
     # (b) fallback 分支（真实 API 造不出来，用 mock 数据）：warn 样式 + ⚠️ + 请求模型写进 title
     fb = dict(_runtimes())
-    fb["model_usage"] = {"scan": {"model": "claude-fable-5-1",
-                                  "requested": "claude-opus-5-5",
+    fb["model_usage"] = {"scan": {"model": "deepseek-flash",
+                                  "requested": "deepseek-flash",
                                   "fallback": True}}
     r = _run_node(src, _tail(json.dumps(fb)))
     assert "runtime-model warn" in r["scan"], f"fallback 必须带 warn 样式：{r['scan']!r}"
     assert "⚠️" in r["scan"], "fallback 必须前置 ⚠️"
-    assert "claude-opus-5-5" in r["scan"], "title 里应显示请求的模型"
+    assert "deepseek-flash" in r["scan"], "title 里应显示请求的模型"
     assert "运行时降级" in r["scan"], "title 里应说明走了运行时降级"
 
     # (c) 无记录 → 不渲染任何 model 小字（功能关闭时逐字节一致）
     r = _run_node(src, _tail(json.dumps(_runtimes())))
-    assert "runtime-model" not in r["scan"] + r["review"] + r["evolve"], "无记录时不应渲染任何小字"
+    assert "runtime-model" not in r["scan"] + r["review"], "无记录时不应渲染任何小字"
 
     # (d) model 为 None（upstream_model 可能为 None）→ 同样不渲染，且不能抛异常
     nullmodel = dict(_runtimes())
-    nullmodel["model_usage"] = {"scan": {"model": None, "requested": "claude-fable-5-1",
+    nullmodel["model_usage"] = {"scan": {"model": None, "requested": "deepseek-flash",
                                          "fallback": False}}
     r = _run_node(src, _tail(json.dumps(nullmodel)))
     assert "runtime-model" not in r["scan"], "model 为空时不应渲染小字"

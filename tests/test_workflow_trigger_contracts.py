@@ -83,8 +83,3 @@ def test_price_history_rebuild_is_manual_and_fails_closed():
     assert ".quant_price_history_rebuild_baseline.json" in workflow
 
 
-def test_evolve_schedule_stays_monthly_and_manual():
-    _workflow_text, _trigger, events, crons = _workflow("evolve.yml")
-
-    assert events == {"workflow_dispatch", "schedule"}
-    assert crons == ["0 2 1 * *"]

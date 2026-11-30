@@ -12,7 +12,7 @@
   8. 空 runs → latest=null, last_success=null
   9. API 异常 → error 记录 type/message，latest/last_success=null，不崩溃
   10. SHA 截断为前 12 位
-  11. scan/review/evolve 独立字段
+  11. scan/review 独立字段
   12. completed_at 使用 updated_at（GitHub API 无 completed_at）
 """
 import importlib.util
@@ -102,13 +102,13 @@ check("9a. 异常记录 type", out["scan"]["error"]["type"] == "RuntimeError")
 check("9b. 异常记录 message", "HTTP 403" in out["scan"]["error"]["message"])
 check("9c. latest/last_success 为 null 不崩溃",
       out["scan"]["latest"] is None and out["scan"]["last_success"] is None
-      and out["review"]["latest"] is None and out["evolve"]["latest"] is None)
+      and out["review"]["latest"] is None)
 
 print("== 10/11/12. SHA / 独立字段 / completed_at ==")
 long_sha = "19021f6adbd6f75db96e718644eaf7295650a0ec"
 out = run_with(one_wf([run_obj(9, "completed", "success", "2026-09-30T07:26:16Z", sha=long_sha)]))
 check("10. SHA 截断 12 位", out["scan"]["latest"]["head_sha"] == "19021f6adbd6")
-check("11. scan/review/evolve 独立", set(out.keys()) == {"scan", "review", "evolve"})
+check("11. scan/review 独立", set(out.keys()) == {"scan", "review"})
 check("12. completed_at == updated_at（API 无 completed_at）",
       out["scan"]["last_success"]["completed_at"] == "2026-09-30T07:26:16Z")
 

@@ -325,7 +325,7 @@ def _extract_json_array(text):
 def translate_headlines(headlines: list[str], client=None, model: str | None = None) -> dict:
     """批量翻译（一次 API 调用），返回 {headline: {headline_cn, sentiment, rationale}}。
 
-    - client 未传 → 惰性复用 ClawSocketClient（默认 deepseek-flash）。
+    - client 未传 → 惰性复用 DeepSeekClient（默认 deepseek-flash）。
     - 任何失败（缺 key / 网络 / 解析）→ 返回 {}（R1：翻译失败不阻断抓取）。
     """
     headlines = [h for h in headlines if h]
@@ -334,8 +334,8 @@ def translate_headlines(headlines: list[str], client=None, model: str | None = N
     if client is None:
         try:
             sys.path.insert(0, str(REPO_ROOT_DEFAULT))
-            from clawsocket_compat import ClawSocketClient
-            client = ClawSocketClient()
+            from ai_provider import DeepSeekClient
+            client = DeepSeekClient()
         except Exception:
             return {}
     if not getattr(client, "api_key", None):
@@ -409,7 +409,7 @@ def run(api_key: str, tickers: list[str], include_market: bool,
     """抓取主流程。返回最终 payload（也负责落盘，遵循 R1）。
 
     - position_tickers：当前持仓 ticker 列表（决定翻译范围 + 前端过滤）；None 时从 CSV 读。
-    - translate_fn：headlines -> {headline: {headline_cn, sentiment}}；None 时用 ClawSocket 批量翻译。
+    - translate_fn：headlines -> {headline: {headline_cn, sentiment}}；None 时用 DeepSeek 批量翻译。
     - cache_path：翻译缓存文件路径；None 时用默认路径。
     """
     market_news: list = []
