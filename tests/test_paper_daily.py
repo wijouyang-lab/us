@@ -31,3 +31,4 @@ def test_no_duplicate_orders():
     assert len(keys)==len(set(keys))
 def test_today_buys():
     p=_paper(); assert p["today_buys"]==10 and p["today_sells"]==0
+\n\ndef test_stale_no_sells():\n    p=_paper(); assert p['stale'] is True; assert p['today_sells']==0; assert not any(x.get('reason') in ('BELOW_MA50','OUT_OF_TOP30') for x in p['trades'])\ndef test_stale_account_unchanged():\n    p=_paper(); assert p['cash']>0 and len(p['positions'])==10 and p['realized_pnl']==0\n

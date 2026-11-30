@@ -58,6 +58,7 @@ sells=[]; buys=[]
 # exit checks first; no fundamental change is inferred from missing data
 current={r["ticker"] for r in S}
 for p in positions_view(st):
+    if stale: continue
     t=p["ticker"]; row=scores.loc[t] if t in scores.index else None
     rank=None
     if row is not None:
