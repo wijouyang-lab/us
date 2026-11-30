@@ -2,8 +2,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def test_scan_review_evolve_defaults():
-    for name in ("scan.py", "review.py", "evolve.py", "ai_router.py"):
+def test_scan_review_defaults():
+    for name in ("scan.py", "review.py", "ai_router.py"):
         text = (ROOT / name).read_text(encoding="utf-8")
         assert "deepseek-flash" in text
         assert 'or "claude-fable-5-1"' not in text

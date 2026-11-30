@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""从 GitHub Actions API 读取 scan/review/evolve 最近运行元数据。
+"""从 GitHub Actions API 读取 scan/review 最近运行元数据。
 
 输出 JSON（stdout）：
 {
@@ -25,7 +25,6 @@
     "error": null
   },
   "review": {...},
-  "evolve": {...}
 }
 
 规则：
@@ -34,7 +33,7 @@
 - GitHub Actions API 不提供 completed_at，故 last_success.completed_at 使用
   该 run 的 updated_at 作为完成时间近似（见下方注释）；
 - 单个 workflow 的 API 失败时，latest / last_success 置 null，并把异常写入 error，
-  但绝不让整个脚本崩溃（scan 失败不影响 review/evolve）。
+  但绝不让整个脚本崩溃（scan 失败不影响 review）。
 
 纯只读：不写任何文件、不修改任何数据。
 """
@@ -45,7 +44,6 @@ import urllib.request
 WORKFLOWS = {
     "scan": "scan.yml",
     "review": "review.yml",
-    "evolve": "evolve.yml",
 }
 
 
@@ -88,7 +86,7 @@ def _build_latest(r):
 
 
 def fetch_runtimes(token, repo):
-    """返回 {scan:{latest,last_success,error}, review:{...}, evolve:{...}}。"""
+    """返回 {scan:{latest,last_success,error}, review:{...}}。"""
     out = {}
     for key, wf in WORKFLOWS.items():
         entry = {"latest": None, "last_success": None, "error": None}

@@ -11,7 +11,7 @@ import requests
 # --------------------------------------------------------------------------- #
 # 运行时模型使用记录（供 dashboard 展示“中转站实际返回了什么模型”）
 # 数据来源：ClawSocket 响应体里的 model 字段（即 upstream_model，见 _post）。
-# 由调用方（scan.py / review.py / evolve.py）用 set_context() 标记当前语境，
+# 由调用方（scan.py / review.py）用 set_context() 标记当前语境，
 # 跑完后用 write_model_usage() 落盘到 dashboard/data/model_usage.json。
 # --------------------------------------------------------------------------- #
 _MODEL_USAGE: dict = {}
@@ -19,7 +19,6 @@ _CURRENT_CONTEXT = None
 
 
 def set_context(context: str) -> None:
-    """调用方设置当前 context（'scan' / 'review' / 'evolve'）。"""
     global _CURRENT_CONTEXT
     _CURRENT_CONTEXT = context
 

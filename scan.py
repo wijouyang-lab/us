@@ -2665,44 +2665,6 @@ def build_market_signal_text(analysis_result):
     return ["【跨市场信号分析】\n\n" + "\n\n".join(sections), list(dict.fromkeys([x for x in avoid_keywords if x]))]
 
 # ==================== 10. 进化规则：条件化，不永久封板 ====================
-def load_conditional_evolved_rules():
-    """只注入最新且数量受控的历史规则，避免多年 prompt 补丁叠加冲突。"""
-    path = "strategy_evolution.json"
-    if not os.path.exists(path):
-        path = "evolved_rules.json"
-    if not os.path.exists(path):
-        return ""
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        entries = data if isinstance(data, list) else []
-        if not entries and isinstance(data, dict):
-            rules = data.get("active_rules", [])
-            entries = [{"applied_rules": rules}]
-        rules = []
-        for entry in reversed(entries):
-            for rule in entry.get("applied_rules", []) if isinstance(entry, dict) else []:
-                if rule and rule.get("description"):
-                    rules.append(rule)
-                if len(rules) >= int(LIMIT_PARAMS.get("evolution_recent_rules", 4)):
-                    break
-            if len(rules) >= int(LIMIT_PARAMS.get("evolution_recent_rules", 4)):
-                break
-        lines = [
-            "【📈 最近有效绩效规则】",
-            "只使用最近少量规则；历史规则不是永久黑名单。当前数据、当前技术与市场环境优先。",
-        ]
-        for r in reversed(rules):
-            lines.append(f"- {r.get('type','')}: {r.get('description','')} | 证据: {r.get('evidence','')} | 执行: {r.get('prompt_patch','')}")
-        return "\n".join(lines)
-    except Exception as e:
-        print(f"⚠️ 进化规则读取失败: {e}")
-        return ""
-
-
-def load_evolved_rules():
-    return ""  # Evolve disabled
-
 # ==================== 11. 昨日止损联动警告 ====================
 def _stop_statuses():
     return {
@@ -3021,7 +2983,6 @@ def generate_ai_report(pool_data, combined_news, macro_market, dropped_info=None
             f"[{x.get('Ticker','')}] {_name} | 昨收:${_price} | 盘前:${x.get('Premarket_Price') or 'N/A'} ({x.get('Premarket_Change_Pct') or 'N/A'}%) | 盘前时间:{x.get('Premarket_AsOf_ET') or 'N/A'} | RSI:{_rsi} | Bias:{_bias}% | MA20:{x.get('MA20')} slope5d:{x.get('MA20_Slope_Pct_5D')}% | MACD:{_macd} | KDJ:{_kdj} | Vol:{_vol} recentVol:{x.get('近5日最大量比')} | 技术确认:{x.get('技术确认数',0)} | Quant:{x.get('Quant_Score',0)}/100 (F{x.get('Fundamental_Score',0)} E{x.get('Event_Score',0)} T{x.get('Technical_Score_25',0)} R{x.get('Risk_Liquidity_Score',0)}) | Market:{x.get('Market_Regime')} VIX:{x.get('VIX')} SectorRS20D:{x.get('Sector_RS_20D_Pct')} | 估值:{x.get('估值评分',0)}/20 | PE_F:{x.get('PE_Forward')} | EPS:{x.get('EPS_TTM')} | PB:{x.get('PB')} | 新闻快照:{x.get('News_AsOf_ET') or 'N/A'} | 新闻:{' | '.join(x.get('个股新闻',[]))}"
         )
     pool_ticker_list = ", ".join(str(x.get("Ticker", "")).upper() for x in pool_data)
-    evolved = load_evolved_rules()
     key_people_block = str(key_people_text or "暂无重要人物讲话数据")
     economic_block = str(economic_text or "暂无结构化美国经济数据")
     stop_warn = get_stop_loss_hit_warning()
@@ -3069,8 +3030,6 @@ VIX/Regime 与 SPY趋势已经由程序完成硬门控；候选池中的 Market/
 {embargo_text}
 
 【历史规则】
-{evolved}
-
 {stop_warn}
 {dropped_text}
 

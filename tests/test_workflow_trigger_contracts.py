@@ -83,8 +83,3 @@ def test_price_history_rebuild_is_manual_and_fails_closed():
     assert ".quant_price_history_rebuild_baseline.json" in workflow
 
 
-def test_evolve_schedule_is_retired():
-    assert not (WORKFLOWS / "evolve.yml").exists()
-    for path in WORKFLOWS.glob("*.yml"):
-        text = path.read_text(encoding="utf-8")
-        assert "python evolve.py" not in text

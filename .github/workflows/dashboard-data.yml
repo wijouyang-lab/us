@@ -71,7 +71,7 @@ jobs:
     env:
       # 明确声明：本 Workflow 与 AI 无关，仅作审计留痕
       DASHBOARD_AI_ENABLED: "false"
-      # fetch_runtimes.py 读取 scan/review/evolve 最近成功 run（只读 actions:read）
+      # fetch_runtimes.py 读取 scan/review 最近成功 run（只读 actions:read）
       GITHUB_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
       # 与 scan.yml 一致：开启后 dashboard_export 才会读 portfolio_50000_target.csv
@@ -101,7 +101,7 @@ jobs:
 
       - name: Fetch workflow runtimes
         run: |
-          # 读取 scan/review/evolve 最近一次成功 run 的时间与 head_sha（只读，绝不覆盖成功时间）
+          # 读取 scan/review 最近一次成功 run 的时间与 head_sha（只读，绝不覆盖成功时间）
           python dashboard/fetch_runtimes.py > dashboard/data/runtimes.json
           cat dashboard/data/runtimes.json
 
@@ -244,7 +244,7 @@ jobs:
 
       - name: Export verified dividend quality sample
         # Reads existing research JSON only. No SEC request, no SEC_USER_AGENT,
-        # no scan/review/evolve. Missing sources preserve the committed snapshot.
+        # no scan/review. Missing sources preserve the committed snapshot.
         run: python scripts/export_dividend_quality_dashboard.py
 
       - name: Validate JSON

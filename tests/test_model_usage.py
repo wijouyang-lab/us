@@ -89,14 +89,6 @@ def test_model_usage_merged_across_contexts(tmp_path):
     assert data["scan"]["model"] == "deepseek-flash", "scan 的记录被 review 覆盖了"
     assert data["review"]["model"] == "deepseek-flash"
 
-    # 再写一次 evolve，前面两个仍然保留
-    cs.record_model_usage("evolve", "gpt-6-astra", "deepseek-flash", True)
-    cs.write_model_usage(tmp_path, "evolve")
-    data = json.loads(_usage_path(tmp_path).read_text(encoding="utf-8"))
-    assert set(data.keys()) == {"scan", "review", "evolve"}
-    assert data["evolve"]["fallback"] is True
-    assert data["evolve"]["model"] == "gpt-6-astra"
-    assert data["evolve"]["requested"] == "deepseek-flash"
 
 
 # --------------------------------------------------------------------------- #
@@ -185,8 +177,7 @@ def _tail(payload_json):
         "var adj = globalThis.__adj || {};\n"
         "console.log(JSON.stringify({\n"
         "  scan: (adj['#scanStatus'] || []).join(''),\n"
-        "  review: (adj['#reviewStatus'] || []).join(''),\n"
-        "  evolve: (adj['#evolveStatus'] || []).join('')\n"
+        "  review: (adj['#reviewStatus'] || []).join('')\n"
         "}));\n"
     )
 
@@ -212,7 +203,7 @@ def test_frontend_runtime_shows_model():
     assert "deepseek-flash" in r["scan"], "title 里必须保留全名"
     assert "warn" not in r["scan"], "非 fallback 不应带 warn 样式"
     assert "⚠️" not in r["scan"], "非 fallback 不应显示 ⚠️"
-    assert r["review"] == "" and r["evolve"] == "", "只有 scan 有记录时 review/evolve 不应渲染小字"
+    assert r["review"] == "", "只有 scan 有记录时 review 不应渲染小字"
 
     # (b) fallback 分支（真实 API 造不出来，用 mock 数据）：warn 样式 + ⚠️ + 请求模型写进 title
     fb = dict(_runtimes())
@@ -227,7 +218,7 @@ def test_frontend_runtime_shows_model():
 
     # (c) 无记录 → 不渲染任何 model 小字（功能关闭时逐字节一致）
     r = _run_node(src, _tail(json.dumps(_runtimes())))
-    assert "runtime-model" not in r["scan"] + r["review"] + r["evolve"], "无记录时不应渲染任何小字"
+    assert "runtime-model" not in r["scan"] + r["review"], "无记录时不应渲染任何小字"
 
     # (d) model 为 None（upstream_model 可能为 None）→ 同样不渲染，且不能抛异常
     nullmodel = dict(_runtimes())

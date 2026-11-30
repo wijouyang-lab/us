@@ -2377,7 +2377,7 @@
     })();
   }
 
-  /* ---------------- 顶部：Scan/Review/Evolve 运行状态（独立字段，绝不互相覆盖） ---------------- */
+  /* ---------------- 顶部：Scan/Review 运行状态（独立字段，绝不互相覆盖） ---------------- */
   function toBeijingTime(iso) {
     if (!iso) return NA;
     var d = new Date(iso);
@@ -2446,7 +2446,6 @@
     }
     renderOne('scan');
     renderOne('review');
-    renderOne('evolve');
   }
 
   /* ---------------------------------------------------------
