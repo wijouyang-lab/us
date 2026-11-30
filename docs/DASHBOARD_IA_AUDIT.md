@@ -5,7 +5,7 @@ Scope: audit and implementation plan only. No production deployment.
 
 ## 1. Current inventory
 
-`index.html` contains 104 DOM ids. The decision-oriented sections are:
+`index.html` contains 104 DOM ids. There are **18 decision-oriented top-level sections** (DOM ids are not sections):
 
 | Section | DOM id | Data source | Renderer |
 |---|---|---|---|
@@ -30,33 +30,46 @@ Scope: audit and implementation plan only. No production deployment.
 
 Additional: `boot`, `pfSummary`, `pfCurve`, `pfTarget`, `pfPositions`, `pfTxns`, chart/detail ids.
 
-## 2. Proposed home structure
+## 2. Proposed home structure (10 first-level blocks)
 
-### A. Market Overview
+### ① System Status
+- runtimeStrip + AI status header.
+
+### ② Market Overview
 - merge `gmBar` + `marketIndicatorsCard` + `macroCard` + `skillSerenityCard` into one top block.
 - keep `macro` event content as a collapsed subpanel.
 
-### B. Long-Term $50,000 Account
-- merge `portfolioSec` + `stoppedCard` + `profitCard` + `tradeCard` into one account block.
+### ③ AI Research
+- new independent card.
+
+### ④ Today's Opportunities
+- existing stock decision cards.
+
+### ⑤ Paper Trading
+- new independent card.
+
+### ⑥ Long-Term $50,000 Account
+- merge `portfolioSec` + `stoppedCard` + `profitCard` into one account block.
 - keep PnL, cash, positions, open orders, closed trades.
 
-### C. Strategy Performance & Review
+### ⑦ Market News
+
+### ⑧ Strategy Performance & Review
 - merge `review` + `histList` + observation log.
 - move detailed event ledger into Research Center.
 
-### D. Market News
 - keep `newsCard`; add macro event items as a collapsed section.
 - no duplicate news in macro card.
 
-### E. Options Summary
+### ⑨ Options Summary
 - home shows count, active strategies and latest expiry only.
 - full option chain/strategy detail stays in stock detail.
 
-### F. Research Center
+### ⑩ Research Center
 - move `quantSec`, `strategyLabLink`, `dividendQualitySection`, `decisionInputsCard` out of the daily home.
 - preserve all source data and routes.
 
-### G. New home status blocks
+### New home status blocks
 1. **AI Research Status** — `ai_generated_at`, `ai_snapshot_date`, success count, failure count, model, cache count, latest failure reason.
 2. **Paper Trading** — cash, positions, pending/expired, latest fill, last EOD, observation days, PnL only when real data exists.
 
@@ -65,16 +78,16 @@ Additional: `boot`, `pfSummary`, `pfCurve`, `pfTarget`, `pfPositions`, `pfTxns`,
 | Current | New |
 |---|---|
 | gmBar, marketIndicatorsCard, macroCard, skillSerenityCard | Market Overview |
-| portfolioSec, stoppedCard, profitCard, tradeCard | Long-Term Account |
+| portfolioSec, stoppedCard, profitCard | Long-Term Account |
 | review, histList, observation log | Strategy Performance & Review |
 | newsCard + macro events | Market News |
-| tradeCard options summary | Options Summary |
+| tradeCard / optSubHome | Options Summary |
 | quantSec, strategyLabLink, dividendQualitySection, decisionInputsCard | Research Center |
 | detail | Stock Detail (unchanged) |
 
 ```text
-current decision sections: 19
-home blocks after merge: 7
+current decision sections: 18
+home blocks: 10
 moved to Research Center: 4
 new home status blocks: 2
 duplicated representations removed: market/macro/news repetition
