@@ -2326,7 +2326,7 @@
         if (aiState === 'AI_FAILED') {
           aiMsg = '⚠️ AI 个股分析生成失败。最近扫描：' + ((META && META.ai_last_scan) || 'N/A') +
                   '；最新有效内容：' + ((META && META.ai_generated_at) || (META && META.ai_cache_latest) || '无') +
-                  '。原因：' + ((META && META.ai_error) || 'AI 接口/模型失败') + '。';
+                  '。本次成功 ' + ((META && META.ai_success != null) ? META.ai_success : '?') + ' / 缺失 ' + ((META && META.ai_missing != null) ? META.ai_missing : '?') + '。原因：' + ((META && META.ai_error) || 'AI 接口/模型失败') + '。';
         } else if (aiState === 'AI_STALE') {
           aiMsg = '⚠️ AI 个股分析已过期。最新有效内容：' + ((META && META.ai_generated_at) || (META && META.ai_cache_latest) || 'N/A') +
                   '；最近扫描：' + ((META && META.ai_last_scan) || 'N/A') + '。';

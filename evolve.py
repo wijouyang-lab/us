@@ -404,7 +404,7 @@ def claude_red_team_audit(metrics: dict, proposed_result: dict):
             api_key=os.environ.get("CLAWSOCKET_API_KEY"),
             base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
         )
-        prompt = f"""你是独立的美股量化策略红队审计员。
+        prompt = f"""你是独立的美股量化策略复核员（同模型独立提示复核）。
 不要提出新的选股结论，只审查另一个模型提出的规则是否存在过拟合、样本不足、数据泄漏、因果倒置或不可执行问题。
 
 OOS验证：
@@ -540,7 +540,7 @@ def evolve_strategy(metrics: dict):
         result["claude_red_team_audit"] = audit
         print(f"🛡️ 同模型独立复核：approve={audit.get('approve')} risk={audit.get('risk_level')}")
 
-        # 代码级参数：白名单 + OOS 门槛验证 + Claude 红队批准，避免 AI 随意改阈值。
+        # 代码级参数：白名单 + OOS 门槛验证 + 同模型独立提示复核批准，避免 AI 随意改阈值。
         strategy_params = get_strategy_params()
         updated_params, applied_parameter_updates = apply_parameter_updates(
             strategy_params, metrics.get("threshold_validation") or {}, audit
