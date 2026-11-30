@@ -157,6 +157,22 @@ def test_status_labels_are_real(browser, server):
         for s in ["FAILED", "BLOCKED", "DEGRADED", "UNKNOWN"]:
             assert s in text
 
+def test_empty_health_does_not_blank_page(browser, server):
+    with page_for(browser, server) as (page, _):
+        page.route("**/dashboard/data/system_health.json", lambda r: r.fulfill(status=200, content_type="application/json", body="{}"))
+        page.goto(server, wait_until="domcontentloaded")
+        page.wait_for_timeout(400)
+        assert page.locator("#overview h1").count() == 1
+        assert "UNKNOWN" in page.locator("#overview").inner_text()
+
+def test_missing_core_fields_do_not_crash(browser, server):
+    with page_for(browser, server) as (page, _):
+        page.route("**/dashboard/data/dashboard_data.json", lambda r: r.fulfill(status=200, content_type="application/json", body="{}"))
+        page.goto(server, wait_until="domcontentloaded")
+        page.wait_for_timeout(400)
+        assert page.locator("#overview h1").count() == 1
+        assert page.locator("nav button").count() == 5
+
 def test_no_evolve_or_clawsocket_ui(browser, server):
     with page_for(browser, server) as (page, _):
         page.goto(server, wait_until="domcontentloaded")
