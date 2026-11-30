@@ -3892,13 +3892,8 @@ AI_TEXT_CACHE_FILE = "ai_text_cache.csv"
 AI_TEXT_CACHE_COLS = [
     "Ticker", "Update_Date",
     "AI_industry_logic", "AI_news_cn", "AI_premarket_conclusion",
-    "AI_catalysts", "AI_risks", "AI_invalidation", "Generated_At",
+    "AI_catalysts", "AI_risks", "AI_invalidation",
 ]
-
-
-def _ai_generated_now():
-    """Real UTC generation timestamp for newly generated AI text."""
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def upsert_ai_text_cache(items, path=AI_TEXT_CACHE_FILE):
@@ -3918,7 +3913,7 @@ def upsert_ai_text_cache(items, path=AI_TEXT_CACHE_FILE):
         ticker = str(item.get("Ticker", "") or "").strip().upper()
         if not ticker:
             continue
-        texts = {c: str(item.get(c, "") or "").strip() for c in AI_TEXT_CACHE_COLS[2:-1]}
+        texts = {c: str(item.get(c, "") or "").strip() for c in AI_TEXT_CACHE_COLS[2:]}
         if not any(texts.values()):
             continue
         updates[ticker] = texts
@@ -3939,11 +3934,9 @@ def upsert_ai_text_cache(items, path=AI_TEXT_CACHE_FILE):
     today = today_us_str()
     for ticker, texts in updates.items():
         old = rows.get(ticker) or {}
-        merged = {"Ticker": ticker, "Update_Date": today,
-                  "Generated_At": _ai_generated_now()}
-        for col in AI_TEXT_CACHE_COLS[2:-1]:
+        merged = {"Ticker": ticker, "Update_Date": today}
+        for col in AI_TEXT_CACHE_COLS[2:]:
             merged[col] = texts[col] or (old.get(col) or "")
-        merged["Generated_At"] = _ai_generated_now()
         rows[ticker] = merged
 
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -3971,9 +3964,9 @@ AI_SNAPSHOT_FILE = "ai_snapshot.csv"
 AI_SNAPSHOT_COLS = [
     "Snapshot_ID", "Ticker", "Rec_Date", "Tag", "Snapshot_Type", "Update_Date",
     "AI_industry_logic", "AI_news_cn", "AI_premarket_conclusion",
-    "AI_catalysts", "AI_risks", "AI_invalidation", "Generated_At",
+    "AI_catalysts", "AI_risks", "AI_invalidation",
 ]
-AI_SNAPSHOT_TEXT_COLS = AI_SNAPSHOT_COLS[6:12]
+AI_SNAPSHOT_TEXT_COLS = AI_SNAPSHOT_COLS[6:]
 
 
 def make_snapshot_id(ticker, rec_date, tag):
@@ -4075,7 +4068,6 @@ def upsert_ai_snapshot(items, rec_date=None, path=AI_SNAPSHOT_FILE):
             "Tag": payload["Tag"],
             "Snapshot_Type": "scan",
             "Update_Date": today,
-            "Generated_At": _ai_generated_now(),
         }
         # 单段为空时保留该 Snapshot 内已有的旧文本（部分更新，不整行清空）
         for col in AI_SNAPSHOT_TEXT_COLS:
@@ -4141,7 +4133,6 @@ def migrate_legacy_ai_cache(path=AI_SNAPSHOT_FILE, cache_path=AI_TEXT_CACHE_FILE
             "Tag": "",
             "Snapshot_Type": "legacy",
             "Update_Date": str(r.get("Update_Date") or "").strip(),
-            "Generated_At": "",
         }
         for c in AI_SNAPSHOT_TEXT_COLS:
             row[c] = texts[c]
