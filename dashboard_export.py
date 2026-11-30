@@ -3338,6 +3338,69 @@ def _read_intraday_bars(ticker: str):
         return None
 
 
+def build_paper_status(data_dir: Path) -> dict:
+    """Read-only Paper Trading status. Never reads the long-term account files or writes ledgers."""
+    import csv as _csv
+    base = Path(data_dir)
+    ledger = base / "portfolio_paper_transactions.csv"
+    obs = base / "portfolio_paper_observation_dates.csv"
+    state = base / "portfolio_paper_eod_state.json"
+    out = {"available": False, "source": "paper_ledger", "cash": None,
+           "positions": [], "pending": 0, "expired": 0, "latest_fill": None,
+           "last_eod": None, "observation_days": 0, "realized_pnl": None,
+           "note": "No reliable Paper valuation/PnL source"}
+    if not ledger.exists():
+        return out
+    try:
+        rows = list(_csv.DictReader(ledger.open(encoding="utf-8-sig", newline="")))
+    except Exception as exc:
+        out["note"] = f"Paper ledger unreadable: {type(exc).__name__}"
+        return out
+    out["available"] = True
+    cash = 50000.0
+    open_pos = {}
+    latest = None
+    for r in rows:
+        action = (r.get("Action") or "").strip().upper()
+        ticker = (r.get("Ticker") or "").strip().upper()
+        if action == "PENDING": out["pending"] += 1
+        elif action == "EXPIRED": out["expired"] += 1
+        elif action == "BUY":
+            try:
+                sh=float(r.get("Shares") or 0); px=float(r.get("Entry_Price") or 0)
+                fee=float(r.get("Entry_Commission") or 0)
+            except ValueError: continue
+            if sh>0 and px>0:
+                cash -= sh*px + fee; open_pos[ticker]=open_pos.get(ticker,0)+sh
+                latest={"ticker":ticker,"date":r.get("Entry_Date"),"price":px,"shares":sh}
+        elif action == "SELL":
+            try:
+                sh=float(r.get("Shares") or 0); px=float(r.get("Exit_Price") or 0)
+                fee=float(r.get("Exit_Commission") or 0)
+            except ValueError: continue
+            if sh>0 and px>0:
+                cash += sh*px - fee
+                if ticker in open_pos:
+                    open_pos[ticker]-=sh
+                    if open_pos[ticker] <= 1e-9: open_pos.pop(ticker,None)
+                latest={"ticker":ticker,"date":r.get("Exit_Date"),"price":px,"shares":sh}
+    out["cash"] = round(cash,2)
+    out["latest_fill"] = latest
+    out["positions"] = [{"ticker":k,"shares":round(v,4)} for k,v in sorted(open_pos.items()) if v>0]
+    try:
+        if state.exists():
+            st=json.loads(state.read_text(encoding="utf-8"))
+            if isinstance(st,dict): out["last_eod"]=st.get("last_completed_et_date")
+    except Exception:
+        out["last_eod"]=None
+    try:
+        if obs.exists():
+            orows=list(_csv.DictReader(obs.open(encoding="utf-8-sig",newline="")))
+            out["observation_days"]=len({x.get("Run_Date") for x in orows if x.get("Run_Date")})
+    except Exception:
+        pass
+    return out
+
 def build_portfolio(data_dir: Path):
     """$50,000 长期模拟投资组合（Portfolio Ledger）。
 
@@ -4090,6 +4153,7 @@ def main(argv=None):
         "history": history,
         "runtimes": runtimes,
         "portfolio": portfolio,
+        "paper": build_paper_status(data_dir),
         "quant": quant,
         "news": None,   # 已拆到 dashboard/data/news_data.json（前端按需加载）
         "macro": macro,

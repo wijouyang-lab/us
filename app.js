@@ -1563,8 +1563,37 @@
     }
   }
 
+
+  function renderHomeStatus() {
+    var aiEl=document.getElementById('aiStatusBody'), pEl=document.getElementById('paperStatusBody');
+    if(!aiEl || !pEl) return;
+    var m=META||{}, aiDate=m.ai_snapshot_date||null, aiAt=m.ai_generated_at||null;
+    if(!aiDate){var ds=(DATA&&DATA.stocks||[]).map(function(x){return x.ai_snapshot_date}).filter(Boolean).sort(); if(ds.length) aiDate=ds[ds.length-1];}
+    if(!aiAt){var gs=(DATA&&DATA.stocks||[]).map(function(x){return x.ai_generated_at}).filter(Boolean).sort(); if(gs.length) aiAt=gs[gs.length-1];}
+    var model=(DATA&&DATA.model_usage&&DATA.model_usage.scan&&DATA.model_usage.scan.model)||'unknown';
+    var ai='<div class="hs-row"><span>AI status</span><b>'+esc(m.ai_status||'暂无数据')+'</b></div>';
+    ai+='<div class="hs-row"><span>Generated</span><b>'+esc(aiAt||'暂无可靠数据')+'</b></div>';
+    ai+='<div class="hs-row"><span>Snapshot</span><b>'+esc(aiDate||'暂无有效 AI 分析')+'</b></div>';
+    ai+='<div class="hs-row"><span>Stale</span><b>'+(m.ai_stale_trading_days==null?'N/A':esc(String(m.ai_stale_trading_days))+' trading days')+'</b></div>';
+    ai+='<div class="hs-row"><span>Coverage</span><b>'+esc(String(m.ai_stocks_filled==null?'N/A':m.ai_stocks_filled))+'</b></div>';
+    ai+='<div class="hs-row"><span>Model</span><b>'+esc(model)+'</b></div>';
+    if(!aiDate) ai+='<div class="hs-empty">暂无有效 AI 分析（不按行情日期推算）</div>';
+    aiEl.innerHTML=ai;
+    var p=DATA&&DATA.paper;
+    if(!p || !p.available){ pEl.innerHTML='<div class="hs-empty">暂无可靠 Paper Trading 数据</div>'; return; }
+    var h='<div class="hs-row"><span>Cash</span><b>'+esc(p.cash==null?'暂无可靠数据':'$'+Number(p.cash).toFixed(2))+'</b></div>';
+    h+='<div class="hs-row"><span>Positions</span><b>'+esc(String((p.positions||[]).length))+'</b></div>';
+    h+='<div class="hs-row"><span>Pending</span><b>'+esc(String(p.pending))+'</b></div>';
+    h+='<div class="hs-row"><span>Expired</span><b>'+esc(String(p.expired))+'</b></div>';
+    h+='<div class="hs-row"><span>Last EOD</span><b>'+esc(p.last_eod||'未运行/未知')+'</b></div>';
+    h+='<div class="hs-row"><span>Observation</span><b>'+esc(String(p.observation_days))+' days</b></div>';
+    if(p.latest_fill) h+='<div class="hs-row"><span>Latest fill</span><b>'+esc(p.latest_fill.ticker+' '+p.latest_fill.date)+'</b></div>';
+    h+='<div class="hs-note">'+esc(p.note||'')+'</div>'; pEl.innerHTML=h;
+  }
+
   function renderDashboard(data) {
     normalize(data);
+    renderHomeStatus();
     hideBoot();
 
     renderHeader();
@@ -2314,42 +2343,33 @@
     var df = $('#dFoot');
     if (df) df.textContent = 'Data Source: dashboard_data.json · 本页不含任何模拟数据';
 
-    /* 陈旧告警：最新 AI 快照（stocks[].scan_date）距今超过 2 个交易日 -> 顶部横幅。
-       复用现有 .notice.err 样式；数据缺失一律不显示，绝不猜测。 */
+    /* AI freshness: ai_snapshot_date only; never scan_date/price date. */
     (function () {
       var rows = (DATA && DATA.stocks) || [];
       var dates = [];
       for (var i = 0; i < rows.length; i++) {
-        var ds = (rows[i] && rows[i].scan_date) ? String(rows[i].scan_date).slice(0, 10) : '';
+        var ds = (rows[i] && rows[i].ai_snapshot_date) ? String(rows[i].ai_snapshot_date).slice(0, 10) : '';
         if (/^\d{4}-\d{2}-\d{2}$/.test(ds)) dates.push(ds);
       }
-      if (!dates.length) return;
+      var box = document.getElementById('aiStaleBanner');
+      if (!dates.length) {
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'aiStaleBanner';
+          box.className = 'notice';
+          var host0 = document.getElementById('view') || document.body;
+          host0.insertBefore(box, host0.firstChild);
+        }
+        box.textContent = '暂无有效 AI 分析（不按行情日期推算）';
+        return;
+      }
       dates.sort();
       var maxDate = dates[dates.length - 1];
-      var base = (DATA && DATA.generated_at) ? String(DATA.generated_at).slice(0, 10) : maxDate;
-      var md = new Date(maxDate + 'T00:00:00Z'), bd = new Date(base + 'T00:00:00Z');
-      if (isNaN(md.getTime()) || isNaN(bd.getTime())) return;
-      var days = Math.round((bd - md) / 86400000), biz = 0, cur = md;
-      for (var k = 0; k < days; k++) {
-        cur = new Date(cur.getTime() + 86400000);
-        var wd = cur.getUTCDay();
-        if (wd !== 0 && wd !== 6) biz++;
-      }
-      if (biz <= 2) return;
-      var msg = '\u26a0\ufe0f AI \u5206\u6790\u5df2 ' + biz +
-                ' \u4e2a\u4ea4\u6613\u65e5\u672a\u66f4\u65b0\uff08\u6700\u65b0\uff1a' +
-                maxDate + '\uff09';
-      if (META.ai_status === 'partial') {
-        msg += '\uff08\u90e8\u5206\u6570\u636e\u6765\u81ea\u7f13\u5b58\u56de\u586b\uff09';
-      }
-      var box = document.getElementById('aiStaleBanner');
-      if (!box) {
-        box = document.createElement('div');
-        box.id = 'aiStaleBanner';
-        box.className = 'notice err';
-        var host = document.getElementById('view') || document.body;
-        host.insertBefore(box, host.firstChild);
-      }
+      var biz = num(META.ai_stale_trading_days);
+      if (biz === null) return;
+      if (biz <= 2) { if (box) box.parentNode.removeChild(box); return; }
+      var msg = '\u26a0\ufe0f AI \u5df2 ' + biz + ' \u4e2a\u7f8e\u80a1\u4ea4\u6613\u65e5\u672a\u66f4\u65b0\uff08\u6700\u540e\u6210\u529f\uff1a' + maxDate + '\uff09';
+      if (!box) { box = document.createElement('div'); box.id = 'aiStaleBanner'; box.className = 'notice err'; var host = document.getElementById('view') || document.body; host.insertBefore(box, host.firstChild); }
       box.textContent = msg;
     })();
   }
