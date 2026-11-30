@@ -32,7 +32,7 @@ TXN_COLS = [
 ]
 
 
-def _load_backfill_function(fake_client_class, target_model="claude-opus-5-5"):
+def _load_backfill_function(fake_client_class, target_model="deepseek-flash"):
     """从 review.py 提取 backfill_pending_reasons 真实源码并 exec，返回函数。"""
     src = open(REVIEW_PATH, encoding="utf-8").read()
     tree = ast.parse(src)
@@ -43,7 +43,7 @@ def _load_backfill_function(fake_client_class, target_model="claude-opus-5-5"):
     func_src = ast.get_source_segment(src, node)
     ns = {
         "csv": csv, "json": json, "os": os, "re": re, "datetime": datetime,
-        "ClawSocketClient": fake_client_class,
+        "DeepSeekClient": fake_client_class,
         "TARGET_MODEL": target_model,
         "print": lambda *a, **k: None,   # 静默打印
     }

@@ -99,3 +99,5 @@ jobs:
             } else {
               core.notice(`Scan heartbeat healthy: latest run age ${ageHours.toFixed(1)} hours; threshold ${thresholdHours} hours.`);
             }
+
+

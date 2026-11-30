@@ -123,3 +123,5 @@ jobs:
             } else {
               core.info(`Observation gate healthy: ${dates.length} recorded dates; latest=${latestObservationDate}`);
             }
+
+
