@@ -59,29 +59,40 @@ def _fallback_holiday(day: date) -> bool:
     fixed.add(nth_weekday(11, 3, 4))  # Thanksgiving
     return day in fixed
 
-def is_us_session(day: date) -> bool:
+def session_check(day: date) -> tuple[bool, str]:
+    """Fail-closed US session check with an auditable reason."""
     if day.weekday() >= 5:
-        return False
+        return False, "WEEKEND"
     if _fallback_holiday(day):
-        return False
+        return False, "HOLIDAY"
     if _XNYS is None:
-        return True
+        # Explicit, tested fallback: weekday + full-day holiday rules above.
+        return True, "FALLBACK_CALENDAR_OK"
     try:
-        return bool(_XNYS.is_session(day.isoformat()))
+        ok = bool(_XNYS.is_session(day.isoformat()))
+        return (ok, "SESSION_OK" if ok else "NOT_A_SESSION")
     except Exception:
-        return True
+        # Never convert a calendar exception into permission.
+        return False, "CALENDAR_ERROR"
+
+
+def eod_gate(now: datetime | None = None) -> tuple[bool, str]:
+    """Return (allowed, reason); only post-close on a confirmed US session."""
+    local_now = datetime.now(NEW_YORK) if now is None else now.astimezone(NEW_YORK)
+    if local_now.hour < 16:
+        return False, "PRE_CLOSE"
+    ok, reason = session_check(local_now.date())
+    if not ok:
+        return False, reason
+    return True, reason
 
 
 def should_run_eod(now: datetime | None = None) -> bool:
-    """True only after 16:00 ET on a real XNYS session, including late cron."""
-    local_now = datetime.now(NEW_YORK) if now is None else now.astimezone(NEW_YORK)
-    if local_now.hour < 16:
-        return False
-    return is_us_session(local_now.date())
+    return eod_gate(now)[0]
 
 
 if __name__ == "__main__":
     now = datetime.now(NEW_YORK)
-    allowed = should_run_eod(now)
-    print(f"ET now={now.isoformat()} allowed={allowed}")
+    allowed, reason = eod_gate(now)
+    print(f"ET now={now.isoformat()} allowed={allowed} reason={reason}")
     print("true" if allowed else "false")

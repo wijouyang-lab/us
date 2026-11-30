@@ -48,36 +48,58 @@ jobs:
         id: window
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            RUN_EOD=true
-            echo "Manual EOD dispatch: bypassing clock gate (still runs ledger date checks)"
-          else
-            RUN_EOD=$(python scripts/paper_trading_schedule.py | tail -n 1)
-          fi
+          # Schedule and manual EOD use the same fail-closed gate. Manual input
+          # never bypasses the 16:00 ET / XNYS-session check.
+          GATE_OUTPUT=$(python scripts/paper_trading_schedule.py)
+          RUN_EOD=$(printf '%s\n' "$GATE_OUTPUT" | tail -n 1)
+          GATE_REASON=$(printf '%s\n' "$GATE_OUTPUT" | head -n 1)
           echo "run_eod=$RUN_EOD" >> "$GITHUB_OUTPUT"
-          echo "Scheduled EOD gate result: $RUN_EOD"
+          echo "reason=$GATE_REASON" >> "$GITHUB_OUTPUT"
+          echo "EOD gate: $GATE_REASON -> $RUN_EOD"
+          if [ "$RUN_EOD" != "true" ]; then
+            echo "::notice::EOD skipped: $GATE_REASON"
+          fi
+
+      - name: Enforce one completed EOD per ET trade date
+        id: once
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true'
+        run: |
+          RESULT=$(python scripts/paper_eod_guard.py --check)
+          echo "guard=$RESULT"
+          if [ "$RESULT" = "skip" ]; then
+            echo "run_eod=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::EOD already completed for this ET trade date; skipping duplicate run"
+          else
+            echo "run_eod=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Install production dependencies for scheduled price refresh
-        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true'
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-production.txt
 
       - name: Refresh completed daily OHLCV before EOD simulation
-        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true'
         run: python quant_factor_price.py
 
       - name: Update paper ledger
-        if: github.event_name != 'schedule' || steps.window.outputs.run_eod == 'true'
+        if: |
+          github.event_name == 'workflow_run' ||
+          (github.event_name == 'workflow_dispatch' && inputs.eod != 'true') ||
+          (steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true')
         env:
           # Only a successful Scan workflow_run contributes an observation date.
           PAPER_RECORD_OBSERVATION: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && '1' || '0' }}
           # Scan event queues signals; only the post-close schedule executes fills/exits.
-          PAPER_EXECUTION_WINDOW: ${{ ((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true') && 'EOD' || 'SCAN' }}
+          PAPER_EXECUTION_WINDOW: ${{ ((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true') && 'EOD' || 'SCAN' }}
         run: python scripts/paper_trading.py
 
       - name: Generate report
-        if: github.event_name != 'schedule' || steps.window.outputs.run_eod == 'true'
+        if: |
+          github.event_name == 'workflow_run' ||
+          (github.event_name == 'workflow_dispatch' && inputs.eod != 'true') ||
+          (steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true')
         run: python scripts/paper_trading_report.py
 
       - name: Show ledger tail
@@ -88,14 +110,24 @@ jobs:
             tail -n 5 portfolio_paper_transactions.csv
           fi
 
+      - name: Mark EOD complete before commit
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == 'true')) && steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true'
+        run: python scripts/paper_eod_guard.py --mark-done
+
       - name: Commit and push if changed
-        if: github.event_name != 'schedule' || steps.window.outputs.run_eod == 'true'
+        if: |
+          github.event_name == 'workflow_run' ||
+          (github.event_name == 'workflow_dispatch' && inputs.eod != 'true') ||
+          (steps.window.outputs.run_eod == 'true' && steps.once.outputs.run_eod == 'true')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add quant_factor_price_history.csv portfolio_paper_transactions.csv docs/PAPER_TRADING_REPORT.md
           if [ -f portfolio_paper_observation_dates.csv ]; then
             git add portfolio_paper_observation_dates.csv
+          fi
+          if [ -f portfolio_paper_eod_state.json ]; then
+            git add portfolio_paper_eod_state.json
           fi
           if git diff --cached --quiet; then
             echo "no change to commit"

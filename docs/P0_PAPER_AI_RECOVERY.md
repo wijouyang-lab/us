@@ -70,3 +70,30 @@ Evidence:
 
 Revert this PR. No production data migration is performed. The three pending
 orders remain in the ledger until a real EOD run expires them.
+
+
+## Phase 15.1B safety corrections
+
+- Manual EOD dispatch now uses the same fail-closed `eod_gate()` as schedule.
+  No `RUN_EOD=true` bypass remains.
+- `session_check()` returns an auditable reason and returns False on any
+  exchange-calendar exception. Missing calendar uses the tested holiday fallback.
+- Added `scripts/paper_eod_guard.py` + `portfolio_paper_eod_state.json` commit:
+  one completed EOD per ET trade date. Same-day retries skip before price/ledger
+  work; missing state is the only reason a run can proceed.
+- The duplicate guard state is written only after ledger + report succeed and is
+  committed with them.
+
+### Safety test evidence
+
+```text
+python -m pytest -q tests/test_paper_safety_11b.py tests/test_paper_trading_schedule.py
+16 passed
+```
+
+```text
+python tests/test_p0_paper_ai.py
+16 passed
+```
+
+No EOD was executed against the production ledger.
