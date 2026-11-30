@@ -132,6 +132,31 @@ AI_CACHE_NAME = "ai_text_cache.csv"
 # 它是【Review 历史 AI 的唯一合法来源】，索引键必须是三元组，禁止 Ticker-only 匹配。
 AI_SNAPSHOT_NAME = "ai_snapshot.csv"
 
+try:
+    import exchange_calendars as _xcals
+    _XNYS = _xcals.get_calendar("XNYS")
+except Exception:
+    _XNYS = None
+
+def _trading_days_since(day: str):
+    """US exchange sessions after YYYY-MM-DD through today; None if unavailable."""
+    try:
+        start = dt.date.fromisoformat(str(day)[:10])
+    except Exception:
+        return None
+    end = dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo("America/New_York")).date()
+    if end <= start:
+        return 0
+    if _XNYS is None:
+        return None
+    try:
+        sessions = _XNYS.sessions_in_range(start.isoformat(), end.isoformat())
+        # count sessions strictly after the snapshot date
+        return max(0, len([x for x in sessions if x.date() > start]))
+    except Exception:
+        return None
+
+
 # 单位提示（只做说明，不改数值）
 UNIT_HINT = {
     "roe": "ratio (0.177 = 17.7%)",
@@ -883,6 +908,7 @@ def load_ai_snapshots(data_dir):
             "snapshot_id": clean_text(row.get("Snapshot_ID")) or None,
             "snapshot_type": clean_text(row.get("Snapshot_Type")) or None,
             "update_date": clean_text(row.get("Update_Date")) or None,
+            "generated_at": clean_text(row.get("Generated_At")) or None,
             "texts": texts,
         }
     return index
@@ -1121,6 +1147,7 @@ def _attach_snapshot_ai(row, ticker, rec_date, tag, snapshots):
     if snap:
         row["Snapshot_ID"] = snap.get("snapshot_id") or ""
         row["Snapshot_Update_Date"] = snap.get("update_date") or ""
+        row["Snapshot_Generated_At"] = snap.get("generated_at") or ""
         row["Snapshot_Used_Date"] = snap_used_date
         if snap.get("texts"):
             for csv_col, json_key in AI_FIELD_MAP:
@@ -1319,6 +1346,7 @@ def build_stocks(pending_rows, provider, kline_bars, anomalies, warnings=None):
             "recommendation_tag": raw_tag,
             "ai_snapshot_id": clean_text(row.get("Snapshot_ID")) or None,
             "ai_snapshot_date": clean_text(row.get("Snapshot_Update_Date")) or None,
+            "ai_generated_at": clean_text(row.get("Snapshot_Generated_At")) or None,
 
             # price / price_source 在下面按「实时 > 最新完整收盘 > pending CSV」覆盖
             "price": None,
@@ -2228,6 +2256,7 @@ def build_review_records(events, asof=None, snapshots=None):
                 "snapshot_id": snap.get("snapshot_id"),
                 "snapshot_type": snap.get("snapshot_type"),
                 "update_date": snap.get("update_date"),
+                "generated_at": snap.get("generated_at"),
             }
             ai_snapshot.update({k: v for k, v in (snap.get("texts") or {}).items() if v})
 
@@ -3951,6 +3980,17 @@ def main(argv=None):
     ai_missing_details = ai_summary["missing"]
     ai_scan_date = clean_text(first_row.get("Date")) or None
     ai_status = ai_summary["status"]
+    ai_snapshot_dates = sorted({
+        clean_text(s.get("ai_snapshot_date")) for s in stocks
+        if clean_text(s.get("ai_snapshot_date"))
+    })
+    ai_snapshot_date = ai_snapshot_dates[-1] if ai_snapshot_dates else None
+    ai_generated_ats = sorted({
+        clean_text(s.get("ai_generated_at")) for s in stocks
+        if clean_text(s.get("ai_generated_at"))
+    })
+    ai_generated_at = ai_generated_ats[-1] if ai_generated_ats else None
+    ai_stale_days = _trading_days_since(ai_snapshot_date) if ai_snapshot_date else None
 
     # ---- MARKET ----
     # 无论正常导出还是兜底降级（stocks_source == existing_dashboard_json），
@@ -4099,7 +4139,9 @@ def main(argv=None):
                 f"{TRADE_HISTORY_NAME} + {OPTION_CSV_NAME}"
                 + (f" + {REVIEW_HISTORY_NAME}" if review_rows else "")
             ),
-            "ai_generated_at": (ai_scan_date if ai_status in ("partial", "complete") else None),
+            "ai_generated_at": ai_generated_at,
+            "ai_snapshot_date": ai_snapshot_date,
+            "ai_stale_trading_days": ai_stale_days,
             "ai_status": ai_status,
             "ai_stocks_filled": ai_filled,
             "ai_fields_present": ai_cols_present,

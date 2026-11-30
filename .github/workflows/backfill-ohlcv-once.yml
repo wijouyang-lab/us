@@ -3,6 +3,10 @@ name: Backfill OHLCV (one-shot)
 on:
   workflow_dispatch:
 
+concurrency:
+  group: us-stock-scan
+  cancel-in-progress: false
+
 jobs:
   backfill:
     runs-on: ubuntu-latest
