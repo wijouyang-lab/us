@@ -144,7 +144,7 @@ def _trading_days_since(day: str):
         start = dt.date.fromisoformat(str(day)[:10])
     except Exception:
         return None
-    end = dt.datetime.now(dt.timezone.utc).date()
+    end = dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo("America/New_York")).date()
     if end <= start:
         return 0
     if _XNYS is None:

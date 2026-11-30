@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json, sys
+import pytest
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -11,6 +12,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import paper_trading_schedule as sched
 
 NY = ZoneInfo("America/New_York")
+
+@pytest.fixture(autouse=True)
+def _fallback_for_local_calendar(monkeypatch):
+    # CI/production installs exchange_calendars; this makes the fallback tests
+    # deterministic when the local test venv lacks it.
+    monkeypatch.setenv("PAPER_ALLOW_CALENDAR_FALLBACK", "1")
 
 def test_manual_1559_rejected():
     assert sched.eod_gate(datetime(2026, 11, 27, 15, 59, tzinfo=NY)) == (False, "PRE_CLOSE")
@@ -33,12 +40,22 @@ def test_good_friday_rejected():
 def test_christmas_rejected():
     assert sched.eod_gate(datetime(2026, 12, 25, 17, 0, tzinfo=NY)) == (False, "HOLIDAY")
 
-def test_calendar_missing_fallback_still_rejects_holiday():
+def test_calendar_missing_fails_closed_by_default(monkeypatch):
+    monkeypatch.delenv("PAPER_ALLOW_CALENDAR_FALLBACK", raising=False)
     old = sched._XNYS
     sched._XNYS = None
     try:
+        assert sched.eod_gate(datetime(2026, 11, 27, 16, 30, tzinfo=NY)) == (False, "CALENDAR_UNAVAILABLE")
+    finally:
+        sched._XNYS = old
+
+def test_calendar_missing_fallback_requires_explicit_opt_in(monkeypatch):
+    old = sched._XNYS
+    sched._XNYS = None
+    monkeypatch.setenv("PAPER_ALLOW_CALENDAR_FALLBACK", "1")
+    try:
         assert sched.eod_gate(datetime(2026, 11, 27, 16, 30, tzinfo=NY))[0] is True
-        assert sched.eod_gate(datetime(2026, 11, 26, 16, 30, tzinfo=NY))[0] is False
+        assert sched.eod_gate(datetime(2026, 11, 26, 16, 30, tzinfo=NY)) == (False, "HOLIDAY")
     finally:
         sched._XNYS = old
 
@@ -67,6 +84,14 @@ def _guard_run(tmp_path, mode):
         text=True, env=env,
     ).strip()
 
+def _guard_code(path, mode):
+    import os, subprocess
+    env = dict(os.environ); env["GITHUB_RUN_ID"] = "test-1"
+    return subprocess.run(
+        [sys.executable, str(ROOT/"scripts/paper_eod_guard.py"), "--state", str(path), mode],
+        text=True, env=env, capture_output=True,
+    ).returncode
+
 def test_guard_first_then_duplicate_skips(tmp_path):
     assert _guard_run(tmp_path, "--check") == "run"
     _guard_run(tmp_path, "--mark-done")
@@ -75,9 +100,70 @@ def test_guard_first_then_duplicate_skips(tmp_path):
     assert data["last_completed_et_date"] == datetime.now(NY).date().isoformat()
     assert data["run_id"] == "test-1"
 
+def test_guard_yesterday_runs(tmp_path):
+    import json
+    p=tmp_path/"state.json"
+    p.write_text(json.dumps({"last_completed_et_date":"2000-01-01"}),encoding="utf-8")
+    assert _guard_run(tmp_path,"--check")=="run"
+
+def test_guard_corrupt_json_fails_closed(tmp_path):
+    p=tmp_path/"state.json"; p.write_text("{broken",encoding="utf-8")
+    assert _guard_code(p,"--check") == 2
+    assert _guard_code(p,"--mark-done") == 2
+
+def test_guard_root_not_object_fails_closed(tmp_path):
+    import json
+    p=tmp_path/"state.json"; p.write_text(json.dumps([1,2]),encoding="utf-8")
+    assert _guard_code(p,"--check") == 2
+
+def test_guard_bad_date_fails_closed(tmp_path):
+    import json
+    p=tmp_path/"state.json"; p.write_text(json.dumps({"last_completed_et_date":"30-11-2026"}),encoding="utf-8")
+    assert _guard_code(p,"--check") == 2
+
+def test_guard_atomic_write_is_readable(tmp_path):
+    p=tmp_path/"state.json"
+    assert _guard_run(tmp_path,"--check")=="run"
+    assert _guard_run(tmp_path,"--mark-done").startswith("marked")
+    import json
+    data=json.loads(p.read_text(encoding="utf-8"))
+    assert data["last_completed_et_date"]
+    assert not (tmp_path/"state.json.tmp").exists()
+
+def test_guard_write_failure_returns_nonzero(tmp_path):
+    p=tmp_path/"missing"/"state.json"
+    assert _guard_code(p,"--mark-done") == 3
+
 def test_workflow_has_no_manual_bypass():
     wf = (ROOT/".github/workflows/paper-trading.yml").read_text(encoding="utf-8")
     assert "bypassing clock gate" not in wf
+    assert "inputs.eod == 'true'" not in wf and "inputs.eod != 'true'" not in wf
+    assert "inputs.eod == true" in wf and "inputs.eod != true" in wf
     assert "GATE_OUTPUT=$(python scripts/paper_trading_schedule.py)" in wf
     assert "paper_eod_guard.py --check" in wf
     assert "paper_eod_guard.py --mark-done" in wf
+
+def test_calendar_dependency_precedes_gate():
+    wf = (ROOT/".github/workflows/paper-trading.yml").read_text(encoding="utf-8")
+    assert wf.index("Install and verify fail-closed EOD calendar dependency") < wf.index("Check scheduled execution window")
+    assert "exchange-calendars==4.13.2" in wf
+    assert 'get_calendar("XNYS")' in wf
+
+def test_shared_writer_concurrency():
+    paper = (ROOT/".github/workflows/paper-trading.yml").read_text(encoding="utf-8")
+    scan = (ROOT/".github/workflows/scan.yml").read_text(encoding="utf-8")
+    rebuild = (ROOT/".github/workflows/rebuild-quant-price-history.yml").read_text(encoding="utf-8")
+    backfill = (ROOT/".github/workflows/backfill-ohlcv-once.yml").read_text(encoding="utf-8")
+    for wf in (paper, scan, rebuild, backfill):
+        assert "group: us-stock-scan" in wf
+        assert "cancel-in-progress: false" in wf
+
+
+def test_ai_dates_stay_independent():
+    dash = (ROOT/"dashboard_export.py").read_text(encoding="utf-8")
+    scan = (ROOT/"scan.py").read_text(encoding="utf-8")
+    app = (ROOT/"app.js").read_text(encoding="utf-8")
+    assert 'astimezone(ZoneInfo("America/New_York"))' in dash
+    assert 'Generated_At' in scan and 'Generated_At' in dash
+    assert 'ai_snapshot_date' in app
+    assert 'rows[i].scan_date' not in app[app.index("AI freshness"):app.index("AI freshness")+2500]

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import sys
+import os, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+os.environ.setdefault("PAPER_ALLOW_CALENDAR_FALLBACK", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from paper_trading_schedule import should_run_eod
 

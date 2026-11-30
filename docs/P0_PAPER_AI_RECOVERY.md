@@ -97,3 +97,28 @@ python tests/test_p0_paper_ai.py
 ```
 
 No EOD was executed against the production ledger.
+
+
+## Phase 15.1C workflow safety
+
+- `inputs.eod` is a GitHub Actions Boolean; all workflow conditions now use
+  `inputs.eod == true` / `!= true`, never string comparison.
+- The minimal `exchange-calendars==4.13.2` dependency is installed and XNYS is
+  initialized *before* the gate step. Installation or initialization failure
+  fails the job; no EOD step runs.
+- Production `paper_trading_schedule.py` is fail-closed if XNYS is unavailable;
+  the fallback requires explicit `PAPER_ALLOW_CALENDAR_FALLBACK=1` and is not set
+  in the workflow.
+- `paper_eod_guard.py` rejects corrupt/non-object/malformed/future state, uses
+  atomic temp+replace, and refuses to overwrite a corrupt state.
+- `backfill-ohlcv-once.yml` now shares the `us-stock-scan` concurrency group with
+  Scan, Paper and Rebuild, because all can write `quant_factor_price_history.csv`.
+- Concurrency `cancel-in-progress:false` serializes execution, but GitHub keeps
+  only one pending run per group and a newer pending run can replace an older
+  one. This is not task-loss protection. Recovery relies on the EOD state file:
+  state is written only after ledger+report success and committed with them; an
+  interrupted/cancelled/pre-state run leaves no completed-state marker, so the
+  next EOD can retry. A second same-day run is skipped.
+
+This is workflow-level idempotency, not a production end-to-end execution.
+No production EOD was run in this phase.

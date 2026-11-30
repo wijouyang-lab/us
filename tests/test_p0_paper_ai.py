@@ -1,4 +1,5 @@
-import datetime as dt, json, re
+import datetime as dt, json, re, os
+os.environ.setdefault("PAPER_ALLOW_CALENDAR_FALLBACK", "1")
 from pathlib import Path
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]

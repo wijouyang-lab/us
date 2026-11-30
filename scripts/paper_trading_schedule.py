@@ -8,6 +8,7 @@ pre-close run and never accepts a weekend/holiday.
 """
 from __future__ import annotations
 
+import os
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
@@ -66,7 +67,10 @@ def session_check(day: date) -> tuple[bool, str]:
     if _fallback_holiday(day):
         return False, "HOLIDAY"
     if _XNYS is None:
-        # Explicit, tested fallback: weekday + full-day holiday rules above.
+        # Production is fail-closed unless an operator explicitly opts into
+        # the tested fallback for a controlled diagnostic.
+        if os.environ.get("PAPER_ALLOW_CALENDAR_FALLBACK") != "1":
+            return False, "CALENDAR_UNAVAILABLE"
         return True, "FALLBACK_CALENDAR_OK"
     try:
         ok = bool(_XNYS.is_session(day.isoformat()))
