@@ -1,7 +1,7 @@
 {
   "asof": "2026-11-25",
   "generated_at": "2026-11-30T03:59:48.623399+00:00",
-  "status": "WATCHLIST",
+  "status": "STALE",
   "coverage": {
     "prices": 5072,
     "spy_last": "2026-11-25",
@@ -733,7 +733,7 @@
   "paper": {
     "account": "PAPER-DAILY-50000",
     "asof": "2026-11-25",
-    "stale": false,
+    "stale": true,
     "initial_cash": 50000.0,
     "start_date": "2026-11-25",
     "cash": 26194.430201621068,
@@ -1128,7 +1128,9 @@
       "long_only": true,
       "leverage": false,
       "exit": "top30 drop / below MA50 / data anomaly -> review"
-    }
+    },
+    "stale_reason": "latest verified 2026-11-25; next session 2026-11-27 not refreshed"
   },
-  "stale": false
+  "stale": true,
+  "stale_reason": "latest verified 2026-11-25; next session 2026-11-27 not refreshed"
 }
