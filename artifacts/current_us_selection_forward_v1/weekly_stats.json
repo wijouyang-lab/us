@@ -1,10 +1,10 @@
 {
   "status": "SAMPLE_TOO_SMALL",
-  "asof": "2026-11-25",
+  "asof": "2026-11-27",
   "signals": 10,
   "matured_5d": 0,
   "matured_10d": 0,
   "matured_20d": 0,
   "matured_40d": 0,
-  "note": "No trading days have elapsed after the 2026-11-25 signal."
+  "note": "Forward returns are filled only when the Nth trading day exists; otherwise PENDING."
 }

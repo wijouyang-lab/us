@@ -15,6 +15,9 @@ if status_path.exists():
     ds=json.loads(status_path.read_text()); expected=ds.get("spy_latest",expected); stale=(ASOF!=expected) or ds.get("status")!="OK"
 else:
     stale = ASOF != expected
+pilot_path=ROOT/"data/research/current_live_v1/pilot_status.json"
+if pilot_path.exists():
+    ps=json.loads(pilot_path.read_text()); expected=ps.get("spy_latest",expected); stale=(ASOF!=expected) or ps.get("status")!="OK"
 state_dir=OUT/"paper_daily_account"; store=AccountStore(state_dir); st=store.load()
 st.account_id="PAPER-DAILY-50000"; st.account_type="PAPER"; st.real_trading=False
 st.initial_cash=INIT

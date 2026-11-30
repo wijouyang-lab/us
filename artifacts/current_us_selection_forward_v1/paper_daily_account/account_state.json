@@ -4,9 +4,9 @@
   "currency": "USD",
   "real_trading": false,
   "initial_cash": 50000.0,
-  "cash": 26194.430201621068,
-  "realized_pnl": 0.0,
-  "total_fees": 3.5648419999999996,
+  "cash": 20667.987821298502,
+  "realized_pnl": 6.014684080397528,
+  "total_fees": 6.623009163011498,
   "lots": [
     {
       "lot_id": "DAILY-2026-11-25-SN-BUY-L1",
@@ -60,7 +60,7 @@
       "lot_id": "DAILY-2026-11-25-ULTA-BUY-L7",
       "ticker": "ULTA",
       "strategy": "TREND",
-      "shares": 3,
+      "shares": 0,
       "cost_per_share": 643.0783043224284,
       "opened_at": "2026-11-30T03:59:49.248599Z"
     },
@@ -68,7 +68,7 @@
       "lot_id": "DAILY-2026-11-25-AAPL-BUY-L8",
       "ticker": "AAPL",
       "strategy": "TREND",
-      "shares": 7,
+      "shares": 0,
       "cost_per_share": 355.80807956555174,
       "opened_at": "2026-11-30T03:59:49.249600Z"
     },
@@ -84,10 +84,50 @@
       "lot_id": "DAILY-2026-11-25-PG-BUY-L10",
       "ticker": "PG",
       "strategy": "TREND",
-      "shares": 14,
+      "shares": 0,
       "cost_per_share": 173.3419137254028,
       "opened_at": "2026-11-30T03:59:49.251601Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-27-KYMR-BUY-L11",
+      "ticker": "KYMR",
+      "strategy": "TREND",
+      "shares": 14,
+      "cost_per_share": 175.64306677868652,
+      "opened_at": "2026-11-30T05:21:11.355439Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-27-FIGS-BUY-L12",
+      "ticker": "FIGS",
+      "strategy": "TREND",
+      "shares": 111,
+      "cost_per_share": 22.605098152664187,
+      "opened_at": "2026-11-30T05:21:11.357444Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-27-ELF-BUY-L13",
+      "ticker": "ELF",
+      "strategy": "TREND",
+      "shares": 22,
+      "cost_per_share": 113.05270544952117,
+      "opened_at": "2026-11-30T05:21:11.357444Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-27-GCT-BUY-L14",
+      "ticker": "GCT",
+      "strategy": "TREND",
+      "shares": 37,
+      "cost_per_share": 66.33290837544457,
+      "opened_at": "2026-11-30T05:21:11.358444Z"
+    },
+    {
+      "lot_id": "DAILY-2026-11-27-LTH-BUY-L15",
+      "ticker": "LTH",
+      "strategy": "TREND",
+      "shares": 51,
+      "cost_per_share": 48.421360134441294,
+      "opened_at": "2026-11-30T05:21:11.360446Z"
     }
   ],
-  "updated_at": "2026-11-30T04:26:08.193121Z"
+  "updated_at": "2026-11-30T05:21:11.360446Z"
 }
