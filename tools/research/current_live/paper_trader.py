@@ -9,8 +9,12 @@ ROOT=Path(__file__).resolve().parents[3]
 OUT=Path(os.environ.get("CURRENT_OUT",str(ROOT/"artifacts/current_us_selection_forward_v1")))
 W=json.loads((OUT/"watchlist_data.json").read_text()); S=W["signals"]; ASOF=W["asof"]; INIT=50000.0
 scores=pd.read_csv(OUT/"all_scores.csv").set_index("ticker")
-spy=float(W["market"]["spy"]); expected=W["coverage"]["spy_last"]
-stale = ASOF != expected
+spy=float(W["market"]["spy"]); expected=W["coverage"].get("spy_last",ASOF)
+status_path=ROOT/"data/research/current_live_v1/data_status.json"
+if status_path.exists():
+    ds=json.loads(status_path.read_text()); expected=ds.get("spy_latest",expected); stale=(ASOF!=expected) or ds.get("status")!="OK"
+else:
+    stale = ASOF != expected
 state_dir=OUT/"paper_daily_account"; store=AccountStore(state_dir); st=store.load()
 st.account_id="PAPER-DAILY-50000"; st.account_type="PAPER"; st.real_trading=False
 st.initial_cash=INIT
@@ -43,7 +47,8 @@ def buy(t, reason, risk):
     target=equity*0.05
     # sector cap uses current market values
     ind=industry(t); sector=sum(l.shares*(px(l.ticker) or l.cost_per_share) for l in st.lots if l.shares>0 and industry(l.ticker)==ind)
-    if ind!="UNKNOWN" and (sector+target)/equity>0.25: return None
+    if ind=="UNKNOWN": return None
+    if (sector+target)/equity>0.25: return None
     shares=int(target/(p*1.001))
     if shares<1: return None
     try: fill=execute_fill(st,ticker=t,side="BUY",shares=shares,reference_price=p,strategy="TREND",slippage_bps=5,order_id=f"DAILY-{ASOF}-{t}-BUY")
@@ -54,13 +59,14 @@ sells=[]; buys=[]
 current={r["ticker"] for r in S}
 for p in positions_view(st):
     t=p["ticker"]; row=scores.loc[t] if t in scores.index else None
-    if t in current: continue
     rank=None
     if row is not None:
         rank=int((scores.score>row.score).sum()+1)
         ma50=row.get("ma50"); price=row.get("price")
-        if rank>30: sells.append(sell_all(t,"OUT_OF_TOP30"))
-        elif pd.notna(ma50) and pd.notna(price) and price<ma50: sells.append(sell_all(t,"BELOW_MA50"))
+        if pd.notna(ma50) and pd.notna(price) and price<ma50:
+            sells.append(sell_all(t,"BELOW_MA50"))
+        elif t not in current and rank>30:
+            sells.append(sell_all(t,"OUT_OF_TOP30"))
 # buys: only if not stale and a real latest session
 if not stale:
     held={l.ticker for l in st.lots if l.shares>0}
