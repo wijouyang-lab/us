@@ -2459,6 +2459,7 @@
     var mu = (DATA && DATA.model_usage) || {};
     var rec = mu[kind];
     if (!rec || !rec.model) return '';
+    if (rec.success === false || rec.model !== 'deepseek-flash') return '';
     var full = String(rec.model);
     var short = full.indexOf('claude-') === 0 ? full.slice(7) : full;   /* claude-fable-5-1 → fable-5-1 */
     return '<span id="' + id + '" class="runtime-model' + (rec.fallback ? ' warn' : '') + '"' +
