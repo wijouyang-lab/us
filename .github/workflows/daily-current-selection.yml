@@ -5,6 +5,9 @@ on:
     - cron: "35 22 * * 1-5"
 permissions:
   contents: write
+concurrency:
+  group: daily-current-selection
+  cancel-in-progress: false
 jobs:
   daily:
     runs-on: ubuntu-latest
