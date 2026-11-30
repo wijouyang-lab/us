@@ -767,3 +767,14 @@ button{font-family:inherit}
 .di-l{font-size:10px;color:var(--text-3)}
 .di-v{font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .di-note{margin-top:8px;font-size:10px;color:var(--text-3)}
+
+/* V2 home: compact runtimes; PILOT workbench */
+.runtime-strip{padding:8px 10px !important;gap:6px !important}
+.runtime-strip .rt-item{padding:4px 8px !important}
+.runtime-strip .rt-name{font-size:11px}
+#pilot100Card .card{padding:6px 8px}
+#pilot100Card table{width:100%;font-size:12px;border-collapse:collapse}
+#pilot100Card th,#pilot100Card td{padding:3px 5px;border-bottom:1px solid #eee;text-align:left}
+#pilot100Card details summary{cursor:pointer;color:#666;font-size:12px}
+.mi-ai-sec{margin-top:4px}
+

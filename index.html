@@ -55,7 +55,30 @@
     </div>
   </section>
 
-    <!-- 市场情绪指标（F&G + FedWatch；数据来自 market_indicators.json，flag 关时整块隐藏） -->
+  
+  <section class="card sec" id="pilot100Card">
+    <div class="sec-h">
+      <h2>PILOT-100 — RESEARCH ONLY</h2>
+      <span class="sec-sub" id="pilotStatus">PAPER-DAILY-50000 — SIMULATED ACCOUNT</span>
+    </div>
+    <div class="muted" id="pilotMeta">loading…</div>
+    <div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0">
+      <div class="card">Equity <b id="pilotEquity">—</b></div>
+      <div class="card">Cash <b id="pilotCash">—</b></div>
+      <div class="card">Invested <b id="pilotMv">—</b></div>
+      <div class="card">Return <b id="pilotReturn">—</b></div>
+      <div class="card">SPY <b id="pilotSpy">—</b></div>
+      <div class="card">Relative <b id="pilotRel">—</b></div>
+      <div class="card">Max DD <b id="pilotDd">—</b></div>
+    </div>
+    <div class="news-sub">Daily watchlist (max 10)</div><div id="pilotWatch"></div>
+    <div class="news-sub">Current positions</div><div id="pilotPositions"></div>
+    <div class="news-sub">Recent trades</div><div id="pilotTrades"></div>
+    <div class="muted" id="pilotStats">Forward 5/10/20/40: PENDING · completed-trade stats: SAMPLE_TOO_SMALL · equity points: 2</div>
+    <p class="muted">Research paper account only. Not production PAPER-50000. Not a buy/sell signal. FULL_UNIVERSE remains STALE; PILOT-100 is a separate limited universe.</p>
+  </section>
+
+  <!-- 市场情绪指标（F&G + FedWatch；数据来自 market_indicators.json，flag 关时整块隐藏） -->
     <section class="card sec" id="marketIndicatorsCard" style="display:none">
       <div class="sec-h">
         <h2>📊 市场情绪指标</h2>
@@ -338,5 +361,6 @@
 
 <script src="app.js?v=runtime38"></script>
 <script src="dashboard/dividend_quality.js"></script>
+<script src="dashboard/pilot100.js"></script>
 </body>
 </html>
