@@ -46,3 +46,30 @@ jobs:
         run: node tests/test_dividend_quality_frontend.js
 
 
+
+  dashboard-v3-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      DASHBOARD_V3_ARTIFACTS: ${{ runner.temp }}/dashboard-v3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest playwright
+          python -m playwright install --with-deps chromium
+      - name: Run Dashboard V3 browser tests
+        run: python -m pytest tests/browser/test_dashboard_v3.py -v
+      - name: Upload browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-v3-browser-artifacts
+          path: ${{ runner.temp }}/dashboard-v3
+          if-no-files-found: warn

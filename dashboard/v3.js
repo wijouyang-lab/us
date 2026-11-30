@@ -111,7 +111,7 @@
     return `
       <h1 class="page">Overview</h1>
       <div class="sub">投资终端全景 · 数据状态优先 · 研究结论不等于生产结论</div>
-      ${errorBox('core')}${errorBox('health')}
+      ${errorBox('core')}${errorBox('health')}${['news','mi','macro','ai','dividend','oversold'].map(errorBox).join('')}
       <div class="grid g4">
         <div class="card kpi"><div class="l">S&amp;P 500</div><div class="v">${primary?num(primary.price)?.toLocaleString(undefined,{maximumFractionDigits:0})??'—':'—'}</div><div class="n ${primary?clsNum(primary.change_1d):''}">${primary?pct(primary.change_1d)+' · '+assetPriceLabel(primary):'unavailable'}</div></div>
         <div class="card kpi"><div class="l">Portfolio Equity</div><div class="v">${money(p.total_equity)}</div><div class="n ${clsNum(p.total_pnl)}">${pct(p.return_pct)} · ${p.open_positions??0} open</div></div>
