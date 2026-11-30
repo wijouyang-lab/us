@@ -25,7 +25,7 @@
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;overflow-x:hidden}
+html,body{margin:0;padding:0;overflow-x:auto}
 body{
   background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
@@ -803,7 +803,9 @@ button{font-family:inherit}
 @media(max-width:720px){
   html,body{width:100%;max-width:100%;overflow-x:hidden}
   .app{width:100%;max-width:100%;box-sizing:border-box}
-  .ia-block,.card,.sec,.home-status{width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+  .ia-block,.card,.sec,.home-status{width:100%;max-width:100%;box-sizing:border-box}
+  #marketIndicatorsCard,#macroCard{max-width:100%;overflow-x:auto}
+  .home-status .hs-card{overflow:visible}
   .brand{flex-wrap:wrap}
   .brand-r{flex-wrap:wrap;justify-content:flex-start}
   .gm-grid,.grid-bottom,.gg-grid,.matrix,.ai-grid,.opt-list,.hs-grid,.today-grid{grid-template-columns:1fr !important}

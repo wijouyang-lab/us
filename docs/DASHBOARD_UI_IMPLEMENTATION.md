@@ -58,3 +58,29 @@ internal horizontal scrolling where necessary, not global page clipping.
 
 These are local preview screenshots from a read-only `--no-network` export;
 they are not production deployment evidence.
+
+
+## Phase 15.1J strict ledger and layout evidence
+
+Paper ledger validation now follows the authoritative `scripts/paper_trading.py`
+COLUMNS schema. Missing file, zero bytes, schema mismatch, row-width mismatch,
+unknown actions, malformed dates, invalid commissions, oversell, negative cash,
+and duplicate records fail closed. An anomalous ledger exposes no cash estimate.
+
+A valid schema with only a header is explicit `ledger_state=initialized_empty`;
+it is not silently treated as a normal records ledger.
+
+Playwright viewport evidence: `docs/playwright_layout.json`.
+
+```text
+width  inner  scroll  overflow-cards  key-element-overflow  js-errors
+320    320    320     []              0                     0
+375    375    375     []              0                     0
+390    390    390     []              0                     0
+430    430    430     []              0                     0
+1280   1280   1280    []              0                     0
+```
+
+All 10 ia-blocks are present at every viewport. Screenshots are
+`home-320.png`, `home-375.png`, `home-mobile.png`, `home-430.png`,
+`home-desktop.png`.

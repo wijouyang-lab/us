@@ -1568,8 +1568,6 @@
     var aiEl=document.getElementById('aiStatusBody'), pEl=document.getElementById('paperStatusBody');
     if(!aiEl || !pEl) return;
     var m=META||{}, aiDate=m.ai_snapshot_date||null, aiAt=m.ai_generated_at||null;
-    if(!aiDate){var ds=(DATA&&DATA.stocks||[]).map(function(x){return x.ai_snapshot_date}).filter(Boolean).sort(); if(ds.length) aiDate=ds[ds.length-1];}
-    if(!aiAt){var gs=(DATA&&DATA.stocks||[]).map(function(x){return x.ai_generated_at}).filter(Boolean).sort(); if(gs.length) aiAt=gs[gs.length-1];}
     var model=(DATA&&DATA.model_usage&&DATA.model_usage.scan&&DATA.model_usage.scan.model)||'unknown';
     var ai='<div class="hs-row"><span>AI status</span><b>'+esc(m.ai_status||'暂无数据')+'</b></div>';
     ai+='<div class="hs-row"><span>Generated</span><b>'+esc(aiAt||'暂无可靠数据')+'</b></div>';
@@ -1580,7 +1578,7 @@
     if(!aiDate) ai+='<div class="hs-empty">暂无有效 AI 分析（不按行情日期推算）</div>';
     aiEl.innerHTML=ai;
     var p=DATA&&DATA.paper;
-    if(!p || !p.available){ pEl.innerHTML='<div class="hs-empty">暂无可靠 Paper Trading 数据</div>'; return; }
+    if(!p){ pEl.innerHTML='<div class="hs-empty">暂无可靠 Paper Trading 数据</div>'; return; }
     if(p.status && p.status!=='ok'){
       var e='<div class="hs-alert">账本状态异常 / 数据不可用：'+esc(p.status)+'</div>';
       e+='<div class="hs-row"><span>Pending</span><b>'+esc(String(p.pending))+'</b></div>';
