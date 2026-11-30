@@ -1576,23 +1576,65 @@
     ai+='<div class="hs-row"><span>Snapshot</span><b>'+esc(aiDate||'暂无有效 AI 分析')+'</b></div>';
     ai+='<div class="hs-row"><span>Stale</span><b>'+(m.ai_stale_trading_days==null?'N/A':esc(String(m.ai_stale_trading_days))+' trading days')+'</b></div>';
     ai+='<div class="hs-row"><span>Coverage</span><b>'+esc(String(m.ai_stocks_filled==null?'N/A':m.ai_stocks_filled))+'</b></div>';
-    ai+='<div class="hs-row"><span>Model</span><b>'+esc(model)+'</b></div>';
+    ai+='<div class="hs-row"><span>Model</span><b>'+esc(model)+(aiDate?'':' (Scan 记录，非成功生成)')+'</b></div>';
     if(!aiDate) ai+='<div class="hs-empty">暂无有效 AI 分析（不按行情日期推算）</div>';
     aiEl.innerHTML=ai;
     var p=DATA&&DATA.paper;
     if(!p || !p.available){ pEl.innerHTML='<div class="hs-empty">暂无可靠 Paper Trading 数据</div>'; return; }
-    var h='<div class="hs-row"><span>Cash</span><b>'+esc(p.cash==null?'暂无可靠数据':'$'+Number(p.cash).toFixed(2))+'</b></div>';
+    var h='<div class="hs-row"><span>Initial</span><b>'+esc(p.initial_capital==null?'暂无可靠数据':'$'+Number(p.initial_capital).toFixed(2))+'</b></div>';
+    h+='<div class="hs-row"><span>Cash estimate</span><b>'+esc(p.cash_estimate==null?'暂无可靠数据':'$'+Number(p.cash_estimate).toFixed(2))+'</b></div>';
+    h+='<div class="hs-row"><span>Basis</span><b>'+esc(p.cash_basis||'暂无')+'</b></div>';
     h+='<div class="hs-row"><span>Positions</span><b>'+esc(String((p.positions||[]).length))+'</b></div>';
     h+='<div class="hs-row"><span>Pending</span><b>'+esc(String(p.pending))+'</b></div>';
     h+='<div class="hs-row"><span>Expired</span><b>'+esc(String(p.expired))+'</b></div>';
-    h+='<div class="hs-row"><span>Last EOD</span><b>'+esc(p.last_eod||'未运行/未知')+'</b></div>';
-    h+='<div class="hs-row"><span>Observation</span><b>'+esc(String(p.observation_days))+' days</b></div>';
+    h+='<div class="hs-row"><span>EOD</span><b>'+esc(p.eod_status==='valid'?(p.last_eod||'暂无'):(p.eod_status==='invalid'?'状态异常':'尚无有效 EOD 完成记录'))+'</b></div>';
+    h+='<div class="hs-row"><span>Observation</span><b>'+esc(p.observation_days==null?'不可用':String(p.observation_days)+' days')+'</b></div>';
     if(p.latest_fill) h+='<div class="hs-row"><span>Latest fill</span><b>'+esc(p.latest_fill.ticker+' '+p.latest_fill.date)+'</b></div>';
     h+='<div class="hs-note">'+esc(p.note||'')+'</div>'; pEl.innerHTML=h;
   }
 
+
+  function _moveEl(targetId, node) {
+    var target=document.getElementById(targetId);
+    if(target && node){ var body=target.querySelector('.ia-body')||target; body.appendChild(node); }
+  }
+  function _moveTo(targetId, nodeId) { _moveEl(targetId, document.getElementById(nodeId)); }
+
+  function applyHomeIA() {
+    _moveTo('iaSystem','runtimeStrip');
+    _moveTo('iaMarket','gmBar'); _moveTo('iaMarket','marketIndicatorsCard');
+    _moveTo('iaMarket','macroCard'); _moveTo('iaMarket','skillSerenityCard');
+    _moveTo('iaAI','aiStatusSection'); _moveTo('iaPaper','paperStatusSection');
+    _moveTo('iaLT','portfolioSec'); _moveTo('iaLT','stoppedCard'); _moveTo('iaLT','profitCard');
+    _moveTo('iaNews','newsCard'); _moveTo('iaOptions','tradeCard');
+    _moveTo('iaResearch','quantSec'); _moveTo('iaResearch','strategyLabLink');
+    _moveTo('iaResearch','dividendQualitySection'); _moveTo('iaResearch','decisionInputsCard');
+    _moveTo('iaResearch','oversoldCard');
+    var rt=document.getElementById('reviewTiles'), hist=document.getElementById('histList');
+    if(rt){var sec=rt.closest('section'); if(sec && sec.id!=='iaReview') _moveEl('iaReview',sec);}
+    if(hist){var hs=hist.closest('section'); if(hs && hs.id!=='iaReview' && hs!==rt.closest('section')) _moveEl('iaReview',hs);}
+    var sys=document.querySelector('#iaSystem .ia-body');
+    if(sys && !document.getElementById('iaDataStatus')){
+      var d=document.createElement('div'); d.id='iaDataStatus'; d.className='ia-data-status';
+      d.textContent='Data updated: '+((DATA&&DATA.generated_at)||'暂无数据')+' · network '+((META&&META.network_status)||'unknown');
+      sys.appendChild(d);
+    }
+    renderTodayOpportunities();
+  }
+
+  function renderTodayOpportunities() {
+    var el=document.getElementById('todayBody'); if(!el) return;
+    if(!STOCKS.length){ el.innerHTML='<div class="hs-empty">暂无今日机会</div>'; return; }
+    el.innerHTML='<div class="today-grid">'+STOCKS.slice(0,12).map(function(s){
+      var ai=s.s.ai==null?'AI 未确认':('AI '+s.s.ai);
+      return '<button class="today-card" data-tk="'+esc(s.t)+'"><b>'+esc(s.t)+'</b> <span>'+esc(s.bucketLabel)+'</span><div>'+esc(s.n)+'</div><div class="today-meta">'+esc(ai)+' · '+(s.px==null?'暂无价格':'$'+Number(s.px).toFixed(2))+'</div></button>';
+    }).join('')+'</div>';
+    Array.prototype.forEach.call(el.querySelectorAll('[data-tk]'),function(b){b.onclick=function(){openDetail(b.getAttribute('data-tk'));};});
+  }
+
   function renderDashboard(data) {
     normalize(data);
+    applyHomeIA();
     renderHomeStatus();
     hideBoot();
 

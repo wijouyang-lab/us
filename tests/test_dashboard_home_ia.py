@@ -12,7 +12,9 @@ def test_paper_reader_is_read_only_and_separate():
     assert s["available"] is True
     assert s["pending"]==3
     assert s["positions"]==[]
-    assert s["cash"]==50000.0
+    assert s["initial_capital"]==50000.0
+    assert s["cash_estimate"]==50000.0
+    assert s["cash_is_estimated"] is True
     assert s["last_eod"] is None
 
 def test_paper_does_not_read_50000():
@@ -34,4 +36,46 @@ def test_home_status_contract():
 
 def test_empty_paper_is_safe(tmp_path):
     assert build_paper_status(tmp_path)["available"] is False
-    assert build_paper_status(tmp_path)["cash"] is None
+    assert build_paper_status(tmp_path)["cash_estimate"] is None
+
+
+def test_ai_generated_at_strict_and_absent(tmp_path):
+    from dashboard_export import load_ai_snapshots
+    p=tmp_path/"ai_snapshot.csv"
+    header="Snapshot_ID,Ticker,Rec_Date,Tag,Snapshot_Type,Update_Date,Generated_At,AI_industry_logic,AI_news_cn,AI_premarket_conclusion,AI_catalysts,AI_risks,AI_invalidation\n"
+    p.write_text(header+"A|2026-11-29|Core,AAA,2026-11-29,Core,scan,2026-11-29,2026-11-30T10:00:00Z,x,,,,,\n",encoding="utf-8")
+    assert load_ai_snapshots(tmp_path)[("AAA","2026-11-29","Core")]["generated_at"]=="2026-11-30T10:00:00Z"
+    p.write_text(header+"A|2026-11-29|Core,AAA,2026-11-29,Core,scan,2026-11-29,bad,x,,,,,\n",encoding="utf-8")
+    assert load_ai_snapshots(tmp_path)[("AAA","2026-11-29","Core")]["generated_at"] is None
+
+def test_paper_ledger_semantics(tmp_path):
+    header="Txn_ID,Signal_Date,Ticker,Action,Shares,Entry_Price,Exit_Price,Entry_Commission,Exit_Commission,Entry_Date,Exit_Date\n"
+    (tmp_path/"portfolio_paper_transactions.csv").write_text(header+
+      "p,2026-11-01,AAA,PENDING,,,,,,,\n"
+      "v,2026-11-01,VVV,VOID,,,,,,,\n"
+      "b,2026-11-02,AAA,BUY,10,100,,1,,2026-11-02,\n"
+      "s,2026-11-03,AAA,SELL,4,,110,,1,2026-11-03\n",encoding="utf-8")
+    s=build_paper_status(tmp_path)
+    assert s["pending"]==1 and s["expired"]==0
+    assert s["cash_estimate"]==50000-1000-1+440-1
+    assert s["positions"]==[{"ticker":"AAA","shares":6.0}]
+
+def test_paper_oversell_flags_anomaly(tmp_path):
+    (tmp_path/"portfolio_paper_transactions.csv").write_text("Txn_ID,Ticker,Action,Shares,Entry_Price,Exit_Price,Entry_Commission,Exit_Commission\ns,AAA,SELL,5,100,110,0,0\n",encoding="utf-8")
+    s=build_paper_status(tmp_path)
+    assert s["status"]=="ledger_anomaly"
+    assert any("oversell" in x for x in s.get("errors",[]))
+
+def test_paper_state_corrupt_and_obs_missing(tmp_path):
+    (tmp_path/"portfolio_paper_transactions.csv").write_text("Txn_ID,Ticker,Action\n",encoding="utf-8")
+    (tmp_path/"portfolio_paper_eod_state.json").write_text("{bad",encoding="utf-8")
+    s=build_paper_status(tmp_path)
+    assert s["eod_status"]=="invalid"
+    assert s["observation_status"]=="missing"
+
+
+def test_ten_home_blocks_exist_and_unique():
+    html=(ROOT/"index.html").read_text(encoding="utf-8")
+    ids=["iaSystem","iaMarket","iaAI","iaToday","iaPaper","iaLT","iaNews","iaReview","iaOptions","iaResearch"]
+    for x in ids: assert html.count('id="'+x+'"')==1, x
+    assert html.count("class=\"ia-block\"")==10

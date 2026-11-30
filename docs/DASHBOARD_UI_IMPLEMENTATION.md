@@ -14,13 +14,22 @@
   no-data state; no invented day count.
 - Desktop/mobile screenshots under `docs/screenshots/`.
 
-## Not yet delivered
+## Implemented in 15.1H
 
-- Full 10-block DOM reordering of all legacy sections.
-- Research Center route (only an anchor link to the existing Quant section).
-- Today's Opportunities redesign.
-- Options summary-only home card.
-- The legacy page still contains all old sections; no data files deleted.
+- 10 first-level `ia-block` containers: System, Market, AI, Today, Paper,
+  Long-Term, News, Review, Options, Research.
+- Legacy sections are moved into the containers at runtime; original IDs and
+  renderers remain intact.
+- Today's Opportunities shows actual `stocks[]` with missing AI clearly marked.
+- Research Center is a real DOM grouping (quant, Strategy Lab, dividend quality,
+  decision inputs, oversold); Strategy Lab retains its page link.
+- No source data file is removed.
+
+## Remaining caveats
+
+- Mobile legacy market-indicator internals still require a follow-up responsive
+  pass; new IA cards are stacked and width-constrained.
+- The UI is a local preview, not deployed.
 
 ## Data behavior
 

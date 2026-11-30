@@ -847,6 +847,36 @@ def load_ai_cache(data_dir):
     return index
 
 
+
+_AI_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$")
+
+def _parse_ai_generated_at(value):
+    """Only a strict UTC ISO timestamp from Snapshot Generated_At is accepted."""
+    text = clean_text(value)
+    if not text or not _AI_UTC_RE.fullmatch(text):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.utcoffset() is None or parsed.utcoffset().total_seconds() != 0:
+        return None
+    return text
+
+def _trading_days_since(day):
+    try:
+        start = dt.date.fromisoformat(str(day)[:10])
+    except Exception:
+        return None
+    end = dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo("America/New_York")).date()
+    if end <= start: return 0
+    try:
+        import exchange_calendars as xc
+        cal = xc.get_calendar("XNYS")
+        return max(0, len([s for s in cal.sessions_in_range(start.isoformat(), end.isoformat()) if s.date() > start]))
+    except Exception:
+        return None
+
 def load_ai_snapshots(data_dir):
     """读取 ai_snapshot.csv（scan.py 按 Ticker+Rec_Date+Tag 永久保存的 AI 历史快照）。
 
@@ -883,6 +913,7 @@ def load_ai_snapshots(data_dir):
             "snapshot_id": clean_text(row.get("Snapshot_ID")) or None,
             "snapshot_type": clean_text(row.get("Snapshot_Type")) or None,
             "update_date": clean_text(row.get("Update_Date")) or None,
+            "generated_at": _parse_ai_generated_at(row.get("Generated_At")),
             "texts": texts,
         }
     return index
@@ -1103,6 +1134,7 @@ def _attach_snapshot_ai(row, ticker, rec_date, tag, snapshots):
     row["Recommendation_ID"] = f"{ticker}|{rec_date}|{tag}"
     row["Snapshot_ID"] = ""
     row["Snapshot_Update_Date"] = ""
+    row["Snapshot_Generated_At"] = ""
     snap_used_date = rec_date
     snap = snapshots.get((ticker, rec_date, tag))
     # G2b'：不设 `if not snap` 门控 —— 精确匹配命中旧行时也必须检查是否有更新的快照
@@ -1121,6 +1153,7 @@ def _attach_snapshot_ai(row, ticker, rec_date, tag, snapshots):
     if snap:
         row["Snapshot_ID"] = snap.get("snapshot_id") or ""
         row["Snapshot_Update_Date"] = snap.get("update_date") or ""
+        row["Snapshot_Generated_At"] = snap.get("generated_at") or ""
         row["Snapshot_Used_Date"] = snap_used_date
         if snap.get("texts"):
             for csv_col, json_key in AI_FIELD_MAP:
@@ -1319,6 +1352,7 @@ def build_stocks(pending_rows, provider, kline_bars, anomalies, warnings=None):
             "recommendation_tag": raw_tag,
             "ai_snapshot_id": clean_text(row.get("Snapshot_ID")) or None,
             "ai_snapshot_date": clean_text(row.get("Snapshot_Update_Date")) or None,
+            "ai_generated_at": clean_text(row.get("Snapshot_Generated_At")) or None,
 
             # price / price_source 在下面按「实时 > 最新完整收盘 > pending CSV」覆盖
             "price": None,
@@ -3339,66 +3373,76 @@ def _read_intraday_bars(ticker: str):
 
 
 def build_paper_status(data_dir: Path) -> dict:
-    """Read-only Paper Trading status. Never reads the long-term account files or writes ledgers."""
-    import csv as _csv
-    base = Path(data_dir)
-    ledger = base / "portfolio_paper_transactions.csv"
-    obs = base / "portfolio_paper_observation_dates.csv"
-    state = base / "portfolio_paper_eod_state.json"
-    out = {"available": False, "source": "paper_ledger", "cash": None,
-           "positions": [], "pending": 0, "expired": 0, "latest_fill": None,
-           "last_eod": None, "observation_days": 0, "realized_pnl": None,
-           "note": "No reliable Paper valuation/PnL source"}
+    """Read-only Paper status. Never reads the long-term account or writes ledgers."""
+    import csv as _csv, math as _math
+    base=Path(data_dir); ledger=base/"portfolio_paper_transactions.csv"
+    obs=base/"portfolio_paper_observation_dates.csv"; state=base/"portfolio_paper_eod_state.json"
+    try:
+        from scripts.paper_trading import INITIAL_CAPITAL as _ic
+        initial=float(_ic)
+    except Exception:
+        initial=None
+    out={"available":False,"source":"paper_ledger","initial_capital":initial,
+         "cash_estimate":None,"cash_basis":"initial_capital_less_recorded_fills",
+         "cash_is_estimated":True,"positions":[],"pending":0,"expired":0,
+         "latest_fill":None,"last_eod":None,"eod_status":"missing",
+         "observation_days":None,"observation_status":"missing",
+         "realized_pnl":None,"status":"unavailable","note":"No reliable Paper valuation/PnL source"}
     if not ledger.exists():
         return out
-    try:
-        rows = list(_csv.DictReader(ledger.open(encoding="utf-8-sig", newline="")))
+    try: rows=list(_csv.DictReader(ledger.open(encoding="utf-8-sig",newline="")))
     except Exception as exc:
-        out["note"] = f"Paper ledger unreadable: {type(exc).__name__}"
-        return out
-    out["available"] = True
-    cash = 50000.0
-    open_pos = {}
-    latest = None
+        out["status"]="ledger_unreadable"; out["note"]=f"Paper ledger unreadable: {type(exc).__name__}"; return out
+    if initial is None:
+        out["status"]="initial_capital_unavailable"; return out
+    out["available"]=True; cash=initial; open_pos={}; errors=[]; latest=None
+    def num(v):
+        try:
+            x=float(v)
+            return x if _math.isfinite(x) else None
+        except (TypeError,ValueError): return None
     for r in rows:
-        action = (r.get("Action") or "").strip().upper()
-        ticker = (r.get("Ticker") or "").strip().upper()
-        if action == "PENDING": out["pending"] += 1
-        elif action == "EXPIRED": out["expired"] += 1
-        elif action == "BUY":
-            try:
-                sh=float(r.get("Shares") or 0); px=float(r.get("Entry_Price") or 0)
-                fee=float(r.get("Entry_Commission") or 0)
-            except ValueError: continue
-            if sh>0 and px>0:
-                cash -= sh*px + fee; open_pos[ticker]=open_pos.get(ticker,0)+sh
-                latest={"ticker":ticker,"date":r.get("Entry_Date"),"price":px,"shares":sh}
-        elif action == "SELL":
-            try:
-                sh=float(r.get("Shares") or 0); px=float(r.get("Exit_Price") or 0)
-                fee=float(r.get("Exit_Commission") or 0)
-            except ValueError: continue
-            if sh>0 and px>0:
-                cash += sh*px - fee
-                if ticker in open_pos:
-                    open_pos[ticker]-=sh
-                    if open_pos[ticker] <= 1e-9: open_pos.pop(ticker,None)
-                latest={"ticker":ticker,"date":r.get("Exit_Date"),"price":px,"shares":sh}
-    out["cash"] = round(cash,2)
-    out["latest_fill"] = latest
-    out["positions"] = [{"ticker":k,"shares":round(v,4)} for k,v in sorted(open_pos.items()) if v>0]
+        action=(r.get("Action") or "").strip().upper(); ticker=(r.get("Ticker") or "").strip().upper()
+        if action=="PENDING": out["pending"]+=1; continue
+        if action=="EXPIRED": out["expired"]+=1; continue
+        if action=="VOID": continue
+        if action not in ("BUY","SELL"): continue
+        sh=num(r.get("Shares")); px=num(r.get("Entry_Price") if action=="BUY" else r.get("Exit_Price"))
+        fee=num(r.get("Entry_Commission") if action=="BUY" else r.get("Exit_Commission")) or 0.0
+        if not ticker or sh is None or px is None or sh<=0 or px<=0 or fee<0:
+            errors.append(f"invalid_{action}:{ticker or '?'}"); continue
+        if action=="BUY":
+            cash-=sh*px+fee; open_pos[ticker]=open_pos.get(ticker,0)+sh
+            latest={"ticker":ticker,"date":r.get("Entry_Date"),"price":px,"shares":sh}
+        else:
+            held=open_pos.get(ticker,0)
+            if sh>held+1e-9: errors.append(f"oversell:{ticker}")
+            cash+=sh*px-fee; open_pos[ticker]=max(0.0,held-sh)
+            if open_pos[ticker]<=1e-9: open_pos.pop(ticker,None)
+            latest={"ticker":ticker,"date":r.get("Exit_Date"),"price":px,"shares":sh}
+    out["cash_estimate"]=round(cash,2); out["latest_fill"]=latest
+    out["positions"]=[{"ticker":k,"shares":round(v,4)} for k,v in sorted(open_pos.items()) if v>0]
+    if cash < -1e-6: errors.append("negative_cash")
+    out["status"]="ok" if not errors else "ledger_anomaly"
+    if errors: out["errors"]=errors
     try:
         if state.exists():
             st=json.loads(state.read_text(encoding="utf-8"))
-            if isinstance(st,dict): out["last_eod"]=st.get("last_completed_et_date")
-    except Exception:
-        out["last_eod"]=None
+            if isinstance(st,dict) and isinstance(st.get("last_completed_et_date"),str):
+                out["last_eod"]=st["last_completed_et_date"]; out["eod_status"]="valid"
+            else: out["eod_status"]="invalid"
+        else: out["eod_status"]="missing"
+    except Exception: out["eod_status"]="invalid"
     try:
         if obs.exists():
             orows=list(_csv.DictReader(obs.open(encoding="utf-8-sig",newline="")))
-            out["observation_days"]=len({x.get("Run_Date") for x in orows if x.get("Run_Date")})
-    except Exception:
-        pass
+            dates=[]
+            for x in orows:
+                try: dt.date.fromisoformat(str(x.get("Run_Date") or ""))
+                except Exception: continue
+                dates.append(str(x["Run_Date"]))
+            out["observation_days"]=len(set(dates)); out["observation_status"]="ok"
+    except Exception: out["observation_status"]="invalid"
     return out
 
 def build_portfolio(data_dir: Path):
@@ -4014,6 +4058,11 @@ def main(argv=None):
     ai_missing_details = ai_summary["missing"]
     ai_scan_date = clean_text(first_row.get("Date")) or None
     ai_status = ai_summary["status"]
+    ai_snapshot_dates = sorted({clean_text(x.get("ai_snapshot_date")) for x in stocks if clean_text(x.get("ai_snapshot_date"))})
+    ai_snapshot_date = ai_snapshot_dates[-1] if ai_snapshot_dates else None
+    ai_generated_values = sorted({clean_text(x.get("ai_generated_at")) for x in stocks if _parse_ai_generated_at(x.get("ai_generated_at"))})
+    ai_generated_at = ai_generated_values[-1] if ai_generated_values else None
+    ai_stale_days = _trading_days_since(ai_snapshot_date) if ai_snapshot_date else None
 
     # ---- MARKET ----
     # 无论正常导出还是兜底降级（stocks_source == existing_dashboard_json），
@@ -4163,7 +4212,9 @@ def main(argv=None):
                 f"{TRADE_HISTORY_NAME} + {OPTION_CSV_NAME}"
                 + (f" + {REVIEW_HISTORY_NAME}" if review_rows else "")
             ),
-            "ai_generated_at": (ai_scan_date if ai_status in ("partial", "complete") else None),
+            "ai_generated_at": ai_generated_at,
+            "ai_snapshot_date": ai_snapshot_date,
+            "ai_stale_trading_days": ai_stale_days,
             "ai_status": ai_status,
             "ai_stocks_filled": ai_filled,
             "ai_fields_present": ai_cols_present,
