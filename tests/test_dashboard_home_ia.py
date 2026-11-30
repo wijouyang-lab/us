@@ -89,8 +89,10 @@ def test_invalid_dates_and_negative_cash(tmp_path):
 def test_duplicates(tmp_path):
     _ledger(tmp_path,[{"Txn_ID":"x","Ticker":"AAA","Action":"PENDING"},{"Txn_ID":"x","Ticker":"BBB","Action":"PENDING"}])
     s=build_paper_status(tmp_path); assert any("duplicate_txn_id" in e for e in s["errors"])
-    _ledger(tmp_path,[{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-01"},{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-02"}])
+    _ledger(tmp_path,[{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-01"},{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-01"}])
     s=build_paper_status(tmp_path); assert any("duplicate_candidate" in e for e in s["errors"])
+    _ledger(tmp_path,[{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-01"},{"Txn_ID":"","Ticker":"AAA","Action":"PENDING","Signal_Date":"2026-01-02"}])
+    s=build_paper_status(tmp_path); assert s["status"]=="ok"
 
 
 def test_ai_generated_at_strict_and_absent(tmp_path):

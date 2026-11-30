@@ -3435,7 +3435,7 @@ def build_paper_status(data_dir: Path) -> dict:
             if tid in seen_ids: errors.append(f"duplicate_txn_id:{tid}")
             seen_ids.add(tid)
         else:
-            sig=(ticker,action,str(r.get("Shares") or "").strip(),str(r.get("Entry_Price") or "").strip(),str(r.get("Exit_Price") or "").strip(),str(r.get("Entry_Date") or "").strip(),str(r.get("Exit_Date") or "").strip(),str(r.get("Entry_Commission") or "").strip(),str(r.get("Exit_Commission") or "").strip())
+            sig=(ticker,action,str(r.get("Signal_Date") or "").strip(),str(r.get("Shares") or "").strip(),str(r.get("Entry_Price") or "").strip(),str(r.get("Exit_Price") or "").strip(),str(r.get("Entry_Date") or "").strip(),str(r.get("Exit_Date") or "").strip(),str(r.get("Entry_Commission") or "").strip(),str(r.get("Exit_Commission") or "").strip())
             if sig in seen_sigs: errors.append(f"duplicate_candidate:blank_txn:{ticker}:{action}")
             seen_sigs[sig]=True
         if action=="PENDING": out["pending"]+=1; continue
