@@ -35,7 +35,19 @@ today, investigate before treating it as missed.
 
 Do not use a local runner file as evidence.
 
-## 3. Manual recovery
+## 3. Remote HEAD rule
+
+EOD guard must run only after the workflow has fetched and reset a clean
+workspace to the latest `origin/main`. A stale checkout is not acceptable
+evidence of the remote state.
+
+- fetch failure → stop; never run EOD.
+- origin/main missing → stop.
+- dirty workspace → stop; do not overwrite user data.
+- reset/rebase failure → stop.
+- guard must read the synced `portfolio_paper_eod_state.json`.
+
+## 4. Manual recovery
 
 1. Fetch remote main and inspect `portfolio_paper_eod_state.json`.
 2. Inspect the latest commits and diff for:
@@ -54,7 +66,7 @@ Do not use a local runner file as evidence.
 8. Verify the commit was pushed.
 9. Verify remote state date == ledger/report date.
 
-## 4. Forbidden recovery actions
+## 5. Forbidden recovery actions
 
 - Do not edit the ledger to invent fills.
 - Do not backfill old prices.
@@ -63,7 +75,7 @@ Do not use a local runner file as evidence.
 - Do not fake EOD completion to clear pending orders.
 - Do not create a state-only commit.
 
-## 5. Failure playbook
+## 6. Failure playbook
 
 ### Calendar dependency failure
 
@@ -111,7 +123,7 @@ Do not use a local runner file as evidence.
 - `skip` → no price refresh, ledger, report, or commit.
 - Do not force a second run.
 
-## 6. Unverified GitHub boundaries
+## 7. Unverified GitHub boundaries
 
 The local tests simulate commit/push and guard behavior, but they do not execute
 GitHub Actions end-to-end. Not verified here:

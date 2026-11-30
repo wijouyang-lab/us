@@ -136,3 +136,13 @@ No production EOD was run in this phase.
   detection, recovery, and commit/push/cancel/pending-run failure paths.
 - Local temporary Git tests cover commit, push rejection, remote state, and
   second-trigger skip. GitHub Actions end-to-end remains unverified.
+
+
+## Phase 15.1E remote freshness
+
+- Before Guard, EOD-only runs fetch `origin/main`, require a clean workspace and
+  a `refs/heads/main` ref, then `reset --hard origin/main`.
+- Checkout SHA and synchronized origin/main SHA are logged.
+- fetch/reset/origin failures stop the job before Guard.
+- Stale checkout and real push/rebase scenarios are tested in temporary Git
+  repositories. GitHub Actions end-to-end remains unverified.

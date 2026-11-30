@@ -67,6 +67,29 @@ jobs:
             echo "::notice::EOD skipped: $GATE_REASON"
           fi
 
+      - name: Sync clean EOD workspace to latest origin/main before guard
+        id: sync
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == true)) && steps.window.outputs.run_eod == 'true'
+        run: |
+          set -euo pipefail
+          BEFORE=$(git rev-parse HEAD)
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::EOD sync is only allowed on refs/heads/main (current $GITHUB_REF)"
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::EOD sync refused: workspace is not clean; refusing to overwrite data"
+            git status --porcelain
+            exit 1
+          fi
+          git fetch --prune origin main
+          git rev-parse --verify origin/main >/dev/null
+          git reset --hard origin/main
+          AFTER=$(git rev-parse HEAD)
+          echo "checkout_sha=$BEFORE" >> "$GITHUB_OUTPUT"
+          echo "origin_main_sha=$AFTER" >> "$GITHUB_OUTPUT"
+          echo "EOD workspace synced: checkout=$BEFORE origin/main=$AFTER"
+
       - name: Enforce one completed EOD per ET trade date
         id: once
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.eod == true)) && steps.window.outputs.run_eod == 'true'
