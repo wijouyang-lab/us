@@ -53,7 +53,7 @@ jobs:
     permissions:
       contents: read
     env:
-      DASHBOARD_V3_ARTIFACTS: ${{ runner.temp }}/dashboard-v3
+      DASHBOARD_V3_ARTIFACTS: test-results/dashboard-v3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,5 +71,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dashboard-v3-browser-artifacts
-          path: ${{ runner.temp }}/dashboard-v3
+          path: test-results/dashboard-v3
           if-no-files-found: warn
