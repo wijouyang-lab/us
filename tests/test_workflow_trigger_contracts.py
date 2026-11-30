@@ -83,8 +83,9 @@ def test_price_history_rebuild_is_manual_and_fails_closed():
     assert ".quant_price_history_rebuild_baseline.json" in workflow
 
 
-def test_evolve_schedule_stays_monthly_and_manual():
-    _workflow_text, _trigger, events, crons = _workflow("evolve.yml")
-
-    assert events == {"workflow_dispatch", "schedule"}
-    assert crons == ["0 2 1 * *"]
+def test_evolve_remains_retired():
+    assert not (REPO / ".github" / "workflows" / "evolve.yml").exists()
+    for path in (REPO / ".github" / "workflows").glob("*.yml"):
+        text = path.read_text(encoding="utf-8")
+        assert "python evolve.py" not in text
+        assert "evolve.yml" not in text
