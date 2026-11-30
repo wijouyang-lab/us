@@ -22,4 +22,12 @@ def test_unrealized_reconciles():
     p=_paper(); assert abs(sum(x["unrealized"] for x in p["positions"])-p["unrealized_pnl"])<0.02
 def test_no_short():
     p=_paper(); assert all(x["shares"]>0 for x in p["positions"])
-\n\ndef test_account_isolated():\n    p=json.loads((P/'paper_daily_account'/'account_id.json').read_text()); assert p['account_id']=='PAPER-DAILY-50000' and 'paper_account' not in p['path']\ndef test_no_duplicate_orders():\n    p=_paper(); keys=[(x.get('asof'),x.get('ticker'),x.get('side')) for x in p['trades']]; assert len(keys)==len(set(keys))\ndef test_today_buys():\n    p=_paper(); assert p['today_buys']==10 and p['today_sells']==0\n
+def test_account_isolated():
+    p=json.loads((P/"paper_daily_account"/"account_id.json").read_text())
+    assert p["account_id"]=="PAPER-DAILY-50000"
+    assert "paper_daily_account" in p["path"]
+def test_no_duplicate_orders():
+    p=_paper(); keys=[(x.get("asof"),x.get("ticker"),x.get("side")) for x in p["trades"]]
+    assert len(keys)==len(set(keys))
+def test_today_buys():
+    p=_paper(); assert p["today_buys"]==10 and p["today_sells"]==0
