@@ -1911,6 +1911,7 @@
       html += '<div class="mi-block mi-ai">';
       html += '<div class="mi-title">🤖 AI 解读' +
         (maiMeta ? ' <span class="mi-ts">' + esc(maiMeta) + '</span>' : '') + '</div>';
+      html += '<details class="mi-ai-details"><summary>展开完整 AI 解读</summary>';
       if (mai.summary) html += '<div class="mi-ai-text">' + esc(mai.summary) + '</div>';
       maiSections.forEach(function (sec) {
         if (!sec || !sec.text) return;
@@ -1918,6 +1919,7 @@
           (sec.title ? '<div class="mi-ai-h">' + esc(sec.title) + '</div>' : '') +
           '<div class="mi-ai-text">' + esc(sec.text) + '</div></div>';
       });
+      html += '</details>';
       html += '<div class="mi-ai-foot">外部研究生成 · 本页不调用 AI</div>';
       html += '</div>';
     } else {
@@ -2317,6 +2319,27 @@
     /* 陈旧告警：最新 AI 快照（stocks[].scan_date）距今超过 2 个交易日 -> 顶部横幅。
        复用现有 .notice.err 样式；数据缺失一律不显示，绝不猜测。 */
     (function () {
+      var aiState = String((META && META.ai_status) || '').toUpperCase();
+      if (aiState) {
+        var box = document.getElementById('aiStaleBanner');
+        var aiMsg = '';
+        if (aiState === 'AI_FAILED') {
+          aiMsg = '⚠️ AI 个股分析生成失败。最近扫描：' + ((META && META.ai_last_scan) || 'N/A') +
+                  '；最新有效内容：' + ((META && META.ai_generated_at) || (META && META.ai_cache_latest) || '无') +
+                  '。原因：' + ((META && META.ai_error) || 'AI 接口/模型失败') + '。';
+        } else if (aiState === 'AI_STALE') {
+          aiMsg = '⚠️ AI 个股分析已过期。最新有效内容：' + ((META && META.ai_generated_at) || (META && META.ai_cache_latest) || 'N/A') +
+                  '；最近扫描：' + ((META && META.ai_last_scan) || 'N/A') + '。';
+        } else if (aiState === 'AI_PARTIAL') {
+          aiMsg = '⚠️ AI 个股分析部分完成：成功 ' + ((META && META.ai_success != null) ? META.ai_success : '?') +
+                  '，缺失 ' + ((META && META.ai_missing != null) ? META.ai_missing : '?') + '。';
+        }
+        if (aiMsg) {
+          if (!box) { box = document.createElement('div'); box.id = 'aiStaleBanner'; box.className = 'notice err'; (document.getElementById('view') || document.body).insertBefore(box, (document.getElementById('view') || document.body).firstChild); }
+          box.textContent = aiMsg;
+        } else if (box) { box.remove(); }
+        return;
+      }
       var rows = (DATA && DATA.stocks) || [];
       var dates = [];
       for (var i = 0; i < rows.length; i++) {

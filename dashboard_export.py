@@ -3951,6 +3951,25 @@ def main(argv=None):
     ai_missing_details = ai_summary["missing"]
     ai_scan_date = clean_text(first_row.get("Date")) or None
     ai_status = ai_summary["status"]
+    ai_generated_at_override = None
+    ai_last_scan = None
+    ai_error = None
+    ai_success = None
+    ai_missing = None
+    ai_cache_latest = None
+    _ai_status_path = Path(__file__).resolve().parent / "ai_status.json"
+    if _ai_status_path.exists():
+        try:
+            _ai_doc = json.loads(_ai_status_path.read_text(encoding="utf-8"))
+            ai_status = str(_ai_doc.get("status") or ai_status)
+            ai_generated_at_override = _ai_doc.get("ai_generated_at")
+            ai_last_scan = _ai_doc.get("last_scan_date")
+            ai_error = _ai_doc.get("last_error") or None
+            ai_success = _ai_doc.get("ai_success")
+            ai_missing = _ai_doc.get("ai_missing")
+            ai_cache_latest = _ai_doc.get("ai_cache_latest")
+        except Exception:
+            pass
 
     # ---- MARKET ----
     # 无论正常导出还是兜底降级（stocks_source == existing_dashboard_json），
@@ -4099,8 +4118,13 @@ def main(argv=None):
                 f"{TRADE_HISTORY_NAME} + {OPTION_CSV_NAME}"
                 + (f" + {REVIEW_HISTORY_NAME}" if review_rows else "")
             ),
-            "ai_generated_at": (ai_scan_date if ai_status in ("partial", "complete") else None),
+            "ai_generated_at": (ai_generated_at_override if ai_generated_at_override is not None else (ai_scan_date if ai_status in ("partial", "complete") else None)),
             "ai_status": ai_status,
+            "ai_last_scan": ai_last_scan,
+            "ai_error": ai_error,
+            "ai_success": ai_success,
+            "ai_missing": ai_missing,
+            "ai_cache_latest": ai_cache_latest,
             "ai_stocks_filled": ai_filled,
             "ai_fields_present": ai_cols_present,
             "ai_fields_pending": ai_cols_missing,

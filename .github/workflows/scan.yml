@@ -47,7 +47,8 @@ jobs:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: claude-fable-5-1
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          GPT_MODEL: deepseek-flash
           ENABLE_TARGET_FILE: "1"
           ENABLE_SCAN_BUY_DECISION: ${{ vars.ENABLE_SCAN_BUY_DECISION }}
           ENABLE_MACRO_PANEL: ${{ vars.ENABLE_MACRO_PANEL }}
@@ -82,11 +83,18 @@ jobs:
             quant_factor_price_history.csv
           if-no-files-found: warn
 
+      - name: Derive AI status
+        if: always()
+        run: python scripts/ai_status.py
+
       - name: 提交待确认文件、AI 文本缓存与 AI Snapshot
         run: |
           # AI 文本缓存必须随 scan 一并入库：云端 dashboard_export.py 靠它回填六段
           if [ -f ai_text_cache.csv ]; then
             git add ai_text_cache.csv
+          fi
+          if [ -f ai_status.json ]; then
+            git add ai_status.json
           fi
           # AI Snapshot 必须入库：它是 Review 历史 AI 的唯一合法来源（按 Ticker|Rec_Date|Tag）
           # 只在文件存在时 add；不存在时不能让 workflow 失败
