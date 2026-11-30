@@ -156,8 +156,7 @@ LIMIT_PARAMS = STRATEGY_PARAMS["limits"]
 
 _missing_env = [k for k in ("DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL") if not os.environ.get(k)]
 if _missing_env:
-    print(f"致命错误：未检测到环境变量 {', '.join(_missing_env)}！")
-    sys.exit(1)
+    print(f"警告：未检测到环境变量 {', '.join(_missing_env)}；AI 调用将明确失败，不伪造评分")
 
 # ==================== 美东时间 ====================
 US_TZ = ZoneInfo("America/New_York")
