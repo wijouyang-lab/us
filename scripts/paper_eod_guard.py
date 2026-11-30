@@ -6,7 +6,7 @@ One completed EOD per America/New_York trade date. `--check` prints run/skip;
 """
 from __future__ import annotations
 
-import argparse, json, os
+import argparse, json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -15,6 +15,10 @@ NY = ZoneInfo("America/New_York")
 
 class StateError(RuntimeError):
     pass
+
+_ALLOWED_STATE_KEYS = {"last_completed_et_date", "completed_at_utc", "run_id"}
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$")
 
 
 def load_state(path: Path) -> dict:
@@ -27,15 +31,30 @@ def load_state(path: Path) -> dict:
         raise StateError(f"invalid EOD state JSON: {exc}") from exc
     if not isinstance(state, dict):
         raise StateError("EOD state root must be a JSON object")
+    unknown = set(state) - _ALLOWED_STATE_KEYS
+    if unknown:
+        raise StateError(f"unknown EOD state fields: {sorted(unknown)}")
     raw = state.get("last_completed_et_date")
-    if not isinstance(raw, str) or not raw.strip():
-        raise StateError("EOD state missing/invalid last_completed_et_date")
+    if not isinstance(raw, str) or not _DATE_RE.fullmatch(raw):
+        raise StateError("EOD state last_completed_et_date must be strict YYYY-MM-DD")
     try:
         completed = datetime.strptime(raw, "%Y-%m-%d").date()
     except ValueError as exc:
-        raise StateError("EOD state last_completed_et_date must be YYYY-MM-DD") from exc
+        raise StateError("EOD state last_completed_et_date is not a valid calendar date") from exc
     if completed > datetime.now(NY).date():
         raise StateError("EOD state date is in the future")
+    if "completed_at_utc" in state:
+        stamp = state["completed_at_utc"]
+        if not isinstance(stamp, str) or not _UTC_RE.fullmatch(stamp):
+            raise StateError("completed_at_utc must be a strict UTC ISO timestamp")
+        try:
+            parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise StateError("completed_at_utc is not parseable") from exc
+        if parsed.utcoffset() is None or parsed.utcoffset().total_seconds() != 0:
+            raise StateError("completed_at_utc must be UTC")
+    if "run_id" in state and not isinstance(state["run_id"], str):
+        raise StateError("run_id must be a string")
     return state
 
 

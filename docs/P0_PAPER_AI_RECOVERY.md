@@ -122,3 +122,17 @@ No EOD was executed against the production ledger.
 
 This is workflow-level idempotency, not a production end-to-end execution.
 No production EOD was run in this phase.
+
+
+## Phase 15.1D final schema and recovery runbook
+
+- `last_completed_et_date` is now strict `YYYY-MM-DD`, valid calendar date,
+  no whitespace/slashes/non-zero padding, and not future.
+- Optional `completed_at_utc` must be a strict UTC ISO timestamp; optional
+  `run_id` must be a string; unknown fields are rejected.
+- Corrupt/wrong-shape state exits 2; `--mark-done` never overwrites it.
+- Atomic state writes use temp + replace; write failure exits nonzero.
+- `docs/PAPER_EOD_RECOVERY_RUNBOOK.md` documents daily checks, missed-EOD
+  detection, recovery, and commit/push/cancel/pending-run failure paths.
+- Local temporary Git tests cover commit, push rejection, remote state, and
+  second-trigger skip. GitHub Actions end-to-end remains unverified.

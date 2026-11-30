@@ -167,3 +167,36 @@ def test_ai_dates_stay_independent():
     assert 'Generated_At' in scan and 'Generated_At' in dash
     assert 'ai_snapshot_date' in app
     assert 'rows[i].scan_date' not in app[app.index("AI freshness"):app.index("AI freshness")+2500]
+
+
+def _write_state(tmp_path, raw):
+    p=tmp_path/"state.json"; p.write_text(raw,encoding="utf-8"); return p
+
+def test_guard_strict_dates(tmp_path):
+    from datetime import date
+    valid = date.today().isoformat()
+    p=_write_state(tmp_path, '{"last_completed_et_date":"%s"}' % valid)
+    assert _guard_code(p,"--check")==0
+    for bad in ("2026-1-1","2026/01/01"," 2026-01-01 ","2026-02-30","2099-01-01"):
+        _write_state(tmp_path, '{"last_completed_et_date":"%s"}' % bad)
+        assert _guard_code(tmp_path/"state.json","--check")==2, bad
+
+def test_guard_rejects_wrong_timestamp_and_run_id(tmp_path):
+    from datetime import date
+    d=date.today().isoformat()
+    cases=[
+      '{"last_completed_et_date":"%s","completed_at_utc":123}' % d,
+      '{"last_completed_et_date":"%s","completed_at_utc":"2026-11-30T14:00:00"}' % d,
+      '{"last_completed_et_date":"%s","completed_at_utc":"2026-11-30T14:00:00-05:00"}' % d,
+      '{"last_completed_et_date":"%s","run_id":123}' % d,
+      '{"last_completed_et_date":"%s","unexpected":"x"}' % d,
+    ]
+    for raw in cases:
+        _write_state(tmp_path, raw)
+        assert _guard_code(tmp_path/"state.json","--check")==2, raw
+
+def test_mark_done_does_not_overwrite_corrupt_state(tmp_path):
+    p=_write_state(tmp_path, '{"last_completed_et_date":"bad')
+    before=p.read_bytes()
+    assert _guard_code(p,"--mark-done")==2
+    assert p.read_bytes()==before
