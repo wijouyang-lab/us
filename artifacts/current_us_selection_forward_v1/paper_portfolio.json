@@ -1,7 +1,9 @@
 {
   "account": "PAPER-DAILY-50000",
   "asof": "2026-11-25",
+  "stale": false,
   "initial_cash": 50000.0,
+  "start_date": "2026-11-25",
   "cash": 26194.430201621068,
   "market_value": 23790.109901428223,
   "total_equity": 49984.540103049294,
@@ -9,6 +11,7 @@
   "unrealized_pnl": -15.459896950706025,
   "return_since_start": -0.000309197939014072,
   "spy_return_since_start": 0.0,
+  "relative_to_spy": -0.000309197939014072,
   "max_drawdown": 0.0,
   "positions": [
     {
@@ -18,8 +21,8 @@
       "price": 232.5,
       "market_value": 2325.0,
       "unrealized": -1.5155300000001262,
-      "weight": 0.046514382151095636,
-      "industry": "OTHER_SERVICES"
+      "industry": "OTHER_SERVICES",
+      "weight": 0.046514382151095636
     },
     {
       "ticker": "EXEL",
@@ -28,8 +31,8 @@
       "price": 67.25,
       "market_value": 2488.25,
       "unrealized": -1.6053360000000794,
-      "weight": 0.04978039199460805,
-      "industry": "HEALTHCARE"
+      "industry": "HEALTHCARE",
+      "weight": 0.04978039199460805
     },
     {
       "ticker": "CART",
@@ -38,8 +41,8 @@
       "price": 57.68000030517578,
       "market_value": 2480.2400131225586,
       "unrealized": -1.6031490065611251,
-      "weight": 0.049620142708310166,
-      "industry": "OTHER_SERVICES"
+      "industry": "OTHER_SERVICES",
+      "weight": 0.049620142708310166
     },
     {
       "ticker": "KNSA",
@@ -48,8 +51,8 @@
       "price": 100.98500061035156,
       "market_value": 2423.6400146484375,
       "unrealized": -1.569092007324798,
-      "weight": 0.048487792618513735,
-      "industry": "HEALTHCARE"
+      "industry": "HEALTHCARE",
+      "weight": 0.048487792618513735
     },
     {
       "ticker": "QLYS",
@@ -58,8 +61,8 @@
       "price": 196.3800048828125,
       "market_value": 2356.56005859375,
       "unrealized": -1.5319160292965535,
-      "weight": 0.047145778549435705,
-      "industry": "TECHNOLOGY"
+      "industry": "TECHNOLOGY",
+      "weight": 0.047145778549435705
     },
     {
       "ticker": "IPAR",
@@ -68,8 +71,8 @@
       "price": 142.64999389648438,
       "market_value": 2425.0498962402344,
       "unrealized": -1.567675948120268,
-      "weight": 0.048515998971695944,
-      "industry": "MATERIALS"
+      "industry": "MATERIALS",
+      "weight": 0.048515998971695944
     },
     {
       "ticker": "ULTA",
@@ -78,8 +81,8 @@
       "price": 642.6400146484375,
       "market_value": 1927.9200439453125,
       "unrealized": -1.3148690219727541,
-      "weight": 0.03857032674444273,
-      "industry": "CONSUMER_DISCRETIONARY"
+      "industry": "CONSUMER_DISCRETIONARY",
+      "weight": 0.03857032674444273
     },
     {
       "ticker": "AAPL",
@@ -88,8 +91,8 @@
       "price": 355.5799865722656,
       "market_value": 2489.0599060058594,
       "unrealized": -1.5966509530026087,
-      "weight": 0.049796595124699666,
-      "industry": "TECHNOLOGY"
+      "industry": "TECHNOLOGY",
+      "weight": 0.049796595124699666
     },
     {
       "ticker": "GRDN",
@@ -98,8 +101,8 @@
       "price": 52.11000061035156,
       "market_value": 2449.1700286865234,
       "unrealized": -1.5888260143437947,
-      "weight": 0.048998550824660134,
-      "industry": "CONSUMER_DISCRETIONARY"
+      "industry": "CONSUMER_DISCRETIONARY",
+      "weight": 0.048998550824660134
     },
     {
       "ticker": "PG",
@@ -108,8 +111,8 @@
       "price": 173.22999572753906,
       "market_value": 2425.219940185547,
       "unrealized": -1.5668519700925572,
-      "weight": 0.048519400902472185,
-      "industry": "MATERIALS"
+      "industry": "MATERIALS",
+      "weight": 0.048519400902472185
     }
   ],
   "trades": [
@@ -124,7 +127,7 @@
       "fill_price": 232.61625,
       "model_layer": "forward_estimate",
       "notional": 2326.1625,
-      "order_id": "DAILY-2026-11-25-SN",
+      "order_id": "DAILY-2026-11-25-SN-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 111.7%; 6m 90.7%; vs SPY +96.0%; near 52w high (100%); quality pct 91%",
       "reference_price": 232.5,
@@ -136,7 +139,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "SN",
-      "timestamp": "2026-11-30T03:45:22.250440Z",
+      "timestamp": "2026-11-30T03:59:49.244596Z",
       "total_cost": 1.5155300000000795,
       "type": "FILL"
     },
@@ -151,7 +154,7 @@
       "fill_price": 67.283625,
       "model_layer": "forward_estimate",
       "notional": 2489.494125,
-      "order_id": "DAILY-2026-11-25-EXEL",
+      "order_id": "DAILY-2026-11-25-EXEL-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 51.5%; 6m 33.2%; vs SPY +38.5%; near 52w high (92%); quality pct 99%",
       "reference_price": 67.25,
@@ -163,7 +166,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "EXEL",
-      "timestamp": "2026-11-30T03:45:22.250958Z",
+      "timestamp": "2026-11-30T03:59:49.245596Z",
       "total_cost": 1.6053360000000252,
       "type": "FILL"
     },
@@ -178,7 +181,7 @@
       "fill_price": 57.708840305328366,
       "model_layer": "forward_estimate",
       "notional": 2481.4801331291196,
-      "order_id": "DAILY-2026-11-25-CART",
+      "order_id": "DAILY-2026-11-25-CART-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 42.4%; 6m 44.9%; vs SPY +50.2%; near 52w high (95%); quality pct 94%",
       "reference_price": 57.68000030517578,
@@ -190,7 +193,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "CART",
-      "timestamp": "2026-11-30T03:45:22.250958Z",
+      "timestamp": "2026-11-30T03:59:49.246596Z",
       "total_cost": 1.6031490065611278,
       "type": "FILL"
     },
@@ -205,7 +208,7 @@
       "fill_price": 101.03549311065674,
       "model_layer": "forward_estimate",
       "notional": 2424.851834655762,
-      "order_id": "DAILY-2026-11-25-KNSA",
+      "order_id": "DAILY-2026-11-25-KNSA-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 108.9%; 6m 108.7%; vs SPY +114.0%; near 52w high (98%); quality pct 95%",
       "reference_price": 100.98500061035156,
@@ -217,7 +220,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "KNSA",
-      "timestamp": "2026-11-30T03:45:22.251470Z",
+      "timestamp": "2026-11-30T03:59:49.246596Z",
       "total_cost": 1.569092007324377,
       "type": "FILL"
     },
@@ -232,7 +235,7 @@
       "fill_price": 196.4781948852539,
       "model_layer": "forward_estimate",
       "notional": 2357.7383386230467,
-      "order_id": "DAILY-2026-11-25-QLYS",
+      "order_id": "DAILY-2026-11-25-QLYS-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 60.7%; 6m 79.7%; vs SPY +84.9%; quality pct 94%",
       "reference_price": 196.3800048828125,
@@ -244,7 +247,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "QLYS",
-      "timestamp": "2026-11-30T03:45:22.251470Z",
+      "timestamp": "2026-11-30T03:59:49.247596Z",
       "total_cost": 1.5319160292969567,
       "type": "FILL"
     },
@@ -259,7 +262,7 @@
       "fill_price": 142.72131889343262,
       "model_layer": "forward_estimate",
       "notional": 2426.2624211883544,
-      "order_id": "DAILY-2026-11-25-IPAR",
+      "order_id": "DAILY-2026-11-25-IPAR-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 48.3%; 6m 53.5%; vs SPY +58.7%; near 52w high (100%); quality pct 96%",
       "reference_price": 142.64999389648438,
@@ -271,7 +274,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "IPAR",
-      "timestamp": "2026-11-30T03:45:22.251986Z",
+      "timestamp": "2026-11-30T03:59:49.248599Z",
       "total_cost": 1.5676759481202331,
       "type": "FILL"
     },
@@ -286,7 +289,7 @@
       "fill_price": 642.9613346557617,
       "model_layer": "forward_estimate",
       "notional": 1928.884003967285,
-      "order_id": "DAILY-2026-11-25-ULTA",
+      "order_id": "DAILY-2026-11-25-ULTA-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 20.3%; 6m 26.3%; vs SPY +31.6%; near 52w high (91%); quality pct 96%",
       "reference_price": 642.6400146484375,
@@ -298,7 +301,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "ULTA",
-      "timestamp": "2026-11-30T03:45:22.251986Z",
+      "timestamp": "2026-11-30T03:59:49.248599Z",
       "total_cost": 1.3148690219725252,
       "type": "FILL"
     },
@@ -313,7 +316,7 @@
       "fill_price": 355.75777656555175,
       "model_layer": "forward_estimate",
       "notional": 2490.304435958862,
-      "order_id": "DAILY-2026-11-25-AAPL",
+      "order_id": "DAILY-2026-11-25-AAPL-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 25.7%; 6m 14.1%; vs SPY +19.4%; near 52w high (100%); quality pct 92%",
       "reference_price": 355.5799865722656,
@@ -325,7 +328,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "AAPL",
-      "timestamp": "2026-11-30T03:45:22.252611Z",
+      "timestamp": "2026-11-30T03:59:49.249600Z",
       "total_cost": 1.5966509530028818,
       "type": "FILL"
     },
@@ -340,7 +343,7 @@
       "fill_price": 52.13605561065674,
       "model_layer": "forward_estimate",
       "notional": 2450.394613700867,
-      "order_id": "DAILY-2026-11-25-GRDN",
+      "order_id": "DAILY-2026-11-25-GRDN-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 34.7%; 6m 34.5%; vs SPY +39.8%; near 52w high (100%); quality pct 97%",
       "reference_price": 52.11000061035156,
@@ -352,7 +355,7 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "GRDN",
-      "timestamp": "2026-11-30T03:45:22.253203Z",
+      "timestamp": "2026-11-30T03:59:49.250600Z",
       "total_cost": 1.5888260143433472,
       "type": "FILL"
     },
@@ -367,7 +370,7 @@
       "fill_price": 173.31661072540282,
       "model_layer": "forward_estimate",
       "notional": 2426.4325501556395,
-      "order_id": "DAILY-2026-11-25-PG",
+      "order_id": "DAILY-2026-11-25-PG-BUY",
       "realized_pnl": 0.0,
       "reason": "12-1 10.3%; 6m 22.4%; vs SPY +27.6%; near 52w high (100%); quality pct 92%",
       "reference_price": 173.22999572753906,
@@ -379,17 +382,19 @@
       "strategy": "TREND",
       "taf_fee": 0.0,
       "ticker": "PG",
-      "timestamp": "2026-11-30T03:45:22.253203Z",
+      "timestamp": "2026-11-30T03:59:49.251601Z",
       "total_cost": 1.5668519700926715,
       "type": "FILL"
     }
   ],
+  "today_buys": 10,
+  "today_sells": 0,
   "rules": {
     "max_single_weight": 0.05,
     "max_sector_weight": 0.25,
     "max_names": 20,
-    "cash_allowed": true,
+    "long_only": true,
     "leverage": false,
-    "exit": "drop out of top 30 or price below MA50; reassess monthly"
+    "exit": "top30 drop / below MA50 / data anomaly -> review"
   }
 }

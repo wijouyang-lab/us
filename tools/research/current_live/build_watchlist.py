@@ -87,7 +87,7 @@ for x in ["why","risk"]:
     if x=="why": cand["why"]=cand.apply(why,axis=1)
     else: cand["risk"]=cand.apply(risk,axis=1)
 # snapshot: content-hash immutable, same date rerun with different data creates new version
-snap={"asof":last.date().isoformat(),"generated_at":"2026-11-27T17:30:00+08:00","algorithm":"current_watch.v1","params":{"price_min":5,"adv20_min":2000000,"pos52_min":0.75,"score_min":50,"max_names":10},"status":status,"coverage":{"prices":len(adj.columns),"spy_last":spy.index[-1].date().isoformat(),"latest":last.date().isoformat()},"signals":cand.drop(columns=["eligible","complete"]).to_dict("records")}
+snap={"asof":last.date().isoformat(),"generated_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),"algorithm":"current_watch.v1","params":{"price_min":5,"adv20_min":2000000,"pos52_min":0.75,"score_min":50,"max_names":10},"status":status,"coverage":{"prices":len(adj.columns),"spy_last":spy.index[-1].date().isoformat(),"latest":last.date().isoformat()},"signals":cand.drop(columns=["eligible","complete"]).to_dict("records")}
 b=json.dumps(snap,sort_keys=True,separators=(",",":")).encode(); h=hashlib.sha256(b).hexdigest()[:10]
 (OUT/"snapshots").mkdir(exist_ok=True)
 snap_path=OUT/"snapshots"/f"signal_{last.date().isoformat()}_{h}.json"
