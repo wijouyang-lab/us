@@ -1,5 +1,8 @@
 name: AI Model Verify (safe)
-on:\n  workflow_dispatch:\n  push:\n    branches: [dashboard/invest-terminal-home-v1]
+on:
+  workflow_dispatch:
+  push:
+    branches: [dashboard/invest-terminal-home-v1]
 permissions:
   contents: read
 jobs:
