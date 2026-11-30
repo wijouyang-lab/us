@@ -1,8 +1,7 @@
 name: 美股盘中扫描
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -56,9 +55,6 @@ jobs:
           TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
           EMAIL_ACCOUNT: ${{ secrets.EMAIL_ACCOUNT }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: deepseek-flash
           GPT_MODEL: deepseek-flash
           ENABLE_TARGET_FILE: "1"
           ENABLE_SCAN_BUY_DECISION: ${{ vars.ENABLE_SCAN_BUY_DECISION }}
@@ -196,7 +192,6 @@ jobs:
 
   # 新闻抓取：scan job 成功后才跑（每天 1 次，与当日 scan 结果同步）。
   # needs: scan —— scan 失败时本 job 被自动跳过，不会抓到"昨日持仓"的新闻。
-  # secrets: inherit —— 透传 FINNHUB_API_KEY / CLAWSOCKET_API_KEY / CLAWSOCKET_BASE_URL。
   news:
     needs: scan
     uses: ./.github/workflows/news-fetch.yml

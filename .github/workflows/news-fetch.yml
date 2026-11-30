@@ -1,8 +1,7 @@
 name: news-fetch
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -47,9 +46,6 @@ jobs:
       - name: 抓取 Finnhub 新闻
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: deepseek-flash
         run: python dashboard/fetch_news.py
 
       - name: 提交新闻数据

@@ -35,7 +35,7 @@ import urllib.request
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from clawsocket_compat import ClawSocketClient, set_context, write_model_usage
+from ai_provider import DeepSeekClient, set_context, write_model_usage
 import pandas as pd
 import pandas_ta as ta
 import requests
@@ -154,7 +154,7 @@ LIQUIDITY_PARAMS = STRATEGY_PARAMS["liquidity"]
 EXIT_PARAMS = STRATEGY_PARAMS["exit"]
 LIMIT_PARAMS = STRATEGY_PARAMS["limits"]
 
-_missing_env = [k for k in ("CLAWSOCKET_API_KEY", "CLAWSOCKET_BASE_URL") if not os.environ.get(k)]
+_missing_env = [k for k in ("DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL") if not os.environ.get(k)]
 if _missing_env:
     print(f"致命错误：未检测到环境变量 {', '.join(_missing_env)}！")
     sys.exit(1)
@@ -229,22 +229,22 @@ print(f"启动：宏观驱动美股扫描引擎 | 请求引擎: {TARGET_MODEL} |
 
 def _ai_preflight():
     try:
-        probe=ClawSocketClient()
+        probe=DeepSeekClient()
         info=probe.preflight(TARGET_MODEL)
         if info.get("exact_available"):
-            print(f"✅ [ClawSocket] {TARGET_MODEL} 已在 /v1/models 中确认")
+            print(f"✅ [DeepSeek] {TARGET_MODEL} 已在 /v1/models 中确认")
         elif probe.last_model_fallback:
-            print(f"⚠️ [ClawSocket] {TARGET_MODEL} 不可用，将使用 {probe.last_model_used}")
+            print(f"⚠️ [DeepSeek] {TARGET_MODEL} 不可用，将使用 {probe.last_model_used}")
         else:
-            print(f"⚠️ [ClawSocket] {TARGET_MODEL} 尚未被 /v1/models 确认；首次请求仍会尝试")
+            print(f"⚠️ [DeepSeek] {TARGET_MODEL} 尚未被 /v1/models 确认；首次请求仍会尝试")
 
         live = probe.live_probe(TARGET_MODEL)
         if live.get("ok"):
-            print(f"🎯 [ClawSocket] 启动实测路由锁定：{live['model']} / {live['protocol']}")
+            print(f"🎯 [DeepSeek] 启动实测路由锁定：{live['model']} / {live['protocol']}")
         else:
-            print("⚠️ [ClawSocket] 启动实测未找到可用路由；业务阶段仍按完整降级链尝试")
+            print("⚠️ [DeepSeek] 启动实测未找到可用路由；业务阶段仍按完整降级链尝试")
     except Exception as e:
-        print(f"⚠️ [ClawSocket预检] 跳过：{type(e).__name__}: {e}")
+        print(f"⚠️ [DeepSeek预检] 跳过：{type(e).__name__}: {e}")
 
 _ai_preflight()
 
@@ -2702,7 +2702,7 @@ def load_conditional_evolved_rules():
 
 
 def load_evolved_rules():
-    return load_conditional_evolved_rules()
+    return ""  # Evolve disabled
 
 # ==================== 11. 昨日止损联动警告 ====================
 def _stop_statuses():
@@ -2927,7 +2927,7 @@ def pre_scan_portfolio_review(macro_news_text, macro_market_text):
         news = get_stock_news(t, 4)
         position_lines.append(f"- {r.get('Name',t)}({t}) | 买入${r.get('Price','N/A')} | 现价${prices.get(t,0)} | 新闻: {' | '.join(news) if news else '无'}")
 
-    client = ClawSocketClient(api_key=os.environ["CLAWSOCKET_API_KEY"], base_url=os.environ["CLAWSOCKET_BASE_URL"])
+    client = DeepSeekClient(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=os.environ["DEEPSEEK_BASE_URL"])
     prompt = f"""
 你是美股宏观风控总监。判断当前活跃持仓是否存在真正的突发利空/逻辑证伪。
 不要因为过去止损、过去低胜率就建议未来永久退出；只处理当前真实事件风险。
@@ -2992,7 +2992,7 @@ def build_programmatic_fallback_report(pool_data, error_text):
 <p><span class="highlight-label bg-orange">⚠️ 动态风控:</span>AI分析暂不可用；程序硬门槛已通过。不得仅凭此兜底报告扩大仓位。</p>
 </div>'''
 
-    parts = [f'<div class="header-card"><h2>⚠️ AI服务暂时不可用，以下为程序化安全兜底</h2><p>ClawSocket错误：{html.escape(str(error_text)[:500])}</p><p>本邮件仍展示程序计算的 Quant、技术确认、RSI 与乖离率，不伪造 AI 观点。</p></div>', '<h2>👑 核心精选 Top 1-5</h2>']
+    parts = [f'<div class="header-card"><h2>⚠️ AI服务暂时不可用，以下为程序化安全兜底</h2><p>DeepSeek错误：{html.escape(str(error_text)[:500])}</p><p>本邮件仍展示程序计算的 Quant、技术确认、RSI 与乖离率，不伪造 AI 观点。</p></div>', '<h2>👑 核心精选 Top 1-5</h2>']
     if core:
         parts.extend(card(i, x) for i,x in enumerate(core,1))
     else:
@@ -3006,7 +3006,7 @@ def build_programmatic_fallback_report(pool_data, error_text):
 def generate_ai_report(pool_data, combined_news, macro_market, dropped_info=None, embargo_text="", sector_tech_data=None, event_regime_text="", event_regime=None, market_signal_text="", key_people_text="", economic_text=""):
     print("🧠 [AI] 生成美股宏观穿透报告...")
     review_risk_text, _, review_near = get_review_risk_linkage_warning()
-    client = ClawSocketClient(api_key=os.environ["CLAWSOCKET_API_KEY"], base_url=os.environ["CLAWSOCKET_BASE_URL"])
+    client = DeepSeekClient(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=os.environ["DEEPSEEK_BASE_URL"])
     pool_lines = []
     for x in pool_data:
         # 防御性兜底：下方 8 个字段为硬索引（缺失即 KeyError）。build_ai_input 已保证存在，
@@ -3183,7 +3183,7 @@ AI评分 = AI 对该标的当前交易价值/风险/催化/技术状态的独立
 """
     try:
         # Claude Fable 作为运行时备用时，限制输出上限，避免长报告触发网关 524。
-        live_model = os.environ.get("CLAWSOCKET_LIVE_MODEL", "")
+        live_model = os.environ.get("LIVE_MODEL", "")
         report_max_tokens = 8000 if live_model.lower().startswith(("claude-", "anthropic/")) else 30000
         out = _model_stream_text(client, model=TARGET_MODEL, max_tokens=report_max_tokens, messages=[{"role":"user","content":prompt}]).replace("```html","").replace("```","").strip()
         idx = out.find("<div")
@@ -3569,7 +3569,7 @@ def enrich_verified_items_with_ai_details(items, event_regime_text="", macro_mar
 {{"items":[{{"ticker":"AAPL","industry_logic":"...","news_cn":"...","premarket_conclusion":"...","catalysts":"...","risks":"...","invalidation":"..."}},{{"ticker":"XYZ","industry_logic":"...","catalysts":"...","risks":"..."}}]}}
 """
     try:
-        client=ClawSocketClient(api_key=os.environ.get("CLAWSOCKET_API_KEY"), base_url=os.environ.get("CLAWSOCKET_BASE_URL"))
+        client=DeepSeekClient(api_key=os.environ.get("DEEPSEEK_API_KEY"), base_url=os.environ.get("DEEPSEEK_BASE_URL"))
         txt=_model_stream_text(client, model=TARGET_MODEL, max_tokens=10000, messages=[{"role":"user","content":prompt}])
         obj=_extract_json_object(txt)
         if not isinstance(obj, dict):
@@ -4250,7 +4250,7 @@ if __name__ == "__main__":
     event_regime_text = format_event_regime_gate(event_regime)
     print(event_regime_text)
 
-    client = ClawSocketClient(api_key=os.environ["CLAWSOCKET_API_KEY"], base_url=os.environ["CLAWSOCKET_BASE_URL"])
+    client = DeepSeekClient(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=os.environ["DEEPSEEK_BASE_URL"])
 
     # >>> Feature: 美股宏观板块（默认关闭；ENABLE_MACRO_PANEL=1 才落盘，失败不阻断 scan）>>>
     if macro_panel_enabled():

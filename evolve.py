@@ -13,7 +13,7 @@ import os
 import json
 import tempfile
 import sys
-from clawsocket_compat import ClawSocketClient, set_context, write_model_usage
+from ai_provider import DeepSeekClient, set_context, write_model_usage
 import datetime
 import math
 
@@ -400,9 +400,9 @@ def calculate_metrics(df: pd.DataFrame) -> dict | None:
 def claude_red_team_audit(metrics: dict, proposed_result: dict):
     """同模型独立提示复核；不直接修改策略参数，不降低审批门槛。"""
     try:
-        client = ClawSocketClient(
-            api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-            base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+        client = DeepSeekClient(
+            api_key=os.environ.get("DEEPSEEK_API_KEY"),
+            base_url=os.environ.get("DEEPSEEK_BASE_URL"),
         )
         prompt = f"""你是独立的美股量化策略复核员（同模型独立提示复核）。
 不要提出新的选股结论，只审查另一个模型提出的规则是否存在过拟合、样本不足、数据泄漏、因果倒置或不可执行问题。
@@ -435,9 +435,9 @@ GPT提出的结果：
 
 def evolve_strategy(metrics: dict):
     print(f"🧬 启动策略进化引擎（{EVOLVE_MODEL}）...")
-    client = ClawSocketClient(
-        api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-        base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+    client = DeepSeekClient(
+        api_key=os.environ.get("DEEPSEEK_API_KEY"),
+        base_url=os.environ.get("DEEPSEEK_BASE_URL"),
     )
 
 

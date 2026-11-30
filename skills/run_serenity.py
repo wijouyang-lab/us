@@ -551,12 +551,12 @@ def sanitize_priorities(priorities: list[dict]) -> list[dict]:
 # AI 调用 + 解析
 # --------------------------------------------------------------------------- #
 def _default_ask(prompt: str, model: str, max_tokens: int) -> str:
-    """默认 AI 调用：走 ClawSocket（与 scan.py 同一客户端）。纯 prompt，无 tool use。"""
-    from clawsocket_compat import ClawSocketClient  # 延迟导入：flag 关时零依赖副作用
+    """默认 AI 调用：走 DeepSeek（与 scan.py 同一客户端）。纯 prompt，无 tool use。"""
+    from ai_provider import DeepSeekClient  # 延迟导入：flag 关时零依赖副作用
 
-    client = ClawSocketClient(
-        api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-        base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+    client = DeepSeekClient(
+        api_key=os.environ.get("DEEPSEEK_API_KEY"),
+        base_url=os.environ.get("DEEPSEEK_BASE_URL"),
     )
     resp = client.messages.create(
         model=model,
@@ -623,8 +623,8 @@ def ask_with_tools(
         def client_factory():                                  # noqa: ANN001
             import anthropic
             return anthropic.Anthropic(
-                api_key=os.environ.get("CLAWSOCKET_API_KEY"),
-                base_url=os.environ.get("CLAWSOCKET_BASE_URL"),
+                api_key=os.environ.get("DEEPSEEK_API_KEY"),
+                base_url=os.environ.get("DEEPSEEK_BASE_URL"),
             )
 
     # 延迟导入：serenity_tools 在 skills/ 下（脚本方式运行时同目录已在 sys.path；

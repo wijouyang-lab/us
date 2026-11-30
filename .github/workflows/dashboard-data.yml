@@ -1,8 +1,7 @@
 name: Dashboard Data Refresh
 env:
+  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   GPT_MODEL: deepseek-flash
-  CLAWSOCKET_LIVE_MODEL: deepseek-flash
-  CLAWSOCKET_AUTO_FALLBACK: "0"
   CLAUDE_AUDIT_MODEL: deepseek-flash
   NEWS_TRANSLATE_MODEL: deepseek-flash
   MACRO_CPI_AI_MODEL: deepseek-flash
@@ -135,8 +134,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Fetch macro indicators (11 items)
@@ -164,8 +161,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Translate news headlines (cache + AI)
@@ -174,8 +169,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         env:
-          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
-          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
 
       - name: Verify serenity research priorities (online)
