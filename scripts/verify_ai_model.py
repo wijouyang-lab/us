@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Safe real-model verification: one Core + one Observation, temp cache only, no push."""
-import csv, json, os, re, tempfile, hashlib
+import csv, json, os, re, tempfile, hashlib, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from clawsocket_compat import ClawSocketClient
 
 model = os.environ.get("GPT_MODEL") or "deepseek-flash"
