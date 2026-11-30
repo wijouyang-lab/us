@@ -122,7 +122,7 @@ def main(argv=None) -> int:
                       {"role": "user", "content": build_prompt(rows)}],
             max_tokens=3000,
             reasoning_effort="low",
-            model=os.environ.get("MACRO_CPI_AI_MODEL") or None,
+            model=os.environ.get("MACRO_CPI_AI_MODEL") or "deepseek-flash",
         )
         obj = extract_json_object(text)
         if not isinstance(obj, dict):
@@ -135,7 +135,7 @@ def main(argv=None) -> int:
             v = obj.get(r["key"]) if isinstance(obj, dict) else None
             if isinstance(v, str) and v.strip():
                 result["analyses"][r["key"]] = v.strip()[:400]
-        result["model"] = os.environ.get("MACRO_CPI_AI_MODEL") or "default"
+        result["model"] = os.environ.get("MACRO_CPI_AI_MODEL") or "deepseek-flash"
         result["analysis"] = result["analyses"].get("cpi_yoy")
     except Exception as exc:
         print(f"[WARN] 经济数据 AI 失败：{exc}", file=sys.stderr)

@@ -136,7 +136,7 @@ def _run(scripted, recorder, **kw):
     `_LAST_VERIFIED_FACTS`：段 2B 把返回值扩成 5 元组后，既有断言无需逐个改。"""
     global _LAST_VERIFIED_FACTS
     client = _FakeClient(scripted)
-    kw.setdefault("model", "claude-fable-5-1")
+    kw.setdefault("model", "deepseek-flash")
     kw.setdefault("max_tokens", 100)
     res = r.ask_with_tools("PROMPT", client_factory=lambda: client, **kw)
     _LAST_VERIFIED_FACTS = list(res[4]) if len(res) > 4 else []

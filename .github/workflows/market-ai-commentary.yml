@@ -1,4 +1,15 @@
 name: 市场情绪 AI 解读
+env:
+  GPT_MODEL: deepseek-flash
+  CLAWSOCKET_LIVE_MODEL: deepseek-flash
+  CLAWSOCKET_AUTO_FALLBACK: "0"
+  CLAUDE_AUDIT_MODEL: deepseek-flash
+  NEWS_TRANSLATE_MODEL: deepseek-flash
+  MACRO_CPI_AI_MODEL: deepseek-flash
+  MARKET_AI_MODEL: deepseek-flash
+  OVERSOLD_AI_MODEL: deepseek-flash
+  SERENITY_MODEL: deepseek-flash
+
 
 # 每天美股收盘后，用 AI 把 CNN 恐惧贪婪 + CME FedWatch 数据写成中文解读，
 # 落盘 dashboard/data/market_ai_commentary.json，供 Dashboard「市场情绪指标」卡片展示。
@@ -50,7 +61,7 @@ jobs:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
-          MARKET_AI_MODEL: ${{ vars.MARKET_AI_MODEL }}
+          MARKET_AI_MODEL: deepseek-flash
         run: python dashboard/market_ai_commentary.py
 
       - name: Commit and push if changed

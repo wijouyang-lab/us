@@ -1,4 +1,15 @@
 name: AI Model Verify (safe)
+env:
+  GPT_MODEL: deepseek-flash
+  CLAWSOCKET_LIVE_MODEL: deepseek-flash
+  CLAWSOCKET_AUTO_FALLBACK: "0"
+  CLAUDE_AUDIT_MODEL: deepseek-flash
+  NEWS_TRANSLATE_MODEL: deepseek-flash
+  MACRO_CPI_AI_MODEL: deepseek-flash
+  MARKET_AI_MODEL: deepseek-flash
+  OVERSOLD_AI_MODEL: deepseek-flash
+  SERENITY_MODEL: deepseek-flash
+
 on:
   workflow_dispatch:
   push:

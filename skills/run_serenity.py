@@ -51,7 +51,7 @@ SCHEMA_VERSION = "skill_serenity.v2"
 MODE = "offline_screening"
 SKILL_SOURCE = "serenity-skill by muxuuu (MIT)"
 FLAG_ENV = "ENABLE_SKILL_SERENITY"
-DEFAULT_MODEL = "claude-fable-5-1"
+DEFAULT_MODEL = "deepseek-flash"
 TOP_N = 10
 DEFAULT_PRESCREEN = 15          # 段 2B：粗筛后进入 AI/工具循环的候选数（0 = 不粗筛）
 ENV_ONLINE = "SERENITY_ONLINE"  # 段 2B：置 "1" 才启用联网 tool loop

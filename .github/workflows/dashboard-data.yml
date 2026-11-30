@@ -1,4 +1,15 @@
 name: Dashboard Data Refresh
+env:
+  GPT_MODEL: deepseek-flash
+  CLAWSOCKET_LIVE_MODEL: deepseek-flash
+  CLAWSOCKET_AUTO_FALLBACK: "0"
+  CLAUDE_AUDIT_MODEL: deepseek-flash
+  NEWS_TRANSLATE_MODEL: deepseek-flash
+  MACRO_CPI_AI_MODEL: deepseek-flash
+  MARKET_AI_MODEL: deepseek-flash
+  OVERSOLD_AI_MODEL: deepseek-flash
+  SERENITY_MODEL: deepseek-flash
+
 
 # Dashboard 数据刷新 + 组合价格快照 + 盘中模拟止损检查。
 # 该 workflow 必须只在 main 分支上运行：其 push 步骤会将生成的数据推回 main。

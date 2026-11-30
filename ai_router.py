@@ -18,8 +18,8 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, Optional
 from urllib.parse import urlsplit, urlunsplit
 
-GPT_MODEL = os.getenv("GPT_MODEL", "claude-fable-5-1")
-CLAUDE_AUDIT_MODEL = os.getenv("CLAUDE_AUDIT_MODEL", "claude-fable-5-1")
+GPT_MODEL = os.getenv("GPT_MODEL", "deepseek-flash")
+CLAUDE_AUDIT_MODEL = os.getenv("CLAUDE_AUDIT_MODEL", "deepseek-flash")
 
 
 def _first_env(*names: str) -> Optional[str]:

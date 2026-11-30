@@ -1,4 +1,15 @@
 name: news-fetch
+env:
+  GPT_MODEL: deepseek-flash
+  CLAWSOCKET_LIVE_MODEL: deepseek-flash
+  CLAWSOCKET_AUTO_FALLBACK: "0"
+  CLAUDE_AUDIT_MODEL: deepseek-flash
+  NEWS_TRANSLATE_MODEL: deepseek-flash
+  MACRO_CPI_AI_MODEL: deepseek-flash
+  MARKET_AI_MODEL: deepseek-flash
+  OVERSOLD_AI_MODEL: deepseek-flash
+  SERENITY_MODEL: deepseek-flash
+
 
 on:
   workflow_call:        # 由 scan.yml 的 news job 在 scan 成功后调用（每天 1 次）
@@ -38,7 +49,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: claude-fable-5-1
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
         run: python dashboard/fetch_news.py
 
       - name: 提交新闻数据

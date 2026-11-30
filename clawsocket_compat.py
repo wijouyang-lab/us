@@ -152,8 +152,8 @@ class ClawSocketClient:
 
     def _fallback_candidates(self, requested: str) -> List[str]:
         env_key = "CLAUDE_FALLBACK_MODEL" if requested.lower().startswith("claude") else "GPT_FALLBACK_MODEL"
-        configured = self._clean_model_id(os.environ.get(env_key, ""))
-        defaults = ["claude-fable-5-1", "claude-opus-5-5"] if requested.lower().startswith("claude") else ["gpt-6-astra", "gpt-5.4", "gpt-5.3-codex", "gpt-5.2"]
+        configured = ""
+        defaults = ["deepseek-flash"]
         return list(dict.fromkeys(([configured] if configured else []) + defaults))
 
     # --- 运行时路由失败判定 / 备用模型 ---
@@ -183,9 +183,9 @@ class ClawSocketClient:
     def _runtime_fallback_candidates(self, requested: str) -> List[str]:
         """真实 POST 阶段路由失败时的运行时备用模型（按序尝试）。
 
-        链路：claude-fable-5-1 → gpt-6-astra（最后一道兜底）。
-        设计意图：主模型（如 claude-opus-5-5）在网关 POST 阶段被拒时，
-        先退到 Fable；若 Fable 也失败，再退回久经生产验证的 gpt-6-astra，
+        链路：deepseek-flash → deepseek-flash（最后一道兜底）。
+        设计意图：主模型（如 deepseek-flash）在网关 POST 阶段被拒时，
+        先退到 Fable；若 Fable 也失败，再退回久经生产验证的 deepseek-flash，
         避免「两级都失败 = 整批输出为空」。
 
         协议自动切换：_request() 里对每个 fallback 单独调用 _protocol_plan(fallback)，
@@ -195,11 +195,8 @@ class ClawSocketClient:
         可用 CLAUDE_RUNTIME_FALLBACK_MODEL 覆盖（兼容 CLAUDE_FALLBACK_MODEL），
         配置的模型排在 defaults 之前。不返回 requested 自身，避免自兜底。
         """
-        configured = self._clean_model_id(
-            os.environ.get("CLAUDE_RUNTIME_FALLBACK_MODEL", "")
-            or os.environ.get("CLAUDE_FALLBACK_MODEL", "")
-        )
-        defaults = ["claude-fable-5-1", "gpt-6-astra"]
+        configured = self._clean_model_id("")
+        defaults = ["deepseek-flash"]
         requested_clean = self._clean_model_id(requested)
         out = []
         for m in ([configured] if configured else []) + defaults:
@@ -215,7 +212,7 @@ class ClawSocketClient:
         lower_map = {m.lower(): m for m in available}
         if requested in available: return requested
         if requested.lower() in lower_map: return lower_map[requested.lower()]
-        auto = str(os.environ.get("CLAWSOCKET_AUTO_FALLBACK", "1")).lower().strip()
+        auto = str(os.environ.get("CLAWSOCKET_AUTO_FALLBACK", "0")).lower().strip()
         if auto not in {"1", "true", "yes", "on"}: return requested
         for candidate in self._fallback_candidates(requested):
             match = candidate if candidate in available else lower_map.get(candidate.lower())

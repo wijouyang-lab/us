@@ -190,7 +190,7 @@ def analyze_one(c: dict, market_news, ticker_news=None) -> dict | None:
             ],
             max_tokens=2500,
             reasoning_effort="low",
-            model=os.environ.get(AI_MODEL_ENV) or None,
+            model=os.environ.get(AI_MODEL_ENV) or "deepseek-flash",
         )
         obj = extract_json_object(text)
         if not isinstance(obj, dict):
@@ -334,7 +334,7 @@ def main(argv=None) -> int:
     ai_ok = 0
     model = None
     if not args.offline:
-        model = os.environ.get(AI_MODEL_ENV) or None
+        model = os.environ.get(AI_MODEL_ENV) or "deepseek-flash"
         for c in final:
             ai = analyze_one(c, market_news, ticker_news)
             if ai:

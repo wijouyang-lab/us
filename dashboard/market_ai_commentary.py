@@ -187,7 +187,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="生成市场情绪 AI 解读（只读指标数据）")
     ap.add_argument("--indicators", default=str(DEFAULT_INDICATORS))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
-    ap.add_argument("--model", default=os.environ.get("MARKET_AI_MODEL") or None,
+    ap.add_argument("--model", default=os.environ.get("MARKET_AI_MODEL") or "deepseek-flash",
                     help="模型名（默认 MARKET_AI_MODEL / ai_router.GPT_MODEL）")
     ap.add_argument("--max-tokens", type=int, default=1200)
     ap.add_argument("--dry-run", action="store_true")

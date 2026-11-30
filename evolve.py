@@ -17,8 +17,8 @@ from clawsocket_compat import ClawSocketClient, set_context, write_model_usage
 import datetime
 import math
 
-EVOLVE_MODEL   = os.environ.get("GPT_MODEL") or "claude-fable-5-1"
-CLAUDE_AUDIT_MODEL = os.environ.get("CLAUDE_AUDIT_MODEL") or "claude-fable-5-1"
+EVOLVE_MODEL   = os.environ.get("GPT_MODEL") or "deepseek-flash"
+CLAUDE_AUDIT_MODEL = os.environ.get("CLAUDE_AUDIT_MODEL") or "deepseek-flash"
 HISTORY_FILE   = "trade_history.csv"
 EVOLVE_LOG     = "strategy_evolution.json"
 EVOLVED_RULES  = "evolved_rules.json"
@@ -398,7 +398,7 @@ def calculate_metrics(df: pd.DataFrame) -> dict | None:
 # 2. AI 分析 + 生成规则补丁（已包股票数据）
 # ============================================================
 def claude_red_team_audit(metrics: dict, proposed_result: dict):
-    """Claude 只做独立红队审查；不直接修改策略参数。"""
+    """同模型独立提示复核；不直接修改策略参数，不降低审批门槛。"""
     try:
         client = ClawSocketClient(
             api_key=os.environ.get("CLAWSOCKET_API_KEY"),
@@ -425,11 +425,11 @@ GPT提出的结果：
         text = next((b.text for b in getattr(response,"content",[]) if getattr(b,"text",None)), "").strip()
         start, end = text.find("{"), text.rfind("}")+1
         if start < 0 or end <= start:
-            return {"approve": False, "risk_level": "high", "reasons": ["Claude未返回有效JSON"]}
+            return {"approve": False, "risk_level": "high", "reasons": ["同模型复核未返回有效JSON"]}
         obj=json.loads(text[start:end])
-        return obj if isinstance(obj,dict) else {"approve":False,"risk_level":"high","reasons":["Claude返回格式异常"]}
+        return obj if isinstance(obj,dict) else {"approve":False,"risk_level":"high","reasons":["同模型复核返回格式异常"]}
     except Exception as e:
-        print(f"⚠️ Claude红队审计失败：{type(e).__name__}: {e}")
+        print(f"⚠️ 同模型独立复核失败：{type(e).__name__}: {e}")
         return {"approve": False, "risk_level": "high", "reasons": [f"审计调用失败：{type(e).__name__}: {e}"]}
 
 
@@ -538,7 +538,7 @@ def evolve_strategy(metrics: dict):
 
         audit = claude_red_team_audit(metrics, result)
         result["claude_red_team_audit"] = audit
-        print(f"🛡️ Claude红队：approve={audit.get('approve')} risk={audit.get('risk_level')}")
+        print(f"🛡️ 同模型独立复核：approve={audit.get('approve')} risk={audit.get('risk_level')}")
 
         # 代码级参数：白名单 + OOS 门槛验证 + Claude 红队批准，避免 AI 随意改阈值。
         strategy_params = get_strategy_params()

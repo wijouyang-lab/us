@@ -73,7 +73,7 @@ def translate_batch(titles):
                       {"role": "user", "content": json.dumps(titles, ensure_ascii=False)}],
             max_tokens=6000,
             reasoning_effort="low",
-            model=os.environ.get("NEWS_TRANSLATE_MODEL") or None,
+            model=os.environ.get("NEWS_TRANSLATE_MODEL") or "deepseek-flash",
         )
         m = re.search(r"\[.*\]", text or "", re.S)
         arr = json.loads(m.group(0)) if m else []
