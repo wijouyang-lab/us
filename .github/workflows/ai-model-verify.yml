@@ -1,0 +1,19 @@
+name: AI Model Verify (safe)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GPT_MODEL: deepseek-flash
+      CLAWSOCKET_LIVE_MODEL: deepseek-flash
+      CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
+      CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python scripts/verify_ai_model.py

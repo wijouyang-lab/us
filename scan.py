@@ -3193,6 +3193,10 @@ AI评分 = AI 对该标的当前交易价值/风险/催化/技术状态的独立
         return out
     except Exception as e:
         print(f"🚨 AI 报告失败：{type(e).__name__}: {e}")
+        try:
+            write_ai_status("AI_FAILED", success=0, missing=len(pool_data), requested=len(pool_data), error=f"{type(e).__name__}: {e}")
+        except Exception:
+            pass
         return "<!-- AI_UNAVAILABLE -->" + build_programmatic_fallback_report(pool_data, f"{type(e).__name__}: {e}")
 
 # ==================== 14. Match / 写账 ====================
@@ -3609,6 +3613,10 @@ def enrich_verified_items_with_ai_details(items, event_regime_text="", macro_mar
         ok_obs = sum(all(bool(item.get(f"AI_{key}")) for key in obs_required)
                      for item in items if item.get("Tag") in {"Observation", "Candidate"})
         ok = ok_core + ok_obs
+        try:
+            write_ai_status("AI_FAILED" if ok == 0 else ("AI_CURRENT" if ok == len(items) else "AI_PARTIAL"), success=ok, missing=len(items)-ok, requested=len(items), generated_at=datetime.date.today().isoformat(), scan_date=datetime.date.today().isoformat())
+        except Exception:
+            pass
         print(f"✅ [AI最终解释层] {ok}/{len(items)} 只完成中文解释（Core {ok_core} 六段 / Observation+Candidate {ok_obs} 极简）")
     except Exception as e:
         print(f"⚠️ [AI最终解释层] 生成失败，邮件使用确定性字段兜底：{type(e).__name__}: {e}")
@@ -3894,6 +3902,22 @@ AI_TEXT_CACHE_COLS = [
     "AI_industry_logic", "AI_news_cn", "AI_premarket_conclusion",
     "AI_catalysts", "AI_risks", "AI_invalidation",
 ]
+
+AI_STATUS_FILE = "ai_run_manifest.json"
+
+def write_ai_status(status, success=0, missing=0, error="", generated_at=None, scan_date=None, requested=None, model=None):
+    import json as _json
+    from datetime import datetime as _dt, timezone as _tz
+    doc = {"status": status, "last_scan_date": scan_date or _dt.now(_tz.utc).date().isoformat(),
+           "last_scan_at": _dt.now(_tz.utc).isoformat(), "ai_generated_at": generated_at,
+           "requested": int(requested if requested is not None else success + missing),
+           "success": int(success), "missing": int(missing), "last_error": error or "",
+           "model": model or TARGET_MODEL}
+    try:
+        _json.dump(doc, open(AI_STATUS_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    except Exception as exc:
+        print("AI status write failed: %s: %s" % (type(exc).__name__, exc))
+
 
 
 def upsert_ai_text_cache(items, path=AI_TEXT_CACHE_FILE):

@@ -4124,6 +4124,8 @@ def main(argv=None):
             "ai_error": ai_error,
             "ai_success": ai_success,
             "ai_missing": ai_missing,
+            "ai_requested": (_ai_doc.get("requested") if "_ai_doc" in locals() else None),
+            "ai_model": (_ai_doc.get("model") if "_ai_doc" in locals() else None),
             "ai_cache_latest": ai_cache_latest,
             "ai_stocks_filled": ai_filled,
             "ai_fields_present": ai_cols_present,
