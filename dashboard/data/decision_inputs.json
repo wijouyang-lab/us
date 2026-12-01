@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T14:03:44Z",
-  "asof": "2026-12-01T14:03:36Z",
+  "generated_at": "2026-12-01T14:07:50Z",
+  "asof": "2026-12-01T14:07:28Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -62,7 +62,7 @@
       "key": "fg_score",
       "label": "恐惧贪婪",
       "group": "情绪",
-      "value": 30.46,
+      "value": 30.17,
       "unit": "",
       "status": "ok",
       "source": "market_indicators"
@@ -80,7 +80,16 @@
       "key": "oversold_count",
       "label": "超跌候选数",
       "group": "超跌",
-      "value": 0,
+      "value": 1,
+      "unit": "",
+      "status": "ok",
+      "source": "oversold"
+    },
+    {
+      "key": "oversold_rsi",
+      "label": "平均RSI",
+      "group": "超跌",
+      "value": 29.7,
       "unit": "",
       "status": "ok",
       "source": "oversold"
@@ -107,7 +116,7 @@
       "key": "news_bull",
       "label": "新闻利好",
       "group": "新闻",
-      "value": 10,
+      "value": 13,
       "unit": "/100",
       "status": "ok",
       "source": "news_data"
@@ -116,7 +125,7 @@
       "key": "news_bear",
       "label": "新闻利空",
       "group": "新闻",
-      "value": 6,
+      "value": 11,
       "unit": "/100",
       "status": "ok",
       "source": "news_data"
