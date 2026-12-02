@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:01:21Z",
+  "generated_at": "2026-12-02T14:09:58Z",
   "stocks": [
     {
       "ticker": "AES",
@@ -78,7 +78,7 @@
         "bars_used": 180,
         "last_bar_date": "2026-12-01",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-02T14:01:10Z",
+        "computed_at": "2026-12-02T14:09:41Z",
         "status": "ok"
       },
       "ohlcv_status": "ok",
@@ -102,7 +102,7 @@
         "change_1d": 0.2196,
         "change_5d": 2.7019,
         "change_20d": -2.0173,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -120,7 +120,7 @@
         "change_1d": 0.8097,
         "change_5d": 2.308,
         "change_20d": -1.8193,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -138,7 +138,7 @@
         "change_1d": 1.3107,
         "change_5d": 2.9494,
         "change_20d": -1.4475,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -152,16 +152,16 @@
         "name": "VIX",
         "group": "volatility",
         "unit": "index point",
-        "price": 19.1,
-        "change_1d": -0.8307,
-        "change_5d": -27.5417,
-        "change_20d": -8.3053,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 19.11,
+        "change_1d": -0.7788,
+        "change_5d": -27.5038,
+        "change_20d": -8.2573,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219160,
+        "quote_ts": 1796219640,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -170,16 +170,16 @@
         "name": "US10Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 5.066,
-        "change_1d": 0.2374,
-        "change_5d": 3.0093,
-        "change_20d": 3.5145,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 5.07,
+        "change_1d": 0.3166,
+        "change_5d": 3.0907,
+        "change_20d": 3.5962,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219160,
+        "quote_ts": 1796219640,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -192,7 +192,7 @@
         "change_1d": 0.0,
         "change_5d": null,
         "change_20d": null,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -206,16 +206,16 @@
         "name": "US5Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 4.914,
-        "change_1d": 0.5525,
-        "change_5d": 3.934,
-        "change_20d": 4.7091,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 4.918,
+        "change_1d": 0.6343,
+        "change_5d": 4.0186,
+        "change_20d": 4.7944,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219160,
+        "quote_ts": 1796219640,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -224,16 +224,16 @@
         "name": "US30Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 5.413,
-        "change_1d": -0.0369,
-        "change_5d": 2.2478,
-        "change_20d": 2.733,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 5.416,
+        "change_1d": 0.0185,
+        "change_5d": 2.3045,
+        "change_20d": 2.7899,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219160,
+        "quote_ts": 1796219640,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -242,16 +242,16 @@
         "name": "DXY",
         "group": "fx",
         "unit": "index point",
-        "price": 104.788,
-        "change_1d": 0.0649,
-        "change_5d": 0.4486,
-        "change_20d": 2.9857,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 104.85,
+        "change_1d": 0.1241,
+        "change_5d": 0.5081,
+        "change_20d": 3.0467,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -260,16 +260,16 @@
         "name": "Gold",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 3690.8999,
-        "change_1d": 1.7421,
-        "change_5d": 1.0818,
-        "change_20d": -7.0209,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 3684.8,
+        "change_1d": 1.574,
+        "change_5d": 0.9147,
+        "change_20d": -7.1745,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -278,16 +278,16 @@
         "name": "Silver",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 44.8,
-        "change_1d": 4.6778,
-        "change_5d": 3.8311,
-        "change_20d": -11.6719,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 44.675,
+        "change_1d": 4.3857,
+        "change_5d": 3.5414,
+        "change_20d": -11.9184,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -296,16 +296,16 @@
         "name": "Copper",
         "group": "commodity",
         "unit": "usd/lb",
-        "price": 5.6675,
-        "change_1d": 2.9706,
-        "change_5d": 0.7197,
-        "change_20d": -13.3873,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 5.669,
+        "change_1d": 2.9978,
+        "change_5d": 0.7464,
+        "change_20d": -13.3644,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -314,16 +314,16 @@
         "name": "WTI",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 87.18,
-        "change_1d": 0.8911,
-        "change_5d": 8.7439,
-        "change_20d": -9.6206,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 87.13,
+        "change_1d": 0.8332,
+        "change_5d": 8.6816,
+        "change_20d": -9.6724,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -332,16 +332,16 @@
         "name": "Brent",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 92.9,
-        "change_1d": -1.9939,
-        "change_5d": 3.9499,
-        "change_20d": -11.3296,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 92.79,
+        "change_1d": -2.1099,
+        "change_5d": 3.8268,
+        "change_20d": -11.4346,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -350,16 +350,16 @@
         "name": "Natural Gas",
         "group": "energy",
         "unit": "usd/mmbtu",
-        "price": 3.502,
-        "change_1d": 0.4878,
-        "change_5d": 9.9874,
-        "change_20d": 22.619,
-        "updated_at": "2026-12-02T14:01:10Z",
+        "price": 3.496,
+        "change_1d": 0.3156,
+        "change_5d": 9.799,
+        "change_20d": 22.409,
+        "updated_at": "2026-12-02T14:09:41Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796219460,
+        "quote_ts": 1796219940,
         "last_bar_date": "2026-12-01"
       }
     ],
@@ -372,12 +372,12 @@
       "yfinance"
     ],
     "refresh_policy": "indices_frozen_outside_session; rates_cnbc_24h; commodities_forex_24h（禁止复用旧 JSON 宏观缓存）",
-    "updated_at": "2026-12-02T14:01:20Z"
+    "updated_at": "2026-12-02T14:09:55Z"
   },
   "options": [],
   "review": {
     "window_days": 30,
-    "as_of_us": "2026-12-02 09:01:21",
+    "as_of_us": "2026-12-02 09:09:57",
     "window_start": "2026-11-02",
     "core_closed_count": 0,
     "core_open_count": 0,
@@ -2584,8 +2584,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 248.21,
-        "cur_price": 229.5,
-        "pnl_pct": -7.54,
+        "cur_price": 228.0666,
+        "pnl_pct": -8.12,
         "days_held": 71,
         "stop_loss": null,
         "score": "64.2",
@@ -3067,8 +3067,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 412.0,
-        "cur_price": 355.27,
-        "pnl_pct": -13.77,
+        "cur_price": 355.21,
+        "pnl_pct": -13.78,
         "days_held": 75,
         "stop_loss": null,
         "score": "74.7",
@@ -7000,8 +7000,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 418.88,
-        "cur_price": 173.66,
-        "pnl_pct": -58.54,
+        "cur_price": 173.34,
+        "pnl_pct": -58.62,
         "days_held": 96,
         "stop_loss": null,
         "score": "N/A",
@@ -8219,8 +8219,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 51.97,
-        "cur_price": 57.2,
-        "pnl_pct": 10.06,
+        "cur_price": 57.24,
+        "pnl_pct": 10.14,
         "days_held": 106,
         "stop_loss": null,
         "score": "0",
@@ -10774,11 +10774,11 @@
     "scan": {
       "latest": {
         "run_id": 46897683667,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-02T14:00:33Z",
         "started_at": "2026-12-02T14:00:33Z",
-        "updated_at": "2026-12-02T14:00:39Z",
+        "updated_at": "2026-12-02T14:08:09Z",
         "head_sha": "f970c1bc7f8a",
         "event": "workflow_dispatch",
         "run_number": 214,
@@ -10786,9 +10786,9 @@
         "html_url": "https://github.com/wijouyang-lab/us/actions/runs/46897683667"
       },
       "last_success": {
-        "run_id": 46662513546,
-        "completed_at": "2026-12-01T14:06:32Z",
-        "head_sha": "746c328aaa77"
+        "run_id": 46897683667,
+        "completed_at": "2026-12-02T14:08:09Z",
+        "head_sha": "f970c1bc7f8a"
       },
       "error": null
     },
@@ -11495,7 +11495,7 @@
         }
       ],
       "snapshot_file": "quant_factor_snapshot.csv",
-      "snapshot_rows": 11371
+      "snapshot_rows": 11669
     },
     "backtest": {
       "phase": 2,
@@ -11599,31 +11599,31 @@
   "news": null,
   "macro": {
     "schema_version": "macro.v1",
-    "generated_at": "2026-12-01T14:02:13Z",
+    "generated_at": "2026-12-02T14:02:11Z",
     "economic": [
       {
         "indicator": "10Y国债",
-        "value": "5.00%",
-        "prev": "4.92%",
-        "date": "2026-12-01",
+        "value": "5.06%",
+        "prev": "5.05%",
+        "date": "2026-12-02",
         "source": "Yahoo Finance",
         "sentiment": null,
         "rationale": null
       },
       {
         "indicator": "5Y国债",
-        "value": "4.83%",
-        "prev": "4.76%",
-        "date": "2026-12-01",
+        "value": "4.91%",
+        "prev": "4.89%",
+        "date": "2026-12-02",
         "source": "Yahoo Finance",
         "sentiment": null,
         "rationale": null
       },
       {
         "indicator": "13周国债",
-        "value": "4.21%",
-        "prev": "4.15%",
-        "date": "2026-12-01",
+        "value": "4.22%",
+        "prev": "4.21%",
+        "date": "2026-12-02",
         "source": "Yahoo Finance",
         "sentiment": null,
         "rationale": null
@@ -11666,9 +11666,9 @@
       },
       {
         "indicator": "Fear & Greed",
-        "value": "30 (fear)",
-        "prev": "11",
-        "date": "2026-12-01",
+        "value": "35 (fear)",
+        "prev": "21",
+        "date": "2026-12-02",
         "source": "CNN",
         "sentiment": null,
         "rationale": null
@@ -11678,43 +11678,175 @@
       {
         "person": null,
         "title": null,
-        "content": "Fed Rate Hike Expected December 9 As Inflation Stays High - Forbes",
-        "time": "11-30 13:31",
-        "source": "Forbes",
+        "content": "Fed to raise interest rates this month and again early next year - Reuters",
+        "time": "12-02 07:34",
+        "source": "Reuters",
+        "age_tag": "🔥今日最新-权重最高",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Trump",
+        "title": null,
+        "content": "Trump claims his tariffs have bought trillions of dollars into the country in late night rant on economy - The Independent",
+        "time": "12-02 05:04",
+        "source": "The Independent",
+        "age_tag": "🔥今日最新-权重最高",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Trump",
+        "title": null,
+        "content": "New Inflation Data Shows Trumpflation Is Evolving, Which Is Terrible News for a Historically Pricey, AI-Driven Stock Market - Yahoo Finance",
+        "time": "12-02 04:26",
+        "source": "Yahoo Finance",
+        "age_tag": "🔥今日最新-权重最高",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "COMMENTARY: US inflation could soon hit 2%, but be careful what you wish for - Reuters",
+        "time": "12-01 09:00",
+        "source": "Reuters",
+        "age_tag": "📄昨日-中等权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Bessent",
+        "title": null,
+        "content": "Why Scott Bessent is a “transformational\" Treasury Secretary : Fresh Air - NPR",
+        "time": "12-01 14:24",
+        "source": "NPR",
         "age_tag": "📰今日-高权重",
         "content_cn": null,
         "sentiment": null,
         "rationale": null
       },
       {
-        "person": "Warsh",
+        "person": "Bessent",
         "title": null,
-        "content": "Kevin Warsh needs to end the ‘Fed put’ - Financial Times",
-        "time": "11-30 00:00",
-        "source": "Financial Times",
+        "content": "Why Scott Bessent is seen as a 'transformational' Treasury Secretary - NPR",
+        "time": "12-01 13:10",
+        "source": "NPR",
+        "age_tag": "📰今日-高权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Bessent",
+        "title": null,
+        "content": "\"Many more closures and seizures\": US Treasury Secy Bessent claims \"collapse\" of Iranian state-owned Bank Sepah - ANI News",
+        "time": "11-30 19:21",
+        "source": "ANI News",
         "age_tag": "📄昨日-中等权重",
         "content_cn": null,
         "sentiment": null,
         "rationale": null
       },
       {
-        "person": null,
+        "person": "Bessent",
         "title": null,
-        "content": "Fed rate hike uncertainty weighs on S&P 500, NASDAQ amid market declines - Crypto Briefing",
-        "time": "11-29 09:05",
-        "source": "Crypto Briefing",
-        "age_tag": "📄昨日-中等权重",
-        "content_cn": null,
-        "sentiment": null,
-        "rationale": null
-      },
-      {
-        "person": null,
-        "title": null,
-        "content": "Jordi Visser Sees 3 Years Of Deflation Ahead As AI Superintelligence Reshapes Markets, Calls It A Bitcoin ‘Opportunity’ - TradingView",
-        "time": "11-29 00:47",
-        "source": "TradingView",
+        "content": "Treasury Secretary Scott Bessent taunts Iran over Weimar-level economic problems - Washington Times",
+        "time": "11-30 08:33",
+        "source": "Washington Times",
         "age_tag": "📑前日-低权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Bessent",
+        "title": null,
+        "content": "Iran reportedly calls Bessent’s economic-war remarks an ‘admission of moral bankruptcy’ - Digg",
+        "time": "11-29 23:32",
+        "source": "Digg",
+        "age_tag": "📑前日-低权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "Odds Fed will hike benchmark rate on Dec. 9 are 100%: Futures traders - CFO Dive",
+        "time": "11-30 16:18",
+        "source": "CFO Dive",
+        "age_tag": "📄昨日-中等权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Trump",
+        "title": null,
+        "content": "Trump boasts of ‘the best ever’ jobs numbers in latest late night Truth Social rant - The Independent",
+        "time": "12-02 06:52",
+        "source": "The Independent",
+        "age_tag": "🔥今日最新-权重最高",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": "Trump",
+        "title": null,
+        "content": "The Stock Market Sounds an Alarm as Investors Get More Bad News About President Trump's Economy - The Globe and Mail",
+        "time": "12-01 05:08",
+        "source": "The Globe and Mail",
+        "age_tag": "📄昨日-中等权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "100 days into U.S. pressure campaign, Iran is showing signs of desperation, Treasury says - The Washington Post",
+        "time": "12-02 07:01",
+        "source": "The Washington Post",
+        "age_tag": "🔥今日最新-权重最高",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "Gold and Silver Price Forecast: Yields Over 5% Raise Selloff Risk - FXEmpire",
+        "time": "12-02 02:36",
+        "source": "FXEmpire",
+        "age_tag": "📰今日-高权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "Multifamily starts forecast lower in November - Yield PRO",
+        "time": "12-01 17:25",
+        "source": "Yield PRO",
+        "age_tag": "📰今日-高权重",
+        "content_cn": null,
+        "sentiment": null,
+        "rationale": null
+      },
+      {
+        "person": null,
+        "title": null,
+        "content": "BofA holds 2027 yield forecast at 4.75% for the US2Y and US10Y - TradingView",
+        "time": "12-01 13:41",
+        "source": "TradingView",
+        "age_tag": "📰今日-高权重",
         "content_cn": null,
         "sentiment": null,
         "rationale": null
@@ -11725,7 +11857,7 @@
         "content": "Silver Price Forecast: XAG/USD jumps to near $43.90 despite further recovery in US Treasury Yields - FXStreet",
         "time": "12-01 02:30",
         "source": "FXStreet",
-        "age_tag": "📰今日-高权重",
+        "age_tag": "📄昨日-中等权重",
         "content_cn": null,
         "sentiment": null,
         "rationale": null
@@ -11754,8 +11886,8 @@
     ],
     "network_status": "ok",
     "kline_bars_target": 180,
-    "market_updated_at": "2026-12-02T14:01:20Z",
-    "technical_updated_at": "2026-12-02T14:01:21Z",
+    "market_updated_at": "2026-12-02T14:09:55Z",
+    "technical_updated_at": "2026-12-02T14:09:58Z",
     "counts": {
       "core": 1,
       "observation": 0,
@@ -11857,11 +11989,11 @@
   },
   "market_indicators": {
     "schema_version": "market_indicators.v1",
-    "generated_at": "2026-12-02T14:01:09Z",
+    "generated_at": "2026-12-02T14:09:39Z",
     "fear_greed": {
-      "score": 34.57,
+      "score": 34.4,
       "rating": "fear",
-      "timestamp": "2026-12-02T13:42:24+00:00",
+      "timestamp": "2026-12-02T13:52:34+00:00",
       "subindicators": {
         "market_momentum_sp500": {
           "score": 12.2,
@@ -11876,7 +12008,7 @@
           "rating": "fear"
         },
         "put_call_options": {
-          "score": 65.2,
+          "score": 64,
           "rating": "greed"
         },
         "market_volatility_vix": {
@@ -11895,12 +12027,12 @@
       "history_30d": [
         {
           "date": "2026-12-02",
-          "score": 34.57,
+          "score": 34.4,
           "rating": "fear"
         },
         {
           "date": "2026-12-01",
-          "score": 34.51,
+          "score": 34.4,
           "rating": "fear"
         },
         {
@@ -12069,7 +12201,7 @@
   },
   "macro_forecast": {
     "schema": 1,
-    "generated_at": "2026-12-02T14:01:03Z",
+    "generated_at": "2026-12-02T14:09:11Z",
     "as_of": null,
     "source": "TradingEconomics 指标页（自动解析）",
     "count": 7,
@@ -12162,7 +12294,7 @@
   },
   "macro_indicators": {
     "schema": 1,
-    "generated_at": "2026-12-02T14:00:59Z",
+    "generated_at": "2026-12-02T14:09:07Z",
     "count": 11,
     "ok": 11,
     "items": [
@@ -12301,10 +12433,10 @@
     ]
   },
   "decision_inputs": {
-    "generated_at": "2026-12-02T14:01:08Z",
-    "asof": "2026-12-02T14:00:59Z",
+    "generated_at": "2026-12-02T14:09:37Z",
+    "asof": "2026-12-02T14:09:07Z",
     "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
-    "count": 15,
+    "count": 14,
     "features": [
       {
         "key": "macro_ok",
@@ -12364,7 +12496,7 @@
         "key": "fg_score",
         "label": "恐惧贪婪",
         "group": "情绪",
-        "value": 34.51,
+        "value": 34.57,
         "unit": "",
         "status": "ok",
         "source": "market_indicators"
@@ -12382,16 +12514,7 @@
         "key": "oversold_count",
         "label": "超跌候选数",
         "group": "超跌",
-        "value": 1.0,
-        "unit": "",
-        "status": "ok",
-        "source": "oversold"
-      },
-      {
-        "key": "oversold_rsi",
-        "label": "平均RSI",
-        "group": "超跌",
-        "value": 29.7,
+        "value": 0.0,
         "unit": "",
         "status": "ok",
         "source": "oversold"
@@ -12418,7 +12541,7 @@
         "key": "news_bull",
         "label": "新闻利好",
         "group": "新闻",
-        "value": 13.0,
+        "value": 10.0,
         "unit": "/100",
         "status": "ok",
         "source": "news_data"
@@ -12427,7 +12550,7 @@
         "key": "news_bear",
         "label": "新闻利空",
         "group": "新闻",
-        "value": 11.0,
+        "value": 10.0,
         "unit": "/100",
         "status": "ok",
         "source": "news_data"
@@ -12540,7 +12663,7 @@
     "error": null
   },
   "serenity_verified": {
-    "generated_at": "2026-12-02T14:01:08Z",
+    "generated_at": "2026-12-02T14:09:37Z",
     "source": "SEC EDGAR + yfinance + news_data",
     "count": 10,
     "items": [
@@ -12808,38 +12931,13 @@
   },
   "oversold": {
     "schema": 1,
-    "generated_at": "2026-12-01T14:07:26Z",
-    "asof": "2026-12-01",
+    "generated_at": "2026-12-02T14:09:04Z",
+    "asof": "2026-12-02",
     "source": "规则筛选（RSI/Bias/ZScore + 流动性 + ATR）· 板块上限 2 · AI 三维分析 · 未回测",
     "note": "规则版观察信号 + AI 解读（技术面/基本面/消息面）；未做回测、不预测价格、不构成投资建议，不进入 $50k 账本。",
     "ai_model": null,
-    "ai_count": 1,
-    "count": 1,
-    "candidates": [
-      {
-        "ticker": "INTU",
-        "name": "Intuit",
-        "sector": "Technology",
-        "score": 35.4,
-        "tag": "深度超跌",
-        "rsi": 29.7,
-        "bias_pct": -15.22,
-        "drawdown_pct": -20.68,
-        "ref_price": 270.54,
-        "stop_loss": 249.6,
-        "confirm": "RSI 回升过 35 且站回 MA20 $319.11",
-        "invalid": "跌破参考止损 $249.60 或 RSI 继续下行",
-        "observe_until": "2026-12-11",
-        "reason": "RSI 29.7 / Bias -15.2% / ZScore -1.66；ATR 5.2% · 20日量比 1.4248；板块 Other。规则版筛选，未回测。",
-        "ai": {
-          "verdict": "观察",
-          "technical": "RSI 29.7处于超卖，但股价较20日均线低15.2%，20日与60日动量均约-21%，相对SPY落后17.7%；量比1.42显示抛压未止，ATR 5.2%波动大，趋势尚未企稳。",
-          "fundamental": "市盈率TTM 15.4倍、前瞻10.5倍，对软件股偏低；ROE 25.6%、净利率22%、营收增12.1%、盈利增62.9%，市值713亿美元，基本面质量与估值匹配度较好。",
-          "news": "个股新闻以估值讨论为主，有文章指TurboTax母公司在报税季前仅15倍市盈率；另有关于小型定制AI的行业报道。市场层面数据缺失，未见公司具体利空。",
-          "risk": "下跌趋势未止，均线空头排列，高波动下追低风险大；报税季表现与AI对税务软件的潜在冲击尚不明朗，量化评分仅35.4偏弱。",
-          "summary": "估值与盈利质量具吸引力，但技术面深度破位、抛压持续，属超卖但未止跌状态；宜列入观察，等待价格企稳信号再评估。"
-        }
-      }
-    ]
+    "ai_count": 0,
+    "count": 0,
+    "candidates": []
   }
 }
