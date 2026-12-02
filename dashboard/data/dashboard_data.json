@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T13:20:09Z",
+  "generated_at": "2026-12-02T13:31:18Z",
   "stocks": [
     {
       "ticker": "AES",
@@ -78,7 +78,7 @@
         "bars_used": 180,
         "last_bar_date": "2026-12-01",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-02T13:19:49Z",
+        "computed_at": "2026-12-02T13:31:07Z",
         "status": "ok"
       },
       "ohlcv_status": "ok",
@@ -102,7 +102,7 @@
         "change_1d": 0.2196,
         "change_5d": 2.7019,
         "change_20d": -2.0173,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -120,7 +120,7 @@
         "change_1d": 0.8097,
         "change_5d": 2.308,
         "change_20d": -1.8193,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -138,7 +138,7 @@
         "change_1d": 1.3107,
         "change_5d": 2.9494,
         "change_20d": -1.4475,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -152,16 +152,16 @@
         "name": "VIX",
         "group": "volatility",
         "unit": "index point",
-        "price": 19.45,
-        "change_1d": 0.9865,
-        "change_5d": -26.214,
-        "change_20d": -6.6251,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 19.33,
+        "change_1d": 0.3634,
+        "change_5d": -26.6692,
+        "change_20d": -7.2012,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796216640,
+        "quote_ts": 1796217360,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -174,12 +174,12 @@
         "change_1d": 0.0,
         "change_5d": 2.7653,
         "change_20d": 3.2693,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796155140,
+        "quote_ts": null,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -192,7 +192,7 @@
         "change_1d": 0.0,
         "change_5d": null,
         "change_20d": null,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -207,15 +207,15 @@
         "group": "rate",
         "unit": "percent yield",
         "price": 4.887,
-        "change_1d": 0.0,
+        "change_1d": -0.0,
         "change_5d": 3.3629,
         "change_20d": 4.1338,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796155140,
+        "quote_ts": null,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -228,12 +228,12 @@
         "change_1d": 0.0,
         "change_5d": 2.2856,
         "change_20d": 2.7709,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796155140,
+        "quote_ts": null,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -242,16 +242,16 @@
         "name": "DXY",
         "group": "fx",
         "unit": "index point",
-        "price": 104.802,
-        "change_1d": 0.0783,
-        "change_5d": 0.462,
-        "change_20d": 2.9995,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 104.751,
+        "change_1d": 0.0296,
+        "change_5d": 0.4132,
+        "change_20d": 2.9494,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796216940,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -260,16 +260,16 @@
         "name": "Gold",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 3657.7,
-        "change_1d": 0.827,
-        "change_5d": 0.1725,
-        "change_20d": -7.8572,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 3671.3,
+        "change_1d": 1.2019,
+        "change_5d": 0.545,
+        "change_20d": -7.5146,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796216940,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -278,16 +278,16 @@
         "name": "Silver",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 43.83,
-        "change_1d": 2.4113,
-        "change_5d": 1.583,
-        "change_20d": -13.5844,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 44.025,
+        "change_1d": 2.867,
+        "change_5d": 2.0349,
+        "change_20d": -13.1999,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796217000,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -296,16 +296,16 @@
         "name": "Copper",
         "group": "commodity",
         "unit": "usd/lb",
-        "price": 5.612,
-        "change_1d": 1.9622,
-        "change_5d": -0.2666,
-        "change_20d": -14.2355,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 5.6385,
+        "change_1d": 2.4437,
+        "change_5d": 0.2044,
+        "change_20d": -13.8305,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796217000,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -314,16 +314,16 @@
         "name": "WTI",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 87.45,
-        "change_1d": 1.2036,
-        "change_5d": 9.0807,
-        "change_20d": -9.3407,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 87.23,
+        "change_1d": 0.949,
+        "change_5d": 8.8063,
+        "change_20d": -9.5687,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796217000,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -332,16 +332,16 @@
         "name": "Brent",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 95.91,
-        "change_1d": 1.1816,
-        "change_5d": 7.3179,
-        "change_20d": -8.4566,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 95.55,
+        "change_1d": 0.8018,
+        "change_5d": 6.9151,
+        "change_20d": -8.8002,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796217000,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       },
       {
@@ -350,16 +350,16 @@
         "name": "Natural Gas",
         "group": "energy",
         "unit": "usd/mmbtu",
-        "price": 3.48,
-        "change_1d": -0.1435,
-        "change_5d": 9.2965,
-        "change_20d": 21.8487,
-        "updated_at": "2026-12-02T13:19:49Z",
+        "price": 3.505,
+        "change_1d": 0.5739,
+        "change_5d": 10.0817,
+        "change_20d": 22.7241,
+        "updated_at": "2026-12-02T13:31:07Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796217000,
+        "quote_ts": 1796217660,
         "last_bar_date": "2026-12-01"
       }
     ],
@@ -372,12 +372,12 @@
       "yfinance"
     ],
     "refresh_policy": "indices_frozen_outside_session; rates_cnbc_24h; commodities_forex_24h（禁止复用旧 JSON 宏观缓存）",
-    "updated_at": "2026-12-02T13:20:06Z"
+    "updated_at": "2026-12-02T13:31:17Z"
   },
   "options": [],
   "review": {
     "window_days": 30,
-    "as_of_us": "2026-12-02 08:20:09",
+    "as_of_us": "2026-12-02 08:31:18",
     "window_start": "2026-11-02",
     "core_closed_count": 0,
     "core_open_count": 0,
@@ -2584,8 +2584,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 248.21,
-        "cur_price": 227.54,
-        "pnl_pct": -8.33,
+        "cur_price": 227.81,
+        "pnl_pct": -8.22,
         "days_held": 71,
         "stop_loss": null,
         "score": "64.2",
@@ -7000,8 +7000,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 418.88,
-        "cur_price": 172.8,
-        "pnl_pct": -58.75,
+        "cur_price": 173.75,
+        "pnl_pct": -58.52,
         "days_held": 96,
         "stop_loss": null,
         "score": "N/A",
@@ -7851,8 +7851,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 54.54,
-        "cur_price": 48.9533,
-        "pnl_pct": -10.24,
+        "cur_price": 49.08,
+        "pnl_pct": -10.01,
         "days_held": 104,
         "stop_loss": null,
         "score": "0",
@@ -7920,8 +7920,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 21.98,
-        "cur_price": 19.83,
-        "pnl_pct": -9.78,
+        "cur_price": 20.08,
+        "pnl_pct": -8.64,
         "days_held": 104,
         "stop_loss": null,
         "score": "0",
@@ -11754,8 +11754,8 @@
     ],
     "network_status": "ok",
     "kline_bars_target": 180,
-    "market_updated_at": "2026-12-02T13:20:06Z",
-    "technical_updated_at": "2026-12-02T13:20:09Z",
+    "market_updated_at": "2026-12-02T13:31:17Z",
+    "technical_updated_at": "2026-12-02T13:31:18Z",
     "counts": {
       "core": 1,
       "observation": 0,
@@ -11857,11 +11857,11 @@
   },
   "market_indicators": {
     "schema_version": "market_indicators.v1",
-    "generated_at": "2026-12-02T13:19:48Z",
+    "generated_at": "2026-12-02T13:31:06Z",
     "fear_greed": {
-      "score": 34.94,
+      "score": 34.6,
       "rating": "fear",
-      "timestamp": "2026-12-02T13:02:28+00:00",
+      "timestamp": "2026-12-02T13:12:28+00:00",
       "subindicators": {
         "market_momentum_sp500": {
           "score": 12.2,
@@ -11876,7 +11876,7 @@
           "rating": "fear"
         },
         "put_call_options": {
-          "score": 67.8,
+          "score": 65.4,
           "rating": "greed"
         },
         "market_volatility_vix": {
@@ -11895,12 +11895,12 @@
       "history_30d": [
         {
           "date": "2026-12-02",
-          "score": 34.94,
+          "score": 34.6,
           "rating": "fear"
         },
         {
           "date": "2026-12-01",
-          "score": 34.94,
+          "score": 34.6,
           "rating": "fear"
         },
         {
@@ -12069,7 +12069,7 @@
   },
   "macro_forecast": {
     "schema": 1,
-    "generated_at": "2026-12-02T13:19:40Z",
+    "generated_at": "2026-12-02T13:30:55Z",
     "as_of": null,
     "source": "TradingEconomics 指标页（自动解析）",
     "count": 7,
@@ -12150,19 +12150,19 @@
         "key": "adp",
         "indicator": "ADP就业人数",
         "period": "2026年10月",
-        "forecast": 69.0,
-        "actual": 86.0,
+        "forecast": 80.0,
+        "actual": 76.0,
         "previous": null,
-        "surprise": 17.0,
+        "surprise": -4.0,
         "unit": "K",
         "released_at": null,
-        "impact": "实际 86.0K vs 预期 69.0K（+17.0）。"
+        "impact": "实际 76.0K vs 预期 80.0K（-4.0）。"
       }
     ]
   },
   "macro_indicators": {
     "schema": 1,
-    "generated_at": "2026-12-02T13:19:37Z",
+    "generated_at": "2026-12-02T13:30:51Z",
     "count": 11,
     "ok": 11,
     "items": [
@@ -12253,11 +12253,11 @@
       {
         "key": "adp",
         "name": "ADP就业人数",
-        "value": 86.0,
+        "value": 76.0,
         "unit": "K",
-        "date": "2026-10-01",
-        "prev": 86.0,
-        "change": 86.0,
+        "date": "2026-11-01",
+        "prev": 67.0,
+        "change": 76.0,
         "source": "FRED ADPMNUSNERSA（月增）",
         "source_status": "primary",
         "note": "单位：千人"
@@ -12301,8 +12301,8 @@
     ]
   },
   "decision_inputs": {
-    "generated_at": "2026-12-02T13:19:46Z",
-    "asof": "2026-12-02T13:19:37Z",
+    "generated_at": "2026-12-02T13:31:05Z",
+    "asof": "2026-12-02T13:30:51Z",
     "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
     "count": 15,
     "features": [
@@ -12444,18 +12444,18 @@
     ]
   },
   "macro_cpi_ai": {
-    "signature": "0e134518b3c7c4ba",
-    "generated_at": "2026-12-02T03:30:48Z",
+    "signature": "1d2f908392d3b1e9",
+    "generated_at": "2026-12-02T13:30:55Z",
     "model": "default",
-    "analysis": "实际3.7%远高于预期的0.3%。若按字面解读，这是极大的通胀上行意外，会明显推升利率预期并放大市场波动；不过差距异常悬殊，更可能来自预期口径或数据录入问题，引用时需谨慎。",
+    "analysis": "未季调CPI年率实际3.7%远高于预期0.3%，通胀意外大幅偏热，通常推升利率预期并加大市场波动。",
     "analyses": {
-      "unrate": "失业率实际4.1%低于预期4.2%，显示劳动力市场比预期略紧，边际上偏鹰派，可能小幅推迟降息预期；但偏离幅度很小，对利率和市场的冲击有限。",
-      "cpi_yoy": "实际3.7%远高于预期的0.3%。若按字面解读，这是极大的通胀上行意外，会明显推升利率预期并放大市场波动；不过差距异常悬殊，更可能来自预期口径或数据录入问题，引用时需谨慎。",
-      "core_cpi_yoy": "核心CPI年率实际2.6%低于预期2.8%，核心通胀压力弱于预期，边际上偏鸽派，有利于支撑降息预期并压低收益率。",
-      "cpi_mom": "季调后CPI月率实际0.35%高于预期0.2%，显示短期通胀动能偏强，对利率预期构成上行压力，但其影响被核心年率低于预期部分抵消。",
-      "umich": "密歇根消费者信心实际48.0%与预期48.0%完全一致，没有预期差，通常不会引发明显的利率重定价或市场波动。",
-      "ism": "ISM制造业PMI实际53.8%略低于预期54.0%，但仍处于扩张区间，属于幅度很小的偏鸽信号，对利率预期影响有限。",
-      "adp": "ADP就业人数实际86.0K高于预期69.0K，显示私部门就业强于预期，边际上偏鹰派，可能支撑利率维持偏高的预期；但ADP与官方就业数据常有偏离，需结合其他就业指标判断。"
+      "unrate": "失业率实际4.1%低于预期4.2%，显示劳动力市场强于预期，可能削弱降息紧迫性并对利率预期偏鹰。",
+      "cpi_yoy": "未季调CPI年率实际3.7%远高于预期0.3%，通胀意外大幅偏热，通常推升利率预期并加大市场波动。",
+      "core_cpi_yoy": "核心CPI年率实际2.6%低于预期2.8%，核心通胀偏软，对利率预期偏鸽并可能压低收益率。",
+      "cpi_mom": "季调后CPI月率实际0.35%高于预期0.2%，月度通胀动能偏强，对利率预期偏鹰。",
+      "umich": "密歇根消费者信心实际48.0%与预期48.0%持平，数据无预期差，对利率预期和市场波动影响中性。",
+      "ism": "ISM制造业PMI实际53.8%略低于预期54.0%，但仍处扩张区间，仅带来轻微偏鸽解读。",
+      "adp": "ADP就业人数实际76.0K低于预期80.0K，就业略弱于预期，对利率预期有轻微偏鸽含义。"
     }
   },
   "skill_serenity": {
@@ -12540,7 +12540,7 @@
     "error": null
   },
   "serenity_verified": {
-    "generated_at": "2026-12-02T13:19:46Z",
+    "generated_at": "2026-12-02T13:31:04Z",
     "source": "SEC EDGAR + yfinance + news_data",
     "count": 10,
     "items": [
