@@ -5,7 +5,6 @@ dashboard_export.py —— Dashboard 真实数据导出（只读）
 [WARN] 未找到任何 us_stocks_pending_YYYYMMDD.csv（通常是盘后复盘已消费当日文件，或当日尚未扫描）。当前股票池将从 trade_history 仍有效事件构建，不受影响。
 当前有效股票池：1 个事件（trade_history 有效持仓 + pending 新推荐，非「当天新推荐」）
 行情提供者优先级    ： yfinance -> yahoo_http -> stooq
-$AES: possibly delisted; no price data found  (period=1d)
 $2YY=F: possibly delisted; no price data found  (period=1d)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: XAUUSD=X"}}}
 $XAUUSD=X: No data found, symbol may be delisted
@@ -23,8 +22,6 @@ $XAGUSD=X: No data found, symbol may be delisted
 $XAGUSD=X: No data found, symbol may be delisted
 全球市场：15/15 可用，实时 15 只（CNBC 现货收益率 0 只；盘外静态收盘 0 只；绝不使用旧 JSON 宏观缓存）
 $EDGM: possibly delisted; no price data found  (period=1d)
-$HIRU: possibly delisted; no price data found  (period=1d)
-$RGBP: possibly delisted; no price data found  (period=1d)
 已读取 workflow runtimes：runtimes.json
 --------------------------------------------------------------
 pending CSV          : （无）   股票名单来源：active_events
@@ -32,10 +29,8 @@ Core 数量            : 1
 Observation 数量     : 0
 Options 数量         : 0（Active 0）
 Market 数据数量      : 15/15 可用（来源 ['yfinance']）
-K线成功 / 失败       : 1 / 0   技术指标成功 0/1
-当前价来源           : 实时 0 · 最新收盘 0 · 合计可取 1/1
-[WARN] 行情告警       : 1 条
-   ! AES: 仅取得 1 个完整交易日（目标 180，下限 60），MA50 等技术指标可靠性下降
+K线成功 / 失败       : 0 / 1   技术指标成功 0/1
+当前价来源           : 实时 1 · 最新收盘 0 · 合计可取 1/1
 Review 数据状态      :
    · core_closed_count            = 0  [complete]
    · core_open_count              = 0  [complete]
@@ -49,7 +44,7 @@ AI 缺失/不完整事件  : AES[AES|2026-08-24|Core_Dragon]:industry_logic,news
 AI / GPT             : 未调用（本脚本只透传 Scan 已落盘的 AI 文本）
 输出 JSON 路径       : /home/runner/work/us/us/dashboard/data/dashboard_data.json
 字段 null 统计       : {'quant_score': 1, 'ai_score': 1, 'fundamental_score': 1, 'technical_score': 1, 'risk_liquidity_score': 1, 'pe_ttm': 1, 'pe_forward': 1, 'pb': 1, 'eps_ttm': 1, 'roe': 1, 'revenue_growth': 1, 'earnings_growth': 1, 'profit_margin': 1, 'market_cap': 1, 'market_regime': 1, 'vix': 1}
-   · AES 技术指标不可用：None
+   · AES 技术指标不可用：行情不可用
 缺失字段             : ['regime.market', 'regime.vix']
 GPT / LLM            : 全程 0 次调用（AI 文本来自 Scan 已落盘内容，本脚本只透传）
 ==============================================================
