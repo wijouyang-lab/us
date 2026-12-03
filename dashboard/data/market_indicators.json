@@ -1,6 +1,6 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-03T06:01:06Z",
+  "generated_at": "2026-12-03T06:15:58Z",
   "fear_greed": {
     "score": 32.43,
     "rating": "fear",
@@ -152,37 +152,37 @@
     "next_meeting": "2026-12-09",
     "current_target": "3.75%-4.00%",
     "effr": 3.89,
-    "trade_date": "2026-12-01",
+    "trade_date": "2026-12-02",
     "probabilities": {
-      "hike_25bp": 88.7,
-      "hike_50bp": 11.3
+      "hike_25bp": 91.4,
+      "hike_50bp": 8.6
     },
     "meetings": [
       {
         "date": "2026-12-09",
         "contract": "ZQZ6",
         "probabilities": {
-          "hike_25bp": 88.7,
-          "hike_50bp": 11.3
+          "hike_25bp": 91.4,
+          "hike_50bp": 8.6
         }
       },
       {
         "date": "2027-01-27",
         "contract": "ZQF7",
         "probabilities": {
-          "hike_25bp": 29.6,
-          "hike_50bp": 62.8,
-          "hike_75bp": 7.5
+          "hike_25bp": 24.2,
+          "hike_50bp": 69.5,
+          "hike_75bp": 6.3
         }
       },
       {
         "date": "2027-03-17",
         "contract": "ZQH7",
         "probabilities": {
-          "hike_25bp": 8.4,
-          "hike_50bp": 39.0,
-          "hike_75bp": 47.2,
-          "hike_100bp": 5.4
+          "hike_25bp": 5.9,
+          "hike_50bp": 35.3,
+          "hike_75bp": 54.0,
+          "hike_100bp": 4.8
         }
       }
     ],
