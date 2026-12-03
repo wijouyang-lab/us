@@ -24,13 +24,9 @@
 
 （无已成交持仓）
 
-## 待成交信号：3 条
+## 待成交信号：0 条
 
-| Ticker | 信号日 | 当前状态 |
-|---|---|---|
-| BX | 2026-10-21 | Await_Next_Trading_Day_Open |
-| DHR | 2026-10-22 | Await_Next_Trading_Day_Open |
-| AMT | 2026-10-26 | Await_Next_Trading_Day_Open |
+（无待成交信号）
 
 ## 已平仓净绩效
 
