@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T20:46:10Z",
-  "market_updated_at": "2026-12-03T20:46:07Z",
+  "generated_at": "2026-12-03T21:01:16Z",
+  "market_updated_at": "2026-12-03T21:01:15Z",
   "technical_updated_at": null,
   "network_status": "ok",
   "quote_backends": [
@@ -37,7 +37,9 @@
     "price_backfill_count": 11,
     "partial_items": []
   },
-  "warnings": [],
+  "warnings": [
+    "AES: 仅取得 1 个完整交易日（目标 180，下限 60），MA50 等技术指标可靠性下降"
+  ],
   "ai_status": "pending",
   "ai_calls": 0,
   "runtimes": {
