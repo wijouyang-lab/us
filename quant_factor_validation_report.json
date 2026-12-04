@@ -1,36 +1,36 @@
 {
   "schema_version": "phase3.v1",
   "data_maturity": {
-    "backtest_rows": 11669,
+    "backtest_rows": 11968,
     "n_factors": 24,
     "n_horizons": 3
   },
   "horizon_maturity": {
     "5D": {
-      "max_sample_count": 10178,
+      "max_sample_count": 10771,
       "mature": true
     },
     "10D": {
-      "max_sample_count": 8681,
+      "max_sample_count": 9275,
       "mature": true
     },
     "20D": {
-      "max_sample_count": 5690,
+      "max_sample_count": 6286,
       "mature": true
     }
   },
   "sample_counts": {
     "max_N_by_horizon": {
       "5D": {
-        "max_sample_count": 10178,
+        "max_sample_count": 10771,
         "mature": true
       },
       "10D": {
-        "max_sample_count": 8681,
+        "max_sample_count": 9275,
         "mature": true
       },
       "20D": {
-        "max_sample_count": 5690,
+        "max_sample_count": 6286,
         "mature": true
       }
     }
@@ -49,10 +49,10 @@
       "ATR_Pct",
       "ATR_Pct",
       "KDJ_J",
+      "Momentum_60D_Pct",
       "Realized_Volatility_20D_Pct",
       "Realized_Volatility_20D_Pct",
-      "ZScore_20D",
-      "VIX"
+      "ZScore_20D"
     ],
     "regime_dependent": [
       "RSI_14",
@@ -85,50 +85,50 @@
     {
       "Factor_A": "RSI_14",
       "Factor_B": "Bias_Pct",
-      "Pearson": 0.8551,
-      "Spearman": 0.9244
+      "Pearson": 0.8532,
+      "Spearman": 0.9217
     },
     {
       "Factor_A": "RSI_14",
       "Factor_B": "ZScore_20D",
-      "Pearson": 0.8834,
-      "Spearman": 0.9214
+      "Pearson": 0.8829,
+      "Spearman": 0.9209
     },
     {
       "Factor_A": "Bias_Pct",
       "Factor_B": "ZScore_20D",
-      "Pearson": 0.8309,
+      "Pearson": 0.8308,
       "Spearman": 0.9472
     },
     {
       "Factor_A": "MA20",
       "Factor_B": "MA50",
-      "Pearson": 0.9942,
+      "Pearson": 0.9941,
       "Spearman": 0.9975
     },
     {
       "Factor_A": "MA20_Slope_5D",
       "Factor_B": "Momentum_20D_Pct",
-      "Pearson": 0.9279,
-      "Spearman": 0.926
+      "Pearson": 0.9264,
+      "Spearman": 0.9249
     },
     {
       "Factor_A": "MA20_Slope_5D",
       "Factor_B": "Stock_RS_20D_vs_SPY",
-      "Pearson": 0.9099,
-      "Spearman": 0.9091
+      "Pearson": 0.9087,
+      "Spearman": 0.9082
     },
     {
       "Factor_A": "ATR_Pct",
       "Factor_B": "Realized_Volatility_20D_Pct",
       "Pearson": 0.9133,
-      "Spearman": 0.9063
+      "Spearman": 0.9074
     },
     {
       "Factor_A": "Momentum_20D_Pct",
       "Factor_B": "Stock_RS_20D_vs_SPY",
-      "Pearson": 0.9684,
-      "Spearman": 0.9558
+      "Pearson": 0.9689,
+      "Spearman": 0.9563
     }
   ],
   "insufficient_data_reasons": [],
