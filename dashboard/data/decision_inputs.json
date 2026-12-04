@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T14:11:30Z",
-  "asof": "2026-12-04T14:10:56Z",
+  "generated_at": "2026-12-04T14:16:13Z",
+  "asof": "2026-12-04T14:15:50Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -53,7 +53,7 @@
       "key": "cpi_mom_surprise",
       "label": "CPI月率预期差",
       "group": "宏观",
-      "value": 0.2,
+      "value": 0.15,
       "unit": "pp",
       "status": "ok",
       "source": "macro_forecast"
@@ -62,7 +62,7 @@
       "key": "fg_score",
       "label": "恐惧贪婪",
       "group": "情绪",
-      "value": 44.2,
+      "value": 44.34,
       "unit": "",
       "status": "ok",
       "source": "market_indicators"
@@ -134,8 +134,8 @@
       "key": "speaker_bear",
       "label": "讲话利空",
       "group": "新闻",
-      "value": 1,
-      "unit": "/11",
+      "value": 3,
+      "unit": "/14",
       "status": "ok",
       "source": "macro.speakers"
     }
