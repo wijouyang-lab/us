@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T13:45:47Z",
+  "generated_at": "2026-12-04T14:00:41Z",
   "source": "FRED + ISM + EIA",
   "count": 11,
   "ok": 11,
@@ -8,10 +8,10 @@
     {
       "key": "unrate",
       "name": "美国失业率",
-      "value": 4.1,
+      "value": 4.0,
       "unit": "%",
-      "date": "2026-10-01",
-      "prev": 4.2,
+      "date": "2026-11-01",
+      "prev": 4.1,
       "change": -0.1,
       "source": "FRED UNRATE",
       "note": null,
@@ -20,11 +20,11 @@
     {
       "key": "nonfarm",
       "name": "季调后非农业就业人口",
-      "value": 165.0,
+      "value": -6.0,
       "unit": "K",
-      "date": "2026-10-01",
-      "prev": 60.0,
-      "change": 165.0,
+      "date": "2026-11-01",
+      "prev": 144.0,
+      "change": -6.0,
       "source": "FRED PAYEMS（月增）",
       "note": "单位：千人",
       "source_status": "primary"
