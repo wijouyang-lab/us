@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse, csv, json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
+from dataclasses import dataclass
 import pandas as pd
 import us_market_calendar as mc
 
@@ -32,6 +33,23 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
+@dataclass(frozen=True)
+class AccountPaths:
+    meta: Path
+    pos: Path
+    txn: Path
+    pending: Path
+    hist: Path
+    dash: Path
+    reg: Path
+    price_file: Path
+    universe_file: Path
+
+DEFAULT_PATHS = AccountPaths(META, POS, TXN, PENDING, HIST, DASH, REG, PRICE_FILE, UNIVERSE_FILE)
+
+def resolve_paths(paths=None):
+    return paths if paths is not None else DEFAULT_PATHS
+
 def now(): return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 def load_json(p, default=None):
     try: return json.loads(Path(p).read_text(encoding="utf-8"))
@@ -42,8 +60,9 @@ def write_csv(path, rows, columns):
     with path.open("w", newline="", encoding="utf-8") as f:
         w=csv.DictWriter(f, fieldnames=columns, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 
-def load_prices():
-    df=pd.read_csv(PRICE_FILE)
+def load_prices(paths=None):
+    p=resolve_paths(paths)
+    df=pd.read_csv(p.price_file)
     df["Date"]=pd.to_datetime(df["Date"], errors="coerce")
     df=df.dropna(subset=["Date","Ticker","Close"])
     df["Close"]=pd.to_numeric(df["Close"],errors="coerce"); df=df[df.Close>0]
@@ -109,9 +128,15 @@ def ranks(df):
     top=sorted(vals.items(),key=lambda x:x[1],reverse=True)[:50]
     return sig, top
 
-def init_account():
+def init_account(paths=None):
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
     if META.exists(): return json.loads(META.read_text())
-    h=pd.read_csv(HIST) if HIST.exists() else pd.read_csv(ROOT/'portfolio_50000_history.csv')
+    if HIST.exists():
+        h=pd.read_csv(HIST)
+    elif paths is None:
+        h=pd.read_csv(ROOT/'portfolio_50000_history.csv')
+    else:
+        h=pd.DataFrame([{'Date':'2026-01-02','Cash':50000.0,'Total_Equity':50000.0,'Realized_PnL':0.0}])
     last=h.iloc[-1]
     cash=float(last["Cash"]); equity=float(last["Total_Equity"]); realized=float(last["Realized_PnL"])
     meta={"portfolio_id":PORTFOLIO_ID,"active_strategy_id":STRATEGY_ID,"strategy_version":VERSION,
@@ -136,8 +161,9 @@ def init_account():
     REG.write_text(json.dumps(reg,indent=2),encoding="utf-8")
     return meta
 
-def scan():
-    meta=init_account(); df=load_prices(); sig,top=ranks(df)
+def scan(paths=None):
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    meta=init_account(paths); df=load_prices(paths); sig,top=ranks(df)
     if not top:
         print("NO_SIGNAL: insufficient history",file=sys.stderr); return 2
     pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
@@ -154,8 +180,9 @@ def scan():
     meta["last_signal_at"]=now(); meta["last_signal_date"]=str(sig.date()); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"signal_date":str(sig.date()),"top_n":len(top),"new_pending":len(rows),"target_weight":weight},indent=2))
 
-def mark():
-    meta=init_account(); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); df=load_prices(); latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict()
+def mark(paths=None):
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    meta=init_account(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); df=load_prices(); latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict()
     rows=[]; stock=0.; unreal=0.; op=0
     for _,r in pos.iterrows():
         if str(r.get("status","")).upper()!="OPEN": continue
@@ -167,12 +194,13 @@ def mark():
     hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); hist=hist[hist.date.astype(str)!=str(latest.date())]
     hist=pd.concat([hist,pd.DataFrame([{"date":str(latest.date()),"cash":float(meta["cash"]),"stock_value":stock,"equity":eq,"realized_pnl":float(meta["realized_pnl"]),"unrealized_pnl":unreal,"return_pct":(eq/50000-1)*100,"open_positions":op,"portfolio_id":PORTFOLIO_ID,"strategy_id":STRATEGY_ID}])],ignore_index=True)
     hist.to_csv(HIST,index=False); meta.update({"equity":round(eq,2),"positions":op,"last_mark_date":str(latest.date()),"last_portfolio_update":now()}); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    dash(meta,pos,hist)
+    dash(meta,pos,hist,paths=paths)
     print(json.dumps({"equity":eq,"cash":meta["cash"],"positions":op,"last_date":str(latest.date())},indent=2))
 
-def execute():
+def execute(paths=None):
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
     """Fill only the next-session batch; never retroactively fill stale signals."""
-    meta=init_account(); df=load_prices(); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    meta=init_account(paths); df=load_prices(paths); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     if not len(pending): print("NO_PENDING"); return 0
     latest=df.Date.max(); effective=pd.Timestamp(meta.get("effective_date","2026-12-08")); dates=pd.DatetimeIndex(sorted(df.Date.unique()))
     open_map=df.set_index(["Date","Ticker"]).Open.to_dict(); close_map=df.set_index(["Date","Ticker"]).Close.to_dict()
@@ -211,8 +239,9 @@ def execute():
     meta["cash"]=round(cash,2); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"fills":len(fills),"remaining_pending":len(keep),"cash":cash},indent=2)); return 0
 
-def dash(meta=None,pos=None,hist=None):
-    meta=meta or init_account(); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); pend=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+def dash(meta=None,pos=None,hist=None,paths=None):
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    meta=meta or init_account(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); pend=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     out={"schema":1,"generated_at":now(),"strategy":{"id":STRATEGY_ID,"name":"MOM_STOP12.5","status":meta.get("status"),"effective_date":meta.get("effective_date"),"version":VERSION,"source_poc":"POC08.4","backtest_return":1.0214,"backtest_cagr":0.1516,"backtest_sharpe":1.071,"backtest_max_drawdown":-0.1638,"max_drawdown_target":0.25,"model_id":"deepseek-flash","auto_fallback":False,"last_signal_at":meta.get("last_signal_at"),"benchmark_status":meta.get("benchmark_status"),"pit_status":meta.get("pit_status")},"portfolio":{"portfolio_id":PORTFOLIO_ID,"cash":meta.get("cash"),"equity":meta.get("equity"),"positions_count":int((pos.status.astype(str).str.upper()=="OPEN").sum()) if len(pos) else 0,"realized_pnl":meta.get("realized_pnl"),"return_pct":(float(meta.get("equity",50000))/50000-1)*100,"last_trade_date":hist.iloc[-1].date if len(hist) else None,"last_update":meta.get("last_portfolio_update"),"positions":pos.to_dict("records") if len(pos) else [],"pending_orders":pend.to_dict("records") if len(pend) else []},"runtime":{"generated_at":now(),"last_signal_at":meta.get("last_signal_at"),"last_portfolio_update":meta.get("last_portfolio_update"),"stale":False}}
     DASH.parent.mkdir(parents=True,exist_ok=True); DASH.write_text(json.dumps(out,indent=2,ensure_ascii=False),encoding="utf-8")
 
