@@ -182,7 +182,7 @@ def scan(paths=None):
 
 def mark(paths=None):
     p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    meta=init_account(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); df=load_prices(); latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict()
+    meta=init_account(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); df=load_prices(paths); latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict()
     rows=[]; stock=0.; unreal=0.; op=0
     for _,r in pos.iterrows():
         if str(r.get("status","")).upper()!="OPEN": continue
