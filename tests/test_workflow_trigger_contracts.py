@@ -30,7 +30,7 @@ def test_scan_has_single_github_schedule_after_external_scheduler_removed():
     assert crons == ["0 14 * * 1-5"]
     assert "run: python scan.py" in workflow
     assert "mom_stop12_5.py --mode scan" in workflow
-    assert re.search(r"(?m)^  group: us-stock-scan$", workflow)
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
 
 
@@ -39,7 +39,7 @@ def test_review_keeps_only_dispatch_and_existing_weekday_schedule():
 
     assert events == {"workflow_dispatch", "schedule"}
     assert crons == ["23 22 * * 1-5"]
-    assert re.search(r"(?m)^  group: us-stock-portfolio-ledger$", workflow)
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
 
 
@@ -56,7 +56,7 @@ def test_dashboard_refresh_schedule_and_push_scope_remain_narrow():
         ".github/workflows/dashboard-data.yml",
     ):
         assert f"- {path}" in trigger
-    assert re.search(r"(?m)^  group: us-stock-portfolio-ledger$", workflow)
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
     assert 'workflows: ["美股盘中扫描"]' in trigger
     assert "types: [completed]" in trigger
