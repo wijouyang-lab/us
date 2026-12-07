@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T14:01:17Z",
-  "market_updated_at": "2026-12-07T14:01:13Z",
+  "generated_at": "2026-12-07T14:10:04Z",
+  "market_updated_at": "2026-12-07T14:10:02Z",
   "technical_updated_at": null,
   "network_status": "ok",
   "quote_backends": [
@@ -46,11 +46,11 @@
     "scan": {
       "latest": {
         "run_id": 47836804623,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-07T14:00:31Z",
         "started_at": "2026-12-07T14:00:31Z",
-        "updated_at": "2026-12-07T14:00:36Z",
+        "updated_at": "2026-12-07T14:08:22Z",
         "head_sha": "0a916fe4ca4c",
         "event": "workflow_dispatch",
         "run_number": 217,
@@ -58,9 +58,9 @@
         "html_url": "https://github.com/wijouyang-lab/us/actions/runs/47836804623"
       },
       "last_success": {
-        "run_id": 47349395661,
-        "completed_at": "2026-12-04T14:08:36Z",
-        "head_sha": "c8a7aee533f0"
+        "run_id": 47836804623,
+        "completed_at": "2026-12-07T14:08:22Z",
+        "head_sha": "0a916fe4ca4c"
       },
       "error": null
     },
