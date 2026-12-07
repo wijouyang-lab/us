@@ -1,8 +1,11 @@
 name: 美股盘中扫描
 
 on:
-  # 由**外部定时任务**通过 workflow_dispatch 触发（外部调度器已覆盖定时，避免 GitHub
-  # 自带 schedule 与外部触发重复占用并发额度）。
+  schedule:
+    # No external US scheduler found; single GitHub schedule.
+    - cron: '0 14 * * 1-5'
+  # 外部美国股票调度器未发现；使用本文件唯一的 GitHub schedule。
+  # workflow_dispatch 保留用于人工触发。
   # 下游 paper-trading.yml / watchlist-brief.yml 使用 workflow_run: types [completed]，
   # 对 workflow_dispatch 触发的 completed 事件同样生效 ✓。
   workflow_dispatch:
@@ -53,14 +56,12 @@ jobs:
           ENABLE_MACRO_PANEL: ${{ vars.ENABLE_MACRO_PANEL }}
         run: python scan.py
 
+      - name: MOM_STOP12.5 signal scan
+        run: python mom_stop12_5.py --mode scan
+
       # 买入决策前置到 scan（flag 门控，默认关闭）：repo variable 不存在 → 步骤跳过 → 走旧路径。
       # 仅执行买入决策（--buy-only 跳过 process_sells）；账本后续由 review 的 --no-buy 接管。
       # continue-on-error：即便失败也不阻断 scan 主流程与数据落盘。
-      - name: Scan buy decision (flag-gated)
-        if: env.ENABLE_SCAN_BUY_DECISION == '1'
-        run: python portfolio_50000.py --buy-only --data-dir .
-        continue-on-error: true
-
       # Quant Research 价格历史层：扫描成功后，为 Factor Snapshot 的历史 ticker
       # 批量更新 quant_factor_price_history.csv（幂等 upsert，绝不逐股重复请求）。
       - name: 更新 Quant 价格历史
@@ -142,6 +143,11 @@ jobs:
             # 成交时刻侧车（买入几点几分）随账本一起入库，Dashboard 才有时刻可显示
             if [ -f portfolio_50000_txn_time.csv ]; then git add portfolio_50000_txn_time.csv; fi
           fi
+
+          # MOM_STOP12.5 independent paper ledger and dashboard payload
+          for f in strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
 
           if git diff --cached --quiet; then
             echo "⚠️ 无可提交变更（无 pending 文件且缓存无更新）"
