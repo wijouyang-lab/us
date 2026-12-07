@@ -2,9 +2,13 @@
 """Workflow safety guards for the monthly Evolve job."""
 
 from pathlib import Path
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 WORKFLOW = REPO / ".github" / "workflows" / "evolve.yml"
+
+if not WORKFLOW.exists():
+    pytest.skip("Evolve was cancelled; no evolve workflow is allowed.", allow_module_level=True)
 
 ALLOWED_OUTPUTS = (
     "strategy_params.json",
