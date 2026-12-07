@@ -75,3 +75,27 @@ def test_old_orders_marked_expired():
 def test_deepseek_no_fallback_config():
     for f in ['.github/workflows/scan.yml','.github/workflows/review.yml']:
         t=Path(f).read_text(encoding='utf-8'); assert 'CLAWSOCKET_LIVE_MODEL: deepseek-flash' in t; assert 'CLAWSOCKET_AUTO_FALLBACK: "0"' in t; assert 'claude-fable-5-1' not in t
+
+
+def test_stop_triggers_below_line_not_above():
+    assert s.stop_triggered(90,100)
+    assert not s.stop_triggered(100,100)
+    assert not s.stop_triggered(101,100)
+
+def test_order_timing_requires_created_before_fill():
+    assert not s.can_fill_order('2026-11-30','2026-12-02','2026-12-01','2026-12-01','2026-12-08')
+    assert not s.can_fill_order('2026-11-30','2026-11-30','2026-12-01','2026-12-01','2026-12-08')
+    assert s.can_fill_order('2026-11-30','2026-11-30','2026-12-01','2026-12-01','2026-11-30')
+
+def test_order_cannot_fill_before_eligible():
+    assert not s.can_fill_order('2026-11-30','2026-11-30','2026-12-01','2026-12-02','2026-11-30')
+
+def test_pending_statuses_and_dashboard_consistent():
+    p=pd.read_csv('mom_stop12_5_pending_orders.csv'); d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text())
+    valid=set(p[p.status=='PENDING_NEXT_OPEN'].order_id)
+    shown=set(x['order_id'] for x in d['portfolio']['pending_orders'] if x.get('status')=='PENDING_NEXT_OPEN')
+    assert valid==shown and len(valid)==0
+
+def test_workflow_concurrency_is_shared():
+    a=Path('.github/workflows/scan.yml').read_text(); b=Path('.github/workflows/review.yml').read_text()
+    assert 'group: us-stock-ledger' in a and 'group: us-stock-ledger' in b

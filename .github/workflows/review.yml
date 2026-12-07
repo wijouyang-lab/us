@@ -9,7 +9,7 @@ on:
 
 # 与 dashboard-data 同 concurrency group，串行排队防账本覆盖；与 scan 独立。
 concurrency:
-  group: us-stock-portfolio-ledger
+  group: us-stock-ledger
   cancel-in-progress: false
 
 jobs:

@@ -13,7 +13,7 @@ on:
 # 防重复：同一时间只允许一个 Scan 在执行/排队。
 # cancel-in-progress: false —— 已有 Scan 正在跑时，新触发排队等待，绝不取消正在跑的那个。
 concurrency:
-  group: us-stock-scan
+  group: us-stock-ledger
   cancel-in-progress: false
 
 jobs:

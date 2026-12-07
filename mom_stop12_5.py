@@ -78,6 +78,18 @@ def stop_line(series):
     """POC08.4: rolling 20-session highest close * 0.875."""
     return pd.Series(series).rolling(20,min_periods=20).max()*0.875
 
+def stop_triggered(close, stop_price):
+    return bool(pd.notna(close) and pd.notna(stop_price) and float(close) < float(stop_price))
+
+def can_fill_order(signal_date, created_at, eligible_execution_date, actual_execution_date, effective_date):
+    """True only when a fill is provably next-session and not retroactive."""
+    try:
+        sig=pd.Timestamp(signal_date).normalize(); created=pd.Timestamp(created_at).normalize()
+        elig=pd.Timestamp(eligible_execution_date).normalize(); actual=pd.Timestamp(actual_execution_date).normalize(); eff=pd.Timestamp(effective_date).normalize()
+    except Exception:
+        return False
+    return actual==elig and actual>sig and created<=actual and actual>=eff
+
 def target_weights(top, n=None):
     n=len(top) if n is None else n
     if n<=0: return {}
@@ -174,6 +186,10 @@ def execute():
         if ex<effective:
             d=r.to_dict(); d["status"]="EXPIRED_BEFORE_EFFECTIVE_DATE"; d["reason"]="signal predates strategy migration"; keep.append(d); continue
         if ex>latest: keep.append(r.to_dict()); continue
+        created=pd.Timestamp(r.created_at).normalize()
+        eligible=r.get("eligible_execution_date","")
+        if created>ex or str(eligible)=="" or str(eligible)=="nan" or pd.Timestamp(eligible).normalize()!=ex or not can_fill_order(sig,created,eligible,ex,effective):
+            d=r.to_dict(); d["status"]="EXPIRED_INVALID_TIMING"; d["execution_status"]="EXPIRED_INVALID_TIMING"; d["reason"]="created/eligible/actual timing not provable"; keep.append(d); continue
         px=open_map.get((ex,r.ticker))
         if px is None or not math.isfinite(float(px)) or float(px)<=0:
             d=r.to_dict(); d["status"]="REJECTED_MISSING_PRICE"; keep.append(d); continue
@@ -185,7 +201,7 @@ def execute():
         stop=float(close_map.get((ex,r.ticker),px))*0.875
         fills.append({"portfolio_id":PORTFOLIO_ID,"strategy_id":STRATEGY_ID,"ticker":r.ticker,"shares":shares,"entry_price":float(px),"entry_date":str(ex.date()),"cost_basis":amount+cost,"stop_price":stop,"last_price":float(close_map.get((ex,r.ticker),px)),"market_value":shares*float(close_map.get((ex,r.ticker),px)),"unrealized_pnl":0.0,"weight_pct":0.0,"status":"OPEN","signal_date":str(sig.date())})
         txnrows=txn.to_dict("records") if len(txn) else []
-        txnrows.append({"txn_id":f"{STRATEGY_ID}|{sig.date()}|{r.ticker}|BUY","strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"execution_date":str(ex.date()),"ticker":r.ticker,"action":"BUY","shares":shares,"price":float(px),"amount":amount,"cost":cost,"cash_after":cash,"status":"FILLED","reason":"next-session open"})
+        txnrows.append({"txn_id":f"{STRATEGY_ID}|{sig.date()}|{r.ticker}|BUY|{ex.date()}","strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"execution_date":str(ex.date()),"ticker":r.ticker,"action":"BUY","shares":shares,"price":float(px),"amount":amount,"cost":cost,"cash_after":cash,"status":"FILLED","reason":"next-session open"})
         txn=pd.DataFrame(txnrows)
     if fills:
         allpos=pd.concat([pos,pd.DataFrame(fills)],ignore_index=True) if len(pos) else pd.DataFrame(fills)
