@@ -19,6 +19,6 @@
     var age = rt.generated_at ? (Date.now()-Date.parse(rt.generated_at))/3600000 : 999;
     txt('momRuntime', rt.generated_at||'—');
     var warn=document.getElementById('momStaleWarn'); if(warn){warn.style.display=(age>48)?'block':'none';}
-    var pending=(p.pending_orders||[]).length; txt('momPending',pending);
+    var pending=(p.pending_orders||[]).filter(function(o){return o.status==='PENDING_NEXT_OPEN';}).length; txt('momPending',pending);
   }).catch(function(){var w=document.getElementById('momStaleWarn'); if(w){w.textContent='STALE_DATA: mom_stop12_5.json unavailable'; w.style.display='block';}});
 })();

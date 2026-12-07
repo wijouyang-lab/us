@@ -13,6 +13,7 @@ import argparse, csv, json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
+import us_market_calendar as mc
 
 ROOT = Path(__file__).resolve().parent
 STRATEGY_ID = "MOM_STOP12_5"
@@ -49,11 +50,39 @@ def load_prices():
     df=df.sort_values(["Ticker","Date"]).drop_duplicates(["Ticker","Date"])
     return df
 
+def _calendar():
+    return mc.get_calendar()
+
 def month_end_signal_date(df):
-    dates=pd.DatetimeIndex(sorted(df.Date.unique()))
-    latest=dates[-1]
-    prior=dates[dates.to_period("M") < latest.to_period("M")]
-    return prior[-1] if len(prior) else latest
+    """Last completed month-end XNYS session, robust to partial current month."""
+    dates=pd.DatetimeIndex(sorted(set(pd.to_datetime(df.Date))))
+    latest=dates[-1]; cal=_calendar()
+    # last session of the latest month and every prior month
+    periods=pd.period_range(dates[0].to_period("M"), latest.to_period("M"), freq="M")
+    for per in reversed(periods):
+        start=per.to_timestamp(how="start"); end=per.to_timestamp(how="end")
+        sessions=cal.sessions_in_range(start.normalize(),end.normalize())
+        if len(sessions)==0: continue
+        last=sessions[-1]
+        if last<=latest:
+            return pd.Timestamp(last)
+    return latest
+
+def next_session(dates, d):
+    """Next XNYS session strictly after d; fail closed if calendar unavailable."""
+    cal=_calendar(); start=pd.Timestamp(d).normalize()+pd.Timedelta(days=1)
+    sessions=cal.sessions_in_range(start,start+pd.Timedelta(days=14))
+    return pd.Timestamp(sessions[0]) if len(sessions) else None
+
+def stop_line(series):
+    """POC08.4: rolling 20-session highest close * 0.875."""
+    return pd.Series(series).rolling(20,min_periods=20).max()*0.875
+
+def target_weights(top, n=None):
+    n=len(top) if n is None else n
+    if n<=0: return {}
+    w=min(MAXW, INVEST/n)
+    return {t:w for t,_ in top}
 
 def ranks(df):
     px=df.pivot(index="Date",columns="Ticker",values="Close").sort_index()
@@ -105,9 +134,11 @@ def scan():
     n=len(top); weight=min(MAXW,INVEST/n); rows=[]
     for t,score in top:
         if (str(sig.date()),t) in existing: continue
-        rows.append({"order_id":f"{STRATEGY_ID}|{sig.date()}|{t}|BUY","strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"ticker":t,"side":"BUY","target_weight":weight,"reference_price":float(refs.get(t,float('nan'))),"status":"PENDING_NEXT_OPEN","reason":f"6-1 momentum rank; score={score:.6f}"})
+        nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+        effective=pd.Timestamp(meta.get("effective_date","2026-12-08")); status="PENDING_NEXT_OPEN" if (nxt is not None and pd.Timestamp(nxt)>=effective) else "EXPIRED_BEFORE_EFFECTIVE_DATE"
+        rows.append({"order_id":f"{STRATEGY_ID}|{sig.date()}|{t}|BUY","strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":weight,"reference_price":float(refs.get(t,float('nan'))),"execution_price":"","execution_status":status,"status":status,"reason":f"6-1 momentum rank; score={score:.6f}"})
     allrows=pending.to_dict("records")+rows if len(pending) else rows
-    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","ticker","side","target_weight","reference_price","status","reason"])
+    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","target_weight","reference_price","execution_price","execution_status","status","reason"])
     meta["last_signal_at"]=now(); meta["last_signal_date"]=str(sig.date()); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"signal_date":str(sig.date()),"top_n":len(top),"new_pending":len(rows),"target_weight":weight},indent=2))
 
@@ -160,13 +191,13 @@ def execute():
         allpos=pd.concat([pos,pd.DataFrame(fills)],ignore_index=True) if len(pos) else pd.DataFrame(fills)
         write_csv(POS,allpos.to_dict("records"),["portfolio_id","strategy_id","ticker","shares","entry_price","entry_date","cost_basis","stop_price","last_price","market_value","unrealized_pnl","weight_pct","status","signal_date"])
     if len(txn): write_csv(TXN,txn.to_dict("records"),["txn_id","strategy_id","signal_date","execution_date","ticker","action","shares","price","amount","cost","cash_after","status","reason"])
-    write_csv(PENDING,keep,["order_id","strategy_id","signal_date","created_at","ticker","side","target_weight","reference_price","status","reason"])
+    write_csv(PENDING,keep,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","target_weight","reference_price","execution_price","execution_status","status","reason"])
     meta["cash"]=round(cash,2); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"fills":len(fills),"remaining_pending":len(keep),"cash":cash},indent=2)); return 0
 
 def dash(meta=None,pos=None,hist=None):
     meta=meta or init_account(); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); pend=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    out={"schema":1,"generated_at":now(),"strategy":{"id":STRATEGY_ID,"name":"MOM_STOP12.5","status":meta.get("status"),"effective_date":meta.get("effective_date"),"version":VERSION,"source_poc":"POC08.4","backtest_return":1.0214,"backtest_cagr":0.1516,"backtest_sharpe":1.071,"backtest_max_drawdown":-0.1638,"max_drawdown_target":0.25,"last_signal_at":meta.get("last_signal_at"),"benchmark_status":meta.get("benchmark_status"),"pit_status":meta.get("pit_status")},"portfolio":{"portfolio_id":PORTFOLIO_ID,"cash":meta.get("cash"),"equity":meta.get("equity"),"positions_count":int((pos.status.astype(str).str.upper()=="OPEN").sum()) if len(pos) else 0,"realized_pnl":meta.get("realized_pnl"),"return_pct":(float(meta.get("equity",50000))/50000-1)*100,"last_trade_date":hist.iloc[-1].date if len(hist) else None,"last_update":meta.get("last_portfolio_update"),"positions":pos.to_dict("records") if len(pos) else [],"pending_orders":pend.to_dict("records") if len(pend) else []},"runtime":{"generated_at":now(),"last_signal_at":meta.get("last_signal_at"),"last_portfolio_update":meta.get("last_portfolio_update"),"stale":False}}
+    out={"schema":1,"generated_at":now(),"strategy":{"id":STRATEGY_ID,"name":"MOM_STOP12.5","status":meta.get("status"),"effective_date":meta.get("effective_date"),"version":VERSION,"source_poc":"POC08.4","backtest_return":1.0214,"backtest_cagr":0.1516,"backtest_sharpe":1.071,"backtest_max_drawdown":-0.1638,"max_drawdown_target":0.25,"model_id":"deepseek-flash","auto_fallback":False,"last_signal_at":meta.get("last_signal_at"),"benchmark_status":meta.get("benchmark_status"),"pit_status":meta.get("pit_status")},"portfolio":{"portfolio_id":PORTFOLIO_ID,"cash":meta.get("cash"),"equity":meta.get("equity"),"positions_count":int((pos.status.astype(str).str.upper()=="OPEN").sum()) if len(pos) else 0,"realized_pnl":meta.get("realized_pnl"),"return_pct":(float(meta.get("equity",50000))/50000-1)*100,"last_trade_date":hist.iloc[-1].date if len(hist) else None,"last_update":meta.get("last_portfolio_update"),"positions":pos.to_dict("records") if len(pos) else [],"pending_orders":pend.to_dict("records") if len(pend) else []},"runtime":{"generated_at":now(),"last_signal_at":meta.get("last_signal_at"),"last_portfolio_update":meta.get("last_portfolio_update"),"stale":False}}
     DASH.parent.mkdir(parents=True,exist_ok=True); DASH.write_text(json.dumps(out,indent=2,ensure_ascii=False),encoding="utf-8")
 
 def main():

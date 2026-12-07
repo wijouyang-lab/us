@@ -57,7 +57,7 @@ if _missing_env:
     sys.exit(1)
 
 US_TZ = ZoneInfo("America/New_York")
-TARGET_MODEL = os.environ.get("GPT_MODEL") or "claude-fable-5-1"
+TARGET_MODEL = os.environ.get("GPT_MODEL") or "deepseek-flash"
 
 STRATEGY_PARAMS_FILE = "strategy_params.json"
 def load_strategy_params():

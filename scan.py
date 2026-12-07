@@ -71,7 +71,7 @@ from us_market_calendar import (
 from pending_store import PendingStoreError, merge_pending_file
 
 # ==================== 环境检查 ====================
-TARGET_MODEL = os.environ.get("GPT_MODEL") or "claude-fable-5-1"
+TARGET_MODEL = os.environ.get("GPT_MODEL") or "deepseek-flash"
 TARGET_REGION = "美国市场"
 DEFAULT_STOP_LOSS_PCT = -5.0
 

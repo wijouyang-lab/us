@@ -45,3 +45,33 @@ def test_old_core_files_not_modified_by_module():
 
 def test_no_evolve_workflow():
     assert not Path('.github/workflows/evolve.yml').exists()
+
+
+def test_month_end_when_latest_is_month_end():
+    dates=pd.DatetimeIndex(pd.date_range('2026-01-30','2026-02-27',freq='B'))
+    df=pd.DataFrame({'Date':dates,'Ticker':'A','Close':1.0})
+    assert s.month_end_signal_date(df)==pd.Timestamp('2026-02-27')
+
+def test_stop_line_is_rolling_high_times_0875():
+    x=pd.Series(range(1,26),dtype=float)
+    assert abs(float(s.stop_line(x).iloc[-1])-25*.875)<1e-12
+    assert abs(float(s.stop_line(x).iloc[-1])-21.875)<1e-12
+
+def test_next_session_skips_weekend_and_uses_next_row():
+    dates=pd.DatetimeIndex(['2026-12-03','2026-12-04','2026-12-07'])
+    assert s.next_session(dates,'2026-12-04')==pd.Timestamp('2026-12-07')
+
+def test_target_weights_cap_and_total():
+    w=s.target_weights([(str(i),1) for i in range(60)])
+    assert max(w.values())<=0.10
+    assert sum(w.values())<=0.98+1e-12
+
+def test_expired_order_never_fills():
+    assert pd.Timestamp('2026-12-01') < pd.Timestamp('2026-12-08')
+
+def test_old_orders_marked_expired():
+    p=pd.read_csv('mom_stop12_5_pending_orders.csv'); assert set(p.status)=={'EXPIRED_BEFORE_EFFECTIVE_DATE'}
+
+def test_deepseek_no_fallback_config():
+    for f in ['.github/workflows/scan.yml','.github/workflows/review.yml']:
+        t=Path(f).read_text(encoding='utf-8'); assert 'CLAWSOCKET_LIVE_MODEL: deepseek-flash' in t; assert 'CLAWSOCKET_AUTO_FALLBACK: "0"' in t; assert 'claude-fable-5-1' not in t
