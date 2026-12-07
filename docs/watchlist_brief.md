@@ -2,77 +2,64 @@
 
 > 生成：`scripts/ticker_brief.py --watchlist ... --md`　仓库：us　日期：latest
 
-- 共 **24** 只票（HWM, ABNB, GEN, UNP, CHRW, CLX, CSX, NDAQ, ODFL, ADI, AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, AVGO, TSM, BRK-B, JPM, V, UNH, XOM）：**4** 只有 AI 快照记录，**11** 只有交易记录
+- 共 **24** 只票（LLY, GEN, AMGN, CSX, UNP, FAST, CSCO, FOXA, VZ, HSY, AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, AVGO, TSM, BRK-B, JPM, V, UNH, XOM）：**3** 只有 AI 快照记录，**8** 只有交易记录
 
 ## 宏观环境（结论化，仅打印一次）
 
-- 恐惧贪婪指数：**39.83（恐惧）**　时间戳：2026-12-04T23:59:54+00:00
-- FedWatch（会议 2026-12-09，目标区间 3.75%-4.00%）：加息 25bp **91.4%**
+- 恐惧贪婪指数：**39.46（恐惧）**　时间戳：2026-12-07T13:42:32+00:00
+- FedWatch（会议 2026-12-09，目标区间 3.75%-4.00%）：加息 25bp **98.7%**
 - 宏观指标：
-  - 10Y国债：**5.04%**（前值 5.08%，2026-12-04，N/A）
-  - 5Y国债：**4.89%**（前值 4.92%，2026-12-04，N/A）
-  - 13周国债：**4.21%**（前值 4.21%，2026-12-04，N/A）
+  - 10Y国债：**5.01%**（前值 5.02%，2026-12-07，N/A）
+  - 5Y国债：**4.84%**（前值 4.86%，2026-12-07，N/A）
+  - 13周国债：**4.22%**（前值 4.22%，2026-12-07，N/A）
   - CPI：**指数 337.51**（前值 指数 336.94，2026-10-01，N/A）
   - 核心CPI：**指数 339.90**（前值 指数 338.90，2026-10-01，N/A）
   - 失业率：**4.00%**（前值 4.10%，2026-11-01，N/A）
-- 美联储讲话：最近一次 **Warsh**（12-04 07:15，Facebook）：The New York Times. . President Trump said Kevin M. Warsh, the chairman of the Federal Reserve, called him to laud the strength of the economy ahead of the central bank’s policy meeting next week, at which officials are expected to raise interest rates. Read - Facebook　立场：**N/A**
+- 美联储讲话：最近一次 **N/A**（12-06 16:00，Japan Today）：U.S. Federal Reserve expected to raise rates as inflation bites - Japan Today　立场：**N/A**
 
 ---
 
-## 1. `HWM`
+## 1. `LLY`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
-- 记录数：1
+- 记录数：2
 
 | Rec_Date | Tag | Snapshot_Type | Final_Score | AI_Score |
 |---|---|---|---|---|
-| 2026-10-07 | Core_Dragon | scan | N/A | N/A |
+| 2026-10-26 | Core_Dragon | scan | N/A | N/A |
+| 2026-10-21 | Core_Dragon | scan | N/A | N/A |
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：231.35
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Healthcare　Price：1424.07
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 9.6082 | 82 |
-| Momentum_20D_Pct | 8.3302 | 92 |
-| Momentum_60D_Pct | -0.5460 | 47 |
-| Realized_Volatility_20D_Pct | 45.2603 | 67 |
-| Volume_Ratio_20D | 0.5884 | 8 |
-| ZScore_20D | 2.1784 | 91 |
-| Beta_60D_SPY | 1.0516 | 73 |
-| Stock_RS_20D_vs_SPY | 11.9335 | 92 |
-| Quant_Score | 86.0000 | 100 |
-| MA20 | 217.4500 | 78 |
-| MA50 | 216.7800 | 78 |
-| ATR_Pct | 3.5600 | 62 |
-| KDJ_J | 106.9500 | 84 |
+| Momentum_5D_Pct | 2.2760 | 71 |
+| Momentum_20D_Pct | 4.3481 | 70 |
+| Momentum_60D_Pct | 26.8094 | 96 |
+| Realized_Volatility_20D_Pct | 28.7751 | 41 |
+| Volume_Ratio_20D | 0.9390 | 63 |
+| ZScore_20D | 0.9174 | 66 |
+| Beta_60D_SPY | 0.2947 | 39 |
+| Stock_RS_20D_vs_SPY | 5.0193 | 70 |
+| Quant_Score | 83.0000 | 100 |
+| MA20 | 1399.4100 | 100 |
+| MA50 | 1310.2800 | 100 |
+| ATR_Pct | 2.9400 | 44 |
+| KDJ_J | 90.6000 | 71 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
 - 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
-- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
-- 样本数：10（按日期倒序展示最近 10 笔）
-- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
-
-| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
-|---|---|---|---|---|---|---|
-| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
-| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
-| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
-| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
-| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
-| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
-| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
-| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
-| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
-| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
+- 该 ticker 无成交记录 → 退化为 同 Sector（Healthcare）
+- N/A（无成交记录）
 
 ---
 
-## 2. `ABNB`
+## 2. `GEN`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -80,24 +67,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：182.18
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：32.27
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 5.8263 | 75 |
-| Momentum_20D_Pct | 3.2942 | 80 |
-| Momentum_60D_Pct | 7.3984 | 70 |
-| Realized_Volatility_20D_Pct | 55.6908 | 76 |
-| Volume_Ratio_20D | 0.5318 | 2 |
-| ZScore_20D | 0.3489 | 52 |
-| Beta_60D_SPY | 0.7226 | 64 |
-| Stock_RS_20D_vs_SPY | 6.8974 | 80 |
-| Quant_Score | 83.0000 | 99 |
-| MA20 | 180.2300 | 73 |
-| MA50 | 171.8700 | 70 |
-| ATR_Pct | 3.4400 | 57 |
-| KDJ_J | 104.9200 | 80 |
+| Momentum_5D_Pct | 5.9075 | 87 |
+| Momentum_20D_Pct | 5.4575 | 76 |
+| Momentum_60D_Pct | 7.6743 | 69 |
+| Realized_Volatility_20D_Pct | 34.6336 | 55 |
+| Volume_Ratio_20D | 0.8676 | 49 |
+| ZScore_20D | 3.7379 | 99 |
+| Beta_60D_SPY | 0.2909 | 39 |
+| Stock_RS_20D_vs_SPY | 6.1287 | 76 |
+| Quant_Score | 82.0000 | 99 |
+| MA20 | 30.3100 | 10 |
+| MA50 | 26.8400 | 6 |
+| ATR_Pct | 3.4000 | 58 |
+| KDJ_J | 104.1100 | 94 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -121,7 +108,7 @@
 
 ---
 
-## 3. `GEN`
+## 3. `AMGN`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -129,199 +116,34 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：31.32
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Healthcare　Price：485.35
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 3.8117 | 67 |
-| Momentum_20D_Pct | 1.3920 | 71 |
-| Momentum_60D_Pct | 5.2419 | 64 |
-| Realized_Volatility_20D_Pct | 33.3032 | 48 |
-| Volume_Ratio_20D | 0.9267 | 62 |
-| ZScore_20D | 2.1934 | 92 |
-| Beta_60D_SPY | 0.3367 | 40 |
-| Stock_RS_20D_vs_SPY | 4.9953 | 71 |
-| Quant_Score | 81.0000 | 99 |
-| MA20 | 30.2300 | 9 |
-| MA50 | 26.6600 | 6 |
-| ATR_Pct | 3.5000 | 59 |
-| KDJ_J | 95.3300 | 64 |
+| Momentum_5D_Pct | 2.3772 | 72 |
+| Momentum_20D_Pct | 5.4467 | 75 |
+| Momentum_60D_Pct | 26.8988 | 96 |
+| Realized_Volatility_20D_Pct | 31.0289 | 46 |
+| Volume_Ratio_20D | 0.8116 | 38 |
+| ZScore_20D | 1.8553 | 89 |
+| Beta_60D_SPY | 0.4581 | 51 |
+| Stock_RS_20D_vs_SPY | 6.1179 | 75 |
+| Quant_Score | 81.0000 | 98 |
+| MA20 | 463.7500 | 95 |
+| MA50 | 445.0500 | 95 |
+| ATR_Pct | 2.6000 | 33 |
+| KDJ_J | 101.0600 | 90 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
 - 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
-- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
-- 样本数：10（按日期倒序展示最近 10 笔）
-- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
-
-| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
-|---|---|---|---|---|---|---|
-| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
-| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
-| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
-| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
-| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
-| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
-| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
-| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
-| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
-| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
+- 该 ticker 无成交记录 → 退化为 同 Sector（Healthcare）
+- N/A（无成交记录）
 
 ---
 
-## 4. `UNP`
-
-### 1. AI 历史（ai_snapshot.csv）
-
-- N/A（无 AI 快照记录）
-
-### 2. 因子位置（quant_factor_snapshot.csv）
-
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：301.96
-
-| 因子 | 值 | 当日百分位 |
-|---|---|---|
-| Momentum_5D_Pct | 1.1998 | 49 |
-| Momentum_20D_Pct | -2.1295 | 44 |
-| Momentum_60D_Pct | 6.0476 | 66 |
-| Realized_Volatility_20D_Pct | 27.1809 | 35 |
-| Volume_Ratio_20D | 0.8684 | 55 |
-| ZScore_20D | 0.6424 | 59 |
-| Beta_60D_SPY | 0.2797 | 35 |
-| Stock_RS_20D_vs_SPY | 1.4738 | 44 |
-| Quant_Score | 81.0000 | 99 |
-| MA20 | 297.8600 | 89 |
-| MA50 | 291.2400 | 87 |
-| ATR_Pct | 2.0900 | 14 |
-| KDJ_J | 95.4700 | 64 |
-
-### 3. 交易明细（portfolio_50000_transactions.csv）
-
-- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
-- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
-- 样本数：10（按日期倒序展示最近 10 笔）
-- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
-
-| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
-|---|---|---|---|---|---|---|
-| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
-| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
-| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
-| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
-| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
-| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
-| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
-| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
-| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
-| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
-
----
-
-## 5. `CHRW`
-
-### 1. AI 历史（ai_snapshot.csv）
-
-- 记录数：1
-
-| Rec_Date | Tag | Snapshot_Type | Final_Score | AI_Score |
-|---|---|---|---|---|
-| 2026-10-08 | Core_Dragon | scan | N/A | N/A |
-
-### 2. 因子位置（quant_factor_snapshot.csv）
-
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：147.75
-
-| 因子 | 值 | 当日百分位 |
-|---|---|---|
-| Momentum_5D_Pct | 2.0232 | 56 |
-| Momentum_20D_Pct | 10.3930 | 95 |
-| Momentum_60D_Pct | -1.7946 | 45 |
-| Realized_Volatility_20D_Pct | 34.6023 | 51 |
-| Volume_Ratio_20D | 1.3990 | 91 |
-| ZScore_20D | 1.7908 | 87 |
-| Beta_60D_SPY | 0.4394 | 48 |
-| Stock_RS_20D_vs_SPY | 13.9962 | 95 |
-| Quant_Score | 80.0000 | 97 |
-| MA20 | 137.3500 | 64 |
-| MA50 | 139.1000 | 63 |
-| ATR_Pct | 3.5500 | 61 |
-| KDJ_J | 86.5700 | 50 |
-
-### 3. 交易明细（portfolio_50000_transactions.csv）
-
-- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
-- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
-- 样本数：10（按日期倒序展示最近 10 笔）
-- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
-
-| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
-|---|---|---|---|---|---|---|
-| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
-| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
-| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
-| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
-| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
-| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
-| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
-| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
-| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
-| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
-
----
-
-## 6. `CLX`
-
-### 1. AI 历史（ai_snapshot.csv）
-
-- N/A（无 AI 快照记录）
-
-### 2. 因子位置（quant_factor_snapshot.csv）
-
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：111.99
-
-| 因子 | 值 | 当日百分位 |
-|---|---|---|
-| Momentum_5D_Pct | 0.9465 | 46 |
-| Momentum_20D_Pct | 12.9387 | 96 |
-| Momentum_60D_Pct | 24.9609 | 96 |
-| Realized_Volatility_20D_Pct | 33.1835 | 48 |
-| Volume_Ratio_20D | 0.6123 | 11 |
-| ZScore_20D | 1.3968 | 78 |
-| Beta_60D_SPY | 0.3027 | 37 |
-| Stock_RS_20D_vs_SPY | 16.5419 | 96 |
-| Quant_Score | 80.0000 | 97 |
-| MA20 | 107.3500 | 54 |
-| MA50 | 94.2600 | 48 |
-| ATR_Pct | 2.8600 | 39 |
-| KDJ_J | 95.1300 | 63 |
-
-### 3. 交易明细（portfolio_50000_transactions.csv）
-
-- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
-- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
-- 样本数：10（按日期倒序展示最近 10 笔）
-- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
-
-| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
-|---|---|---|---|---|---|---|
-| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
-| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
-| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
-| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
-| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
-| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
-| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
-| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
-| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
-| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
-
----
-
-## 7. `CSX`
+## 4. `CSX`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -334,24 +156,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：52.68
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：52.36
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 2.9711 | 63 |
-| Momentum_20D_Pct | 1.2104 | 70 |
-| Momentum_60D_Pct | 8.9105 | 74 |
-| Realized_Volatility_20D_Pct | 26.6938 | 33 |
-| Volume_Ratio_20D | 0.9034 | 59 |
-| ZScore_20D | 1.5304 | 81 |
-| Beta_60D_SPY | 0.3524 | 42 |
-| Stock_RS_20D_vs_SPY | 4.8136 | 70 |
-| Quant_Score | 80.0000 | 97 |
-| MA20 | 51.1200 | 22 |
-| MA50 | 49.7800 | 21 |
-| ATR_Pct | 2.1200 | 15 |
-| KDJ_J | 106.7600 | 83 |
+| Momentum_5D_Pct | 1.9074 | 68 |
+| Momentum_20D_Pct | 3.0100 | 65 |
+| Momentum_60D_Pct | 6.7700 | 65 |
+| Realized_Volatility_20D_Pct | 25.2823 | 33 |
+| Volume_Ratio_20D | 0.7374 | 21 |
+| ZScore_20D | 1.1479 | 74 |
+| Beta_60D_SPY | 0.3640 | 45 |
+| Stock_RS_20D_vs_SPY | 3.6812 | 65 |
+| Quant_Score | 81.0000 | 98 |
+| MA20 | 51.2000 | 23 |
+| MA50 | 49.8900 | 21 |
+| ATR_Pct | 2.1100 | 14 |
+| KDJ_J | 95.3200 | 79 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -375,7 +197,7 @@
 
 ---
 
-## 8. `NDAQ`
+## 5. `UNP`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -383,24 +205,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：111.58
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：302.24
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 4.2122 | 69 |
-| Momentum_20D_Pct | 1.7138 | 74 |
-| Momentum_60D_Pct | 18.4250 | 90 |
-| Realized_Volatility_20D_Pct | 23.6700 | 24 |
-| Volume_Ratio_20D | 0.9349 | 63 |
-| ZScore_20D | 1.5144 | 80 |
-| Beta_60D_SPY | 0.4700 | 49 |
-| Stock_RS_20D_vs_SPY | 5.3170 | 74 |
-| Quant_Score | 80.0000 | 97 |
-| MA20 | 107.9300 | 54 |
-| MA50 | 101.5300 | 51 |
-| ATR_Pct | 2.2000 | 17 |
-| KDJ_J | 101.7100 | 74 |
+| Momentum_5D_Pct | 1.4603 | 62 |
+| Momentum_20D_Pct | 1.4398 | 54 |
+| Momentum_60D_Pct | 5.7597 | 62 |
+| Realized_Volatility_20D_Pct | 24.1550 | 29 |
+| Volume_Ratio_20D | 0.8101 | 38 |
+| ZScore_20D | 0.8070 | 63 |
+| Beta_60D_SPY | 0.2762 | 37 |
+| Stock_RS_20D_vs_SPY | 2.1110 | 54 |
+| Quant_Score | 81.0000 | 98 |
+| MA20 | 298.0800 | 88 |
+| MA50 | 291.8100 | 86 |
+| ATR_Pct | 2.0400 | 13 |
+| KDJ_J | 91.6200 | 73 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -424,7 +246,7 @@
 
 ---
 
-## 9. `ODFL`
+## 6. `FAST`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -432,24 +254,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：185.43
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：54.33
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 6.1663 | 76 |
-| Momentum_20D_Pct | 3.3670 | 81 |
-| Momentum_60D_Pct | 1.9070 | 55 |
-| Realized_Volatility_20D_Pct | 37.1877 | 56 |
-| Volume_Ratio_20D | 1.0177 | 72 |
-| ZScore_20D | 2.5032 | 95 |
-| Beta_60D_SPY | 0.6490 | 60 |
-| Stock_RS_20D_vs_SPY | 6.9702 | 81 |
-| Quant_Score | 80.0000 | 97 |
-| MA20 | 173.7100 | 72 |
-| MA50 | 177.7900 | 71 |
-| ATR_Pct | 3.4200 | 56 |
-| KDJ_J | 104.0600 | 79 |
+| Momentum_5D_Pct | 1.7225 | 65 |
+| Momentum_20D_Pct | 2.7032 | 63 |
+| Momentum_60D_Pct | 10.8549 | 76 |
+| Realized_Volatility_20D_Pct | 25.6923 | 34 |
+| Volume_Ratio_20D | 0.9378 | 63 |
+| ZScore_20D | 0.5637 | 56 |
+| Beta_60D_SPY | 0.5073 | 54 |
+| Stock_RS_20D_vs_SPY | 3.3744 | 63 |
+| Quant_Score | 80.0000 | 98 |
+| MA20 | 53.6800 | 24 |
+| MA50 | 52.2900 | 23 |
+| ATR_Pct | 2.3000 | 22 |
+| KDJ_J | 103.5100 | 93 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -473,7 +295,7 @@
 
 ---
 
-## 10. `ADI`
+## 7. `CSCO`
 
 ### 1. AI 历史（ai_snapshot.csv）
 
@@ -481,24 +303,157 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：365.89
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：109.46
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 9.8406 | 83 |
-| Momentum_20D_Pct | -9.9325 | 17 |
-| Momentum_60D_Pct | 0.2246 | 49 |
-| Realized_Volatility_20D_Pct | 104.3378 | 92 |
-| Volume_Ratio_20D | 0.6205 | 12 |
-| ZScore_20D | -0.2486 | 34 |
-| Beta_60D_SPY | 2.2393 | 91 |
-| Stock_RS_20D_vs_SPY | -6.3293 | 17 |
-| Quant_Score | 79.0000 | 97 |
-| MA20 | 370.4800 | 94 |
-| MA50 | 392.1700 | 94 |
-| ATR_Pct | 6.2100 | 89 |
-| KDJ_J | 79.8900 | 45 |
+| Momentum_5D_Pct | 12.7988 | 97 |
+| Momentum_20D_Pct | 14.3544 | 94 |
+| Momentum_60D_Pct | 1.8801 | 52 |
+| Realized_Volatility_20D_Pct | 55.6225 | 78 |
+| Volume_Ratio_20D | 0.9643 | 67 |
+| ZScore_20D | 2.9549 | 97 |
+| Beta_60D_SPY | 1.5371 | 81 |
+| Stock_RS_20D_vs_SPY | 15.0256 | 94 |
+| Quant_Score | 78.0000 | 98 |
+| MA20 | 98.1500 | 50 |
+| MA50 | 104.7100 | 53 |
+| ATR_Pct | 3.6400 | 65 |
+| KDJ_J | 105.9900 | 96 |
+
+### 3. 交易明细（portfolio_50000_transactions.csv）
+
+- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
+- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
+- 样本数：10（按日期倒序展示最近 10 笔）
+- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
+
+| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
+|---|---|---|---|---|---|---|
+| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
+| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
+| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
+| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
+| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
+| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
+| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
+| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
+| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
+| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
+
+---
+
+## 8. `FOXA`
+
+### 1. AI 历史（ai_snapshot.csv）
+
+- N/A（无 AI 快照记录）
+
+### 2. 因子位置（quant_factor_snapshot.csv）
+
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：68.37
+
+| 因子 | 值 | 当日百分位 |
+|---|---|---|
+| Momentum_5D_Pct | 4.1908 | 83 |
+| Momentum_20D_Pct | 1.0344 | 52 |
+| Momentum_60D_Pct | 4.8941 | 60 |
+| Realized_Volatility_20D_Pct | 30.9028 | 45 |
+| Volume_Ratio_20D | 0.7167 | 16 |
+| ZScore_20D | 1.2128 | 77 |
+| Beta_60D_SPY | 0.4795 | 52 |
+| Stock_RS_20D_vs_SPY | 1.7057 | 52 |
+| Quant_Score | 77.0000 | 97 |
+| MA20 | 66.4300 | 30 |
+| MA50 | 65.0800 | 30 |
+| ATR_Pct | 3.3200 | 55 |
+| KDJ_J | 92.7600 | 76 |
+
+### 3. 交易明细（portfolio_50000_transactions.csv）
+
+- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
+- 该 ticker 无成交记录 → 退化为 同 Sector（Other）
+- 样本数：10（按日期倒序展示最近 10 笔）
+- **历史同类交易汇总**：共 5 笔，胜率 60.0%，平均盈利 +$248.47，平均亏损 -$310.52，盈亏比 0.80
+
+| 时间 | Ticker | 操作 | 价格 | 股数 | 金额 | 已实现盈亏 |
+|---|---|---|---|---|---|---|
+| 2026-10-22 11:30:00 | APA | 卖出 | 48.14 | 200 | 9628.00 | -324.00 |
+| 2026-10-19 18:26:47 | APA | 买入 | 49.76 | 200 | 9952.00 | 0.00 |
+| 2026-10-16 18:26:27 | ADSK | 卖出 | 237.81 | 43 | 10225.83 | 274.77 |
+| 2026-10-14 18:27:00 | ISRG | 卖出 | 414.81 | 24 | 9955.44 | 233.76 |
+| 2026-10-13 18:26:54 | ANET | 卖出 | 204.98 | 47 | 9634.06 | -297.04 |
+| 2026-10-13 18:26:54 | KR | 卖出 | 60.68 | 168 | 10194.24 | 236.88 |
+| 2026-10-07 21:44:58 | ADSK | 买入 | 231.42 | 43 | 9951.06 | 0.00 |
+| 2026-10-07 21:44:58 | ANET | 买入 | 211.30 | 47 | 9931.10 | 0.00 |
+| 2026-10-07 21:44:58 | ISRG | 买入 | 405.07 | 24 | 9721.68 | 0.00 |
+| 2026-10-07 21:44:58 | KR | 买入 | 59.27 | 168 | 9957.36 | 0.00 |
+
+---
+
+## 9. `VZ`
+
+### 1. AI 历史（ai_snapshot.csv）
+
+- N/A（无 AI 快照记录）
+
+### 2. 因子位置（quant_factor_snapshot.csv）
+
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Communication　Price：48.45
+
+| 因子 | 值 | 当日百分位 |
+|---|---|---|
+| Momentum_5D_Pct | 1.9142 | 68 |
+| Momentum_20D_Pct | 5.0520 | 74 |
+| Momentum_60D_Pct | -3.0418 | 37 |
+| Realized_Volatility_20D_Pct | 16.0645 | 8 |
+| Volume_Ratio_20D | 1.1569 | 85 |
+| ZScore_20D | 2.9798 | 98 |
+| Beta_60D_SPY | -0.2701 | 4 |
+| Stock_RS_20D_vs_SPY | 5.7233 | 74 |
+| Quant_Score | 77.0000 | 97 |
+| MA20 | 46.7200 | 20 |
+| MA50 | 45.6100 | 19 |
+| ATR_Pct | 2.2300 | 20 |
+| KDJ_J | 79.2000 | 51 |
+
+### 3. 交易明细（portfolio_50000_transactions.csv）
+
+- 已启用侧车精确时刻（portfolio_50000_txn_time.csv）
+- 该 ticker 无成交记录 → 退化为 同 Sector（Communication）
+- N/A（无成交记录）
+
+---
+
+## 10. `HSY`
+
+### 1. AI 历史（ai_snapshot.csv）
+
+- N/A（无 AI 快照记录）
+
+### 2. 因子位置（quant_factor_snapshot.csv）
+
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：178.56
+
+| 因子 | 值 | 当日百分位 |
+|---|---|---|
+| Momentum_5D_Pct | -2.3034 | 25 |
+| Momentum_20D_Pct | 0.6369 | 47 |
+| Momentum_60D_Pct | 2.4206 | 54 |
+| Realized_Volatility_20D_Pct | 25.0691 | 32 |
+| Volume_Ratio_20D | 0.8902 | 55 |
+| ZScore_20D | 0.8453 | 64 |
+| Beta_60D_SPY | -0.3669 | 2 |
+| Stock_RS_20D_vs_SPY | 1.3081 | 47 |
+| Quant_Score | 76.0000 | 95 |
+| MA20 | 176.2600 | 73 |
+| MA50 | 169.9100 | 70 |
+| ATR_Pct | 2.9100 | 43 |
+| KDJ_J | 48.5200 | 22 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -530,24 +485,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Technology　Price：346.85
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Technology　Price：345.87
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | -2.4551 | 22 |
-| Momentum_20D_Pct | -0.7611 | 55 |
-| Momentum_60D_Pct | 9.9924 | 77 |
-| Realized_Volatility_20D_Pct | 19.5821 | 14 |
-| Volume_Ratio_20D | 0.7079 | 29 |
-| ZScore_20D | -0.9851 | 18 |
-| Beta_60D_SPY | 0.4779 | 50 |
-| Stock_RS_20D_vs_SPY | 2.8422 | 55 |
-| Quant_Score | 24.0000 | 6 |
-| MA20 | 351.0800 | 93 |
-| MA50 | 344.5000 | 92 |
-| ATR_Pct | 2.1900 | 17 |
-| KDJ_J | 38.1400 | 18 |
+| Momentum_5D_Pct | -3.5338 | 17 |
+| Momentum_20D_Pct | 0.4939 | 46 |
+| Momentum_60D_Pct | 5.9099 | 63 |
+| Realized_Volatility_20D_Pct | 18.8029 | 13 |
+| Volume_Ratio_20D | 0.7717 | 31 |
+| ZScore_20D | -1.1520 | 14 |
+| Beta_60D_SPY | 0.4947 | 53 |
+| Stock_RS_20D_vs_SPY | 1.1651 | 46 |
+| Quant_Score | 22.0000 | 6 |
+| MA20 | 351.1700 | 92 |
+| MA50 | 344.7000 | 91 |
+| ATR_Pct | 2.1700 | 17 |
+| KDJ_J | 12.7300 | 6 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -565,24 +520,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Technology　Price：467.11
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Technology　Price：450.00
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | -4.6578 | 9 |
-| Momentum_20D_Pct | -15.9572 | 4 |
-| Momentum_60D_Pct | -4.9914 | 37 |
-| Realized_Volatility_20D_Pct | 26.0647 | 32 |
-| Volume_Ratio_20D | 0.6865 | 24 |
-| ZScore_20D | -1.8264 | 6 |
-| Beta_60D_SPY | 0.8238 | 68 |
-| Stock_RS_20D_vs_SPY | -12.3539 | 4 |
-| Quant_Score | 20.0000 | 0 |
-| MA20 | 505.3000 | 96 |
-| MA50 | 517.7000 | 96 |
-| ATR_Pct | 3.2600 | 50 |
-| KDJ_J | 2.6300 | 1 |
+| Momentum_5D_Pct | -8.6943 | 3 |
+| Momentum_20D_Pct | -16.0338 | 2 |
+| Momentum_60D_Pct | -8.6183 | 30 |
+| Realized_Volatility_20D_Pct | 26.1881 | 36 |
+| Volume_Ratio_20D | 1.0002 | 72 |
+| ZScore_20D | -2.4538 | 1 |
+| Beta_60D_SPY | 0.8630 | 69 |
+| Stock_RS_20D_vs_SPY | -15.3626 | 2 |
+| Quant_Score | 18.0000 | 2 |
+| MA20 | 501.0000 | 96 |
+| MA50 | 516.7400 | 96 |
+| ATR_Pct | 3.4800 | 61 |
+| KDJ_J | 1.0600 | 2 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -600,24 +555,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Technology　Price：150.57
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Technology　Price：138.81
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 0.8506 | 45 |
-| Momentum_20D_Pct | -24.7639 | 1 |
-| Momentum_60D_Pct | -32.6821 | 4 |
-| Realized_Volatility_20D_Pct | 138.3310 | 98 |
-| Volume_Ratio_20D | 0.7070 | 29 |
-| ZScore_20D | -0.6674 | 23 |
-| Beta_60D_SPY | 3.0392 | 95 |
-| Stock_RS_20D_vs_SPY | -21.1607 | 1 |
-| Quant_Score | 27.0000 | 8 |
-| MA20 | 159.2200 | 67 |
-| MA50 | 196.4300 | 74 |
-| ATR_Pct | 7.5500 | 93 |
-| KDJ_J | 65.0500 | 33 |
+| Momentum_5D_Pct | -7.7613 | 4 |
+| Momentum_20D_Pct | -23.5628 | 0 |
+| Momentum_60D_Pct | -36.4307 | 3 |
+| Realized_Volatility_20D_Pct | 137.2881 | 99 |
+| Volume_Ratio_20D | 0.9012 | 56 |
+| ZScore_20D | -1.4423 | 10 |
+| Beta_60D_SPY | 3.0803 | 95 |
+| Stock_RS_20D_vs_SPY | -22.8916 | 0 |
+| Quant_Score | 9.0000 | 0 |
+| MA20 | 157.0800 | 68 |
+| MA50 | 194.7100 | 74 |
+| ATR_Pct | 8.3200 | 94 |
+| KDJ_J | 23.1400 | 13 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -635,24 +590,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Communication　Price：291.71
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Communication　Price：285.39
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 6.8143 | 79 |
-| Momentum_20D_Pct | 0.9622 | 67 |
-| Momentum_60D_Pct | -11.7768 | 22 |
-| Realized_Volatility_20D_Pct | 46.6652 | 68 |
-| Volume_Ratio_20D | 0.6996 | 27 |
-| ZScore_20D | 0.7217 | 62 |
-| Beta_60D_SPY | 1.1443 | 75 |
-| Stock_RS_20D_vs_SPY | 4.5654 | 67 |
-| Quant_Score | 73.0000 | 86 |
-| MA20 | 285.1400 | 87 |
-| MA50 | 312.4900 | 89 |
-| ATR_Pct | 3.8300 | 67 |
-| KDJ_J | 93.6900 | 61 |
+| Momentum_5D_Pct | 3.7933 | 80 |
+| Momentum_20D_Pct | 0.9980 | 52 |
+| Momentum_60D_Pct | -14.1942 | 18 |
+| Realized_Volatility_20D_Pct | 46.6428 | 70 |
+| Volume_Ratio_20D | 0.7476 | 24 |
+| ZScore_20D | 0.0267 | 40 |
+| Beta_60D_SPY | 1.1568 | 75 |
+| Stock_RS_20D_vs_SPY | 1.6692 | 52 |
+| Quant_Score | 66.0000 | 76 |
+| MA20 | 285.2800 | 87 |
+| MA50 | 311.3500 | 88 |
+| ATR_Pct | 3.9200 | 69 |
+| KDJ_J | 76.1100 | 46 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -670,24 +625,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Consumer Discretionary　Price：258.78
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Consumer Discretionary　Price：254.52
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 5.8708 | 76 |
-| Momentum_20D_Pct | -2.7253 | 40 |
-| Momentum_60D_Pct | 2.5277 | 57 |
-| Realized_Volatility_20D_Pct | 40.3444 | 62 |
-| Volume_Ratio_20D | 0.6888 | 25 |
-| ZScore_20D | -0.1791 | 36 |
-| Beta_60D_SPY | 1.1606 | 76 |
-| Stock_RS_20D_vs_SPY | 0.8780 | 40 |
-| Quant_Score | 37.0000 | 53 |
-| MA20 | 259.6900 | 86 |
-| MA50 | 255.7000 | 85 |
-| ATR_Pct | 3.8100 | 66 |
-| KDJ_J | 84.4500 | 48 |
+| Momentum_5D_Pct | 0.1574 | 46 |
+| Momentum_20D_Pct | -2.1867 | 30 |
+| Momentum_60D_Pct | 1.0441 | 48 |
+| Realized_Volatility_20D_Pct | 40.0185 | 64 |
+| Volume_Ratio_20D | 0.7931 | 36 |
+| ZScore_20D | -0.7410 | 21 |
+| Beta_60D_SPY | 1.1630 | 75 |
+| Stock_RS_20D_vs_SPY | -1.5155 | 30 |
+| Quant_Score | 35.0000 | 50 |
+| MA20 | 259.4100 | 84 |
+| MA50 | 255.8000 | 83 |
+| ATR_Pct | 3.7900 | 67 |
+| KDJ_J | 74.8800 | 45 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -705,24 +660,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Communication　Price：627.51
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Communication　Price：625.70
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 2.8890 | 62 |
-| Momentum_20D_Pct | -0.3952 | 56 |
-| Momentum_60D_Pct | -4.0050 | 39 |
-| Realized_Volatility_20D_Pct | 50.0594 | 72 |
-| Volume_Ratio_20D | 0.6287 | 13 |
-| ZScore_20D | 0.3519 | 53 |
-| Beta_60D_SPY | 1.4295 | 80 |
-| Stock_RS_20D_vs_SPY | 3.2080 | 56 |
-| Quant_Score | 78.0000 | 95 |
-| MA20 | 619.6100 | 98 |
-| MA50 | 664.7000 | 97 |
-| ATR_Pct | 3.8400 | 67 |
-| KDJ_J | 91.8900 | 58 |
+| Momentum_5D_Pct | -0.5183 | 40 |
+| Momentum_20D_Pct | 3.4078 | 66 |
+| Momentum_60D_Pct | -2.8989 | 38 |
+| Realized_Volatility_20D_Pct | 47.8327 | 71 |
+| Volume_Ratio_20D | 0.8721 | 51 |
+| ZScore_20D | 0.2762 | 49 |
+| Beta_60D_SPY | 1.3992 | 79 |
+| Stock_RS_20D_vs_SPY | 4.0790 | 66 |
+| Quant_Score | 76.0000 | 95 |
+| MA20 | 620.6500 | 98 |
+| MA50 | 661.6600 | 97 |
+| ATR_Pct | 3.9000 | 69 |
+| KDJ_J | 77.9000 | 48 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -740,24 +695,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Consumer Discretionary　Price：424.76
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Consumer Discretionary　Price：410.65
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 11.7378 | 86 |
-| Momentum_20D_Pct | 10.2729 | 95 |
-| Momentum_60D_Pct | 15.4835 | 87 |
-| Realized_Volatility_20D_Pct | 74.9273 | 86 |
-| Volume_Ratio_20D | 0.7001 | 27 |
-| ZScore_20D | 1.8665 | 88 |
-| Beta_60D_SPY | 2.1054 | 88 |
-| Stock_RS_20D_vs_SPY | 13.8761 | 95 |
-| Quant_Score | 66.0000 | 73 |
-| MA20 | 386.9900 | 95 |
-| MA50 | 381.6200 | 93 |
-| ATR_Pct | 4.2600 | 72 |
-| KDJ_J | 107.3500 | 85 |
+| Momentum_5D_Pct | 2.6625 | 72 |
+| Momentum_20D_Pct | 19.4827 | 95 |
+| Momentum_60D_Pct | 12.9525 | 80 |
+| Realized_Volatility_20D_Pct | 63.7664 | 82 |
+| Volume_Ratio_20D | 0.9051 | 57 |
+| ZScore_20D | 1.0252 | 70 |
+| Beta_60D_SPY | 2.1118 | 88 |
+| Stock_RS_20D_vs_SPY | 20.1539 | 95 |
+| Quant_Score | 53.0000 | 61 |
+| MA20 | 390.3400 | 94 |
+| MA50 | 382.2800 | 93 |
+| ATR_Pct | 4.3800 | 73 |
+| KDJ_J | 88.0300 | 66 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -775,24 +730,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Technology　Price：344.08
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Technology　Price：317.18
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 14.3655 | 89 |
-| Momentum_20D_Pct | 5.7146 | 88 |
-| Momentum_60D_Pct | -5.5711 | 36 |
-| Realized_Volatility_20D_Pct | 84.6241 | 89 |
-| Volume_Ratio_20D | 0.5056 | 1 |
-| ZScore_20D | 0.8180 | 64 |
-| Beta_60D_SPY | 2.0816 | 87 |
-| Stock_RS_20D_vs_SPY | 9.3179 | 88 |
-| Quant_Score | 71.0000 | 82 |
-| MA20 | 327.5900 | 91 |
-| MA50 | 338.0700 | 91 |
-| ATR_Pct | 5.2100 | 84 |
-| KDJ_J | 100.9800 | 72 |
+| Momentum_5D_Pct | 1.5496 | 63 |
+| Momentum_20D_Pct | 8.7984 | 84 |
+| Momentum_60D_Pct | -12.0971 | 23 |
+| Realized_Volatility_20D_Pct | 80.5940 | 90 |
+| Volume_Ratio_20D | 0.8729 | 51 |
+| ZScore_20D | -0.4810 | 29 |
+| Beta_60D_SPY | 2.1530 | 89 |
+| Stock_RS_20D_vs_SPY | 9.4696 | 84 |
+| Quant_Score | 20.0000 | 3 |
+| MA20 | 328.8700 | 91 |
+| MA50 | 337.4000 | 91 |
+| ATR_Pct | 5.9500 | 86 |
+| KDJ_J | 81.5100 | 56 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -810,9 +765,9 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
 - Sector：N/A　Price：N/A
-- 提示：该 ticker 在 2026-12-04 无因子快照
+- 提示：该 ticker 在 2026-12-07 无因子快照
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -833,24 +788,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Other　Price：574.46
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Other　Price：581.95
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | -0.8389 | 31 |
-| Momentum_20D_Pct | -0.7995 | 54 |
-| Momentum_60D_Pct | 13.3683 | 84 |
-| Realized_Volatility_20D_Pct | 13.2881 | 2 |
-| Volume_Ratio_20D | 0.6688 | 20 |
-| ZScore_20D | -0.6212 | 24 |
-| Beta_60D_SPY | 0.1076 | 23 |
-| Stock_RS_20D_vs_SPY | 2.8037 | 54 |
-| Quant_Score | 32.0000 | 31 |
-| MA20 | 578.8500 | 97 |
-| MA50 | 547.3600 | 96 |
-| ATR_Pct | 1.5200 | 0 |
-| KDJ_J | 50.2700 | 24 |
+| Momentum_5D_Pct | 0.1997 | 47 |
+| Momentum_20D_Pct | 1.6808 | 56 |
+| Momentum_60D_Pct | 14.7830 | 83 |
+| Realized_Volatility_20D_Pct | 13.3944 | 3 |
+| Volume_Ratio_20D | 0.7688 | 31 |
+| ZScore_20D | 0.4124 | 52 |
+| Beta_60D_SPY | 0.0886 | 24 |
+| Stock_RS_20D_vs_SPY | 2.3521 | 56 |
+| Quant_Score | 66.0000 | 76 |
+| MA20 | 579.3300 | 97 |
+| MA50 | 548.9000 | 96 |
+| ATR_Pct | 1.5200 | 1 |
+| KDJ_J | 77.4300 | 47 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -882,24 +837,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Financials　Price：320.91
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Financials　Price：317.85
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 1.3165 | 52 |
-| Momentum_20D_Pct | -8.8609 | 20 |
-| Momentum_60D_Pct | -9.5289 | 27 |
-| Realized_Volatility_20D_Pct | 27.1235 | 34 |
-| Volume_Ratio_20D | 0.8458 | 51 |
-| ZScore_20D | -0.7951 | 21 |
-| Beta_60D_SPY | 0.7304 | 64 |
-| Stock_RS_20D_vs_SPY | -5.2576 | 20 |
-| Quant_Score | 57.0000 | 62 |
-| MA20 | 328.8600 | 91 |
-| MA50 | 333.0700 | 91 |
+| Momentum_5D_Pct | -1.5822 | 29 |
+| Momentum_20D_Pct | -5.7776 | 18 |
+| Momentum_60D_Pct | -10.1001 | 27 |
+| Realized_Volatility_20D_Pct | 23.3666 | 26 |
+| Volume_Ratio_20D | 0.9072 | 58 |
+| ZScore_20D | -1.0027 | 16 |
+| Beta_60D_SPY | 0.7277 | 65 |
+| Stock_RS_20D_vs_SPY | -5.1063 | 18 |
+| Quant_Score | 22.0000 | 6 |
+| MA20 | 327.8900 | 90 |
+| MA50 | 332.6500 | 90 |
 | ATR_Pct | 2.3100 | 22 |
-| KDJ_J | 78.5600 | 43 |
+| KDJ_J | 59.3700 | 29 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -917,24 +872,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Financials　Price：430.33
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Financials　Price：430.97
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 1.3996 | 53 |
-| Momentum_20D_Pct | -1.4293 | 49 |
-| Momentum_60D_Pct | 17.1317 | 89 |
-| Realized_Volatility_20D_Pct | 24.5283 | 28 |
-| Volume_Ratio_20D | 0.7494 | 36 |
-| ZScore_20D | 0.9875 | 69 |
-| Beta_60D_SPY | 0.4007 | 45 |
-| Stock_RS_20D_vs_SPY | 2.1739 | 49 |
-| Quant_Score | 34.0000 | 45 |
-| MA20 | 421.0900 | 95 |
-| MA50 | 403.5100 | 95 |
-| ATR_Pct | 2.0500 | 13 |
-| KDJ_J | 107.3900 | 85 |
+| Momentum_5D_Pct | 0.3282 | 48 |
+| Momentum_20D_Pct | 1.9830 | 60 |
+| Momentum_60D_Pct | 17.3634 | 87 |
+| Realized_Volatility_20D_Pct | 21.5374 | 20 |
+| Volume_Ratio_20D | 0.6760 | 12 |
+| ZScore_20D | 1.1507 | 75 |
+| Beta_60D_SPY | 0.3934 | 46 |
+| Stock_RS_20D_vs_SPY | 2.6542 | 60 |
+| Quant_Score | 75.0000 | 93 |
+| MA20 | 421.5100 | 95 |
+| MA50 | 404.7700 | 94 |
+| ATR_Pct | 2.0000 | 12 |
+| KDJ_J | 98.9800 | 86 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -952,24 +907,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Healthcare　Price：362.97
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Healthcare　Price：362.16
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 4.8470 | 72 |
-| Momentum_20D_Pct | -11.3367 | 12 |
-| Momentum_60D_Pct | -7.6553 | 32 |
-| Realized_Volatility_20D_Pct | 51.7881 | 73 |
-| Volume_Ratio_20D | 0.8526 | 52 |
-| ZScore_20D | -0.3711 | 32 |
-| Beta_60D_SPY | 0.2243 | 32 |
-| Stock_RS_20D_vs_SPY | -7.7334 | 12 |
-| Quant_Score | 27.0000 | 8 |
-| MA20 | 371.6800 | 94 |
-| MA50 | 384.6000 | 93 |
-| ATR_Pct | 3.6600 | 64 |
-| KDJ_J | 106.4600 | 82 |
+| Momentum_5D_Pct | 3.0591 | 75 |
+| Momentum_20D_Pct | -8.4807 | 11 |
+| Momentum_60D_Pct | -6.7271 | 32 |
+| Realized_Volatility_20D_Pct | 50.7322 | 73 |
+| Volume_Ratio_20D | 0.7724 | 32 |
+| ZScore_20D | -0.3327 | 34 |
+| Beta_60D_SPY | 0.2157 | 34 |
+| Stock_RS_20D_vs_SPY | -7.8095 | 11 |
+| Quant_Score | 27.0000 | 26 |
+| MA20 | 370.0000 | 93 |
+| MA50 | 384.3400 | 93 |
+| ATR_Pct | 3.6000 | 64 |
+| KDJ_J | 105.2800 | 95 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
@@ -987,24 +942,24 @@
 
 ### 2. 因子位置（quant_factor_snapshot.csv）
 
-- 快照日期：2026-12-04（该日共 298 只；全表 42 个日期 / 12266 行）
-- Sector：Energy　Price：161.37
+- 快照日期：2026-12-07（该日共 299 只；全表 43 个日期 / 12565 行）
+- Sector：Energy　Price：162.30
 
 | 因子 | 值 | 当日百分位 |
 |---|---|---|
-| Momentum_5D_Pct | 2.0812 | 57 |
-| Momentum_20D_Pct | -4.6671 | 32 |
-| Momentum_60D_Pct | -1.7415 | 45 |
-| Realized_Volatility_20D_Pct | 23.3276 | 22 |
-| Volume_Ratio_20D | 0.6599 | 20 |
-| ZScore_20D | -0.5159 | 27 |
-| Beta_60D_SPY | -0.1763 | 8 |
-| Stock_RS_20D_vs_SPY | -1.0639 | 32 |
-| Quant_Score | 34.0000 | 45 |
-| MA20 | 163.1200 | 68 |
-| MA50 | 168.9100 | 69 |
-| ATR_Pct | 2.3200 | 23 |
-| KDJ_J | 68.3000 | 35 |
+| Momentum_5D_Pct | 1.3235 | 60 |
+| Momentum_20D_Pct | -1.8149 | 32 |
+| Momentum_60D_Pct | -1.7733 | 41 |
+| Realized_Volatility_20D_Pct | 22.0830 | 21 |
+| Volume_Ratio_20D | 0.7593 | 28 |
+| ZScore_20D | -0.2079 | 36 |
+| Beta_60D_SPY | -0.1783 | 7 |
+| Stock_RS_20D_vs_SPY | -1.1437 | 32 |
+| Quant_Score | 76.0000 | 95 |
+| MA20 | 162.9700 | 69 |
+| MA50 | 168.9100 | 70 |
+| ATR_Pct | 2.2300 | 20 |
+| KDJ_J | 71.6100 | 40 |
 
 ### 3. 交易明细（portfolio_50000_transactions.csv）
 
