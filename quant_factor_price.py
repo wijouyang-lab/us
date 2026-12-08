@@ -43,6 +43,8 @@ US_TZ = ZoneInfo("America/New_York")
 PRICE_HISTORY_PATH = "quant_factor_price_history.csv"
 # OHLCV 补采（STEP）：在原有 Date, Ticker, Close 基础上扩到 Open/High/Low/Close/Volume。
 # Close 列名与位置含义不变（仍紧邻 Ticker 之后、Volume 之前），兼容 Phase 2 回测的 price_map。
+MACRO_ETFS = ["QQQ", "SPY", "GLD", "TLT", "IEF", "DBC", "EFA", "SHY"]
+
 PRICE_HISTORY_COLUMNS = ["Date", "Ticker", "Open", "High", "Low", "Close", "Volume", "schema_version"]
 
 # 数据语义版本：v2 修复 yfinance 日线 tz-naive 日期标签被误当 UTC 瞬时、从而错标为前一日的问题。
@@ -320,9 +322,9 @@ def update_price_history(snapshot_path=SNAPSHOT_PATH, price_history_path=PRICE_H
     )
     if rebuild:
         # Full rebuild MUST preserve the whole historical universe, not only today's candidates.
-        tickers = sorted(set(snapshot_tickers).union(existing_tickers))
+        tickers = sorted(set(snapshot_tickers).union(existing_tickers).union(MACRO_ETFS))
     else:
-        tickers = snapshot_tickers
+        tickers = sorted(set(snapshot_tickers).union(MACRO_ETFS))
     result["unique_tickers"] = len(tickers)
     result["snapshot_tickers"] = len(snapshot_tickers)
     result["historical_tickers"] = len(existing_tickers)

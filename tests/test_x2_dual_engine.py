@@ -20,3 +20,27 @@ def test_bear_reduces_stocks():
 def test_registry_archive_7():
     d=json.loads((ROOT/'strategy_registry.json').read_text()); assert d['active_strategy_id']=='X2_DUAL_ENGINE_G3_X1'; assert len(d['strategy_archive'])==7
 def test_lab_page(): assert 'strategy_archive' in (ROOT/'strategy_lab.html').read_text() and 'X2' in (ROOT/'strategy_registry.json').read_text()
+
+import tempfile,hashlib
+import mom_stop12_5 as m
+
+def _acct(days=280):
+    base=ROOT/'.pytest_tmp'; base.mkdir(exist_ok=True); d=Path(tempfile.mkdtemp(dir=base)); pf=d/'p.csv'; rows=[]
+    dates=pd.bdate_range('2024-01-02',periods=days)
+    for t,tick in [('AAA',0),('QQQ',0),('GLD',0)]:
+        for i,dt in enumerate(dates):
+            px=100+i*.15 if t=='AAA' else 100+i*.05
+            if i==len(dates)-1: px*=.70
+            rows.append({'Date':dt.date().isoformat(),'Ticker':tick or t,'Open':px,'High':px*1.01,'Low':px*.99,'Close':px,'Volume':1000})
+    pd.DataFrame(rows).to_csv(pf,index=False)
+    p=m.AccountPaths(d/'meta.json',d/'pos.csv',d/'txn.csv',d/'pending.csv',d/'hist.csv',d/'dash.json',d/'reg.json',pf,ROOT/'sp500_constituents.csv'); m.init_account(p); return p
+
+def test_x2_mark_15pct_stock_stop_ignores_etfs():
+    p=_acct(); rows=[{'portfolio_id':'US-50000-001','strategy_id':m.STRATEGY_ID,'ticker':t,'shares':1,'entry_price':100,'entry_date':'2024-01-02','cost_basis':100,'stop_price':0,'last_price':100,'market_value':100,'unrealized_pnl':0,'weight_pct':0,'status':'OPEN','signal_date':'2024-01-02'} for t in ['AAA','QQQ','GLD']]
+    pd.DataFrame(rows).to_csv(p.pos,index=False)
+    m.mark(p); o=pd.read_csv(p.pending); sells=o[o.side=='SELL']; assert len(sells)==1 and sells.ticker.iloc[0]=='AAA'; assert not set(sells.ticker)&{'QQQ','GLD'}
+
+def test_x2_execute_enforces_20d_stop_cooldown():
+    p=_acct(); m.init_account(p); pd.DataFrame([{'txn_id':'T','strategy_id':m.STRATEGY_ID,'signal_date':'2024-02-01','execution_date':'2024-02-02','ticker':'AAA','action':'SELL','shares':1,'price':100,'amount':100,'cost':.1,'cash_after':50000,'status':'FILLED','reason':'trailing stop'}]).to_csv(p.txn,index=False)
+    pd.DataFrame([{'order_id':'B','strategy_id':m.STRATEGY_ID,'signal_date':'2024-02-02','created_at':'2024-02-02T12:00:00+00:00','eligible_execution_date':'2024-02-05','actual_execution_date':'','ticker':'AAA','side':'BUY','shares':1,'target_weight':0,'reference_price':100,'execution_price':'','execution_status':'PENDING_NEXT_OPEN','status':'PENDING_NEXT_OPEN','reason':'test'}]).to_csv(p.pending,index=False)
+    meta=json.loads(p.meta.read_text()); meta['effective_date']='2024-01-01'; p.meta.write_text(json.dumps(meta)); m.execute(p); o=pd.read_csv(p.pending); assert o[o.order_id=='B'].status.iloc[0].startswith('REJECTED_COOLDOWN')
