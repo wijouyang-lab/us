@@ -1,366 +1,366 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Invest Terminal · 美股与全球宏观 Dashboard</title>
-<link rel="stylesheet" href="app.css?v=runtime38">
-<link rel="stylesheet" href="dashboard/dividend_quality.css">
-<link rel="stylesheet" href="dashboard/ui_polish.css">
-</head>
-<body>
-
-<!-- ==================== HOME ==================== -->
-<div class="app" id="home">
-
-  <header class="brand">
-    <div class="brand-l">
-      <div class="logo">IT</div>
-      <div class="brand-t">
-        <h1>Invest Terminal</h1>
-        <p class="brand-sub">美股 · 全球宏观 · 量化 × AI 投研工作台</p>
-      </div>
-    </div>
-    <div class="brand-r">
-      <span class="tag" id="dataTag">加载中…</span>
-      <span class="tag" id="updatedTag">Data updated: —</span>
-      <span class="tag" id="sessionTag">—</span>
-    </div>
-  </header>
-
-  <!-- Scan / Review / Evolve 运行状态（latest + last_success，独立字段，绝不互相覆盖） -->
-  <section class="card runtime-strip" id="runtimeStrip">
-    <div class="rt-item">
-      <div class="rt-line">
-        <span class="rt-name">SCAN</span>
-        <span class="rt-status" id="scanStatus"></span>
-      </div>
-      <div class="rt-line"><span class="rt-val" id="scanRunTime">—</span></div>
-      <span class="rt-sha" id="scanRunSha"></span>
-    </div>
-    <div class="rt-item">
-      <div class="rt-line">
-        <span class="rt-name">REVIEW</span>
-        <span class="rt-status" id="reviewStatus"></span>
-      </div>
-      <div class="rt-line"><span class="rt-val" id="reviewRunTime">—</span></div>
-      <span class="rt-sha" id="reviewRunSha"></span>
-    </div>
-    <div class="rt-item">
-      <div class="rt-line">
-        <span class="rt-name">EVOLVE</span>
-        <span class="rt-status" id="evolveStatus"></span>
-      </div>
-      <div class="rt-line"><span class="rt-val" id="evolveRunTime">—</span></div>
-      <span class="rt-sha" id="evolveRunSha"></span>
-    </div>
-  </section>
-
-    <!-- 市场情绪指标（F&G + FedWatch；数据来自 market_indicators.json，flag 关时整块隐藏） -->
-    <section class="card sec" id="marketIndicatorsCard" style="display:none">
-      <div class="sec-h">
-        <h2>📊 市场情绪指标</h2>
-        <span class="sec-sub" id="miSub">Fear &amp; Greed · FedWatch</span>
-      </div>
-      <div id="marketIndicatorsBody"></div>
-    </section>
-
-  <!-- 决策输入总览（只读聚合；数据来自 decision_inputs.json，缺失时整块隐藏） -->
-  <section class="card sec" id="decisionInputsCard" style="display:none">
-    <div class="sec-h">
-      <h2>🧩 决策输入总览</h2>
-      <span class="sec-sub" id="decisionInputsSub">只读快照 · 权重/规则由量化研究定义</span>
-    </div>
-    <div id="decisionInputsBody"></div>
-  </section>
-
-  <!-- 金融新闻板块（市场流 + 个股联动；数据来自 dashboard/data/news_data.json，独立低频刷新） -->
-  <section class="card sec" id="newsCard">
-    <div class="sec-h">
-      <h2>📰 金融新闻</h2>
-      <span class="sec-sub" id="newsUpdated"></span>
-    </div>
-    <div id="newsMarket" class="news-block"></div>
-    <div id="newsTickers" class="news-block"></div>
-  </section>
-
-  <!-- 🌍 Global Markets · 美股宏观（合并板块：全球市场 + 九项宏观指标 + 重要讲话） -->
-  <section class="card sec" id="macroCard">
-    <div class="sec-h">
-      <h2>🌍 Global Markets · 美股宏观</h2>
-      <span class="sec-sub" id="macroSub">全球市场 · 经济数据 · 重要人物讲话</span>
-    </div>
-    <div class="news-sub" style="margin-bottom:6px">🌐 全球市场</div>
-    <div id="macroGlobal"></div>
-    <div id="macroBody"></div>
-  </section>
-
-  <!-- 持仓供应链分析（serenity-skill；数据来自 skill_serenity.json，flag 关时整块隐藏） -->
-  <section class="card sec" id="skillSerenityCard" style="display:none">
-    <div class="sec-h">
-      <h2>🔗 持仓供应链分析</h2>
-      <span class="sec-sub" id="skillSerenitySub">serenity-skill · 供应链瓶颈视角</span>
-    </div>
-    <div id="skillSerenityBody"></div>
-  </section>
-
-  <!-- 加载 / 错误状态：fetch 成功前始终可见，避免白屏 -->
-  <div id="boot" class="boot">
-    <div class="boot-row"><span class="spinner"></span><span>Loading market data…</span></div>
-  </div>
-
-  <!-- 1. Global Market 状态栏 -->
-  <section class="card gmbar" id="gmBar"></section>
-
-  <!-- 1.45 MOM_STOP12.5 Active Paper Strategy -->
-  <section class="card sec" id="momStrategySec">
-    <div class="sec-h"><h2>Active Strategy: MOM_STOP12.5</h2><span class="sec-sub" id="momStrategyStatus">—</span></div>
-    <div id="momStaleWarn" style="display:none;color:#b00020;font-weight:600;margin:8px 0">STALE_DATA: strategy runtime is older than 48 hours.</div>
-    <div class="matrix">
-      <div><b>Effective</b> <span id="momStrategyEffective">—</span></div>
-      <div><b>Backtest return</b> <span id="momStrategyReturn">—</span></div>
-      <div><b>Backtest MDD</b> <span id="momStrategyMaxDD">—</span></div>
-      <div><b>Risk target</b> <span id="momStrategyTarget">—</span></div>
-      <div><b>Last signal</b> <span id="momLastSignal">—</span></div>
-      <div><b>Pending orders</b> <span id="momPending">—</span></div>
-      <div><b>Equity</b> <span id="momEquity">—</span></div>
-      <div><b>Cash</b> <span id="momCash">—</span></div>
-      <div><b>Positions</b> <span id="momPositions">—</span></div>
-      <div><b>Realized PnL</b> <span id="momRealized">—</span></div>
-      <div><b>Return</b> <span id="momReturn">—</span></div>
-      <div><b>Last update</b> <span id="momLastUpdate">—</span></div>
-    </div>
-  </section>
-
-  <!-- 1.5 $50,000 Long-Term Portfolio -->
-  <section class="card sec" id="portfolioSec">
-    <div class="sec-h">
-      <h2>$50,000 Long-Term Portfolio</h2>
-      <span class="sec-sub" id="pfSub">长期模拟账户 · 初始本金 $50,000</span>
-    </div>
-    <div id="pfSummary"></div>
-    <canvas id="pfCurve" style="height:180px;width:100%;margin:8px 0 12px"></canvas>
-    <div class="ai-target" id="pfTarget" hidden></div>
-    <div class="pf-grid" id="pfPositions"></div>
-    <div id="pfTxns"></div>
-  </section>
-
-  <!-- 1.55 已止损记录（近 30 天）：纯前端，只读 portfolio.transactions 的 SELL + Stop Loss -->
-  <section class="card sec" id="stoppedCard">
-    <div class="sec-h">
-      <h2>已止损记录（近 30 天）</h2>
-      <span class="sec-sub" id="stoppedSub">—</span>
-    </div>
-    <div id="stoppedBody"></div>
-  </section>
-
-  <!-- 1.56 已止盈记录（近 30 天）：移动止盈/保本线触发离场（Trailing_Profit_Take） -->
-  <section class="card sec" id="profitCard">
-    <div class="sec-h">
-      <h2>已止盈记录（近 30 天）</h2>
-      <span class="sec-sub" id="profitSub">—</span>
-    </div>
-    <div id="profitBody"></div>
-  </section>
-
-  <!-- 1.57 超跌观察推荐：外部研究写入 dashboard/data/oversold_candidates.json；
-       Dashboard 只展示，不计算分数/阈值，不进入 $50,000 账本，也不改动 Quant 板块 -->
-  <section class="card sec" id="oversoldCard" hidden>
-    <div class="sec-h">
-      <h2>超跌观察推荐</h2>
-      <span class="sec-sub" id="oversoldSub">外部研究信号 · 非生产 · 仅供观察</span>
-    </div>
-    <div id="oversoldBody"></div>
-  </section>
-
-  <!-- Strategy Lab：独立只读研究页面，不参与生产扫描/评分/账本 -->
-  <section class="card sec" id="strategyLabLink">
-    <div class="sec-h"><h2>🧪 Strategy Lab · 策略对比实验室</h2><span class="sec-sub">研究态 · 只读 · 不切换生产策略</span></div>
-    <p style="color:var(--text-2);margin:0 0 10px">统一比较趋势、动量、均值回归、价值、对冲与市场基准。只有可核验的历史收益序列才展示 Sharpe。</p>
-    <a href="strategy-lab.html" style="display:inline-flex;align-items:center;padding:9px 12px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:650">打开 Strategy Lab →</a>
-  </section>
-
-  <!-- 1.6 Quant / 量化研究 -->
-  <section class="card sec" id="quantSec">
-    <div class="sec-h">
-      <h2>Quant / 量化研究</h2>
-      <span class="sec-sub" id="quantSub">Quant Phase 1–7 · 研究状态（非生产）</span>
-    </div>
-    <div id="quantSummary"></div>
-    <div id="quantPhases"></div>
-  </section>
-
-  <!-- Dividend Quality: independent read-only SEC-targeted sample -->
-  <section class="card sec" id="dividendQualitySection">
-    <div class="sec-h">
-      <h2>Dividend Quality · 股息质量</h2>
-      <span class="sec-sub" id="dividendQualitySub">CAT/BAC 定向样本 · 只读 SEC 证据</span>
-    </div>
-    <div class="dq-wrap" id="dividendQualityRoot">
-      <div class="dq-banner">正在加载定向股息证据…</div>
-    </div>
-  </section>
-
-  <!-- 4. Review + Options + History（Global Markets 已并入上方宏观板块） -->
-  <div class="grid-bottom">
-
-
-    <section class="card sec">
-      <div class="sec-h">
-        <h2>Review 复盘</h2>
-        <span class="sec-sub" id="revSubHome">近 30 天</span>
-      </div>
-      <div class="grid-review" id="reviewTiles"></div>
-      <div class="notes" id="reviewNotes"></div>
-    </section>
-
-    <!-- 1.7 交易观测（频率 + 胜率 + 盈亏；数据来自 portfolio.trade_stats，观测面板不加硬闸门） -->
-    <section class="card sec" id="tradeCard">
-      <div class="sec-h">
-        <h2>交易观测</h2>
-        <span class="sec-sub" id="tradeSub">频率 · 胜率 · 盈亏（观测）</span>
-      </div>
-      <div id="tradeBody"></div>
-    </section>
-
-    <section class="card sec">
-      <div class="sec-h">
-        <h2>Options 策略</h2>
-        <span class="sec-sub" id="optSubHome">来自 option_strategies.csv</span>
-      </div>
-      <div class="opt-list" id="optHomeList"></div>
-    </section>
-
-    <section class="card sec">
-      <div class="sec-h">
-        <h2>History 跟踪趋势</h2>
-        <span class="sec-sub" id="histSub">review_history.csv 每日快照</span>
-      </div>
-      <div id="histList"></div>
-    </section>
-  </div>
-
-  <footer class="foot" id="footInfo">真实数据 · 数据源 dashboard_data.json</footer>
-</div>
-
-<!-- ==================== DETAIL ==================== -->
-<div class="detail hidden" id="detail">
-  <div class="detail-inner">
-
-    <div class="detail-bar">
-      <button class="btn-back" id="btnBack">← 返回</button>
-      <div class="db-id">
-        <div class="db-line1"><span class="db-tk" id="dTicker">—</span><span class="db-nm" id="dName">—</span></div>
-        <div class="db-line2"><span class="db-px" id="dPrice">—</span><span class="db-ch" id="dChange">—</span></div>
-      </div>
-      <div class="db-right">
-        <div class="db-ring" id="dRing"></div>
-        <div class="db-badges" id="dBadges"></div>
-      </div>
-    </div>
-
-    <div class="d-grid">
-      <div class="d-left">
-
-        <!-- 7/8. K 线 + 指标矩阵 -->
-        <section class="card sec">
-          <div class="sec-h">
-            <h2>价格走势</h2>
-            <div class="chips" id="rangeChips"></div>
-          </div>
-          <div class="chart-wrap" id="chartPriceWrap">
-            <canvas id="chartPrice" style="height:320px"></canvas>
-          </div>
-          <div class="legend" id="legendPrice"></div>
-          <div class="chart-wrap" id="chartVolWrap" style="margin-top:8px">
-            <canvas id="chartVol" style="height:92px"></canvas>
-          </div>
-        </section>
-
-        <section class="card sec">
-          <div class="sec-h">
-            <h2>技术指标矩阵</h2>
-            <span class="sec-sub">日线 · MA20 / MA50 / RSI14 / MACD / KDJ / ATR14</span>
-          </div>
-          <div class="grid-ind" id="indGrid"></div>
-        </section>
-
-        <!-- 10. AI 分析 -->
-        <section class="card sec">
-          <div class="sec-h">
-            <h2>AI 分析</h2>
-            <span class="tag tag-ai">AI Score <b id="aiScoreTxt">–</b></span>
-          </div>
-          <div id="aiPendingNotice"></div>
-          <div id="aiObsSummary" class="ai-obs" style="display:none"></div>
-          <div class="ai-grid" id="aiGrid">
-            <div class="ai-block span2">
-              <h3>🧠 产业链逻辑</h3>
-              <p id="aiChain"></p>
-            </div>
-            <div class="ai-block">
-              <h3>📰 新闻核查</h3>
-              <p id="aiNews"></p>
-            </div>
-            <div class="ai-block">
-              <h3>📌 盘前/盘中结论</h3>
-              <p id="aiConclusion"></p>
-            </div>
-            <div class="ai-block">
-              <h3>🚀 主要催化</h3>
-              <ul class="ul-plus" id="aiCatalysts"></ul>
-            </div>
-            <div class="ai-block">
-              <h3>⚠️ 主要风险</h3>
-              <ul class="ul-minus" id="aiRisks"></ul>
-            </div>
-            <div class="ai-block span2">
-              <h3>🛑 失效条件</h3>
-              <p id="aiInvalid"></p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="d-right">
-        <!-- 5/6. 评分 -->
-        <section class="card sec">
-          <div class="sec-h"><h2>评分明细</h2><span class="sec-sub" id="scoreSub">0 – 100</span></div>
-          <div class="score-top">
-            <div id="scoreRing"></div>
-            <div class="score-bars" id="scoreBars"></div>
-          </div>
-        </section>
-
-        <!-- 9. 基本面矩阵 -->
-        <section class="card sec">
-          <div class="sec-h"><h2>公司基本面</h2><span class="sec-sub" id="fundSub"></span></div>
-          <div class="matrix" id="fundMatrix"></div>
-        </section>
-
-        <!-- 11. Options -->
-        <section class="card sec">
-          <div class="sec-h"><h2>Options 策略</h2><span class="sec-sub" id="optSub"></span></div>
-          <div class="opt-list" id="optList"></div>
-        </section>
-
-        <!-- 12. Review -->
-        <section class="card sec">
-          <div class="sec-h"><h2>Review 复盘</h2><span class="sec-sub" id="revSub"></span></div>
-          <div class="matrix" id="posMatrix"></div>
-          <div class="notes" id="dReviewNotes"></div>
-        </section>
-      </div>
-    </div>
-
-    <div class="foot" id="dFoot">真实数据 · 数据源 dashboard_data.json</div>
-  </div>
-</div>
-
-<script src="app.js?v=runtime38"></script>
-<script src="dashboard/dividend_quality.js"></script>
-<script src="dashboard/mom_stop12_5.js"></script>
-<script src="dashboard/ui_tabs.js"></script>
-<script src="dashboard/ui_polish.js"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invest Terminal · 美股与全球宏观 Dashboard</title>
+<link rel="stylesheet" href="app.css?v=runtime38">
+<link rel="stylesheet" href="dashboard/dividend_quality.css">
+<link rel="stylesheet" href="dashboard/ui_polish.css">
+<style>html,body{max-width:100%;overflow-x:hidden}</style></head>
+<body>
+
+<!-- ==================== HOME ==================== -->
+<div class="app" id="home">
+
+  <header class="brand">
+    <div class="brand-l">
+      <div class="logo">IT</div>
+      <div class="brand-t">
+        <h1>Invest Terminal</h1>
+        <p class="brand-sub">美股 · 全球宏观 · 量化 × AI 投研工作台</p>
+      </div>
+    </div>
+    <div class="brand-r">
+      <span class="tag" id="dataTag">加载中…</span>
+      <span class="tag" id="updatedTag">Data updated: —</span>
+      <span class="tag" id="sessionTag">—</span>
+    </div>
+  </header>
+
+  <!-- Scan / Review / Evolve 运行状态（latest + last_success，独立字段，绝不互相覆盖） -->
+  <section class="card runtime-strip" id="runtimeStrip">
+    <div class="rt-item">
+      <div class="rt-line">
+        <span class="rt-name">SCAN</span>
+        <span class="rt-status" id="scanStatus"></span>
+      </div>
+      <div class="rt-line"><span class="rt-val" id="scanRunTime">—</span></div>
+      <span class="rt-sha" id="scanRunSha"></span>
+    </div>
+    <div class="rt-item">
+      <div class="rt-line">
+        <span class="rt-name">REVIEW</span>
+        <span class="rt-status" id="reviewStatus"></span>
+      </div>
+      <div class="rt-line"><span class="rt-val" id="reviewRunTime">—</span></div>
+      <span class="rt-sha" id="reviewRunSha"></span>
+    </div>
+    <div class="rt-item">
+      <div class="rt-line">
+        <span class="rt-name">EVOLVE</span>
+        <span class="rt-status" id="evolveStatus"></span>
+      </div>
+      <div class="rt-line"><span class="rt-val" id="evolveRunTime">—</span></div>
+      <span class="rt-sha" id="evolveRunSha"></span>
+    </div>
+  </section>
+
+    <!-- 市场情绪指标（F&G + FedWatch；数据来自 market_indicators.json，flag 关时整块隐藏） -->
+    <section class="card sec" id="marketIndicatorsCard" style="display:none">
+      <div class="sec-h">
+        <h2>📊 市场情绪指标</h2>
+        <span class="sec-sub" id="miSub">Fear &amp; Greed · FedWatch</span>
+      </div>
+      <div id="marketIndicatorsBody"></div>
+    </section>
+
+  <!-- 决策输入总览（只读聚合；数据来自 decision_inputs.json，缺失时整块隐藏） -->
+  <section class="card sec" id="decisionInputsCard" style="display:none">
+    <div class="sec-h">
+      <h2>🧩 决策输入总览</h2>
+      <span class="sec-sub" id="decisionInputsSub">只读快照 · 权重/规则由量化研究定义</span>
+    </div>
+    <div id="decisionInputsBody"></div>
+  </section>
+
+  <!-- 金融新闻板块（市场流 + 个股联动；数据来自 dashboard/data/news_data.json，独立低频刷新） -->
+  <section class="card sec" id="newsCard">
+    <div class="sec-h">
+      <h2>📰 金融新闻</h2>
+      <span class="sec-sub" id="newsUpdated"></span>
+    </div>
+    <div id="newsMarket" class="news-block"></div>
+    <div id="newsTickers" class="news-block"></div>
+  </section>
+
+  <!-- 🌍 Global Markets · 美股宏观（合并板块：全球市场 + 九项宏观指标 + 重要讲话） -->
+  <section class="card sec" id="macroCard">
+    <div class="sec-h">
+      <h2>🌍 Global Markets · 美股宏观</h2>
+      <span class="sec-sub" id="macroSub">全球市场 · 经济数据 · 重要人物讲话</span>
+    </div>
+    <div class="news-sub" style="margin-bottom:6px">🌐 全球市场</div>
+    <div id="macroGlobal"></div>
+    <div id="macroBody"></div>
+  </section>
+
+  <!-- 持仓供应链分析（serenity-skill；数据来自 skill_serenity.json，flag 关时整块隐藏） -->
+  <section class="card sec" id="skillSerenityCard" style="display:none">
+    <div class="sec-h">
+      <h2>🔗 持仓供应链分析</h2>
+      <span class="sec-sub" id="skillSerenitySub">serenity-skill · 供应链瓶颈视角</span>
+    </div>
+    <div id="skillSerenityBody"></div>
+  </section>
+
+  <!-- 加载 / 错误状态：fetch 成功前始终可见，避免白屏 -->
+  <div id="boot" class="boot">
+    <div class="boot-row"><span class="spinner"></span><span>Loading market data…</span></div>
+  </div>
+
+  <!-- 1. Global Market 状态栏 -->
+  <section class="card gmbar" id="gmBar"></section>
+
+  <!-- 1.45 MOM_STOP12.5 Active Paper Strategy -->
+  <section class="card sec" id="momStrategySec">
+    <div class="sec-h"><h2>Active Strategy: X2 Dual Engine (50% G3 + 50% X1)</h2><span class="sec-sub" id="momStrategyStatus">—</span></div>
+    <div id="momStaleWarn" style="display:none;color:#b00020;font-weight:600;margin:8px 0">STALE_DATA: strategy runtime is older than 48 hours.</div>
+    <div class="matrix">
+      <div><b>Effective</b> <span id="momStrategyEffective">—</span></div>
+      <div><b>Backtest return</b> <span id="momStrategyReturn">—</span></div>
+      <div><b>Backtest MDD</b> <span id="momStrategyMaxDD">—</span></div>
+      <div><b>Risk target</b> <span id="momStrategyTarget">—</span></div>
+      <div><b>Last signal</b> <span id="momLastSignal">—</span></div>
+      <div><b>Pending orders</b> <span id="momPending">—</span></div>
+      <div><b>Equity</b> <span id="momEquity">—</span></div>
+      <div><b>Cash</b> <span id="momCash">—</span></div>
+      <div><b>Positions</b> <span id="momPositions">—</span></div>
+      <div><b>Realized PnL</b> <span id="momRealized">—</span></div>
+      <div><b>Return</b> <span id="momReturn">—</span></div>
+      <div><b>Last update</b> <span id="momLastUpdate">—</span></div>
+    </div>
+  </section>
+
+  <!-- 1.5 $50,000 Long-Term Portfolio -->
+  <section class="card sec" id="portfolioSec">
+    <div class="sec-h">
+      <h2>$50,000 Long-Term Portfolio</h2>
+      <span class="sec-sub" id="pfSub">长期模拟账户 · 初始本金 $50,000</span>
+    </div>
+    <div id="pfSummary"></div>
+    <canvas id="pfCurve" style="height:180px;width:100%;margin:8px 0 12px"></canvas>
+    <div class="ai-target" id="pfTarget" hidden></div>
+    <div class="pf-grid" id="pfPositions"></div>
+    <div id="pfTxns"></div>
+  </section>
+
+  <!-- 1.55 已止损记录（近 30 天）：纯前端，只读 portfolio.transactions 的 SELL + Stop Loss -->
+  <section class="card sec" id="stoppedCard">
+    <div class="sec-h">
+      <h2>已止损记录（近 30 天）</h2>
+      <span class="sec-sub" id="stoppedSub">—</span>
+    </div>
+    <div id="stoppedBody"></div>
+  </section>
+
+  <!-- 1.56 已止盈记录（近 30 天）：移动止盈/保本线触发离场（Trailing_Profit_Take） -->
+  <section class="card sec" id="profitCard">
+    <div class="sec-h">
+      <h2>已止盈记录（近 30 天）</h2>
+      <span class="sec-sub" id="profitSub">—</span>
+    </div>
+    <div id="profitBody"></div>
+  </section>
+
+  <!-- 1.57 超跌观察推荐：外部研究写入 dashboard/data/oversold_candidates.json；
+       Dashboard 只展示，不计算分数/阈值，不进入 $50,000 账本，也不改动 Quant 板块 -->
+  <section class="card sec" id="oversoldCard" hidden>
+    <div class="sec-h">
+      <h2>超跌观察推荐</h2>
+      <span class="sec-sub" id="oversoldSub">外部研究信号 · 非生产 · 仅供观察</span>
+    </div>
+    <div id="oversoldBody"></div>
+  </section>
+
+  <!-- Strategy Lab：独立只读研究页面，不参与生产扫描/评分/账本 -->
+  <section class="card sec" id="strategyLabLink">
+    <div class="sec-h"><h2>🧪 Strategy Lab · 策略对比实验室</h2><span class="sec-sub">研究态 · 只读 · 不切换生产策略</span></div>
+    <p style="color:var(--text-2);margin:0 0 10px">统一比较趋势、动量、均值回归、价值、对冲与市场基准。只有可核验的历史收益序列才展示 Sharpe。</p>
+    <a href="strategy_lab.html" style="display:inline-flex;align-items:center;padding:9px 12px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:650">打开 Strategy Lab →</a>
+  </section>
+
+  <!-- 1.6 Quant / 量化研究 -->
+  <section class="card sec" id="quantSec">
+    <div class="sec-h">
+      <h2>Quant / 量化研究</h2>
+      <span class="sec-sub" id="quantSub">Quant Phase 1–7 · 研究状态（非生产）</span>
+    </div>
+    <div id="quantSummary"></div>
+    <div id="quantPhases"></div>
+  </section>
+
+  <!-- Dividend Quality: independent read-only SEC-targeted sample -->
+  <section class="card sec" id="dividendQualitySection">
+    <div class="sec-h">
+      <h2>Dividend Quality · 股息质量</h2>
+      <span class="sec-sub" id="dividendQualitySub">CAT/BAC 定向样本 · 只读 SEC 证据</span>
+    </div>
+    <div class="dq-wrap" id="dividendQualityRoot">
+      <div class="dq-banner">正在加载定向股息证据…</div>
+    </div>
+  </section>
+
+  <!-- 4. Review + Options + History（Global Markets 已并入上方宏观板块） -->
+  <div class="grid-bottom">
+
+
+    <section class="card sec">
+      <div class="sec-h">
+        <h2>Review 复盘</h2>
+        <span class="sec-sub" id="revSubHome">近 30 天</span>
+      </div>
+      <div class="grid-review" id="reviewTiles"></div>
+      <div class="notes" id="reviewNotes"></div>
+    </section>
+
+    <!-- 1.7 交易观测（频率 + 胜率 + 盈亏；数据来自 portfolio.trade_stats，观测面板不加硬闸门） -->
+    <section class="card sec" id="tradeCard">
+      <div class="sec-h">
+        <h2>交易观测</h2>
+        <span class="sec-sub" id="tradeSub">频率 · 胜率 · 盈亏（观测）</span>
+      </div>
+      <div id="tradeBody"></div>
+    </section>
+
+    <section class="card sec">
+      <div class="sec-h">
+        <h2>Options 策略</h2>
+        <span class="sec-sub" id="optSubHome">来自 option_strategies.csv</span>
+      </div>
+      <div class="opt-list" id="optHomeList"></div>
+    </section>
+
+    <section class="card sec">
+      <div class="sec-h">
+        <h2>History 跟踪趋势</h2>
+        <span class="sec-sub" id="histSub">review_history.csv 每日快照</span>
+      </div>
+      <div id="histList"></div>
+    </section>
+  </div>
+
+  <footer class="foot" id="footInfo">真实数据 · 数据源 dashboard_data.json</footer>
+</div>
+
+<!-- ==================== DETAIL ==================== -->
+<div class="detail hidden" id="detail">
+  <div class="detail-inner">
+
+    <div class="detail-bar">
+      <button class="btn-back" id="btnBack">← 返回</button>
+      <div class="db-id">
+        <div class="db-line1"><span class="db-tk" id="dTicker">—</span><span class="db-nm" id="dName">—</span></div>
+        <div class="db-line2"><span class="db-px" id="dPrice">—</span><span class="db-ch" id="dChange">—</span></div>
+      </div>
+      <div class="db-right">
+        <div class="db-ring" id="dRing"></div>
+        <div class="db-badges" id="dBadges"></div>
+      </div>
+    </div>
+
+    <div class="d-grid">
+      <div class="d-left">
+
+        <!-- 7/8. K 线 + 指标矩阵 -->
+        <section class="card sec">
+          <div class="sec-h">
+            <h2>价格走势</h2>
+            <div class="chips" id="rangeChips"></div>
+          </div>
+          <div class="chart-wrap" id="chartPriceWrap">
+            <canvas id="chartPrice" style="height:320px"></canvas>
+          </div>
+          <div class="legend" id="legendPrice"></div>
+          <div class="chart-wrap" id="chartVolWrap" style="margin-top:8px">
+            <canvas id="chartVol" style="height:92px"></canvas>
+          </div>
+        </section>
+
+        <section class="card sec">
+          <div class="sec-h">
+            <h2>技术指标矩阵</h2>
+            <span class="sec-sub">日线 · MA20 / MA50 / RSI14 / MACD / KDJ / ATR14</span>
+          </div>
+          <div class="grid-ind" id="indGrid"></div>
+        </section>
+
+        <!-- 10. AI 分析 -->
+        <section class="card sec">
+          <div class="sec-h">
+            <h2>AI 分析</h2>
+            <span class="tag tag-ai">AI Score <b id="aiScoreTxt">–</b></span>
+          </div>
+          <div id="aiPendingNotice"></div>
+          <div id="aiObsSummary" class="ai-obs" style="display:none"></div>
+          <div class="ai-grid" id="aiGrid">
+            <div class="ai-block span2">
+              <h3>🧠 产业链逻辑</h3>
+              <p id="aiChain"></p>
+            </div>
+            <div class="ai-block">
+              <h3>📰 新闻核查</h3>
+              <p id="aiNews"></p>
+            </div>
+            <div class="ai-block">
+              <h3>📌 盘前/盘中结论</h3>
+              <p id="aiConclusion"></p>
+            </div>
+            <div class="ai-block">
+              <h3>🚀 主要催化</h3>
+              <ul class="ul-plus" id="aiCatalysts"></ul>
+            </div>
+            <div class="ai-block">
+              <h3>⚠️ 主要风险</h3>
+              <ul class="ul-minus" id="aiRisks"></ul>
+            </div>
+            <div class="ai-block span2">
+              <h3>🛑 失效条件</h3>
+              <p id="aiInvalid"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="d-right">
+        <!-- 5/6. 评分 -->
+        <section class="card sec">
+          <div class="sec-h"><h2>评分明细</h2><span class="sec-sub" id="scoreSub">0 – 100</span></div>
+          <div class="score-top">
+            <div id="scoreRing"></div>
+            <div class="score-bars" id="scoreBars"></div>
+          </div>
+        </section>
+
+        <!-- 9. 基本面矩阵 -->
+        <section class="card sec">
+          <div class="sec-h"><h2>公司基本面</h2><span class="sec-sub" id="fundSub"></span></div>
+          <div class="matrix" id="fundMatrix"></div>
+        </section>
+
+        <!-- 11. Options -->
+        <section class="card sec">
+          <div class="sec-h"><h2>Options 策略</h2><span class="sec-sub" id="optSub"></span></div>
+          <div class="opt-list" id="optList"></div>
+        </section>
+
+        <!-- 12. Review -->
+        <section class="card sec">
+          <div class="sec-h"><h2>Review 复盘</h2><span class="sec-sub" id="revSub"></span></div>
+          <div class="matrix" id="posMatrix"></div>
+          <div class="notes" id="dReviewNotes"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="foot" id="dFoot">真实数据 · 数据源 dashboard_data.json</div>
+  </div>
+</div>
+
+<script src="app.js?v=runtime38"></script>
+<script src="dashboard/dividend_quality.js"></script>
+<script src="dashboard/mom_stop12_5.js"></script>
+<script src="dashboard/ui_tabs.js"></script>
+<script src="dashboard/ui_polish.js"></script>
+</body>
+</html>

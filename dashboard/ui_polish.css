@@ -1,3 +1,5 @@
+html,body{width:100%;max-width:100%;overflow-x:clip!important}*{min-width:0}table,.table-wrap{max-width:100%;overflow-x:auto}
+html,body{max-width:100%;overflow-x:hidden}
 
 #tabbar button{font-family:inherit}.tab-panel{max-width:1200px;margin:0 auto;padding:0 12px}
 #macroCard .macro-grid,#marketIndicatorsCard .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
