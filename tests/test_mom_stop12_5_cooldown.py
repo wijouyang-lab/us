@@ -11,7 +11,7 @@ def test_cooldown_blocked_until_20_sessions():
  until=m.cooldown_until('2026-02-12'); assert m.cooldown_blocked('AAA',until-pd.Timedelta(days=1),t); assert not m.cooldown_blocked('AAA',until,t)
  assert not m.cooldown_blocked('BBB','2026-02-13',t)
 def test_dash_rejects_nan():
- d=Path(tempfile.mkdtemp(dir=ROOT/'.pytest_tmp')); prices=d/'p.csv'; pd.DataFrame([{'Date':'2026-01-02','Ticker':'AAA','Open':1,'High':1,'Low':1,'Close':1,'Volume':1}]).to_csv(prices,index=False)
+ base=ROOT/'.pytest_tmp'; base.mkdir(exist_ok=True); d=Path(tempfile.mkdtemp(dir=base)); prices=d/'p.csv'; pd.DataFrame([{'Date':'2026-01-02','Ticker':'AAA','Open':1,'High':1,'Low':1,'Close':1,'Volume':1}]).to_csv(prices,index=False)
  p=m.AccountPaths(d/'m.json',d/'pos.csv',d/'txn.csv',d/'pending.csv',d/'hist.csv',d/'dash.json',d/'reg.json',prices,ROOT/'sp500_constituents.csv'); m.init_account(p); m.dash(meta={'cash':float('nan'),'equity':float('nan'),'realized_pnl':float('nan')},paths=p)
  raw=p.dash.read_text(); assert 'NaN' not in raw; json.loads(raw,parse_constant=lambda x:(_ for _ in ()).throw(ValueError(x)))
 def test_real_hash_unchanged():
