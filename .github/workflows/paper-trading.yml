@@ -18,7 +18,7 @@ permissions:
 
 # Share with Scan so both jobs cannot write quant_factor_price_history.csv concurrently.
 concurrency:
-  group: us-stock-scan
+  group: us-stock-ledger
   cancel-in-progress: false
 
 jobs:
