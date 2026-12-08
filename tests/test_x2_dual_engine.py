@@ -44,3 +44,27 @@ def test_x2_execute_enforces_20d_stop_cooldown():
     p=_acct(); m.init_account(p); pd.DataFrame([{'txn_id':'T','strategy_id':m.STRATEGY_ID,'signal_date':'2024-02-01','execution_date':'2024-02-02','ticker':'AAA','action':'SELL','shares':1,'price':100,'amount':100,'cost':.1,'cash_after':50000,'status':'FILLED','reason':'trailing stop'}]).to_csv(p.txn,index=False)
     pd.DataFrame([{'order_id':'B','strategy_id':m.STRATEGY_ID,'signal_date':'2024-02-02','created_at':'2024-02-02T12:00:00+00:00','eligible_execution_date':'2024-02-05','actual_execution_date':'','ticker':'AAA','side':'BUY','shares':1,'target_weight':0,'reference_price':100,'execution_price':'','execution_status':'PENDING_NEXT_OPEN','status':'PENDING_NEXT_OPEN','reason':'test'}]).to_csv(p.pending,index=False)
     meta=json.loads(p.meta.read_text()); meta['effective_date']='2024-01-01'; p.meta.write_text(json.dumps(meta)); m.execute(p); o=pd.read_csv(p.pending); assert o[o.order_id=='B'].status.iloc[0].startswith('REJECTED_COOLDOWN')
+
+def test_x2_full_chain_scan_execute_mark_dash_and_sha256():
+    import hashlib,tempfile,json
+    from datetime import datetime,timezone
+    fs=[ROOT/'mom_stop12_5_meta.json',ROOT/'mom_stop12_5_positions.csv',ROOT/'mom_stop12_5_pending_orders.csv',ROOT/'mom_stop12_5_transactions.csv',ROOT/'dashboard/data/mom_stop12_5.json']
+    before={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in fs}
+    d=Path(tempfile.mkdtemp(dir=ROOT/'.pytest_tmp')); dates=pd.bdate_range('2024-01-02',periods=320); rows=[]
+    for t in ['AAPL','MSFT','JPM','XOM']:
+        for i,dt in enumerate(dates):
+            px=100+i*.12; rows.append({'Date':dt.date().isoformat(),'Ticker':t,'Open':px,'High':px*1.01,'Low':px*.99,'Close':px,'Volume':1000})
+    macro={'SPY':(100,150),'QQQ':(100,160),'GLD':(100,120),'TLT':(100,90),'IEF':(100,95),'DBC':(100,105),'EFA':(100,110),'SHY':(100,101)}
+    for t,(a,b) in macro.items():
+        for i,dt in enumerate(dates): rows.append({'Date':dt.date().isoformat(),'Ticker':t,'Open':a+i*(b-a)/319,'High':a+i*(b-a)/319,'Low':a+i*(b-a)/319,'Close':a+i*(b-a)/319,'Volume':1000})
+    pf=d/'p.csv'; pd.DataFrame(rows).to_csv(pf,index=False)
+    p=m.AccountPaths(d/'meta.json',d/'pos.csv',d/'txn.csv',d/'pending.csv',d/'hist.csv',d/'dash.json',d/'reg.json',pf,ROOT/'sp500_constituents.csv'); m.init_account(p)
+    meta=json.loads(p.meta.read_text()); meta['effective_date']='2024-01-01'; p.meta.write_text(json.dumps(meta))
+    old=m.now; m.now=lambda:'2025-02-28T21:00:00+00:00'
+    try: m.scan(p)
+    finally: m.now=old
+    m.execute(p); m.mark(p,now=datetime(2025,3,3,21,tzinfo=timezone.utc)); m.execute(p); m.dash(paths=p)
+    out=json.loads(p.dash.read_text()); assert out['strategy']['id']=='X2_DUAL_ENGINE_G3_X1'; assert 'regime' in out and 'stock_weight_pct' in out and 'etf_weight_pct' in out
+    pos=pd.read_csv(p.pos); meta=json.loads(p.meta.read_text()); assert abs(meta['equity']-(meta['cash']+float(pos.market_value.sum())))<.01
+    assert json.loads((ROOT/'strategy_registry.json').read_text())['active_strategy_id']=='X2_DUAL_ENGINE_G3_X1'
+    assert {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in fs}==before
