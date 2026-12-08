@@ -181,8 +181,9 @@ def scan(paths=None):
     meta["last_signal_at"]=now(); meta["last_signal_date"]=str(sig.date()); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"signal_date":str(sig.date()),"top_n":len(top),"new_pending":len(rows),"target_weight":weight},indent=2))
 
-def mark(paths=None):
+def mark(paths=None, now=None):
     p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    created_ts = now or datetime.now(timezone.utc)
     meta=init_account(paths); df=load_prices(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict(); rows=[]; stock=0.; unreal=0.; op=0; neworders=[]
     for _,r in pos.iterrows():
@@ -195,7 +196,7 @@ def mark(paths=None):
             nxt=next_session(df.Date.unique(),latest); oid=f"{STRATEGY_ID}|{latest.date()}|{r.ticker}|SELL"
             if nxt is not None and not (len(pending) and oid in set(pending.order_id.astype(str))):
                 st='PENDING_NEXT_OPEN' if pd.Timestamp(nxt)>=pd.Timestamp(meta.get('effective_date','2026-12-08')) else 'EXPIRED_BEFORE_EFFECTIVE_DATE'
-                neworders.append({'order_id':oid,'strategy_id':STRATEGY_ID,'signal_date':str(latest.date()),'created_at':datetime.now(timezone.utc).isoformat(),'eligible_execution_date':str(nxt.date()),'actual_execution_date':'','ticker':r.ticker,'side':'SELL','shares':float(r.shares),'target_weight':0.0,'reference_price':pv,'execution_price':'','execution_status':st,'status':st,'reason':f'trailing stop close {pv:.6f} < {line:.6f}'})
+                neworders.append({'order_id':oid,'strategy_id':STRATEGY_ID,'signal_date':str(latest.date()),'created_at':created_ts.isoformat(),'eligible_execution_date':str(nxt.date()),'actual_execution_date':'','ticker':r.ticker,'side':'SELL','shares':float(r.shares),'target_weight':0.0,'reference_price':pv,'execution_price':'','execution_status':st,'status':st,'reason':f'trailing stop close {pv:.6f} < {line:.6f}'})
         rows.append({**r.to_dict(),'stop_price':line,'last_price':pv,'market_value':mval,'unrealized_pnl':u,'weight_pct':0.0,'status':'OPEN'}); stock+=mval; unreal+=u; op+=1
     if neworders: pending=pd.concat([pending,pd.DataFrame(neworders)],ignore_index=True) if len(pending) else pd.DataFrame(neworders)
     write_csv(PENDING,pending.to_dict('records') if len(pending) else [],['order_id','strategy_id','signal_date','created_at','eligible_execution_date','actual_execution_date','ticker','side','shares','target_weight','reference_price','execution_price','execution_status','status','reason'])
@@ -204,7 +205,7 @@ def mark(paths=None):
     write_csv(POS,rows,['portfolio_id','strategy_id','ticker','shares','entry_price','entry_date','cost_basis','stop_price','last_price','market_value','unrealized_pnl','weight_pct','status','signal_date'])
     hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); hist=hist[hist.date.astype(str)!=str(latest.date())]
     hist=pd.concat([hist,pd.DataFrame([{'date':str(latest.date()),'cash':float(meta['cash']),'stock_value':stock,'equity':eq,'realized_pnl':float(meta['realized_pnl']),'unrealized_pnl':unreal,'return_pct':(eq/50000-1)*100,'open_positions':op,'portfolio_id':PORTFOLIO_ID,'strategy_id':STRATEGY_ID}])],ignore_index=True); hist.to_csv(HIST,index=False)
-    meta.update({'equity':round(eq,2),'positions':op,'last_mark_date':str(latest.date()),'last_portfolio_update':now()}); META.write_text(json.dumps(meta,indent=2),encoding='utf-8')
+    meta.update({'equity':round(eq,2),'positions':op,'last_mark_date':str(latest.date()),'last_portfolio_update':created_ts.isoformat()}); META.write_text(json.dumps(meta,indent=2),encoding='utf-8')
     dash(meta,pos,hist,paths=paths); print(json.dumps({'equity':eq,'cash':meta['cash'],'positions':op,'new_sell_orders':len(neworders)},indent=2))
 
 def execute(paths=None):
