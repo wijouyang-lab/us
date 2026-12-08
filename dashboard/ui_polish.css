@@ -30,3 +30,24 @@ tbody tr:hover td{background:#f8fbff!important}
 #newsCard::-webkit-scrollbar-track{background:#f1f5f9}
 .up,.positive,.chg-up{color:#16a34a!important}.down,.negative,.chg-down{color:#dc2626!important}
 @media(max-width:700px){#tabbar{top:0;border-radius:0!important;margin:0!important;padding:8px!important}#momStrategySec{border-radius:12px!important}}
+
+/* P6 high-craft institutional light */
+#aiStaleBanner{display:none!important}
+html,body{background:#f5f7fb!important;color:#0f172a}
+.app,.wrap{background:transparent}
+.card,.sec{background:#fff!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04)!important;padding:20px 24px!important}
+.brand .logo{background:linear-gradient(135deg,#0f172a,#1e3a8a)!important;box-shadow:0 6px 16px rgba(30,58,138,.28)!important}
+#runtimeStrip{background:#f8fafc!important;border:1px solid rgba(15,23,42,.07)!important;box-shadow:none!important;padding:12px 16px!important;border-radius:14px!important}
+#tabbar{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(15,23,42,.07)!important;padding:5px!important;gap:4px!important}
+#tabbar button{font-size:13px!important;letter-spacing:.01em;border-radius:10px!important;padding:9px 14px!important;color:#64748b!important}
+#tabbar button:hover{background:#eef2ff!important;color:#1e3a8a!important}
+#tabbar button[style*="rgb(37, 99, 235)"]{background:#0f172a!important;color:#fff!important;box-shadow:0 4px 12px rgba(15,23,42,.22)!important}
+#momStrategySec{border-radius:16px!important;padding:22px 24px!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px rgba(15,23,42,.06)!important}
+#momStrategySec:before{height:3px!important;background:linear-gradient(90deg,#0f172a,#2563eb 60%,#60a5fa)!important}
+#momStrategySec .sec-h h2{font-size:22px!important;letter-spacing:-.02em}
+#momStrategySec [id^="mom"]{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#momStrategyStatus{background:#eef2ff!important;color:#1e3a8a!important;border:1px solid #dbe4ff;border-radius:999px!important;padding:3px 9px!important;font-size:11px!important;font-weight:700!important}
+table{background:#fff!important}thead th{background:#f8fafc!important;color:#64748b!important;text-transform:uppercase;letter-spacing:.04em;font-size:11px!important}tbody td{padding:12px!important}tbody tr:hover td{background:#f8fbff!important}
+.sentiment-pills button{background:#fff!important;color:#334155!important;border:1px solid #cbd5e1!important}
+.sentiment-pills button.active{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+@media(max-width:700px){.card,.sec{padding:14px!important;border-radius:14px!important}#momStrategySec{padding:16px!important}#tabbar{position:sticky;top:0;max-width:100%!important;border-radius:0!important}.tab-panel{max-width:100%!important;overflow-x:clip!important}}
