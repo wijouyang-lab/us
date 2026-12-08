@@ -23,13 +23,14 @@ def _workflow(name):
     return text, trigger, set(events), crons
 
 
-def test_scan_remains_external_dispatch_only():
+def test_scan_has_single_github_schedule_after_external_scheduler_removed():
     workflow, _trigger, events, crons = _workflow("scan.yml")
 
-    assert events == {"workflow_dispatch"}
-    assert crons == []
+    assert events == {"workflow_dispatch", "schedule"}
+    assert crons == ["0 14 * * 1-5"]
     assert "run: python scan.py" in workflow
-    assert re.search(r"(?m)^  group: us-stock-scan$", workflow)
+    assert "mom_stop12_5.py --mode scan" in workflow
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
 
 
@@ -38,7 +39,7 @@ def test_review_keeps_only_dispatch_and_existing_weekday_schedule():
 
     assert events == {"workflow_dispatch", "schedule"}
     assert crons == ["23 22 * * 1-5"]
-    assert re.search(r"(?m)^  group: us-stock-portfolio-ledger$", workflow)
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
 
 
@@ -55,7 +56,7 @@ def test_dashboard_refresh_schedule_and_push_scope_remain_narrow():
         ".github/workflows/dashboard-data.yml",
     ):
         assert f"- {path}" in trigger
-    assert re.search(r"(?m)^  group: us-stock-portfolio-ledger$", workflow)
+    assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
     assert 'workflows: ["美股盘中扫描"]' in trigger
     assert "types: [completed]" in trigger
@@ -83,8 +84,5 @@ def test_price_history_rebuild_is_manual_and_fails_closed():
     assert ".quant_price_history_rebuild_baseline.json" in workflow
 
 
-def test_evolve_schedule_stays_monthly_and_manual():
-    _workflow_text, _trigger, events, crons = _workflow("evolve.yml")
-
-    assert events == {"workflow_dispatch", "schedule"}
-    assert crons == ["0 2 1 * *"]
+def test_evolve_remains_removed():
+    assert not (WORKFLOWS / "evolve.yml").exists()

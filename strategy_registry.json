@@ -1,0 +1,17 @@
+{
+  "active_strategy_id": "MOM_STOP12_5",
+  "status": "ACTIVE_PAPER_STRATEGY",
+  "version": "1.0.0",
+  "effective_date": "2026-12-08",
+  "source_poc": "POC08.4",
+  "max_drawdown_target": 0.25,
+  "entry_rule": "6-1 momentum monthly top 50",
+  "stop_rule": "close < 20-session high * 0.875",
+  "execution_rule": "next session open",
+  "benchmark_status": "BENCHMARK_UNAVAILABLE_FOR_FULL_WINDOW",
+  "pit_status": "SKIPPED_BY_USER",
+  "last_strategy_review": "2026-12-08",
+  "model_id": "deepseek-flash",
+  "model_family": "DeepSeek V4.1 Flash",
+  "auto_fallback": false
+}

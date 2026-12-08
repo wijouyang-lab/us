@@ -453,6 +453,9 @@ class ClawSocketClient:
         # GPT 模型如果真实 POST 阶段失败，尝试明确的 Claude Fable 运行时备用。
         route_error_seen = any(self._looks_like_model_route_error(RuntimeError(err)) for err in all_errors)
         if route_error_seen:
+            auto = str(os.environ.get("CLAWSOCKET_AUTO_FALLBACK", "1")).lower().strip()
+            if auto not in {"1", "true", "yes", "on"}:
+                raise RuntimeError("model route failed; runtime fallback disabled by CLAWSOCKET_AUTO_FALLBACK=0")
             for fallback in self._runtime_fallback_candidates(resolved):
                 fallback_plan = self._protocol_plan(fallback)
                 print(f"⚠️ [ClawSocket] {resolved} 在真实 POST 阶段路由失败；尝试运行时备用模型 {fallback}")

@@ -111,6 +111,26 @@
   <!-- 1. Global Market 状态栏 -->
   <section class="card gmbar" id="gmBar"></section>
 
+  <!-- 1.45 MOM_STOP12.5 Active Paper Strategy -->
+  <section class="card sec" id="momStrategySec">
+    <div class="sec-h"><h2>Active Strategy: MOM_STOP12.5</h2><span class="sec-sub" id="momStrategyStatus">—</span></div>
+    <div id="momStaleWarn" style="display:none;color:#b00020;font-weight:600;margin:8px 0">STALE_DATA: strategy runtime is older than 48 hours.</div>
+    <div class="matrix">
+      <div><b>Effective</b> <span id="momStrategyEffective">—</span></div>
+      <div><b>Backtest return</b> <span id="momStrategyReturn">—</span></div>
+      <div><b>Backtest MDD</b> <span id="momStrategyMaxDD">—</span></div>
+      <div><b>Risk target</b> <span id="momStrategyTarget">—</span></div>
+      <div><b>Last signal</b> <span id="momLastSignal">—</span></div>
+      <div><b>Pending orders</b> <span id="momPending">—</span></div>
+      <div><b>Equity</b> <span id="momEquity">—</span></div>
+      <div><b>Cash</b> <span id="momCash">—</span></div>
+      <div><b>Positions</b> <span id="momPositions">—</span></div>
+      <div><b>Realized PnL</b> <span id="momRealized">—</span></div>
+      <div><b>Return</b> <span id="momReturn">—</span></div>
+      <div><b>Last update</b> <span id="momLastUpdate">—</span></div>
+    </div>
+  </section>
+
   <!-- 1.5 $50,000 Long-Term Portfolio -->
   <section class="card sec" id="portfolioSec">
     <div class="sec-h">
@@ -338,5 +358,6 @@
 
 <script src="app.js?v=runtime38"></script>
 <script src="dashboard/dividend_quality.js"></script>
+<script src="dashboard/mom_stop12_5.js"></script>
 </body>
 </html>

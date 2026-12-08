@@ -182,7 +182,7 @@ check("E1. cancel-in-progress = false（不取消进行中的 run）",
 # 以串行化写 positions.csv / portfolio_50000_*.csv，避免并发覆盖账本。
 # 此处校验 group 为刻意设定的共享组、且本文件仅一个 concurrency 块（无重复/误写）。
 check("E2. concurrency group 为刻意的 ledger 串行组（与 review 共享）",
-      "group: us-stock-portfolio-ledger" in wf and wf.count("concurrency:") == 1)
+      "group: us-stock-ledger" in wf and wf.count("concurrency:") == 1)
 import yaml  # noqa: E402
 _parsed = yaml.safe_load(wf)
 _on = _parsed.get(True, _parsed.get("on"))
@@ -192,7 +192,7 @@ _review_wf = (REPO / ".github" / "workflows" / "review.yml").read_text(encoding=
 _review_group = yaml.safe_load(_review_wf).get("concurrency", {}).get("group")
 _dash_group = _parsed.get("concurrency", {}).get("group")
 check("E2b. review.yml 与 dashboard-data.yml 共享同一 concurrency group（防 H1 复现）",
-      _review_group == _dash_group and _review_group == "us-stock-portfolio-ledger",
+      _review_group == _dash_group and _review_group == "us-stock-ledger",
       f"review={_review_group} dashboard={_dash_group}")
 check("E3. concurrency 配置可解析且作用域正确",
       _parsed.get("concurrency", {}).get("cancel-in-progress") is False)

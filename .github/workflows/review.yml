@@ -9,7 +9,7 @@ on:
 
 # 与 dashboard-data 同 concurrency group，串行排队防账本覆盖；与 scan 独立。
 concurrency:
-  group: us-stock-portfolio-ledger
+  group: us-stock-ledger
   cancel-in-progress: false
 
 jobs:
@@ -49,7 +49,8 @@ jobs:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: claude-fable-5-1
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
           ENABLE_AI_REASON_BACKFILL: "1"
         run: python review.py
 
@@ -57,16 +58,18 @@ jobs:
       # 不重新实现止损；账本由 portfolio_50000.py 确定性维护并幂等落盘。
       # 买入决策已前置到 scan（flag 门控）时，review 跳过 process_buys（--no-buy）；
       # flag 未设（默认）→ 走 else 分支，与改动前逐字节一致。
+      - name: MOM_STOP12.5 paper mark / execute
+        run: |
+          python mom_stop12_5.py --mode execute
+          python mom_stop12_5.py --mode mark
+
       - name: 更新 $50,000 Portfolio Ledger
         if: hashFiles('.review_session_ready') != '' && hashFiles('.review_session_skipped') == ''
         env:
           ENABLE_STOP_LOSS_SYNC: "1"
         run: |
-          if [ "${{ vars.ENABLE_SCAN_BUY_DECISION }}" = "1" ]; then
-            python portfolio_50000.py --no-buy --data-dir .
-          else
-            python portfolio_50000.py --data-dir .
-          fi
+          # Legacy Core_Dragon ledger: mark/manage history only; never generate new buys.
+          python portfolio_50000.py --no-buy --data-dir .
 
       # 成功标记必须在 review.py 业务落盘 + portfolio 账本步骤都成功后才写。
       # 任一步失败 -> 无标记 -> 下一次同 session 重跑；新 pending 会改变指纹，不会被误跳过。
@@ -139,6 +142,11 @@ jobs:
           # 注意：这会把 rename 表达为删除；push_with_retry.sh 的 pending-guard（参数 1）
           # 会在 origin/main 上的 Pending 已被 Scan 更新/新增时拒绝 push，避免 rebase 静默丢行。
           git rm -f us_stocks_pending_*.csv 2>/dev/null || true
+
+          # MOM_STOP12.5 independent ledger payload
+          for f in strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
 
           if git diff --cached --quiet; then
             echo "⚠️ 无可提交变更"
