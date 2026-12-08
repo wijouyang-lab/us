@@ -8,3 +8,25 @@ html,body{max-width:100%;overflow-x:hidden}
 .sentiment-pills button{border:1px solid #31415f;background:transparent;color:#cbd5e1;border-radius:999px;padding:6px 12px}
 .sentiment-pills button.active{background:#2563eb;color:#fff}
 @media(max-width:700px){.tab-panel{padding:0 6px}#momentum .matrix{grid-template-columns:1fr 1fr!important}body{overflow-x:hidden}}
+
+/* P5 visual polish */
+:root{--p5-bg:#f4f5f8;--p5-card:#fff;--p5-blue:#2b5cf0;--p5-line:#e4e7ee;--p5-ink:#171b24;--p5-muted:#687386}
+html,body{background:var(--p5-bg)!important;color:var(--p5-ink)}
+#tabbar{background:rgba(255,255,255,.92)!important;border:1px solid var(--p5-line)!important;border-radius:14px!important;padding:6px!important;box-shadow:0 4px 16px rgba(23,27,36,.06)!important;display:flex!important;flex-wrap:wrap!important;gap:4px!important;margin:12px auto!important;max-width:1200px!important;position:sticky;top:8px}
+#tabbar button{border:0!important;border-radius:10px!important;padding:9px 14px!important;background:transparent!important;color:#64748b!important;font-weight:650!important;transition:all .18s}
+#tabbar button:hover{background:#eef3ff!important;color:var(--p5-blue)!important}
+#tabbar button[style*="rgb(37, 99, 235)"]{background:var(--p5-blue)!important;color:#fff!important;box-shadow:0 4px 10px rgba(43,92,240,.22)}
+#momStrategySec{position:relative;border:1px solid #dfe5ef!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(23,27,36,.055)!important;background:#fff!important;overflow:hidden}
+#momStrategySec:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--p5-blue)}
+#momStrategySec *{font-variant-numeric:tabular-nums}
+.sentiment-pills button{background:#fff!important;color:#334155!important;border:1px solid #cbd5e1!important;border-radius:999px!important;padding:6px 12px!important}
+.sentiment-pills button:hover{background:#eff5ff!important;border-color:#93b4ff!important;color:#1e4fd8!important}
+.sentiment-pills button.active{background:var(--p5-blue)!important;border-color:var(--p5-blue)!important;color:#fff!important}
+table{background:#fff;border-collapse:separate!important;border-spacing:0}
+th{background:#f8fafc!important;color:#64748b!important;font-weight:650}
+td,th{border-bottom:1px solid #eef1f6!important}
+tbody tr:hover td{background:#f8fbff!important}
+#newsCard::-webkit-scrollbar{width:7px}#newsCard::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+#newsCard::-webkit-scrollbar-track{background:#f1f5f9}
+.up,.positive,.chg-up{color:#16a34a!important}.down,.negative,.chg-down{color:#dc2626!important}
+@media(max-width:700px){#tabbar{top:0;border-radius:0!important;margin:0!important;padding:8px!important}#momStrategySec{border-radius:12px!important}}
