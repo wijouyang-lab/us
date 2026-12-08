@@ -1,13 +1,7 @@
-name: 美股盘后复盘
-
 on:
+  # 外部定时触发器单源调度；GitHub 不再重复触发。
   workflow_dispatch:
-  schedule:
-    # Schedule: UTC (GitHub 原生 cron 只认 UTC，不依赖 timezone 字段)
-    # Review: Tue-Sat 06:00 Beijing = Mon-Fri 22:00 UTC
-    - cron: '23 22 * * 1-5'
 
-# 与 dashboard-data 同 concurrency group，串行排队防账本覆盖；与 scan 独立。
 concurrency:
   group: us-stock-ledger
   cancel-in-progress: false
