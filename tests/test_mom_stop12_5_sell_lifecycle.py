@@ -22,6 +22,10 @@ def test_partial_sell_accounting():
  m.execute(p); pos=pd.read_csv(p.pos); meta=json.loads(p.meta.read_text())
  assert abs(float(pos.shares.iloc[0])-5)<1e-9 and pos.status.iloc[0]=='OPEN'
  assert abs(meta['cash']-50649.35)<1e-6
+ assert abs(float(pos.cost_basis.iloc[0])-500.0)<1e-9
+ assert abs(meta['realized_pnl']-149.35)<1e-6
+ pend=pd.read_csv(p.pending); assert pend.status.iloc[0]=='FILLED'
+ tx=pd.read_csv(p.txn); assert len(tx)==1 and tx.action.iloc[0]=='SELL' and abs(float(tx.cost.iloc[0])-.65)<1e-9
 
 def test_full_sell_closed_and_idempotent():
  p=acct(); m.init_account(p); _m=json.loads(p.meta.read_text()); _m['effective_date']='2026-01-01'; p.meta.write_text(json.dumps(_m)); seed_pos(p,10,1000)
@@ -48,3 +52,19 @@ def test_mark_less_than_20_sessions_fail_closed():
     p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000)
     d=pd.read_csv(p.price_file); d=d[d.Date>='2026-02-03']; d.to_csv(p.price_file,index=False)
     m.mark(p); assert len(pd.read_csv(p.pending))==0
+
+
+def _sell_order(p,created='2026-02-11T12:00:00+00:00',eligible='2026-02-12',shares=10.0):
+ pd.DataFrame([{'order_id':'X|2026-02-11|AAA|SELL','strategy_id':'MOM_STOP12_5','signal_date':'2026-02-11','created_at':created,'eligible_execution_date':eligible,'actual_execution_date':'','ticker':'AAA','side':'SELL','shares':shares,'target_weight':0.0,'reference_price':100,'execution_price':'','execution_status':'PENDING_NEXT_OPEN','status':'PENDING_NEXT_OPEN','reason':'test'}]).to_csv(p.pending,index=False)
+
+def test_execute_rejects_after_open_est():
+ p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000); _sell_order(p,created='2026-02-12T14:35:00+00:00')
+ m.execute(p); assert len(pd.read_csv(p.txn))==0 and pd.read_csv(p.pos).shares.iloc[0]==10; assert pd.read_csv(p.pending).status.iloc[0].startswith('EXPIRED_')
+
+def test_execute_rejects_after_open_edt():
+ p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000); _sell_order(p,created='2026-07-07T13:35:00+00:00',eligible='2026-07-07')
+ m.execute(p); assert len(pd.read_csv(p.txn))==0 and pd.read_csv(p.pos).shares.iloc[0]==10
+
+def test_execute_missing_open_fail_closed():
+ p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000); d=pd.read_csv(p.price_file); d.loc[d.index[-1],'Open']=float('nan'); d.to_csv(p.price_file,index=False); _sell_order(p)
+ m.execute(p); assert len(pd.read_csv(p.txn))==0 and pd.read_csv(p.pos).shares.iloc[0]==10
