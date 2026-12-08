@@ -49,7 +49,9 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run browser E2E
-        run: node tests/dividend_quality_e2e.js
+        run: |
+          node tests/dividend_quality_e2e.js
+          node tests/dashboard_redesign_e2e.js
 
       - name: Upload browser screenshots and console log
         if: always()

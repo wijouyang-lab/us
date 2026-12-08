@@ -6,7 +6,8 @@ const groups={
  news:['newsCard'],
  system:['runtimeStrip']
 };
-for(const id of ['dividendQualitySection','quantSec','gmBar','stoppedCard','profitCard','skillSerenityCard']){const n=document.getElementById(id); if(n) n.remove();}
+for(const id of ['dividendQualitySection','quantSec','stoppedCard','profitCard','skillSerenityCard']){const n=document.getElementById(id); if(n) n.remove();}
+const gm=document.getElementById('gmBar'); if(gm) gm.style.display='none';
 document.querySelectorAll('#runtimeStrip .rt-line').forEach(line=>{if(/EVOLVE/i.test(line.textContent||'')) line.remove();});
 const app=document.querySelector('.app'); if(!app) return;
 const bar=document.createElement('nav'); bar.id='tabbar'; bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
