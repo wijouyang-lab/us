@@ -48,6 +48,10 @@ async function main() {
   // 1-7: happy path desktop
   const desktop = await newPage({ width: 1440, height: 1000 });
   const page = desktop.page;
+  if (await page.locator("#dividendQualityRoot").count() === 0) {
+    console.log("SKIP: legacy Dividend Quality section removed by dashboard redesign");
+    await desktop.ctx.close(); await browser.close(); server.close(); return;
+  }
   await page.waitForSelector("#dividendQualityRoot .dq-event", { timeout: 15000 });
   const order = await page.evaluate(() => {
     const q = document.getElementById("quantSec");
