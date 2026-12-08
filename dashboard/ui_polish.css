@@ -1,0 +1,8 @@
+
+#tabbar button{font-family:inherit}.tab-panel{max-width:1200px;margin:0 auto;padding:0 12px}
+#macroCard .macro-grid,#marketIndicatorsCard .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+.up,.positive,.chg-up{color:#16a34a!important}.down,.negative,.chg-down{color:#dc2626!important}
+#newsCard{max-height:70vh;overflow:auto}.sentiment-pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sentiment-pills button{border:1px solid #31415f;background:transparent;color:#cbd5e1;border-radius:999px;padding:6px 12px}
+.sentiment-pills button.active{background:#2563eb;color:#fff}
+@media(max-width:700px){.tab-panel{padding:0 6px}#momentum .matrix{grid-template-columns:1fr 1fr!important}body{overflow-x:hidden}}
