@@ -230,6 +230,7 @@ def execute(paths=None):
             basis=float(m.loc[idx,'cost_basis'])*(shares/float(m.loc[idx,'shares'])); proceeds=amount-cost; cash+=proceeds; realized+=proceeds-basis
             if remaining<=1e-9: pos=pos.drop(idx)
             else: pos.loc[idx,['shares','cost_basis','last_price','market_value','unrealized_pnl','weight_pct']]=[remaining,float(m.loc[idx,'cost_basis'])-basis,px,remaining*px,0.0,0.0]
+            d=r.to_dict(); d.update({'status':'FILLED','execution_status':'FILLED','actual_execution_date':str(ex.date()),'execution_price':px}); keep.append(d)
             tr=txn.to_dict('records') if len(txn) else []; tr.append({'txn_id':f'{STRATEGY_ID}|{sig.date()}|{r.ticker}|SELL|{ex.date()}','strategy_id':STRATEGY_ID,'signal_date':str(sig.date()),'execution_date':str(ex.date()),'ticker':r.ticker,'action':'SELL','shares':shares,'price':px,'amount':amount,'cost':cost,'cash_after':cash,'status':'FILLED','reason':'trailing stop'}); txn=pd.DataFrame(tr); fills+=1
         elif side=='BUY':
             if (pos.ticker==r.ticker).any(): d=r.to_dict(); d['status']='REJECTED_DUPLICATE_POSITION'; keep.append(d); continue
@@ -237,6 +238,7 @@ def execute(paths=None):
             if sh<=0: keep.append(r.to_dict()); continue
             amount=sh*px; cost=amount*.001; cash-=amount+cost
             pos=pd.concat([pos,pd.DataFrame([{'portfolio_id':PORTFOLIO_ID,'strategy_id':STRATEGY_ID,'ticker':r.ticker,'shares':sh,'entry_price':px,'entry_date':str(ex.date()),'cost_basis':amount+cost,'stop_price':0.0,'last_price':px,'market_value':sh*px,'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN','signal_date':str(sig.date())}])],ignore_index=True)
+            d=r.to_dict(); d.update({'status':'FILLED','execution_status':'FILLED','actual_execution_date':str(ex.date()),'execution_price':px}); keep.append(d)
             tr=txn.to_dict('records') if len(txn) else []; tr.append({'txn_id':f'{STRATEGY_ID}|{sig.date()}|{r.ticker}|BUY|{ex.date()}','strategy_id':STRATEGY_ID,'signal_date':str(sig.date()),'execution_date':str(ex.date()),'ticker':r.ticker,'action':'BUY','shares':sh,'price':px,'amount':amount,'cost':cost,'cash_after':cash,'status':'FILLED','reason':'next-session open'}); txn=pd.DataFrame(tr); fills+=1
     if len(pos): pos.to_csv(POS,index=False)
     elif POS.exists(): pd.DataFrame(columns=pos.columns).to_csv(POS,index=False)

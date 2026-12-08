@@ -28,3 +28,23 @@ def test_full_sell_closed_and_idempotent():
  pd.DataFrame([{'order_id':'X|2026-02-12|AAA|SELL','strategy_id':'MOM_STOP12_5','signal_date':'2026-02-11','created_at':'2026-02-11T12:00:00+00:00','eligible_execution_date':'2026-02-12','actual_execution_date':'','ticker':'AAA','side':'SELL','shares':10.0,'target_weight':0.0,'reference_price':100,'execution_price':'','execution_status':'PENDING_NEXT_OPEN','status':'PENDING_NEXT_OPEN','reason':'test'}]).to_csv(p.pending,index=False)
  m.execute(p); assert len(pd.read_csv(p.pos))==0
  m.execute(p); assert len(pd.read_csv(p.txn))==1
+
+
+def _meta_effective(p):
+    x=json.loads(p.meta.read_text()); x['effective_date']='2026-01-01'; p.meta.write_text(json.dumps(x))
+
+def test_mark_stop_triggers_next_xnys_session():
+    p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000)
+    d=pd.read_csv(p.price_file); d.loc[d.index[-1],'Close']=50.0; d.to_csv(p.price_file,index=False)
+    m.mark(p); o=pd.read_csv(p.pending); assert len(o)==1 and o.side.iloc[0]=='SELL'
+    assert o.eligible_execution_date.iloc[0]==str(m.next_session(d.Date.unique(),d.Date.max()).date())
+    m.mark(p); assert len(pd.read_csv(p.pending))==1
+
+def test_mark_no_stop_no_sell():
+    p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000)
+    m.mark(p); assert len(pd.read_csv(p.pending))==0
+
+def test_mark_less_than_20_sessions_fail_closed():
+    p=acct(); m.init_account(p); _meta_effective(p); seed_pos(p,10,1000)
+    d=pd.read_csv(p.price_file); d=d[d.Date>='2026-02-03']; d.to_csv(p.price_file,index=False)
+    m.mark(p); assert len(pd.read_csv(p.pending))==0
