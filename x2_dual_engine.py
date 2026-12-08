@@ -85,3 +85,23 @@ def combined_targets(df, sector_map, asof):
     total=sum(out.values())
     if total>MAX_TOTAL: out={k:v*MAX_TOTAL/total for k,v in out.items()}
     return {"regime":reg,"targets":out,"total":sum(out.values())}
+
+
+MACRO_SET = set(MACRO + [SAFE])
+
+def check_daily_stock_stops(df, positions, blocked=()):
+    """Return SELL signals for stocks only; macro ETFs are never stopped."""
+    out=[]
+    for r in positions:
+        t=str(r.get("ticker")); shares=float(r.get("shares",0) or 0)
+        if shares<=0 or t in MACRO_SET or str(r.get("status","")).upper()!="OPEN": continue
+        p=_prices(df,[t],df.Date.max())[t].dropna() if t in set(df.Ticker) else pd.Series(dtype=float)
+        if len(p)<20: continue
+        line=float(p.tail(20).max()*.85)
+        if float(p.iloc[-1]) < line:
+            out.append({"ticker":t,"shares":shares,"stop_price":line,"reason":"trailing stop 15%"})
+    return out
+
+def generate_x2_combined_targets(df, sector_map, asof=None, open_positions=None, blocked=()):
+    asof = asof or df.Date.max()
+    return combined_targets(df, sector_map, asof)
