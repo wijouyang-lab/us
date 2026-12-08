@@ -3,7 +3,7 @@
   function txt(id,v){var e=document.getElementById(id); if(e) e.textContent=(v===null||v===undefined)?'—':v;}
   function money(v){return (v===null||v===undefined||!isFinite(v))?'—':'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
   function pct(v){return (v===null||v===undefined||!isFinite(v))?'—':(Number(v)*100).toFixed(2)+'%';}
-  fetch('dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(d){
+  fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('missing');return r.json();}).then(function(d){
     var s=d.strategy||{}, p=d.portfolio||{}, rt=d.runtime||{};
     txt('momStrategyName', s.name||'MOM_STOP12.5');
     txt('momStrategyStatus', s.status||'—');
