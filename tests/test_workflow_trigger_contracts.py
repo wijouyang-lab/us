@@ -26,8 +26,8 @@ def _workflow(name):
 def test_scan_has_single_github_schedule_after_external_scheduler_removed():
     workflow, _trigger, events, crons = _workflow("scan.yml")
 
-    assert events == {"workflow_dispatch", "schedule"}
-    assert crons == ["0 14 * * 1-5"]
+    assert events == {"workflow_dispatch"}
+    assert crons == []
     assert "run: python scan.py" in workflow
     assert "mom_stop12_5.py --mode scan" in workflow
     assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
@@ -37,8 +37,8 @@ def test_scan_has_single_github_schedule_after_external_scheduler_removed():
 def test_review_keeps_only_dispatch_and_existing_weekday_schedule():
     workflow, _trigger, events, crons = _workflow("review.yml")
 
-    assert events == {"workflow_dispatch", "schedule"}
-    assert crons == ["23 22 * * 1-5"]
+    assert events == {"workflow_dispatch"}
+    assert crons == []
     assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)
 

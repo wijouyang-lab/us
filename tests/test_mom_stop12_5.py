@@ -34,7 +34,7 @@ def test_dashboard_ui():
     s=Path('index.html').read_text(); assert 'Active Strategy: X2 Dual Engine' in s and 'mom_stop12_5.js' in s
 
 def test_scan_schedule_and_step():
-    s=Path('.github/workflows/scan.yml').read_text(); assert 'schedule:' in s and 'mom_stop12_5.py --mode scan' in s
+    s=Path('.github/workflows/scan.yml').read_text(); assert 'workflow_dispatch:' in s and 'schedule:' not in s and s.index('python quant_factor_price.py') < s.index('mom_stop12_5.py --mode scan')
 
 def test_review_engine_step():
     s=Path('.github/workflows/review.yml').read_text(); assert 'mom_stop12_5.py --mode mark' in s and 'mom_stop12_5_meta.json' in s
