@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T07:01:09Z",
+  "generated_at": "2026-12-09T07:16:17Z",
   "stocks": [
     {
       "ticker": "AES",
@@ -78,7 +78,7 @@
         "bars_used": 1,
         "last_bar_date": "2026-12-04",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-09T07:00:58Z",
+        "computed_at": "2026-12-09T07:16:01Z",
         "status": "insufficient"
       },
       "ohlcv_status": "insufficient(1 bars)",
@@ -102,7 +102,7 @@
         "change_1d": 0.6311,
         "change_5d": -0.3858,
         "change_20d": -3.1513,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -120,7 +120,7 @@
         "change_1d": 0.4782,
         "change_5d": -1.987,
         "change_20d": -3.879,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -138,7 +138,7 @@
         "change_1d": 0.8397,
         "change_5d": -3.1207,
         "change_20d": -4.8589,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -156,7 +156,7 @@
         "change_1d": 0.0,
         "change_5d": 13.3437,
         "change_20d": 12.1788,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -174,7 +174,7 @@
         "change_1d": 0.0,
         "change_5d": -0.9893,
         "change_20d": 2.8783,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -192,7 +192,7 @@
         "change_1d": 0.0,
         "change_5d": null,
         "change_20d": null,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -210,7 +210,7 @@
         "change_1d": 0.0,
         "change_5d": -0.798,
         "change_20d": 4.0567,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -228,7 +228,7 @@
         "change_1d": -0.0,
         "change_5d": -0.8864,
         "change_20d": 2.1119,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -242,16 +242,16 @@
         "name": "DXY",
         "group": "fx",
         "unit": "index point",
-        "price": 104.849,
-        "change_1d": 0.1041,
-        "change_5d": 0.1232,
-        "change_20d": 3.1471,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 104.845,
+        "change_1d": 0.1003,
+        "change_5d": 0.1194,
+        "change_20d": 3.1431,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799000,
+        "quote_ts": 1796799960,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -260,16 +260,16 @@
         "name": "Gold",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 3778.3999,
-        "change_1d": -0.4925,
-        "change_5d": 4.1541,
-        "change_20d": -8.1687,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 3775.0,
+        "change_1d": -0.582,
+        "change_5d": 4.0604,
+        "change_20d": -8.2513,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799060,
+        "quote_ts": 1796799960,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -278,16 +278,16 @@
         "name": "Silver",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 45.01,
-        "change_1d": 0.1914,
-        "change_5d": 5.1685,
-        "change_20d": -14.3711,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 45.02,
+        "change_1d": 0.2137,
+        "change_5d": 5.1918,
+        "change_20d": -14.352,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799000,
+        "quote_ts": 1796799960,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -296,16 +296,16 @@
         "name": "Copper",
         "group": "commodity",
         "unit": "usd/lb",
-        "price": 5.5985,
-        "change_1d": 1.7447,
-        "change_5d": 1.7169,
-        "change_20d": -11.5351,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 5.5995,
+        "change_1d": 1.7628,
+        "change_5d": 1.7351,
+        "change_20d": -11.5193,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799000,
+        "quote_ts": 1796799900,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -314,16 +314,16 @@
         "name": "WTI",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 81.98,
-        "change_1d": -0.3767,
-        "change_5d": -5.1267,
-        "change_20d": -5.6074,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 82.0,
+        "change_1d": -0.3524,
+        "change_5d": -5.1036,
+        "change_20d": -5.5843,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799060,
+        "quote_ts": 1796799960,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -332,16 +332,16 @@
         "name": "Brent",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 88.03,
-        "change_1d": -2.9972,
-        "change_5d": -7.1316,
-        "change_20d": -4.9044,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 88.06,
+        "change_1d": -2.9642,
+        "change_5d": -7.0999,
+        "change_20d": -4.872,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799000,
+        "quote_ts": 1796799600,
         "last_bar_date": "2026-12-08"
       },
       {
@@ -350,16 +350,16 @@
         "name": "Natural Gas",
         "group": "energy",
         "unit": "usd/mmbtu",
-        "price": 3.599,
-        "change_1d": -0.2218,
-        "change_5d": 3.2712,
-        "change_20d": 11.8397,
-        "updated_at": "2026-12-09T07:00:58Z",
+        "price": 3.584,
+        "change_1d": -0.6376,
+        "change_5d": 2.8407,
+        "change_20d": 11.3735,
+        "updated_at": "2026-12-09T07:16:01Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1796799000,
+        "quote_ts": 1796799960,
         "last_bar_date": "2026-12-08"
       }
     ],
@@ -372,12 +372,12 @@
       "yfinance"
     ],
     "refresh_policy": "indices_frozen_outside_session; rates_cnbc_24h; commodities_forex_24h（禁止复用旧 JSON 宏观缓存）",
-    "updated_at": "2026-12-09T07:01:08Z"
+    "updated_at": "2026-12-09T07:16:15Z"
   },
   "options": [],
   "review": {
     "window_days": 30,
-    "as_of_us": "2026-12-09 02:01:09",
+    "as_of_us": "2026-12-09 02:16:17",
     "window_start": "2026-11-09",
     "core_closed_count": 0,
     "core_open_count": 0,
@@ -11971,7 +11971,7 @@
     ],
     "network_status": "ok",
     "kline_bars_target": 180,
-    "market_updated_at": "2026-12-09T07:01:08Z",
+    "market_updated_at": "2026-12-09T07:16:15Z",
     "technical_updated_at": null,
     "counts": {
       "core": 1,
@@ -12076,7 +12076,7 @@
   },
   "market_indicators": {
     "schema_version": "market_indicators.v1",
-    "generated_at": "2026-12-09T07:00:57Z",
+    "generated_at": "2026-12-09T07:16:00Z",
     "fear_greed": {
       "score": 30.63,
       "rating": "fear",
@@ -12268,27 +12268,27 @@
     "error": null
   },
   "market_ai": {
-    "generated_at": "2026-12-08T07:51:32Z",
+    "generated_at": "2026-12-09T07:04:30Z",
     "model": "deepseek-flash",
-    "summary": "恐惧贪婪指数报 31.97，处于恐惧区间，较 12 月 2 日的 43.20 明显回落，30 日区间上限 43.20、下限 10.96；情绪整体偏弱，但内部结构分化突出。利率端，市场对 12 月 9 日加息 25 个基点的定价高达 95.3%，2027 年初的加息幅度预期进一步上移，构成压制风险偏好的背景。",
+    "summary": "当前 CNN 恐惧贪婪指数为 30.63，处于恐惧区间，较近期高点明显回落，显示市场情绪已从偏乐观转向谨慎。结构上呈现明显分化：广度类指标偏贪婪，而动能为代表的趋势指标、期权与信用类指标处于恐惧甚至极度恐惧，说明指数拖累主要来自前瞻与风险定价端，而非全面抛售。利率预期方面，近三次会议定价显示市场对加息的路径预期逐步上移。整体风险偏好处于承压状态。",
     "sections": [
       {
-        "title": "情绪位置与结构分化",
-        "text": "总分 31.97 落在恐惧区间，5 个交易日从 43.20 连续回落至 31.97 并走平，30 日区间上限 43.20、下限 10.96，说明当前情绪位于区间偏下位置但未及下限。结构上明显分化：标普动能 5.6 为极度恐惧，垃圾债需求 16.8、避险需求 21.4 同为极度恐惧，看跌/看涨期权 39.6、股价强度 31.6 为恐惧；而股价广度 58.8 反而呈贪婪，VIX 50.0 为中性。动量和信用端最弱，广度尚未同步恶化。"
+        "title": "情绪位置与结构",
+        "text": "总分 30.63 落在恐惧区间，30 日区间最高 43.20、最低 10.96，当前位于区间中下部。子项分化显著：股价广度 59.2 为贪婪，VIX 50.0 中性，而标普动能 7.6、垃圾债需求 17.6、避险需求 21.8 均处极度恐惧，看跌/看涨期权 27.4 与股价强度 30.8 为恐惧。可见压力集中在趋势动能、信用需求与避险行为，广度尚未恶化，属结构性谨慎而非全面恐慌。"
       },
       {
-        "title": "利率预期的路径上移",
-        "text": "当前目标区间 3.75%-4.00%，EFFR 3.89。12 月 9 日会议加息 25 个基点概率 95.3%、50 个基点 4.7%，近乎单边定价；2027 年 1 月 27 日会议加息 25 个基点 31.8%、50 个基点 65.0%，重心已移至 50 个基点；3 月 17 日会议加息 50 个基点 41.8%、75 个基点 46.4%，并含 100 个基点 2.2%。三次会议的概率分布逐级向更大幅度迁移，短端紧缩预期持续加码。"
+        "title": "利率预期路径",
+        "text": "CME FedWatch 显示当前目标区间 3.75%-4.00%，EFFR 3.89。对 2026-12-09 会议，加息 25bp 概率 92.8%、50bp 为 7.2%；至 2027-01-27 会议，加息 25bp 降至 28.9%，50bp 升至 66.2%，另有 4.9% 押注 75bp；至 2027-03-17，加息 50bp 为 38.7%，75bp 达 50.0%，100bp 为 3.6%。三次会议定价重心逐步向更大幅度、更高终点迁移，紧缩预期呈累进式升温。"
       },
       {
         "title": "对风险偏好的含义",
-        "text": "极度恐惧集中在动能、垃圾债需求与避险需求三项，指向风险资产内部的进攻性资金和信用端承接意愿偏弱，同时避险配置倾向上升；股价广度仍显示贪婪，意味着下跌尚未全面扩散，指数层面更多体现为结构性承压。叠加利率路径向更大幅度加息迁移，估值端与信用端的约束同时存在。整体特征可概括为：情绪处于恐惧区间下沿附近、内部分化明显、宏观定价偏紧。"
+        "text": "情绪分项与利率路径指向同一方向：动能与信用类指标的极度恐惧，与市场对后续会议加息幅度预期上移相互呼应，风险偏好整体承压。同时股价广度仍处贪婪、VIX 中性，说明压力更多体现在预期与对冲行为层面，而非广泛抛售。总分近五日自 41.94 回落至 30.63，情绪修复动能减弱，后续需关注分化是否收敛。"
       }
     ]
   },
   "macro_forecast": {
     "schema": 1,
-    "generated_at": "2026-12-09T07:00:52Z",
+    "generated_at": "2026-12-09T07:15:54Z",
     "as_of": null,
     "source": "TradingEconomics 指标页（自动解析）",
     "count": 7,
@@ -12381,7 +12381,7 @@
   },
   "macro_indicators": {
     "schema": 1,
-    "generated_at": "2026-12-09T07:00:48Z",
+    "generated_at": "2026-12-09T07:15:51Z",
     "count": 11,
     "ok": 11,
     "items": [
@@ -12520,8 +12520,8 @@
     ]
   },
   "decision_inputs": {
-    "generated_at": "2026-12-09T07:00:56Z",
-    "asof": "2026-12-09T07:00:48Z",
+    "generated_at": "2026-12-09T07:15:59Z",
+    "asof": "2026-12-09T07:15:51Z",
     "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
     "count": 15,
     "features": [
@@ -12759,7 +12759,7 @@
     "error": null
   },
   "serenity_verified": {
-    "generated_at": "2026-12-09T07:00:56Z",
+    "generated_at": "2026-12-09T07:15:59Z",
     "source": "SEC EDGAR + yfinance + news_data",
     "count": 10,
     "items": [
