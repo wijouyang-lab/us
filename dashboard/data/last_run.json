@@ -1,20 +1,21 @@
 {
-  "generated_at": "2026-12-09T13:01:29Z",
-  "market_updated_at": "2026-12-09T13:01:26Z",
+  "generated_at": "2026-12-09T13:20:31Z",
+  "market_updated_at": "2026-12-09T13:20:21Z",
   "technical_updated_at": null,
   "network_status": "ok",
   "quote_backends": [
     "yfinance",
-    "yahoo_http",
     "stooq"
   ],
   "market": {
-    "available": 15,
+    "available": 14,
     "total": 15,
     "source_used": [
       "yfinance"
     ],
-    "missing": []
+    "missing": [
+      "^GSPC"
+    ]
   },
   "stocks": {
     "total": 1,
