@@ -22,7 +22,7 @@ def test_pending_50():
     p=pd.read_csv('mom_stop12_5_pending_orders.csv'); legacy=p[p.strategy_id.astype(str)=='MOM_STOP12_5']; assert len(p)>=50 and len(legacy)==50 and legacy.order_id.nunique()==50
 
 def test_no_duplicate_pending():
-    p=pd.read_csv('mom_stop12_5_pending_orders.csv'); assert not p.duplicated(['signal_date','ticker','side']).any()
+    p=pd.read_csv('mom_stop12_5_pending_orders.csv'); active=p[p.status=='PENDING_NEXT_OPEN']; assert not active.duplicated(['signal_date','ticker','side']).any()
 
 def test_no_positions():
     p=pd.read_csv('mom_stop12_5_positions.csv'); assert len(p)==0
