@@ -29,6 +29,7 @@ STOP = 0.875
 MAXW = 0.10
 INVEST = 0.98
 PRICE_FILE = ROOT / "quant_factor_price_history.csv"
+ARCHIVE_10Y_FILE = ROOT / "research_price_history_sp500_10y.csv"
 UNIVERSE_FILE = ROOT / "sp500_constituents.csv"
 META = ROOT / "mom_stop12_5_meta.json"
 POS = ROOT / "mom_stop12_5_positions.csv"
@@ -38,7 +39,7 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
-X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X7_TRIN_ME"}
+X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X11_R49_SORTINO", "X7_TRIN_ME"}
 X11_ETF_SET = {
     "SPY", "IWM", "EFA", "EEM", "VNQ", "GLD", "TLT", "IEF", "LQD", "TIP",
     "UUP", "DBC", "SLV", "SHY", "QQQ", "VTV", "VBR", "VIG",
@@ -92,7 +93,7 @@ def write_csv(path, rows, columns):
         w.writerows(rows)
 
 
-def load_prices(paths=None):
+def load_prices(paths=None, min_archive_date: str = "2022-01-03"):
     p = resolve_paths(paths)
     df = pd.read_csv(p.price_file)
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
@@ -101,7 +102,23 @@ def load_prices(paths=None):
     if "Open" in df.columns:
         df["Open"] = pd.to_numeric(df["Open"], errors="coerce")
     df = df[df.Close > 0]
-    df = df.sort_values(["Ticker", "Date"]).drop_duplicates(["Ticker", "Date"])
+    # In production mode (paths is None), prepend 5Y historical stock OHLCV from the 10Y archive
+    # so 252d momentum and 36M rolling WF-Poly-ML / WF-Spline11-ML always have full lookback depth.
+    if paths is None and ARCHIVE_10Y_FILE.exists():
+        try:
+            arc = pd.read_csv(ARCHIVE_10Y_FILE, usecols=["Date", "Ticker", "Open", "Close"])
+            arc = arc[arc["Date"] >= min_archive_date]
+            arc["Date"] = pd.to_datetime(arc["Date"], errors="coerce")
+            arc["Close"] = pd.to_numeric(arc["Close"], errors="coerce")
+            arc["Open"] = pd.to_numeric(arc["Open"], errors="coerce")
+            arc = arc.dropna(subset=["Date", "Ticker", "Close"])
+            arc = arc[arc.Close > 0]
+            # Live quant_factor_price_history.csv always takes precedence on overlapping (Ticker, Date)
+            df = pd.concat([arc, df], ignore_index=True)
+            df = df.drop_duplicates(["Ticker", "Date"], keep="last")
+        except Exception:
+            pass
+    df = df.sort_values(["Ticker", "Date"]).drop_duplicates(["Ticker", "Date"], keep="last")
     return df
 
 
@@ -317,17 +334,30 @@ def _portfolio_vol_20d(hist_path: Path, asof_date) -> float | None:
         return None
 
 
-def _spy_hysteresis_bull(df: pd.DataFrame, asof_date=None) -> bool:
-    """Compute strictly causal +-1.5% hysteresis bull state on SPY vs SMA200."""
+def _spy_hysteresis_state(df: pd.DataFrame, asof_date=None) -> tuple[bool, int]:
+    """Return (is_bull, consecutive_bear_sessions) on strictly causal +-1.5% SPY vs SMA200 gate."""
     import x11_apex_engine as x11
     sub = df[df.Ticker == "SPY"].copy()
     if asof_date is not None:
         sub = sub[sub.Date <= pd.Timestamp(asof_date)]
     sub = sub.sort_values("Date").drop_duplicates("Date")
     if sub.empty:
-        return True
+        return True, 0
     spy_s = pd.Series(sub["Close"].values, index=pd.DatetimeIndex(sub["Date"]))
-    return bool(x11.compute_hysteresis_bull(spy_s, band=0.015).iloc[-1])
+    hb = x11.compute_hysteresis_bull(spy_s, band=0.015)
+    is_bull = bool(hb.iloc[-1])
+    streak = 0
+    if not is_bull:
+        for v in reversed(hb.values):
+            if not bool(v):
+                streak += 1
+            else:
+                break
+    return is_bull, streak
+
+
+def _spy_hysteresis_bull(df: pd.DataFrame, asof_date=None) -> bool:
+    return _spy_hysteresis_state(df, asof_date=asof_date)[0]
 
 
 def scan_x11(paths=None, mode=None):
@@ -345,6 +375,29 @@ def scan_x11(paths=None, mode=None):
 
     asof = df.Date.max()
     sig = month_end_signal_date(df)
+    nxt = next_session(df.Date.unique(), sig)
+    effective_dt = pd.Timestamp(meta.get("effective_date", "2026-12-08"))
+
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    txn = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    openmap = {
+        str(r.ticker): float(r.shares)
+        for _, r in pos.iterrows()
+        if str(r.get("status", "")).upper() == "OPEN"
+    } if len(pos) else {}
+
+    # Post-migration initial deployment: if the account has never filled yet and the last month-end's
+    # next-session open predates effective_date, generate a strictly-causal T+1 signal from latest close.
+    initial_deploy = (
+        len(openmap) == 0
+        and len(txn) == 0
+        and (nxt is None or pd.Timestamp(nxt) < effective_dt)
+    )
+    if initial_deploy:
+        sig = asof
+        nxt = next_session(df.Date.unique(), sig)
+
     hist = df[df.Date <= sig]
     sectors = _sector_map(paths)
 
@@ -371,14 +424,6 @@ def scan_x11(paths=None, mode=None):
     open_stk = open_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(close_stk)
     irx_pct = close_all["^IRX"].dropna() if "^IRX" in close_all.columns else pd.Series(dtype=float)
 
-    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
-    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    openmap = {
-        str(r.ticker): float(r.shares)
-        for _, r in pos.iterrows()
-        if str(r.get("status", "")).upper() == "OPEN"
-    } if len(pos) else {}
-
     port_vol = _portfolio_vol_20d(HIST, sig)
     targets, diag = x11.compute_x11_targets(
         close_stk=close_stk,
@@ -392,12 +437,11 @@ def scan_x11(paths=None, mode=None):
     )
     targets = {k: float(v) for k, v in targets.items() if math.isfinite(float(v)) and float(v) > 0}
 
-    nxt = next_session(df.Date.unique(), sig)
     eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
     sig_str = str(sig.date())
     ts_now = now()
 
-    # Supersede stale/out-of-target PENDING_NEXT_OPEN orders for this signal date and normalize active strategy_id.
+    # Supersede stale/out-of-target PENDING_NEXT_OPEN orders and expire pre-effective pending orders.
     updated_buy_tickers = set()
     if len(pending):
         for col in PENDING_COLUMNS:
@@ -406,7 +450,14 @@ def scan_x11(paths=None, mode=None):
         for idx, row in pending.iterrows():
             if str(row.get("status", "")) != "PENDING_NEXT_OPEN":
                 continue
-            if str(row.get("signal_date", "")) != sig_str:
+            row_sig = str(row.get("signal_date", ""))
+            row_elig = str(row.get("eligible_execution_date", ""))
+            if initial_deploy and row_sig != sig_str and row_elig and pd.Timestamp(row_elig) < effective_dt:
+                pending.loc[idx, "execution_status"] = "EXPIRED_BEFORE_EFFECTIVE_DATE"
+                pending.loc[idx, "status"] = "EXPIRED_BEFORE_EFFECTIVE_DATE"
+                pending.loc[idx, "reason"] = f"pre-effective signal superseded by {active} initial deploy"
+                continue
+            if row_sig != sig_str:
                 continue
             tk = str(row.get("ticker", ""))
             side = str(row.get("side", "")).upper()
@@ -656,7 +707,7 @@ def mark(paths=None, now=None):
     pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     latest = df.Date.max()
     px = df[df.Date == latest].set_index("Ticker").Close.to_dict()
-    is_bull = _spy_hysteresis_bull(df, asof_date=latest) if active in X11_STRATEGY_IDS else True
+    is_bull, bear_streak = _spy_hysteresis_state(df, asof_date=latest) if active in X11_STRATEGY_IDS else (True, 0)
     etf_exempt = set(_x2.MACRO_SET) | X11_ETF_SET
 
     rows = []
@@ -688,7 +739,8 @@ def mark(paths=None, now=None):
             vol60_ann = float(hist_s.pct_change().tail(60).std() * np.sqrt(252.0)) if len(hist_s) >= 20 else 0.24
             stop_ratio = x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
             line = float(hist_s.tail(20).max() * stop_ratio)
-            bear_purge = active.startswith("X11") and (not is_bull)
+            # R49 audit: require 3 consecutive bear sessions before mid-month Bear-Purge to avoid 1-day whipsaw
+            bear_purge = active.startswith("X11") and (not is_bull) and (bear_streak >= 3)
         elif active == "X2_DUAL_ENGINE_G3_X1" or active.startswith("X6"):
             line = float(hist_s.tail(20).max() * 0.85)
             bear_purge = False

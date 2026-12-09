@@ -116,7 +116,7 @@ def test_x11_caps_zero_leverage_and_no_nan():
     close_stk, open_stk, etf_close, irx, sector_map = _synthetic_market(n_days=500)
     stock_set = set(close_stk.columns)
 
-    for mode in ("X11_APEX", "X11_PIT", "X7_TRIN"):
+    for mode in ("X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X11_R49_SORTINO", "X7_TRIN"):
         tgt, diag = x11.compute_x11_targets(
             close_stk, open_stk, etf_close, irx, sector_map, mode=mode
         )
@@ -341,3 +341,37 @@ def test_quant_factor_price_covers_all_x11_havens_sectors_and_irx():
     required_rates = {"^IRX"}
     missing = (required_havens | required_sectors | required_rates) - macro
     assert not missing, f"Missing X11 tickers from MACRO_ETFS: {sorted(missing)}"
+
+
+def test_r49_prune_floor_and_3day_bear_purge_guard():
+    """Verify R49 microstructure fix: PRUNE_FLOOR=1.0% and 1-day bear dip does not whipsaw-purge."""
+    assert abs(x11.PRUNE_FLOOR - 0.010) < 1e-9
+
+    base = ROOT / ".pytest_tmp"
+    base.mkdir(exist_ok=True)
+    d = Path(tempfile.mkdtemp(dir=base))
+    dates = pd.bdate_range("2025-01-02", periods=215)
+    rows = []
+    for i, dt in enumerate(dates):
+        # Only the VERY LAST day drops below SMA200*0.985 -> bear_streak == 1 (< 3), must NOT bear-purge yet
+        spy_px = 500.0 if i < 214 else 480.0
+        rows.append({"Date": dt.date().isoformat(), "Ticker": "SPY", "Open": spy_px, "High": spy_px, "Low": spy_px, "Close": spy_px, "Volume": 1000})
+        rows.append({"Date": dt.date().isoformat(), "Ticker": "SHY", "Open": 82.0, "High": 82.0, "Low": 82.0, "Close": 82.0, "Volume": 1000})
+        rows.append({"Date": dt.date().isoformat(), "Ticker": "AAA", "Open": 100.0, "High": 100.0, "Low": 100.0, "Close": 100.0, "Volume": 1000})
+    pf = d / "prices.csv"
+    pd.DataFrame(rows).to_csv(pf, index=False)
+    p = m.AccountPaths(
+        d / "meta.json", d / "pos.csv", d / "txn.csv", d / "pending.csv",
+        d / "hist.csv", d / "dash.json", d / "reg.json", pf, ROOT / "sp500_constituents.csv",
+    )
+    m.init_account(p)
+    meta = json.loads(p.meta.read_text(encoding="utf-8"))
+    meta["effective_date"] = "2025-01-01"
+    p.meta.write_text(json.dumps(meta), encoding="utf-8")
+    pd.DataFrame([
+        {"portfolio_id": "US-50000-001", "strategy_id": "X11_APEX", "ticker": "AAA", "shares": 10.0, "entry_price": 100.0, "entry_date": "2025-02-01", "cost_basis": 1000.0, "stop_price": 0.0, "last_price": 100.0, "market_value": 1000.0, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": "2025-01-31"},
+    ]).to_csv(p.pos, index=False)
+
+    m.mark(p, now=datetime(2025, 11, 10, 21, 0, tzinfo=timezone.utc))
+    pend = pd.read_csv(p.pending)
+    assert len(pend) == 0, "1-day bear dip must not prematurely bear-purge before 3-day confirmation"

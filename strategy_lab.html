@@ -52,6 +52,26 @@
     </table>
   </div>
 </section>
+<section class="card" id="shadowRaceCard">
+  <div class="card-h"><h2>Live 6-Strategy Shadow Race (2026 YTD · Paper Read-Only)</h2><span class="muted small" id="raceMeta">Loading shadow race…</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>Role</th>
+          <th>Regime</th>
+          <th>2026 YTD</th>
+          <th>YTD Sharpe</th>
+          <th>YTD MDD</th>
+          <th>Split (Stk/ETF/Cash)</th>
+          <th>Current Target Holdings</th>
+        </tr>
+      </thead>
+      <tbody id="raceRows"><tr><td colspan="8">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage, T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main><script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
@@ -80,4 +100,15 @@ fetch('./strategy_registry.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.jso
     return `<tr class="${s.id===act?'active':''}"><td><strong>${s.name||s.id}</strong></td><td><span class="badge ${cls(s.status)}">${s.status}</span></td><td>${s.role||'Archive'}</td><td>${s.horizon||''}</td><td>${retStr}</td><td>${num(s.sharpe_20bps,3)}</td><td>${mddStr}${calStr}</td><td>${pitStr}</td><td>${dsrStr}</td><td style="white-space:normal;min-width:240px">${note}</td></tr>`;
   }).join('');
 }).catch(e=>{console.error(e);});
+fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(r=>{
+  const spy=r.spy_benchmark||{};
+  document.getElementById('raceMeta').textContent=`As of ${r.asof_date||'—'} · ${r.history_sessions||0} sessions · ${r.stock_universe_count||0} stocks · SPY YTD ${spy.ytd_return_pct!==undefined?(spy.ytd_return_pct>0?'+':'')+spy.ytd_return_pct+'%':'—'} (MDD ${spy.ytd_mdd_pct??'—'}%)`;
+  const rows=(r.strategies||[]).map(s=>{
+    const ytd=(s.ytd_return_pct!==null&&s.ytd_return_pct!==undefined)?((s.ytd_return_pct>0?'+':'')+Number(s.ytd_return_pct).toFixed(2)+'%'):'—';
+    const mdd=(s.ytd_mdd_pct!==null&&s.ytd_mdd_pct!==undefined)?Number(s.ytd_mdd_pct).toFixed(2)+'%':'—';
+    const top=(s.top_holdings||[]).slice(0,5).map(h=>`${h.ticker} ${h.weight_pct}%`).join(', ');
+    return `<tr class="${s.id==='X11_APEX'?'active':''}"><td><strong>${s.id}</strong></td><td>${s.role||''}</td><td><span class="badge ${/BULL/i.test(s.regime)?'active':'challenger'}">${s.regime||''}</span></td><td>${ytd}</td><td>${num(s.ytd_sharpe,3)}</td><td>${mdd}</td><td>${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="white-space:normal;min-width:220px">${top||'—'}</td></tr>`;
+  }).join('');
+  document.getElementById('raceRows').innerHTML=rows||'<tr><td colspan="8">No shadow race data</td></tr>';
+}).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
 </script></body></html>

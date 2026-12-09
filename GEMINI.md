@@ -50,3 +50,4 @@ Per `ANTIGRAVITY_HANDOFF.md` Section 4 (Rounds 1–48), do not re-test:
 - Static 2-tranche staggering (`ME+D15`)
 - Standalone Blitz Residual Momentum, Low-Beta BAB, 11-Sector Top-2, Factor Momentum, or S&P 500 Breadth `<45%`
 - Kitchen-sink over-stacking (`SECREL + Spline11 + DD_BRAKE` simultaneously)
+- Round 49 dead ends: Intraday CLV + Up/Down dollar-volume sleeve (degraded both TORT & PIT Sharpe), 20d cross-sectional average correlation `> 0.55` VolCap tightening (redundant with VolCap), and `PRUNE_FLOOR >= 3.0%` (clips multi-sleeve ML/SECREL alpha; keep `PRUNE_FLOOR = 0.010` + 3-day confirmed Bear-Purge)

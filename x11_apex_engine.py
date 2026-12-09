@@ -21,7 +21,8 @@ SAFE = "SHY"
 MAX_TOTAL = 0.98
 MAX_SINGLE_STOCK = 0.10
 MAX_SECTOR = 0.25
-PRUNE_FLOOR = 0.030
+# R49 microstructure audit: 1.0% avoids the 3.0% cliff that pruned non-consensus ML/SECREL alpha
+PRUNE_FLOOR = 0.010
 
 AAA12 = ["SPY", "IWM", "EFA", "EEM", "VNQ", "GLD", "TLT", "IEF", "LQD", "TIP", "UUP", "DBC"]
 AW_HAVENS = ["GLD", "IEF", "TLT", "TIP", "UUP", "DBC"]
@@ -415,6 +416,168 @@ def sleeve_wf_poly_ml(
     return _inv_vol_alloc(_rank_buffer_select(cands, current_held, hold_rank=35, max_names=18))
 
 
+def sleeve_wf_spline11_ml(
+    close_stk: pd.DataFrame,
+    open_stk: pd.DataFrame,
+    spy_close: pd.Series,
+    current_held: Iterable[str],
+    is_bull: bool,
+    alpha: float = 2000.0,
+) -> Dict[str, float]:
+    """Strictly causal 68d-Purged Multi-Horizon Sharpe Walk-Forward Spline11 Ridge (X11_DEF, pure NumPy)."""
+    if not is_bull or len(close_stk) < 460:
+        return {SAFE: MAX_TOTAL}
+    ret1 = close_stk.pct_change()
+    vol60 = ret1.rolling(60, min_periods=45).std() * np.sqrt(252.0)
+    sma150 = close_stk.rolling(150, min_periods=120).mean()
+    hi252 = close_stk.rolling(252, min_periods=200).max()
+    max20 = ret1.rolling(20, min_periods=20).max()
+    r21, r63, r126, r252 = (
+        close_stk.pct_change(21),
+        close_stk.pct_change(63),
+        close_stk.pct_change(126),
+        close_stk.pct_change(252),
+    )
+    f1 = (1.0 + r126) / np.maximum(1.0 + r21, 0.2) - 1.0
+    f2 = (1.0 + r252) / np.maximum(1.0 + r21, 0.2) - 1.0
+    f3 = (ret1 > 0).astype(float).rolling(126, min_periods=90).mean()
+    f4 = close_stk / np.maximum(hi252, 1e-6)
+    prev_c = close_stk.shift(1)
+    on_ret = np.log((open_stk / prev_c).where((open_stk > 0) & (prev_c > 0))).clip(-0.25, 0.25)
+    f5 = (0.45 * on_ret.rolling(63, min_periods=50).sum() + 0.55 * on_ret.rolling(126, min_periods=100).sum()) / np.maximum(vol60, 0.08)
+
+    r_m = spy_close.pct_change().fillna(0.0).reindex(close_stk.index).fillna(0.0)
+    r_s = ret1.clip(-0.35, 0.35)
+    mean_m = r_m.rolling(126, min_periods=90).mean()
+    var_m = r_m.rolling(126, min_periods=90).var().clip(lower=1e-8)
+    beta = (r_s.mul(r_m, axis=0).rolling(126, min_periods=90).mean() - r_s.rolling(126, min_periods=90).mean().mul(mean_m, axis=0)).div(var_m, axis=0).clip(-0.5, 3.0)
+    eps = r_s - beta.shift(1).mul(r_m, axis=0)
+    f6 = (eps.rolling(126, min_periods=90).sum() - eps.rolling(21, min_periods=15).sum()) / eps.rolling(126, min_periods=90).std().clip(lower=1e-4)
+    f7 = 1.0 / np.maximum(vol60, 0.08)
+    f8 = -max20
+    # Additional 3 defensive/trend features (11 total)
+    f9 = r63 / np.maximum(vol60, 0.08)
+    down_vol = ret1.clip(upper=0.0).rolling(60, min_periods=45).std() * np.sqrt(252.0)
+    f10 = 1.0 / np.maximum(down_vol, 0.06)
+    f11 = close_stk / np.maximum(sma150, 1e-6) - 1.0
+    feats = [f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+
+    def build_X(idx_pos: int) -> np.ndarray:
+        cols = [_cs_rank(f.iloc[idx_pos]).values for f in feats]
+        return np.column_stack(cols)
+
+    def expand_spline(X: np.ndarray) -> np.ndarray:
+        # Smooth piecewise-linear hinge spline basis at knots {-0.33, 0.0, +0.33}
+        h_neg = np.maximum(0.0, -X - 0.33)
+        h_zero = np.maximum(0.0, X)
+        h_pos = np.maximum(0.0, X - 0.33)
+        return np.hstack([X, h_neg, h_zero, h_pos])
+
+    # Strictly 68-session purge gap for multi-horizon (21d + 63d) target
+    t_now = len(close_stk) - 1
+    me_positions = [i for i in range(260, t_now - 68) if close_stk.index[i].month != close_stk.index[i + 1].month][-36:]
+    fwd21 = close_stk.shift(-21) / np.maximum(close_stk, 1e-6) - 1.0
+    fwd63 = close_stk.shift(-63) / np.maximum(close_stk, 1e-6) - 1.0
+    fwd_sh = 0.50 * (fwd21 / np.maximum(vol60, 0.08)) + 0.50 * (fwd63 / np.maximum(vol60, 0.08))
+
+    Xs, ys = [], []
+    for p in me_positions:
+        Xi = build_X(p)
+        yi = _cs_rank(fwd_sh.iloc[p]).values
+        ok = np.all(np.isfinite(Xi), axis=1) & np.isfinite(yi)
+        if ok.sum() > 20:
+            Xs.append(Xi[ok])
+            ys.append(yi[ok])
+
+    Xt = build_X(t_now)
+    ok_t = np.all(np.isfinite(Xt), axis=1)
+    preds = np.full(len(close_stk.columns), np.nan)
+    if Xs and ok_t.sum() > 20:
+        X_tr = expand_spline(np.vstack(Xs))
+        y_tr = np.concatenate(ys)
+        y_tr = y_tr - y_tr.mean()
+        w = np.linalg.solve(X_tr.T @ X_tr + alpha * np.eye(X_tr.shape[1]), X_tr.T @ y_tr)
+        preds[ok_t] = expand_spline(Xt[ok_t]) @ w
+    elif ok_t.sum() > 20:
+        preds[ok_t] = Xt[ok_t].mean(axis=1)
+
+    c0 = close_stk.iloc[-1]
+    s150 = sma150.iloc[-1]
+    v60 = vol60.iloc[-1]
+    cands = []
+    for j, tk in enumerate(close_stk.columns):
+        v, pr = float(v60.iloc[j]), float(preds[j])
+        if np.isfinite(c0.iloc[j]) and np.isfinite(s150.iloc[j]) and c0.iloc[j] > s150.iloc[j] and np.isfinite(v) and v > 0.08 and np.isfinite(pr):
+            cands.append((tk, pr, v))
+    return _inv_vol_alloc(_rank_buffer_select(cands, current_held, hold_rank=35, max_names=18))
+
+
+def sleeve_b5_daily(
+    close_stk: pd.DataFrame,
+    current_held: Iterable[str],
+    is_bull: bool,
+) -> Dict[str, float]:
+    """12-slot active daily-scan short/medium-horizon breakout sleeve (X11_ACT80 B5)."""
+    if not is_bull or len(close_stk) < 160:
+        return {SAFE: MAX_TOTAL}
+    ret1 = close_stk.pct_change()
+    vol60 = ret1.rolling(60, min_periods=45).std().iloc[-1] * np.sqrt(252.0)
+    sma50 = close_stk.rolling(50, min_periods=40).mean().iloc[-1]
+    sma150 = close_stk.rolling(150, min_periods=120).mean().iloc[-1]
+    hi63 = close_stk.rolling(63, min_periods=45).max().iloc[-1]
+    c0 = close_stk.iloc[-1]
+    r21 = close_stk.iloc[-1] / close_stk.iloc[-22] - 1.0
+    r63 = close_stk.iloc[-1] / close_stk.iloc[-64] - 1.0
+    fip63 = (ret1.iloc[-63:] > 0).mean()
+    cands = []
+    for tk in close_stk.columns:
+        v = float(vol60.get(tk, np.nan))
+        if not (
+            np.isfinite(c0[tk]) and np.isfinite(sma50[tk]) and np.isfinite(sma150[tk])
+            and c0[tk] > sma50[tk] > sma150[tk] and np.isfinite(v) and v > 0.08
+            and np.isfinite(hi63[tk]) and hi63[tk] > 0
+        ):
+            continue
+        m = 0.40 * float(r21[tk]) + 0.60 * float(r63[tk])
+        prox = float(c0[tk] / hi63[tk])
+        fp = float(fip63.get(tk, 0.5))
+        if np.isfinite(m) and m > 0.03 and prox >= 0.90:
+            cands.append((tk, (m / v) * prox * (0.5 + fp), v))
+    return _inv_vol_alloc(_rank_buffer_select(cands, current_held, hold_rank=20, max_names=12))
+
+
+def sleeve_sortino_mom(
+    close_stk: pd.DataFrame,
+    current_held: Iterable[str],
+    is_bull: bool,
+) -> Dict[str, float]:
+    """R49 Challenger: Downside-semideviation Sortino Momentum x FIP (penalizes downside risk only)."""
+    if not is_bull or len(close_stk) < 260:
+        return {SAFE: MAX_TOTAL}
+    ret1 = close_stk.pct_change()
+    vol60 = ret1.rolling(60, min_periods=45).std().iloc[-1] * np.sqrt(252.0)
+    down_vol60 = ret1.clip(upper=0.0).rolling(60, min_periods=45).std().iloc[-1] * np.sqrt(252.0)
+    sma150 = close_stk.rolling(150, min_periods=120).mean().iloc[-1]
+    c0 = close_stk.iloc[-1]
+    r21 = close_stk.iloc[-1] / close_stk.iloc[-22] - 1.0
+    r126 = close_stk.iloc[-1] / close_stk.iloc[-127] - 1.0
+    r252 = close_stk.iloc[-1] / close_stk.iloc[-253] - 1.0
+    mom6 = (1.0 + r126) / np.maximum(1.0 + r21, 0.2) - 1.0
+    mom12 = (1.0 + r252) / np.maximum(1.0 + r21, 0.2) - 1.0
+    fip126 = (ret1.iloc[-126:] > 0).mean()
+    cands = []
+    for tk in close_stk.columns:
+        v = float(vol60.get(tk, np.nan))
+        dv = float(down_vol60.get(tk, np.nan))
+        if not (np.isfinite(c0[tk]) and np.isfinite(sma150[tk]) and c0[tk] > sma150[tk] and np.isfinite(v) and v > 0.08 and np.isfinite(dv) and dv > 0.05):
+            continue
+        m_blend = 0.55 * float(mom6[tk]) + 0.45 * float(mom12[tk])
+        fp = float(fip126.get(tk, 0.5))
+        if np.isfinite(m_blend) and m_blend > 0.05 and np.isfinite(fp):
+            cands.append((tk, (m_blend / max(dv, 0.06)) * (0.5 + fp), v))
+    return _inv_vol_alloc(_rank_buffer_select(cands, current_held, hold_rank=35, max_names=18))
+
+
 def apply_stock_and_sector_caps(
     tgt: Dict[str, float],
     stock_set: set,
@@ -543,13 +706,24 @@ def compute_x11_targets(
             d_on = sleeve_overnight(close_stk, open_stk, current_held, True)
             d_mac = sleeve_macro(etf_close, hard_only=is_hike)
             d_c4 = _blend_dicts([(0.75 if is_hike else 0.85, d_x7), (0.10, d_on), (0.15 if is_hike else 0.05, d_mac)])
-            d_d1 = _blend_dicts([(0.50, d_c4), (0.50, d_x7)])
-            d_ml = sleeve_wf_poly_ml(close_stk, open_stk, spy_close, current_held, True, alpha=1500.0)
-            d_sec = sleeve_secrel_kaufman(close_stk, etf_close, sector_map, current_held, True)
-            if mode == "X11_PIT":
-                raw = _blend_dicts([(0.81, d_d1), (0.15, d_ml), (0.04, d_sec)])
-            else:  # Default: X11_APEX (R48_G1_SECREL_6%)
-                raw = _blend_dicts([(0.80, d_d1), (0.14, d_ml), (0.06, d_sec)])
+            if mode == "X11_DEF":
+                d_sp = sleeve_wf_spline11_ml(close_stk, open_stk, spy_close, current_held, True, alpha=2000.0)
+                raw = _blend_dicts([(0.90, d_c4), (0.10, d_sp)])
+            else:
+                d_d1 = _blend_dicts([(0.50, d_c4), (0.50, d_x7)])
+                d_ml = sleeve_wf_poly_ml(close_stk, open_stk, spy_close, current_held, True, alpha=1500.0)
+                d_sec = sleeve_secrel_kaufman(close_stk, etf_close, sector_map, current_held, True)
+                if mode == "X11_PIT":
+                    raw = _blend_dicts([(0.81, d_d1), (0.15, d_ml), (0.04, d_sec)])
+                elif mode == "X11_R49_SORTINO":
+                    d_srt = sleeve_sortino_mom(close_stk, current_held, True)
+                    raw = _blend_dicts([(0.76, d_d1), (0.14, d_ml), (0.04, d_sec), (0.06, d_srt)])
+                elif mode == "X11_ACT80":
+                    d_core = _blend_dicts([(0.78, d_d1), (0.14, d_ml), (0.08, d_sec)])
+                    d_b5 = sleeve_b5_daily(close_stk, current_held, True)
+                    raw = _blend_dicts([(0.75, d_core), (0.25, d_b5)])
+                else:  # Default: X11_APEX (R48_G1_SECREL_6%)
+                    raw = _blend_dicts([(0.80, d_d1), (0.14, d_ml), (0.06, d_sec)])
 
     # Prune tiny tail weights (< 3%), apply hard 10% stock / 25% sector caps
     kept = {k: v for k, v in raw.items() if k == SAFE or v >= PRUNE_FLOOR}

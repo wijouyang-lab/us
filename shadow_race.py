@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""5-Strategy Paper Shadow Race Tracker: X11_APEX vs X11_PIT vs X11_DEF vs X11_ACT80 vs X7_TRIN_ME.
+
+Purely causal, read-only shadow comparison over the live multi-year price history
+(no brokerage orders, never modifies US-50000-001 production ledger files).
+Writes dashboard/data/x11_shadow_race.json for strategy_lab.html head-to-head tracking.
+"""
+from __future__ import annotations
+
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, List
+
+import numpy as np
+import pandas as pd
+
+import mom_stop12_5 as m
+import x11_apex_engine as x11
+
+ROOT = Path(__file__).resolve().parent
+OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
+
+RACE_STRATEGIES = [
+    ("X11_APEX", "X11_APEX", "Primary Live Champion"),
+    ("X11_R49_SORTINO", "X11_R49_SORTINO", "R49 Challenger (Sortino-Mom)"),
+    ("X11_PIT", "X11_PIT", "Strict PIT Champion"),
+    ("X11_DEF", "X11_DEF", "Ultra-Low-DD Champion"),
+    ("X11_ACT80", "X11_ACT80", "Active Daily-Scan Track"),
+    ("X7_TRIN_ME", "X7_TRIN", "Classic Pure-Rule Anchor"),
+]
+
+
+def _simulate_shadow_ytd(
+    close_stk: pd.DataFrame,
+    open_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    irx_pct: pd.Series,
+    sector_map: Dict[str, str],
+    mode: str,
+    start_date: str = "2026-01-02",
+    slippage_bps: float = 20.0,
+) -> Dict[str, object]:
+    """Strictly causal T+1 monthly-rebalance + daily stop shadow simulation from start_date to latest."""
+    dates = etf_close.index
+    start_idx = int(dates.searchsorted(pd.Timestamp(start_date)))
+    if start_idx < 260 or start_idx >= len(dates) - 2:
+        return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
+
+    all_close = pd.concat([close_stk, etf_close], axis=1)
+    all_close = all_close.loc[:, ~all_close.columns.duplicated()]
+    all_open = pd.concat([open_stk, etf_close], axis=1)
+    all_open = all_open.loc[:, ~all_open.columns.duplicated()]
+
+    # Rebalance at month-ends + start_idx - 1 (initial signal before first YTD session)
+    rebal_set = {start_idx - 1}
+    for i in range(start_idx, len(dates) - 1):
+        if dates[i].month != dates[i + 1].month:
+            rebal_set.add(i)
+
+    spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
+    etf_set = set(etf_close.columns)
+
+    nav = 50000.0
+    weights: Dict[str, float] = {}
+    pending_tgt: Dict[str, float] | None = None
+    nav_series: List[float] = []
+    nav_dates: List[str] = []
+    port_rets: List[float] = []
+    trades = 0
+
+    for t in range(start_idx - 1, len(dates)):
+        # Execute pending T+1 target weights at open of session t (cost = slippage_bps * turnover)
+        if pending_tgt is not None:
+            turnover = 0.5 * sum(
+                abs(pending_tgt.get(k, 0.0) - weights.get(k, 0.0))
+                for k in set(pending_tgt) | set(weights)
+            )
+            nav *= 1.0 - turnover * (slippage_bps / 10000.0)
+            if turnover > 0.02:
+                trades += 1
+            weights = dict(pending_tgt)
+            pending_tgt = None
+
+        # Mark-to-market daily return from t-1 to t
+        if t >= start_idx:
+            day_ret = 0.0
+            for tk, w in weights.items():
+                if tk in all_close.columns:
+                    c_now = float(all_close[tk].iloc[t])
+                    c_prv = float(all_close[tk].iloc[t - 1])
+                    if math.isfinite(c_now) and math.isfinite(c_prv) and c_prv > 0:
+                        day_ret += w * (c_now / c_prv - 1.0)
+            nav *= 1.0 + day_ret
+            port_rets.append(day_ret)
+            nav_series.append(round(nav, 2))
+            nav_dates.append(str(dates[t].date()))
+
+        # Generate next-open signal at close of session t
+        if t in rebal_set and t < len(dates) - 1:
+            pv20 = float(np.std(port_rets[-20:], ddof=1) * np.sqrt(252.0)) if len(port_rets) >= 20 else None
+            held = [k for k in weights if k not in etf_set]
+            tgt, _ = x11.compute_x11_targets(
+                close_stk.iloc[: t + 1],
+                open_stk.iloc[: t + 1],
+                etf_close.iloc[: t + 1],
+                irx_pct.iloc[: t + 1],
+                sector_map,
+                current_held=held,
+                mode=mode,
+                portfolio_vol_20d=pv20,
+            )
+            pending_tgt = tgt
+        elif t < len(dates) - 1 and weights:
+            # Daily vol-adaptive stop & bear-purge check on open stock positions
+            is_bull_t = bool(spy_bull.iloc[t])
+            new_w = dict(weights)
+            changed = False
+            for tk in list(weights.keys()):
+                if tk in etf_set or tk not in close_stk.columns:
+                    continue
+                s = close_stk[tk].iloc[max(0, t - 65) : t + 1].dropna()
+                if len(s) < 20:
+                    continue
+                v60 = float(s.pct_change().tail(60).std() * np.sqrt(252.0))
+                line = float(s.tail(20).max()) * x11.vol_adaptive_stop_ratio(v60, is_bull_t)
+                if float(s.iloc[-1]) < line or (mode.startswith("X11") and not is_bull_t):
+                    freed = new_w.pop(tk)
+                    new_w[x11.SAFE] = new_w.get(x11.SAFE, 0.0) + freed
+                    changed = True
+            if changed:
+                pending_tgt = new_w
+
+    if not nav_series:
+        return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
+
+    arr = np.array(nav_series, dtype=float)
+    peak = np.maximum.accumulate(arr)
+    mdd = float(np.min(arr / peak - 1.0))
+    rets = np.array(port_rets, dtype=float)
+    vol = float(np.std(rets, ddof=1) * np.sqrt(252.0)) if len(rets) > 10 else 0.0
+    ann_ret = float((arr[-1] / 50000.0) ** (252.0 / len(rets)) - 1.0)
+    rf_ann = float(irx_pct.iloc[-1]) / 100.0 if len(irx_pct) else 0.04
+    sharpe = (ann_ret - rf_ann) / vol if vol > 1e-8 else 0.0
+
+    # Sample weekly points for compact dashboard payload
+    pts = [{"date": nav_dates[i], "nav": nav_series[i]} for i in range(0, len(nav_dates), 5)]
+    if pts[-1]["date"] != nav_dates[-1]:
+        pts.append({"date": nav_dates[-1], "nav": nav_series[-1]})
+
+    return {
+        "ytd_return_pct": round((arr[-1] / 50000.0 - 1.0) * 100.0, 2),
+        "ytd_end_nav": round(float(arr[-1]), 2),
+        "ytd_sharpe": round(sharpe, 3),
+        "ytd_mdd_pct": round(mdd * 100.0, 2),
+        "ytd_rebalances": trades,
+        "nav_points": pts,
+    }
+
+
+def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02") -> Dict[str, object]:
+    df = m.load_prices()
+    sectors = m._sector_map()
+    close_all = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()
+    open_all = df.pivot(index="Date", columns="Ticker", values="Open").sort_index() if "Open" in df.columns else close_all.copy()
+    valid_dates = close_all.index[close_all["SPY"].notna()]
+    close_all = close_all.loc[valid_dates]
+    open_all = open_all.reindex(valid_dates)
+
+    etf_cols = [c for c in close_all.columns if c in m.X11_ETF_SET]
+    etf_close = close_all[etf_cols].copy()
+    stk_cols = [c for c in close_all.columns if c in sectors and c not in m.X11_ETF_SET and not str(c).startswith("^")]
+    close_stk = close_all[stk_cols].copy()
+    open_stk = open_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(close_stk)
+    irx_pct = close_all["^IRX"].dropna().reindex(valid_dates).ffill() if "^IRX" in close_all.columns else pd.Series(dtype=float)
+
+    # SPY benchmark YTD
+    spy_sub = etf_close["SPY"].loc[etf_close.index >= pd.Timestamp(start_date)].dropna()
+    spy_ret = round((float(spy_sub.iloc[-1] / spy_sub.iloc[0]) - 1.0) * 100.0, 2) if len(spy_sub) > 1 else None
+    spy_peak = spy_sub.cummax()
+    spy_mdd = round(float((spy_sub / spy_peak - 1.0).min()) * 100.0, 2) if len(spy_sub) > 1 else None
+
+    entries = []
+    for sid, mode, role in RACE_STRATEGIES:
+        tgt, diag = x11.compute_x11_targets(
+            close_stk, open_stk, etf_close, irx_pct, sectors, current_held=(), mode=mode
+        )
+        ytd = _simulate_shadow_ytd(
+            close_stk, open_stk, etf_close, irx_pct, sectors, mode=mode, start_date=start_date
+        )
+        top_holdings = [
+            {"ticker": k, "weight_pct": round(v * 100.0, 2)}
+            for k, v in sorted(tgt.items(), key=lambda x: -x[1])[:8]
+        ]
+        stk_pct = round(sum(v for k, v in tgt.items() if k not in m.X11_ETF_SET) * 100.0, 2)
+        etf_pct = round(sum(v for k, v in tgt.items() if k in m.X11_ETF_SET) * 100.0, 2)
+        entries.append({
+            "id": sid,
+            "mode": mode,
+            "role": role,
+            "regime": diag["regime"],
+            "is_bull": diag["is_bull"],
+            "is_rate_hike": diag["is_rate_hike"],
+            "vol_cap": diag["vol_cap"],
+            "stock_weight_pct": stk_pct,
+            "etf_weight_pct": etf_pct,
+            "cash_weight_pct": round(max(0.0, 100.0 - stk_pct - etf_pct), 2),
+            "positions_count": len(tgt),
+            "top_holdings": top_holdings,
+            **ytd,
+        })
+
+    payload = {
+        "schema": 1,
+        "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "asof_date": str(valid_dates[-1].date()),
+        "history_sessions": int(len(valid_dates)),
+        "stock_universe_count": int(len(stk_cols)),
+        "ytd_start": start_date,
+        "spy_benchmark": {"ytd_return_pct": spy_ret, "ytd_mdd_pct": spy_mdd},
+        "strategies": entries,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return payload
+
+
+if __name__ == "__main__":
+    res = run_shadow_race()
+    print(json.dumps({
+        "asof_date": res["asof_date"],
+        "history_sessions": res["history_sessions"],
+        "stock_universe_count": res["stock_universe_count"],
+        "spy_benchmark": res["spy_benchmark"],
+        "summary": [
+            {
+                "id": s["id"],
+                "regime": s["regime"],
+                "ytd_return_pct": s["ytd_return_pct"],
+                "ytd_sharpe": s["ytd_sharpe"],
+                "ytd_mdd_pct": s["ytd_mdd_pct"],
+                "top_holdings": s["top_holdings"],
+            }
+            for s in res["strategies"]
+        ],
+    }, indent=2))
