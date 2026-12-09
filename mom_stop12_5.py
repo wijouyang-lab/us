@@ -214,10 +214,31 @@ def scan_x2(paths=None):
     meta.update({"last_signal_at":now(),"last_signal_date":str(sig.date()),"regime":res["regime"],"stock_weight_pct":round(sum(v for k,v in targets.items() if k not in x2.MACRO_SET)*100,2),"etf_weight_pct":round(sum(v for k,v in targets.items() if k in x2.MACRO_SET)*100,2),"cash_weight_pct":round(max(0,1-sum(targets.values()))*100,2)}); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
     print(json.dumps({"signal_date":str(sig.date()),"regime":res["regime"],"new_orders":len(rows),"total":res["total"]},indent=2)); return 0
 
+
+def scan_x6(paths=None):
+    import x6_aaa_minvar_engine as x6
+    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    meta=init_account(paths); df=load_prices(paths); sectors=_sector_map(paths)
+    asof=df.Date.max(); sig=month_end_signal_date(df); hist=df[df.Date<=sig]
+    res=x6.x6_targets(hist,sectors,sig); targets=res["targets"]
+    nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+    pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame(); existing=set(pending.order_id.astype(str)) if len(pending) else set(); rows=[]
+    for t,w in targets.items():
+        if w<0.025: continue
+        oid=f"{STRATEGY_ID}|{sig.date()}|{t}|BUY"
+        if oid in existing: continue
+        ref=df[(df.Ticker==t)&(df.Date==asof)].Close
+        rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":float(w),"reference_price":float(ref.iloc[0]) if len(ref) else None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":f"X6 {res['regime']}"})
+    allrows=pending.to_dict("records")+rows if len(pending) else rows
+    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","target_weight","reference_price","execution_price","execution_status","status","reason"])
+    meta.update({"last_signal_at":now(),"last_signal_date":str(sig.date()),"regime":res["regime"],"stock_weight_pct":round(sum(v for k,v in targets.items() if k not in x6.MACRO10)*100,2),"etf_weight_pct":round(sum(v for k,v in targets.items() if k in x6.MACRO10)*100,2),"cash_weight_pct":round(max(0,1-sum(targets.values()))*100,2)}); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
+    print(json.dumps({"signal_date":str(sig.date()),"regime":res["regime"],"new_orders":len(rows),"total":res["total"]},indent=2)); return 0
+
 def scan(paths=None):
     p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
     txn=pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
     active,_=_active_strategy(paths)
+    if active=="X6_SUPER_RPSPRO_V3": return scan_x6(paths)
     if active=="X2_DUAL_ENGINE_G3_X1": return scan_x2(paths)
     meta=init_account(paths); df=load_prices(paths); sig,top=ranks(df)
     if not top:
@@ -248,7 +269,7 @@ def mark(paths=None, now=None):
         pxv=px.get(r.ticker); hist=df[df.Ticker==r.ticker].sort_values('Date').Close.reset_index(drop=True)
         if pxv is None or not math.isfinite(float(pxv)) or len(hist)<20:
             rows.append({**r.to_dict()}); stock+=float(r.last_price)*float(r.shares); unreal+=float(r.unrealized_pnl); op+=1; continue
-        if active=='X2_DUAL_ENGINE_G3_X1' and str(r.ticker) in _x2.MACRO_SET: rows.append({**r.to_dict(),'last_price':float(pxv),'market_value':float(pxv)*float(r.shares),'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN'}); stock+=float(pxv)*float(r.shares); op+=1; continue
+        if active.startswith('X6') and str(r.ticker) in _x2.MACRO_SET: rows.append({**r.to_dict(),'last_price':float(pxv),'market_value':float(pxv)*float(r.shares),'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN'}); stock+=float(pxv)*float(r.shares); op+=1; continue
         line=float((hist.tail(20).max()*.85) if active=='X2_DUAL_ENGINE_G3_X1' else pe.stop_line(hist).iloc[-1]); pv=float(pxv); mval=pv*float(r.shares); u=mval-float(r.cost_basis)
         if pe.stop_trigger(pv,line):
             nxt=next_session(df.Date.unique(),latest); oid=f"{STRATEGY_ID}|{latest.date()}|{r.ticker}|SELL"

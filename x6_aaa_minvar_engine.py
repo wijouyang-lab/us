@@ -93,3 +93,33 @@ def rebalance_orders(target_weights, prices, cash, equity, positions=None):
         q=int(math.floor(max(0,tgt-have)/px)); q=min(q,int(math.floor(cash/px)))
         if q>0: cash-=q*px; pos[t]=pos.get(t,0)+q; rows.append({"ticker":t,"action":"BUY","shares":q,"price":px})
     return rows, cash, pos
+
+
+def x6_targets(df, sector_map, asof):
+    """Approximate causal X6 target: 85% dual stock/AAA blend + 15% RPS satellite."""
+    p=_px(df, list(sector_map)+MACRO10, asof)
+    if p.empty or "SPY" not in p: return {"regime":"UNKNOWN","targets":{SAFE:0.98},"total":0.98}
+    spy=p["SPY"].dropna(); bull=len(spy)>=200 and spy.iloc[-1]>=spy.tail(200).mean()
+    stocks=[t for t in p.columns if t not in MACRO10 and t in sector_map]
+    rows=[]
+    for t in stocks:
+        c=p[t].dropna()
+        if len(c)<130: continue
+        m6=c.iloc[-1]/c.iloc[-22]-1; m12=c.iloc[-1]/c.iloc[-253]-1 if len(c)>=253 else 0; vol=c.pct_change().tail(60).std()*np.sqrt(252)
+        if c.iloc[-1]<=c.tail(200).mean() or m6<=0 or not np.isfinite(vol) or vol<=0: continue
+        rows.append({"ticker":t,"score":.4*m6+.3*m12+.3*(m6/vol)})
+    r=pd.DataFrame(rows).sort_values("score",ascending=False).head(10) if rows else pd.DataFrame()
+    targets={}
+    if len(r):
+        r["w"]=1/r.score.abs().clip(lower=.01); r["w"]=r.w/r.w.sum()*.85*(.98 if bull else .35); targets.update(dict(zip(r.ticker,r.w)))
+    macro=[t for t in MACRO10 if t in p.columns and len(p[t].dropna())>=130]
+    if macro:
+        mm=p[macro].dropna().tail(130)
+        mom=mm.iloc[-1]/mm.iloc[-127]-1; picks=mom.sort_values(ascending=False).head(5).index
+        rets=mm.pct_change().dropna(); w=min_variance_weights(rets[picks].values) if len(rets)>=20 else {}
+        vals=np.array([w.get(i,0) for i in range(len(picks))]); vals=vals/vals.sum() if vals.sum()>0 else np.ones(len(picks))/len(picks)
+        for t,v in zip(picks,vals): targets[t]=targets.get(t,0)+.15*v
+        if not bull: targets[SAFE]=targets.get(SAFE,0)+.15
+    targets=prune_tail_weights(targets)
+    targets=apply_port_vol_cap(targets, float(spy.pct_change().tail(20).std()*np.sqrt(252)))
+    return {"regime":"BULL_OFFENSIVE" if bull else "BEAR_DEFENSIVE","targets":targets,"total":sum(targets.values())}
