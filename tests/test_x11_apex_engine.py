@@ -329,3 +329,15 @@ def test_mark_x11_bear_purge_emits_sell_for_open_stock_not_etf():
     assert list(sells.ticker) == ["AAA"]
     assert sells.strategy_id.iloc[0] == "X11_APEX"
     assert "bear-purge" in str(sells.reason.iloc[0]).lower()
+
+
+def test_quant_factor_price_covers_all_x11_havens_sectors_and_irx():
+    """quant_factor_price.MACRO_ETFS must include all X11_APEX havens, sector ETFs, and ^IRX."""
+    import quant_factor_price as qfp
+
+    macro = set(qfp.MACRO_ETFS)
+    required_havens = {"GLD", "IEF", "TLT", "TIP", "UUP", "DBC", "SLV", "SHY"}
+    required_sectors = {"XLK", "XLV", "XLF", "XLE", "XLI", "XLP", "XLU", "XLY", "XLB", "VNQ"}
+    required_rates = {"^IRX"}
+    missing = (required_havens | required_sectors | required_rates) - macro
+    assert not missing, f"Missing X11 tickers from MACRO_ETFS: {sorted(missing)}"
