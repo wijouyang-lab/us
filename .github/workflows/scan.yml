@@ -53,7 +53,7 @@ jobs:
       - name: MOM_STOP12.5 signal scan
         run: |
           python mom_stop12_5.py --mode scan
-          python mom_stop12_5.py --mode dash
+          python mom_stop12_5.py --mode dashboard
 
       # 买入决策前置到 scan（flag 门控，默认关闭）：repo variable 不存在 → 步骤跳过 → 走旧路径。
       # 仅执行买入决策（--buy-only 跳过 process_sells）；账本后续由 review 的 --no-buy 接管。
