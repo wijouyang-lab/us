@@ -18,7 +18,7 @@ import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X2_DUAL_ENGINE_G3_X1"
+STRATEGY_ID = "X6_SUPER_RPSPRO_V3"
 VERSION = "1.0.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
