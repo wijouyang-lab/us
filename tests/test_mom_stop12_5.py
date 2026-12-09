@@ -28,13 +28,13 @@ def test_no_positions():
     p=pd.read_csv('mom_stop12_5_positions.csv'); assert len(p)==0
 
 def test_dashboard_contract():
-    d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text()); assert d['strategy']['name']=='MOM_STOP12.5'; assert d['portfolio']['pending_orders']
+    d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text()); assert d['strategy']['name'] in ('MOM_STOP12.5','X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3'); assert d['portfolio']['pending_orders']
 
 def test_dashboard_ui():
     s=Path('index.html').read_text(); assert 'Active Strategy: X2 Dual Engine' in s and 'mom_stop12_5.js' in s
 
 def test_scan_schedule_and_step():
-    s=Path('.github/workflows/scan.yml').read_text(); assert 'schedule:' in s and 'mom_stop12_5.py --mode scan' in s
+    s=Path('.github/workflows/scan.yml').read_text(); assert 'workflow_dispatch:' in s and 'schedule:' not in s and s.index('python quant_factor_price.py') < s.index('mom_stop12_5.py --mode scan')
 
 def test_review_engine_step():
     s=Path('.github/workflows/review.yml').read_text(); assert 'mom_stop12_5.py --mode mark' in s and 'mom_stop12_5_meta.json' in s

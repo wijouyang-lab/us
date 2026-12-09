@@ -269,8 +269,8 @@ def mark(paths=None, now=None):
         pxv=px.get(r.ticker); hist=df[df.Ticker==r.ticker].sort_values('Date').Close.reset_index(drop=True)
         if pxv is None or not math.isfinite(float(pxv)) or len(hist)<20:
             rows.append({**r.to_dict()}); stock+=float(r.last_price)*float(r.shares); unreal+=float(r.unrealized_pnl); op+=1; continue
-        if active.startswith('X6') and str(r.ticker) in _x2.MACRO_SET: rows.append({**r.to_dict(),'last_price':float(pxv),'market_value':float(pxv)*float(r.shares),'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN'}); stock+=float(pxv)*float(r.shares); op+=1; continue
-        line=float((hist.tail(20).max()*.85) if active=='X2_DUAL_ENGINE_G3_X1' else pe.stop_line(hist).iloc[-1]); pv=float(pxv); mval=pv*float(r.shares); u=mval-float(r.cost_basis)
+        if str(r.ticker) in (set(_x2.MACRO_SET)|{'IWM','EEM','VNQ','LQD','TIP','^VIX','VTV','VBR','VIG'}): rows.append({**r.to_dict(),'last_price':float(pxv),'market_value':float(pxv)*float(r.shares),'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN'}); stock+=float(pxv)*float(r.shares); op+=1; continue
+        line=float((hist.tail(20).max()*.85) if (active=='X2_DUAL_ENGINE_G3_X1' or active.startswith('X6')) else pe.stop_line(hist).iloc[-1]); pv=float(pxv); mval=pv*float(r.shares); u=mval-float(r.cost_basis)
         if pe.stop_trigger(pv,line):
             nxt=next_session(df.Date.unique(),latest); oid=f"{STRATEGY_ID}|{latest.date()}|{r.ticker}|SELL"
             if nxt is not None and not (len(pending) and oid in set(pending.order_id.astype(str))):
