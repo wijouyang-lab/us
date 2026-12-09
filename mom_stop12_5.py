@@ -226,7 +226,7 @@ def scan_x6(paths=None):
     for t,w in targets.items():
         if w<0.025: continue
         oid=f"{STRATEGY_ID}|{sig.date()}|{t}|BUY"
-        if oid in existing: continue
+        if oid in existing or (len(pending) and ((pending.signal_date.astype(str)==str(sig.date()))&(pending.ticker.astype(str)==str(t))&(pending.side.astype(str)=='BUY')).any()): continue
         ref=df[(df.Ticker==t)&(df.Date==asof)].Close
         rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":float(w),"reference_price":float(ref.iloc[0]) if len(ref) else None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":f"X6 {res['regime']}"})
     allrows=pending.to_dict("records")+rows if len(pending) else rows
