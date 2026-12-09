@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Active paper strategy engine (US-50000-001), independent of Core_Dragon.
 
-Primary live strategy: X11_APEX (R48_G1_SECREL_6%) via x11_apex_engine.py:
-- 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL
-- +-1.5% SPY vs SMA200 hysteresis bull/bear gate + Bear-Purge
-- Vol-adaptive trailing stop: clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear
+Primary live strategy: X12_GROWTH (R55_S5_APEX_CTA35) via x12_engine.py:
+- 65% COMP_A (35% VCP + 30% Clenow R^2 + 35% Idio-IVOL, Corr-Alloc) + 35% Bucketed CTA_V3
+- +-1.5% SPY vs SMA200 hysteresis bull/bear gate + 3-day confirmed Bear-Purge
+- Vol-adaptive trailing stop: clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear
 - Hard caps: 10% single stock, 25% GICS sector, 98% max total exposure (2% cash buffer)
 - Causal VolCap (12% rate-hike / 13% normal) + All-Weather Haven Routing (60%/65%)
 - Signal at close, execute next session open (no look-ahead, zero leverage).
-Preserves legacy X6_SUPER_RPSPRO_V3, X2_DUAL_ENGINE_G3_X1, and MOM_STOP12_5 rollback paths.
+Preserves X11_APEX/PIT/DEF/ACT80/SORTINO, X7_TRIN_ME, X6_SUPER_RPSPRO_V3, X2_DUAL_ENGINE_G3_X1, and MOM_STOP12_5 rollback paths.
 This module is paper-only. It never sends a broker order.
 """
 from __future__ import annotations
@@ -22,8 +22,8 @@ import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X11_APEX"
-VERSION = "2.0.0"
+STRATEGY_ID = "X12_GROWTH"
+VERSION = "3.0.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
 MAXW = 0.10
@@ -39,7 +39,31 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
+X12_STRATEGY_IDS = {"X12_GROWTH", "X12_APEX", "X12_PIT"}
 X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X11_R49_SORTINO", "X7_TRIN_ME"}
+MODERN_STRATEGY_IDS = X12_STRATEGY_IDS | X11_STRATEGY_IDS
+STRATEGY_DESCRIPTIONS = {
+    "X12_GROWTH": (
+        "R55_S5_APEX_CTA35",
+        "X12_GROWTH: 65% COMP_A (VCP+Clenow+IdioIVOL, Corr-Alloc) + 35% Bucketed CTA_V3",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+    "X12_APEX": (
+        "R57_T1_2ENG_V3_CTA55",
+        "X12_APEX: 45% COMP_A (VCP+Clenow+IdioIVOL, Corr-Alloc) + 55% Bucketed CTA_V3",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+    "X12_PIT": (
+        "R57_T7_3ENG_B35_C55",
+        "X12_PIT: 45% [65% COMP_A + 35% BAB_QUAL] + 55% Bucketed CTA_V3",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+    "X11_APEX": (
+        "R48_G1_SECREL_6%",
+        "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
+        "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+}
 X11_ETF_SET = {
     "SPY", "IWM", "EFA", "EEM", "VNQ", "GLD", "TLT", "IEF", "LQD", "TIP",
     "UUP", "DBC", "SLV", "SHY", "QQQ", "VTV", "VBR", "VIG",
@@ -257,11 +281,11 @@ def init_account(paths=None):
         "realized_pnl": round(realized, 2),
         "positions": 0,
         "last_mark_date": str(pd.to_datetime(last["Date"]).date()),
-        "last_strategy_review": "2026-12-09",
-        "source_poc": "R48_G1_SECREL_6%",
+        "last_strategy_review": "2026-12-10",
+        "source_poc": "R55_S5_APEX_CTA35",
         "max_drawdown_target": 0.25,
-        "stop_rule": "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + Bear-Purge",
-        "entry_rule": "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
+        "stop_rule": "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+        "entry_rule": "X12_GROWTH: 65% COMP_A (VCP+Clenow+IdioIVOL, Corr-Alloc) + 35% Bucketed CTA_V3",
         "execution_rule": "next session open",
         "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
         "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED",
@@ -283,15 +307,15 @@ def init_account(paths=None):
     reg.setdefault("effective_date", "2026-12-08")
     reg.setdefault("max_drawdown_target", 0.25)
     reg["cooldown_sessions"] = 20
-    reg.setdefault("backtest_return_20bps", 18.89)
-    reg.setdefault("backtest_sharpe_20bps", 1.267)
-    reg.setdefault("backtest_mdd_20bps", -0.1459)
+    reg.setdefault("backtest_return_20bps", 10.156)
+    reg.setdefault("backtest_sharpe_20bps", 1.073)
+    reg.setdefault("backtest_mdd_20bps", -0.1148)
     reg.setdefault("entry_rule", meta["entry_rule"])
     reg.setdefault("stop_rule", meta["stop_rule"])
     reg.setdefault("execution_rule", meta["execution_rule"])
     reg.setdefault("benchmark_status", meta["benchmark_status"])
     reg.setdefault("pit_status", meta["pit_status"])
-    reg["last_strategy_review"] = "2026-12-09"
+    reg["last_strategy_review"] = "2026-12-10"
     REG.write_text(json.dumps(reg, indent=2), encoding="utf-8")
     return meta
 
@@ -361,8 +385,9 @@ def _spy_hysteresis_bull(df: pd.DataFrame, asof_date=None) -> bool:
 
 
 def scan_x11(paths=None, mode=None):
-    """Run X11_APEX (or X11_PIT / X11_DEF / X7_TRIN_ME) causal signal scan."""
+    """Run X12 (X12_GROWTH / X12_APEX / X12_PIT) or X11 (X11_APEX / PIT / DEF / ACT80 / SORTINO / X7_TRIN_ME) causal signal scan."""
     import x11_apex_engine as x11
+    import x12_engine as x12
     p = resolve_paths(paths)
     META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
     meta = init_account(paths)
@@ -425,23 +450,34 @@ def scan_x11(paths=None, mode=None):
     irx_pct = close_all["^IRX"].dropna() if "^IRX" in close_all.columns else pd.Series(dtype=float)
 
     port_vol = _portfolio_vol_20d(HIST, sig)
-    targets, diag = x11.compute_x11_targets(
-        close_stk=close_stk,
-        open_stk=open_stk,
-        etf_close=etf_close,
-        irx_pct=irx_pct,
-        sector_map=sectors,
-        current_held=list(openmap.keys()),
-        mode=engine_mode,
-        portfolio_vol_20d=port_vol,
-    )
+    if engine_mode in X12_STRATEGY_IDS:
+        targets, diag = x12.compute_x12_targets(
+            close_stk=close_stk,
+            etf_close=etf_close,
+            irx_pct=irx_pct,
+            sector_map=sectors,
+            current_held=list(openmap.keys()),
+            mode=engine_mode,
+            portfolio_vol_20d=port_vol,
+        )
+    else:
+        targets, diag = x11.compute_x11_targets(
+            close_stk=close_stk,
+            open_stk=open_stk,
+            etf_close=etf_close,
+            irx_pct=irx_pct,
+            sector_map=sectors,
+            current_held=list(openmap.keys()),
+            mode=engine_mode,
+            portfolio_vol_20d=port_vol,
+        )
     targets = {k: float(v) for k, v in targets.items() if math.isfinite(float(v)) and float(v) > 0}
 
     eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
     sig_str = str(sig.date())
     ts_now = now()
 
-    # Supersede stale/out-of-target PENDING_NEXT_OPEN orders and expire pre-effective pending orders.
+    # Supersede stale/out-of-target PENDING_NEXT_OPEN orders and expire pre-effective or prior-strategy pending orders.
     updated_buy_tickers = set()
     if len(pending):
         for col in PENDING_COLUMNS:
@@ -452,15 +488,20 @@ def scan_x11(paths=None, mode=None):
                 continue
             row_sig = str(row.get("signal_date", ""))
             row_elig = str(row.get("eligible_execution_date", ""))
+            row_strat = str(row.get("strategy_id", ""))
+            side = str(row.get("side", "")).upper()
             if initial_deploy and row_sig != sig_str and row_elig and pd.Timestamp(row_elig) < effective_dt:
                 pending.loc[idx, "execution_status"] = "EXPIRED_BEFORE_EFFECTIVE_DATE"
                 pending.loc[idx, "status"] = "EXPIRED_BEFORE_EFFECTIVE_DATE"
                 pending.loc[idx, "reason"] = f"pre-effective signal superseded by {active} initial deploy"
                 continue
             if row_sig != sig_str:
+                if side == "BUY" and (row_strat != active or initial_deploy):
+                    pending.loc[idx, "execution_status"] = "EXPIRED_INVALID_TIMING"
+                    pending.loc[idx, "status"] = "EXPIRED_INVALID_TIMING"
+                    pending.loc[idx, "reason"] = f"prior-signal order superseded by {active} {sig_str}"
                 continue
             tk = str(row.get("ticker", ""))
-            side = str(row.get("side", "")).upper()
             if side == "BUY" and tk in targets and tk not in updated_buy_tickers:
                 ref = df[(df.Ticker == tk) & (df.Date == asof)].Close
                 pending.loc[idx, "order_id"] = f"{active}|{sig_str}|{tk}|BUY"
@@ -534,15 +575,23 @@ def scan_x11(paths=None, mode=None):
     stk_w = sum(v for k, v in targets.items() if k not in X11_ETF_SET)
     etf_w = sum(v for k, v in targets.items() if k in X11_ETF_SET)
     cash_w = max(0.0, 1.0 - sum(targets.values()))
+    src_poc, ent_rule, stp_rule = STRATEGY_DESCRIPTIONS.get(
+        active,
+        (
+            active,
+            "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
+            "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + 3d Bear-Purge",
+        ),
+    )
     meta.update({
         "active_strategy_id": active,
         "strategy_version": VERSION,
-        "source_poc": "R48_G1_SECREL_6%" if active == "X11_APEX" else active,
-        "entry_rule": "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
-        "stop_rule": "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + Bear-Purge",
+        "source_poc": src_poc,
+        "entry_rule": ent_rule,
+        "stop_rule": stp_rule,
         "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
         "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED",
-        "last_strategy_review": "2026-12-09",
+        "last_strategy_review": "2026-12-10",
         "last_signal_at": ts_now,
         "last_signal_date": sig_str,
         "regime": diag["regime"],
@@ -656,7 +705,7 @@ def scan(paths=None):
     META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
     txn = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
     active, _ = _active_strategy(paths)
-    if active in X11_STRATEGY_IDS:
+    if active in MODERN_STRATEGY_IDS:
         return scan_x11(paths)
     if active == "X6_SUPER_RPSPRO_V3":
         return scan_x6(paths)
@@ -700,6 +749,7 @@ def mark(paths=None, now=None):
     active, _ = _active_strategy(paths)
     import x2_dual_engine as _x2
     import x11_apex_engine as x11
+    import x12_engine as x12
 
     meta = init_account(paths)
     df = load_prices(paths)
@@ -707,7 +757,7 @@ def mark(paths=None, now=None):
     pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     latest = df.Date.max()
     px = df[df.Date == latest].set_index("Ticker").Close.to_dict()
-    is_bull, bear_streak = _spy_hysteresis_state(df, asof_date=latest) if active in X11_STRATEGY_IDS else (True, 0)
+    is_bull, bear_streak = _spy_hysteresis_state(df, asof_date=latest) if active in MODERN_STRATEGY_IDS else (True, 0)
     etf_exempt = set(_x2.MACRO_SET) | X11_ETF_SET
 
     rows = []
@@ -735,12 +785,16 @@ def mark(paths=None, now=None):
             unreal += u
             op += 1
             continue
-        if active in X11_STRATEGY_IDS:
+        if active in MODERN_STRATEGY_IDS:
             vol60_ann = float(hist_s.pct_change().tail(60).std() * np.sqrt(252.0)) if len(hist_s) >= 20 else 0.24
-            stop_ratio = x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
+            stop_ratio = (
+                x12.vol_adaptive_stop_ratio(vol60_ann, is_bull)
+                if active in X12_STRATEGY_IDS
+                else x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
+            )
             line = float(hist_s.tail(20).max() * stop_ratio)
             # R49 audit: require 3 consecutive bear sessions before mid-month Bear-Purge to avoid 1-day whipsaw
-            bear_purge = active.startswith("X11") and (not is_bull) and (bear_streak >= 3)
+            bear_purge = active.startswith(("X11", "X12")) and (not is_bull) and (bear_streak >= 3)
         elif active == "X2_DUAL_ENGINE_G3_X1" or active.startswith("X6"):
             line = float(hist_s.tail(20).max() * 0.85)
             bear_purge = False
@@ -754,7 +808,7 @@ def mark(paths=None, now=None):
             if nxt is not None and not (len(pending) and oid in set(pending.order_id.astype(str))):
                 st = "PENDING_NEXT_OPEN" if pd.Timestamp(nxt) >= pd.Timestamp(meta.get("effective_date", "2026-12-08")) else "EXPIRED_BEFORE_EFFECTIVE_DATE"
                 reason = (
-                    f"X11 bear-purge (SPY < SMA200*0.985)"
+                    f"{active} bear-purge (SPY < SMA200*0.985)"
                     if (bear_purge and not pe.stop_trigger(pv, line))
                     else f"trailing stop close {pv:.6f} < {line:.6f}"
                 )
@@ -942,9 +996,11 @@ def dash(meta=None, pos=None, hist=None, paths=None):
             "backtest_cagr": bt_cagr,
             "backtest_sharpe": bt_sharpe,
             "backtest_max_drawdown": bt_mdd,
-            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 0.897)),
-            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1124)),
-            "dsr_212": arch_entry.get("dsr_212", reg.get("dsr_212", 0.903)),
+            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 0.847)),
+            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1300)),
+            "dsr_212": arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_314", reg.get("dsr_212", 0.970)))),
+            "dsr_314": arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_314", 0.970))),
+            "trades_per_year": arch_entry.get("trades_per_year", reg.get("trades_per_year", 50.9)),
             "max_drawdown_target": 0.25,
             "model_id": "deepseek-flash",
             "auto_fallback": False,

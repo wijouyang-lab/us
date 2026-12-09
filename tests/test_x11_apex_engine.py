@@ -226,6 +226,10 @@ def test_mom_stop12_5_scan_x11_cleans_stale_ids_and_preserves_real_files():
         ROOT / "sp500_constituents.csv",
     )
     m.init_account(p)
+    # Force X11_APEX in isolated registry so this test specifically exercises X11_APEX rollback path
+    reg_iso = json.loads(p.reg.read_text(encoding="utf-8"))
+    reg_iso["active_strategy_id"] = "X11_APEX"
+    p.reg.write_text(json.dumps(reg_iso), encoding="utf-8")
     # Inject stale X2 pending order for 2026-11-30 to verify cleanup
     pd.DataFrame([
         {
@@ -272,16 +276,17 @@ def test_mom_stop12_5_scan_x11_cleans_stale_ids_and_preserves_real_files():
 
 def test_registry_and_strategy_lab_register_all_x11_champions_and_x7_benchmark():
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X11_APEX"
+    assert reg["active_strategy_id"] in ("X12_GROWTH", "X11_APEX")
     assert reg["model_id"] == "deepseek-flash"
     assert reg["auto_fallback"] is False
 
     ids = {s["id"]: s for s in reg["strategy_archive"]}
-    required = ["X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X7_TRIN_ME"]
+    required = ["X12_GROWTH", "X12_APEX", "X12_PIT", "X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X7_TRIN_ME"]
     for sid in required:
         assert sid in ids, f"{sid} missing from strategy_registry.json"
 
-    assert ids["X11_APEX"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X12_GROWTH"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X11_APEX"]["status"] in ("ACTIVE_PAPER_STRATEGY", "CHALLENGER")
     assert abs(ids["X11_APEX"]["sharpe_20bps"] - 1.267) < 1e-6
     assert abs(ids["X11_APEX"]["clean_pit_sharpe"] - 0.897) < 1e-6
     assert abs(ids["X11_PIT"]["clean_pit_sharpe"] - 0.926) < 1e-6
@@ -314,6 +319,10 @@ def test_mark_x11_bear_purge_emits_sell_for_open_stock_not_etf():
         d / "hist.csv", d / "dash.json", d / "reg.json", pf, ROOT / "sp500_constituents.csv",
     )
     m.init_account(p)
+    # Force X11_APEX in isolated registry so this test specifically exercises X11_APEX rollback path
+    reg_iso = json.loads(p.reg.read_text(encoding="utf-8"))
+    reg_iso["active_strategy_id"] = "X11_APEX"
+    p.reg.write_text(json.dumps(reg_iso), encoding="utf-8")
     meta = json.loads(p.meta.read_text(encoding="utf-8"))
     meta["effective_date"] = "2025-01-01"
     p.meta.write_text(json.dumps(meta), encoding="utf-8")
@@ -365,6 +374,10 @@ def test_r49_prune_floor_and_3day_bear_purge_guard():
         d / "hist.csv", d / "dash.json", d / "reg.json", pf, ROOT / "sp500_constituents.csv",
     )
     m.init_account(p)
+    # Force X11_APEX in isolated registry so this test specifically exercises X11_APEX rollback path
+    reg_iso = json.loads(p.reg.read_text(encoding="utf-8"))
+    reg_iso["active_strategy_id"] = "X11_APEX"
+    p.reg.write_text(json.dumps(reg_iso), encoding="utf-8")
     meta = json.loads(p.meta.read_text(encoding="utf-8"))
     meta["effective_date"] = "2025-01-01"
     p.meta.write_text(json.dumps(meta), encoding="utf-8")

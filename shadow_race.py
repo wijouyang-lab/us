@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""5-Strategy Paper Shadow Race Tracker: X11_APEX vs X11_PIT vs X11_DEF vs X11_ACT80 vs X7_TRIN_ME.
+"""9-Strategy Paper Shadow Race Tracker: X12_GROWTH/APEX/PIT vs X11 family vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -18,18 +18,34 @@ import pandas as pd
 
 import mom_stop12_5 as m
 import x11_apex_engine as x11
+import x12_engine as x12
 
 ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X11_APEX", "X11_APEX", "Primary Live Champion"),
+    ("X12_GROWTH", "X12_GROWTH", "Primary Live Champion (65/35)"),
+    ("X12_APEX", "X12_APEX", "Max-Sharpe & Calmar Champion (45/55)"),
+    ("X12_PIT", "X12_PIT", "Strict Clean-PIT Champion (3-Engine)"),
+    ("X11_APEX", "X11_APEX", "Prior Live Champion (R48)"),
     ("X11_R49_SORTINO", "X11_R49_SORTINO", "R49 Challenger (Sortino-Mom)"),
-    ("X11_PIT", "X11_PIT", "Strict PIT Champion"),
-    ("X11_DEF", "X11_DEF", "Ultra-Low-DD Champion"),
-    ("X11_ACT80", "X11_ACT80", "Active Daily-Scan Track"),
+    ("X11_PIT", "X11_PIT", "X11 Strict PIT Track"),
+    ("X11_DEF", "X11_DEF", "X11 Ultra-Low-DD Track"),
+    ("X11_ACT80", "X11_ACT80", "X11 Active Daily-Scan Track"),
     ("X7_TRIN_ME", "X7_TRIN", "Classic Pure-Rule Anchor"),
 ]
+
+
+def _compute_targets(close_stk, open_stk, etf_close, irx_pct, sector_map, held, mode: str, pv20=None):
+    if mode in x12.X12_MODES:
+        return x12.compute_x12_targets(
+            close_stk, etf_close, irx_pct, sector_map,
+            current_held=held, mode=mode, portfolio_vol_20d=pv20,
+        )
+    return x11.compute_x11_targets(
+        close_stk, open_stk, etf_close, irx_pct, sector_map,
+        current_held=held, mode=mode, portfolio_vol_20d=pv20,
+    )
 
 
 def _simulate_shadow_ytd(
@@ -69,18 +85,27 @@ def _simulate_shadow_ytd(
     nav_dates: List[str] = []
     port_rets: List[float] = []
     trades = 0
+    bear_streak = 0
+    is_x12 = mode in x12.X12_MODES
 
     for t in range(start_idx - 1, len(dates)):
         # Execute pending T+1 target weights at open of session t (cost = slippage_bps * turnover)
         if pending_tgt is not None:
+            eff_tgt = dict(pending_tgt)
+            if is_x12 and weights:
+                for k in list(set(weights) | set(eff_tgt)):
+                    cw = weights.get(k, 0.0)
+                    tw = eff_tgt.get(k, 0.0)
+                    if tw > 0 and cw > 0 and abs(tw - cw) < x12.REBALANCE_DEADBAND:
+                        eff_tgt[k] = cw
             turnover = 0.5 * sum(
-                abs(pending_tgt.get(k, 0.0) - weights.get(k, 0.0))
-                for k in set(pending_tgt) | set(weights)
+                abs(eff_tgt.get(k, 0.0) - weights.get(k, 0.0))
+                for k in set(eff_tgt) | set(weights)
             )
             nav *= 1.0 - turnover * (slippage_bps / 10000.0)
             if turnover > 0.02:
                 trades += 1
-            weights = dict(pending_tgt)
+            weights = dict(eff_tgt)
             pending_tgt = None
 
         # Mark-to-market daily return from t-1 to t
@@ -97,26 +122,29 @@ def _simulate_shadow_ytd(
             nav_series.append(round(nav, 2))
             nav_dates.append(str(dates[t].date()))
 
+        is_bull_t = bool(spy_bull.iloc[t])
+        bear_streak = 0 if is_bull_t else (bear_streak + 1)
+
         # Generate next-open signal at close of session t
         if t in rebal_set and t < len(dates) - 1:
             pv20 = float(np.std(port_rets[-20:], ddof=1) * np.sqrt(252.0)) if len(port_rets) >= 20 else None
             held = [k for k in weights if k not in etf_set]
-            tgt, _ = x11.compute_x11_targets(
+            tgt, _ = _compute_targets(
                 close_stk.iloc[: t + 1],
                 open_stk.iloc[: t + 1],
                 etf_close.iloc[: t + 1],
                 irx_pct.iloc[: t + 1],
                 sector_map,
-                current_held=held,
+                held=held,
                 mode=mode,
-                portfolio_vol_20d=pv20,
+                pv20=pv20,
             )
             pending_tgt = tgt
         elif t < len(dates) - 1 and weights:
-            # Daily vol-adaptive stop & bear-purge check on open stock positions
-            is_bull_t = bool(spy_bull.iloc[t])
+            # Daily vol-adaptive stop & 3-day confirmed bear-purge check on open stock positions
             new_w = dict(weights)
             changed = False
+            purge_now = mode.startswith(("X11", "X12")) and (not is_bull_t) and (bear_streak >= 3)
             for tk in list(weights.keys()):
                 if tk in etf_set or tk not in close_stk.columns:
                     continue
@@ -124,8 +152,9 @@ def _simulate_shadow_ytd(
                 if len(s) < 20:
                     continue
                 v60 = float(s.pct_change().tail(60).std() * np.sqrt(252.0))
-                line = float(s.tail(20).max()) * x11.vol_adaptive_stop_ratio(v60, is_bull_t)
-                if float(s.iloc[-1]) < line or (mode.startswith("X11") and not is_bull_t):
+                stop_ratio = x12.vol_adaptive_stop_ratio(v60, is_bull_t) if is_x12 else x11.vol_adaptive_stop_ratio(v60, is_bull_t)
+                line = float(s.tail(20).max()) * stop_ratio
+                if float(s.iloc[-1]) < line or purge_now:
                     freed = new_w.pop(tk)
                     new_w[x11.SAFE] = new_w.get(x11.SAFE, 0.0) + freed
                     changed = True
@@ -183,8 +212,8 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
 
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
-        tgt, diag = x11.compute_x11_targets(
-            close_stk, open_stk, etf_close, irx_pct, sectors, current_held=(), mode=mode
+        tgt, diag = _compute_targets(
+            close_stk, open_stk, etf_close, irx_pct, sectors, held=(), mode=mode
         )
         ytd = _simulate_shadow_ytd(
             close_stk, open_stk, etf_close, irx_pct, sectors, mode=mode, start_date=start_date
