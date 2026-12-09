@@ -43,7 +43,7 @@ US_TZ = ZoneInfo("America/New_York")
 PRICE_HISTORY_PATH = "quant_factor_price_history.csv"
 # OHLCV 补采（STEP）：在原有 Date, Ticker, Close 基础上扩到 Open/High/Low/Close/Volume。
 # Close 列名与位置含义不变（仍紧邻 Ticker 之后、Volume 之前），兼容 Phase 2 回测的 price_map。
-MACRO_ETFS = ["QQQ", "SPY", "GLD", "TLT", "IEF", "DBC", "EFA", "SHY"]
+MACRO_ETFS = ["QQQ", "SPY", "GLD", "TLT", "IEF", "DBC", "EFA", "SHY", "IWM", "EEM", "VNQ", "LQD", "TIP", "^VIX", "VTV", "VBR", "VIG"]
 
 PRICE_HISTORY_COLUMNS = ["Date", "Ticker", "Open", "High", "Low", "Close", "Volume", "schema_version"]
 

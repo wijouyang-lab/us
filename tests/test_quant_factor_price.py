@@ -181,14 +181,14 @@ def test_update_with_injected_fetch():
 
     r = update_price_history(snapshot_path=snap_path, price_history_path=ph_path, fetch_func=fake_fetch)
     check("update 返回 OK", r["status"] == "OK", f"got {r['status']}")
-    check("unique_tickers = 11", r["unique_tickers"] == 11, f"got {r['unique_tickers']}")
-    check("total_rows = 22", r["total_rows"] == 22, f"got {r['total_rows']}")
+    check("unique_tickers = 20", r["unique_tickers"] == 20, f"got {r['unique_tickers']}")
+    check("total_rows = 40", r["total_rows"] == 40, f"got {r['total_rows']}")
     df = load_price_history(ph_path)
-    check("price_history 已写盘", len(df) == 22, f"got {len(df)}")
+    check("price_history 已写盘", len(df) == 40, f"got {len(df)}")
 
     # 第二次运行：注入同样的 fetch，应无重复（幂等）
     r2 = update_price_history(snapshot_path=snap_path, price_history_path=ph_path, fetch_func=fake_fetch)
-    check("二次运行无重复", r2["total_rows"] == 22 and r2["new_rows"] == 0,
+    check("二次运行无重复", r2["total_rows"] == 40 and r2["new_rows"] == 0,
           f"total={r2['total_rows']} new={r2['new_rows']}")
     check("二次运行只刷新最新历史附近七天", requested_starts[1] == "2026-01-26",
           f"requested starts={requested_starts}")
