@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T13:17:47Z",
+  "generated_at": "2026-12-09T13:32:26Z",
   "source": "SEC EDGAR + yfinance + news_data",
   "mode": "online_verification",
   "count": 10,
   "items": [
     {
       "ticker": "DHR",
-      "earnings_date": null,
+      "earnings_date": "2027-01-27",
       "filings": [
         {
           "form": "8-K",
@@ -27,7 +27,6 @@
       ],
       "news": [],
       "missing": [
-        "财报日",
         "新闻"
       ],
       "status": "verified"
