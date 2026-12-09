@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T18:30:52Z",
+  "generated_at": "2026-12-09T18:45:48Z",
   "source": "FRED + ISM + EIA",
   "count": 11,
   "ok": 11,
@@ -104,11 +104,11 @@
     {
       "key": "eia_crude",
       "name": "每周EIA原油库存",
-      "value": 422194,
+      "value": 424555,
       "unit": "千桶",
-      "date": "2026-11-27",
-      "prev": 418906,
-      "change": 3288,
+      "date": "2026-12-04",
+      "prev": 422194,
+      "change": 2361,
       "source": "EIA API",
       "note": null,
       "source_status": "primary"
@@ -116,9 +116,9 @@
     {
       "key": "eia_crude_chg",
       "name": "EIA原油库存变化",
-      "value": 3.29,
+      "value": 2.36,
       "unit": "M",
-      "date": "2026-11-27",
+      "date": "2026-12-04",
       "prev": null,
       "change": null,
       "source": "EIA API（环比）",
