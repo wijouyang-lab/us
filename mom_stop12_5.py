@@ -220,13 +220,15 @@ def scan_x6(paths=None):
     p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
     meta=init_account(paths); df=load_prices(paths); sectors=_sector_map(paths)
     asof=df.Date.max(); sig=month_end_signal_date(df); hist=df[df.Date<=sig]
-    res=x6.x6_targets(hist,sectors,sig); targets=res["targets"]
+    res=x6.x6_targets(hist,sectors,sig); targets=x6.prune_tail_weights(res["targets"],total=0.98)
     nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
-    pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame(); existing=set(pending.order_id.astype(str)) if len(pending) else set(); rows=[]
+    pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame(); active=pending[pending.status.astype(str)=='PENDING_NEXT_OPEN'].copy() if len(pending) else pd.DataFrame(); rows=[]
     for t,w in targets.items():
-        if w<0.025: continue
+        if float(w)<=0: continue
         oid=f"{STRATEGY_ID}|{sig.date()}|{t}|BUY"
-        if oid in existing or (len(pending) and ((pending.signal_date.astype(str)==str(sig.date()))&(pending.ticker.astype(str)==str(t))&(pending.side.astype(str)=='BUY')).any()): continue
+        hit=active[(active.signal_date.astype(str)==str(sig.date()))&(active.ticker.astype(str)==str(t))&(active.side.astype(str)=='BUY')] if len(active) else pd.DataFrame()
+        if len(hit):
+            idx=hit.index[0]; pending.loc[idx,'target_weight']=float(w); pending.loc[idx,'execution_status']='PENDING_NEXT_OPEN'; pending.loc[idx,'status']='PENDING_NEXT_OPEN'; continue
         ref=df[(df.Ticker==t)&(df.Date==asof)].Close
         rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":float(w),"reference_price":float(ref.iloc[0]) if len(ref) else None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":f"X6 {res['regime']}"})
     allrows=pending.to_dict("records")+rows if len(pending) else rows
