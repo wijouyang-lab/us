@@ -1,20 +1,83 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invest Terminal · Strategy Lab</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f4f5f8;color:#171b24;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
-.w{max-width:1200px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:40px;height:40px;border-radius:12px;background:#2b5cf0;color:#fff;display:grid;place-items:center;font-weight:800}.brand h1{font-size:21px;margin:0}.muted{color:#687386}.small{font-size:12px}.back{border:1px solid #dfe5ef;background:#fff;border-radius:999px;padding:9px 14px;color:#2b5cf0;text-decoration:none;font-weight:650;white-space:nowrap}
-.hero{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:20px;margin-bottom:14px}.hero h2{margin:0 0 4px;font-size:20px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.kpi{background:#fff;border:1px solid #e4e7ee;border-radius:12px;padding:13px;min-width:0}.kpi .k{font-size:12px;color:#687386}.kpi .v{font-size:22px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums}
-.card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px}.card-h{padding:14px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.card-h h2{font-size:17px;margin:0}.table-wrap{width:100%;max-width:100%;overflow-x:auto}.table-wrap table{width:100%;min-width:760px;border-collapse:collapse;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid #eef1f6;text-align:left;font-size:13px;white-space:nowrap}th{background:#f8fafc;color:#64748b;font-weight:650}td:nth-child(n+4){font-variant-numeric:tabular-nums}tbody tr:hover td{background:#f8fbff}tr.active td{background:#f0f7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#171b24;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+.w{max-width:1280px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:40px;height:40px;border-radius:12px;background:#2b5cf0;color:#fff;display:grid;place-items:center;font-weight:800}.brand h1{font-size:21px;margin:0}.muted{color:#687386}.small{font-size:12px}.back{border:1px solid #dfe5ef;background:#fff;border-radius:999px;padding:9px 14px;color:#2b5cf0;text-decoration:none;font-weight:650;white-space:nowrap}
+.hero,.card,.kpi{box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04)}
+.hero{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:20px;margin-bottom:14px}.hero h2{margin:0 0 4px;font-size:20px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0 6px}.kpi{background:#fff;border:1px solid #e4e7ee;border-top:3px solid #2563eb;border-radius:12px;padding:13px;min-width:0}.kpi .k{font-size:11px;color:#687386;text-transform:uppercase;letter-spacing:.03em}.kpi .v{font-size:20px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px}.card-h{padding:14px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.card-h h2{font-size:17px;margin:0}.table-wrap{width:100%;max-width:100%;overflow-x:auto}.table-wrap table{width:100%;min-width:980px;border-collapse:collapse;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid #eef1f6;text-align:left;font-size:13px;white-space:nowrap}th{background:#f8fafc;color:#64748b;font-weight:650;text-transform:uppercase;letter-spacing:.04em;font-size:11px}td:nth-child(n+5),th:nth-child(n+5){text-align:right;font-variant-numeric:tabular-nums}tbody tr:hover td{background:#f8fbff}tr.active td{background:#f0f7ff}
 .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2f6;color:#475569}.badge.active{background:#e5f7ed;color:#087443}.badge.baseline{background:#e8edf7;color:#334155}.badge.challenger{background:#fff5dc;color:#8b5a00}.badge.archived{background:#f1f5f9;color:#64748b}
-.note{margin-top:10px;padding:12px 14px;border:1px solid #e4e7ee;border-radius:10px;background:#f8fafc;color:#687386;font-size:12px}
+.note{margin-top:12px;padding:12px 14px 12px 34px;border:1px solid #e4e7ee;border-radius:10px;background:#f8fafc;color:#687386;font-size:12px;position:relative}.note:before{content:"i";position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:#e2e8f0;color:#475569;font:700 11px/16px sans-serif;text-align:center}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.w{padding:14px 10px 30px}.kpis{grid-template-columns:1fr 1fr}.hero{padding:16px}.brand h1{font-size:18px}}
 @media(max-width:430px){.kpis{grid-template-columns:1fr}.back{width:100%;text-align:center}.hero h2{font-size:18px}}
-.hero,.card,.kpi{box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04)}.kpi{border-top:3px solid #2563eb}.kpi .v{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}th{text-transform:uppercase;letter-spacing:.04em;font-size:11px}td:nth-child(n+4),th:nth-child(n+4){text-align:right}tr.active td{background:#f0f7ff}.note{position:relative;padding-left:34px}.note:before{content:"i";position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:#e2e8f0;color:#475569;font:700 11px/16px sans-serif;text-align:center}body{background:#f5f7fb}</style></head><body><main class="w">
-<header class="top"><div class="brand"><div class="logo">SL</div><div><h1>Invest Terminal · Strategy Lab</h1><div class="muted small">策略对比实验室 · 只读研究档案</div></div></div><a class="back" href="./">← 返回主面板</a></header>
-<section class="hero"><h2 id="heroTitle">Active Strategy</h2><p class="muted" id="heroSub" style="margin:0">Loading…</p><div class="kpis"><div class="kpi"><div class="k">20Y Return · 20bps</div><div class="v" id="kRet">—</div></div><div class="kpi"><div class="k">Sharpe</div><div class="v" id="kSharpe">—</div></div><div class="kpi"><div class="k">Max Drawdown</div><div class="v" id="kMdd">—</div></div><div class="kpi"><div class="k">Architecture</div><div class="v" id="kArch" style="font-size:15px">—</div></div></div></section>
-<section class="card"><div class="card-h"><h2>10 策略对比</h2><span class="muted small">20Y/5Y · PIT 与 benchmark caveats 保留</span></div><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Status</th><th>Horizon</th><th>Return 20bps</th><th>Sharpe</th><th>Max DD</th><th>Caveat</th></tr></thead><tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></section>
-<div class="note">PIT = SKIPPED_BY_USER for stock sleeves; X1 pure ETF uses zero-PIT. Benchmark = BENCHMARK_UNAVAILABLE_FOR_FULL_WINDOW. Historical metrics are archived research, not a production guarantee.</div>
+</style></head><body><main class="w">
+<header class="top"><div class="brand"><div class="logo">SL</div><div><h1>Invest Terminal · Strategy Lab</h1><div class="muted small">48-Round (212-Trial) Pareto Hall of Fame · 20Y Full-Torture &amp; Clean Date_Added PIT</div></div></div><a class="back" href="./">← 返回主面板</a></header>
+<section class="hero">
+  <h2 id="heroTitle">X11_APEX (R48_G1_SECREL_6%)</h2>
+  <p class="muted" id="heroSub" style="margin:0">80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL · Paper-Only US-50000-001</p>
+  <div class="kpis">
+    <div class="kpi"><div class="k">20Y TORT Net</div><div class="v" id="kRet">+1,889%</div></div>
+    <div class="kpi"><div class="k">TORT ExSharpe</div><div class="v" id="kSharpe">1.267</div></div>
+    <div class="kpi"><div class="k">TORT Max DD</div><div class="v" id="kMdd">-14.59%</div></div>
+    <div class="kpi"><div class="k">Clean PIT Ex / MDD</div><div class="v" id="kPit">0.897 / -11.24%</div></div>
+    <div class="kpi"><div class="k">DSR (N=212)</div><div class="v" id="kDsr">90.3%</div></div>
+    <div class="kpi"><div class="k">Architecture</div><div class="v" id="kArch" style="font-size:13px">80% D1 + 14% ML + 6% SECREL</div></div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><h2>48-Round Pareto Hall of Fame &amp; Strategy Archive</h2><span class="muted small">20Y (2006-12-07..2026-12-07, 5,030 sessions) · Full-Torture + Clean Date_Added PIT · X7_TRIN_ME 对照永久保留</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>Status</th>
+          <th>Role</th>
+          <th>Horizon</th>
+          <th>20Y TORT Net</th>
+          <th>TORT ExSharpe</th>
+          <th>Max DD / Calmar</th>
+          <th>Clean PIT Ex / MDD</th>
+          <th>DSR (212)</th>
+          <th>Notes / Caveat</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="active"><td><strong>X11_APEX</strong> (R48_G1_SECREL_6%)</td><td><span class="badge active">ACTIVE_PAPER_STRATEGY</span></td><td>Primary Live Champion</td><td>20Y</td><td>+1,889% ($994,538)</td><td>1.267</td><td>-14.59% / 1.106</td><td>0.897 / -11.24%</td><td>90.3%</td><td style="white-space:normal;min-width:240px">80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL</td></tr>
+        <tr><td><strong>X11_PIT</strong> (R48_G1_SECREL_4%)</td><td><span class="badge challenger">CHALLENGER</span></td><td>Strict PIT Champion</td><td>20Y</td><td>+1,762% ($930,881)</td><td>1.250</td><td>-15.09% / 1.043</td><td>0.926 / -11.38%</td><td>89.0%</td><td style="white-space:normal;min-width:240px">81% [50% X9_PRO + 50% X7_TRIN] + 15% WF-Poly-ML + 4% SECREL</td></tr>
+        <tr><td><strong>X11_DEF</strong> (R47_S1_SPLINE11)</td><td><span class="badge challenger">CHALLENGER</span></td><td>Ultra-Low-DD Champion</td><td>20Y</td><td>+1,342% ($721,123)</td><td>1.221</td><td>-12.10% / 1.179</td><td>0.933 / -11.47%</td><td>86.9%</td><td style="white-space:normal;min-width:240px">90% X9_PRO + 10% WF-Spline11-ML (68d-Purged Multi-Horizon Sharpe)</td></tr>
+        <tr><td><strong>X11_ACT80</strong> (R47_ACT80_G1_SEC8)</td><td><span class="badge challenger">CHALLENGER</span></td><td>Active Daily-Scan Track</td><td>20Y</td><td>+1,561% ($830,267)</td><td>1.137</td><td>-13.50% / 1.118</td><td>0.755 / -12.07%</td><td>77.1%</td><td style="white-space:normal;min-width:240px">75% [78% D1 + 14% WF-Poly-ML + 8% SECREL] + 25% B5 (12-Slot Daily)</td></tr>
+        <tr><td><strong>X7_TRIN_ME</strong> (Preserved Benchmark)</td><td><span class="badge baseline">BASELINE</span></td><td>Classic Pure-Rule Anchor</td><td>20Y</td><td>+1,568% ($833,770)</td><td>1.127</td><td>-14.83% / 1.019</td><td>0.664 / -14.22%</td><td>—</td><td style="white-space:normal;min-width:240px">70% U_BASE + 10% 52W-High + 10% Minervini + 10% AAA12</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage, T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main><script>
-const fmt=v=>v===null||v===undefined||v===''?'—':(Number(v)>=1?Number(v).toFixed(2):Number(v).toFixed(2));
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
-fetch('./strategy_registry.json').then(r=>r.json()).then(d=>{const a=d.strategy_archive||[];const act=d.active_strategy_id||'';const x=a.find(s=>s.id===act)||a[0]||{};document.getElementById('heroTitle').textContent=x.name||x.id||'Active Strategy';document.getElementById('heroSub').textContent=act==='X6_SUPER_RPSPRO_V3'?'85% X6_SUPER_ENS + 15% RPS_PRO · 10-ETF AAA MinVar + X5 双选股':'Active paper strategy · 10-strategy race';document.getElementById('kArch').textContent=act==='X6_SUPER_RPSPRO_V3'?'85% X6 + 15% RPS':'Research archive';document.getElementById('kRet').textContent=(x.return_20bps!==undefined?(x.return_20bps*100).toFixed(1)+'%':'—');document.getElementById('kSharpe').textContent=x.sharpe_20bps??'—';document.getElementById('kMdd').textContent=(x.mdd_20bps!==undefined?(x.mdd_20bps*100).toFixed(2)+'%':'—');document.getElementById('rows').innerHTML=a.map(s=>`<tr class="${s.id===act?'active':''}"><td>${s.name||s.id}</td><td><span class="badge ${cls(s.status)}">${s.status}</span></td><td>${s.horizon||''}</td><td>${s.return_20bps!==undefined?(s.return_20bps*100).toFixed(2)+'%':(s.return_20y_20bps!==undefined?(s.return_20y_20bps*100).toFixed(2)+'%':'—')}</td><td>${s.sharpe_20bps??s.sharpe_20y_20bps??'—'}</td><td>${s.mdd_20bps!==undefined?(s.mdd_20bps*100).toFixed(2)+'%':(s.mdd_20y_20bps!==undefined?(s.mdd_20y_20bps*100).toFixed(2)+'%':'—')}</td><td style="white-space:normal;min-width:220px">${s.cons||''}</td></tr>`).join('')}).catch(e=>{document.getElementById('rows').innerHTML='<tr><td colspan="7">Strategy archive unavailable</td></tr>';console.error(e)});
+const pct=(v,d=2)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+(Number(v)*100).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+'%');
+const num=(v,d=3)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':Number(v).toFixed(d);
+const usd=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'':' ($'+Number(v).toLocaleString()+')';
+fetch('./strategy_registry.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  const a=d.strategy_archive||[];
+  const act=d.active_strategy_id||'X11_APEX';
+  const x=a.find(s=>s.id===act)||a[0]||{};
+  document.getElementById('heroTitle').textContent=x.name||x.id||'Active Strategy';
+  document.getElementById('heroSub').textContent=(x.architecture||d.entry_rule||'Active paper strategy')+' · US-50000-001 Paper-Only';
+  document.getElementById('kRet').textContent=pct(x.return_20bps,0)+usd(x.end_equity_50k);
+  document.getElementById('kSharpe').textContent=num(x.sharpe_20bps,3);
+  document.getElementById('kMdd').textContent=(x.mdd_20bps!==undefined&&x.mdd_20bps!==null)?(Number(x.mdd_20bps)*100).toFixed(2)+'%':'—';
+  document.getElementById('kPit').textContent=(x.clean_pit_sharpe!==undefined&&x.clean_pit_sharpe!==null)?`${num(x.clean_pit_sharpe,3)} / ${(Number(x.clean_pit_mdd)*100).toFixed(2)}%`:(x.pit||'—');
+  document.getElementById('kDsr').textContent=(x.dsr_212!==undefined&&x.dsr_212!==null)?(Number(x.dsr_212)*100).toFixed(1)+'%':'—';
+  document.getElementById('kArch').textContent=act==='X11_APEX'?'80% D1 + 14% ML + 6% SECREL':(x.role||'Research archive');
+  document.getElementById('rows').innerHTML=a.map(s=>{
+    const mddStr=(s.mdd_20bps!==undefined&&s.mdd_20bps!==null)?(Number(s.mdd_20bps)*100).toFixed(2)+'%':'—';
+    const calStr=(s.calmar!==undefined&&s.calmar!==null)?' / '+num(s.calmar,3):'';
+    const pitStr=(s.clean_pit_sharpe!==undefined&&s.clean_pit_sharpe!==null)?`${num(s.clean_pit_sharpe,3)} / ${(Number(s.clean_pit_mdd)*100).toFixed(2)}%`:(s.pit||'—');
+    const dsrStr=(s.dsr_212!==undefined&&s.dsr_212!==null)?(Number(s.dsr_212)*100).toFixed(1)+'%':'—';
+    const retStr=(s.return_20bps!==undefined&&s.return_20bps!==null)?pct(s.return_20bps,0)+usd(s.end_equity_50k):'—';
+    const note=s.architecture?`${s.architecture}${s.positive_years?' · PosY '+s.positive_years:''}`:(s.cons||'');
+    return `<tr class="${s.id===act?'active':''}"><td><strong>${s.name||s.id}</strong></td><td><span class="badge ${cls(s.status)}">${s.status}</span></td><td>${s.role||'Archive'}</td><td>${s.horizon||''}</td><td>${retStr}</td><td>${num(s.sharpe_20bps,3)}</td><td>${mddStr}${calStr}</td><td>${pitStr}</td><td>${dsrStr}</td><td style="white-space:normal;min-width:240px">${note}</td></tr>`;
+  }).join('');
+}).catch(e=>{console.error(e);});
 </script></body></html>

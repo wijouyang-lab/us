@@ -18,7 +18,7 @@ def test_bull_caps():
 def test_bear_reduces_stocks():
     df=make('bear'); r=x2.combined_targets(df,{'AAA':'Tech','BBB':'Tech','CCC':'Health','DDD':'Health'},df.Date.max()); assert r['regime']=='BEAR_DEFENSIVE'; assert sum(v for k,v in r['targets'].items() if k in ['AAA','BBB','CCC','DDD'])<=.175001; assert 'GLD' in r['targets'] or 'IEF' in r['targets'] or 'SHY' in r['targets']
 def test_registry_archive_7():
-    d=json.loads((ROOT/'strategy_registry.json').read_text()); assert d['active_strategy_id']=='X6_SUPER_RPSPRO_V3'; assert len(d['strategy_archive'])==10
+    d=json.loads((ROOT/'strategy_registry.json').read_text()); assert d['active_strategy_id']=='X11_APEX'; assert len(d['strategy_archive'])>=10
 def test_lab_page(): assert 'strategy_archive' in (ROOT/'strategy_lab.html').read_text() and 'X2' in (ROOT/'strategy_registry.json').read_text()
 
 import tempfile,hashlib
@@ -64,7 +64,7 @@ def test_x2_full_chain_scan_execute_mark_dash_and_sha256():
     try: m.scan(p)
     finally: m.now=old
     m.execute(p); m.mark(p,now=datetime(2025,3,3,21,tzinfo=timezone.utc)); m.execute(p); m.dash(paths=p)
-    out=json.loads(p.dash.read_text()); assert out['strategy']['id'] in ('X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3'); assert 'regime' in out and 'stock_weight_pct' in out and 'etf_weight_pct' in out
+    out=json.loads(p.dash.read_text()); assert out['strategy']['id'] in ('X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3','X11_APEX'); assert 'regime' in out and 'stock_weight_pct' in out and 'etf_weight_pct' in out
     pos=pd.read_csv(p.pos); meta=json.loads(p.meta.read_text()); assert abs(meta['equity']-(meta['cash']+float(pos.market_value.sum())))<.01
-    assert json.loads((ROOT/'strategy_registry.json').read_text())['active_strategy_id']=='X6_SUPER_RPSPRO_V3'
+    assert json.loads((ROOT/'strategy_registry.json').read_text())['active_strategy_id']=='X11_APEX'
     assert {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in fs}==before

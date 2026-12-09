@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""MOM_STOP12.5 active paper strategy, independent of Core_Dragon.
+"""Active paper strategy engine (US-50000-001), independent of Core_Dragon.
 
-Rules are copied from POC08.4:
-- 6-1 momentum (Close[t-21]/Close[t-126]-1), monthly last-session top 50
-- stop: Close < rolling 20-session high * 0.875
-- signal at close, execute next session adjusted/raw open
-- max 10% target, 98% invested, no leverage, cash allowed
+Primary live strategy: X11_APEX (R48_G1_SECREL_6%) via x11_apex_engine.py:
+- 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL
+- +-1.5% SPY vs SMA200 hysteresis bull/bear gate + Bear-Purge
+- Vol-adaptive trailing stop: clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear
+- Hard caps: 10% single stock, 25% GICS sector, 98% max total exposure (2% cash buffer)
+- Causal VolCap (12% rate-hike / 13% normal) + All-Weather Haven Routing (60%/65%)
+- Signal at close, execute next session open (no look-ahead, zero leverage).
+Preserves legacy X6_SUPER_RPSPRO_V3, X2_DUAL_ENGINE_G3_X1, and MOM_STOP12_5 rollback paths.
 This module is paper-only. It never sends a broker order.
 """
 from __future__ import annotations
@@ -13,13 +16,14 @@ import argparse, csv, json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import dataclass
+import numpy as np
 import pandas as pd
 import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X6_SUPER_RPSPRO_V3"
-VERSION = "1.0.0"
+STRATEGY_ID = "X11_APEX"
+VERSION = "2.0.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
 MAXW = 0.10
@@ -34,6 +38,21 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
+X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X7_TRIN_ME"}
+X11_ETF_SET = {
+    "SPY", "IWM", "EFA", "EEM", "VNQ", "GLD", "TLT", "IEF", "LQD", "TIP",
+    "UUP", "DBC", "SLV", "SHY", "QQQ", "VTV", "VBR", "VIG",
+    "XLK", "XLV", "XLF", "XLE", "XLI", "XLP", "XLU", "XLY", "XLB",
+    "^VIX", "^IRX",
+}
+PENDING_COLUMNS = [
+    "order_id", "strategy_id", "signal_date", "created_at",
+    "eligible_execution_date", "actual_execution_date", "ticker", "side",
+    "shares", "target_weight", "reference_price", "execution_price",
+    "execution_status", "status", "reason",
+]
+
+
 @dataclass(frozen=True)
 class AccountPaths:
     meta: Path
@@ -46,309 +65,897 @@ class AccountPaths:
     price_file: Path
     universe_file: Path
 
+
 DEFAULT_PATHS = AccountPaths(META, POS, TXN, PENDING, HIST, DASH, REG, PRICE_FILE, UNIVERSE_FILE)
+
 
 def resolve_paths(paths=None):
     return paths if paths is not None else DEFAULT_PATHS
 
-def now(): return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+def now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
 def load_json(p, default=None):
-    try: return json.loads(Path(p).read_text(encoding="utf-8"))
-    except Exception: return default
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
 
 def write_csv(path, rows, columns):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        w=csv.DictWriter(f, fieldnames=columns, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
 
 def load_prices(paths=None):
-    p=resolve_paths(paths)
-    df=pd.read_csv(p.price_file)
-    df["Date"]=pd.to_datetime(df["Date"], errors="coerce")
-    df=df.dropna(subset=["Date","Ticker","Close"])
-    df["Close"]=pd.to_numeric(df["Close"],errors="coerce"); df=df[df.Close>0]
-    df=df.sort_values(["Ticker","Date"]).drop_duplicates(["Ticker","Date"])
+    p = resolve_paths(paths)
+    df = pd.read_csv(p.price_file)
+    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+    df = df.dropna(subset=["Date", "Ticker", "Close"])
+    df["Close"] = pd.to_numeric(df["Close"], errors="coerce")
+    if "Open" in df.columns:
+        df["Open"] = pd.to_numeric(df["Open"], errors="coerce")
+    df = df[df.Close > 0]
+    df = df.sort_values(["Ticker", "Date"]).drop_duplicates(["Ticker", "Date"])
     return df
+
 
 def _calendar():
     return mc.get_calendar()
 
+
 def month_end_signal_date(df):
     """Last completed month-end XNYS session, robust to partial current month."""
-    dates=pd.DatetimeIndex(sorted(set(pd.to_datetime(df.Date))))
-    latest=dates[-1]; cal=_calendar()
-    # last session of the latest month and every prior month
-    periods=pd.period_range(dates[0].to_period("M"), latest.to_period("M"), freq="M")
+    dates = pd.DatetimeIndex(sorted(set(pd.to_datetime(df.Date))))
+    latest = dates[-1]
+    cal = _calendar()
+    periods = pd.period_range(dates[0].to_period("M"), latest.to_period("M"), freq="M")
     for per in reversed(periods):
-        start=per.to_timestamp(how="start"); end=per.to_timestamp(how="end")
-        sessions=cal.sessions_in_range(start.normalize(),end.normalize())
-        if len(sessions)==0: continue
-        last=sessions[-1]
-        if last<=latest:
+        start = per.to_timestamp(how="start")
+        end = per.to_timestamp(how="end")
+        sessions = cal.sessions_in_range(start.normalize(), end.normalize())
+        if len(sessions) == 0:
+            continue
+        last = sessions[-1]
+        if last <= latest:
             return pd.Timestamp(last)
     return latest
 
+
 def next_session(dates, d):
     """Next XNYS session strictly after d; fail closed if calendar unavailable."""
-    cal=_calendar(); start=pd.Timestamp(d).normalize()+pd.Timedelta(days=1)
-    sessions=cal.sessions_in_range(start,start+pd.Timedelta(days=14))
+    cal = _calendar()
+    start = pd.Timestamp(d).normalize() + pd.Timedelta(days=1)
+    sessions = cal.sessions_in_range(start, start + pd.Timedelta(days=14))
     return pd.Timestamp(sessions[0]) if len(sessions) else None
+
 
 def cooldown_until(exit_date):
     """20 XNYS sessions after a stop-exit execution date, fail closed."""
-    cal=_calendar(); start=pd.Timestamp(exit_date).normalize()+pd.Timedelta(days=1)
-    sessions=cal.sessions_in_range(start,start+pd.Timedelta(days=60))
-    return pd.Timestamp(sessions[19]) if len(sessions)>=20 else None
+    cal = _calendar()
+    start = pd.Timestamp(exit_date).normalize() + pd.Timedelta(days=1)
+    sessions = cal.sessions_in_range(start, start + pd.Timedelta(days=60))
+    return pd.Timestamp(sessions[19]) if len(sessions) >= 20 else None
+
 
 def cooldown_blocked(ticker, transaction_date, txn):
-    if txn is None or not len(txn): return False
+    if txn is None or not len(txn):
+        return False
     try:
-        rows=txn[(txn.ticker==ticker)&(txn.action.astype(str).str.upper()=="SELL")&(txn.status.astype(str).str.upper()=="FILLED")]
-        rows=rows[rows.reason.astype(str).str.lower().str.contains("stop")]
+        rows = txn[
+            (txn.ticker == ticker)
+            & (txn.action.astype(str).str.upper() == "SELL")
+            & (txn.status.astype(str).str.upper() == "FILLED")
+        ]
+        rows = rows[rows.reason.astype(str).str.lower().str.contains("stop")]
     except Exception:
         return True
-    if not len(rows): return False
-    last=pd.to_datetime(rows.execution_date).max(); until=cooldown_until(last)
-    return until is not None and pd.Timestamp(transaction_date)<until
+    if not len(rows):
+        return False
+    last = pd.to_datetime(rows.execution_date).max()
+    until = cooldown_until(last)
+    return until is not None and pd.Timestamp(transaction_date) < until
+
 
 def stop_line(series):
     """POC08.4: rolling 20-session highest close * 0.875."""
-    return pd.Series(series).rolling(20,min_periods=20).max()*0.875
+    return pd.Series(series).rolling(20, min_periods=20).max() * 0.875
+
 
 def stop_triggered(close, stop_price):
     return bool(pd.notna(close) and pd.notna(stop_price) and float(close) < float(stop_price))
 
+
 def can_fill_order(signal_date, created_at, eligible_execution_date, actual_execution_date, effective_date):
     """True only when a fill is provably next-session and not retroactive."""
     try:
-        sig=pd.Timestamp(signal_date).normalize(); created=pd.Timestamp(created_at).normalize()
-        elig=pd.Timestamp(eligible_execution_date).normalize(); actual=pd.Timestamp(actual_execution_date).normalize(); eff=pd.Timestamp(effective_date).normalize()
+        sig = pd.Timestamp(signal_date).normalize()
+        created = pd.Timestamp(created_at).normalize()
+        elig = pd.Timestamp(eligible_execution_date).normalize()
+        actual = pd.Timestamp(actual_execution_date).normalize()
+        eff = pd.Timestamp(effective_date).normalize()
     except Exception:
         return False
-    return actual==elig and actual>sig and created<=actual and actual>=eff
+    return actual == elig and actual > sig and created <= actual and actual >= eff
+
 
 def target_weights(top, n=None):
-    n=len(top) if n is None else n
-    if n<=0: return {}
-    w=min(MAXW, INVEST/n)
-    return {t:w for t,_ in top}
+    n = len(top) if n is None else n
+    if n <= 0:
+        return {}
+    w = min(MAXW, INVEST / n)
+    return {t: w for t, _ in top}
+
 
 def ranks(df):
-    px=df.pivot(index="Date",columns="Ticker",values="Close").sort_index()
-    sig=month_end_signal_date(df); i=px.index.get_loc(sig)
-    if i<126: return sig, []
-    vals={}
+    px = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()
+    sig = month_end_signal_date(df)
+    i = px.index.get_loc(sig)
+    if i < 126:
+        return sig, []
+    vals = {}
     for t in px.columns:
         try:
-            a=float(px.iloc[i-21][t]); b=float(px.iloc[i-126][t])
-            if a>0 and b>0 and math.isfinite(a) and math.isfinite(b): vals[t]=a/b-1
-        except Exception: pass
-    top=sorted(vals.items(),key=lambda x:x[1],reverse=True)[:50]
+            a = float(px.iloc[i - 21][t])
+            b = float(px.iloc[i - 126][t])
+            if a > 0 and b > 0 and math.isfinite(a) and math.isfinite(b):
+                vals[t] = a / b - 1
+        except Exception:
+            pass
+    top = sorted(vals.items(), key=lambda x: x[1], reverse=True)[:50]
     return sig, top
 
+
 def init_account(paths=None):
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    if META.exists(): return json.loads(META.read_text())
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    if META.exists():
+        return json.loads(META.read_text(encoding="utf-8"))
     if HIST.exists():
-        h=pd.read_csv(HIST)
+        h = pd.read_csv(HIST)
     elif paths is None:
-        h=pd.read_csv(ROOT/'portfolio_50000_history.csv')
+        h = pd.read_csv(ROOT / "portfolio_50000_history.csv")
     else:
-        h=pd.DataFrame([{'Date':'2026-01-02','Cash':50000.0,'Total_Equity':50000.0,'Realized_PnL':0.0}])
-    last=h.iloc[-1]
-    cash=float(last["Cash"]); equity=float(last["Total_Equity"]); realized=float(last["Realized_PnL"])
-    meta={"portfolio_id":PORTFOLIO_ID,"active_strategy_id":STRATEGY_ID,"strategy_version":VERSION,
-          "status":"ACTIVE_PAPER_STRATEGY","migration_date":"2026-12-08","effective_date":"2026-12-08",
-          "migrated_from":"Core_Dragon legacy ledger","initial_capital":50000.0,
-          "cash":round(cash,2),"equity":round(equity,2),"realized_pnl":round(realized,2),
-          "positions":0,"last_mark_date":str(pd.to_datetime(last["Date"]).date()),
-          "last_strategy_review":"2026-12-08","source_poc":"POC08.4",
-          "max_drawdown_target":0.25,"stop_rule":"close < 20-session high * 0.875",
-          "entry_rule":"6-1 momentum monthly top 50","execution_rule":"next session open",
-          "benchmark_status":"BENCHMARK_UNAVAILABLE_FOR_FULL_WINDOW","pit_status":"SKIPPED_BY_USER"}
-    META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    if not POS.exists(): write_csv(POS,[],["portfolio_id","strategy_id","ticker","shares","entry_price","entry_date","cost_basis","stop_price","last_price","market_value","unrealized_pnl","weight_pct","status","signal_date"])
-    if not TXN.exists(): write_csv(TXN,[],["txn_id","strategy_id","signal_date","execution_date","ticker","action","shares","price","amount","cost","cash_after","status","reason"])
-    if not PENDING.exists(): write_csv(PENDING,[],["order_id","strategy_id","signal_date","created_at","ticker","side","target_weight","reference_price","status","reason"])
-    if not HIST.exists(): write_csv(HIST,[{"date":meta["last_mark_date"],"cash":cash,"stock_value":0.0,"equity":equity,"realized_pnl":realized,"unrealized_pnl":0.0,"return_pct":round((equity/50000-1)*100,4),"open_positions":0,"portfolio_id":PORTFOLIO_ID,"strategy_id":STRATEGY_ID}],["date","cash","stock_value","equity","realized_pnl","unrealized_pnl","return_pct","open_positions","portfolio_id","strategy_id"])
-    reg=load_json(REG,{})
+        h = pd.DataFrame([{"Date": "2026-01-02", "Cash": 50000.0, "Total_Equity": 50000.0, "Realized_PnL": 0.0}])
+    last = h.iloc[-1]
+    cash = float(last["Cash"])
+    equity = float(last["Total_Equity"])
+    realized = float(last["Realized_PnL"])
+    meta = {
+        "portfolio_id": PORTFOLIO_ID,
+        "active_strategy_id": STRATEGY_ID,
+        "strategy_version": VERSION,
+        "status": "ACTIVE_PAPER_STRATEGY",
+        "migration_date": "2026-12-08",
+        "effective_date": "2026-12-08",
+        "migrated_from": "Core_Dragon legacy ledger",
+        "initial_capital": 50000.0,
+        "cash": round(cash, 2),
+        "equity": round(equity, 2),
+        "realized_pnl": round(realized, 2),
+        "positions": 0,
+        "last_mark_date": str(pd.to_datetime(last["Date"]).date()),
+        "last_strategy_review": "2026-12-09",
+        "source_poc": "R48_G1_SECREL_6%",
+        "max_drawdown_target": 0.25,
+        "stop_rule": "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + Bear-Purge",
+        "entry_rule": "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
+        "execution_rule": "next session open",
+        "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
+        "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED",
+    }
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    if not POS.exists():
+        write_csv(POS, [], ["portfolio_id", "strategy_id", "ticker", "shares", "entry_price", "entry_date", "cost_basis", "stop_price", "last_price", "market_value", "unrealized_pnl", "weight_pct", "status", "signal_date"])
+    if not TXN.exists():
+        write_csv(TXN, [], ["txn_id", "strategy_id", "signal_date", "execution_date", "ticker", "action", "shares", "price", "amount", "cost", "cash_after", "status", "reason"])
+    if not PENDING.exists():
+        write_csv(PENDING, [], PENDING_COLUMNS)
+    if not HIST.exists():
+        write_csv(HIST, [{"date": meta["last_mark_date"], "cash": cash, "stock_value": 0.0, "equity": equity, "realized_pnl": realized, "unrealized_pnl": 0.0, "return_pct": round((equity / 50000 - 1) * 100, 4), "open_positions": 0, "portfolio_id": PORTFOLIO_ID, "strategy_id": STRATEGY_ID}], ["date", "cash", "stock_value", "equity", "realized_pnl", "unrealized_pnl", "return_pct", "open_positions", "portfolio_id", "strategy_id"])
+    reg = load_json(REG, {})
     # Never overwrite the active strategy selected in the registry.
-    reg.setdefault("active_strategy_id","X2_DUAL_ENGINE_G3_X1"); reg["status"]="ACTIVE_PAPER_STRATEGY"; reg["version"]=VERSION
-    reg["effective_date"]="2026-12-08"; reg.setdefault("max_drawdown_target",0.25); reg["cooldown_sessions"]=20; reg["backtest_20bps_return"]=0.859128; reg["backtest_20bps_sharpe"]=1.110; reg["backtest_20bps_mdd"]=-0.141376
-    reg["entry_rule"]=meta["entry_rule"]; reg["stop_rule"]=meta["stop_rule"]; reg["execution_rule"]=meta["execution_rule"]
-    reg["benchmark_status"]=meta["benchmark_status"]; reg["pit_status"]=meta["pit_status"]; reg["last_strategy_review"]="2026-12-08"
-    REG.write_text(json.dumps(reg,indent=2),encoding="utf-8")
+    reg.setdefault("active_strategy_id", STRATEGY_ID)
+    reg["status"] = "ACTIVE_PAPER_STRATEGY"
+    reg["version"] = VERSION
+    reg.setdefault("effective_date", "2026-12-08")
+    reg.setdefault("max_drawdown_target", 0.25)
+    reg["cooldown_sessions"] = 20
+    reg.setdefault("backtest_return_20bps", 18.89)
+    reg.setdefault("backtest_sharpe_20bps", 1.267)
+    reg.setdefault("backtest_mdd_20bps", -0.1459)
+    reg.setdefault("entry_rule", meta["entry_rule"])
+    reg.setdefault("stop_rule", meta["stop_rule"])
+    reg.setdefault("execution_rule", meta["execution_rule"])
+    reg.setdefault("benchmark_status", meta["benchmark_status"])
+    reg.setdefault("pit_status", meta["pit_status"])
+    reg["last_strategy_review"] = "2026-12-09"
+    REG.write_text(json.dumps(reg, indent=2), encoding="utf-8")
     return meta
 
+
 def _active_strategy(paths=None):
-    p=resolve_paths(paths); r=load_json(p.reg,{}); return r.get("active_strategy_id","X2_DUAL_ENGINE_G3_X1"), r
+    p = resolve_paths(paths)
+    r = load_json(p.reg, {})
+    return r.get("active_strategy_id", STRATEGY_ID), r
+
 
 def _sector_map(paths=None):
-    p=resolve_paths(paths); f=ROOT/"sp500_constituents.csv"
-    if not f.exists(): return {}
-    d=pd.read_csv(f); return dict(zip(d.Ticker.astype(str),d.Sector.astype(str)))
+    p = resolve_paths(paths)
+    f = p.universe_file if p.universe_file.exists() else (ROOT / "sp500_constituents.csv")
+    if not f.exists():
+        return {}
+    d = pd.read_csv(f)
+    return dict(zip(d.Ticker.astype(str), d.Sector.astype(str)))
+
+
+def _portfolio_vol_20d(hist_path: Path, asof_date) -> float | None:
+    """Strictly causal 20-session annualized portfolio realized volatility."""
+    if not hist_path.exists():
+        return None
+    try:
+        h = pd.read_csv(hist_path)
+        if "date" not in h.columns or "equity" not in h.columns or len(h) < 21:
+            return None
+        h["date"] = pd.to_datetime(h["date"], errors="coerce")
+        h["equity"] = pd.to_numeric(h["equity"], errors="coerce")
+        h = h.dropna(subset=["date", "equity"]).sort_values("date")
+        h = h[h["date"] <= pd.Timestamp(asof_date)]
+        if len(h) < 21:
+            return None
+        rets = h["equity"].pct_change().dropna().tail(20)
+        if len(rets) < 20:
+            return None
+        vol = float(rets.std() * np.sqrt(252.0))
+        return vol if math.isfinite(vol) and vol > 0 else None
+    except Exception:
+        return None
+
+
+def _spy_hysteresis_bull(df: pd.DataFrame, asof_date=None) -> bool:
+    """Compute strictly causal +-1.5% hysteresis bull state on SPY vs SMA200."""
+    import x11_apex_engine as x11
+    sub = df[df.Ticker == "SPY"].copy()
+    if asof_date is not None:
+        sub = sub[sub.Date <= pd.Timestamp(asof_date)]
+    sub = sub.sort_values("Date").drop_duplicates("Date")
+    if sub.empty:
+        return True
+    spy_s = pd.Series(sub["Close"].values, index=pd.DatetimeIndex(sub["Date"]))
+    return bool(x11.compute_hysteresis_bull(spy_s, band=0.015).iloc[-1])
+
+
+def scan_x11(paths=None, mode=None):
+    """Run X11_APEX (or X11_PIT / X11_DEF / X7_TRIN_ME) causal signal scan."""
+    import x11_apex_engine as x11
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    meta = init_account(paths)
+    active, _ = _active_strategy(paths)
+    engine_mode = mode or ("X7_TRIN" if active == "X7_TRIN_ME" else active)
+    df = load_prices(paths)
+    if not {"SPY", "SHY"}.issubset(set(df.Ticker)):
+        print("NO_MACRO_DATA: SPY/SHY required", file=sys.stderr)
+        return 2
+
+    asof = df.Date.max()
+    sig = month_end_signal_date(df)
+    hist = df[df.Date <= sig]
+    sectors = _sector_map(paths)
+
+    close_all = hist.pivot(index="Date", columns="Ticker", values="Close").sort_index()
+    if "Open" in hist.columns:
+        open_all = hist.pivot(index="Date", columns="Ticker", values="Open").sort_index()
+    else:
+        open_all = close_all.copy()
+
+    # Align to valid SPY NYSE sessions so non-NYSE holiday rows cannot inject NaNs into rolling windows.
+    valid_dates = close_all.index[close_all["SPY"].notna()]
+    close_all = close_all.loc[valid_dates]
+    open_all = open_all.reindex(valid_dates)
+
+    etf_cols = [c for c in close_all.columns if c in X11_ETF_SET]
+    etf_close = close_all[etf_cols].copy()
+    if "TLT" not in etf_close.columns:
+        etf_close["TLT"] = etf_close["SHY"]
+
+    stk_cols = [c for c in close_all.columns if c in sectors and c not in X11_ETF_SET and not str(c).startswith("^")]
+    if not stk_cols:
+        stk_cols = [c for c in close_all.columns if c not in X11_ETF_SET and not str(c).startswith("^")]
+    close_stk = close_all[stk_cols].copy()
+    open_stk = open_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(close_stk)
+    irx_pct = close_all["^IRX"].dropna() if "^IRX" in close_all.columns else pd.Series(dtype=float)
+
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    openmap = {
+        str(r.ticker): float(r.shares)
+        for _, r in pos.iterrows()
+        if str(r.get("status", "")).upper() == "OPEN"
+    } if len(pos) else {}
+
+    port_vol = _portfolio_vol_20d(HIST, sig)
+    targets, diag = x11.compute_x11_targets(
+        close_stk=close_stk,
+        open_stk=open_stk,
+        etf_close=etf_close,
+        irx_pct=irx_pct,
+        sector_map=sectors,
+        current_held=list(openmap.keys()),
+        mode=engine_mode,
+        portfolio_vol_20d=port_vol,
+    )
+    targets = {k: float(v) for k, v in targets.items() if math.isfinite(float(v)) and float(v) > 0}
+
+    nxt = next_session(df.Date.unique(), sig)
+    eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+    sig_str = str(sig.date())
+    ts_now = now()
+
+    # Supersede stale/out-of-target PENDING_NEXT_OPEN orders for this signal date and normalize active strategy_id.
+    updated_buy_tickers = set()
+    if len(pending):
+        for col in PENDING_COLUMNS:
+            if col not in pending.columns:
+                pending[col] = ""
+        for idx, row in pending.iterrows():
+            if str(row.get("status", "")) != "PENDING_NEXT_OPEN":
+                continue
+            if str(row.get("signal_date", "")) != sig_str:
+                continue
+            tk = str(row.get("ticker", ""))
+            side = str(row.get("side", "")).upper()
+            if side == "BUY" and tk in targets and tk not in updated_buy_tickers:
+                ref = df[(df.Ticker == tk) & (df.Date == asof)].Close
+                pending.loc[idx, "order_id"] = f"{active}|{sig_str}|{tk}|BUY"
+                pending.loc[idx, "strategy_id"] = active
+                pending.loc[idx, "target_weight"] = float(targets[tk])
+                if len(ref):
+                    pending.loc[idx, "reference_price"] = float(ref.iloc[0])
+                pending.loc[idx, "execution_status"] = "PENDING_NEXT_OPEN"
+                pending.loc[idx, "status"] = "PENDING_NEXT_OPEN"
+                pending.loc[idx, "reason"] = f"{active} {diag['regime']}"
+                updated_buy_tickers.add(tk)
+            elif side == "BUY":
+                pending.loc[idx, "execution_status"] = "EXPIRED_INVALID_TIMING"
+                pending.loc[idx, "status"] = "EXPIRED_INVALID_TIMING"
+                pending.loc[idx, "reason"] = f"superseded by {active} {diag['regime']}"
+
+    existing_active_sells = set(
+        pending[(pending.status.astype(str) == "PENDING_NEXT_OPEN") & (pending.side.astype(str).str.upper() == "SELL")]["order_id"].astype(str)
+    ) if len(pending) else set()
+
+    rows = []
+    for tk, w in sorted(targets.items(), key=lambda x: -x[1]):
+        if tk in updated_buy_tickers:
+            continue
+        ref = df[(df.Ticker == tk) & (df.Date == asof)].Close
+        rows.append({
+            "order_id": f"{active}|{sig_str}|{tk}|BUY",
+            "strategy_id": active,
+            "signal_date": sig_str,
+            "created_at": ts_now,
+            "eligible_execution_date": eligible,
+            "actual_execution_date": "",
+            "ticker": tk,
+            "side": "BUY",
+            "shares": "",
+            "target_weight": float(w),
+            "reference_price": float(ref.iloc[0]) if len(ref) else None,
+            "execution_price": "",
+            "execution_status": "PENDING_NEXT_OPEN",
+            "status": "PENDING_NEXT_OPEN",
+            "reason": f"{active} {diag['regime']}",
+        })
+
+    # Bear-Purge & rebalance exits for any currently held position outside target portfolio
+    for tk, sh in openmap.items():
+        if tk not in targets:
+            oid = f"{active}|{sig_str}|{tk}|SELL"
+            if oid not in existing_active_sells:
+                ref = df[(df.Ticker == tk) & (df.Date == asof)].Close
+                rows.append({
+                    "order_id": oid,
+                    "strategy_id": active,
+                    "signal_date": sig_str,
+                    "created_at": ts_now,
+                    "eligible_execution_date": eligible,
+                    "actual_execution_date": "",
+                    "ticker": tk,
+                    "side": "SELL",
+                    "shares": float(sh),
+                    "target_weight": 0.0,
+                    "reference_price": float(ref.iloc[0]) if len(ref) else None,
+                    "execution_price": "",
+                    "execution_status": "PENDING_NEXT_OPEN",
+                    "status": "PENDING_NEXT_OPEN",
+                    "reason": f"{active} bear-purge" if not diag["is_bull"] else f"{active} rebalance exit",
+                })
+
+    allrows = pending.to_dict("records") + rows if len(pending) else rows
+    write_csv(PENDING, allrows, PENDING_COLUMNS)
+
+    stk_w = sum(v for k, v in targets.items() if k not in X11_ETF_SET)
+    etf_w = sum(v for k, v in targets.items() if k in X11_ETF_SET)
+    cash_w = max(0.0, 1.0 - sum(targets.values()))
+    meta.update({
+        "active_strategy_id": active,
+        "strategy_version": VERSION,
+        "source_poc": "R48_G1_SECREL_6%" if active == "X11_APEX" else active,
+        "entry_rule": "X11_APEX: 80% [50% X9_PRO + 50% X7_TRIN] + 14% WF-Poly-ML + 6% SECREL",
+        "stop_rule": "vol-adaptive trailing stop clip(0.85*vol60, 12%, 26%) bull / clip(0.65*vol60, 10%, 20%) bear + Bear-Purge",
+        "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
+        "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED",
+        "last_strategy_review": "2026-12-09",
+        "last_signal_at": ts_now,
+        "last_signal_date": sig_str,
+        "regime": diag["regime"],
+        "is_bull": diag["is_bull"],
+        "is_rate_hike": diag["is_rate_hike"],
+        "vol_cap": diag["vol_cap"],
+        "stock_weight_pct": round(stk_w * 100.0, 2),
+        "etf_weight_pct": round(etf_w * 100.0, 2),
+        "cash_weight_pct": round(cash_w * 100.0, 2),
+    })
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(json.dumps({
+        "strategy_id": active,
+        "signal_date": sig_str,
+        "regime": diag["regime"],
+        "is_bull": diag["is_bull"],
+        "is_rate_hike": diag["is_rate_hike"],
+        "new_orders": len(rows),
+        "targets_count": len(targets),
+        "total": round(sum(targets.values()), 6),
+    }, indent=2))
+    return 0
+
 
 def scan_x2(paths=None):
     import x2_dual_engine as x2
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    meta=init_account(paths); df=load_prices(paths)
-    if not {"SPY","SHY"}.issubset(set(df.Ticker)):
-        print("NO_MACRO_DATA: SPY/SHY required",file=sys.stderr); return 2
-    asof=df.Date.max(); sig=month_end_signal_date(df); hist=df[df.Date<=sig]
-    sectors=_sector_map(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); txn=pd.read_csv(TXN) if TXN.exists() else pd.DataFrame(); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    res=x2.combined_targets(hist,sectors,sig); targets=res["targets"]; nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
-    openmap={r.ticker:float(r.shares) for _,r in pos.iterrows() if str(r.status).upper()=="OPEN"} if len(pos) else {}
-    existing=set(pending.order_id.astype(str)) if len(pending) else set(); rows=[]
-    for t,w in targets.items():
-        if w<=0.015: continue
-        oid=f"{STRATEGY_ID}|{sig.date()}|{t}|BUY"; 
-        if oid in existing or (len(pending) and ((pending.signal_date.astype(str)==str(sig.date()))&(pending.ticker.astype(str)==str(t))&(pending.side.astype(str)=='BUY')).any()): continue
-        rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":float(w),"reference_price":float(df[(df.Ticker==t)&(df.Date==asof)].Close.iloc[0]) if len(df[(df.Ticker==t)&(df.Date==asof)]) else None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":f"X2 target {res['regime']}"})
-    # full exits outside target
-    for t,sh in openmap.items():
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    meta = init_account(paths)
+    active, _ = _active_strategy(paths)
+    df = load_prices(paths)
+    if not {"SPY", "SHY"}.issubset(set(df.Ticker)):
+        print("NO_MACRO_DATA: SPY/SHY required", file=sys.stderr)
+        return 2
+    asof = df.Date.max()
+    sig = month_end_signal_date(df)
+    hist = df[df.Date <= sig]
+    sectors = _sector_map(paths)
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    res = x2.combined_targets(hist, sectors, sig)
+    targets = res["targets"]
+    nxt = next_session(df.Date.unique(), sig)
+    eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+    openmap = {r.ticker: float(r.shares) for _, r in pos.iterrows() if str(r.status).upper() == "OPEN"} if len(pos) else {}
+    existing = set(pending.order_id.astype(str)) if len(pending) else set()
+    rows = []
+    for t, w in targets.items():
+        if w <= 0.015:
+            continue
+        oid = f"{active}|{sig.date()}|{t}|BUY"
+        if oid in existing or (len(pending) and ((pending.signal_date.astype(str) == str(sig.date())) & (pending.ticker.astype(str) == str(t)) & (pending.side.astype(str) == "BUY")).any()):
+            continue
+        rows.append({"order_id": oid, "strategy_id": active, "signal_date": str(sig.date()), "created_at": now(), "eligible_execution_date": eligible, "actual_execution_date": "", "ticker": t, "side": "BUY", "target_weight": float(w), "reference_price": float(df[(df.Ticker == t) & (df.Date == asof)].Close.iloc[0]) if len(df[(df.Ticker == t) & (df.Date == asof)]) else None, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": f"X2 target {res['regime']}"})
+    for t, sh in openmap.items():
         if t not in targets:
-            oid=f"{STRATEGY_ID}|{sig.date()}|{t}|SELL"
-            if oid not in existing: rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"SELL","shares":sh,"target_weight":0,"reference_price":None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":"X2 rebalance exit"})
-    allrows=pending.to_dict("records")+rows if len(pending) else rows
-    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","shares","target_weight","reference_price","execution_price","execution_status","status","reason"])
-    meta.update({"last_signal_at":now(),"last_signal_date":str(sig.date()),"regime":res["regime"],"stock_weight_pct":round(sum(v for k,v in targets.items() if k not in x2.MACRO_SET)*100,2),"etf_weight_pct":round(sum(v for k,v in targets.items() if k in x2.MACRO_SET)*100,2),"cash_weight_pct":round(max(0,1-sum(targets.values()))*100,2)}); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    print(json.dumps({"signal_date":str(sig.date()),"regime":res["regime"],"new_orders":len(rows),"total":res["total"]},indent=2)); return 0
+            oid = f"{active}|{sig.date()}|{t}|SELL"
+            if oid not in existing:
+                rows.append({"order_id": oid, "strategy_id": active, "signal_date": str(sig.date()), "created_at": now(), "eligible_execution_date": eligible, "actual_execution_date": "", "ticker": t, "side": "SELL", "shares": sh, "target_weight": 0, "reference_price": None, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": "X2 rebalance exit"})
+    allrows = pending.to_dict("records") + rows if len(pending) else rows
+    write_csv(PENDING, allrows, PENDING_COLUMNS)
+    meta.update({"active_strategy_id": active, "last_signal_at": now(), "last_signal_date": str(sig.date()), "regime": res["regime"], "stock_weight_pct": round(sum(v for k, v in targets.items() if k not in x2.MACRO_SET) * 100, 2), "etf_weight_pct": round(sum(v for k, v in targets.items() if k in x2.MACRO_SET) * 100, 2), "cash_weight_pct": round(max(0, 1 - sum(targets.values())) * 100, 2)})
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(json.dumps({"signal_date": str(sig.date()), "regime": res["regime"], "new_orders": len(rows), "total": res["total"]}, indent=2))
+    return 0
 
 
 def scan_x6(paths=None):
     import x6_aaa_minvar_engine as x6
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    meta=init_account(paths); df=load_prices(paths); sectors=_sector_map(paths)
-    asof=df.Date.max(); sig=month_end_signal_date(df); hist=df[df.Date<=sig]
-    res=x6.x6_targets(hist,sectors,sig); targets=x6.prune_tail_weights(res["targets"],total=0.98)
-    nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
-    pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame(); active=pending[pending.status.astype(str)=='PENDING_NEXT_OPEN'].copy() if len(pending) else pd.DataFrame(); rows=[]
-    for t,w in targets.items():
-        if float(w)<=0: continue
-        oid=f"{STRATEGY_ID}|{sig.date()}|{t}|BUY"
-        hit=active[(active.signal_date.astype(str)==str(sig.date()))&(active.ticker.astype(str)==str(t))&(active.side.astype(str)=='BUY')] if len(active) else pd.DataFrame()
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    meta = init_account(paths)
+    active, _ = _active_strategy(paths)
+    df = load_prices(paths)
+    sectors = _sector_map(paths)
+    asof = df.Date.max()
+    sig = month_end_signal_date(df)
+    hist = df[df.Date <= sig]
+    res = x6.x6_targets(hist, sectors, sig)
+    targets = x6.prune_tail_weights(res["targets"], total=0.98)
+    nxt = next_session(df.Date.unique(), sig)
+    eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    active_p = pending[pending.status.astype(str) == "PENDING_NEXT_OPEN"].copy() if len(pending) else pd.DataFrame()
+    rows = []
+    for t, w in targets.items():
+        if float(w) <= 0:
+            continue
+        oid = f"{active}|{sig.date()}|{t}|BUY"
+        hit = active_p[(active_p.signal_date.astype(str) == str(sig.date())) & (active_p.ticker.astype(str) == str(t)) & (active_p.side.astype(str) == "BUY")] if len(active_p) else pd.DataFrame()
         if len(hit):
-            idx=hit.index[0]; pending.loc[idx,'target_weight']=float(w); pending.loc[idx,'execution_status']='PENDING_NEXT_OPEN'; pending.loc[idx,'status']='PENDING_NEXT_OPEN'; continue
-        ref=df[(df.Ticker==t)&(df.Date==asof)].Close
-        rows.append({"order_id":oid,"strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":float(w),"reference_price":float(ref.iloc[0]) if len(ref) else None,"execution_price":"","execution_status":"PENDING_NEXT_OPEN","status":"PENDING_NEXT_OPEN","reason":f"X6 {res['regime']}"})
-    allrows=pending.to_dict("records")+rows if len(pending) else rows
-    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","target_weight","reference_price","execution_price","execution_status","status","reason"])
-    meta.update({"last_signal_at":now(),"last_signal_date":str(sig.date()),"regime":res["regime"],"stock_weight_pct":round(sum(v for k,v in targets.items() if k not in x6.MACRO10)*100,2),"etf_weight_pct":round(sum(v for k,v in targets.items() if k in x6.MACRO10)*100,2),"cash_weight_pct":round(max(0,1-sum(targets.values()))*100,2)}); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    print(json.dumps({"signal_date":str(sig.date()),"regime":res["regime"],"new_orders":len(rows),"total":res["total"]},indent=2)); return 0
+            idx = hit.index[0]
+            pending.loc[idx, "order_id"] = oid
+            pending.loc[idx, "strategy_id"] = active
+            pending.loc[idx, "target_weight"] = float(w)
+            pending.loc[idx, "execution_status"] = "PENDING_NEXT_OPEN"
+            pending.loc[idx, "status"] = "PENDING_NEXT_OPEN"
+            continue
+        ref = df[(df.Ticker == t) & (df.Date == asof)].Close
+        rows.append({"order_id": oid, "strategy_id": active, "signal_date": str(sig.date()), "created_at": now(), "eligible_execution_date": eligible, "actual_execution_date": "", "ticker": t, "side": "BUY", "target_weight": float(w), "reference_price": float(ref.iloc[0]) if len(ref) else None, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": f"X6 {res['regime']}"})
+    allrows = pending.to_dict("records") + rows if len(pending) else rows
+    write_csv(PENDING, allrows, PENDING_COLUMNS)
+    meta.update({"active_strategy_id": active, "last_signal_at": now(), "last_signal_date": str(sig.date()), "regime": res["regime"], "stock_weight_pct": round(sum(v for k, v in targets.items() if k not in x6.MACRO10) * 100, 2), "etf_weight_pct": round(sum(v for k, v in targets.items() if k in x6.MACRO10) * 100, 2), "cash_weight_pct": round(max(0, 1 - sum(targets.values())) * 100, 2)})
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(json.dumps({"signal_date": str(sig.date()), "regime": res["regime"], "new_orders": len(rows), "total": res["total"]}, indent=2))
+    return 0
+
 
 def scan(paths=None):
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    txn=pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
-    active,_=_active_strategy(paths)
-    if active=="X6_SUPER_RPSPRO_V3": return scan_x6(paths)
-    if active=="X2_DUAL_ENGINE_G3_X1": return scan_x2(paths)
-    meta=init_account(paths); df=load_prices(paths); sig,top=ranks(df)
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    txn = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
+    active, _ = _active_strategy(paths)
+    if active in X11_STRATEGY_IDS:
+        return scan_x11(paths)
+    if active == "X6_SUPER_RPSPRO_V3":
+        return scan_x6(paths)
+    if active == "X2_DUAL_ENGINE_G3_X1":
+        return scan_x2(paths)
+    meta = init_account(paths)
+    df = load_prices(paths)
+    sig, top = ranks(df)
     if not top:
-        print("NO_SIGNAL: insufficient history",file=sys.stderr); return 2
-    pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    existing=set(zip(pending.get("signal_date",[]),pending.get("ticker",[]))) if len(pending) else set()
-    refs=df[df.Date==df.Date.max()].set_index("Ticker").Close.to_dict()
-    n=len(top); weight=min(MAXW,INVEST/n); rows=[]
-    for t,score in top:
-        if cooldown_blocked(t,sig,txn): continue
-        if (str(sig.date()),t) in existing: continue
-        nxt=next_session(df.Date.unique(),sig); eligible=str(pd.Timestamp(nxt).date()) if nxt is not None else ""
-        effective=pd.Timestamp(meta.get("effective_date","2026-12-08")); status="PENDING_NEXT_OPEN" if (nxt is not None and pd.Timestamp(nxt)>=effective) else "EXPIRED_BEFORE_EFFECTIVE_DATE"
-        rows.append({"order_id":f"{STRATEGY_ID}|{sig.date()}|{t}|BUY","strategy_id":STRATEGY_ID,"signal_date":str(sig.date()),"created_at":now(),"eligible_execution_date":eligible,"actual_execution_date":"","ticker":t,"side":"BUY","target_weight":weight,"reference_price":float(refs.get(t,float('nan'))),"execution_price":"","execution_status":status,"status":status,"reason":f"6-1 momentum rank; score={score:.6f}"})
-    allrows=pending.to_dict("records")+rows if len(pending) else rows
-    write_csv(PENDING,allrows,["order_id","strategy_id","signal_date","created_at","eligible_execution_date","actual_execution_date","ticker","side","target_weight","reference_price","execution_price","execution_status","status","reason"])
-    meta["last_signal_at"]=now(); meta["last_signal_date"]=str(sig.date()); META.write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    print(json.dumps({"signal_date":str(sig.date()),"top_n":len(top),"new_pending":len(rows),"target_weight":weight},indent=2))
+        print("NO_SIGNAL: insufficient history", file=sys.stderr)
+        return 2
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    existing = set(zip(pending.get("signal_date", []), pending.get("ticker", []))) if len(pending) else set()
+    refs = df[df.Date == df.Date.max()].set_index("Ticker").Close.to_dict()
+    n = len(top)
+    weight = min(MAXW, INVEST / n)
+    rows = []
+    for t, score in top:
+        if cooldown_blocked(t, sig, txn):
+            continue
+        if (str(sig.date()), t) in existing:
+            continue
+        nxt = next_session(df.Date.unique(), sig)
+        eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
+        effective = pd.Timestamp(meta.get("effective_date", "2026-12-08"))
+        status = "PENDING_NEXT_OPEN" if (nxt is not None and pd.Timestamp(nxt) >= effective) else "EXPIRED_BEFORE_EFFECTIVE_DATE"
+        rows.append({"order_id": f"{active}|{sig.date()}|{t}|BUY", "strategy_id": active, "signal_date": str(sig.date()), "created_at": now(), "eligible_execution_date": eligible, "actual_execution_date": "", "ticker": t, "side": "BUY", "target_weight": weight, "reference_price": float(refs.get(t, float("nan"))), "execution_price": "", "execution_status": status, "status": status, "reason": f"6-1 momentum rank; score={score:.6f}"})
+    allrows = pending.to_dict("records") + rows if len(pending) else rows
+    write_csv(PENDING, allrows, PENDING_COLUMNS)
+    meta["active_strategy_id"] = active
+    meta["last_signal_at"] = now()
+    meta["last_signal_date"] = str(sig.date())
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(json.dumps({"signal_date": str(sig.date()), "top_n": len(top), "new_pending": len(rows), "target_weight": weight}, indent=2))
+
 
 def mark(paths=None, now=None):
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
     created_ts = now or datetime.now(timezone.utc)
-    active,_=_active_strategy(paths); import x2_dual_engine as _x2
-    meta=init_account(paths); df=load_prices(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    latest=df.Date.max(); px=df[df.Date==latest].set_index("Ticker").Close.to_dict(); rows=[]; stock=0.; unreal=0.; op=0; neworders=[]
-    for _,r in pos.iterrows():
-        if str(r.get("status","")).upper()!="OPEN": continue
-        pxv=px.get(r.ticker); hist=df[df.Ticker==r.ticker].sort_values('Date').Close.reset_index(drop=True)
-        if pxv is None or not math.isfinite(float(pxv)) or len(hist)<20:
-            rows.append({**r.to_dict()}); stock+=float(r.last_price)*float(r.shares); unreal+=float(r.unrealized_pnl); op+=1; continue
-        if str(r.ticker) in (set(_x2.MACRO_SET)|{'IWM','EEM','VNQ','LQD','TIP','^VIX','VTV','VBR','VIG'}): rows.append({**r.to_dict(),'last_price':float(pxv),'market_value':float(pxv)*float(r.shares),'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN'}); stock+=float(pxv)*float(r.shares); op+=1; continue
-        line=float((hist.tail(20).max()*.85) if (active=='X2_DUAL_ENGINE_G3_X1' or active.startswith('X6')) else pe.stop_line(hist).iloc[-1]); pv=float(pxv); mval=pv*float(r.shares); u=mval-float(r.cost_basis)
-        if pe.stop_trigger(pv,line):
-            nxt=next_session(df.Date.unique(),latest); oid=f"{STRATEGY_ID}|{latest.date()}|{r.ticker}|SELL"
+    active, _ = _active_strategy(paths)
+    import x2_dual_engine as _x2
+    import x11_apex_engine as x11
+
+    meta = init_account(paths)
+    df = load_prices(paths)
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    latest = df.Date.max()
+    px = df[df.Date == latest].set_index("Ticker").Close.to_dict()
+    is_bull = _spy_hysteresis_bull(df, asof_date=latest) if active in X11_STRATEGY_IDS else True
+    etf_exempt = set(_x2.MACRO_SET) | X11_ETF_SET
+
+    rows = []
+    stock = 0.0
+    unreal = 0.0
+    op = 0
+    neworders = []
+    for _, r in pos.iterrows():
+        if str(r.get("status", "")).upper() != "OPEN":
+            continue
+        pxv = px.get(r.ticker)
+        hist_s = df[df.Ticker == r.ticker].sort_values("Date").Close.reset_index(drop=True)
+        if pxv is None or not math.isfinite(float(pxv)) or len(hist_s) < 20:
+            rows.append({**r.to_dict()})
+            stock += float(r.last_price) * float(r.shares)
+            unreal += float(r.unrealized_pnl)
+            op += 1
+            continue
+        pv = float(pxv)
+        mval = pv * float(r.shares)
+        u = mval - float(r.cost_basis)
+        if str(r.ticker) in etf_exempt:
+            rows.append({**r.to_dict(), "last_price": pv, "market_value": mval, "unrealized_pnl": u, "weight_pct": 0.0, "status": "OPEN"})
+            stock += mval
+            unreal += u
+            op += 1
+            continue
+        if active in X11_STRATEGY_IDS:
+            vol60_ann = float(hist_s.pct_change().tail(60).std() * np.sqrt(252.0)) if len(hist_s) >= 20 else 0.24
+            stop_ratio = x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
+            line = float(hist_s.tail(20).max() * stop_ratio)
+            bear_purge = active.startswith("X11") and (not is_bull)
+        elif active == "X2_DUAL_ENGINE_G3_X1" or active.startswith("X6"):
+            line = float(hist_s.tail(20).max() * 0.85)
+            bear_purge = False
+        else:
+            line = float(pe.stop_line(hist_s).iloc[-1])
+            bear_purge = False
+
+        if pe.stop_trigger(pv, line) or bear_purge:
+            nxt = next_session(df.Date.unique(), latest)
+            oid = f"{active}|{latest.date()}|{r.ticker}|SELL"
             if nxt is not None and not (len(pending) and oid in set(pending.order_id.astype(str))):
-                st='PENDING_NEXT_OPEN' if pd.Timestamp(nxt)>=pd.Timestamp(meta.get('effective_date','2026-12-08')) else 'EXPIRED_BEFORE_EFFECTIVE_DATE'
-                neworders.append({'order_id':oid,'strategy_id':STRATEGY_ID,'signal_date':str(latest.date()),'created_at':created_ts.isoformat(),'eligible_execution_date':str(nxt.date()),'actual_execution_date':'','ticker':r.ticker,'side':'SELL','shares':float(r.shares),'target_weight':0.0,'reference_price':pv,'execution_price':'','execution_status':st,'status':st,'reason':f'trailing stop close {pv:.6f} < {line:.6f}'})
-        rows.append({**r.to_dict(),'stop_price':line,'last_price':pv,'market_value':mval,'unrealized_pnl':u,'weight_pct':0.0,'status':'OPEN'}); stock+=mval; unreal+=u; op+=1
-    if neworders: pending=pd.concat([pending,pd.DataFrame(neworders)],ignore_index=True) if len(pending) else pd.DataFrame(neworders)
-    write_csv(PENDING,pending.to_dict('records') if len(pending) else [],['order_id','strategy_id','signal_date','created_at','eligible_execution_date','actual_execution_date','ticker','side','shares','target_weight','reference_price','execution_price','execution_status','status','reason'])
-    eq=float(meta['cash'])+stock
-    for r in rows: r['weight_pct']=r['market_value']/eq*100 if eq else 0
-    write_csv(POS,rows,['portfolio_id','strategy_id','ticker','shares','entry_price','entry_date','cost_basis','stop_price','last_price','market_value','unrealized_pnl','weight_pct','status','signal_date'])
-    hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); hist=hist[hist.date.astype(str)!=str(latest.date())]
-    hist=pd.concat([hist,pd.DataFrame([{'date':str(latest.date()),'cash':float(meta['cash']),'stock_value':stock,'equity':eq,'realized_pnl':float(meta['realized_pnl']),'unrealized_pnl':unreal,'return_pct':(eq/50000-1)*100,'open_positions':op,'portfolio_id':PORTFOLIO_ID,'strategy_id':STRATEGY_ID}])],ignore_index=True); hist.to_csv(HIST,index=False)
-    meta.update({'equity':round(eq,2),'positions':op,'last_mark_date':str(latest.date()),'last_portfolio_update':created_ts.isoformat()}); META.write_text(json.dumps(meta,indent=2),encoding='utf-8')
-    dash(meta,pos,hist,paths=paths); print(json.dumps({'equity':eq,'cash':meta['cash'],'positions':op,'new_sell_orders':len(neworders)},indent=2))
+                st = "PENDING_NEXT_OPEN" if pd.Timestamp(nxt) >= pd.Timestamp(meta.get("effective_date", "2026-12-08")) else "EXPIRED_BEFORE_EFFECTIVE_DATE"
+                reason = (
+                    f"X11 bear-purge (SPY < SMA200*0.985)"
+                    if (bear_purge and not pe.stop_trigger(pv, line))
+                    else f"trailing stop close {pv:.6f} < {line:.6f}"
+                )
+                neworders.append({
+                    "order_id": oid,
+                    "strategy_id": active,
+                    "signal_date": str(latest.date()),
+                    "created_at": created_ts.isoformat(),
+                    "eligible_execution_date": str(nxt.date()),
+                    "actual_execution_date": "",
+                    "ticker": r.ticker,
+                    "side": "SELL",
+                    "shares": float(r.shares),
+                    "target_weight": 0.0,
+                    "reference_price": pv,
+                    "execution_price": "",
+                    "execution_status": st,
+                    "status": st,
+                    "reason": reason,
+                })
+        rows.append({**r.to_dict(), "stop_price": line, "last_price": pv, "market_value": mval, "unrealized_pnl": u, "weight_pct": 0.0, "status": "OPEN"})
+        stock += mval
+        unreal += u
+        op += 1
+
+    if neworders:
+        pending = pd.concat([pending, pd.DataFrame(neworders)], ignore_index=True) if len(pending) else pd.DataFrame(neworders)
+    write_csv(PENDING, pending.to_dict("records") if len(pending) else [], PENDING_COLUMNS)
+    eq = float(meta["cash"]) + stock
+    for r in rows:
+        r["weight_pct"] = r["market_value"] / eq * 100 if eq else 0
+    write_csv(POS, rows, ["portfolio_id", "strategy_id", "ticker", "shares", "entry_price", "entry_date", "cost_basis", "stop_price", "last_price", "market_value", "unrealized_pnl", "weight_pct", "status", "signal_date"])
+    hist = pd.read_csv(HIST) if HIST.exists() else pd.DataFrame()
+    hist = hist[hist.date.astype(str) != str(latest.date())]
+    hist = pd.concat([hist, pd.DataFrame([{"date": str(latest.date()), "cash": float(meta["cash"]), "stock_value": stock, "equity": eq, "realized_pnl": float(meta["realized_pnl"]), "unrealized_pnl": unreal, "return_pct": (eq / 50000 - 1) * 100, "open_positions": op, "portfolio_id": PORTFOLIO_ID, "strategy_id": active}])], ignore_index=True)
+    hist.to_csv(HIST, index=False)
+    meta.update({"active_strategy_id": active, "equity": round(eq, 2), "positions": op, "last_mark_date": str(latest.date()), "last_portfolio_update": created_ts.isoformat()})
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    dash(meta, pos, hist, paths=paths)
+    print(json.dumps({"equity": eq, "cash": meta["cash"], "positions": op, "new_sell_orders": len(neworders)}, indent=2))
+
 
 def execute(paths=None):
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    meta=init_account(paths); df=load_prices(paths); pending=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    if not len(pending): print('NO_PENDING'); return 0
-    latest=df.Date.max(); effective=pd.Timestamp(meta.get('effective_date','2026-12-08')); dates=pd.DatetimeIndex(sorted(df.Date.unique())); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); txn=pd.read_csv(TXN) if TXN.exists() else pd.DataFrame(); cash=float(meta['cash']); realized=float(meta['realized_pnl']); keep=[]; fills=0
-    for _,r in pending.iterrows():
-        if str(r.status)!='PENDING_NEXT_OPEN': keep.append(r.to_dict()); continue
-        sig=pd.Timestamp(r.signal_date); nxt=dates[dates>sig]
-        if len(nxt)==0 or nxt[0]>latest: keep.append(r.to_dict()); continue
-        ex=nxt[0]; px=df[(df.Date==ex)&(df.Ticker==r.ticker)].Open
-        px=float(px.iloc[0]) if len(px) else None
-        ok,why=pe.eligible_fill(sig,r.created_at,r.eligible_execution_date,ex,effective,px)
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    meta = init_account(paths)
+    active, _ = _active_strategy(paths)
+    df = load_prices(paths)
+    pending = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    if not len(pending):
+        print("NO_PENDING")
+        return 0
+    latest = df.Date.max()
+    effective = pd.Timestamp(meta.get("effective_date", "2026-12-08"))
+    dates = pd.DatetimeIndex(sorted(df.Date.unique()))
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    txn = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
+    cash = float(meta["cash"])
+    realized = float(meta["realized_pnl"])
+    keep = []
+    fills = 0
+    for _, r in pending.iterrows():
+        if str(r.status) != "PENDING_NEXT_OPEN":
+            keep.append(r.to_dict())
+            continue
+        sig = pd.Timestamp(r.signal_date)
+        nxt = dates[dates > sig]
+        if len(nxt) == 0 or nxt[0] > latest:
+            keep.append(r.to_dict())
+            continue
+        ex = nxt[0]
+        px = df[(df.Date == ex) & (df.Ticker == r.ticker)].Open
+        px = float(px.iloc[0]) if len(px) else None
+        ok, why = pe.eligible_fill(sig, r.created_at, r.eligible_execution_date, ex, effective, px)
         if not ok:
-            d=r.to_dict(); d['status']='EXPIRED_'+why; d['execution_status']=d['status']; d['reason']=why; keep.append(d); continue
-        side=str(r.side).upper(); shares=float(r.get('shares',0) or 0); amount=shares*px; cost=amount*.001
-        if side=='SELL':
-            m=pos[(pos.ticker==r.ticker)&(pos.status.astype(str).str.upper()=='OPEN')]
-            if len(m)==0 or shares<=0: d=r.to_dict(); d['status']='REJECTED_NO_POSITION'; keep.append(d); continue
-            idx=m.index[0]; remaining=float(m.loc[idx,'shares'])-shares
-            if remaining < -1e-9: d=r.to_dict(); d['status']='REJECTED_OVERSIZE'; keep.append(d); continue
-            basis=float(m.loc[idx,'cost_basis'])*(shares/float(m.loc[idx,'shares'])); proceeds=amount-cost; cash+=proceeds; realized+=proceeds-basis
-            if remaining<=1e-9: pos=pos.drop(idx)
-            else: pos.loc[idx,['shares','cost_basis','last_price','market_value','unrealized_pnl','weight_pct']]=[remaining,float(m.loc[idx,'cost_basis'])-basis,px,remaining*px,0.0,0.0]
-            d=r.to_dict(); d.update({'status':'FILLED','execution_status':'FILLED','actual_execution_date':str(ex.date()),'execution_price':px}); keep.append(d)
-            tr=txn.to_dict('records') if len(txn) else []; tr.append({'txn_id':f'{STRATEGY_ID}|{sig.date()}|{r.ticker}|SELL|{ex.date()}','strategy_id':STRATEGY_ID,'signal_date':str(sig.date()),'execution_date':str(ex.date()),'ticker':r.ticker,'action':'SELL','shares':shares,'price':px,'amount':amount,'cost':cost,'cash_after':cash,'status':'FILLED','reason':'trailing stop'}); txn=pd.DataFrame(tr); fills+=1
-        elif side=='BUY':
-            if cooldown_blocked(r.ticker,ex,txn):
-                d=r.to_dict(); d.update({'status':'REJECTED_COOLDOWN_20D','execution_status':'REJECTED_COOLDOWN_20D','reason':'20-session post-stop cooldown'}); keep.append(d); continue
-            if (pos.ticker==r.ticker).any(): d=r.to_dict(); d['status']='REJECTED_DUPLICATE_POSITION'; keep.append(d); continue
-            sh=min(shares, cash/(px*1.001)) if shares>0 else min((float(meta['equity'])*float(r.target_weight))/px, cash/(px*1.001))
-            if sh<=0: keep.append(r.to_dict()); continue
-            amount=sh*px; cost=amount*.001; cash-=amount+cost
-            pos=pd.concat([pos,pd.DataFrame([{'portfolio_id':PORTFOLIO_ID,'strategy_id':STRATEGY_ID,'ticker':r.ticker,'shares':sh,'entry_price':px,'entry_date':str(ex.date()),'cost_basis':amount+cost,'stop_price':0.0,'last_price':px,'market_value':sh*px,'unrealized_pnl':0.0,'weight_pct':0.0,'status':'OPEN','signal_date':str(sig.date())}])],ignore_index=True)
-            d=r.to_dict(); d.update({'status':'FILLED','execution_status':'FILLED','actual_execution_date':str(ex.date()),'execution_price':px}); keep.append(d)
-            tr=txn.to_dict('records') if len(txn) else []; tr.append({'txn_id':f'{STRATEGY_ID}|{sig.date()}|{r.ticker}|BUY|{ex.date()}','strategy_id':STRATEGY_ID,'signal_date':str(sig.date()),'execution_date':str(ex.date()),'ticker':r.ticker,'action':'BUY','shares':sh,'price':px,'amount':amount,'cost':cost,'cash_after':cash,'status':'FILLED','reason':'next-session open'}); txn=pd.DataFrame(tr); fills+=1
-    if len(pos): pos.to_csv(POS,index=False)
-    elif POS.exists(): pd.DataFrame(columns=pos.columns).to_csv(POS,index=False)
-    if len(txn): txn.to_csv(TXN,index=False)
-    write_csv(PENDING,keep,['order_id','strategy_id','signal_date','created_at','eligible_execution_date','actual_execution_date','ticker','side','shares','target_weight','reference_price','execution_price','execution_status','status','reason'])
-    meta['cash']=round(cash,2); meta['realized_pnl']=round(realized,2); meta['equity']=round(cash+sum(float(x.shares)*float(x.last_price) for _,x in pos.iterrows()),2); META.write_text(json.dumps(meta,indent=2),encoding='utf-8'); dash(paths=paths); print(json.dumps({'fills':fills,'remaining':len(keep),'cash':cash},indent=2)); return 0
+            d = r.to_dict()
+            d["status"] = "EXPIRED_" + why
+            d["execution_status"] = d["status"]
+            d["reason"] = why
+            keep.append(d)
+            continue
+        side = str(r.side).upper()
+        ord_strat = str(r.get("strategy_id") or active)
+        raw_sh = r.get("shares", 0)
+        shares = 0.0 if (raw_sh is None or pd.isna(raw_sh) or str(raw_sh).strip() == "") else float(raw_sh)
+        amount = shares * px
+        cost = amount * 0.001
+        if side == "SELL":
+            m = pos[(pos.ticker == r.ticker) & (pos.status.astype(str).str.upper() == "OPEN")]
+            if len(m) == 0 or shares <= 0:
+                d = r.to_dict()
+                d["status"] = "REJECTED_NO_POSITION"
+                keep.append(d)
+                continue
+            idx = m.index[0]
+            remaining = float(m.loc[idx, "shares"]) - shares
+            if remaining < -1e-9:
+                d = r.to_dict()
+                d["status"] = "REJECTED_OVERSIZE"
+                keep.append(d)
+                continue
+            basis = float(m.loc[idx, "cost_basis"]) * (shares / float(m.loc[idx, "shares"]))
+            proceeds = amount - cost
+            cash += proceeds
+            realized += proceeds - basis
+            if remaining <= 1e-9:
+                pos = pos.drop(idx)
+            else:
+                pos.loc[idx, ["shares", "cost_basis", "last_price", "market_value", "unrealized_pnl", "weight_pct"]] = [remaining, float(m.loc[idx, "cost_basis"]) - basis, px, remaining * px, 0.0, 0.0]
+            d = r.to_dict()
+            d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px})
+            keep.append(d)
+            tr = txn.to_dict("records") if len(txn) else []
+            tr.append({"txn_id": f"{ord_strat}|{sig.date()}|{r.ticker}|SELL|{ex.date()}", "strategy_id": ord_strat, "signal_date": str(sig.date()), "execution_date": str(ex.date()), "ticker": r.ticker, "action": "SELL", "shares": shares, "price": px, "amount": amount, "cost": cost, "cash_after": cash, "status": "FILLED", "reason": str(r.get("reason") or "trailing stop")})
+            txn = pd.DataFrame(tr)
+            fills += 1
+        elif side == "BUY":
+            if cooldown_blocked(r.ticker, ex, txn):
+                d = r.to_dict()
+                d.update({"status": "REJECTED_COOLDOWN_20D", "execution_status": "REJECTED_COOLDOWN_20D", "reason": "20-session post-stop cooldown"})
+                keep.append(d)
+                continue
+            if len(pos) and (pos.ticker == r.ticker).any():
+                d = r.to_dict()
+                d["status"] = "REJECTED_DUPLICATE_POSITION"
+                keep.append(d)
+                continue
+            sh = min(shares, cash / (px * 1.001)) if shares > 0 else min((float(meta["equity"]) * float(r.target_weight)) / px, cash / (px * 1.001))
+            if sh <= 0:
+                keep.append(r.to_dict())
+                continue
+            amount = sh * px
+            cost = amount * 0.001
+            cash -= amount + cost
+            pos = pd.concat([pos, pd.DataFrame([{"portfolio_id": PORTFOLIO_ID, "strategy_id": ord_strat, "ticker": r.ticker, "shares": sh, "entry_price": px, "entry_date": str(ex.date()), "cost_basis": amount + cost, "stop_price": 0.0, "last_price": px, "market_value": sh * px, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": str(sig.date())}])], ignore_index=True)
+            d = r.to_dict()
+            d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px})
+            keep.append(d)
+            tr = txn.to_dict("records") if len(txn) else []
+            tr.append({"txn_id": f"{ord_strat}|{sig.date()}|{r.ticker}|BUY|{ex.date()}", "strategy_id": ord_strat, "signal_date": str(sig.date()), "execution_date": str(ex.date()), "ticker": r.ticker, "action": "BUY", "shares": sh, "price": px, "amount": amount, "cost": cost, "cash_after": cash, "status": "FILLED", "reason": "next-session open"})
+            txn = pd.DataFrame(tr)
+            fills += 1
+    if len(pos):
+        pos.to_csv(POS, index=False)
+    elif POS.exists():
+        pd.DataFrame(columns=pos.columns).to_csv(POS, index=False)
+    if len(txn):
+        txn.to_csv(TXN, index=False)
+    write_csv(PENDING, keep, PENDING_COLUMNS)
+    meta["cash"] = round(cash, 2)
+    meta["realized_pnl"] = round(realized, 2)
+    meta["equity"] = round(cash + sum(float(x.shares) * float(x.last_price) for _, x in pos.iterrows()), 2)
+    META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    dash(paths=paths)
+    print(json.dumps({"fills": fills, "remaining": len(keep), "cash": cash}, indent=2))
+    return 0
 
-def dash(meta=None,pos=None,hist=None,paths=None):
-    p=resolve_paths(paths); META,POS,TXN,PENDING,HIST,DASH,REG=p.meta,p.pos,p.txn,p.pending,p.hist,p.dash,p.reg
-    meta=meta or init_account(paths); pos=pd.read_csv(POS) if POS.exists() else pd.DataFrame(); hist=pd.read_csv(HIST) if HIST.exists() else pd.DataFrame(); pend=pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
-    out={"schema":1,"generated_at":now(),"strategy":{"id":STRATEGY_ID,"name":STRATEGY_ID,"status":meta.get("status"),"effective_date":meta.get("effective_date"),"version":VERSION,"source_poc":"POC08.4","backtest_return":1.0214,"backtest_cagr":0.1516,"backtest_sharpe":1.071,"backtest_max_drawdown":-0.1638,"max_drawdown_target":0.25,"model_id":"deepseek-flash","auto_fallback":False,"last_signal_at":meta.get("last_signal_at"),"benchmark_status":meta.get("benchmark_status"),"pit_status":meta.get("pit_status")},"regime":meta.get("regime","UNKNOWN"),"stock_weight_pct":meta.get("stock_weight_pct",0),"etf_weight_pct":meta.get("etf_weight_pct",0),"cash_weight_pct":meta.get("cash_weight_pct",0),"portfolio":{"portfolio_id":PORTFOLIO_ID,"cash":meta.get("cash"),"equity":meta.get("equity"),"positions_count":int((pos.status.astype(str).str.upper()=="OPEN").sum()) if len(pos) else 0,"realized_pnl":meta.get("realized_pnl"),"return_pct":(float(meta.get("equity",50000))/50000-1)*100,"last_trade_date":hist.iloc[-1].date if len(hist) else None,"last_update":meta.get("last_portfolio_update"),"positions":pos.to_dict("records") if len(pos) else [],"pending_orders":pend.to_dict("records") if len(pend) else []},"runtime":{"generated_at":now(),"last_signal_at":meta.get("last_signal_at"),"last_portfolio_update":meta.get("last_portfolio_update"),"stale":False}}
+
+def dash(meta=None, pos=None, hist=None, paths=None):
+    p = resolve_paths(paths)
+    META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
+    meta = meta or init_account(paths)
+    active, reg = _active_strategy(paths)
+    pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
+    hist = pd.read_csv(HIST) if HIST.exists() else pd.DataFrame()
+    pend = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+
+    arch_entry = next((s for s in reg.get("strategy_archive", []) if s.get("id") == active), {})
+    bt_ret = arch_entry.get("return_20bps", reg.get("backtest_return_20bps", 18.89))
+    bt_sharpe = arch_entry.get("sharpe_20bps", reg.get("backtest_sharpe_20bps", 1.267))
+    bt_mdd = arch_entry.get("mdd_20bps", reg.get("backtest_mdd_20bps", -0.1459))
+    bt_cagr = arch_entry.get("cagr_20y", reg.get("backtest_cagr", 0.1614))
+
+    out = {
+        "schema": 1,
+        "generated_at": now(),
+        "strategy": {
+            "id": active,
+            "name": active,
+            "status": meta.get("status"),
+            "effective_date": meta.get("effective_date"),
+            "version": VERSION,
+            "source_poc": meta.get("source_poc", reg.get("source_poc", "R48_G1_SECREL_6%")),
+            "backtest_return": bt_ret,
+            "backtest_cagr": bt_cagr,
+            "backtest_sharpe": bt_sharpe,
+            "backtest_max_drawdown": bt_mdd,
+            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 0.897)),
+            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1124)),
+            "dsr_212": arch_entry.get("dsr_212", reg.get("dsr_212", 0.903)),
+            "max_drawdown_target": 0.25,
+            "model_id": "deepseek-flash",
+            "auto_fallback": False,
+            "last_signal_at": meta.get("last_signal_at"),
+            "benchmark_status": meta.get("benchmark_status"),
+            "pit_status": meta.get("pit_status"),
+        },
+        "regime": meta.get("regime", "UNKNOWN"),
+        "stock_weight_pct": meta.get("stock_weight_pct", 0),
+        "etf_weight_pct": meta.get("etf_weight_pct", 0),
+        "cash_weight_pct": meta.get("cash_weight_pct", 0),
+        "portfolio": {
+            "portfolio_id": PORTFOLIO_ID,
+            "cash": meta.get("cash"),
+            "equity": meta.get("equity"),
+            "positions_count": int((pos.status.astype(str).str.upper() == "OPEN").sum()) if len(pos) else 0,
+            "realized_pnl": meta.get("realized_pnl"),
+            "return_pct": (float(meta.get("equity", 50000)) / 50000 - 1) * 100,
+            "last_trade_date": hist.iloc[-1].date if len(hist) else None,
+            "last_update": meta.get("last_portfolio_update"),
+            "positions": pos.to_dict("records") if len(pos) else [],
+            "pending_orders": pend.to_dict("records") if len(pend) else [],
+        },
+        "runtime": {
+            "generated_at": now(),
+            "last_signal_at": meta.get("last_signal_at"),
+            "last_portfolio_update": meta.get("last_portfolio_update"),
+            "stale": False,
+        },
+    }
+
     def _clean(v):
-        if isinstance(v,dict): return {k:_clean(x) for k,x in v.items()}
-        if isinstance(v,list): return [_clean(x) for x in v]
+        if isinstance(v, dict):
+            return {k: _clean(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [_clean(x) for x in v]
         try:
-            if isinstance(v,float) and not math.isfinite(v): return None
-        except Exception: pass
+            if isinstance(v, float) and not math.isfinite(v):
+                return None
+        except Exception:
+            pass
         return v
-    DASH.parent.mkdir(parents=True,exist_ok=True); DASH.write_text(json.dumps(_clean(out),indent=2,ensure_ascii=False,allow_nan=False),encoding='utf-8')
+
+    DASH.parent.mkdir(parents=True, exist_ok=True)
+    DASH.write_text(json.dumps(_clean(out), indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--mode",choices=["init","scan","execute","mark","dashboard"],default="dashboard"); a=ap.parse_args()
-    if a.mode=="init": print(json.dumps(init_account(),indent=2))
-    elif a.mode=="scan": return scan()
-    elif a.mode=="execute": return execute()
-    elif a.mode=="mark": return mark()
-    else: dash(); print("dashboard written")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["init", "scan", "execute", "mark", "dashboard"], default="dashboard")
+    a = ap.parse_args()
+    if a.mode == "init":
+        print(json.dumps(init_account(), indent=2))
+    elif a.mode == "scan":
+        return scan()
+    elif a.mode == "execute":
+        return execute()
+    elif a.mode == "mark":
+        return mark()
+    else:
+        dash()
+        print("dashboard written")
 
-if __name__=="__main__": raise SystemExit(main())
+
+if __name__ == "__main__":
+    raise SystemExit(main())
