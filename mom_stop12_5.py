@@ -1197,6 +1197,7 @@ def dash(meta=None, pos=None, hist=None, paths=None):
     pos = pd.read_csv(POS) if POS.exists() else pd.DataFrame()
     hist = pd.read_csv(HIST) if HIST.exists() else pd.DataFrame()
     pend = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
+    txn_df = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
 
     arch_entry = next((s for s in reg.get("strategy_archive", []) if s.get("id") == active), {})
     bt_ret = arch_entry.get("return_20bps", reg.get("backtest_return_20bps", 18.89))
@@ -1247,6 +1248,7 @@ def dash(meta=None, pos=None, hist=None, paths=None):
             "last_update": meta.get("last_portfolio_update"),
             "positions": pos.to_dict("records") if len(pos) else [],
             "pending_orders": pend.to_dict("records") if len(pend) else [],
+            "transactions": txn_df.tail(50).to_dict("records") if len(txn_df) else [],
         },
         "runtime": {
             "generated_at": now(),
