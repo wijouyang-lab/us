@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""15-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH/LEV14(Margin Research) vs X14 vs X12 vs X11 vs X7_TRIN_ME.
+"""16-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH/LEV14 + X16_SHIELD (R80) vs X14 vs X12 vs X11 vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -29,6 +29,7 @@ RACE_STRATEGIES = [
     ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
+    ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
     ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
@@ -70,7 +71,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag["margin_scale"] = round(scale, 3)
         diag["gross_leverage"] = round(sum(scaled_tgt.values()), 3)
         return scaled_tgt, diag
-    if mode in x15.X15_MODES:
+    if mode in x15.X15_MODES or mode in x15.SHADOW_ONLY_MODES:
         return x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
             current_held=held, mode=mode, portfolio_vol_20d=pv20,
@@ -132,7 +133,9 @@ def _simulate_shadow_ytd(
     trades = 0
     bear_streak = 0
     is_x15_margin = mode == "X15_LEV14"
-    is_x15 = mode in x15.X15_MODES or is_x15_margin
+    is_x16_shield = mode in x15.SHADOW_ONLY_MODES
+    is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shield
+    stop_cooldown: Dict[str, int] = {}
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
@@ -203,7 +206,9 @@ def _simulate_shadow_ytd(
             # Daily vol-adaptive stop & 3-day confirmed bear-purge check on open stock positions
             new_w = dict(weights)
             changed = False
-            purge_now = mode.startswith(("X11", "X12", "X14", "X15")) and (not is_bull_t) and (bear_streak >= 3)
+            purge_now = mode.startswith(("X11", "X12", "X14", "X15", "X16")) and (not is_bull_t) and (bear_streak >= 3)
+            stopped_now: List[str] = []
+            freed_total = 0.0
             for tk in list(weights.keys()):
                 if tk in etf_set or tk not in close_stk.columns:
                     continue
@@ -223,10 +228,26 @@ def _simulate_shadow_ytd(
                 line = float(s.tail(20).max()) * stop_ratio
                 if float(s.iloc[-1]) < line or purge_now:
                     freed = new_w.pop(tk)
+                    stopped_now.append(tk)
+                    stop_cooldown[tk] = t + 20
+                    freed_total += freed
                     rem_tot = sum(new_w.values())
                     if rem_tot < x15.MAX_TOTAL:
                         new_w[x11.SAFE] = new_w.get(x11.SAFE, 0.0) + min(freed, x15.MAX_TOTAL - rem_tot)
                     changed = True
+            # R80 M2: in a confirmed bull, immediately redeploy stop-out capital into top fresh COMP_PEAD leader(s)
+            if is_x16_shield and changed and is_bull_t and (not purge_now) and freed_total >= 0.01:
+                excl = {k for k in new_w if k not in etf_set} | set(stopped_now) | {k for k, u in stop_cooldown.items() if u > t}
+                repl = x15.pick_fresh_leaders(
+                    close_stk.iloc[: t + 1], vol_stk.iloc[: t + 1], etf_close.iloc[: t + 1], sector_map, excl, freed_total,
+                )
+                shy_now = new_w.get(x11.SAFE, 0.0) - min(freed_total, new_w.get(x11.SAFE, 0.0))
+                if shy_now > 1e-6:
+                    new_w[x11.SAFE] = shy_now
+                else:
+                    new_w.pop(x11.SAFE, None)
+                for rtk, rw in repl.items():
+                    new_w[rtk] = new_w.get(rtk, 0.0) + rw
             if changed:
                 pending_tgt = new_w
 

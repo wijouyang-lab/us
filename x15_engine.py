@@ -113,6 +113,13 @@ MODE_CFG: Dict[str, Dict[str, object]] = {
     },
 }
 
+# Shadow-only research challenger (R80 C1_R5_PLUS_M2): NOT in X15_MODES, so the live engine can never run it.
+MODE_CFG["X16_SHIELD"] = {**MODE_CFG["X15_APEX"], "breadth_shield": True}
+SHADOW_ONLY_MODES = ("X16_SHIELD",)
+BREADTH_SHIELD_MIN = 0.32      # % of S&P 500 stocks above SMA50 below which breadth top-divergence fires
+BREADTH_SHIELD_BAND = (0.55, 0.72)
+BREADTH_SHIELD_BASE_CTA = 0.65
+
 VOL_CAP_NORM = 0.13
 VOL_CAP_HIKE = 0.12
 
@@ -124,6 +131,53 @@ def vol_adaptive_stop_ratio(vol60_ann: float, is_bull: bool) -> float:
 
 def deadband_for_mode(mode: str) -> float:
     return float(MODE_CFG.get(mode, MODE_CFG["X15_APEX"])["deadband"])
+
+
+def breadth_shield_state(close_stk: pd.DataFrame, etf_close: pd.DataFrame) -> Tuple[bool, float, bool]:
+    """R80 leading bull->bear top-divergence: (fires, breadth50, credit_above_sma100), causal at last bar."""
+    breadth50 = 0.5
+    if len(close_stk) >= 50:
+        last = close_stk.iloc[-1]
+        sma50 = close_stk.tail(50).mean()
+        valid = last.notna() & sma50.notna()
+        if int(valid.sum()) >= 50:
+            breadth50 = float((last[valid] > sma50[valid]).mean())
+    cred_ok = True
+    if {"LQD", "IEF"}.issubset(etf_close.columns):
+        cred = (etf_close["LQD"] / etf_close["IEF"]).replace([np.inf, -np.inf], np.nan).dropna()
+        if len(cred) >= 60:
+            cred_ok = bool(cred.iloc[-1] > cred.tail(100).mean())
+    return bool(breadth50 < BREADTH_SHIELD_MIN and not cred_ok), round(breadth50, 4), cred_ok
+
+
+def pick_fresh_leaders(
+    close_stk: pd.DataFrame,
+    vol_stk: Optional[pd.DataFrame],
+    etf_close: pd.DataFrame,
+    sector_map: Dict[str, str],
+    exclude: Iterable[str],
+    freed_w: float,
+) -> Dict[str, float]:
+    """R80 M2: redeploy bull-market stop-out capital into the top fresh COMP_PEAD leader(s) (<=9% each)."""
+    f = x14.X14Features(close_stk, vol_stk, etf_close, sector_map)
+    sc = f.comp_pead
+    v = f.base.vol60
+    excl = {str(x) for x in exclude}
+    with np.errstate(invalid="ignore"):
+        ok = f.base.base_ok & f.no_dist_veto & np.isfinite(sc) & np.isfinite(v) & (v > 0.08)
+    cands = sorted(
+        [(f.stk_cols[j], float(sc[j])) for j in np.where(ok)[0] if f.stk_cols[j] not in excl],
+        key=lambda x: -x[1],
+    )
+    if not cands or freed_w <= 0:
+        return {SAFE: max(freed_w, 0.0)}
+    n_pick = 2 if (freed_w > 0.10 and len(cands) >= 2) else 1
+    each = min(0.09, freed_w / n_pick)
+    out = {tk: each for tk, _ in cands[:n_pick]}
+    rem = freed_w - each * n_pick
+    if rem > 1e-4:
+        out[SAFE] = rem
+    return out
 
 
 def _cov_semicov(R: np.ndarray, downside_wt: float = 0.85, ewma_halflife: int = 0) -> np.ndarray:
@@ -469,9 +523,17 @@ def compute_x15_targets(
 
         credit_stress = bool(f.spy_below_sma50 and np.isfinite(f.cred_r63) and f.cred_r63 < -0.015)
         cta_w = float(cfg["cta_w"])
+        if bool(cfg.get("breadth_shield", False)):
+            shield_fire, breadth50_val, _ = breadth_shield_state(close_stk, etf_close)
+            shield_active = bool(credit_stress or shield_fire)
         if bool(cfg["joint_mv"]):
             band = cfg["cta_band"]
-            if credit_stress:
+            if bool(cfg.get("breadth_shield", False)) and shield_active:
+                blended = joint_multihorizon_tangency(
+                    f, d_eq_capped, d_cta, scales=cfg["joint_scales"],
+                    base_cta_w=BREADTH_SHIELD_BASE_CTA, cta_band=BREADTH_SHIELD_BAND,
+                )
+            elif credit_stress:
                 eff_band = (min(0.80, float(band[0]) + 0.25), min(0.85, float(band[1]) + 0.15))
                 blended = joint_multihorizon_tangency(
                     f, d_eq_capped, d_cta, scales=cfg["joint_scales"],
@@ -501,4 +563,7 @@ def compute_x15_targets(
         "deadband": float(cfg["deadband"]),
         "total_weight": round(sum(tgt.values()), 6),
     }
+    if bool(cfg.get("breadth_shield", False)) and is_bull:
+        diag["breadth50"] = breadth50_val
+        diag["breadth_shield_active"] = bool(shield_active)
     return tgt, diag

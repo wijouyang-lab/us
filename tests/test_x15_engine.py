@@ -508,5 +508,42 @@ def test_x15_lev14_margin_research_benchmark_isolated_from_live_production():
     assert "RESEARCH_MARGIN" in lab_html
 
 
+def test_x16_shield_shadow_challenger_isolated_and_breadth_logic_verified():
+    """Verify X16_SHIELD (R80 Breadth Shield + Bull Mid-Month Leader Replacement) is shadow-only and causal."""
+    import shadow_race as sr
+
+    # Hard production isolation: live engine must never execute X16_SHIELD automatically
+    assert "X16_SHIELD" not in m.X15_STRATEGY_IDS
+    assert "X16_SHIELD" not in x15.X15_MODES
+    assert "X16_SHIELD" in x15.SHADOW_ONLY_MODES
+
+    reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
+    assert reg["active_strategy_id"] == "X15_APEX"
+    ids = {s["id"]: s for s in reg["strategy_archive"]}
+    assert "X16_SHIELD" in ids
+    assert ids["X16_SHIELD"]["status"] == "SHADOW_CHALLENGER"
+    assert abs(ids["X16_SHIELD"]["sharpe_20bps"] - 1.255) < 1e-6
+
+    race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
+    assert "X16_SHIELD" in race_ids
+    assert race_ids[0] == "X15_APEX"
+
+    # Synthetic breadth_shield_state check: breadth50 < 32% AND LQD/IEF < SMA100 -> fires=True
+    dates = pd.bdate_range("2025-01-02", periods=110)
+    stk_down = pd.DataFrame({f"S{i}": np.linspace(100.0, 80.0, 110) for i in range(60)}, index=dates)
+    etf_weak = pd.DataFrame({"LQD": np.linspace(110.0, 95.0, 110), "IEF": np.full(110, 100.0)}, index=dates)
+    fires, b50, cred_ok = x15.breadth_shield_state(stk_down, etf_weak)
+    assert fires is True and b50 < 0.32 and cred_ok is False
+
+    # Healthy credit -> does NOT fire even if breadth dips
+    etf_strong = pd.DataFrame({"LQD": np.linspace(100.0, 115.0, 110), "IEF": np.full(110, 100.0)}, index=dates)
+    fires2, _, cred_ok2 = x15.breadth_shield_state(stk_down, etf_strong)
+    assert fires2 is False and cred_ok2 is True
+
+    lab_html = (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+    assert "X16_SHIELD" in lab_html
+
+
+
 
 
