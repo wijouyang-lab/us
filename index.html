@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="dashboard/dividend_quality.css">
 
-<link rel="stylesheet" href="dashboard/ui_polish.css?v=p6">
+<link rel="stylesheet" href="dashboard/ui_polish.css?v=p7">
 
 <style>html,body{max-width:100%;overflow-x:hidden}</style></head>
 
@@ -230,43 +230,71 @@
 
   <section class="card sec" id="momStrategySec">
 
-    <div class="sec-h"><h2>Active Strategy: <span id="momStrategyName">X15_APEX</span></h2><span class="sec-sub" id="momStrategyStatus">—</span></div>
+    <div class="sec-h" style="margin-bottom:4px">
+      <div>
+        <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Active Strategy: <span id="momStrategyName">X15_APEX</span> <span class="mom-pill bull" style="font-size:11px">● LIVE PAPER</span></h2>
+        <div id="momStrategyDesc" style="font-size:12px;color:#64748b;margin-top:3px">Barra-SemiCov + CTA-MinVar + Multi-Horizon Tangency · US-50000-001（1.0x 零杠杆）</div>
+      </div>
+      <span class="sec-sub" id="momStrategyStatus">—</span>
+    </div>
 
     <div id="momStaleWarn" style="display:none;color:#b00020;font-weight:600;margin:8px 0">STALE_DATA: strategy runtime is older than 48 hours.</div>
 
-    <div class="matrix">
-
-      <div><b>Effective</b> <span id="momStrategyEffective">—</span></div>
-
-      <div><b>Backtest return</b> <span id="momStrategyReturn">—</span></div>
-
-      <div><b>Backtest MDD</b> <span id="momStrategyMaxDD">—</span></div>
-
-      <div><b>Risk target</b> <span id="momStrategyTarget">—</span></div>
-
-      <div><b>Last signal</b> <span id="momLastSignal">—</span></div>
-
-      <div><b>Pending orders</b> <span id="momPending">—</span></div>
-
-      <div><b>Equity</b> <span id="momEquity">—</span></div>
-
-      <div><b>Cash</b> <span id="momCash">—</span></div>
-
-      <div><b>Positions</b> <span id="momPositions">—</span></div>
-
-      <div><b>Realized PnL</b> <span id="momRealized">—</span></div>
-
-      <div><b>Return</b> <span id="momReturn">—</span></div>
-
-      <div><b>Last update</b> <span id="momLastUpdate">—</span></div>
-
+    <div class="mom-kpis">
+      <div class="mom-kpi">
+        <div class="mk-lbl">模拟账户净值 · Equity</div>
+        <div class="mk-val" id="momEquity">—</div>
+        <div class="mk-sub">收益率 <b id="momReturn">—</b> · 已实现 <b id="momRealized">—</b></div>
+      </div>
+      <div class="mom-kpi k-green">
+        <div class="mk-lbl">可用现金 · Cash &amp; Orders</div>
+        <div class="mk-val" id="momCash">—</div>
+        <div class="mk-sub">当前持仓 <b id="momPositions">—</b> 只 · 待成交挂单 <b id="momPending">—</b> 笔</div>
+      </div>
+      <div class="mom-kpi k-indigo">
+        <div class="mk-lbl">20 年严苛夏普 · Backtest</div>
+        <div class="mk-val" id="momBacktestSharpe">1.270</div>
+        <div class="mk-sub">20Y 收益 <b id="momStrategyReturn">—</b> · Clean PIT <b id="momPitSharpe">1.067</b></div>
+      </div>
+      <div class="mom-kpi k-amber">
+        <div class="mk-lbl">20 年最大回撤 · Risk Guard</div>
+        <div class="mk-val" id="momStrategyMaxDD">—</div>
+        <div class="mk-sub">风控上限 <b id="momStrategyTarget">—</b> · 1.0x 零杠杆</div>
+      </div>
     </div>
 
-    <div id="momOrdersWrap" style="margin-top:14px"></div>
+    <div class="mom-viz-grid">
+      <div class="mom-box" id="momAllocBox">
+        <div class="mom-box-h"><strong>当前目标资产配置</strong><span id="momRegimePill" class="mom-pill bear">—</span></div>
+        <div class="mom-alloc-bar">
+          <div class="mom-alloc-seg" id="momBarStk" style="width:0%;background:#2563eb" title="Stocks"></div>
+          <div class="mom-alloc-seg" id="momBarEtf" style="width:98%;background:#0ea5e9" title="Macro/Haven ETFs"></div>
+          <div class="mom-alloc-seg" id="momBarCash" style="width:2%;background:#10b981" title="Cash Buffer"></div>
+        </div>
+        <div class="mom-alloc-legend" id="momAllocLegend">
+          <span><i class="mom-dot" style="background:#2563eb"></i>个股 0%</span>
+          <span><i class="mom-dot" style="background:#0ea5e9"></i>宏观/避险 ETF 98%</span>
+          <span><i class="mom-dot" style="background:#10b981"></i>现金缓冲 2%</span>
+        </div>
+      </div>
+      <div class="mom-box" id="momSparkBox">
+        <div class="mom-box-h"><strong>模拟账户净值走势（US-50000-001）</strong><span id="momSparkMeta" style="font-size:12px;color:#64748b">起始本金 $50,000</span></div>
+        <div id="momSparkChart" style="height:68px;width:100%"></div>
+      </div>
+    </div>
+
+    <div id="momOrdersWrap" style="margin-top:8px"></div>
 
     <div id="momPositionsWrap" style="margin-top:12px"></div>
 
     <div id="momTxnsWrap" style="margin-top:12px"></div>
+
+    <div class="mom-meta-strip">
+      <span><b>生效日</b><span id="momStrategyEffective">—</span></span>
+      <span><b>最新信号</b><span id="momLastSignal">—</span></span>
+      <span><b>最近对账</b><span id="momLastUpdate">—</span></span>
+      <span><b>模型锁</b><span>deepseek-flash (无回退)</span></span>
+    </div>
 
   </section>
 
@@ -358,11 +386,13 @@
 
   <section class="card sec" id="strategyLabLink">
 
-    <div class="sec-h"><h2>🧪 Strategy Lab · 策略对比实验室</h2><span class="sec-sub">研究态 · 只读 · 不切换生产策略</span></div>
+    <div class="sec-h"><h2>🧪 Strategy Lab · 14 策略对比实验室</h2><span class="sec-sub">每日收盘自动追踪 · 含交互式收益曲线与 SPY 基准对比</span></div>
 
-    <p style="color:var(--text-2);margin:0 0 10px">统一比较趋势、动量、均值回归、价值、对冲与市场基准。只有可核验的历史收益序列才展示 Sharpe。</p>
+    <p style="color:var(--text-2);margin:0 0 8px">同台对比 X15 / X14 / X12 / X11 / X7 共 14 套策略的 20 年严苛回测与 2026 年内实时影子赛马，随时评估是否切换主策略。</p>
 
-    <a href="strategy_lab.html" style="display:inline-flex;align-items:center;padding:9px 12px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:650">打开 Strategy Lab →</a>
+    <div id="labLivePreview" class="lab-preview-bar"></div>
+
+    <a href="strategy_lab.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.18)">打开 Strategy Lab · 查看 14 策略收益曲线 →</a>
 
   </section>
 

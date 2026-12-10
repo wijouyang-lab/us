@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T14:52:12+00:00",
+  "generated_at": "2026-12-10T15:01:34+00:00",
   "strategy": {
     "id": "X15_APEX",
     "name": "X15_APEX",
@@ -1045,10 +1045,24 @@
         "reason": "X15_APEX BEAR_DEFENSIVE"
       }
     ],
-    "transactions": []
+    "transactions": [],
+    "history": [
+      {
+        "date": "2026-12-10",
+        "cash": 50000.0,
+        "stock_value": 0.0,
+        "equity": 50000.0,
+        "realized_pnl": 0.0,
+        "unrealized_pnl": 0.0,
+        "return_pct": 0.0,
+        "open_positions": 0,
+        "portfolio_id": "US-50000-001",
+        "strategy_id": "X15_APEX"
+      }
+    ]
   },
   "runtime": {
-    "generated_at": "2026-12-10T14:52:12+00:00",
+    "generated_at": "2026-12-10T15:01:34+00:00",
     "last_signal_at": "2026-12-10T14:09:03+00:00",
     "last_portfolio_update": "2026-12-09T22:24:55.959369+00:00",
     "stale": false

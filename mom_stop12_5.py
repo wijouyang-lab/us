@@ -1249,6 +1249,7 @@ def dash(meta=None, pos=None, hist=None, paths=None):
             "positions": pos.to_dict("records") if len(pos) else [],
             "pending_orders": pend.to_dict("records") if len(pend) else [],
             "transactions": txn_df.tail(50).to_dict("records") if len(txn_df) else [],
+            "history": hist.tail(120).to_dict("records") if len(hist) else [],
         },
         "runtime": {
             "generated_at": now(),

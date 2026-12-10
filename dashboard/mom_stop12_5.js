@@ -6,56 +6,131 @@ function money(v){return (v===null||v===undefined||!isFinite(v))?'-':'$'+Number(
 function pct(v){return (v===null||v===undefined||!isFinite(v))?'-':(Number(v)*100).toFixed(2)+'%';}
 function sideBadge(side){
   var s=String(side||'').toUpperCase();
-  var bg=s==='BUY'?'#e5f7ed':(s==='SELL'?'#fee2e2':'#eef2f6');
-  var fg=s==='BUY'?'#087443':(s==='SELL'?'#b91c1c':'#475569');
-  return '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:'+bg+';color:'+fg+'">'+esc(s||'-')+'</span>';
+  var bg=s==='BUY'?'#dcfce7':(s==='SELL'?'#fee2e2':'#eef2f6');
+  var fg=s==='BUY'?'#166534':(s==='SELL'?'#b91c1c':'#475569');
+  return '<span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:'+bg+';color:'+fg+'">'+esc(s||'-')+'</span>';
 }
 function tblShell(title,sub,headers,rowsHtml){
-  return '<div style="border:1px solid var(--border,#e4e7ee);border-radius:10px;overflow:hidden;background:var(--surface,#fff)">'
-    +'<div style="padding:9px 12px;border-bottom:1px solid var(--border,#eef1f6);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
-    +'<strong style="font-size:13px">'+esc(title)+'</strong>'
-    +'<span style="font-size:12px;color:var(--text-2,#64748b)">'+esc(sub)+'</span></div>'
-    +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">'
-    +'<thead><tr>'+headers.map(function(h){return '<th style="text-align:left;padding:7px 10px;border-bottom:1px solid var(--border,#eef1f6);color:var(--text-2,#64748b);font-weight:600;white-space:nowrap">'+esc(h)+'</th>';}).join('')+'</tr></thead>'
+  return '<div style="border:1px solid rgba(15,23,42,.08);border-radius:12px;overflow:hidden;background:#fff">'
+    +'<div style="padding:10px 14px;border-bottom:1px solid #eef1f6;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+    +'<strong style="font-size:13px;color:#0f172a">'+esc(title)+'</strong>'
+    +'<span style="font-size:12px;color:#64748b">'+esc(sub)+'</span></div>'
+    +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px">'
+    +'<thead><tr>'+headers.map(function(h){return '<th style="text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f6;color:#64748b;font-weight:650;white-space:nowrap">'+esc(h)+'</th>';}).join('')+'</tr></thead>'
     +'<tbody>'+rowsHtml+'</tbody></table></div></div>';
 }
+function renderSparkline(hist,eq){
+  var el=document.getElementById('momSparkChart');
+  var metaEl=document.getElementById('momSparkMeta');
+  if(!el) return;
+  var pts=(hist||[]).filter(function(r){return r&&r.date&&isFinite(Number(r.equity));}).map(function(r){return {d:String(r.date),v:Number(r.equity)};});
+  if(!pts.length) pts=[{d:'Start',v:50000},{d:'Now',v:eq||50000}];
+  if(pts.length===1) pts=[{d:'起始',v:50000},pts[0]];
+  var W=420,H=68,px=8,py=8,pw=W-px*2,ph=H-py*2;
+  var vals=pts.map(function(p){return p.v;});
+  var mn=Math.min.apply(null,vals.concat([50000])), mx=Math.max.apply(null,vals.concat([50000]));
+  var pad=Math.max((mx-mn)*0.25,250);
+  mn-=pad; mx+=pad;
+  var xOf=function(i){return px+(pts.length>1?(i/(pts.length-1))*pw:pw);};
+  var yOf=function(v){return py+ph-((v-mn)/(mx-mn))*ph;};
+  var path=pts.map(function(p,i){return (i===0?'M':'L')+xOf(i).toFixed(1)+','+yOf(p.v).toFixed(1);}).join(' ');
+  var area=path+' L'+xOf(pts.length-1).toFixed(1)+','+(H-py)+' L'+xOf(0).toFixed(1)+','+(H-py)+' Z';
+  var baseY=yOf(50000);
+  var up=pts[pts.length-1].v>=50000;
+  var stroke=up?'#2563eb':'#dc2626';
+  var fill=up?'rgba(37,99,235,0.12)':'rgba(220,38,38,0.10)';
+  var lx=xOf(pts.length-1), ly=yOf(pts[pts.length-1].v);
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:100%;display:block">'
+    +'<line x1="'+px+'" y1="'+baseY.toFixed(1)+'" x2="'+(W-px)+'" y2="'+baseY.toFixed(1)+'" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>'
+    +'<path d="'+area+'" fill="'+fill+'"/>'
+    +'<path d="'+path+'" fill="none" stroke="'+stroke+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="3.5" fill="'+stroke+'"/>'
+    +'</svg>';
+  if(metaEl){
+    var ret=((pts[pts.length-1].v/50000-1)*100);
+    metaEl.textContent=pts[0].d+' -> '+pts[pts.length-1].d+' ('+(ret>=0?'+':'')+ret.toFixed(2)+'%)';
+  }
+}
+
 fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return JSON.parse(t.replace(/\bNaN\b/g,'null'));}).then(function(d){
   var s=d.strategy||{},p=d.portfolio||{},rt=d.runtime||{};
   var eq=Number(p.equity||50000);
-  txt('momStrategyName',s.name||'X15_APEX'); txt('momStrategyStatus',s.status); txt('momStrategyEffective',s.effective_date);
-  txt('momStrategyReturn',pct(s.backtest_return)); txt('momStrategyMaxDD',pct(s.backtest_max_drawdown)); txt('momStrategyTarget',pct(s.max_drawdown_target));
-  txt('momLastSignal',s.last_signal_at); txt('momEquity',money(p.equity)); txt('momCash',money(p.cash)); txt('momPositions',p.positions_count); txt('momRealized',money(p.realized_pnl));
-  txt('momReturn',(p.return_pct===undefined||p.return_pct===null)?'-':Number(p.return_pct).toFixed(2)+'%'); txt('momLastTrade',p.last_trade_date); txt('momLastUpdate',p.last_update);
-  var age=rt.generated_at?(Date.now()-Date.parse(rt.generated_at))/3600000:999; txt('momRuntime',rt.generated_at); var warn=document.getElementById('momStaleWarn'); if(warn){warn.style.display=(age>48)?'block':'none';}
+  txt('momStrategyName',s.name||'X15_APEX');
+  txt('momStrategyEffective',s.effective_date);
+  txt('momStrategyReturn',pct(s.backtest_return));
+  txt('momStrategyMaxDD',pct(s.backtest_max_drawdown));
+  txt('momStrategyTarget',pct(s.max_drawdown_target));
+  if(s.backtest_sharpe!==undefined&&s.backtest_sharpe!==null) txt('momBacktestSharpe',Number(s.backtest_sharpe).toFixed(3));
+  if(s.clean_pit_sharpe!==undefined&&s.clean_pit_sharpe!==null) txt('momPitSharpe',Number(s.clean_pit_sharpe).toFixed(3));
+  txt('momLastSignal',(s.last_signal_at||'').replace('T',' ').replace('+00:00',' UTC'));
+  txt('momEquity',money(p.equity));
+  txt('momCash',money(p.cash));
+  txt('momPositions',p.positions_count);
+  txt('momRealized',money(p.realized_pnl));
+  var rpVal=(p.return_pct===undefined||p.return_pct===null)?null:Number(p.return_pct);
+  txt('momReturn',rpVal===null?'-':(rpVal>=0?'+':'')+rpVal.toFixed(2)+'%');
+  txt('momLastTrade',p.last_trade_date);
+  txt('momLastUpdate',(p.last_update||'').replace('T',' ').slice(0,19));
+  var age=rt.generated_at?(Date.now()-Date.parse(rt.generated_at))/3600000:999;
+  txt('momRuntime',rt.generated_at);
+  var warn=document.getElementById('momStaleWarn'); if(warn){warn.style.display=(age>48)?'block':'none';}
+
   var activePending=(p.pending_orders||[]).filter(function(o){return o.status==='PENDING_NEXT_OPEN';});
   txt('momPending',activePending.length);
-  var ex=document.getElementById('momStrategyStatus'); if(ex) ex.textContent=(s.status||'')+(d.regime?' · '+d.regime:'')+(d.stock_weight_pct!==undefined?' · Stocks '+d.stock_weight_pct+'% / ETF '+d.etf_weight_pct+'% / Cash '+d.cash_weight_pct+'%':'');
+
+  var stkP=Number(d.stock_weight_pct||0), etfP=Number(d.etf_weight_pct||0), cashP=Number(d.cash_weight_pct||0);
+  var reg=String(d.regime||'UNKNOWN');
+  var ex=document.getElementById('momStrategyStatus');
+  if(ex) ex.textContent=reg+' · 股 '+stkP+'% / ETF '+etfP+'% / 现 '+cashP+'%';
+
+  var regPill=document.getElementById('momRegimePill');
+  if(regPill){
+    var isBull=/BULL/i.test(reg), isHike=/HIKE/i.test(reg);
+    regPill.className='mom-pill '+(isBull?(isHike?'hike':'bull'):'bear');
+    regPill.textContent=isBull?(isHike?'🟠 加息牛市 · '+reg:'🟢 牛市进攻 · '+reg):'🛡️ 熊市避险防御 · '+reg;
+  }
+  var bStk=document.getElementById('momBarStk'), bEtf=document.getElementById('momBarEtf'), bCash=document.getElementById('momBarCash');
+  if(bStk) bStk.style.width=stkP+'%';
+  if(bEtf) bEtf.style.width=etfP+'%';
+  if(bCash) bCash.style.width=cashP+'%';
+  var leg=document.getElementById('momAllocLegend');
+  if(leg){
+    leg.innerHTML='<span><i class="mom-dot" style="background:#2563eb"></i>个股 '+stkP.toFixed(1)+'%</span>'
+      +'<span><i class="mom-dot" style="background:#0ea5e9"></i>宏观/避险 ETF '+etfP.toFixed(1)+'%</span>'
+      +'<span><i class="mom-dot" style="background:#10b981"></i>现金缓冲 '+cashP.toFixed(1)+'%</span>';
+  }
+  renderSparkline(p.history||[], eq);
 
   var ordEl=document.getElementById('momOrdersWrap');
   if(ordEl){
     if(activePending.length){
+      var nextDate=activePending[0].eligible_execution_date||'下个交易日';
+      var banner='<div class="mom-banner">⏱️ 待执行队列已就绪：将于 <strong>'+esc(nextDate)+' 美股开盘价</strong> 自动模拟成交（美东 16:30 / 北京次日 05:30 收盘对账入库）</div>';
       var ordRows=activePending.map(function(o){
-        var w=Number(o.target_weight||0), estAmt=isFinite(w)&&w>0?money(eq*w):'-';
+        var w=Number(o.target_weight||0), wp=w*100, estAmt=isFinite(w)&&w>0?money(eq*w):'-';
         var refPx=o.reference_price!==null&&o.reference_price!==undefined&&isFinite(o.reference_price)?('$'+Number(o.reference_price).toFixed(2)):'-';
+        var wCell=w>0
+          ?'<div class="mom-wbar"><strong>'+wp.toFixed(1)+'%</strong><div class="mom-wbar-t"><div class="mom-wbar-f" style="width:'+Math.min(100,wp).toFixed(1)+'%"></div></div></div>'
+          :'<strong>清仓</strong>';
         return '<tr>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+sideBadge(o.side)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);font-weight:700">'+esc(o.ticker)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+(w>0?(w*100).toFixed(1)+'%':'清仓')+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+estAmt+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+refPx+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+esc(o.signal_date||'-')+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);font-weight:600">'+esc(o.eligible_execution_date||'-')+' 开盘</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);color:var(--text-2,#64748b)">'+esc(o.reason||'-')+'</td>'
+          +'<td>'+sideBadge(o.side)+'</td>'
+          +'<td><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;font-weight:800;color:#0f172a">'+esc(o.ticker)+'</span></td>'
+          +'<td>'+wCell+'</td>'
+          +'<td style="font-weight:700;color:#0f172a">'+estAmt+'</td>'
+          +'<td>'+refPx+'</td>'
+          +'<td>'+esc(o.signal_date||'-')+'</td>'
+          +'<td style="font-weight:600;color:#1d4ed8">'+esc(o.eligible_execution_date||'-')+' 开盘</td>'
+          +'<td style="color:#64748b">'+esc(o.reason||'-')+'</td>'
           +'</tr>';
       }).join('');
-      ordEl.innerHTML=tblShell(
-        '待成交买卖挂单 ('+activePending.length+')',
-        '美股收盘后（美东 16:30 / 北京次日 05:30）按执行日官方开盘价自动模拟成交',
+      ordEl.innerHTML=banner+tblShell(
+        '待成交买卖挂单 ('+activePending.length+' 笔)',
+        '100% 因果 T+1 次日开盘执行 · 无未来函数',
         ['方向','代码','目标仓位','预计金额','参考价','信号日','执行日','策略依据'],
         ordRows
       );
     } else {
-      ordEl.innerHTML='<div style="font-size:12px;color:var(--text-2,#64748b);padding:6px 2px">当前无待成交挂单（月末收盘或触发止损/熊市清仓时自动生成）。</div>';
+      ordEl.innerHTML='<div style="font-size:12px;color:#64748b;padding:8px 12px;background:#f8fafc;border-radius:10px;border:1px solid rgba(15,23,42,.06)">当前无待成交挂单（月末收盘或触发移动止损 / 3日熊市清仓时自动生成）。</div>';
     }
   }
 
@@ -65,20 +140,20 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     if(openPos.length){
       var posRows=openPos.map(function(x){
         var upnl=Number(x.unrealized_pnl||0);
-        var ucol=upnl>=0?'#087443':'#b91c1c';
+        var ucol=upnl>=0?'#166534':'#b91c1c';
         return '<tr>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);font-weight:700">'+esc(x.ticker)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+Number(x.shares||0).toFixed(2)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+money(x.entry_price)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+money(x.last_price)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+money(x.market_value)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+Number(x.weight_pct||0).toFixed(1)+'%</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);color:'+ucol+';font-weight:600">'+(upnl>=0?'+':'')+money(upnl)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+(Number(x.stop_price||0)>0?money(x.stop_price):'ETF免止损')+'</td>'
+          +'<td><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;font-weight:800;color:#0f172a">'+esc(x.ticker)+'</span></td>'
+          +'<td>'+Number(x.shares||0).toFixed(2)+'</td>'
+          +'<td>'+money(x.entry_price)+'</td>'
+          +'<td>'+money(x.last_price)+'</td>'
+          +'<td style="font-weight:700">'+money(x.market_value)+'</td>'
+          +'<td>'+Number(x.weight_pct||0).toFixed(1)+'%</td>'
+          +'<td style="color:'+ucol+';font-weight:700">'+(upnl>=0?'+':'')+money(upnl)+'</td>'
+          +'<td>'+(Number(x.stop_price||0)>0?money(x.stop_price):'<span style="color:#64748b">ETF免止损</span>')+'</td>'
           +'</tr>';
       }).join('');
       posEl.innerHTML=tblShell(
-        '当前持仓明细 ('+openPos.length+')',
+        '当前持仓明细 ('+openPos.length+' 只)',
         'US-50000-001 · '+esc(s.name||'X15_APEX'),
         ['代码','股数','均价','现价','市值','占比','浮盈亏','移动止损线'],
         posRows
@@ -94,18 +169,18 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     if(txns.length){
       var txnRows=txns.map(function(x){
         return '<tr>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+esc(x.execution_date||'-')+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+sideBadge(x.action)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);font-weight:700">'+esc(x.ticker)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+Number(x.shares||0).toFixed(2)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+money(x.price)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9)">'+money(x.amount)+'</td>'
-          +'<td style="padding:7px 10px;border-bottom:1px solid var(--border,#f1f5f9);color:var(--text-2,#64748b)">'+esc(x.reason||'-')+'</td>'
+          +'<td>'+esc(x.execution_date||'-')+'</td>'
+          +'<td>'+sideBadge(x.action)+'</td>'
+          +'<td><strong>'+esc(x.ticker)+'</strong></td>'
+          +'<td>'+Number(x.shares||0).toFixed(2)+'</td>'
+          +'<td>'+money(x.price)+'</td>'
+          +'<td style="font-weight:600">'+money(x.amount)+'</td>'
+          +'<td style="color:#64748b">'+esc(x.reason||'-')+'</td>'
           +'</tr>';
       }).join('');
       txnEl.innerHTML=tblShell(
-        '最近买卖成交记录 ('+txns.length+')',
-        '仅展示 US-50000-001 实际已成交模拟单（下方旧 $50,000 板块为已停买存档）',
+        '最近买卖成交记录 ('+txns.length+' 笔)',
+        'US-50000-001 已成交模拟单',
         ['成交日','方向','代码','股数','成交价','金额','原因'],
         txnRows
       );
@@ -114,4 +189,25 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     }
   }
 }).catch(function(e){var w=document.getElementById('momStaleWarn'); if(w){w.textContent='STALE_DATA: mom_stop12_5.json unavailable'; w.style.display='block';} console.error('[MOM]',e);});
+
+// Live shadow race preview chips inside Strategy Lab card
+fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(r){
+  var el=document.getElementById('labLivePreview');
+  if(!el||!r||!r.strategies) return;
+  var byId={};
+  r.strategies.forEach(function(s){byId[s.id]=s;});
+  var picks=['X15_APEX','X15_GROWTH','X14_APEX'].filter(function(id){return byId[id];});
+  var spy=r.spy_benchmark||{};
+  var html=picks.map(function(id,idx){
+    var s=byId[id], y=Number(s.ytd_return_pct||0), sh=Number(s.ytd_sharpe||0), md=Number(s.ytd_mdd_pct||0);
+    return '<div class="lab-chip'+(idx===0?' win':'')+'">'+(idx===0?'🏆 ':'')+esc(id)
+      +'<strong>'+(y>=0?'+':'')+y.toFixed(2)+'%</strong>'
+      +' <span style="color:#64748b">· 夏普 '+sh.toFixed(2)+' · 回撤 '+md.toFixed(1)+'%</span></div>';
+  }).join('');
+  if(spy.ytd_return_pct!==undefined){
+    var sy=Number(spy.ytd_return_pct);
+    html+='<div class="lab-chip">标普 SPY<strong>'+(sy>=0?'+':'')+sy.toFixed(2)+'%</strong> <span style="color:#64748b">· 回撤 '+Number(spy.ytd_mdd_pct||0).toFixed(1)+'%</span></div>';
+  }
+  el.innerHTML=html;
+}).catch(function(){});
 })();
