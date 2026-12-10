@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Active paper strategy engine (US-50000-001), independent of Core_Dragon.
 
-Primary live strategy: X14_GROWTH (R63_GROWTH_GP_35) via x14_engine.py:
-- 65% COMP_PEAD (28% VCP + 24% Clenow R^2 + 28% Idio-IVOL + 20% PEAD_SUV + Anti-Dist Veto, GP Shrunk-MV) + 35% Bucketed CTA_V3
+Primary live strategy: X14_APEX (R63_JOINT_MV_GRW) via x14_engine.py:
+- COMP_PEAD (28% VCP + 24% Clenow R^2 + 28% Idio-IVOL + 20% PEAD_SUV + Anti-Dist Veto, Shrunk-MV) + Joint Multi-Asset Tangency (25-55% CTA_V3)
 - Calm-Bull Idle-SHY Recycle into BAB_MV + LQD/IEF Corporate Credit-Spread Stress Guard + Outer 10%/25% Hard Caps
 - +-1.5% SPY vs SMA200 hysteresis bull/bear gate + 3-day confirmed Bear-Purge
 - Vol-adaptive trailing stop: clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear
@@ -23,8 +23,8 @@ import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X14_GROWTH"
-VERSION = "4.0.0"
+STRATEGY_ID = "X14_APEX"
+VERSION = "4.1.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
 MAXW = 0.10
@@ -1038,12 +1038,12 @@ def dash(meta=None, pos=None, hist=None, paths=None):
             "backtest_cagr": bt_cagr,
             "backtest_sharpe": bt_sharpe,
             "backtest_max_drawdown": bt_mdd,
-            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 1.023)),
-            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1269)),
-            "dsr_212": arch_entry.get("dsr_392", arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_392", reg.get("dsr_212", 0.990))))),
-            "dsr_314": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.990))),
-            "dsr_392": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.990))),
-            "trades_per_year": arch_entry.get("trades_per_year", reg.get("trades_per_year", 49.1)),
+            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 1.058)),
+            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1044)),
+            "dsr_212": arch_entry.get("dsr_392", arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_392", reg.get("dsr_212", 0.994))))),
+            "dsr_314": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.994))),
+            "dsr_392": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.994))),
+            "trades_per_year": arch_entry.get("trades_per_year", reg.get("trades_per_year", 49.4)),
             "max_drawdown_target": 0.25,
             "model_id": "deepseek-flash",
             "auto_fallback": False,

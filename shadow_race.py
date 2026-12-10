@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X14_GROWTH", "X14_GROWTH", "Primary Live Champion (GP-MV 65/35)"),
-    ("X14_APEX", "X14_APEX", "Max-Sharpe & Calmar Champion (Joint-MV)"),
+    ("X14_APEX", "X14_APEX", "Primary Live Champion (Joint Multi-Asset MV)"),
+    ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
     ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
     ("X12_GROWTH", "X12_GROWTH", "Prior Live Champion (R55 65/35)"),
     ("X12_APEX", "X12_APEX", "X12 Max-Sharpe Track (45/55)"),

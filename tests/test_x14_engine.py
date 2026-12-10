@@ -237,8 +237,8 @@ def test_x14_vol_adaptive_stop_ratio_and_deadband():
     assert abs(x14.deadband_for_mode("X14_PIT") - 0.03) < 1e-12
 
 
-def test_mom_stop12_5_scan_x14_growth_supersedes_prior_orders_and_preserves_real_files():
-    """Isolated end-to-end test: X14_GROWTH stamps cleanly, expires stale X12 orders, leaves real ledger untouched."""
+def test_mom_stop12_5_scan_x14_apex_supersedes_prior_orders_and_preserves_real_files():
+    """Isolated end-to-end test: X14_APEX stamps cleanly, expires stale X12 orders, leaves real ledger untouched."""
     real_files = [
         ROOT / "mom_stop12_5_meta.json",
         ROOT / "mom_stop12_5_positions.csv",
@@ -289,19 +289,19 @@ def test_mom_stop12_5_scan_x14_growth_supersedes_prior_orders_and_preserves_real
     m.dash(paths=p)
 
     meta = json.loads(p.meta.read_text(encoding="utf-8"))
-    assert meta["active_strategy_id"] == "X14_GROWTH"
-    assert meta["source_poc"] == "R63_GROWTH_GP_35"
+    assert meta["active_strategy_id"] == "X14_APEX"
+    assert meta["source_poc"] == "R63_JOINT_MV_GRW"
 
     pend = pd.read_csv(p.pending)
     active_p = pend[pend.status == "PENDING_NEXT_OPEN"]
     assert len(active_p) >= 1
-    assert set(active_p.strategy_id.astype(str)) == {"X14_GROWTH"}
+    assert set(active_p.strategy_id.astype(str)) == {"X14_APEX"}
     assert abs(float(active_p.target_weight.sum()) - 0.98) < 1e-5
     old_x12 = pend[pend.order_id == "X12_GROWTH|2026-12-07|UUP|BUY"]
     assert old_x12.status.iloc[0] == "EXPIRED_INVALID_TIMING"
 
     dash_data = json.loads(p.dash.read_text(encoding="utf-8"))
-    assert dash_data["strategy"]["id"] == "X14_GROWTH"
+    assert dash_data["strategy"]["id"] == "X14_APEX"
     assert dash_data["strategy"]["model_id"] == "deepseek-flash"
     assert dash_data["strategy"]["auto_fallback"] is False
 
@@ -311,13 +311,13 @@ def test_mom_stop12_5_scan_x14_growth_supersedes_prior_orders_and_preserves_real
 
 def test_registry_and_strategy_lab_register_x14_family_and_benchmarks():
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X14_GROWTH"
+    assert reg["active_strategy_id"] == "X14_APEX"
     assert reg["model_id"] == "deepseek-flash"
     assert reg["auto_fallback"] is False
 
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     required = [
-        "X14_GROWTH", "X14_APEX", "X14_PIT",
+        "X14_APEX", "X14_GROWTH", "X14_PIT",
         "X12_GROWTH", "X12_APEX", "X12_PIT",
         "X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80",
         "X7_TRIN_ME",
@@ -325,7 +325,8 @@ def test_registry_and_strategy_lab_register_x14_family_and_benchmarks():
     for sid in required:
         assert sid in ids, f"{sid} missing from strategy_registry.json"
 
-    assert ids["X14_GROWTH"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X14_APEX"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X14_GROWTH"]["status"] == "CHALLENGER"
     assert abs(ids["X14_GROWTH"]["sharpe_20bps"] - 1.201) < 1e-6
     assert abs(ids["X14_GROWTH"]["clean_pit_sharpe"] - 1.023) < 1e-6
     assert abs(ids["X14_APEX"]["sharpe_20bps"] - 1.239) < 1e-6
@@ -364,15 +365,15 @@ def test_mark_x14_3day_bear_purge_guard():
     p.meta.write_text(json.dumps(meta), encoding="utf-8")
 
     pd.DataFrame([
-        {"portfolio_id": "US-50000-001", "strategy_id": "X14_GROWTH", "ticker": "AAA", "shares": 10.0, "entry_price": 100.0, "entry_date": "2025-02-01", "cost_basis": 1000.0, "stop_price": 0.0, "last_price": 100.0, "market_value": 1000.0, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": "2025-01-31"},
-        {"portfolio_id": "US-50000-001", "strategy_id": "X14_GROWTH", "ticker": "GLD", "shares": 20.0, "entry_price": 210.0, "entry_date": "2025-02-01", "cost_basis": 4200.0, "stop_price": 0.0, "last_price": 210.0, "market_value": 4200.0, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": "2025-01-31"},
+        {"portfolio_id": "US-50000-001", "strategy_id": "X14_APEX", "ticker": "AAA", "shares": 10.0, "entry_price": 100.0, "entry_date": "2025-02-01", "cost_basis": 1000.0, "stop_price": 0.0, "last_price": 100.0, "market_value": 1000.0, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": "2025-01-31"},
+        {"portfolio_id": "US-50000-001", "strategy_id": "X14_APEX", "ticker": "GLD", "shares": 20.0, "entry_price": 210.0, "entry_date": "2025-02-01", "cost_basis": 4200.0, "stop_price": 0.0, "last_price": 210.0, "market_value": 4200.0, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": "2025-01-31"},
     ]).to_csv(p.pos, index=False)
 
     m.mark(p, now=datetime(2025, 11, 20, 21, 0, tzinfo=timezone.utc))
     pend = pd.read_csv(p.pending)
     sells = pend[pend.side == "SELL"]
     assert list(sells.ticker) == ["AAA"]
-    assert sells.strategy_id.iloc[0] == "X14_GROWTH"
+    assert sells.strategy_id.iloc[0] == "X14_APEX"
     assert "bear-purge" in str(sells.reason.iloc[0]).lower()
 
 

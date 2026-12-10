@@ -276,7 +276,7 @@ def test_mom_stop12_5_scan_x11_cleans_stale_ids_and_preserves_real_files():
 
 def test_registry_and_strategy_lab_register_all_x11_champions_and_x7_benchmark():
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] in ("X14_GROWTH", "X12_GROWTH", "X11_APEX")
+    assert reg["active_strategy_id"] in ("X14_APEX", "X14_GROWTH", "X12_GROWTH", "X11_APEX")
     assert reg["model_id"] == "deepseek-flash"
     assert reg["auto_fallback"] is False
 
@@ -285,7 +285,8 @@ def test_registry_and_strategy_lab_register_all_x11_champions_and_x7_benchmark()
     for sid in required:
         assert sid in ids, f"{sid} missing from strategy_registry.json"
 
-    assert ids["X14_GROWTH"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X14_APEX"]["status"] in ("ACTIVE_PAPER_STRATEGY", "CHALLENGER")
+    assert ids["X14_GROWTH"]["status"] in ("ACTIVE_PAPER_STRATEGY", "CHALLENGER")
     assert ids["X12_GROWTH"]["status"] in ("ACTIVE_PAPER_STRATEGY", "CHALLENGER")
     assert ids["X11_APEX"]["status"] in ("ACTIVE_PAPER_STRATEGY", "CHALLENGER")
     assert abs(ids["X11_APEX"]["sharpe_20bps"] - 1.267) < 1e-6

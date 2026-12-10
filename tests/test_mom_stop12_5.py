@@ -16,7 +16,7 @@ def test_meta_cash_preserved():
     m=json.loads(Path('mom_stop12_5_meta.json').read_text()); assert m['cash']==49824.92 and m['equity']==49824.92 and m['realized_pnl']==-175.08
 
 def test_registry_active():
-    r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X14_GROWTH' and r['status']=='ACTIVE_PAPER_STRATEGY'
+    r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X14_APEX' and r['status']=='ACTIVE_PAPER_STRATEGY'
 
 def test_pending_50():
     p=pd.read_csv('mom_stop12_5_pending_orders.csv'); legacy=p[p.strategy_id.astype(str)=='MOM_STOP12_5']; assert len(p)>=50 and len(legacy)==50 and legacy.order_id.nunique()==50
