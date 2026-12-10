@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Active paper strategy engine (US-50000-001), independent of Core_Dragon.
 
-Primary live strategy: X14_APEX (R63_JOINT_MV_GRW) via x14_engine.py:
-- COMP_PEAD (28% VCP + 24% Clenow R^2 + 28% Idio-IVOL + 20% PEAD_SUV + Anti-Dist Veto, Shrunk-MV) + Joint Multi-Asset Tangency (25-55% CTA_V3)
-- Calm-Bull Idle-SHY Recycle into BAB_MV + LQD/IEF Corporate Credit-Spread Stress Guard + Outer 10%/25% Hard Caps
+Primary live strategy: X15_APEX (R75_P0_A8_EXACT) via x15_engine.py:
+- COMP_PEAD (28% VCP + 24% Clenow R^2 + 28% Idio-IVOL + 20% PEAD_SUV + Anti-Dist Veto)
+- Barra 10-GICS-Sector ETF Factor Prior + 85% Downside Semi-Covariance Optimizer (126d causal beta)
+- CTA_V3 Shrunk Minimum-Variance across passing sovereign buckets (Metals / Rates / USD / Commodities)
+- Multi-Horizon (50% 40d + 50% 126d) Cross-Asset Tangency (25-55% CTA_V3) + Calm-Bull BAB_MV Recycle + LQD/IEF Credit Guard
 - +-1.5% SPY vs SMA200 hysteresis bull/bear gate + 3-day confirmed Bear-Purge
 - Vol-adaptive trailing stop: clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear
 - Hard caps: 10% single stock, 25% GICS sector, 98% max total exposure (2% cash buffer)
 - Causal VolCap (12% rate-hike / 13% normal) + All-Weather Haven Routing (60%/65%)
 - Signal at close, execute next session open (no look-ahead, zero leverage).
-Preserves X12_*, X11_*, X7_TRIN_ME, X6_SUPER_RPSPRO_V3, X2_DUAL_ENGINE_G3_X1, and MOM_STOP12_5 rollback paths.
+Preserves X14_*, X12_*, X11_*, X7_TRIN_ME, X6_SUPER_RPSPRO_V3, X2_DUAL_ENGINE_G3_X1, and MOM_STOP12_5 rollback paths.
 This module is paper-only. It never sends a broker order.
 """
 from __future__ import annotations
@@ -23,8 +25,8 @@ import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X14_APEX"
-VERSION = "4.1.0"
+STRATEGY_ID = "X15_APEX"
+VERSION = "5.0.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
 MAXW = 0.10
@@ -40,11 +42,27 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
+X15_STRATEGY_IDS = {"X15_APEX", "X15_GROWTH", "X15_HAR3"}
 X14_STRATEGY_IDS = {"X14_GROWTH", "X14_APEX", "X14_PIT"}
 X12_STRATEGY_IDS = {"X12_GROWTH", "X12_APEX", "X12_PIT"}
 X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X11_R49_SORTINO", "X7_TRIN_ME"}
-MODERN_STRATEGY_IDS = X14_STRATEGY_IDS | X12_STRATEGY_IDS | X11_STRATEGY_IDS
+MODERN_STRATEGY_IDS = X15_STRATEGY_IDS | X14_STRATEGY_IDS | X12_STRATEGY_IDS | X11_STRATEGY_IDS
 STRATEGY_DESCRIPTIONS = {
+    "X15_APEX": (
+        "R75_P0_A8_EXACT",
+        "X15_APEX: COMP_PEAD (Barra 10-Sec 85% SemiCov) + CTA_V3 Shrunk-MinVar + Multi-Horizon 40d/126d Tangency + BAB_MV Recycle + Credit Guard",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+    "X15_GROWTH": (
+        "R71_X15_GROWTH_BARRA",
+        "X15_GROWTH: 65% COMP_PEAD (Barra 10-Sec EWMA-30 SemiCov, GP to_pen=0.15) + 35% Bucketed CTA_V3 + BAB_MV Recycle + Credit Guard",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
+    "X15_HAR3": (
+        "R74_H3_ALL_HAR3",
+        "X15_HAR3: Full-Stack Corsi HAR (21d/63d/189d) Barra SemiCov COMP_PEAD + HAR CTA_V3 MinVar + HAR Multi-Horizon Tangency",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
     "X14_GROWTH": (
         "R63_GROWTH_GP_35",
         "X14_GROWTH: 65% COMP_PEAD (GP Shrunk-MV) + 35% Bucketed CTA_V3 + Calm-Bull BAB_MV Recycle + LQD/IEF Credit Guard",
@@ -405,10 +423,11 @@ def _spy_hysteresis_bull(df: pd.DataFrame, asof_date=None) -> bool:
 
 
 def scan_x11(paths=None, mode=None):
-    """Run X14 / X12 / X11 / X7_TRIN_ME causal signal scan."""
+    """Run X15 / X14 / X12 / X11 / X7_TRIN_ME causal signal scan."""
     import x11_apex_engine as x11
     import x12_engine as x12
     import x14_engine as x14
+    import x15_engine as x15
     p = resolve_paths(paths)
     META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
     meta = init_account(paths)
@@ -478,7 +497,19 @@ def scan_x11(paths=None, mode=None):
     vix_series = close_all["^VIX"].dropna() if "^VIX" in close_all.columns else pd.Series(dtype=float)
 
     port_vol = _portfolio_vol_20d(HIST, sig)
-    if engine_mode in X14_STRATEGY_IDS:
+    if engine_mode in X15_STRATEGY_IDS:
+        targets, diag = x15.compute_x15_targets(
+            close_stk=close_stk,
+            vol_stk=vol_stk,
+            etf_close=etf_close,
+            irx_pct=irx_pct,
+            vix_series=vix_series,
+            sector_map=sectors,
+            current_held=list(openmap.keys()),
+            mode=engine_mode,
+            portfolio_vol_20d=port_vol,
+        )
+    elif engine_mode in X14_STRATEGY_IDS:
         targets, diag = x14.compute_x14_targets(
             close_stk=close_stk,
             vol_stk=vol_stk,
@@ -791,6 +822,7 @@ def mark(paths=None, now=None):
     import x11_apex_engine as x11
     import x12_engine as x12
     import x14_engine as x14
+    import x15_engine as x15
 
     meta = init_account(paths)
     df = load_prices(paths)
@@ -828,7 +860,9 @@ def mark(paths=None, now=None):
             continue
         if active in MODERN_STRATEGY_IDS:
             vol60_ann = float(hist_s.pct_change().tail(60).std() * np.sqrt(252.0)) if len(hist_s) >= 20 else 0.24
-            if active in X14_STRATEGY_IDS:
+            if active in X15_STRATEGY_IDS:
+                stop_ratio = x15.vol_adaptive_stop_ratio(vol60_ann, is_bull)
+            elif active in X14_STRATEGY_IDS:
                 stop_ratio = x14.vol_adaptive_stop_ratio(vol60_ann, is_bull)
             elif active in X12_STRATEGY_IDS:
                 stop_ratio = x12.vol_adaptive_stop_ratio(vol60_ann, is_bull)
@@ -836,7 +870,7 @@ def mark(paths=None, now=None):
                 stop_ratio = x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
             line = float(hist_s.tail(20).max() * stop_ratio)
             # R49 audit: require 3 consecutive bear sessions before mid-month Bear-Purge to avoid 1-day whipsaw
-            bear_purge = active.startswith(("X11", "X12", "X14")) and (not is_bull) and (bear_streak >= 3)
+            bear_purge = active.startswith(("X11", "X12", "X14", "X15")) and (not is_bull) and (bear_streak >= 3)
         elif active == "X2_DUAL_ENGINE_G3_X1" or active.startswith("X6"):
             line = float(hist_s.tail(20).max() * 0.85)
             bear_purge = False
@@ -1038,12 +1072,13 @@ def dash(meta=None, pos=None, hist=None, paths=None):
             "backtest_cagr": bt_cagr,
             "backtest_sharpe": bt_sharpe,
             "backtest_max_drawdown": bt_mdd,
-            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 1.058)),
-            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1044)),
-            "dsr_212": arch_entry.get("dsr_392", arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_392", reg.get("dsr_212", 0.994))))),
-            "dsr_314": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.994))),
-            "dsr_392": arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_392", 0.994))),
-            "trades_per_year": arch_entry.get("trades_per_year", reg.get("trades_per_year", 49.4)),
+            "clean_pit_sharpe": arch_entry.get("clean_pit_sharpe", reg.get("clean_pit_sharpe", 1.067)),
+            "clean_pit_mdd": arch_entry.get("clean_pit_mdd", reg.get("clean_pit_mdd", -0.1077)),
+            "dsr_212": arch_entry.get("dsr_531", arch_entry.get("dsr_392", arch_entry.get("dsr_314", arch_entry.get("dsr_212", reg.get("dsr_531", reg.get("dsr_392", reg.get("dsr_212", 0.995))))))),
+            "dsr_314": arch_entry.get("dsr_531", arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_531", reg.get("dsr_392", 0.995))))),
+            "dsr_392": arch_entry.get("dsr_531", arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_531", reg.get("dsr_392", 0.995))))),
+            "dsr_531": arch_entry.get("dsr_531", arch_entry.get("dsr_392", arch_entry.get("dsr_314", reg.get("dsr_531", reg.get("dsr_392", 0.995))))),
+            "trades_per_year": arch_entry.get("trades_per_year", reg.get("trades_per_year", 49.5)),
             "max_drawdown_target": 0.25,
             "model_id": "deepseek-flash",
             "auto_fallback": False,

@@ -1,27 +1,28 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:49:39+00:00",
+  "generated_at": "2026-12-10T08:15:23+00:00",
   "strategy": {
-    "id": "X14_APEX",
-    "name": "X14_APEX",
+    "id": "X15_APEX",
+    "name": "X15_APEX",
     "status": "ACTIVE_PAPER_STRATEGY",
     "effective_date": "2026-12-08",
-    "version": "4.1.0",
-    "source_poc": "R63_JOINT_MV_GRW",
-    "backtest_return": 9.896,
-    "backtest_cagr": 0.1271,
-    "backtest_sharpe": 1.239,
-    "backtest_max_drawdown": -0.0962,
-    "clean_pit_sharpe": 1.058,
-    "clean_pit_mdd": -0.1044,
-    "dsr_212": 0.994,
-    "dsr_314": 0.994,
-    "dsr_392": 0.994,
-    "trades_per_year": 49.4,
+    "version": "5.0.0",
+    "source_poc": "R75_P0_A8_EXACT",
+    "backtest_return": 10.396,
+    "backtest_cagr": 0.1297,
+    "backtest_sharpe": 1.27,
+    "backtest_max_drawdown": -0.0977,
+    "clean_pit_sharpe": 1.067,
+    "clean_pit_mdd": -0.1077,
+    "dsr_212": 0.995,
+    "dsr_314": 0.995,
+    "dsr_392": 0.995,
+    "dsr_531": 0.995,
+    "trades_per_year": 49.5,
     "max_drawdown_target": 0.25,
     "model_id": "deepseek-flash",
     "auto_fallback": false,
-    "last_signal_at": "2026-12-10T03:49:39+00:00",
+    "last_signal_at": "2026-12-10T08:15:23+00:00",
     "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
     "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED"
   },
@@ -1010,8 +1011,8 @@
         "reason": "prior-signal order superseded by X14_GROWTH 2026-12-09"
       },
       {
-        "order_id": "X14_APEX|2026-12-09|UUP|BUY",
-        "strategy_id": "X14_APEX",
+        "order_id": "X15_APEX|2026-12-09|UUP|BUY",
+        "strategy_id": "X15_APEX",
         "signal_date": "2026-12-09",
         "created_at": "2026-12-10T03:19:36+00:00",
         "eligible_execution_date": "2026-12-10",
@@ -1024,11 +1025,11 @@
         "execution_price": null,
         "execution_status": "PENDING_NEXT_OPEN",
         "status": "PENDING_NEXT_OPEN",
-        "reason": "X14_APEX BEAR_DEFENSIVE"
+        "reason": "X15_APEX BEAR_DEFENSIVE"
       },
       {
-        "order_id": "X14_APEX|2026-12-09|SHY|BUY",
-        "strategy_id": "X14_APEX",
+        "order_id": "X15_APEX|2026-12-09|SHY|BUY",
+        "strategy_id": "X15_APEX",
         "signal_date": "2026-12-09",
         "created_at": "2026-12-10T03:19:36+00:00",
         "eligible_execution_date": "2026-12-10",
@@ -1041,13 +1042,13 @@
         "execution_price": null,
         "execution_status": "PENDING_NEXT_OPEN",
         "status": "PENDING_NEXT_OPEN",
-        "reason": "X14_APEX BEAR_DEFENSIVE"
+        "reason": "X15_APEX BEAR_DEFENSIVE"
       }
     ]
   },
   "runtime": {
-    "generated_at": "2026-12-10T03:49:39+00:00",
-    "last_signal_at": "2026-12-10T03:49:39+00:00",
+    "generated_at": "2026-12-10T08:15:23+00:00",
+    "last_signal_at": "2026-12-10T08:15:23+00:00",
     "last_portfolio_update": "2026-12-09T22:24:55.959369+00:00",
     "stale": false
   }

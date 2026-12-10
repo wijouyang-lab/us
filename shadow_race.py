@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""12-Strategy Paper Shadow Race Tracker: X14_GROWTH/APEX/PIT vs X12 family vs X11 family vs X7_TRIN_ME.
+"""14-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH vs X14 family vs X12 family vs X11 family vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -20,12 +20,15 @@ import mom_stop12_5 as m
 import x11_apex_engine as x11
 import x12_engine as x12
 import x14_engine as x14
+import x15_engine as x15
 
 ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X14_APEX", "X14_APEX", "Primary Live Champion (Joint Multi-Asset MV)"),
+    ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
+    ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
+    ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
     ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
     ("X12_GROWTH", "X12_GROWTH", "Prior Live Champion (R55 65/35)"),
@@ -41,6 +44,11 @@ RACE_STRATEGIES = [
 
 
 def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None):
+    if mode in x15.X15_MODES:
+        return x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode=mode, portfolio_vol_20d=pv20,
+        )
     if mode in x14.X14_MODES:
         return x14.compute_x14_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -97,9 +105,14 @@ def _simulate_shadow_ytd(
     port_rets: List[float] = []
     trades = 0
     bear_streak = 0
+    is_x15 = mode in x15.X15_MODES
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
-    deadband = x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0)
+    deadband = (
+        x15.deadband_for_mode(mode)
+        if is_x15
+        else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
+    )
 
     for t in range(start_idx - 1, len(dates)):
         # Execute pending T+1 target weights at open of session t (cost = slippage_bps * turnover)
@@ -159,7 +172,7 @@ def _simulate_shadow_ytd(
             # Daily vol-adaptive stop & 3-day confirmed bear-purge check on open stock positions
             new_w = dict(weights)
             changed = False
-            purge_now = mode.startswith(("X11", "X12", "X14")) and (not is_bull_t) and (bear_streak >= 3)
+            purge_now = mode.startswith(("X11", "X12", "X14", "X15")) and (not is_bull_t) and (bear_streak >= 3)
             for tk in list(weights.keys()):
                 if tk in etf_set or tk not in close_stk.columns:
                     continue
@@ -168,9 +181,13 @@ def _simulate_shadow_ytd(
                     continue
                 v60 = float(s.pct_change().tail(60).std() * np.sqrt(252.0))
                 stop_ratio = (
-                    x14.vol_adaptive_stop_ratio(v60, is_bull_t)
-                    if is_x14
-                    else (x12.vol_adaptive_stop_ratio(v60, is_bull_t) if is_x12 else x11.vol_adaptive_stop_ratio(v60, is_bull_t))
+                    x15.vol_adaptive_stop_ratio(v60, is_bull_t)
+                    if is_x15
+                    else (
+                        x14.vol_adaptive_stop_ratio(v60, is_bull_t)
+                        if is_x14
+                        else (x12.vol_adaptive_stop_ratio(v60, is_bull_t) if is_x12 else x11.vol_adaptive_stop_ratio(v60, is_bull_t))
+                    )
                 )
                 line = float(s.tail(20).max()) * stop_ratio
                 if float(s.iloc[-1]) < line or purge_now:
