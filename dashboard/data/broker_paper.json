@@ -1,19 +1,108 @@
 {
   "schema": 1,
-  "status": "AWAITING_FIRST_SYNC",
+  "generated_at": "2026-12-10T17:42:32+00:00",
+  "session_date_ny": "2026-12-10",
   "broker": "alpaca_paper",
   "is_paper": true,
-  "generated_at": null,
-  "account": {},
+  "market_open": true,
+  "target_source": "pending_orders (2 eligible)",
+  "account": {
+    "account_id": "PA3FUT9ER",
+    "status": "ACTIVE",
+    "equity": 49997.4,
+    "cash": 23564.9,
+    "buying_power": 51109.37,
+    "initial_capital": 50000.0,
+    "return_pct": -0.01,
+    "positions_count": 2
+  },
   "guardrails": {
     "macro_shock_active": false,
+    "spy_change_pct": -2.16,
+    "vix_level": 24.47,
+    "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
     "intraday_hard_stop_pct": -15.0,
     "integer_shares_only": true,
     "zero_leverage_cap_pct": 98.0
   },
-  "positions": [],
-  "recent_orders": [],
-  "last_run_actions": []
+  "positions": [
+    {
+      "symbol": "SHY",
+      "qty": 210,
+      "avg_entry_price": 81.33,
+      "current_price": 81.325,
+      "market_value": 17078.25,
+      "weight_pct": 34.16,
+      "unrealized_pl": -1.05,
+      "unrealized_plpc": -0.01,
+      "is_etf": true
+    },
+    {
+      "symbol": "UUP",
+      "qty": 310,
+      "avg_entry_price": 30.18,
+      "current_price": 30.175,
+      "market_value": 9354.25,
+      "weight_pct": 18.71,
+      "unrealized_pl": -1.55,
+      "unrealized_plpc": -0.02,
+      "is_etf": true
+    }
+  ],
+  "recent_orders": [
+    {
+      "order_id": "c11ecb60-4daf-4c86-a809-ce8c6a92be55",
+      "client_order_id": "X15_2026-12-10_BUY_SHY_210",
+      "created_at": "2026-12-10T17:42:34.124574Z",
+      "filled_at": "2026-12-10T17:42:35.488537Z",
+      "symbol": "SHY",
+      "side": "BUY",
+      "qty": 210,
+      "filled_qty": 210,
+      "filled_avg_price": 81.33,
+      "order_type": "LIMIT",
+      "limit_price": 81.56,
+      "stop_price": null,
+      "time_in_force": "DAY",
+      "status": "FILLED"
+    },
+    {
+      "order_id": "741d594e-3a41-468e-b570-79107aee6fb5",
+      "client_order_id": "X15_2026-12-10_BUY_UUP_1052",
+      "created_at": "2026-12-10T17:42:33.974948Z",
+      "filled_at": "2026-12-10T17:42:35.491222Z",
+      "symbol": "UUP",
+      "side": "BUY",
+      "qty": 1052,
+      "filled_qty": 310,
+      "filled_avg_price": 30.18,
+      "order_type": "LIMIT",
+      "limit_price": 30.26,
+      "stop_price": null,
+      "time_in_force": "DAY",
+      "status": "PARTIALLY_FILLED"
+    }
+  ],
+  "last_run_actions": [
+    {
+      "symbol": "UUP",
+      "side": "BUY",
+      "qty": 1052,
+      "limit_price": 30.26,
+      "status": "PENDING_NEW",
+      "order_id": "741d594e-3a41-468e-b570-79107aee6fb5",
+      "detail": "target 63.7% · OK (gap +0.82%, limit $30.26)"
+    },
+    {
+      "symbol": "SHY",
+      "side": "BUY",
+      "qty": 210,
+      "limit_price": 81.56,
+      "status": "PENDING_NEW",
+      "order_id": "c11ecb60-4daf-4c86-a809-ce8c6a92be55",
+      "detail": "target 34.3% · OK (gap +0.05%, limit $81.56)"
+    }
+  ]
 }
