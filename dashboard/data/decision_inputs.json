@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T23:01:11Z",
-  "asof": "2026-12-10T23:01:01Z",
+  "generated_at": "2026-12-10T23:16:02Z",
+  "asof": "2026-12-10T23:15:54Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -53,9 +53,9 @@
       "key": "cpi_mom_surprise",
       "label": "CPI月率预期差",
       "group": "宏观",
-      "value": null,
+      "value": -0.28,
       "unit": "pp",
-      "status": "missing",
+      "status": "ok",
       "source": "macro_forecast"
     },
     {
