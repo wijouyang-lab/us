@@ -49,6 +49,89 @@ for(const [k,ids] of Object.entries(groups)){
   }
 }
 
+// Create dedicated Speeches card inside News & Speeches tab (relocated from Macro & Sentiment)
+const speechesCard=document.createElement('section');
+speechesCard.className='card sec';
+speechesCard.id='speechesCard';
+speechesCard.innerHTML=''
+  +'<div class="sec-h"><h2>🎙️ 重要人物讲话</h2><span class="sec-sub" id="speechesSub">美联储与重要官员表态</span></div>'
+  +'<div id="speechesBody" style="max-height:60vh;overflow:auto"><div class="na">加载中…</div></div>';
+panels.news.appendChild(speechesCard);
+
+function syncMacroDateAndSpeeches(){
+  // 1. Move 🎙️ 重要人物讲话 nodes out of #macroBody into #speechesBody (News & Speeches tab)
+  const mb=document.getElementById('macroBody');
+  const sb=document.getElementById('speechesBody');
+  const ssub=document.getElementById('speechesSub');
+  if(mb&&sb){
+    const heads=mb.querySelectorAll('.news-sub');
+    let spkHead=null;
+    heads.forEach(h=>{if((h.textContent||'').indexOf('重要人物讲话')>=0) spkHead=h;});
+    if(spkHead){
+      const moved=[];
+      let cur=spkHead.nextSibling;
+      while(cur){
+        const nxt=cur.nextSibling;
+        moved.push(cur);
+        cur=nxt;
+      }
+      spkHead.remove();
+      sb.innerHTML='';
+      moved.forEach(node=>sb.appendChild(node));
+      const cnt=sb.querySelectorAll('.macro-spk-card, .spk-card, .card, > div:not(.na)').length;
+      const msub=document.getElementById('macroSub');
+      const dtTxt=msub?(msub.textContent||''):'';
+      if(ssub) ssub.textContent=(cnt?('共 '+cnt+' 条 · '):'')+(dtTxt||'美联储与重要官员表态');
+    }
+  }
+
+  // 2. Display explicit date on Global Markets · 美股宏观 (#macroGlobalDate & #macroSub)
+  const mg=document.getElementById('macroGlobal');
+  const mgDate=document.getElementById('macroGlobalDate');
+  const msub=document.getElementById('macroSub');
+  let isoDate='';
+  let isoTime='';
+  if(mg){
+    const cards=mg.querySelectorAll('.gcard[title]');
+    for(const c of cards){
+      const t=c.getAttribute('title')||'';
+      const m=t.match(/updated\s+(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?/i);
+      if(m){isoDate=m[1]; isoTime=m[2]||''; break;}
+    }
+  }
+  if(!isoDate&&msub){
+    const m=(msub.textContent||'').match(/(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?/);
+    if(m){isoDate=m[1]; isoTime=m[2]||'';}
+  }
+  if(!isoDate){
+    const ut=document.getElementById('updatedTag');
+    const m=(ut?(ut.textContent||''):'').match(/(\d{4}-\d{2}-\d{2})/);
+    if(m) isoDate=m[1];
+  }
+  if(mgDate&&isoDate){
+    mgDate.textContent='📅 行情日期：'+isoDate+(isoTime?(' · 更新 '+isoTime+' UTC'):'');
+  }
+  if(msub&&isoDate&&(msub.textContent||'').indexOf('日期')===-1){
+    const raw=(msub.textContent||'').trim();
+    msub.textContent=raw?(raw.indexOf(isoDate)>=0?('📅 '+isoDate+' · '+raw):('📅 '+isoDate+' · '+raw)):('📅 '+isoDate+' · 全球市场 · 经济数据');
+  }
+}
+
+// Observe async renders from app.js cleanly without modifying app.js renderMacro contract
+const macroBodyEl=document.getElementById('macroBody');
+const macroGlobalEl=document.getElementById('macroGlobal');
+let syncQueued=false;
+function scheduleSync(){
+  if(syncQueued) return;
+  syncQueued=true;
+  setTimeout(()=>{syncQueued=false; syncMacroDateAndSpeeches();},0);
+}
+if(typeof MutationObserver!=='undefined'){
+  if(macroBodyEl) new MutationObserver(scheduleSync).observe(macroBodyEl,{childList:true,subtree:false});
+  if(macroGlobalEl) new MutationObserver(scheduleSync).observe(macroGlobalEl,{childList:true,subtree:false});
+}
+scheduleSync();
+
 // Collapse legacy Core_Dragon / Review / History / Options cards cleanly under an expandable archive toggle
 const archiveDetails=document.createElement('details');
 archiveDetails.id='legacyArchiveDetails';
