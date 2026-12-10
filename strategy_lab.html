@@ -7,6 +7,8 @@
 .card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px}.card-h{padding:14px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.card-h h2{font-size:17px;margin:0}.table-wrap{width:100%;max-width:100%;overflow-x:auto}.table-wrap table{width:100%;min-width:980px;border-collapse:collapse;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid #eef1f6;text-align:left;font-size:13px;white-space:nowrap}th{background:#f8fafc;color:#64748b;font-weight:650;text-transform:uppercase;letter-spacing:.04em;font-size:11px}td:nth-child(n+5),th:nth-child(n+5){text-align:right;font-variant-numeric:tabular-nums}tbody tr:hover td{background:#f8fbff}tr.active td{background:#f0f7ff}
 .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2f6;color:#475569}.badge.active{background:#e5f7ed;color:#087443}.badge.baseline{background:#e8edf7;color:#334155}.badge.challenger{background:#fff5dc;color:#8b5a00}.badge.archived{background:#f1f5f9;color:#64748b}
 .note{margin-top:12px;padding:12px 14px 12px 34px;border:1px solid #e4e7ee;border-radius:10px;background:#f8fafc;color:#687386;font-size:12px;position:relative}.note:before{content:"i";position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:#e2e8f0;color:#475569;font:700 11px/16px sans-serif;text-align:center}
+.chart-body{padding:14px 16px 16px}.chart-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pill-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid #dfe5ef;background:#fff;color:#475569;font-size:12px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s}.pill:hover{border-color:#94a3b8}.pill.on{background:#f0f7ff;border-color:#2563eb;color:#171b24}.pill .dot{width:8px;height:8px;border-radius:50%;flex:none}.ctrl-btn{border:1px solid #dfe5ef;background:#f8fafc;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}.ctrl-btn:hover{background:#eef2f6}.ctrl-btn.on{background:#2563eb;border-color:#2563eb;color:#fff}.chart-stage{position:relative;width:100%;height:320px}.chart-stage svg{width:100%;height:100%;display:block}.chart-tip{position:absolute;pointer-events:none;display:none;background:rgba(15,23,42,.94);color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;min-width:190px;box-shadow:0 8px 24px rgba(15,23,42,.22);z-index:5}.chart-tip .t-date{font-weight:700;color:#cbd5e1;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:3px}.chart-tip .t-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.chart-stage{height:250px}}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.w{padding:14px 10px 30px}.kpis{grid-template-columns:1fr 1fr}.hero{padding:16px}.brand h1{font-size:18px}}
 @media(max-width:430px){.kpis{grid-template-columns:1fr}.back{width:100%;text-align:center}.hero h2{font-size:18px}}
@@ -58,6 +60,13 @@
         <tr><td><strong>X7_TRIN_ME</strong> (Preserved Benchmark)</td><td><span class="badge baseline">BASELINE</span></td><td>Classic Pure-Rule Anchor</td><td>20Y</td><td>+1,568% ($833,770)</td><td>1.127</td><td>-14.83% / 1.019</td><td>0.664 / -14.22%</td><td>—</td><td style="white-space:normal;min-width:240px">70% U_BASE + 10% 52W-High + 10% Minervini + 10% AAA12</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+<section class="card" id="curveCard">
+  <div class="card-h"><h2>Multi-Strategy Equity Curve Comparison (2026 YTD · Daily Close Auto-Updated)</h2><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="ctrl-btn on" id="btnModePct">收益率 %</button><button type="button" class="ctrl-btn" id="btnModeNav">净值 $</button><button type="button" class="ctrl-btn" id="btnCore">核心对比</button><button type="button" class="ctrl-btn" id="btnAll">全选</button></div></div>
+  <div class="chart-body">
+    <div class="chart-tools"><div class="pill-bar" id="curvePills"><span class="muted small">Loading curves…</span></div></div>
+    <div class="chart-stage" id="curveStage"><svg id="curveSvg" viewBox="0 0 960 320" preserveAspectRatio="none"></svg><div class="chart-tip" id="curveTip"></div></div>
   </div>
 </section>
 <section class="card" id="shadowRaceCard">
@@ -123,5 +132,118 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     return `<tr class="${s.id===activeStrategyId?'active':''}"><td><strong>${s.id}</strong></td><td>${s.role||''}</td><td><span class="badge ${/BULL/i.test(s.regime)?'active':'challenger'}">${s.regime||''}</span></td><td>${ytd}</td><td>${num(s.ytd_sharpe,3)}</td><td>${mdd}</td><td>${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="white-space:normal;min-width:220px">${top||'—'}</td></tr>`;
   }).join('');
   document.getElementById('raceRows').innerHTML=rows||'<tr><td colspan="8">No shadow race data</td></tr>';
+  initCurveChart(r);
 }).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
+
+function initCurveChart(race){
+  const palette={X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X14_APEX:'#7c3aed',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreDefaults=new Set(['X15_APEX','X15_GROWTH','X14_APEX','X12_GROWTH','X7_TRIN_ME','SPY']);
+  const series=[];
+  (race.strategies||[]).forEach(s=>{
+    if(s.nav_points&&s.nav_points.length>1){
+      series.push({id:s.id,label:s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME',width:s.id==='X15_APEX'?3.0:(s.id==='X15_GROWTH'?2.3:1.8),ytd:s.ytd_return_pct,pts:s.nav_points});
+    }
+  });
+  const spy=race.spy_benchmark||{};
+  if(spy.nav_points&&spy.nav_points.length>1){
+    series.push({id:'SPY',label:'SPY (S&P 500)',color:palette.SPY,dashed:true,width:2.0,ytd:spy.ytd_return_pct,pts:spy.nav_points});
+  }
+  const pillsEl=document.getElementById('curvePills');
+  const svg=document.getElementById('curveSvg');
+  const stage=document.getElementById('curveStage');
+  const tip=document.getElementById('curveTip');
+  if(!series.length){pillsEl.innerHTML='<span class="muted small">No curve data available</span>';return;}
+  let visible=new Set(series.filter(s=>coreDefaults.has(s.id)).map(s=>s.id));
+  if(!visible.size) visible=new Set(series.slice(0,5).map(s=>s.id));
+  let mode='pct';
+  const allDates=[...new Set(series.flatMap(s=>s.pts.map(p=>p.date)))].sort();
+  series.forEach(s=>{
+    s.byDate=new Map(s.pts.map(p=>[p.date,Number(p.nav)]));
+    s.vals=allDates.map(d=>s.byDate.has(d)?s.byDate.get(d):null);
+    let last=50000;
+    s.vals=s.vals.map(v=>{if(v!==null&&Number.isFinite(v)){last=v;return v;}return last;});
+  });
+  function renderPills(){
+    pillsEl.innerHTML=series.map(s=>{
+      const on=visible.has(s.id)?'on':'';
+      const y=(s.ytd!==null&&s.ytd!==undefined)?((s.ytd>0?'+':'')+Number(s.ytd).toFixed(1)+'%'):'';
+      return `<button type="button" class="pill ${on}" data-sid="${s.id}"><span class="dot" style="background:${s.color}"></span>${s.label} <span class="muted">${y}</span></button>`;
+    }).join('');
+    pillsEl.querySelectorAll('.pill').forEach(btn=>{
+      btn.onclick=()=>{
+        const id=btn.getAttribute('data-sid');
+        if(visible.has(id)&&visible.size>1) visible.delete(id); else visible.add(id);
+        renderPills(); renderChart();
+      };
+    });
+  }
+  function fmtY(v){return mode==='pct'?((v>=0?'+':'')+v.toFixed(1)+'%'):('$'+(v/1000).toFixed(1)+'k');}
+  let chartGeom=null;
+  function renderChart(){
+    const active=series.filter(s=>visible.has(s.id));
+    const W=960,H=320,pl=56,pr=18,pt=16,pb=30,pw=W-pl-pr,ph=H-pt-pb;
+    const toYVal=nav=>mode==='pct'?((nav/50000-1)*100):nav;
+    let mn=Infinity,mx=-Infinity;
+    active.forEach(s=>s.vals.forEach(v=>{const y=toYVal(v);if(y<mn)mn=y;if(y>mx)mx=y;}));
+    if(!Number.isFinite(mn)||!Number.isFinite(mx)){mn=-5;mx=15;}
+    const pad=Math.max((mx-mn)*0.12,mode==='pct'?1.5:500);
+    mn-=pad; mx+=pad;
+    const xOf=i=>pl+(allDates.length>1?(i/(allDates.length-1))*pw:0);
+    const yOf=v=>pt+ph-((v-mn)/(mx-mn))*ph;
+    let g='';
+    const ticks=5;
+    for(let k=0;k<=ticks;k++){
+      const v=mn+(mx-mn)*(k/ticks), y=yOf(v);
+      g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="#eef1f6" stroke-width="1"/>`;
+      g+=`<text x="${pl-8}" y="${(y+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${fmtY(v)}</text>`;
+    }
+    const baseVal=mode==='pct'?0:50000;
+    if(baseVal>=mn&&baseVal<=mx){
+      const by=yOf(baseVal);
+      g+=`<line x1="${pl}" y1="${by.toFixed(1)}" x2="${W-pr}" y2="${by.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+    }
+    const xStep=Math.max(1,Math.floor(allDates.length/6));
+    for(let i=0;i<allDates.length;i+=xStep){
+      const x=xOf(i);
+      g+=`<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#64748b" font-size="11">${allDates[i].slice(5)}</text>`;
+    }
+    if(allDates.length>1){
+      const lx=xOf(allDates.length-1);
+      g+=`<text x="${lx.toFixed(1)}" y="${H-8}" text-anchor="end" fill="#64748b" font-size="11">${allDates[allDates.length-1].slice(5)}</text>`;
+    }
+    active.forEach(s=>{
+      const d=s.vals.map((v,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(toYVal(v)).toFixed(1)}`).join(' ');
+      g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${s.dashed?'stroke-dasharray="6 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+      const lastNav=s.vals[s.vals.length-1];
+      g+=`<circle cx="${xOf(allDates.length-1).toFixed(1)}" cy="${yOf(toYVal(lastNav)).toFixed(1)}" r="3.5" fill="${s.color}"/>`;
+    });
+    g+=`<line id="hoverRule" x1="0" y1="${pt}" x2="0" y2="${H-pb}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>`;
+    svg.innerHTML=g;
+    chartGeom={W,H,pl,pr,pw,active,toYVal,xOf};
+  }
+  stage.onmousemove=e=>{
+    if(!chartGeom||!allDates.length)return;
+    const rect=stage.getBoundingClientRect();
+    const rx=(e.clientX-rect.left)/rect.width*chartGeom.W;
+    const ratio=Math.max(0,Math.min(1,(rx-chartGeom.pl)/chartGeom.pw));
+    const idx=Math.round(ratio*(allDates.length-1));
+    const rule=document.getElementById('hoverRule');
+    if(rule){rule.setAttribute('x1',chartGeom.xOf(idx).toFixed(1));rule.setAttribute('x2',chartGeom.xOf(idx).toFixed(1));rule.style.display='block';}
+    const items=chartGeom.active.map(s=>{
+      const nav=s.vals[idx], pctVal=(nav/50000-1)*100;
+      return {label:s.label,color:s.color,nav,pctVal};
+    }).sort((a,b)=>b.pctVal-a.pctVal);
+    tip.innerHTML=`<div class="t-date">${allDates[idx]}</div>`+items.map(it=>`<div class="t-row"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.color};margin-right:6px"></span>${it.label}</span><span>${it.pctVal>=0?'+':''}${it.pctVal.toFixed(2)}% ($${Math.round(it.nav).toLocaleString()})</span></div>`).join('');
+    tip.style.display='block';
+    const leftPx=e.clientX-rect.left;
+    tip.style.left=(leftPx>rect.width*0.6?Math.max(8,leftPx-tip.offsetWidth-14):Math.min(rect.width-tip.offsetWidth-8,leftPx+14))+'px';
+    tip.style.top='14px';
+  };
+  stage.onmouseleave=()=>{tip.style.display='none';const r=document.getElementById('hoverRule');if(r)r.style.display='none';};
+  document.getElementById('btnModePct').onclick=()=>{mode='pct';document.getElementById('btnModePct').classList.add('on');document.getElementById('btnModeNav').classList.remove('on');renderChart();};
+  document.getElementById('btnModeNav').onclick=()=>{mode='nav';document.getElementById('btnModeNav').classList.add('on');document.getElementById('btnModePct').classList.remove('on');renderChart();};
+  document.getElementById('btnCore').onclick=()=>{visible=new Set(series.filter(s=>coreDefaults.has(s.id)).map(s=>s.id));renderPills();renderChart();};
+  document.getElementById('btnAll').onclick=()=>{visible=new Set(series.map(s=>s.id));renderPills();renderChart();};
+  renderPills(); renderChart();
+}
 </script></body></html>

@@ -244,11 +244,19 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     irx_pct = close_all["^IRX"].dropna().reindex(valid_dates).ffill() if "^IRX" in close_all.columns else pd.Series(dtype=float)
     vix_series = close_all["^VIX"].dropna().reindex(valid_dates).ffill() if "^VIX" in close_all.columns else pd.Series(dtype=float)
 
-    # SPY benchmark YTD
+    # SPY benchmark YTD (return, MDD, and sampled $50k-normalized nav_points for curve chart)
     spy_sub = etf_close["SPY"].loc[etf_close.index >= pd.Timestamp(start_date)].dropna()
     spy_ret = round((float(spy_sub.iloc[-1] / spy_sub.iloc[0]) - 1.0) * 100.0, 2) if len(spy_sub) > 1 else None
     spy_peak = spy_sub.cummax()
     spy_mdd = round(float((spy_sub / spy_peak - 1.0).min()) * 100.0, 2) if len(spy_sub) > 1 else None
+    spy_nav_pts = []
+    if len(spy_sub) > 1:
+        spy_base = float(spy_sub.iloc[0])
+        spy_dates = [str(d.date()) for d in spy_sub.index]
+        spy_navs = [round(50000.0 * float(v) / spy_base, 2) for v in spy_sub.values]
+        spy_nav_pts = [{"date": spy_dates[i], "nav": spy_navs[i]} for i in range(0, len(spy_dates), 5)]
+        if spy_nav_pts[-1]["date"] != spy_dates[-1]:
+            spy_nav_pts.append({"date": spy_dates[-1], "nav": spy_navs[-1]})
 
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
@@ -287,7 +295,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         "history_sessions": int(len(valid_dates)),
         "stock_universe_count": int(len(stk_cols)),
         "ytd_start": start_date,
-        "spy_benchmark": {"ytd_return_pct": spy_ret, "ytd_mdd_pct": spy_mdd},
+        "spy_benchmark": {"ytd_return_pct": spy_ret, "ytd_mdd_pct": spy_mdd, "nav_points": spy_nav_pts},
         "strategies": entries,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
