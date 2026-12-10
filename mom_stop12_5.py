@@ -1189,6 +1189,102 @@ def execute(paths=None):
     return 0
 
 
+def _compute_dashboard_signals(df: pd.DataFrame, pos: pd.DataFrame, pend: pd.DataFrame, sectors: dict, meta: dict) -> dict:
+    """Compute strictly-causal 4-light strategy regime telemetry & GICS sector risk budget for dashboard UI."""
+    out = {
+        "spy_close": None,
+        "spy_sma200": None,
+        "spy_vs_sma200_pct": None,
+        "spy_sma50": None,
+        "spy_below_sma50": False,
+        "irx_pct": None,
+        "tlt_close": None,
+        "tlt_sma150": None,
+        "tlt_vs_sma150_pct": None,
+        "is_rate_hike": bool(meta.get("is_rate_hike", False)),
+        "is_bull": bool(meta.get("is_bull", False)),
+        "lqd_ief_r63_pct": None,
+        "credit_stress": False,
+        "vix_latest": None,
+        "vix_calm_ok": False,
+        "sector_weights_pct": {},
+        "max_single_stock_pct": 0.0,
+        "max_sector_pct": 0.0,
+        "asof_date": None,
+    }
+    if df is None or df.empty or "SPY" not in set(df.Ticker):
+        return out
+    try:
+        spy_s = df[df.Ticker == "SPY"].sort_values("Date").set_index("Date").Close.dropna()
+        if len(spy_s):
+            out["asof_date"] = str(spy_s.index[-1].date())
+            sc = float(spy_s.iloc[-1])
+            out["spy_close"] = round(sc, 2)
+            if len(spy_s) >= 200:
+                s200 = float(spy_s.tail(200).mean())
+                out["spy_sma200"] = round(s200, 2)
+                out["spy_vs_sma200_pct"] = round((sc / s200 - 1.0) * 100.0, 2)
+            if len(spy_s) >= 50:
+                s50 = float(spy_s.tail(50).mean())
+                out["spy_sma50"] = round(s50, 2)
+                out["spy_below_sma50"] = bool(sc < s50)
+
+        tlt_s = df[df.Ticker == "TLT"].sort_values("Date").set_index("Date").Close.dropna()
+        if len(tlt_s):
+            tc = float(tlt_s.iloc[-1])
+            out["tlt_close"] = round(tc, 2)
+            if len(tlt_s) >= 150:
+                t150 = float(tlt_s.tail(150).mean())
+                out["tlt_sma150"] = round(t150, 2)
+                out["tlt_vs_sma150_pct"] = round((tc / t150 - 1.0) * 100.0, 2)
+
+        irx_s = df[df.Ticker == "^IRX"].sort_values("Date").Close.dropna()
+        if len(irx_s):
+            out["irx_pct"] = round(float(irx_s.iloc[-1]), 2)
+
+        vix_s = df[df.Ticker == "^VIX"].sort_values("Date").Close.dropna()
+        if len(vix_s):
+            vx = float(vix_s.iloc[-1])
+            out["vix_latest"] = round(vx, 2)
+            out["vix_calm_ok"] = bool((not out["is_rate_hike"]) and vx < 19.5)
+
+        lqd_s = df[df.Ticker == "LQD"].sort_values("Date").set_index("Date").Close.dropna()
+        ief_s = df[df.Ticker == "IEF"].sort_values("Date").set_index("Date").Close.dropna()
+        common = lqd_s.index.intersection(ief_s.index)
+        if len(common) >= 64:
+            ratio = lqd_s.loc[common] / ief_s.loc[common]
+            r63 = float(ratio.iloc[-1] / ratio.iloc[-64] - 1.0)
+            out["lqd_ief_r63_pct"] = round(r63 * 100.0, 2)
+            out["credit_stress"] = bool(out["spy_below_sma50"] and r63 < -0.015)
+
+        # Sector & single-stock exposure from OPEN positions (or active PENDING_NEXT_OPEN target weights if flat)
+        w_map = {}
+        if len(pos):
+            op = pos[pos.status.astype(str).str.upper() == "OPEN"]
+            for _, r in op.iterrows():
+                w_map[str(r.ticker)] = float(r.get("weight_pct", 0.0) or 0.0)
+        if not w_map and len(pend):
+            ap = pend[(pend.status.astype(str) == "PENDING_NEXT_OPEN") & (pend.side.astype(str).str.upper() == "BUY")]
+            for _, r in ap.iterrows():
+                tw = float(r.get("target_weight", 0.0) or 0.0) * 100.0
+                if tw > 0:
+                    w_map[str(r.ticker)] = tw
+        sec_w = {}
+        max_stk = 0.0
+        for tk, wp in w_map.items():
+            if tk in X11_ETF_SET:
+                continue
+            max_stk = max(max_stk, wp)
+            sec = sectors.get(tk, "Other")
+            sec_w[sec] = round(sec_w.get(sec, 0.0) + wp, 2)
+        out["sector_weights_pct"] = dict(sorted(sec_w.items(), key=lambda kv: -kv[1]))
+        out["max_single_stock_pct"] = round(max_stk, 2)
+        out["max_sector_pct"] = round(max(sec_w.values()), 2) if sec_w else 0.0
+    except Exception:
+        pass
+    return out
+
+
 def dash(meta=None, pos=None, hist=None, paths=None):
     p = resolve_paths(paths)
     META, POS, TXN, PENDING, HIST, DASH, REG = p.meta, p.pos, p.txn, p.pending, p.hist, p.dash, p.reg
@@ -1198,6 +1294,12 @@ def dash(meta=None, pos=None, hist=None, paths=None):
     hist = pd.read_csv(HIST) if HIST.exists() else pd.DataFrame()
     pend = pd.read_csv(PENDING) if PENDING.exists() else pd.DataFrame()
     txn_df = pd.read_csv(TXN) if TXN.exists() else pd.DataFrame()
+    try:
+        px_df = load_prices(paths)
+        sec_map = _sector_map(paths)
+    except Exception:
+        px_df, sec_map = pd.DataFrame(), {}
+    sig_diag = _compute_dashboard_signals(px_df, pos, pend, sec_map, meta)
 
     arch_entry = next((s for s in reg.get("strategy_archive", []) if s.get("id") == active), {})
     bt_ret = arch_entry.get("return_20bps", reg.get("backtest_return_20bps", 18.89))
@@ -1237,6 +1339,7 @@ def dash(meta=None, pos=None, hist=None, paths=None):
         "stock_weight_pct": meta.get("stock_weight_pct", 0),
         "etf_weight_pct": meta.get("etf_weight_pct", 0),
         "cash_weight_pct": meta.get("cash_weight_pct", 0),
+        "signals": sig_diag,
         "portfolio": {
             "portfolio_id": PORTFOLIO_ID,
             "cash": meta.get("cash"),

@@ -101,6 +101,59 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
   }
   renderSparkline(p.history||[], eq);
 
+  // 4-Light X15_APEX Strategy Trigger Dashboard
+  var sig=d.signals||{};
+  var sigEl=document.getElementById('momSignalsStrip');
+  if(sigEl){
+    var spyPct=sig.spy_vs_sma200_pct;
+    var spyBull=!!sig.is_bull;
+    var l1Cls=spyBull?'ok':'alert';
+    var l1Val=(spyPct!==null&&spyPct!==undefined)?((spyPct>=0?'+':'')+Number(spyPct).toFixed(2)+'%'):(spyBull?'年线上方':'年线下方');
+    var l1Sub=spyBull
+      ?('SPY $'+(sig.spy_close||'-')+' > SMA200 $'+(sig.spy_sma200||'-')+'（跌破 -1.5% 切熊）')
+      :('SPY $'+(sig.spy_close||'-')+' vs SMA200 $'+(sig.spy_sma200||'-')+'（需涨回 +1.5% 翻牛）');
+
+    var hike=!!sig.is_rate_hike;
+    var l2Cls=hike?'warn':'ok';
+    var l2Val=hike?'触发加息禁债':'正常利率环境';
+    var l2Sub='^IRX '+(sig.irx_pct!==null&&sig.irx_pct!==undefined?sig.irx_pct+'%':'-')+' · TLT 距 SMA150 '+(sig.tlt_vs_sma150_pct!==null&&sig.tlt_vs_sma150_pct!==undefined?((sig.tlt_vs_sma150_pct>=0?'+':'')+sig.tlt_vs_sma150_pct+'%'):'-');
+
+    var cred=!!sig.credit_stress;
+    var l3Cls=cred?'danger':'ok';
+    var cr63=sig.lqd_ief_r63_pct;
+    var l3Val=(cr63!==null&&cr63!==undefined)?((cr63>=0?'+':'')+Number(cr63).toFixed(2)+'%'):(cred?'利差预警':'信用正常');
+    var l3Sub=cred?'⚠️ 信用利差恶化：已自动增配宏观避险 +25%':'LQD/IEF 63日走势（跌破 -1.5% 且 SPY<SMA50 触发预警）';
+
+    var vx=sig.vix_latest;
+    var calm=!!sig.vix_calm_ok;
+    var l4Cls=calm?'ok':(vx!==null&&vx!==undefined&&vx>=25?'danger':'warn');
+    var l4Val=(vx!==null&&vx!==undefined)?('VIX '+Number(vx).toFixed(2)):'VIX -';
+    var l4Sub=calm?'低于 19.5 且非加息：闲置 SHY 自动回收至低波蓝筹':'高于 19.5 或加息期：保留 SHY 短债现金防波动';
+
+    sigEl.innerHTML=''
+      +'<div class="mom-light '+l1Cls+'"><div class="ml-top"><span>🚦 牛熊年线开关</span><span>'+(spyBull?'🟢 牛市':'🛡️ 熊市')+'</span></div><div class="ml-val">'+esc(l1Val)+'</div><div class="ml-sub">'+esc(l1Sub)+'</div></div>'
+      +'<div class="mom-light '+l2Cls+'"><div class="ml-top"><span>🏦 加息禁债开关</span><span>'+(hike?'🟠 禁国债':'🟢 允许')+'</span></div><div class="ml-val">'+esc(l2Val)+'</div><div class="ml-sub">'+esc(l2Sub)+'</div></div>'
+      +'<div class="mom-light '+l3Cls+'"><div class="ml-top"><span>📉 信用利差预警</span><span>'+(cred?'🔴 预警':'🟢 正常')+'</span></div><div class="ml-val">'+esc(l3Val)+'</div><div class="ml-sub">'+esc(l3Sub)+'</div></div>'
+      +'<div class="mom-light '+l4Cls+'"><div class="ml-top"><span>🌡️ 市场恐慌 VIX</span><span>'+(calm?'🟢 低波':'🟡 防守')+'</span></div><div class="ml-val">'+esc(l4Val)+'</div><div class="ml-sub">'+esc(l4Sub)+'</div></div>';
+  }
+
+  // Risk Budget & GICS Sector Exposure Strip
+  var riskEl=document.getElementById('momRiskBudget');
+  if(riskEl){
+    var maxStk=Number(sig.max_single_stock_pct||0), maxSec=Number(sig.max_sector_pct||0);
+    var secObj=sig.sector_weights_pct||{};
+    var secKeys=Object.keys(secObj);
+    var itemsHtml=''
+      +'<div class="mom-risk-item"><div style="display:flex;justify-content:space-between"><span>最大单股占比</span><strong>'+maxStk.toFixed(1)+'% / 10%</strong></div><div class="mom-risk-bar"><div class="mom-risk-fill" style="width:'+Math.min(100,maxStk*10).toFixed(1)+'%"></div></div></div>'
+      +'<div class="mom-risk-item"><div style="display:flex;justify-content:space-between"><span>最大行业占比</span><strong>'+maxSec.toFixed(1)+'% / 25%</strong></div><div class="mom-risk-bar"><div class="mom-risk-fill" style="width:'+Math.min(100,maxSec*4).toFixed(1)+'%"></div></div></div>'
+      +'<div class="mom-risk-item"><div style="display:flex;justify-content:space-between"><span>总投资敞口</span><strong>'+(stkP+etfP).toFixed(1)+'% / 98%</strong></div><div class="mom-risk-bar"><div class="mom-risk-fill" style="width:'+Math.min(100,(stkP+etfP)/0.98).toFixed(1)+'%;background:linear-gradient(90deg,#10b981,#0ea5e9)"></div></div></div>';
+    secKeys.slice(0,5).forEach(function(sec){
+      var sw=Number(secObj[sec]||0);
+      itemsHtml+='<div class="mom-risk-item"><div style="display:flex;justify-content:space-between"><span>'+esc(sec)+'</span><strong>'+sw.toFixed(1)+'% / 25%</strong></div><div class="mom-risk-bar"><div class="mom-risk-fill" style="width:'+Math.min(100,sw*4).toFixed(1)+'%"></div></div></div>';
+    });
+    riskEl.innerHTML='<div class="mom-risk-box"><div class="mom-box-h" style="margin-bottom:4px"><strong>🛡️ 实时风控预算与行业敞口</strong><span style="font-size:12px;color:#64748b">'+(secKeys.length?('覆盖 '+secKeys.length+' 个 GICS 行业'):'当前 0% 个股 · 全仓避险 ETF 防御中')+'</span></div><div class="mom-risk-grid">'+itemsHtml+'</div></div>';
+  }
+
   var ordEl=document.getElementById('momOrdersWrap');
   if(ordEl){
     if(activePending.length){

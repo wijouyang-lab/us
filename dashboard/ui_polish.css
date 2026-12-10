@@ -83,3 +83,39 @@ table{background:#fff!important}thead th{background:#f8fafc!important;color:#647
 .lab-chip.win strong{color:#1d4ed8}
 @media(max-width:960px){.mom-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mom-viz-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.mom-kpis{grid-template-columns:1fr}.mom-kpi .mk-val{font-size:21px}}
+
+/* P8 Full Quant Terminal: 4-Light Signals, Risk Budget, Embedded Race Tab, 6-Asset Pulse & Filters */
+.mom-lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.mom-light{background:#f8fafc;border:1px solid rgba(15,23,42,.08);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.mom-light.ok{border-left:4px solid #10b981;background:linear-gradient(135deg,#ffffff,#f0fdf4)}
+.mom-light.warn{border-left:4px solid #f59e0b;background:linear-gradient(135deg,#ffffff,#fffbeb)}
+.mom-light.alert{border-left:4px solid #3b82f6;background:linear-gradient(135deg,#ffffff,#eff6ff)}
+.mom-light.danger{border-left:4px solid #ef4444;background:linear-gradient(135deg,#ffffff,#fef2f2)}
+.ml-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#475569}
+.ml-val{font-size:16px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+.ml-sub{font-size:11.5px;color:#64748b;line-height:1.35}
+.mom-risk-box{background:#f8fafc;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:12px 15px;margin:10px 0 14px}
+.mom-risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:8px}
+.mom-risk-item{background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:8px 11px;font-size:12px}
+.mom-risk-bar{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:5px}
+.mom-risk-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#0ea5e9)}
+.pulse-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.pulse-card{background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:12px;padding:11px 13px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pulse-card .pc-k{font-size:11px;font-weight:700;color:#64748b;display:flex;justify-content:space-between;align-items:center}
+.pulse-card .pc-v{font-size:17px;font-weight:800;color:#0f172a;margin-top:3px;font-variant-numeric:tabular-nums}
+.pulse-card .pc-c{font-size:11.5px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.flt-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.flt-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s}
+.flt-btn:hover{border-color:#2563eb;color:#1d4ed8}
+.flt-btn.on{background:#0f172a;border-color:#0f172a;color:#fff}
+#runtimeStrip.compact-rt{display:flex!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 14px!important;margin:0 auto 10px!important;max-width:1200px;background:#fff!important;border:1px solid rgba(15,23,42,.07)!important;border-radius:12px!important;font-size:12px}
+#runtimeStrip.compact-rt .rt-item{display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent}
+.emb-chart-stage{position:relative;width:100%;height:300px}
+.emb-chart-stage svg{width:100%;height:100%;display:block}
+.emb-tip{position:absolute;pointer-events:none;display:none;background:rgba(15,23,42,.95);color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;min-width:190px;box-shadow:0 8px 24px rgba(15,23,42,.24);z-index:8}
+.emb-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid #dfe5ef;background:#fff;color:#475569;font-size:12px;font-weight:600;cursor:pointer}
+.emb-pill.on{background:#eff6ff;border-color:#2563eb;color:#0f172a}
+.emb-ctrl{border:1px solid #dfe5ef;background:#f8fafc;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:650;cursor:pointer}
+.emb-ctrl.on{background:#2563eb;border-color:#2563eb;color:#fff}
+@media(max-width:960px){.mom-lights{grid-template-columns:repeat(2,minmax(0,1fr))}.pulse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.mom-lights{grid-template-columns:1fr}.pulse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emb-chart-stage{height:230px}}
