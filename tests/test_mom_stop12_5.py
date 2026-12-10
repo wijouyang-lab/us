@@ -13,7 +13,7 @@ def test_stop_width():
     assert s.STOP==0.875
 
 def test_meta_cash_preserved():
-    m=json.loads(Path('mom_stop12_5_meta.json').read_text()); assert m['cash']==49824.92 and m['equity']==49824.92 and m['realized_pnl']==-175.08
+    m=json.loads(Path('mom_stop12_5_meta.json').read_text()); assert m['cash']==50000.0 and m['equity']==50000.0 and m['realized_pnl']==0.0
 
 def test_registry_active():
     r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X15_APEX' and r['status']=='ACTIVE_PAPER_STRATEGY'

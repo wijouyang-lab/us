@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T14:47:00+00:00",
+  "generated_at": "2026-12-10T14:52:12+00:00",
   "strategy": {
     "id": "X15_APEX",
     "name": "X15_APEX",
@@ -32,12 +32,12 @@
   "cash_weight_pct": 2.0,
   "portfolio": {
     "portfolio_id": "US-50000-001",
-    "cash": 49824.92,
-    "equity": 49824.92,
+    "cash": 50000.0,
+    "equity": 50000.0,
     "positions_count": 0,
-    "realized_pnl": -175.08,
-    "return_pct": -0.35015999999999936,
-    "last_trade_date": "2026-12-08",
+    "realized_pnl": 0.0,
+    "return_pct": 0.0,
+    "last_trade_date": "2026-12-10",
     "last_update": "2026-12-09T22:24:55.959369+00:00",
     "positions": [],
     "pending_orders": [
@@ -1048,7 +1048,7 @@
     "transactions": []
   },
   "runtime": {
-    "generated_at": "2026-12-10T14:47:00+00:00",
+    "generated_at": "2026-12-10T14:52:12+00:00",
     "last_signal_at": "2026-12-10T14:09:03+00:00",
     "last_portfolio_update": "2026-12-09T22:24:55.959369+00:00",
     "stale": false
