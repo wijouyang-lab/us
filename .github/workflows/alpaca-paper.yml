@@ -104,9 +104,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
           if [ -f dashboard/data/broker_paper.json ] && ! git diff --quiet -- dashboard/data/broker_paper.json; then
-            git pull origin main --rebase
             git add dashboard/data/broker_paper.json
             git commit -m "chore(broker): sync alpaca paper snapshot [skip ci]"
+            git pull origin main --rebase
             git push origin main
           else
             echo "No broker snapshot changes to commit."
