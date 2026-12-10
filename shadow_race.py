@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""16-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH/LEV14 + X16_SHIELD (R80) vs X14 vs X12 vs X11 vs X7_TRIN_ME.
+"""17-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH/LEV14 + X16_THERM/SHIELD (R80-R82) vs X14 vs X12 vs X11 vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -29,6 +29,7 @@ RACE_STRATEGIES = [
     ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
+    ("X16_THERM", "X16_THERM", "Shadow Challenger (R82 5因子双向牛熊温度计 · 双十年全胜)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
@@ -133,8 +134,9 @@ def _simulate_shadow_ytd(
     trades = 0
     bear_streak = 0
     is_x15_margin = mode == "X15_LEV14"
-    is_x16_shield = mode in x15.SHADOW_ONLY_MODES
-    is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shield
+    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES
+    is_x16_shield = mode == "X16_SHIELD"
+    is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shadow
     stop_cooldown: Dict[str, int] = {}
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES

@@ -544,6 +544,53 @@ def test_x16_shield_shadow_challenger_isolated_and_breadth_logic_verified():
     assert "X16_SHIELD" in lab_html
 
 
+def test_x16_therm_5factor_bidirectional_thermometer_isolated_and_causal():
+    """Verify X16_THERM (R82 5-Factor Bidirectional Thermometer) is shadow-only and responds monotonically to risk."""
+    import shadow_race as sr
+
+    assert "X16_THERM" not in m.X15_STRATEGY_IDS
+    assert "X16_THERM" not in x15.X15_MODES
+    assert "X16_THERM" in x15.SHADOW_ONLY_MODES
+
+    reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
+    assert reg["active_strategy_id"] == "X15_APEX"
+    ids = {s["id"]: s for s in reg["strategy_archive"]}
+    assert "X16_THERM" in ids
+    assert ids["X16_THERM"]["status"] == "SHADOW_CHALLENGER"
+    assert abs(ids["X16_THERM"]["sharpe_20bps"] - 1.264) < 1e-6
+
+    race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
+    assert "X16_THERM" in race_ids
+    assert race_ids[0] == "X15_APEX"
+
+    dates = pd.bdate_range("2025-01-02", periods=90)
+    # Calm broad bull -> low risk score (< 0.30)
+    stk_up = pd.DataFrame({f"S{i}": np.linspace(80.0, 115.0, 90) for i in range(60)}, index=dates)
+    etf_calm = pd.DataFrame({
+        "LQD": np.linspace(100.0, 108.0, 90), "IEF": np.full(90, 100.0),
+        "DBC": np.linspace(100.0, 112.0, 90), "GLD": np.full(90, 100.0),
+        "XLU": np.full(90, 100.0), "XLP": np.full(90, 100.0), "XLV": np.full(90, 100.0),
+        "XLY": np.linspace(100.0, 115.0, 90), "XLK": np.linspace(100.0, 115.0, 90), "XLI": np.linspace(100.0, 115.0, 90),
+    }, index=dates)
+    vix_calm = pd.Series(np.linspace(18.0, 13.5, 90), index=dates)
+    r_calm, _ = x15.compute_regime_thermometer_5f(stk_up, etf_calm, vix_calm)
+    assert 0.0 <= r_calm < 0.30, f"Expected calm risk_5f < 0.30, got {r_calm}"
+
+    # Eroding top stress -> high risk score (> 0.70)
+    stk_dn = pd.DataFrame({f"S{i}": np.linspace(115.0, 80.0, 90) for i in range(60)}, index=dates)
+    etf_stress = pd.DataFrame({
+        "LQD": np.linspace(108.0, 96.0, 90), "IEF": np.full(90, 100.0),
+        "DBC": np.linspace(112.0, 92.0, 90), "GLD": np.full(90, 100.0),
+        "XLU": np.linspace(100.0, 115.0, 90), "XLP": np.linspace(100.0, 115.0, 90), "XLV": np.linspace(100.0, 115.0, 90),
+        "XLY": np.full(90, 100.0), "XLK": np.full(90, 100.0), "XLI": np.full(90, 100.0),
+    }, index=dates)
+    vix_stress = pd.Series(np.linspace(15.0, 28.0, 90), index=dates)
+    r_stress, _ = x15.compute_regime_thermometer_5f(stk_dn, etf_stress, vix_stress)
+    assert r_stress > 0.70, f"Expected stressed risk_5f > 0.70, got {r_stress}"
+    assert "X16_THERM" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+
+
+
 
 
 

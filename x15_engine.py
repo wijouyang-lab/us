@@ -113,9 +113,10 @@ MODE_CFG: Dict[str, Dict[str, object]] = {
     },
 }
 
-# Shadow-only research challenger (R80 C1_R5_PLUS_M2): NOT in X15_MODES, so the live engine can never run it.
+# Shadow-only research challengers (R80 X16_SHIELD & R82 X16_THERM): NOT in X15_MODES, so live engine can never run them.
 MODE_CFG["X16_SHIELD"] = {**MODE_CFG["X15_APEX"], "breadth_shield": True}
-SHADOW_ONLY_MODES = ("X16_SHIELD",)
+MODE_CFG["X16_THERM"] = {**MODE_CFG["X15_APEX"], "regime_therm": True}
+SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM")
 BREADTH_SHIELD_MIN = 0.32      # % of S&P 500 stocks above SMA50 below which breadth top-divergence fires
 BREADTH_SHIELD_BAND = (0.55, 0.72)
 BREADTH_SHIELD_BASE_CTA = 0.65
@@ -148,6 +149,87 @@ def breadth_shield_state(close_stk: pd.DataFrame, etf_close: pd.DataFrame) -> Tu
         if len(cred) >= 60:
             cred_ok = bool(cred.iloc[-1] > cred.tail(100).mean())
     return bool(breadth50 < BREADTH_SHIELD_MIN and not cred_ok), round(breadth50, 4), cred_ok
+
+
+def compute_regime_thermometer_5f(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    vix_series: Optional[pd.Series],
+) -> Tuple[float, Dict[str, float]]:
+    """R82 5-Factor Equal-Weighted Bidirectional Regime Risk Thermometer S in [0, 1] (strictly causal at last bar).
+
+    5 orthogonal production-native dimensions (20% each):
+      1. Internal breadth (breadth50 + 63d Net New Highs - Lows 10d EMA)
+      2. Credit stress (LQD/IEF 63d return)
+      3. Volatility regime (^VIX / SMA60(^VIX))
+      4. Institutional defensive sector rotation ((XLU+XLP+XLV) / (XLY+XLK+XLI) 63d)
+      5. Commodity-to-Gold macro growth proxy (DBC / GLD 63d)
+    """
+    breadth50 = 0.5
+    if len(close_stk) >= 50:
+        last = close_stk.iloc[-1]
+        sma50 = close_stk.tail(50).mean()
+        valid = last.notna() & sma50.notna()
+        if int(valid.sum()) >= 50:
+            breadth50 = float((last[valid] > sma50[valid]).mean())
+
+    nh_nl = 0.0
+    if len(close_stk) >= 80:
+        sub = close_stk.tail(85)
+        hi63 = sub.rolling(63, min_periods=45).max().shift(1)
+        lo63 = sub.rolling(63, min_periods=45).min().shift(1)
+        v = sub.notna() & hi63.notna() & lo63.notna()
+        cnt = v.sum(axis=1).clip(lower=1)
+        nh = ((sub >= hi63) & v).sum(axis=1) / cnt
+        nl = ((sub <= lo63) & v).sum(axis=1) / cnt
+        ema = (nh - nl).ewm(span=10, adjust=False).mean()
+        if np.isfinite(float(ema.iloc[-1])):
+            nh_nl = float(ema.iloc[-1])
+    f_int = 0.5 * float(np.clip((0.68 - breadth50) / 0.43, 0.0, 1.0)) + 0.5 * float(np.clip((0.04 - nh_nl) / 0.12, 0.0, 1.0))
+
+    cred_r63 = 0.0
+    if {"LQD", "IEF"}.issubset(etf_close.columns):
+        cred = (etf_close["LQD"] / etf_close["IEF"]).replace([np.inf, -np.inf], np.nan).dropna()
+        if len(cred) >= 64 and float(cred.iloc[-64]) > 0:
+            cred_r63 = float(cred.iloc[-1] / cred.iloc[-64] - 1.0)
+    f_cred = float(np.clip((0.015 - cred_r63) / 0.045, 0.0, 1.0))
+
+    vix_rel60 = 1.0
+    if vix_series is not None:
+        vc = vix_series.dropna()
+        if len(vc) >= 25:
+            m60 = max(float(vc.tail(60).mean()), 10.0)
+            vix_rel60 = float(vc.iloc[-1]) / m60
+    f_vix = float(np.clip((vix_rel60 - 0.85) / 0.40, 0.0, 1.0))
+
+    def_rot63 = 0.0
+    req_sec = {"XLU", "XLP", "XLV", "XLY", "XLK", "XLI"}
+    if req_sec.issubset(etf_close.columns) and len(etf_close) >= 65:
+        sub_e = etf_close[list(req_sec)].tail(70).ffill()
+        def_r = (sub_e["XLU"].pct_change().fillna(0.0) + sub_e["XLP"].pct_change().fillna(0.0) + sub_e["XLV"].pct_change().fillna(0.0)) / 3.0
+        cyc_r = (sub_e["XLY"].pct_change().fillna(0.0) + sub_e["XLK"].pct_change().fillna(0.0) + sub_e["XLI"].pct_change().fillna(0.0)) / 3.0
+        rel = (1.0 + def_r).cumprod() / (1.0 + cyc_r).cumprod().clip(lower=1e-6)
+        if len(rel) >= 64 and float(rel.iloc[-64]) > 0:
+            def_rot63 = float(rel.iloc[-1] / rel.iloc[-64] - 1.0)
+    f_def = float(np.clip((def_rot63 + 0.04) / 0.10, 0.0, 1.0))
+
+    dbc_gld63 = 0.0
+    if {"DBC", "GLD"}.issubset(etf_close.columns):
+        cg = (etf_close["DBC"] / etf_close["GLD"]).replace([np.inf, -np.inf], np.nan).dropna()
+        if len(cg) >= 64 and float(cg.iloc[-64]) > 0:
+            dbc_gld63 = float(cg.iloc[-1] / cg.iloc[-64] - 1.0)
+    f_com = float(np.clip((0.02 - dbc_gld63) / 0.12, 0.0, 1.0))
+
+    risk_5f = round(0.20 * (f_int + f_cred + f_vix + f_def + f_com), 4)
+    return risk_5f, {
+        "risk_5f": risk_5f,
+        "breadth50": round(breadth50, 4),
+        "nh_nl_ema10": round(nh_nl, 4),
+        "cred_r63": round(cred_r63, 4),
+        "vix_rel60": round(vix_rel60, 4),
+        "def_rot63": round(def_rot63, 4),
+        "dbc_gld63": round(dbc_gld63, 4),
+    }
 
 
 def pick_fresh_leaders(
@@ -523,12 +605,25 @@ def compute_x15_targets(
 
         credit_stress = bool(f.spy_below_sma50 and np.isfinite(f.cred_r63) and f.cred_r63 < -0.015)
         cta_w = float(cfg["cta_w"])
+        therm_diag: Optional[Dict[str, float]] = None
         if bool(cfg.get("breadth_shield", False)):
             shield_fire, breadth50_val, _ = breadth_shield_state(close_stk, etf_close)
             shield_active = bool(credit_stress or shield_fire)
+        if bool(cfg.get("regime_therm", False)):
+            risk_5f, therm_diag = compute_regime_thermometer_5f(close_stk, etf_close, vix_series)
         if bool(cfg["joint_mv"]):
             band = cfg["cta_band"]
-            if bool(cfg.get("breadth_shield", False)) and shield_active:
+            if bool(cfg.get("regime_therm", False)):
+                if risk_5f < 0.30 and (not is_hike) and vix_val < 18.5:
+                    lo_t, hi_t, base_t = 0.15, 0.40, 0.28
+                else:
+                    u = float(np.clip((risk_5f - 0.45) / 0.40, 0.0, 1.0))
+                    lo_t, hi_t, base_t = 0.25 + 0.35 * u, 0.55 + 0.25 * u, 0.40 + 0.30 * u
+                blended = joint_multihorizon_tangency(
+                    f, d_eq_capped, d_cta, scales=cfg["joint_scales"],
+                    base_cta_w=base_t, cta_band=(lo_t, hi_t),
+                )
+            elif bool(cfg.get("breadth_shield", False)) and shield_active:
                 blended = joint_multihorizon_tangency(
                     f, d_eq_capped, d_cta, scales=cfg["joint_scales"],
                     base_cta_w=BREADTH_SHIELD_BASE_CTA, cta_band=BREADTH_SHIELD_BAND,
@@ -566,4 +661,6 @@ def compute_x15_targets(
     if bool(cfg.get("breadth_shield", False)) and is_bull:
         diag["breadth50"] = breadth50_val
         diag["breadth_shield_active"] = bool(shield_active)
+    if bool(cfg.get("regime_therm", False)) and is_bull and therm_diag is not None:
+        diag["regime_therm"] = therm_diag
     return tgt, diag
