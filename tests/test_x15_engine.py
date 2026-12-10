@@ -370,3 +370,19 @@ def test_mark_x15_3day_bear_purge_guard():
     assert list(sells.ticker) == ["AAA"]
     assert sells.strategy_id.iloc[0] == "X15_APEX"
     assert "bear-purge" in str(sells.reason.iloc[0]).lower()
+
+
+def test_quant_factor_price_covers_full_sp500_universe():
+    """Verify quant_factor_price pulls all sp500_constituents.csv stocks (not just legacy snapshot) and live CSV has >=495 S&P 500 stocks."""
+    import quant_factor_price as qfp
+
+    sp500 = set(qfp.get_sp500_universe_tickers(str(ROOT / "sp500_constituents.csv")))
+    assert len(sp500) >= 500
+    assert {"FIX", "EME", "FDX", "AZO", "EQIX"}.issubset(sp500)
+
+    df = pd.read_csv(ROOT / "quant_factor_price_history.csv", usecols=["Date", "Ticker"])
+    latest = df["Date"].max()
+    latest_tks = set(df[df["Date"] == latest]["Ticker"].astype(str))
+    covered = sp500 & latest_tks
+    assert len(covered) >= 495, f"Expected >=495 S&P 500 tickers on {latest}, got {len(covered)}"
+

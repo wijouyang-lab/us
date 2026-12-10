@@ -57,6 +57,7 @@ PRICE_HISTORY_COLUMNS = ["Date", "Ticker", "Open", "High", "Low", "Close", "Volu
 SCHEMA_VERSION = "phase2b.v2"
 
 SNAPSHOT_PATH = "quant_factor_snapshot.csv"
+SP500_UNIVERSE_PATH = "sp500_constituents.csv"
 
 
 # ============================================================================
@@ -120,6 +121,20 @@ def get_snapshot_tickers(snapshot_df):
     if "Ticker" not in snapshot_df.columns:
         return []
     tickers = [str(t).strip().upper() for t in snapshot_df["Ticker"].tolist() if str(t).strip()]
+    return sorted(dict.fromkeys(tickers))
+
+
+def get_sp500_universe_tickers(universe_path=SP500_UNIVERSE_PATH):
+    """返回 sp500_constituents.csv 中的全部标普 500 成分股代码（去重、大写、排序）。"""
+    if not universe_path or not os.path.exists(universe_path):
+        return []
+    try:
+        udf = pd.read_csv(universe_path, dtype=str, keep_default_na=False)
+    except Exception:
+        return []
+    if udf.empty or "Ticker" not in udf.columns:
+        return []
+    tickers = [str(t).strip().upper() for t in udf["Ticker"].tolist() if str(t).strip()]
     return sorted(dict.fromkeys(tickers))
 
 
@@ -273,8 +288,8 @@ def price_map_from_history(price_history_df):
 # 主入口：更新价格历史
 # ============================================================================
 def update_price_history(snapshot_path=SNAPSHOT_PATH, price_history_path=PRICE_HISTORY_PATH,
-                         start=None, end=None, fetch_func=None, rebuild=False):
-    """更新价格历史；rebuild 时覆盖历史前必须包含旧有 ticker universe 并验证完整性。"""
+                         start=None, end=None, fetch_func=None, rebuild=False, universe_path=None):
+    """更新价格历史；生产模式自动并入全部 sp500_constituents.csv 标普 500 成分股，rebuild 时验证完整性。"""
     result = {
         "snapshot_rows": 0,
         "unique_tickers": 0,
@@ -321,17 +336,22 @@ def update_price_history(snapshot_path=SNAPSHOT_PATH, price_history_path=PRICE_H
 
     result["snapshot_rows"] = int(len(snap))
     snapshot_tickers = get_snapshot_tickers(snap)
+    eff_universe_path = universe_path if universe_path is not None else (
+        SP500_UNIVERSE_PATH if snapshot_path == SNAPSHOT_PATH else ""
+    )
+    sp500_tickers = get_sp500_universe_tickers(eff_universe_path)
     existing_tickers = (
         sorted(set(existing["Ticker"].astype(str).str.strip().str.upper()) - {""})
         if not existing.empty and "Ticker" in existing.columns else []
     )
     if rebuild:
         # Full rebuild MUST preserve the whole historical universe, not only today's candidates.
-        tickers = sorted(set(snapshot_tickers).union(existing_tickers).union(MACRO_ETFS))
+        tickers = sorted(set(snapshot_tickers).union(sp500_tickers).union(existing_tickers).union(MACRO_ETFS))
     else:
-        tickers = sorted(set(snapshot_tickers).union(MACRO_ETFS))
+        tickers = sorted(set(snapshot_tickers).union(sp500_tickers).union(MACRO_ETFS))
     result["unique_tickers"] = len(tickers)
     result["snapshot_tickers"] = len(snapshot_tickers)
+    result["sp500_tickers"] = len(sp500_tickers)
     result["historical_tickers"] = len(existing_tickers)
 
     if not tickers:
