@@ -320,10 +320,10 @@ def init_account(paths=None):
         "positions": 0,
         "last_mark_date": str(pd.to_datetime(last["Date"]).date()),
         "last_strategy_review": "2026-12-10",
-        "source_poc": "R63_GROWTH_GP_35",
+        "source_poc": "R75_P0_A8_EXACT",
         "max_drawdown_target": 0.25,
         "stop_rule": "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
-        "entry_rule": "X14_GROWTH: 65% COMP_PEAD (GP Shrunk-MV) + 35% Bucketed CTA_V3 + Calm-Bull BAB_MV Recycle + LQD/IEF Credit Guard",
+        "entry_rule": "X15_APEX: COMP_PEAD (Barra 10-Sec 85% SemiCov) + CTA_V3 Shrunk-MinVar + Multi-Horizon 40d/126d Tangency + BAB_MV Recycle + Credit Guard",
         "execution_rule": "next session open",
         "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
         "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED",
@@ -345,9 +345,9 @@ def init_account(paths=None):
     reg.setdefault("effective_date", "2026-12-08")
     reg.setdefault("max_drawdown_target", 0.25)
     reg["cooldown_sessions"] = 20
-    reg.setdefault("backtest_return_20bps", 13.659)
-    reg.setdefault("backtest_sharpe_20bps", 1.201)
-    reg.setdefault("backtest_mdd_20bps", -0.1198)
+    reg.setdefault("backtest_return_20bps", 10.396)
+    reg.setdefault("backtest_sharpe_20bps", 1.270)
+    reg.setdefault("backtest_mdd_20bps", -0.0977)
     reg.setdefault("entry_rule", meta["entry_rule"])
     reg.setdefault("stop_rule", meta["stop_rule"])
     reg.setdefault("execution_rule", meta["execution_rule"])
@@ -547,6 +547,48 @@ def scan_x11(paths=None, mode=None):
     eligible = str(pd.Timestamp(nxt).date()) if nxt is not None else ""
     sig_str = str(sig.date())
     ts_now = now()
+
+    # Mid-month guard: once the account is live (has open positions or filled txns), do NOT re-emit
+    # stale prior-month-end orders whose eligible execution session is already in the past.
+    stale_mid_month = (
+        (not initial_deploy)
+        and (len(openmap) > 0 or len(txn) > 0)
+        and (nxt is None or pd.Timestamp(nxt) <= asof or pd.Timestamp(nxt) < effective_dt)
+    )
+    if stale_mid_month:
+        src_poc, ent_rule, stp_rule = STRATEGY_DESCRIPTIONS.get(
+            active,
+            (
+                active,
+                "X15_APEX: COMP_PEAD (Barra 10-Sec 85% SemiCov) + CTA_V3 Shrunk-MinVar + Multi-Horizon 40d/126d Tangency",
+                "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+            ),
+        )
+        meta.update({
+            "active_strategy_id": active,
+            "strategy_version": VERSION,
+            "source_poc": src_poc,
+            "entry_rule": ent_rule,
+            "stop_rule": stp_rule,
+            "last_signal_at": ts_now,
+            "regime": diag["regime"],
+            "is_bull": diag["is_bull"],
+            "is_rate_hike": diag["is_rate_hike"],
+            "vol_cap": diag["vol_cap"],
+        })
+        META.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        print(json.dumps({
+            "strategy_id": active,
+            "signal_date": sig_str,
+            "regime": diag["regime"],
+            "is_bull": diag["is_bull"],
+            "is_rate_hike": diag["is_rate_hike"],
+            "new_orders": 0,
+            "skipped_mid_month": True,
+            "targets_count": len(targets),
+            "total": round(sum(targets.values()), 6),
+        }, indent=2))
+        return 0
 
     # Supersede stale/out-of-target PENDING_NEXT_OPEN orders and expire pre-effective or prior-strategy pending orders.
     updated_buy_tickers = set()
@@ -946,21 +988,68 @@ def execute(paths=None):
     realized = float(meta["realized_pnl"])
     keep = []
     fills = 0
-    for _, r in pending.iterrows():
+
+    # Always process SELL orders BEFORE BUY orders on the same session so exit proceeds
+    # are credited to cash before new rebalance BUYs size against available funds.
+    open_tickers_init = set(
+        pos[pos.status.astype(str).str.upper() == "OPEN"].ticker.astype(str)
+    ) if len(pos) else set()
+
+    def _exec_order_key(rec):
+        if str(rec.get("status", "")) != "PENDING_NEXT_OPEN":
+            return (0, "", 0)
+        sd = str(rec.get("side", "")).upper()
+        tk = str(rec.get("ticker", ""))
+        # SELL exits (0) -> existing-position delta trims/rebalances (1) -> new BUYs (2)
+        if sd == "SELL":
+            prio = 0
+        elif tk in open_tickers_init:
+            prio = 1
+        else:
+            prio = 2
+        return (1, str(rec.get("eligible_execution_date", "")), prio)
+
+    ordered_pending = sorted(pending.to_dict("records"), key=_exec_order_key)
+
+    # Determine strategy rebalance deadband for target-weight delta rebalancing
+    rebal_deadband = 0.02
+    if active in X15_STRATEGY_IDS:
+        import x15_engine as _x15
+        rebal_deadband = float(_x15.deadband_for_mode(active))
+    elif active in X14_STRATEGY_IDS:
+        import x14_engine as _x14
+        rebal_deadband = float(_x14.deadband_for_mode(active))
+    elif active in X12_STRATEGY_IDS:
+        import x12_engine as _x12
+        rebal_deadband = float(_x12.REBALANCE_DEADBAND)
+
+    def _current_equity_at(ex_dt):
+        val = cash
+        if len(pos):
+            for _, pr in pos.iterrows():
+                if str(pr.get("status", "")).upper() != "OPEN":
+                    continue
+                p_ex = df[(df.Date == ex_dt) & (df.Ticker == pr.ticker)].Open
+                px_u = float(p_ex.iloc[0]) if len(p_ex) and math.isfinite(float(p_ex.iloc[0])) else float(pr.last_price)
+                val += float(pr.shares) * px_u
+        return val
+
+    for rec in ordered_pending:
+        r = pd.Series(rec)
         if str(r.status) != "PENDING_NEXT_OPEN":
-            keep.append(r.to_dict())
+            keep.append(dict(rec))
             continue
         sig = pd.Timestamp(r.signal_date)
         nxt = dates[dates > sig]
         if len(nxt) == 0 or nxt[0] > latest:
-            keep.append(r.to_dict())
+            keep.append(dict(rec))
             continue
         ex = nxt[0]
         px = df[(df.Date == ex) & (df.Ticker == r.ticker)].Open
         px = float(px.iloc[0]) if len(px) else None
         ok, why = pe.eligible_fill(sig, r.created_at, r.eligible_execution_date, ex, effective, px)
         if not ok:
-            d = r.to_dict()
+            d = dict(rec)
             d["status"] = "EXPIRED_" + why
             d["execution_status"] = d["status"]
             d["reason"] = why
@@ -973,16 +1062,16 @@ def execute(paths=None):
         amount = shares * px
         cost = amount * 0.001
         if side == "SELL":
-            m = pos[(pos.ticker == r.ticker) & (pos.status.astype(str).str.upper() == "OPEN")]
+            m = pos[(pos.ticker == r.ticker) & (pos.status.astype(str).str.upper() == "OPEN")] if len(pos) else pd.DataFrame()
             if len(m) == 0 or shares <= 0:
-                d = r.to_dict()
+                d = dict(rec)
                 d["status"] = "REJECTED_NO_POSITION"
                 keep.append(d)
                 continue
             idx = m.index[0]
             remaining = float(m.loc[idx, "shares"]) - shares
             if remaining < -1e-9:
-                d = r.to_dict()
+                d = dict(rec)
                 d["status"] = "REJECTED_OVERSIZE"
                 keep.append(d)
                 continue
@@ -994,7 +1083,7 @@ def execute(paths=None):
                 pos = pos.drop(idx)
             else:
                 pos.loc[idx, ["shares", "cost_basis", "last_price", "market_value", "unrealized_pnl", "weight_pct"]] = [remaining, float(m.loc[idx, "cost_basis"]) - basis, px, remaining * px, 0.0, 0.0]
-            d = r.to_dict()
+            d = dict(rec)
             d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px})
             keep.append(d)
             tr = txn.to_dict("records") if len(txn) else []
@@ -1003,24 +1092,81 @@ def execute(paths=None):
             fills += 1
         elif side == "BUY":
             if cooldown_blocked(r.ticker, ex, txn):
-                d = r.to_dict()
+                d = dict(rec)
                 d.update({"status": "REJECTED_COOLDOWN_20D", "execution_status": "REJECTED_COOLDOWN_20D", "reason": "20-session post-stop cooldown"})
                 keep.append(d)
                 continue
-            if len(pos) and (pos.ticker == r.ticker).any():
-                d = r.to_dict()
-                d["status"] = "REJECTED_DUPLICATE_POSITION"
+            tw = float(r.target_weight) if (pd.notna(r.get("target_weight")) and str(r.get("target_weight")).strip() != "") else 0.0
+            cur_eq = _current_equity_at(ex)
+            existing_pos = pos[(pos.ticker == r.ticker) & (pos.status.astype(str).str.upper() == "OPEN")] if len(pos) else pd.DataFrame()
+            if len(existing_pos):
+                # Fixed-share duplicate BUY still rejects; target-weight rebalance order delta-rebalances cleanly!
+                if shares > 0 or tw <= 0:
+                    d = dict(rec)
+                    d["status"] = "REJECTED_DUPLICATE_POSITION"
+                    keep.append(d)
+                    continue
+                idx = existing_pos.index[0]
+                cur_sh = float(existing_pos.loc[idx, "shares"])
+                cur_val = cur_sh * px
+                tgt_val = cur_eq * tw
+                cur_w = cur_val / cur_eq if cur_eq > 0 else 0.0
+                if abs(tw - cur_w) < rebal_deadband:
+                    d = dict(rec)
+                    d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": f"within {rebal_deadband*100:.0f}% rebalance deadband"})
+                    keep.append(d)
+                    continue
+                if tgt_val < cur_val:
+                    trim_sh = (cur_val - tgt_val) / px
+                    trim_sh = min(trim_sh, cur_sh)
+                    trim_amt = trim_sh * px
+                    trim_cost = trim_amt * 0.001
+                    basis = float(existing_pos.loc[idx, "cost_basis"]) * (trim_sh / cur_sh)
+                    proceeds = trim_amt - trim_cost
+                    cash += proceeds
+                    realized += proceeds - basis
+                    rem_sh = cur_sh - trim_sh
+                    if rem_sh <= 1e-9:
+                        pos = pos.drop(idx)
+                    else:
+                        pos.loc[idx, ["shares", "cost_basis", "last_price", "market_value", "unrealized_pnl"]] = [rem_sh, float(existing_pos.loc[idx, "cost_basis"]) - basis, px, rem_sh * px, rem_sh * px - (float(existing_pos.loc[idx, "cost_basis"]) - basis)]
+                    d = dict(rec)
+                    d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": f"rebalance trim to {tw*100:.1f}%"})
+                    keep.append(d)
+                    tr = txn.to_dict("records") if len(txn) else []
+                    tr.append({"txn_id": f"{ord_strat}|{sig.date()}|{r.ticker}|TRIM|{ex.date()}", "strategy_id": ord_strat, "signal_date": str(sig.date()), "execution_date": str(ex.date()), "ticker": r.ticker, "action": "SELL", "shares": trim_sh, "price": px, "amount": trim_amt, "cost": trim_cost, "cash_after": cash, "status": "FILLED", "reason": f"rebalance trim to {tw*100:.1f}%"})
+                    txn = pd.DataFrame(tr)
+                    fills += 1
+                    continue
+                add_sh = min((tgt_val - cur_val) / px, cash / (px * 1.001))
+                if add_sh <= 1e-9:
+                    d = dict(rec)
+                    d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": "rebalance held (insufficient free cash for top-up)"})
+                    keep.append(d)
+                    continue
+                add_amt = add_sh * px
+                add_cost = add_amt * 0.001
+                cash -= add_amt + add_cost
+                new_sh = cur_sh + add_sh
+                new_basis = float(existing_pos.loc[idx, "cost_basis"]) + add_amt + add_cost
+                pos.loc[idx, ["shares", "cost_basis", "entry_price", "last_price", "market_value", "unrealized_pnl"]] = [new_sh, new_basis, new_basis / new_sh, px, new_sh * px, new_sh * px - new_basis]
+                d = dict(rec)
+                d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": f"rebalance top-up to {tw*100:.1f}%"})
                 keep.append(d)
+                tr = txn.to_dict("records") if len(txn) else []
+                tr.append({"txn_id": f"{ord_strat}|{sig.date()}|{r.ticker}|BUY|{ex.date()}", "strategy_id": ord_strat, "signal_date": str(sig.date()), "execution_date": str(ex.date()), "ticker": r.ticker, "action": "BUY", "shares": add_sh, "price": px, "amount": add_amt, "cost": add_cost, "cash_after": cash, "status": "FILLED", "reason": f"rebalance top-up to {tw*100:.1f}%"})
+                txn = pd.DataFrame(tr)
+                fills += 1
                 continue
-            sh = min(shares, cash / (px * 1.001)) if shares > 0 else min((float(meta["equity"]) * float(r.target_weight)) / px, cash / (px * 1.001))
+            sh = min(shares, cash / (px * 1.001)) if shares > 0 else min((cur_eq * tw) / px, cash / (px * 1.001))
             if sh <= 0:
-                keep.append(r.to_dict())
+                keep.append(dict(rec))
                 continue
             amount = sh * px
             cost = amount * 0.001
             cash -= amount + cost
             pos = pd.concat([pos, pd.DataFrame([{"portfolio_id": PORTFOLIO_ID, "strategy_id": ord_strat, "ticker": r.ticker, "shares": sh, "entry_price": px, "entry_date": str(ex.date()), "cost_basis": amount + cost, "stop_price": 0.0, "last_price": px, "market_value": sh * px, "unrealized_pnl": 0.0, "weight_pct": 0.0, "status": "OPEN", "signal_date": str(sig.date())}])], ignore_index=True)
-            d = r.to_dict()
+            d = dict(rec)
             d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px})
             keep.append(d)
             tr = txn.to_dict("records") if len(txn) else []

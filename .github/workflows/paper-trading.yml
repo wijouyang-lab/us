@@ -47,14 +47,23 @@ jobs:
           echo "Scheduled EOD gate result: $RUN_EOD"
 
       - name: Install production dependencies for scheduled price refresh
-        if: github.event_name == 'schedule' && steps.window.outputs.run_eod == 'true'
+        if: (github.event_name == 'schedule' && steps.window.outputs.run_eod == 'true') || github.event_name == 'workflow_dispatch'
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-production.txt
 
       - name: Refresh completed daily OHLCV before EOD simulation
-        if: github.event_name == 'schedule' && steps.window.outputs.run_eod == 'true'
+        if: (github.event_name == 'schedule' && steps.window.outputs.run_eod == 'true') || github.event_name == 'workflow_dispatch'
         run: python quant_factor_price.py
+
+      - name: Execute, mark, scan & shadow-race X15_APEX (US-50000-001)
+        if: (github.event_name == 'schedule' && steps.window.outputs.run_eod == 'true') || github.event_name == 'workflow_dispatch'
+        run: |
+          python mom_stop12_5.py --mode execute
+          python mom_stop12_5.py --mode mark
+          python mom_stop12_5.py --mode scan
+          python mom_stop12_5.py --mode dashboard
+          python shadow_race.py
 
       - name: Update paper ledger
         if: github.event_name != 'schedule' || steps.window.outputs.run_eod == 'true'
@@ -86,6 +95,9 @@ jobs:
           if [ -f portfolio_paper_observation_dates.csv ]; then
             git add portfolio_paper_observation_dates.csv
           fi
+          for f in mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "no change to commit"
             exit 0

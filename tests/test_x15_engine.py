@@ -386,3 +386,80 @@ def test_quant_factor_price_covers_full_sp500_universe():
     covered = sp500 & latest_tks
     assert len(covered) >= 495, f"Expected >=495 S&P 500 tickers on {latest}, got {len(covered)}"
 
+
+def test_execute_processes_sells_before_buys_and_delta_rebalances():
+    """Verify SELL exits free cash BEFORE new BUYs fill, and held positions delta-rebalance cleanly."""
+    base = ROOT / ".pytest_tmp"
+    base.mkdir(exist_ok=True)
+    d = Path(tempfile.mkdtemp(dir=base))
+    dates = pd.bdate_range("2025-01-02", periods=10)
+    rows = []
+    for dt in dates:
+        for tk, px in [("OLD", 100.0), ("NEW", 50.0), ("HOLD", 100.0)]:
+            rows.append({"Date": dt.date().isoformat(), "Ticker": tk, "Open": px, "High": px, "Low": px, "Close": px, "Volume": 1000})
+    pf = d / "prices.csv"
+    pd.DataFrame(rows).to_csv(pf, index=False)
+
+    p = m.AccountPaths(
+        d / "meta.json", d / "pos.csv", d / "txn.csv", d / "pending.csv",
+        d / "hist.csv", d / "dash.json", d / "reg.json", pf, ROOT / "sp500_constituents.csv",
+    )
+    m.init_account(p)
+    meta = json.loads(p.meta.read_text(encoding="utf-8"))
+    meta.update({"effective_date": "2025-01-01", "cash": 1000.0, "equity": 50000.0})
+    p.meta.write_text(json.dumps(meta), encoding="utf-8")
+
+    # Portfolio is 98% invested: OLD ($30k) + HOLD ($19k) + $1k cash
+    pd.DataFrame([
+        {"portfolio_id": "US-50000-001", "strategy_id": "X15_APEX", "ticker": "OLD", "shares": 300.0, "entry_price": 100.0, "entry_date": "2025-01-02", "cost_basis": 30000.0, "stop_price": 0.0, "last_price": 100.0, "market_value": 30000.0, "unrealized_pnl": 0.0, "weight_pct": 60.0, "status": "OPEN", "signal_date": "2025-01-02"},
+        {"portfolio_id": "US-50000-001", "strategy_id": "X15_APEX", "ticker": "HOLD", "shares": 190.0, "entry_price": 100.0, "entry_date": "2025-01-02", "cost_basis": 19000.0, "stop_price": 0.0, "last_price": 100.0, "market_value": 19000.0, "unrealized_pnl": 0.0, "weight_pct": 38.0, "status": "OPEN", "signal_date": "2025-01-02"},
+    ]).to_csv(p.pos, index=False)
+
+    # Deliberately place BUY orders BEFORE the SELL order in CSV row order!
+    pd.DataFrame([
+        {"order_id": "X15_APEX|2025-01-06|NEW|BUY", "strategy_id": "X15_APEX", "signal_date": "2025-01-06", "created_at": "2025-01-06T22:00:00+00:00", "eligible_execution_date": "2025-01-07", "actual_execution_date": "", "ticker": "NEW", "side": "BUY", "shares": "", "target_weight": 0.50, "reference_price": 50.0, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": "rebalance"},
+        {"order_id": "X15_APEX|2025-01-06|HOLD|BUY", "strategy_id": "X15_APEX", "signal_date": "2025-01-06", "created_at": "2025-01-06T22:00:00+00:00", "eligible_execution_date": "2025-01-07", "actual_execution_date": "", "ticker": "HOLD", "side": "BUY", "shares": "", "target_weight": 0.20, "reference_price": 100.0, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": "rebalance trim"},
+        {"order_id": "X15_APEX|2025-01-06|OLD|SELL", "strategy_id": "X15_APEX", "signal_date": "2025-01-06", "created_at": "2025-01-06T22:00:00+00:00", "eligible_execution_date": "2025-01-07", "actual_execution_date": "", "ticker": "OLD", "side": "SELL", "shares": 300.0, "target_weight": 0.0, "reference_price": 100.0, "execution_price": "", "execution_status": "PENDING_NEXT_OPEN", "status": "PENDING_NEXT_OPEN", "reason": "rebalance exit"},
+    ]).to_csv(p.pending, index=False)
+
+    assert m.execute(p) == 0
+    pos = pd.read_csv(p.pos)
+    pos_map = dict(zip(pos.ticker, pos.market_value))
+    assert "OLD" not in pos_map, "OLD should have been sold first"
+    assert abs(pos_map["NEW"] - 25000.0) < 200.0, f"NEW should fill ~50% ($25k), got {pos_map.get('NEW')}"
+    assert abs(pos_map["HOLD"] - 10000.0) < 200.0, f"HOLD should delta-trim to ~20% ($10k), got {pos_map.get('HOLD')}"
+
+
+def test_scan_x15_mid_month_skips_stale_prior_month_orders():
+    """Once account has open positions, mid-month scan() must NOT emit stale prior-month-end orders."""
+    base = ROOT / ".pytest_tmp"
+    base.mkdir(exist_ok=True)
+    d = Path(tempfile.mkdtemp(dir=base))
+    p = m.AccountPaths(
+        d / "meta.json", d / "pos.csv", d / "txn.csv", d / "pending.csv",
+        d / "hist.csv", d / "dash.json", d / "reg.json",
+        ROOT / "quant_factor_price_history.csv", ROOT / "sp500_constituents.csv",
+    )
+    m.init_account(p)
+    pd.DataFrame([
+        {"portfolio_id": "US-50000-001", "strategy_id": "X15_APEX", "ticker": "UUP", "shares": 1000.0, "entry_price": 29.9, "entry_date": "2026-12-09", "cost_basis": 29900.0, "stop_price": 0.0, "last_price": 29.9, "market_value": 29900.0, "unrealized_pnl": 0.0, "weight_pct": 60.0, "status": "OPEN", "signal_date": "2026-12-09"},
+    ]).to_csv(p.pos, index=False)
+
+    assert m.scan(p) == 0
+    pend = pd.read_csv(p.pending)
+    assert len(pend) == 0, f"Mid-month scan should not emit stale Nov-30 orders; got {len(pend)}"
+
+
+def test_paper_trading_workflow_runs_x15_eod_pipeline():
+    """Verify scheduled EOD paper-trading.yml executes, marks, scans, exports, and shadow-races X15_APEX."""
+    wf = (ROOT / ".github" / "workflows" / "paper-trading.yml").read_text(encoding="utf-8")
+    assert "python quant_factor_price.py" in wf
+    assert "python mom_stop12_5.py --mode execute" in wf
+    assert "python mom_stop12_5.py --mode mark" in wf
+    assert "python mom_stop12_5.py --mode scan" in wf
+    assert "python mom_stop12_5.py --mode dashboard" in wf
+    assert "python shadow_race.py" in wf
+    assert "mom_stop12_5_pending_orders.csv" in wf
+    assert "dashboard/data/x11_shadow_race.json" in wf
+
+
