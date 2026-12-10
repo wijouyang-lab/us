@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T14:01:20Z",
-  "market_updated_at": "2026-12-10T14:01:17Z",
-  "technical_updated_at": null,
+  "generated_at": "2026-12-10T14:16:43Z",
+  "market_updated_at": "2026-12-10T14:16:42Z",
+  "technical_updated_at": "2026-12-10T14:16:43Z",
   "network_status": "ok",
   "quote_backends": [
     "yfinance",
@@ -17,13 +17,14 @@
     "missing": []
   },
   "stocks": {
-    "total": 1,
-    "core": 1,
+    "total": 2,
+    "core": 2,
     "observation": 0,
     "kline_ok": 0,
-    "technical_ok": 0,
+    "technical_ok": 1,
     "price_source_breakdown": {
-      "realtime_unverified": 1
+      "realtime_unverified": 1,
+      "realtime": 1
     }
   },
   "review": {
@@ -40,17 +41,17 @@
   "warnings": [
     "AES: 仅取得 1 个完整交易日（目标 180，下限 60），MA50 等技术指标可靠性下降"
   ],
-  "ai_status": "pending",
+  "ai_status": "partial",
   "ai_calls": 0,
   "runtimes": {
     "scan": {
       "latest": {
         "run_id": 48562676664,
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "created_at": "2026-12-10T14:00:34Z",
         "started_at": "2026-12-10T14:00:34Z",
-        "updated_at": "2026-12-10T14:00:37Z",
+        "updated_at": "2026-12-10T14:11:23Z",
         "head_sha": "cd9f3826eae5",
         "event": "workflow_dispatch",
         "run_number": 224,
@@ -58,9 +59,9 @@
         "html_url": "https://github.com/wijouyang-lab/us/actions/runs/48562676664"
       },
       "last_success": {
-        "run_id": 48234766123,
-        "completed_at": "2026-12-09T05:20:02Z",
-        "head_sha": "27b57f3f776c"
+        "run_id": 48562676664,
+        "completed_at": "2026-12-10T14:11:23Z",
+        "head_sha": "cd9f3826eae5"
       },
       "error": null
     },
