@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T13:30:56Z",
+  "generated_at": "2026-12-10T13:45:52Z",
   "source": "FRED + ISM + EIA",
   "count": 11,
   "ok": 11,
@@ -44,7 +44,7 @@
     {
       "key": "core_cpi_yoy",
       "name": "核心CPI年率",
-      "value": 2.6,
+      "value": 2.9,
       "unit": "%",
       "date": "2026-10-01",
       "prev": 2.57,
@@ -128,11 +128,11 @@
     {
       "key": "claims",
       "name": "每周初请失业金人数",
-      "value": 181.0,
+      "value": 193.0,
       "unit": "K",
-      "date": "2026-11-28",
-      "prev": 191.0,
-      "change": -10.0,
+      "date": "2026-12-05",
+      "prev": 181.0,
+      "change": 12.0,
       "source": "FRED ICSA",
       "note": "单位：千人",
       "source_status": "primary"
