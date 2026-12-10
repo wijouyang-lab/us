@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""9-Strategy Paper Shadow Race Tracker: X12_GROWTH/APEX/PIT vs X11 family vs X7_TRIN_ME.
+"""12-Strategy Paper Shadow Race Tracker: X14_GROWTH/APEX/PIT vs X12 family vs X11 family vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -19,14 +19,18 @@ import pandas as pd
 import mom_stop12_5 as m
 import x11_apex_engine as x11
 import x12_engine as x12
+import x14_engine as x14
 
 ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X12_GROWTH", "X12_GROWTH", "Primary Live Champion (65/35)"),
-    ("X12_APEX", "X12_APEX", "Max-Sharpe & Calmar Champion (45/55)"),
-    ("X12_PIT", "X12_PIT", "Strict Clean-PIT Champion (3-Engine)"),
+    ("X14_GROWTH", "X14_GROWTH", "Primary Live Champion (GP-MV 65/35)"),
+    ("X14_APEX", "X14_APEX", "Max-Sharpe & Calmar Champion (Joint-MV)"),
+    ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
+    ("X12_GROWTH", "X12_GROWTH", "Prior Live Champion (R55 65/35)"),
+    ("X12_APEX", "X12_APEX", "X12 Max-Sharpe Track (45/55)"),
+    ("X12_PIT", "X12_PIT", "X12 3-Engine Clean-PIT Track"),
     ("X11_APEX", "X11_APEX", "Prior Live Champion (R48)"),
     ("X11_R49_SORTINO", "X11_R49_SORTINO", "R49 Challenger (Sortino-Mom)"),
     ("X11_PIT", "X11_PIT", "X11 Strict PIT Track"),
@@ -36,7 +40,12 @@ RACE_STRATEGIES = [
 ]
 
 
-def _compute_targets(close_stk, open_stk, etf_close, irx_pct, sector_map, held, mode: str, pv20=None):
+def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None):
+    if mode in x14.X14_MODES:
+        return x14.compute_x14_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode=mode, portfolio_vol_20d=pv20,
+        )
     if mode in x12.X12_MODES:
         return x12.compute_x12_targets(
             close_stk, etf_close, irx_pct, sector_map,
@@ -51,8 +60,10 @@ def _compute_targets(close_stk, open_stk, etf_close, irx_pct, sector_map, held, 
 def _simulate_shadow_ytd(
     close_stk: pd.DataFrame,
     open_stk: pd.DataFrame,
+    vol_stk: pd.DataFrame,
     etf_close: pd.DataFrame,
     irx_pct: pd.Series,
+    vix_series: pd.Series,
     sector_map: Dict[str, str],
     mode: str,
     start_date: str = "2026-01-02",
@@ -86,17 +97,19 @@ def _simulate_shadow_ytd(
     port_rets: List[float] = []
     trades = 0
     bear_streak = 0
+    is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
+    deadband = x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0)
 
     for t in range(start_idx - 1, len(dates)):
         # Execute pending T+1 target weights at open of session t (cost = slippage_bps * turnover)
         if pending_tgt is not None:
             eff_tgt = dict(pending_tgt)
-            if is_x12 and weights:
+            if deadband > 0 and weights:
                 for k in list(set(weights) | set(eff_tgt)):
                     cw = weights.get(k, 0.0)
                     tw = eff_tgt.get(k, 0.0)
-                    if tw > 0 and cw > 0 and abs(tw - cw) < x12.REBALANCE_DEADBAND:
+                    if tw > 0 and cw > 0 and abs(tw - cw) < deadband:
                         eff_tgt[k] = cw
             turnover = 0.5 * sum(
                 abs(eff_tgt.get(k, 0.0) - weights.get(k, 0.0))
@@ -132,8 +145,10 @@ def _simulate_shadow_ytd(
             tgt, _ = _compute_targets(
                 close_stk.iloc[: t + 1],
                 open_stk.iloc[: t + 1],
+                vol_stk.iloc[: t + 1],
                 etf_close.iloc[: t + 1],
                 irx_pct.iloc[: t + 1],
+                vix_series.iloc[: t + 1],
                 sector_map,
                 held=held,
                 mode=mode,
@@ -144,7 +159,7 @@ def _simulate_shadow_ytd(
             # Daily vol-adaptive stop & 3-day confirmed bear-purge check on open stock positions
             new_w = dict(weights)
             changed = False
-            purge_now = mode.startswith(("X11", "X12")) and (not is_bull_t) and (bear_streak >= 3)
+            purge_now = mode.startswith(("X11", "X12", "X14")) and (not is_bull_t) and (bear_streak >= 3)
             for tk in list(weights.keys()):
                 if tk in etf_set or tk not in close_stk.columns:
                     continue
@@ -152,7 +167,11 @@ def _simulate_shadow_ytd(
                 if len(s) < 20:
                     continue
                 v60 = float(s.pct_change().tail(60).std() * np.sqrt(252.0))
-                stop_ratio = x12.vol_adaptive_stop_ratio(v60, is_bull_t) if is_x12 else x11.vol_adaptive_stop_ratio(v60, is_bull_t)
+                stop_ratio = (
+                    x14.vol_adaptive_stop_ratio(v60, is_bull_t)
+                    if is_x14
+                    else (x12.vol_adaptive_stop_ratio(v60, is_bull_t) if is_x12 else x11.vol_adaptive_stop_ratio(v60, is_bull_t))
+                )
                 line = float(s.tail(20).max()) * stop_ratio
                 if float(s.iloc[-1]) < line or purge_now:
                     freed = new_w.pop(tk)
@@ -193,16 +212,20 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     sectors = m._sector_map()
     close_all = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()
     open_all = df.pivot(index="Date", columns="Ticker", values="Open").sort_index() if "Open" in df.columns else close_all.copy()
+    vol_all = df.pivot(index="Date", columns="Ticker", values="Volume").sort_index() if "Volume" in df.columns else pd.DataFrame(0.0, index=close_all.index, columns=close_all.columns)
     valid_dates = close_all.index[close_all["SPY"].notna()]
     close_all = close_all.loc[valid_dates]
     open_all = open_all.reindex(valid_dates)
+    vol_all = vol_all.reindex(valid_dates)
 
     etf_cols = [c for c in close_all.columns if c in m.X11_ETF_SET]
     etf_close = close_all[etf_cols].copy()
     stk_cols = [c for c in close_all.columns if c in sectors and c not in m.X11_ETF_SET and not str(c).startswith("^")]
     close_stk = close_all[stk_cols].copy()
     open_stk = open_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(close_stk)
+    vol_stk = vol_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(0.0)
     irx_pct = close_all["^IRX"].dropna().reindex(valid_dates).ffill() if "^IRX" in close_all.columns else pd.Series(dtype=float)
+    vix_series = close_all["^VIX"].dropna().reindex(valid_dates).ffill() if "^VIX" in close_all.columns else pd.Series(dtype=float)
 
     # SPY benchmark YTD
     spy_sub = etf_close["SPY"].loc[etf_close.index >= pd.Timestamp(start_date)].dropna()
@@ -213,10 +236,10 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
         tgt, diag = _compute_targets(
-            close_stk, open_stk, etf_close, irx_pct, sectors, held=(), mode=mode
+            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode
         )
         ytd = _simulate_shadow_ytd(
-            close_stk, open_stk, etf_close, irx_pct, sectors, mode=mode, start_date=start_date
+            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, mode=mode, start_date=start_date
         )
         top_holdings = [
             {"ticker": k, "weight_pct": round(v * 100.0, 2)}
