@@ -472,4 +472,41 @@ def test_review_workflow_self_sufficient_for_x15_external_trigger():
     assert "提交 X15_APEX 独立账本" in wf
 
 
+def test_x15_lev14_margin_research_benchmark_isolated_from_live_production():
+    """Verify X15_LEV14 (C5 1.4x Margin Research) is registered ONLY for read-only Shadow Race, never live 1.0x US-50000-001."""
+    import shadow_race as sr
+
+    # Hard production isolation: live engine must never accept or execute X15_LEV14
+    assert "X15_LEV14" not in m.X15_STRATEGY_IDS
+    assert "X15_LEV14" not in x15.X15_MODES
+
+    reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
+    assert reg["active_strategy_id"] == "X15_APEX"
+    ids = {s["id"]: s for s in reg["strategy_archive"]}
+    assert "X15_LEV14" in ids
+    assert ids["X15_LEV14"]["status"] == "RESEARCH_MARGIN"
+    assert abs(ids["X15_LEV14"]["sharpe_20bps"] - 1.263) < 1e-6
+
+    race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
+    assert "X15_LEV14" in race_ids
+    assert race_ids[0] == "X15_APEX"
+
+    # Vol-targeted scaling math: 1.4x when calm (pv20 <= 0.11), throttles down toward 1.0x when vol spikes, never borrows for SHY
+    base = {"AAPL": 0.50, "GLD": 0.20, "SHY": 0.28}
+    w_calm, sc_calm = sr._scale_x15_margin_14x(base, pv20=0.09)
+    assert abs(sc_calm - 1.40) < 1e-9
+    assert abs(w_calm["AAPL"] - 0.70) < 1e-9
+    assert abs(w_calm["GLD"] - 0.28) < 1e-9
+    assert "SHY" not in w_calm  # 0.70 + 0.28 == 0.98 == MAX_TOTAL, no margin borrowed for SHY
+
+    w_hi, sc_hi = sr._scale_x15_margin_14x({"AAPL": 0.60, "GLD": 0.38}, pv20=0.20)
+    assert abs(sc_hi - 1.00) < 1e-9
+    assert abs(sum(w_hi.values()) - 0.98) < 1e-9
+
+    lab_html = (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+    assert "X15_LEV14" in lab_html
+    assert "RESEARCH_MARGIN" in lab_html
+
+
+
 

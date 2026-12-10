@@ -249,11 +249,12 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   if(!el||!r||!r.strategies) return;
   var byId={};
   r.strategies.forEach(function(s){byId[s.id]=s;});
-  var picks=['X15_APEX','X15_GROWTH','X14_APEX'].filter(function(id){return byId[id];});
+  var picks=['X15_APEX','X15_GROWTH','X15_LEV14','X14_APEX'].filter(function(id){return byId[id];});
   var spy=r.spy_benchmark||{};
   var html=picks.map(function(id,idx){
     var s=byId[id], y=Number(s.ytd_return_pct||0), sh=Number(s.ytd_sharpe||0), md=Number(s.ytd_mdd_pct||0);
-    return '<div class="lab-chip'+(idx===0?' win':'')+'">'+(idx===0?'🏆 ':'')+esc(id)
+    var lbl=id==='X15_LEV14'?'🔬 X15_LEV14 (1.4x研究)':(idx===0?'🏆 '+esc(id):esc(id));
+    return '<div class="lab-chip'+(idx===0?' win':'')+'"'+(id==='X15_LEV14'?' style="border-color:#fdba74;background:#fff7ed"':'')+'>'+lbl
       +'<strong>'+(y>=0?'+':'')+y.toFixed(2)+'%</strong>'
       +' <span style="color:#64748b">· 夏普 '+sh.toFixed(2)+' · 回撤 '+md.toFixed(1)+'%</span></div>';
   }).join('');

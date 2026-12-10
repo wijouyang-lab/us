@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""14-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH vs X14 family vs X12 family vs X11 family vs X7_TRIN_ME.
+"""15-Strategy Paper Shadow Race Tracker: X15_APEX/GROWTH/LEV14(Margin Research) vs X14 vs X12 vs X11 vs X7_TRIN_ME.
 
 Purely causal, read-only shadow comparison over the live multi-year price history
 (no brokerage orders, never modifies US-50000-001 production ledger files).
@@ -28,6 +28,7 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 RACE_STRATEGIES = [
     ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
+    ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
     ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
@@ -43,7 +44,32 @@ RACE_STRATEGIES = [
 ]
 
 
+MARGIN_SPREAD_ANN = 0.015  # IBKR Pro benchmark margin financing spread (^IRX + 1.50%/yr)
+
+
+def _scale_x15_margin_14x(base_tgt: Dict[str, float], pv20: float | None = None) -> tuple[Dict[str, float], float]:
+    """Read-only C5_LEV_14X_NOSHORT research overlay: scale active (non-SHY) X15_APEX weights 1.0x..1.4x by vol."""
+    scale = 1.40
+    if pv20 is not None and math.isfinite(pv20) and pv20 > 0.11:
+        scale = max(1.0, min(1.40, 1.40 * (0.11 / pv20)))
+    active_w = {k: v * scale for k, v in base_tgt.items() if k != x11.SAFE}
+    tot_act = sum(active_w.values())
+    if tot_act < x15.MAX_TOTAL:
+        active_w[x11.SAFE] = x15.MAX_TOTAL - tot_act
+    return active_w, scale
+
+
 def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None):
+    if mode == "X15_LEV14":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X15_APEX", portfolio_vol_20d=pv20,
+        )
+        scaled_tgt, scale = _scale_x15_margin_14x(base_tgt, pv20=pv20)
+        diag = dict(diag)
+        diag["margin_scale"] = round(scale, 3)
+        diag["gross_leverage"] = round(sum(scaled_tgt.values()), 3)
+        return scaled_tgt, diag
     if mode in x15.X15_MODES:
         return x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -105,11 +131,12 @@ def _simulate_shadow_ytd(
     port_rets: List[float] = []
     trades = 0
     bear_streak = 0
-    is_x15 = mode in x15.X15_MODES
+    is_x15_margin = mode == "X15_LEV14"
+    is_x15 = mode in x15.X15_MODES or is_x15_margin
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
-        x15.deadband_for_mode(mode)
+        x15.deadband_for_mode("X15_APEX" if is_x15_margin else mode)
         if is_x15
         else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
     )
@@ -134,7 +161,7 @@ def _simulate_shadow_ytd(
             weights = dict(eff_tgt)
             pending_tgt = None
 
-        # Mark-to-market daily return from t-1 to t
+        # Mark-to-market daily return from t-1 to t (charging IBKR ^IRX + 1.50%/yr when gross > 1.0)
         if t >= start_idx:
             day_ret = 0.0
             for tk, w in weights.items():
@@ -143,6 +170,10 @@ def _simulate_shadow_ytd(
                     c_prv = float(all_close[tk].iloc[t - 1])
                     if math.isfinite(c_now) and math.isfinite(c_prv) and c_prv > 0:
                         day_ret += w * (c_now / c_prv - 1.0)
+            long_gross = sum(w for w in weights.values() if w > 0)
+            if long_gross > 1.0:
+                rf_t = float(irx_pct.iloc[t]) / 100.0 if (len(irx_pct) > t and math.isfinite(float(irx_pct.iloc[t]))) else 0.04
+                day_ret -= (long_gross - 1.0) * (rf_t + MARGIN_SPREAD_ANN) / 252.0
             nav *= 1.0 + day_ret
             port_rets.append(day_ret)
             nav_series.append(round(nav, 2))
@@ -192,7 +223,9 @@ def _simulate_shadow_ytd(
                 line = float(s.tail(20).max()) * stop_ratio
                 if float(s.iloc[-1]) < line or purge_now:
                     freed = new_w.pop(tk)
-                    new_w[x11.SAFE] = new_w.get(x11.SAFE, 0.0) + freed
+                    rem_tot = sum(new_w.values())
+                    if rem_tot < x15.MAX_TOTAL:
+                        new_w[x11.SAFE] = new_w.get(x11.SAFE, 0.0) + min(freed, x15.MAX_TOTAL - rem_tot)
                     changed = True
             if changed:
                 pending_tgt = new_w
@@ -272,17 +305,21 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         ]
         stk_pct = round(sum(v for k, v in tgt.items() if k not in m.X11_ETF_SET) * 100.0, 2)
         etf_pct = round(sum(v for k, v in tgt.items() if k in m.X11_ETF_SET) * 100.0, 2)
+        gross_pct = round(stk_pct + etf_pct, 2)
+        cash_pct = round(100.0 - gross_pct, 2) if mode == "X15_LEV14" else round(max(0.0, 100.0 - gross_pct), 2)
         entries.append({
             "id": sid,
             "mode": mode,
             "role": role,
+            "is_margin_research": mode == "X15_LEV14",
             "regime": diag["regime"],
             "is_bull": diag["is_bull"],
             "is_rate_hike": diag["is_rate_hike"],
             "vol_cap": diag["vol_cap"],
             "stock_weight_pct": stk_pct,
             "etf_weight_pct": etf_pct,
-            "cash_weight_pct": round(max(0.0, 100.0 - stk_pct - etf_pct), 2),
+            "cash_weight_pct": cash_pct,
+            "gross_weight_pct": gross_pct,
             "positions_count": len(tgt),
             "top_holdings": top_holdings,
             **ytd,
