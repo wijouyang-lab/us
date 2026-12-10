@@ -463,3 +463,13 @@ def test_paper_trading_workflow_runs_x15_eod_pipeline():
     assert "dashboard/data/x11_shadow_race.json" in wf
 
 
+def test_review_workflow_self_sufficient_for_x15_external_trigger():
+    """Verify external-triggered review.yml refreshes prices before execute and persists X15 even if legacy skips."""
+    wf = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
+    assert wf.index("python quant_factor_price.py") < wf.index("python mom_stop12_5.py --mode execute")
+    assert "python mom_stop12_5.py --mode mark" in wf
+    assert "python shadow_race.py" in wf
+    assert "提交 X15_APEX 独立账本" in wf
+
+
+

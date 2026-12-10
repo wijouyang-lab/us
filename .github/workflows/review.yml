@@ -54,8 +54,12 @@ jobs:
       # flag 未设（默认）→ 走 else 分支，与改动前逐字节一致。
       - name: MOM_STOP12.5 paper mark / execute
         run: |
+          python quant_factor_price.py
           python mom_stop12_5.py --mode execute
           python mom_stop12_5.py --mode mark
+          python mom_stop12_5.py --mode scan
+          python mom_stop12_5.py --mode dashboard
+          python shadow_race.py
 
       - name: 更新 $50,000 Portfolio Ledger
         if: hashFiles('.review_session_ready') != '' && hashFiles('.review_session_skipped') == ''
@@ -138,7 +142,7 @@ jobs:
           git rm -f us_stocks_pending_*.csv 2>/dev/null || true
 
           # MOM_STOP12.5 independent ledger payload
-          for f in strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json; do
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
 
@@ -174,4 +178,25 @@ jobs:
 
           echo "::error::复盘数据无法推送到 main（已重试 5 次）"
           git status --porcelain
+          exit 1
+
+      - name: 提交 X15_APEX 独立账本（旧复盘跳过时兜底）
+        if: success() && (hashFiles('.review_session_ready') == '' || hashFiles('.review_session_skipped') != '')
+        run: |
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "ℹ️ X15_APEX 账本无新变更"
+            exit 0
+          fi
+          git commit -m "chore(x15): persist EOD paper execution, mark & shadow race $(date +%Y-%m-%d)"
+          if [ -n "$(git status --porcelain)" ]; then
+            git stash push -u -m "review-x15-fallback-leftovers" || exit 1
+          fi
+          if bash tools/ci/push_with_retry.sh 5 5; then
+            echo "X15_APEX 盘后账本已独立推送到 main"
+            exit 0
+          fi
+          echo "::error::X15_APEX 账本无法推送到 main"
           exit 1
