@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T16:16:01Z",
-  "asof": "2026-12-10T16:15:52Z",
+  "generated_at": "2026-12-10T16:31:06Z",
+  "asof": "2026-12-10T16:30:58Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -62,7 +62,7 @@
       "key": "fg_score",
       "label": "恐惧贪婪",
       "group": "情绪",
-      "value": 27.06,
+      "value": 26.71,
       "unit": "",
       "status": "ok",
       "source": "market_indicators"
