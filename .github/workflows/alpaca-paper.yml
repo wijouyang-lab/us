@@ -1,0 +1,113 @@
+name: Alpaca Paper Execution (X15_APEX)
+
+# 物理隔离纸账户执行工作流：
+#   - 美东 09:40（开盘 10 分钟后）执行 4 道防黑天鹅护栏 + 限价下单（先卖后买、仅整数股、个股自动挂 -15% GTC 止损）
+#   - 美东 16:15（收盘后 15 分钟）只读同步 Alpaca 真实持仓、净值与成交记录到网页看板
+#   - 永不修改 mom_stop12_5_*.csv；代码硬锁 https://paper-api.alpaca.markets 且强校验 PK 纸账户密钥
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "执行模式：execute（开盘实盘下单+同步）或 sync_only（仅只读同步）"
+        required: true
+        default: "execute"
+        type: choice
+        options:
+          - execute
+          - sync_only
+  schedule:
+    # 09:40 ET: 13:40 UTC (EDT) / 14:40 UTC (EST)
+    - cron: "40 13 * * 1-5"
+    - cron: "40 14 * * 1-5"
+    # 16:15 ET: 20:15 UTC (EDT) / 21:15 UTC (EST)
+    - cron: "15 20 * * 1-5"
+    - cron: "15 21 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-stock-ledger
+  cancel-in-progress: false
+
+jobs:
+  alpaca-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Determine NY execution window
+        id: gate
+        run: |
+          python - << 'EOF'
+          import os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          ev = os.environ.get("GITHUB_EVENT_NAME", "")
+          inp = os.environ.get("INPUT_MODE", "execute")
+          out_path = os.environ["GITHUB_OUTPUT"]
+          if ev == "workflow_dispatch":
+              mode = inp
+              run_flag = "true"
+          else:
+              ny = datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York"))
+              hhmm = ny.hour * 60 + ny.minute
+              if ny.weekday() >= 5:
+                  run_flag, mode = "false", "skip"
+              elif 9 * 60 + 35 <= hhmm <= 10 * 60 + 20:
+                  run_flag, mode = "true", "execute"
+              elif 16 * 60 + 5 <= hhmm <= 16 * 60 + 50:
+                  run_flag, mode = "true", "sync_only"
+              else:
+                  run_flag, mode = "false", "skip"
+          with open(out_path, "a", encoding="utf-8") as f:
+              f.write(f"should_run={run_flag}\n")
+              f.write(f"mode={mode}\n")
+          print(f"Alpaca gate: event={ev} should_run={run_flag} mode={mode}")
+          EOF
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+
+      - name: Install production dependencies
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-production.txt
+
+      - name: Run Alpaca Paper Executor
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          ALPACA_PAPER_API_KEY: ${{ secrets.ALPACA_PAPER_API_KEY }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY }}
+        run: |
+          if [ "${{ steps.gate.outputs.mode }}" = "sync_only" ]; then
+            python broker_executor.py --broker alpaca_paper --sync-only
+          else
+            python broker_executor.py --broker alpaca_paper
+          fi
+
+      - name: Commit read-only broker snapshot
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          if [ -f dashboard/data/broker_paper.json ] && ! git diff --quiet -- dashboard/data/broker_paper.json; then
+            git pull origin main --rebase
+            git add dashboard/data/broker_paper.json
+            git commit -m "chore(broker): sync alpaca paper snapshot [skip ci]"
+            git push origin main
+          else
+            echo "No broker snapshot changes to commit."
+          fi

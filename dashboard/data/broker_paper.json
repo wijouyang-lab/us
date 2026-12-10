@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "status": "AWAITING_FIRST_SYNC",
+  "broker": "alpaca_paper",
+  "is_paper": true,
+  "generated_at": null,
+  "account": {},
+  "guardrails": {
+    "macro_shock_active": false,
+    "buy_gap_up_max_pct": 3.0,
+    "buy_gap_down_min_pct": -7.0,
+    "intraday_hard_stop_pct": -15.0,
+    "integer_shares_only": true,
+    "zero_leverage_cap_pct": 98.0
+  },
+  "positions": [],
+  "recent_orders": [],
+  "last_run_actions": []
+}

@@ -264,4 +264,56 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   }
   el.innerHTML=html;
 }).catch(function(){});
+
+// Physically-isolated Alpaca Paper Broker Live Card (read-only snapshot from broker_executor.py)
+fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){
+  var el=document.getElementById('brokerPaperWrap');
+  if(!el||!b) return;
+  var acct=b.account||{};
+  var grd=b.guardrails||{};
+  if(b.status==='AWAITING_FIRST_SYNC'||!acct.account_id){
+    el.innerHTML='<div style="padding:12px 14px;border-radius:12px;border:1px solid #bfdbfe;background:#eff6ff;font-size:12.5px;color:#1e3a8a">'
+      +'<strong>🏦 Alpaca Paper 真实券商模拟盘（物理隔离 · PK 纸账户锁）已就绪</strong>'
+      +'<div style="margin-top:4px;color:#475569">等待首次运行 GitHub Actions「<code>Alpaca Paper Execution (X15_APEX)</code>」或美东 09:40 自动开盘执行后，此处将实时展示券商真实持仓、限价单成交记录与 4 道防黑天鹅护栏状态。</div>'
+      +'</div>';
+    return;
+  }
+  var ret=Number(acct.return_pct||0);
+  var rcol=ret>=0?'#166534':'#b91c1c';
+  var mktBadge=b.market_open?'<span class="mom-pill bull">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
+  var shockBadge=grd.macro_shock_active?'<span class="mom-pill bear">🚨 宏观熔断暂停买入</span>':'<span class="mom-pill bull">🛡 4道护栏正常</span>';
+  var spyTxt=grd.spy_change_pct!==null&&grd.spy_change_pct!==undefined?((grd.spy_change_pct>=0?'+':'')+Number(grd.spy_change_pct).toFixed(2)+'%'):'—';
+  var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
+  var html='<div style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;overflow:hidden">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#f8fafc,#eff6ff);border-bottom:1px solid #e2e8f0">'
+    +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · Alpaca Paper</strong> <span style="font-size:11px;color:#64748b">账号 '+esc(acct.account_id)+' · 物理隔离 · 仅整数股</span></div>'
+    +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+shockBadge+'<span style="font-size:11px;color:#64748b">同步 '+esc((b.generated_at||'').replace('T',' ').slice(0,16))+' UTC</span></div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
+    +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.equity)+'</div></div>'
+    +'<div><div style="color:#64748b">收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
+    +'<div><div style="color:#64748b">可用现金</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.cash)+'</div></div>'
+    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">限价+'+(grd.buy_gap_up_max_pct||3)+'% / 熔断'+(grd.buy_gap_down_min_pct||-7)+'% / 止损'+(grd.intraday_hard_stop_pct||-15)+'%</div></div>'
+    +'</div>';
+  var pos=b.positions||[];
+  if(pos.length){
+    html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th></tr></thead><tbody>'
+      +pos.map(function(p){
+        var pl=Number(p.unrealized_pl||0), pc=pl>=0?'#166534':'#b91c1c';
+        return '<tr><td><strong>'+esc(p.symbol)+'</strong>'+(p.is_etf?' <span style="font-size:10px;color:#64748b">ETF</span>':'')+'</td><td>'+esc(p.qty)+'</td><td>'+money(p.avg_entry_price)+'</td><td>'+money(p.current_price)+'</td><td style="font-weight:700">'+money(p.market_value)+'</td><td>'+Number(p.weight_pct||0).toFixed(1)+'%</td><td style="color:'+pc+';font-weight:700">'+(pl>=0?'+':'')+money(pl)+' ('+(Number(p.unrealized_plpc||0)>=0?'+':'')+Number(p.unrealized_plpc||0).toFixed(2)+'%)</td></tr>';
+      }).join('')
+      +'</tbody></table></div>';
+  }
+  var ords=(b.recent_orders||[]).slice(0,8);
+  if(ords.length){
+    html+='<div style="padding:0 14px 12px;overflow-x:auto"><div style="font-size:11.5px;font-weight:700;color:#475569;margin:4px 0 6px">最近券商委托记录 ('+ords.length+' 笔)</div><table class="mom-tbl"><thead><tr><th>时间</th><th>方向</th><th>代码</th><th>类型</th><th>股数/成交</th><th>限价/止损</th><th>成交均价</th><th>状态</th></tr></thead><tbody>'
+      +ords.map(function(o){
+        var pxTxt=o.limit_price?('限 '+money(o.limit_price)):(o.stop_price?('止 '+money(o.stop_price)):'—');
+        return '<tr><td>'+esc((o.created_at||'').replace('T',' ').slice(0,16))+'</td><td>'+sideBadge(o.side)+'</td><td><strong>'+esc(o.symbol)+'</strong></td><td>'+esc(o.order_type)+'</td><td>'+esc(o.filled_qty)+'/'+esc(o.qty)+'</td><td>'+pxTxt+'</td><td>'+(o.filled_avg_price?money(o.filled_avg_price):'—')+'</td><td><span style="font-size:11px;font-weight:700;color:#334155">'+esc(o.status)+'</span></td></tr>';
+      }).join('')
+      +'</tbody></table></div>';
+  }
+  html+='</div>';
+  el.innerHTML=html;
+}).catch(function(){});
 })();
