@@ -2131,7 +2131,10 @@
       else if (d < -0.05) { dir = '低于预期'; cls = 'down'; }
       else { dir = '符合预期'; cls = 'flat'; }
     }
-    var sched = macroScheduleInfo(it.key, it);
+    var matchedInd = (DATA && DATA.macro_indicators && DATA.macro_indicators.items)
+      ? DATA.macro_indicators.items.find(function (x) { return x && x.key === it.key; })
+      : null;
+    var sched = macroScheduleInfo(it.key, matchedInd || it);
     var nextTag = sched.nextBj
       ? '<span class="mf-d" title="' + esc((sched.nextEt || '') + (sched.rule ? ' · ' + sched.rule : '')) + '" style="color:#1d4ed8;font-weight:600">⏰ 下次 ' + esc(sched.nextBj.slice(5)) + (sched.countdown ? ' (' + esc(sched.countdown) + ')' : '') + '</span>'
       : '';
@@ -2178,7 +2181,10 @@
     var chgCls = chg === null ? '' : (chg > 0 ? 'up' : (chg < 0 ? 'down' : 'flat'));
     var chgTxt = chg === null ? '' : ((chg > 0 ? '+' : '') + fmt(chg, unit === '%' ? 2 : 0) +
       (unit === '%' ? 'pp' : (unit === 'K' ? 'K' : '')));
-    var sched = macroScheduleInfo(it.key, it);
+    var matchedInd = (DATA && DATA.macro_indicators && DATA.macro_indicators.items)
+      ? DATA.macro_indicators.items.find(function (x) { return x && x.key === it.key; })
+      : null;
+    var sched = macroScheduleInfo(it.key, matchedInd || it);
     var f = forecastFor(it.key);
     var dateTxt = macroDateLabel(it.date, sched.freq) || (f && f.period ? ('数据期 ' + String(f.period)) : '');
     var meta = [];
