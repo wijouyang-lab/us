@@ -82,6 +82,9 @@ flowchart TD
   2. 历史最大净值偏差 `≤ 1.0%`；
   3. 平均成交滑点 `≤ 30 bps`。
 - **切换到 IBKR Paper（零改动策略与护栏）**：详见 [docs/IBKR_MIGRATION_CHECKLIST.md](./IBKR_MIGRATION_CHECKLIST.md)。
+- **可选手机事件推送（零依赖，仅关键事件触发）**：在 GitHub Repo → `Settings → Secrets and variables → Actions` 中任选填以下密钥之一即可自动开启（不填则静默跳过，绝不影响运行）：
+  - Telegram：`NOTIFY_TELEGRAM_BOT_TOKEN` + `NOTIFY_TELEGRAM_CHAT_ID`
+  - 飞书机器人：`NOTIFY_FEISHU_WEBHOOK` / 钉钉机器人：`NOTIFY_DINGTALK_WEBHOOK` / Discord：`NOTIFY_DISCORD_WEBHOOK` / iOS Bark：`NOTIFY_BARK_URL`
 
 ---
 

@@ -171,10 +171,10 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     var impC=Number(th.implied_corr_10d||0.25);
     var corrHot=!!th.corr_gate_active;
     var fCard=function(t,v,sub,alert){
-      return '<div style="padding:7px 9px;border-radius:8px;border:1px solid '+(alert?'#fca5a5':'#e2e8f0')+';background:'+(alert?'#fef2f2':'#f8fafc')+'">'
+      return '<div style="padding:7px 9px;border-radius:8px;border:1px solid '+(alert?'#fca5a5':'#e2e8f0')+';background:'+(alert?'#fef2f2':'#f8fafc')+';min-width:0">'
         +'<div style="font-size:10.5px;color:#64748b;display:flex;justify-content:space-between;gap:4px"><span>'+t+'</span>'+(alert?'<strong style="color:#dc2626">预警</strong>':'')+'</div>'
         +'<div style="font-size:13.5px;font-weight:800;color:'+(alert?'#b91c1c':'#0f172a')+';margin-top:2px">'+esc(v)+'</div>'
-        +'<div style="font-size:10px;color:#64748b;margin-top:1px">'+esc(sub)+'</div></div>';
+        +'<div style="font-size:10px;color:#64748b;margin-top:1px;overflow-wrap:anywhere">'+esc(sub)+'</div></div>';
     };
     thEl.innerHTML='<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#ffffff">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
@@ -190,7 +190,7 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
       +fCard('内部广度 Breadth50',b50,'新高-新低 '+nhnlTxt,Number(th.breadth50||0.5)<0.42)
       +fCard('信用利差 LQD/IEF',cr63Txt,'63日走势（<0 趋紧）',cr63t<-1.5)
       +fCard('波动率相对均线',vxr,'VIX / 60日均值',Number(th.vix_rel60||1)>1.15)
-      +fCard('防御板块轮动',defTxt,'(XLU+XLP+XLV)/(XLY+XLK+XLI)',defR>3.0)
+      +fCard('防御板块轮动',defTxt,'防御 (XLU/XLP/XLV) vs 周期',defR>3.0)
       +fCard('商品/黄金比率',cgTxt,'DBC/GLD 63日增长代理',cgR<-5.0)
       +fCard('隐含平均相关性',impC.toFixed(3),corrHot?'已触发 >0.45 危机增配':'Pollet-Wilson 阈值 0.45',corrHot)
       +'</div></div>';
@@ -348,7 +348,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · Alpaca Paper</strong> <span style="font-size:11px;color:#64748b">账号 '+esc(acct.account_id)+' · 物理隔离 · 仅整数股</span></div>'
     +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+shockBadge+'<span style="font-size:11px;color:#64748b">同步 '+esc((b.generated_at||'').replace('T',' ').slice(0,16))+' UTC</span></div>'
     +'</div>'
-    +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
     +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.equity)+'</div></div>'
     +'<div><div style="color:#64748b">收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
     +'<div><div style="color:#64748b">可用现金</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.cash)+'</div></div>'
@@ -445,5 +445,27 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       +'<div>已连续追踪 <strong>'+pts.length+'</strong> 个交易日 · 最大净值偏差 <strong>'+maxDrift.toFixed(2)+'%</strong>（上线门槛 &lt; 1.0%）</div>'
       +'</div>'+svg+'</div>';
   }).catch(function(){});
+}).catch(function(){});
+
+// Automated Weekly Quant Health & Promotion-Gate Digest Card
+fetch('./dashboard/data/weekly_digest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(w){
+  var el=document.getElementById('momWeeklyDigestBox');
+  if(!el||!w) return;
+  var p=w.promotion_gate||{};
+  var r=w.reconcile||{};
+  var s=w.standings||{};
+  var pctFmt=function(v){return (v===null||v===undefined||!isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');};
+  el.innerHTML='<details style="margin-top:10px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;overflow:hidden">'
+    +'<summary style="cursor:pointer;padding:10px 14px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#0f172a;list-style:none">'
+    +'<span>📋 每周量化健康体检卡 · 截至 '+esc(w.asof_date||'—')+'</span>'
+    +'<span style="font-weight:600;font-size:11.5px;color:#475569">X15_APEX '+pctFmt(s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+' · 对账 '+esc(r.health_status||'—')+' · 展开详情 ▾</span>'
+    +'</summary>'
+    +'<div style="padding:12px 14px;font-size:12px;color:#334155;border-top:1px solid #eef2f6">'
+    +'<div style="margin-bottom:8px;line-height:1.6">'+esc(w.headline_zh||'')+'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">'
+    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">2026 YTD 超额收益</div><div style="font-size:14px;font-weight:800;color:#166534;margin-top:2px">'+pctFmt(s.alpha_vs_spy_pct)+'</div><div style="font-size:10.5px;color:#64748b">X15 '+pctFmt(s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+'</div></div>'
+    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">X16_THERM 晋升倒计时</div><div style="font-size:14px;font-weight:800;color:#1d4ed8;margin-top:2px">第 '+esc(p.days_observed||0)+' / 90 天</div><div style="font-size:10.5px;color:#64748b">领先 X15 '+pctFmt(p.ytd_edge_pct)+'（需满 90 天评估）</div></div>'
+    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">双账本实盘放行门控</div><div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:2px">'+esc(r.sessions_tracked||0)+' / 20 交易日</div><div style="font-size:10.5px;color:#64748b">最大偏差 '+Number(r.max_abs_diff_pct||0).toFixed(2)+'% · 滑点 '+(r.weighted_slippage_bps!==null&&r.weighted_slippage_bps!==undefined?Number(r.weighted_slippage_bps).toFixed(1)+' bps':'—')+'</div></div>'
+    +'</div></div></details>';
 }).catch(function(){});
 })();

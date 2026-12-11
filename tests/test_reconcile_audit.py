@@ -61,3 +61,59 @@ def test_dual_curve_ui_workflows_and_ops_manual_contracts():
     assert "X15_APEX" in manual and "X16_THERM" in manual and "reconcile_audit.py" in manual
     assert (ROOT / "dashboard" / "data" / "broker_paper_history.json").exists()
     assert (ROOT / "dashboard" / "data" / "reconcile_audit.json").exists()
+
+
+def test_weekly_digest_and_pluggable_notifier():
+    """Verify weekly digest generation, event filtering, and zero-secret no-op + mocked dispatch."""
+    import scripts.notify as nf
+    import scripts.weekly_digest as wd
+
+    tmp = Path(tempfile.mkdtemp(dir=ROOT / ".pytest_tmp"))
+    out_w = tmp / "weekly_digest.json"
+    res = wd.build_weekly_digest(root=ROOT, out_path=out_w)
+    assert out_w.exists()
+    assert res["promotion_gate"]["candidate_id"] == "X16_THERM"
+    assert res["promotion_gate"]["min_days_required"] == 90
+    assert "X15_APEX" in res["headline_zh"]
+
+    # No secrets -> empty dispatch, never raises
+    assert nf.dispatch_message("title", "body", env={}) == []
+
+    # Mocked Telegram + Feishu dispatch
+    class _FakeResp:
+        status_code = 200
+
+    class _FakeSess:
+        def __init__(self):
+            self.calls = []
+        def post(self, url, json=None, timeout=10.0):
+            self.calls.append((url, json))
+            return _FakeResp()
+        def get(self, url, timeout=10.0):
+            self.calls.append((url, None))
+            return _FakeResp()
+
+    sess = _FakeSess()
+    sent = nf.dispatch_message(
+        "Test Alert",
+        "Line 1",
+        env={
+            "NOTIFY_TELEGRAM_BOT_TOKEN": "123:ABC",
+            "NOTIFY_TELEGRAM_CHAT_ID": "999",
+            "NOTIFY_FEISHU_WEBHOOK": "https://open.feishu.cn/hook/test",
+            "NOTIFY_BARK_URL": "https://api.day.app/testkey",
+        },
+        session=sess,
+    )
+    assert sent == ["telegram", "feishu", "bark"]
+    assert len(sess.calls) == 3
+
+    # Material event detector catches macro shock + guardrail block
+    (tmp / "dashboard" / "data").mkdir(parents=True, exist_ok=True)
+    (tmp / "dashboard" / "data" / "broker_paper.json").write_text(json.dumps({
+        "guardrails": {"macro_shock_active": True, "spy_change_pct": -3.5, "vix_level": 36.2},
+        "last_run_actions": [{"status": "BLOCKED_GUARDRAIL", "side": "BUY", "symbol": "NVDA", "detail": "GAP_UP"}],
+    }), encoding="utf-8")
+    evs = nf.detect_material_events(root=tmp)
+    assert len(evs) == 2 and any("熔断" in e for e in evs) and any("NVDA" in e for e in evs)
+

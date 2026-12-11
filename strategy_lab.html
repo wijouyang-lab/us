@@ -73,7 +73,7 @@
   </div>
 </section>
 <section class="card" id="shadowRaceCard">
-  <div class="card-h"><h2>Live 17-Strategy Shadow Race (2026 YTD · 14 Cash 1.0x + X16_THERM/SHIELD Challengers + 1 Margin 1.4x Research)</h2><span class="muted small" id="raceMeta">Loading shadow race…</span></div>
+  <div class="card-h"><h2>Live 18-Strategy Shadow Race (2026 YTD · 14 Cash 1.0x + X16_THERM / IBIT5 / SHIELD Challengers + 1 Margin 1.4x Research)</h2><span class="muted small" id="raceMeta">Loading shadow race…</span></div>
   <div class="table-wrap">
     <table>
       <thead>
@@ -207,12 +207,16 @@ function initCurveChart(race){
       g+=`<line x1="${pl}" y1="${by.toFixed(1)}" x2="${W-pr}" y2="${by.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
     }
     const xStep=Math.max(1,Math.floor(allDates.length/6));
-    for(let i=0;i<allDates.length;i+=xStep){
+    const lx=allDates.length>1?xOf(allDates.length-1):-1;
+    let lastTickX=-999;
+    for(let i=0;i<allDates.length-1;i+=xStep){
       const x=xOf(i);
-      g+=`<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#64748b" font-size="11">${allDates[i].slice(5)}</text>`;
+      if(lx>0 && (lx-x)<56) continue;
+      if((x-lastTickX)<52) continue;
+      g+=`<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}" fill="#64748b" font-size="11">${allDates[i].slice(5)}</text>`;
+      lastTickX=x;
     }
     if(allDates.length>1){
-      const lx=xOf(allDates.length-1);
       g+=`<text x="${lx.toFixed(1)}" y="${H-8}" text-anchor="end" fill="#64748b" font-size="11">${allDates[allDates.length-1].slice(5)}</text>`;
     }
     active.forEach(s=>{

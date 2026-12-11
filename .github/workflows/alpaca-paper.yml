@@ -91,6 +91,12 @@ jobs:
         env:
           ALPACA_PAPER_API_KEY: ${{ secrets.ALPACA_PAPER_API_KEY }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY }}
+          NOTIFY_TELEGRAM_BOT_TOKEN: ${{ secrets.NOTIFY_TELEGRAM_BOT_TOKEN }}
+          NOTIFY_TELEGRAM_CHAT_ID: ${{ secrets.NOTIFY_TELEGRAM_CHAT_ID }}
+          NOTIFY_FEISHU_WEBHOOK: ${{ secrets.NOTIFY_FEISHU_WEBHOOK }}
+          NOTIFY_DINGTALK_WEBHOOK: ${{ secrets.NOTIFY_DINGTALK_WEBHOOK }}
+          NOTIFY_DISCORD_WEBHOOK: ${{ secrets.NOTIFY_DISCORD_WEBHOOK }}
+          NOTIFY_BARK_URL: ${{ secrets.NOTIFY_BARK_URL }}
         run: |
           if [ "${{ steps.gate.outputs.mode }}" = "sync_only" ]; then
             python broker_executor.py --broker alpaca_paper --sync-only
@@ -98,6 +104,7 @@ jobs:
             python broker_executor.py --broker alpaca_paper
           fi
           python scripts/reconcile_audit.py --summary || true
+          python scripts/notify.py --check-events || true
 
       - name: Commit read-only broker snapshot
         if: steps.gate.outputs.should_run == 'true'
