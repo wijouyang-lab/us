@@ -48,6 +48,8 @@ MACRO_ETFS = [
     "VNQ", "LQD", "TIP", "^VIX", "VTV", "VBR", "VIG",
     # X11_APEX all-weather havens, macro hard assets, SPDR sector ETFs & T-bill yield
     "UUP", "SLV", "XLK", "XLV", "XLF", "XLE", "XLI", "XLP", "XLU", "XLY", "XLB", "^IRX",
+    # R86/R88 Shadow-Only Spot Bitcoin ETF satellite (NEVER used by live X15_APEX)
+    "IBIT",
 ]
 
 PRICE_HISTORY_COLUMNS = ["Date", "Ticker", "Open", "High", "Low", "Close", "Volume", "schema_version"]

@@ -30,6 +30,7 @@ RACE_STRATEGIES = [
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
     ("X16_THERM", "X16_THERM", "Shadow Challenger (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
@@ -61,7 +62,7 @@ def _scale_x15_margin_14x(base_tgt: Dict[str, float], pv20: float | None = None)
     return active_w, scale
 
 
-def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None):
+def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None, ibit_series=None):
     if mode == "X15_LEV14":
         base_tgt, diag = x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -72,6 +73,16 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag["margin_scale"] = round(scale, 3)
         diag["gross_leverage"] = round(sum(scaled_tgt.values()), 3)
         return scaled_tgt, diag
+    if mode == "X16_THERM_IBIT5":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        tgt, ib_diag = x15.apply_ibit_trend_satellite(base_tgt, ibit_series, weight=0.05)
+        diag = dict(diag)
+        diag.update(ib_diag)
+        diag["mode"] = "X16_THERM_IBIT5"
+        return tgt, diag
     if mode in x15.X15_MODES or mode in x15.SHADOW_ONLY_MODES:
         return x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -104,6 +115,7 @@ def _simulate_shadow_ytd(
     mode: str,
     start_date: str = "2026-01-02",
     slippage_bps: float = 20.0,
+    ibit_series: pd.Series | None = None,
 ) -> Dict[str, object]:
     """Strictly causal T+1 monthly-rebalance + daily stop shadow simulation from start_date to latest."""
     dates = etf_close.index
@@ -112,8 +124,12 @@ def _simulate_shadow_ytd(
         return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
 
     all_close = pd.concat([close_stk, etf_close], axis=1)
+    if mode == "X16_THERM_IBIT5" and ibit_series is not None and len(ibit_series.dropna()):
+        all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
     all_open = pd.concat([open_stk, etf_close], axis=1)
+    if mode == "X16_THERM_IBIT5" and ibit_series is not None and len(ibit_series.dropna()):
+        all_open["IBIT"] = ibit_series.reindex(dates)
     all_open = all_open.loc[:, ~all_open.columns.duplicated()]
 
     # Rebalance at month-ends + start_idx - 1 (initial signal before first YTD session)
@@ -123,7 +139,7 @@ def _simulate_shadow_ytd(
             rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
-    etf_set = set(etf_close.columns)
+    etf_set = set(etf_close.columns) | ({"IBIT"} if mode == "X16_THERM_IBIT5" else set())
 
     nav = 50000.0
     weights: Dict[str, float] = {}
@@ -202,6 +218,7 @@ def _simulate_shadow_ytd(
                 held=held,
                 mode=mode,
                 pv20=pv20,
+                ibit_series=(ibit_series.iloc[: t + 1] if ibit_series is not None else None),
             )
             pending_tgt = tgt
         elif t < len(dates) - 1 and weights:
@@ -299,6 +316,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     vol_stk = vol_all.reindex(index=close_stk.index, columns=close_stk.columns).fillna(0.0)
     irx_pct = close_all["^IRX"].dropna().reindex(valid_dates).ffill() if "^IRX" in close_all.columns else pd.Series(dtype=float)
     vix_series = close_all["^VIX"].dropna().reindex(valid_dates).ffill() if "^VIX" in close_all.columns else pd.Series(dtype=float)
+    ibit_series = close_all["IBIT"].dropna().reindex(valid_dates) if "IBIT" in close_all.columns else None
 
     # SPY benchmark YTD (return, MDD, and sampled $50k-normalized nav_points for curve chart)
     spy_sub = etf_close["SPY"].loc[etf_close.index >= pd.Timestamp(start_date)].dropna()
@@ -316,18 +334,20 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
 
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
+        use_ibit = ibit_series if mode == "X16_THERM_IBIT5" else None
         tgt, diag = _compute_targets(
-            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode
+            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode, ibit_series=use_ibit
         )
         ytd = _simulate_shadow_ytd(
-            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, mode=mode, start_date=start_date
+            close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, mode=mode, start_date=start_date, ibit_series=use_ibit
         )
         top_holdings = [
             {"ticker": k, "weight_pct": round(v * 100.0, 2)}
             for k, v in sorted(tgt.items(), key=lambda x: -x[1])[:8]
         ]
-        stk_pct = round(sum(v for k, v in tgt.items() if k not in m.X11_ETF_SET) * 100.0, 2)
-        etf_pct = round(sum(v for k, v in tgt.items() if k in m.X11_ETF_SET) * 100.0, 2)
+        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode == "X16_THERM_IBIT5" else set())
+        stk_pct = round(sum(v for k, v in tgt.items() if k not in etf_display_set) * 100.0, 2)
+        etf_pct = round(sum(v for k, v in tgt.items() if k in etf_display_set) * 100.0, 2)
         gross_pct = round(stk_pct + etf_pct, 2)
         cash_pct = round(100.0 - gross_pct, 2) if mode == "X15_LEV14" else round(max(0.0, 100.0 - gross_pct), 2)
         entries.append({

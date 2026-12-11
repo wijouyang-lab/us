@@ -624,6 +624,46 @@ def test_homepage_thermometer_reconcile_and_review_guard_contracts():
     assert "exit 0" in rev_yml
 
 
+def test_x16_therm_ibit5_shadow_only_and_x15_invariance():
+    """Verify X16_THERM_IBIT5 is strictly shadow-only, IBIT is isolated from X15_APEX, and trend gate is exact."""
+    import quant_factor_price as qfp
+    import shadow_race as sr
+
+    assert "IBIT" in qfp.MACRO_ETFS
+    assert "IBIT" not in m.X11_ETF_SET
+    assert "X16_THERM_IBIT5" not in m.X15_STRATEGY_IDS
+    assert "X16_THERM_IBIT5" not in x15.X15_MODES
+    assert "X16_THERM_IBIT5" in x15.SHADOW_ONLY_MODES
+
+    reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
+    assert reg["active_strategy_id"] == "X15_APEX"
+    ids = {s["id"]: s for s in reg["strategy_archive"]}
+    assert ids["X16_THERM_IBIT5"]["status"] == "SHADOW_CHALLENGER"
+    assert "X16_THERM_IBIT5" in [sid for sid, _, _ in sr.RACE_STRATEGIES]
+    assert "X16_THERM_IBIT5" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+
+    base = {"UUP": 0.68, "SHY": 0.30}
+    dates = pd.bdate_range("2025-01-02", periods=120)
+    # Uptrend IBIT (> SMA100 & r63 > 0) -> exact 5% IBIT, core scaled pro-rata, total weight preserved (0.98)
+    up_ibit = pd.Series(np.linspace(40.0, 75.0, 120), index=dates)
+    tgt_on, d_on = x15.apply_ibit_trend_satellite(base, up_ibit, weight=0.05)
+    assert d_on["ibit_gate_on"] is True
+    assert abs(tgt_on["IBIT"] - 0.05) < 1e-9
+    assert abs(sum(tgt_on.values()) - 0.98) < 1e-9
+
+    # Downtrend IBIT -> 0% IBIT, base 100% untouched
+    dn_ibit = pd.Series(np.linspace(75.0, 40.0, 120), index=dates)
+    tgt_off, d_off = x15.apply_ibit_trend_satellite(base, dn_ibit, weight=0.05)
+    assert d_off["ibit_gate_on"] is False
+    assert "IBIT" not in tgt_off and tgt_off == base
+
+    # Short history (<100 bars) -> safely 0%
+    short_ibit = pd.Series(np.linspace(40.0, 60.0, 50), index=dates[:50])
+    tgt_s, d_s = x15.apply_ibit_trend_satellite(base, short_ibit, weight=0.05)
+    assert d_s["ibit_gate_on"] is False and tgt_s == base
+
+
+
 
 
 

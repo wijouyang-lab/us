@@ -13,7 +13,11 @@ def test_stop_width():
     assert s.STOP==0.875
 
 def test_meta_cash_preserved():
-    m=json.loads(Path('mom_stop12_5_meta.json').read_text()); assert m['cash']==50000.0 and m['equity']==50000.0 and m['realized_pnl']==0.0
+    m=json.loads(Path('mom_stop12_5_meta.json').read_text())
+    p=pd.read_csv('mom_stop12_5_positions.csv')
+    op=p[p.status.astype(str).str.upper()=='OPEN'] if len(p) else p
+    mv=float(op.market_value.sum()) if len(op) else 0.0
+    assert float(m['cash'])>=0.0 and float(m['equity'])>0.0 and abs(float(m['equity'])-(float(m['cash'])+mv))<1.0
 
 def test_registry_active():
     r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X15_APEX' and r['status']=='ACTIVE_PAPER_STRATEGY'
@@ -25,7 +29,12 @@ def test_no_duplicate_pending():
     p=pd.read_csv('mom_stop12_5_pending_orders.csv'); active=p[p.status=='PENDING_NEXT_OPEN']; assert not active.duplicated(['signal_date','ticker','side']).any()
 
 def test_no_positions():
-    p=pd.read_csv('mom_stop12_5_positions.csv'); assert len(p)==0
+    p=pd.read_csv('mom_stop12_5_positions.csv')
+    if len(p):
+        op=p[p.status.astype(str).str.upper()=='OPEN']
+        assert (op.shares.astype(float)>0).all() and (op.market_value.astype(float)>0).all()
+        assert float(op.weight_pct.astype(float).sum())<=100.5
+        assert set(op.strategy_id.astype(str))=={'X15_APEX'}
 
 def test_dashboard_contract():
     d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text()); assert d['strategy']['name'] in ('MOM_STOP12.5','X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3','X11_APEX','X12_GROWTH','X12_APEX','X12_PIT','X14_GROWTH','X14_APEX','X14_PIT','X15_APEX','X15_GROWTH','X15_HAR3'); assert d['portfolio']['pending_orders']

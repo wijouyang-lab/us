@@ -113,10 +113,12 @@ MODE_CFG: Dict[str, Dict[str, object]] = {
     },
 }
 
-# Shadow-only research challengers (R80 X16_SHIELD & R82 X16_THERM): NOT in X15_MODES, so live engine can never run them.
+# Shadow-only research challengers (R80 X16_SHIELD, R82/R85 X16_THERM, R86/R88 X16_THERM_IBIT5):
+# NOT in X15_MODES, so live production engine can never run them.
 MODE_CFG["X16_SHIELD"] = {**MODE_CFG["X15_APEX"], "breadth_shield": True}
 MODE_CFG["X16_THERM"] = {**MODE_CFG["X15_APEX"], "regime_therm": True}
-SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM")
+MODE_CFG["X16_THERM_IBIT5"] = {**MODE_CFG["X15_APEX"], "regime_therm": True, "ibit_satellite_w": 0.05}
+SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM", "X16_THERM_IBIT5")
 BREADTH_SHIELD_MIN = 0.32      # % of S&P 500 stocks above SMA50 below which breadth top-divergence fires
 BREADTH_SHIELD_BAND = (0.55, 0.72)
 BREADTH_SHIELD_BASE_CTA = 0.65
@@ -250,6 +252,51 @@ def compute_implied_stock_correlation(close_stk: pd.DataFrame, etf_close: pd.Dat
         return 0.25
     val = float(ratio.tail(10).mean())
     return round(val, 4) if np.isfinite(val) else 0.25
+
+
+def apply_ibit_trend_satellite(
+    base_tgt: Dict[str, float],
+    ibit_close: Optional[pd.Series],
+    weight: float = 0.05,
+    sma_window: int = 100,
+    mom_window: int = 63,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """R86/R88 Shadow-Only Trend-Gated Spot Bitcoin ETF (IBIT) Satellite (strictly causal at last bar).
+
+    Allocates `weight` (default 5%) to IBIT funded pro-rata from `base_tgt` ONLY when:
+      - IBIT has >= 100 valid sessions, AND
+      - IBIT Close > SMA(100), AND
+      - IBIT 63-session return > 0.
+    Otherwise leaves `base_tgt` 100% unchanged (0% IBIT — automatic crypto-winter protection).
+    """
+    diag: Dict[str, object] = {"ibit_gate_on": False, "ibit_weight": 0.0, "ibit_vs_sma100_pct": None, "ibit_r63_pct": None}
+    if ibit_close is None or weight <= 0.0:
+        return dict(base_tgt), diag
+    s = ibit_close.dropna()
+    if len(s) < max(sma_window, mom_window + 1):
+        return dict(base_tgt), diag
+    c0 = float(s.iloc[-1])
+    sma = float(s.tail(sma_window).mean())
+    c_prev = float(s.iloc[-(mom_window + 1)])
+    if not (c0 > 0 and sma > 0 and c_prev > 0 and np.isfinite(c0) and np.isfinite(sma) and np.isfinite(c_prev)):
+        return dict(base_tgt), diag
+    vs_sma = c0 / sma - 1.0
+    r63 = c0 / c_prev - 1.0
+    diag["ibit_vs_sma100_pct"] = round(vs_sma * 100.0, 2)
+    diag["ibit_r63_pct"] = round(r63 * 100.0, 2)
+    if not (c0 > sma and r63 > 0.0):
+        return dict(base_tgt), diag
+
+    tot = sum(v for v in base_tgt.values() if np.isfinite(v) and v > 0)
+    if tot <= 1e-6:
+        out = {"IBIT": float(weight)}
+    else:
+        scale = max(0.0, (tot - weight) / tot)
+        out = {k: float(v * scale) for k, v in base_tgt.items() if np.isfinite(v) and v > 1e-9}
+        out["IBIT"] = out.get("IBIT", 0.0) + float(weight)
+    diag["ibit_gate_on"] = True
+    diag["ibit_weight"] = round(float(weight), 4)
+    return out, diag
 
 
 def pick_fresh_leaders(
