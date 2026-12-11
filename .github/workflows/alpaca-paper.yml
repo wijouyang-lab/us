@@ -97,15 +97,18 @@ jobs:
           else
             python broker_executor.py --broker alpaca_paper
           fi
+          python scripts/reconcile_audit.py --summary || true
 
       - name: Commit read-only broker snapshot
         if: steps.gate.outputs.should_run == 'true'
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          if [ -f dashboard/data/broker_paper.json ] && ! git diff --quiet -- dashboard/data/broker_paper.json; then
-            git add dashboard/data/broker_paper.json
-            git commit -m "chore(broker): sync alpaca paper snapshot [skip ci]"
+          for f in dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(broker): sync alpaca paper snapshot & reconcile audit [skip ci]"
             git pull origin main --rebase
             git push origin main
           else

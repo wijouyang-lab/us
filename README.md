@@ -1,37 +1,35 @@
-# us —— 美股扫描 / 复盘 / 组合 / 量化研究流水线
+# us —— 美股全天候量化模拟交易与策略实验室
 
-宏观驱动的美股候选池扫描、盘中复盘、$50,000 组合账本、期权策略与 Quant Phase 1–7 研究。
+- **在线实时看板**：https://wijouyang-lab.github.io/us/
+- **18 策略实验室**：https://wijouyang-lab.github.io/us/strategy_lab.html
+- **当前活跃主策略**：**`X15_APEX`**（`1.0x` 零杠杆 · 20 年全折磨夏普 `1.270` / NoHC `1.355` / Clean PIT `1.067` / 最大回撤 `-9.77%`）
+- **双轨模拟运行**：CSV 理论账本（`US-50000-001`）+ 物理隔离 **Alpaca Paper 真实券商模拟盘**（可插拔支持 **IBKR Paper**）
 
-## 入口
+## 核心模块
 
-| 脚本 | 作用 | 由谁驱动 |
+| 模块 | 职责 | 驱动工作流 |
 |---|---|---|
-| `scan.py` | 候选池扫描 + 宏观/情绪 + AI 评分 | `scan.yml` |
-| `review.py` | 盘中复盘 + 风控联动 + 组合账本 | `review.yml` |
-| `evolve.py` | 策略进化（每月 1 日） | `evolve.yml` |
-| `dashboard_export.py` | 生成 `dashboard/data/dashboard_data.json` | `dashboard-data.yml` |
-| `quant_research_runner.py` | Quant Phase 2–7 研究（研究态，无生产入口） | `quant-research.yml`（由 `scan.yml` 调用） |
+| `quant_factor_price.py` | 免费拉取 S&P 500 + 宏观/行业/避险 ETF + `^VIX`/`^IRX`/`IBIT` 日线 OHLCV | `scan.yml` / `review.yml` |
+| `x15_engine.py` | `X15_APEX` 生产策略大脑（Barra-SemiCov + CTA-MinVar + 多尺度切线 + 5 因子牛熊温度计） | `mom_stop12_5.py` / `shadow_race.py` |
+| `mom_stop12_5.py` | 因果 `T+1` 理论纸面账本（`--mode scan/execute/mark/dashboard`） | `scan.yml` / `review.yml` |
+| `broker_executor.py` | 券商无关的 4 道防黑天鹅护栏执行引擎（宏观熔断、+3% 限价帽、-7% 暴跌取消、-15% GTC 止损） | `alpaca-paper.yml` / `review.yml` |
+| `brokers/alpaca_paper.py` | 物理纸账户锁定的 Alpaca Paper 适配器（强制 `PK...` + `paper-api`） | `broker_executor.py` |
+| `brokers/ibkr_paper.py` | 物理纸账户锁定的 IBKR Client Portal 适配器（强制 `DU...` + `127.0.0.1`） | `broker_executor.py --broker ibkr_paper` |
+| `shadow_race.py` | 18 条策略每日因果影子赛马（含 `X16_THERM`、`X16_THERM_IBIT5`、`X15_LEV14` 等） | `review.yml` |
+| `scripts/reconcile_audit.py` | CSV 理论账本 vs 真实券商模拟盘自动对账、滑点与上线门控审计 | `alpaca-paper.yml` / `review.yml` |
 
-## Workflow 与触发边界
+## 快速命令
 
-主要入口是 `scan`、`review`、`dashboard-data`、`quant-research`、`evolve` 和纸面组合流程；另有手动触发的一次性历史研究工作流。
+```powershell
+# 运行全量核心回归测试（Windows 推荐带 --basetemp）
+python -m pytest --basetemp=.pytest_tmp/run tests/test_ibkr_adapter.py tests/test_broker_executor.py tests/test_x15_engine.py tests/test_mom_stop12_5.py -q
 
-- `scan.yml` **仅接收 `workflow_dispatch`**，由仓库外部触发；不要增加 GitHub cron。
-- `review.yml` 按工作日计划运行；避免未经授权的手动补跑。
-- `dashboard-data.yml` 按工作日每小时刷新；与 Review 共用账本并发组，提交路径有白名单。
-- `quant-research.yml` 是研究流水线，由 Scan 调用，也保留手动调试入口；它不是策略激活入口。
-- `evolve.yml` 每月 1 日运行；只允许提交明确列出的进化产物。
-
-更完整的触发规则、Phase 2–7 语义、样本成熟度以及生产隔离约束见 `docs/QUANT_LOW_FREQUENCY_OPERATIONS.md`。
-
-## 快速上手
-
-```bash
-python3.12 -m pip install -r requirements-production.txt
-PYTHONUTF8=1 python3.12 -m pytest tests/ -q     # 全量回归（必须 3.12）
+# 运行 CSV vs 券商双账本对账审计
+python scripts/reconcile_audit.py --summary
 ```
 
-## 文档
+## 重要文档
 
-- 交接与铁律：`docs/HANDOVER.md`
-- 文档索引：`docs/DOCS_INDEX.md`（已归档文档在 `docs/archive/`）
+- **策略与运维总手册（架构图 / 每日时间表 / 晋升门槛 / 排错速查）**：[docs/OPERATIONS_MANUAL.md](docs/OPERATIONS_MANUAL.md)
+- **IBKR Paper 5 分钟迁移与实盘前 30 天核对清单**：[docs/IBKR_MIGRATION_CHECKLIST.md](docs/IBKR_MIGRATION_CHECKLIST.md)
+- **生产红线与铁律**：[GEMINI.md](GEMINI.md)

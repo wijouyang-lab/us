@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-11T04:45:02+00:00",
+  "session_date_ny": "2026-12-10",
+  "broker": "alpaca_paper",
+  "account_id": "PA3FUT9ER",
+  "health_status": "HEALTHY_ALIGNED",
+  "equity_parity": {
+    "csv_equity": 50190.4,
+    "csv_cash": 961.94,
+    "broker_equity": 50044.2,
+    "broker_cash": 1171.34,
+    "diff_usd": -146.2,
+    "diff_pct": -0.291
+  },
+  "position_parity": {
+    "symbols_aligned": true,
+    "matched_count": 2,
+    "csv_only": [],
+    "broker_only": [],
+    "weighted_slippage_bps": 29.8,
+    "tickers": [
+      {
+        "symbol": "SHY",
+        "csv_shares": 210.9684,
+        "broker_shares": 210,
+        "csv_entry_price": 81.24,
+        "broker_entry_price": 81.33,
+        "slippage_bps": 11.1,
+        "weight_diff_pct": -0.01
+      },
+      {
+        "symbol": "UUP",
+        "csv_shares": 1059.5476,
+        "broker_shares": 1052,
+        "csv_entry_price": 30.06,
+        "broker_entry_price": 30.18,
+        "slippage_bps": 39.9,
+        "weight_diff_pct": -0.42
+      }
+    ]
+  },
+  "rolling_health": {
+    "sessions_tracked": 2,
+    "max_abs_equity_diff_pct": 0.291,
+    "mean_slippage_bps": 14.9,
+    "live_readiness_gates": {
+      "min_20_sessions": false,
+      "max_drift_under_1pct": true,
+      "mean_slippage_under_30bps": true
+    }
+  }
+}

@@ -447,7 +447,94 @@ def run_broker_cycle(
     }
     output_json.parent.mkdir(parents=True, exist_ok=True)
     output_json.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False), encoding="utf-8")
+    _record_broker_history(
+        history_json=output_json.parent / "broker_paper_history.json",
+        snapshot=snapshot,
+        meta_json=ROOT / "mom_stop12_5_meta.json",
+        positions_csv=positions_csv,
+    )
     return snapshot
+
+
+def _record_broker_history(
+    history_json: Path,
+    snapshot: Dict[str, object],
+    meta_json: Path,
+    positions_csv: Path,
+    max_days: int = 365,
+) -> None:
+    """Idempotently upsert today's Broker vs CSV equity & fill-slippage snapshot into broker_paper_history.json."""
+    acct = snapshot.get("account") or {}
+    if not acct.get("account_id"):
+        return
+    session_date = str(snapshot.get("session_date_ny") or "")
+    if not session_date:
+        return
+
+    csv_eq: Optional[float] = None
+    csv_pos_map: Dict[str, float] = {}
+    try:
+        if meta_json.exists():
+            meta_d = json.loads(meta_json.read_text(encoding="utf-8"))
+            if meta_d.get("equity") is not None:
+                csv_eq = round(float(meta_d["equity"]), 2)
+        if positions_csv.exists():
+            pdf = pd.read_csv(positions_csv)
+            if len(pdf):
+                op = pdf[pdf["status"].astype(str).str.upper() == "OPEN"] if "status" in pdf.columns else pdf
+                for _, r in op.iterrows():
+                    tk = str(r.get("ticker", "")).strip().upper()
+                    ep = r.get("entry_price")
+                    if tk and pd.notna(ep) and float(ep) > 0:
+                        csv_pos_map[tk] = float(ep)
+    except Exception:
+        pass
+
+    br_eq = round(float(acct.get("equity") or 0.0), 2)
+    br_pos = snapshot.get("positions") or []
+    slips: List[float] = []
+    for bp in br_pos:
+        sym = str(bp.get("symbol") or "").upper()
+        b_ep = float(bp.get("avg_entry_price") or 0.0)
+        c_ep = csv_pos_map.get(sym, 0.0)
+        if b_ep > 0 and c_ep > 0:
+            slips.append((b_ep / c_ep - 1.0) * 10000.0)
+
+    eq_diff = round(br_eq - csv_eq, 2) if csv_eq is not None else None
+    eq_diff_pct = round((br_eq / csv_eq - 1.0) * 100.0, 3) if (csv_eq is not None and csv_eq > 0) else None
+    point = {
+        "date": session_date,
+        "broker": snapshot.get("broker", "alpaca_paper"),
+        "broker_equity": br_eq,
+        "broker_cash": round(float(acct.get("cash") or 0.0), 2),
+        "broker_return_pct": round(float(acct.get("return_pct") or 0.0), 2),
+        "broker_positions_count": len(br_pos),
+        "csv_equity": csv_eq,
+        "csv_positions_count": len(csv_pos_map),
+        "equity_diff": eq_diff,
+        "equity_diff_pct": eq_diff_pct,
+        "avg_slippage_bps": round(sum(slips) / len(slips), 1) if slips else None,
+    }
+
+    existing_pts: List[Dict[str, object]] = []
+    if history_json.exists():
+        try:
+            old = json.loads(history_json.read_text(encoding="utf-8"))
+            if isinstance(old, dict) and isinstance(old.get("points"), list):
+                existing_pts = [p for p in old["points"] if isinstance(p, dict) and p.get("date")]
+        except Exception:
+            existing_pts = []
+
+    by_date = {str(p["date"]): p for p in existing_pts}
+    by_date[session_date] = point
+    ordered = [by_date[k] for k in sorted(by_date.keys())[-max_days:]]
+    payload = {
+        "schema": 1,
+        "updated_at": snapshot.get("generated_at"),
+        "broker": snapshot.get("broker", "alpaca_paper"),
+        "points": ordered,
+    }
+    history_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def main() -> int:

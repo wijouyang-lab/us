@@ -372,7 +372,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       }).join('')
       +'</tbody></table></div>';
   }
-  html+='<div id="brokerReconcileBar"></div></div>';
+  html+='<div id="brokerReconcileBar"></div><div id="brokerDualCurveBox"></div></div>';
   el.innerHTML=html;
   window.__brokerLiveSummary={
     equity:Number(acct.equity||0),
@@ -412,5 +412,38 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       +'</div></div>';
   };
   window.__renderBrokerReconcile();
+
+  // Dual-curve SVG comparing CSV Theoretical Equity vs Alpaca Paper Live Equity over time
+  fetch('./dashboard/data/broker_paper_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(h){
+    var box=document.getElementById('brokerDualCurveBox');
+    var pts=(h&&Array.isArray(h.points))?h.points.filter(function(p){return p&&p.date&&Number(p.broker_equity)>0&&Number(p.csv_equity)>0;}):[];
+    if(!box||pts.length<2) return;
+    var vals=[];
+    pts.forEach(function(p){vals.push(Number(p.csv_equity),Number(p.broker_equity));});
+    var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+    var pad=Math.max(50,(mx-mn)*0.20);
+    mn-=pad; mx+=pad;
+    var W=640, H=110, pl=56, pr=14, pt=12, pb=22, pw=W-pl-pr, ph=H-pt-pb;
+    var xOf=function(i){return pl+(pts.length===1?pw/2:(i/(pts.length-1))*pw);};
+    var yOf=function(v){return pt+ph-((v-mn)/(mx-mn))*ph;};
+    var pathFor=function(key){return pts.map(function(p,i){return (i===0?'M':'L')+xOf(i).toFixed(1)+','+yOf(Number(p[key])).toFixed(1);}).join(' ');};
+    var maxDrift=pts.reduce(function(a,p){return Math.max(a,Math.abs(Number(p.equity_diff_pct||0)));},0);
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:110px;display:block">'
+      +'<line x1="'+pl+'" y1="'+pt+'" x2="'+(W-pr)+'" y2="'+pt+'" stroke="#e2e8f0" stroke-dasharray="3,3"/>'
+      +'<line x1="'+pl+'" y1="'+(pt+ph)+'" x2="'+(W-pr)+'" y2="'+(pt+ph)+'" stroke="#cbd5e1"/>'
+      +'<text x="'+(pl-6)+'" y="'+(pt+4)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mx.toFixed(0)+'</text>'
+      +'<text x="'+(pl-6)+'" y="'+(pt+ph+3)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mn.toFixed(0)+'</text>'
+      +'<text x="'+pl+'" y="'+(H-5)+'" font-size="9.5" fill="#64748b">'+esc(pts[0].date)+'</text>'
+      +'<text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+esc(pts[pts.length-1].date)+'</text>'
+      +'<path d="'+pathFor('csv_equity')+'" fill="none" stroke="#2563eb" stroke-width="2.2"/>'
+      +'<path d="'+pathFor('broker_equity')+'" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3"/>'
+      +pts.map(function(p,i){return '<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.csv_equity)).toFixed(1)+'" r="2.6" fill="#2563eb"/><circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.broker_equity)).toFixed(1)+'" r="2.6" fill="#10b981"/>';}).join('')
+      +'</svg>';
+    box.innerHTML='<div style="padding:10px 14px 12px;border-top:1px solid #e2e8f0;background:#ffffff">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#475569;margin-bottom:4px">'
+      +'<div><strong>📈 双账本历史净值追踪曲线</strong> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#2563eb;vertical-align:middle;margin-right:3px"></i>CSV 理论账本</span> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:3px"></i>Alpaca 真实模拟盘</span></div>'
+      +'<div>已连续追踪 <strong>'+pts.length+'</strong> 个交易日 · 最大净值偏差 <strong>'+maxDrift.toFixed(2)+'%</strong>（上线门槛 &lt; 1.0%）</div>'
+      +'</div>'+svg+'</div>';
+  }).catch(function(){});
 }).catch(function(){});
 })();
