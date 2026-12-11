@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-11T14:01:05Z",
+  "generated_at": "2026-12-11T14:16:01Z",
   "fear_greed": {
-    "score": 25.09,
-    "rating": "fear",
-    "timestamp": "2026-12-11T13:43:01+00:00",
+    "score": 25,
+    "rating": "extreme fear",
+    "timestamp": "2026-12-11T13:58:01+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 1.6,
@@ -19,7 +19,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 25.8,
+        "score": 25.2,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -38,13 +38,13 @@
     "history_30d": [
       {
         "date": "2026-12-11",
-        "score": 25.09,
-        "rating": "fear"
+        "score": 25,
+        "rating": "extreme fear"
       },
       {
         "date": "2026-12-10",
-        "score": 25.09,
-        "rating": "fear"
+        "score": 25,
+        "rating": "extreme fear"
       },
       {
         "date": "2026-12-09",
@@ -151,7 +151,7 @@
   "fedwatch": {
     "next_meeting": "2027-01-27",
     "current_target": "3.75%-4.00%",
-    "effr": 3.89,
+    "effr": 4.14,
     "trade_date": "2026-12-10",
     "probabilities": {
       "hold": 24.2,
