@@ -2078,14 +2078,30 @@
         cand = new Date(ref.getTime() + add * 86400000);
       } else {
         var y = ref.getUTCFullYear(), m0 = ref.getUTCMonth();
+        var prevY = m0 === 0 ? (y - 1) : y, prevM0 = m0 === 0 ? 11 : (m0 - 1);
+        var rawD = (it && it.date) ? String(it.date).slice(0, 7) : '';
+        if (rawD && /^\d{4}-\d{2}$/.test(rawD)) {
+          var ly = Number(rawD.slice(0, 4)), lm0 = Number(rawD.slice(5, 7)) - 1;
+          if (ly > prevY || (ly === prevY && lm0 >= prevM0)) {
+            m0 += 1; if (m0 > 11) { m0 = 0; y += 1; }
+          }
+        }
         for (var step = 0; step < 3; step++) {
-          if (spec.kind === 'first_fri') cand = _nthWdUtc(y, m0, 5, 1);
-          else if (spec.kind === 'first_wed') cand = _nthWdUtc(y, m0, 3, 1);
-          else if (spec.kind === 'second_wed') {
+          if (spec.kind === 'first_fri') {
+            cand = _nthWdUtc(y, m0, 5, 1);
+            if (cand.getUTCMonth() === 0 && cand.getUTCDate() === 1) cand = new Date(cand.getTime() + 7 * 86400000);
+          } else if (spec.kind === 'first_wed') {
+            cand = _nthWdUtc(y, m0, 3, 1);
+            if (cand.getUTCMonth() === 0 && cand.getUTCDate() === 1) cand = _firstBdayUtc(y, m0);
+          } else if (spec.kind === 'second_wed') {
             cand = _nthWdUtc(y, m0, 3, 2);
             if (cand.getUTCDate() < 10) cand = _nthWdUtc(y, m0, 3, 3);
-          } else if (spec.kind === 'first_bday') cand = _firstBdayUtc(y, m0);
-          else cand = _nthWdUtc(y, m0, 5, -1);
+          } else if (spec.kind === 'first_bday') {
+            cand = _firstBdayUtc(y, m0);
+          } else {
+            cand = _nthWdUtc(y, m0, 5, -1);
+            if (cand.getUTCMonth() === 11 && cand.getUTCDate() === 25) cand = new Date(cand.getTime() - 86400000);
+          }
           if (cand.getTime() > ref.getTime()) break;
           m0 += 1; if (m0 > 11) { m0 = 0; y += 1; }
         }

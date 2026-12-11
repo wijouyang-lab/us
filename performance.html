@@ -89,11 +89,13 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
   const sumById={}; (d.summary||[]).forEach(x=>sumById[x.id]=x);
   const x15=sumById.X15_APEX||{}, x16=sumById.X16_THERM||{}, spy=sumById.SPY||{};
   const rc=d.reconcile_summary||{}; const ep=rc.equity_parity||{};
+  const healthLabelMap={HEALTHY_ALIGNED:'✅ 双账本已对齐',INTRADAY_SETTLEMENT_LAG:'⏳ 待收盘对账',ATTENTION_DRIFT:'⚠️ 偏差需核查',AWAITING_BROKER:'⏳ 待券商同步'};
+  const healthTxt=healthLabelMap[rc.health_status]||esc(rc.health_status||'—');
   document.getElementById('attrKpis').innerHTML=[
     {lbl:'X16_THERM 2026 YTD (活跃主策略)',val:pct(x16.ytd_return_pct),sub:`夏普 ${Number(x16.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(x16.ytd_mdd_pct)} · 胜月 ${x16.win_months||'—'}`,col:'#166534'},
     {lbl:'X15_APEX 2026 YTD (前任冠军)',val:pct(x15.ytd_return_pct),sub:`夏普 ${Number(x15.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(x15.ytd_mdd_pct)} · 胜月 ${x15.win_months||'—'}`,col:'#0284c7'},
     {lbl:'标普 SPY 基准 2026 YTD',val:pct(spy.ytd_return_pct),sub:`最大回撤 ${pct(spy.ytd_mdd_pct)} · 胜月 ${spy.win_months||'—'}`,col:'#475569'},
-    {lbl:'双账本实盘对账健康度',val:esc(rc.health_status||'—'),sub:`CSV ${usd(ep.csv_equity)} vs Alpaca ${usd(ep.broker_equity)} (${pct(ep.diff_pct)})`,col:'#0f172a'},
+    {lbl:'双账本实盘对账健康度',val:healthTxt,sub:`CSV ${usd(ep.csv_equity)} vs Alpaca ${usd(ep.broker_equity)} (${pct(ep.diff_pct)})`,col:'#0f172a'},
   ].map(k=>`<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
 
   // 2. Monthly Returns Heatmap
