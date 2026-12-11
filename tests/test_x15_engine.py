@@ -284,19 +284,19 @@ def test_mom_stop12_5_scan_x15_apex_supersedes_prior_orders_and_preserves_real_f
     m.dash(paths=p)
 
     meta = json.loads(p.meta.read_text(encoding="utf-8"))
-    assert meta["active_strategy_id"] == "X15_APEX"
-    assert meta["source_poc"] == "R75_P0_A8_EXACT"
+    assert meta["active_strategy_id"] == "X16_THERM"
+    assert meta["source_poc"] == "R85_X16_THERM_PW45"
 
     pend = pd.read_csv(p.pending)
     active_p = pend[pend.status == "PENDING_NEXT_OPEN"]
     assert len(active_p) >= 1
-    assert set(active_p.strategy_id.astype(str)) == {"X15_APEX"}
+    assert set(active_p.strategy_id.astype(str)) == {"X16_THERM"}
     assert abs(float(active_p.target_weight.sum()) - 0.98) < 1e-5
     old_x14 = pend[pend.order_id == "X14_APEX|2026-12-07|UUP|BUY"]
     assert old_x14.status.iloc[0] == "EXPIRED_INVALID_TIMING"
 
     dash_data = json.loads(p.dash.read_text(encoding="utf-8"))
-    assert dash_data["strategy"]["id"] == "X15_APEX"
+    assert dash_data["strategy"]["id"] == "X16_THERM"
     assert dash_data["strategy"]["model_id"] == "deepseek-flash"
     assert dash_data["strategy"]["auto_fallback"] is False
 
@@ -306,13 +306,13 @@ def test_mom_stop12_5_scan_x15_apex_supersedes_prior_orders_and_preserves_real_f
 
 def test_registry_and_strategy_lab_register_x15_family_and_benchmarks():
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X15_APEX"
+    assert reg["active_strategy_id"] == "X16_THERM"
     assert reg["model_id"] == "deepseek-flash"
     assert reg["auto_fallback"] is False
 
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     required = [
-        "X15_APEX", "X15_GROWTH",
+        "X16_THERM", "X15_APEX", "X15_GROWTH",
         "X14_APEX", "X14_GROWTH", "X14_PIT",
         "X12_GROWTH", "X12_APEX", "X12_PIT",
         "X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80",
@@ -321,7 +321,8 @@ def test_registry_and_strategy_lab_register_x15_family_and_benchmarks():
     for sid in required:
         assert sid in ids, f"{sid} missing from strategy_registry.json"
 
-    assert ids["X15_APEX"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X16_THERM"]["status"] == "ACTIVE_PAPER_STRATEGY"
+    assert ids["X15_APEX"]["status"] == "CHALLENGER"
     assert ids["X15_GROWTH"]["status"] == "CHALLENGER"
     assert ids["X14_APEX"]["status"] == "CHALLENGER"
     assert abs(ids["X15_APEX"]["sharpe_20bps"] - 1.270) < 1e-6
@@ -368,7 +369,7 @@ def test_mark_x15_3day_bear_purge_guard():
     pend = pd.read_csv(p.pending)
     sells = pend[pend.side == "SELL"]
     assert list(sells.ticker) == ["AAA"]
-    assert sells.strategy_id.iloc[0] == "X15_APEX"
+    assert sells.strategy_id.iloc[0] == "X16_THERM"
     assert "bear-purge" in str(sells.reason.iloc[0]).lower()
 
 
@@ -484,7 +485,7 @@ def test_x15_lev14_margin_research_benchmark_isolated_from_live_production():
     assert "X15_LEV14" not in x15.X15_MODES
 
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X15_APEX"
+    assert reg["active_strategy_id"] == "X16_THERM"
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     assert "X15_LEV14" in ids
     assert ids["X15_LEV14"]["status"] == "RESEARCH_MARGIN"
@@ -492,7 +493,7 @@ def test_x15_lev14_margin_research_benchmark_isolated_from_live_production():
 
     race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
     assert "X15_LEV14" in race_ids
-    assert race_ids[0] == "X15_APEX"
+    assert race_ids[0] == "X16_THERM"
 
     # Vol-targeted scaling math: 1.4x when calm (pv20 <= 0.11), throttles down toward 1.0x when vol spikes, never borrows for SHY
     base = {"AAPL": 0.50, "GLD": 0.20, "SHY": 0.28}
@@ -521,7 +522,7 @@ def test_x16_shield_shadow_challenger_isolated_and_breadth_logic_verified():
     assert "X16_SHIELD" in x15.SHADOW_ONLY_MODES
 
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X15_APEX"
+    assert reg["active_strategy_id"] == "X16_THERM"
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     assert "X16_SHIELD" in ids
     assert ids["X16_SHIELD"]["status"] == "SHADOW_CHALLENGER"
@@ -529,7 +530,7 @@ def test_x16_shield_shadow_challenger_isolated_and_breadth_logic_verified():
 
     race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
     assert "X16_SHIELD" in race_ids
-    assert race_ids[0] == "X15_APEX"
+    assert race_ids[0] == "X16_THERM"
 
     # Synthetic breadth_shield_state check: breadth50 < 32% AND LQD/IEF < SMA100 -> fires=True
     dates = pd.bdate_range("2025-01-02", periods=110)
@@ -548,23 +549,23 @@ def test_x16_shield_shadow_challenger_isolated_and_breadth_logic_verified():
 
 
 def test_x16_therm_5factor_bidirectional_thermometer_isolated_and_causal():
-    """Verify X16_THERM (R82 5-Factor Bidirectional Thermometer) is shadow-only and responds monotonically to risk."""
+    """Verify X16_THERM (R85 5-Factor Bidirectional Thermometer + PW-Corr45) is active live champion and causal."""
     import shadow_race as sr
 
-    assert "X16_THERM" not in m.X15_STRATEGY_IDS
-    assert "X16_THERM" not in x15.X15_MODES
-    assert "X16_THERM" in x15.SHADOW_ONLY_MODES
+    assert "X16_THERM" in m.X15_STRATEGY_IDS
+    assert "X16_THERM" in x15.X15_MODES
+    assert "X16_THERM" not in x15.SHADOW_ONLY_MODES
 
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X15_APEX"
+    assert reg["active_strategy_id"] == "X16_THERM"
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     assert "X16_THERM" in ids
-    assert ids["X16_THERM"]["status"] == "SHADOW_CHALLENGER"
+    assert ids["X16_THERM"]["status"] == "ACTIVE_PAPER_STRATEGY"
     assert abs(ids["X16_THERM"]["sharpe_20bps"] - 1.270) < 1e-6
 
     race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
     assert "X16_THERM" in race_ids
-    assert race_ids[0] == "X15_APEX"
+    assert race_ids[0] == "X16_THERM"
 
     dates = pd.bdate_range("2025-01-02", periods=90)
     # Calm broad bull -> low risk score (< 0.30)
@@ -636,7 +637,7 @@ def test_x16_therm_ibit5_shadow_only_and_x15_invariance():
     assert "X16_THERM_IBIT5" in x15.SHADOW_ONLY_MODES
 
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] == "X15_APEX"
+    assert reg["active_strategy_id"] == "X16_THERM"
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     assert ids["X16_THERM_IBIT5"]["status"] == "SHADOW_CHALLENGER"
     assert "X16_THERM_IBIT5" in [sid for sid, _, _ in sr.RACE_STRATEGIES]

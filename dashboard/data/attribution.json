@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T05:02:12+00:00",
+  "generated_at": "2026-12-11T05:20:16+00:00",
   "asof_date": "2026-12-10",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
@@ -856,75 +856,23 @@
       }
     ]
   },
-  "positions_risk": [
-    {
-      "ticker": "UUP",
-      "asset_type": "MACRO/HAVEN ETF",
-      "shares": 1059.55,
-      "entry_date": "2026-12-10",
-      "hold_days": 0,
-      "entry_price": 30.06,
-      "last_price": 30.27,
-      "return_pct": 0.7,
-      "market_value": 32072.51,
-      "weight_pct": 63.9,
-      "unrealized_pnl": 190.66,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "broker_hard_stop_price": null
-    },
-    {
-      "ticker": "SHY",
-      "asset_type": "MACRO/HAVEN ETF",
-      "shares": 210.97,
-      "entry_date": "2026-12-10",
-      "hold_days": 0,
-      "entry_price": 81.24,
-      "last_price": 81.32,
-      "return_pct": 0.1,
-      "market_value": 17155.95,
-      "weight_pct": 34.18,
-      "unrealized_pnl": -0.26,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "broker_hard_stop_price": null
-    }
-  ],
-  "reconcile_tickers": [
-    {
-      "symbol": "SHY",
-      "csv_shares": 210.9684,
-      "broker_shares": 210,
-      "csv_entry_price": 81.24,
-      "broker_entry_price": 81.33,
-      "slippage_bps": 11.1,
-      "weight_diff_pct": -0.01
-    },
-    {
-      "symbol": "UUP",
-      "csv_shares": 1059.5476,
-      "broker_shares": 1052,
-      "csv_entry_price": 30.06,
-      "broker_entry_price": 30.18,
-      "slippage_bps": 39.9,
-      "weight_diff_pct": -0.42
-    }
-  ],
+  "positions_risk": [],
+  "reconcile_tickers": [],
   "reconcile_summary": {
-    "health_status": "HEALTHY_ALIGNED",
+    "health_status": "INTRADAY_SETTLEMENT_LAG",
     "equity_parity": {
-      "csv_equity": 50190.4,
-      "csv_cash": 961.94,
+      "csv_equity": 50000.0,
+      "csv_cash": 50000.0,
       "broker_equity": 50044.2,
       "broker_cash": 1171.34,
-      "diff_usd": -146.2,
-      "diff_pct": -0.291
+      "diff_usd": 44.2,
+      "diff_pct": 0.088
     },
-    "weighted_slippage_bps": 29.8,
+    "weighted_slippage_bps": null,
     "rolling_health": {
       "sessions_tracked": 2,
-      "max_abs_equity_diff_pct": 0.291,
-      "mean_slippage_bps": 14.9,
+      "max_abs_equity_diff_pct": 0.088,
+      "mean_slippage_bps": 0.0,
       "live_readiness_gates": {
         "min_20_sessions": false,
         "max_drift_under_1pct": true,

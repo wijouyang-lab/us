@@ -41,7 +41,7 @@ MAX_SINGLE_STOCK = 0.10
 MAX_SECTOR = 0.25
 PRUNE_FLOOR = 0.008
 
-X15_MODES = ("X15_APEX", "X15_GROWTH", "X15_HAR3")
+X15_MODES = ("X16_THERM", "X15_APEX", "X15_GROWTH", "X15_HAR3")
 
 SC_60: Tuple[Tuple[float, int], ...] = ((1.0, 60),)
 SC_40_126: Tuple[Tuple[float, int], ...] = ((0.50, 40), (0.50, 126))
@@ -113,12 +113,11 @@ MODE_CFG: Dict[str, Dict[str, object]] = {
     },
 }
 
-# Shadow-only research challengers (R80 X16_SHIELD, R82/R85 X16_THERM, R86/R88 X16_THERM_IBIT5):
-# NOT in X15_MODES, so live production engine can never run them.
+# Active promoted R85 champion (X16_THERM in X15_MODES) + Shadow-only research challengers (X16_SHIELD, X16_THERM_IBIT5):
 MODE_CFG["X16_SHIELD"] = {**MODE_CFG["X15_APEX"], "breadth_shield": True}
 MODE_CFG["X16_THERM"] = {**MODE_CFG["X15_APEX"], "regime_therm": True}
 MODE_CFG["X16_THERM_IBIT5"] = {**MODE_CFG["X15_APEX"], "regime_therm": True, "ibit_satellite_w": 0.05}
-SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM", "X16_THERM_IBIT5")
+SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM_IBIT5")
 BREADTH_SHIELD_MIN = 0.32      # % of S&P 500 stocks above SMA50 below which breadth top-divergence fires
 BREADTH_SHIELD_BAND = (0.55, 0.72)
 BREADTH_SHIELD_BASE_CTA = 0.65

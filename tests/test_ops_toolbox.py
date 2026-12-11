@@ -49,17 +49,17 @@ def test_switch_strategy_guardrails_dryrun_and_isolated_backup():
         sw.switch_strategy("NO_SUCH_STRAT", root=tmp, apply=False)
 
     # Dry-run leaves files completely untouched
-    plan = sw.switch_strategy("X16_THERM", root=tmp, apply=False)
-    assert plan["applied"] is False and plan["previous_strategy_id"] == "X15_APEX"
-    assert json.loads((tmp / "strategy_registry.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X15_APEX"
+    plan = sw.switch_strategy("X15_APEX", root=tmp, apply=False)
+    assert plan["applied"] is False and plan["previous_strategy_id"] == "X16_THERM"
+    assert json.loads((tmp / "strategy_registry.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X16_THERM"
 
     # Isolated --apply creates backup snapshot and flips active_strategy_id cleanly
-    applied = sw.switch_strategy("X16_THERM", root=tmp, apply=True)
+    applied = sw.switch_strategy("X15_APEX", root=tmp, apply=True)
     assert applied["applied"] is True and applied["backup_dir"] is not None
     bdir = Path(applied["backup_dir"])
     assert (bdir / "strategy_registry.json").exists() and (bdir / "mom_stop12_5_meta.json").exists()
-    assert json.loads((tmp / "strategy_registry.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X16_THERM"
-    assert json.loads((tmp / "mom_stop12_5_meta.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X16_THERM"
+    assert json.loads((tmp / "strategy_registry.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X15_APEX"
+    assert json.loads((tmp / "mom_stop12_5_meta.json").read_text(encoding="utf-8"))["active_strategy_id"] == "X15_APEX"
 
 
 def test_fifo_tax_ledger_exact_short_and_long_term_matching():

@@ -26,10 +26,10 @@ ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
+    ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("X15_APEX", "X15_APEX", "Prior Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
-    ("X16_THERM", "X16_THERM", "Shadow Challenger (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
     ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),

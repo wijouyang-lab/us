@@ -25,8 +25,8 @@ import us_market_calendar as mc
 import paper_engine as pe
 
 ROOT = Path(__file__).resolve().parent
-STRATEGY_ID = "X15_APEX"
-VERSION = "5.0.0"
+STRATEGY_ID = "X16_THERM"
+VERSION = "6.0.0"
 PORTFOLIO_ID = "US-50000-001"
 STOP = 0.875
 MAXW = 0.10
@@ -42,12 +42,17 @@ HIST = ROOT / "mom_stop12_5_history.csv"
 DASH = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
 REG = ROOT / "strategy_registry.json"
 
-X15_STRATEGY_IDS = {"X15_APEX", "X15_GROWTH", "X15_HAR3"}
+X15_STRATEGY_IDS = {"X16_THERM", "X15_APEX", "X15_GROWTH", "X15_HAR3"}
 X14_STRATEGY_IDS = {"X14_GROWTH", "X14_APEX", "X14_PIT"}
 X12_STRATEGY_IDS = {"X12_GROWTH", "X12_APEX", "X12_PIT"}
 X11_STRATEGY_IDS = {"X11_APEX", "X11_PIT", "X11_DEF", "X11_ACT80", "X11_R49_SORTINO", "X7_TRIN_ME"}
 MODERN_STRATEGY_IDS = X15_STRATEGY_IDS | X14_STRATEGY_IDS | X12_STRATEGY_IDS | X11_STRATEGY_IDS
 STRATEGY_DESCRIPTIONS = {
+    "X16_THERM": (
+        "R85_X16_THERM_PW45",
+        "X16_THERM: X15_APEX + 5-Factor Bidirectional Continuous Regime Thermometer + Pollet-Wilson Implied Correlation Crisis Gate (>0.45 -> +15% CTA)",
+        "vol-adaptive trailing stop clip(1.15*vol60, 14%, 28%) bull / clip(0.75*vol60, 10%, 20%) bear + 3d Bear-Purge",
+    ),
     "X15_APEX": (
         "R75_P0_A8_EXACT",
         "X15_APEX: COMP_PEAD (Barra 10-Sec 85% SemiCov) + CTA_V3 Shrunk-MinVar + Multi-Horizon 40d/126d Tangency + BAB_MV Recycle + Credit Guard",
@@ -912,7 +917,7 @@ def mark(paths=None, now=None):
                 stop_ratio = x11.vol_adaptive_stop_ratio(vol60_ann, is_bull)
             line = float(hist_s.tail(20).max() * stop_ratio)
             # R49 audit: require 3 consecutive bear sessions before mid-month Bear-Purge to avoid 1-day whipsaw
-            bear_purge = active.startswith(("X11", "X12", "X14", "X15")) and (not is_bull) and (bear_streak >= 3)
+            bear_purge = active.startswith(("X11", "X12", "X14", "X15", "X16")) and (not is_bull) and (bear_streak >= 3)
         elif active == "X2_DUAL_ENGINE_G3_X1" or active.startswith("X6"):
             line = float(hist_s.tail(20).max() * 0.85)
             bear_purge = False

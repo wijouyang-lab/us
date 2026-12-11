@@ -112,7 +112,7 @@ fetch('./strategy_registry.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.jso
   document.getElementById('kPit').textContent=(x.clean_pit_sharpe!==undefined&&x.clean_pit_sharpe!==null)?`${num(x.clean_pit_sharpe,3)} / ${(Number(x.clean_pit_mdd)*100).toFixed(2)}%`:(x.pit||'—');
   const dsrVal=x.dsr_531??x.dsr_392??x.dsr_314??x.dsr_212;
   document.getElementById('kDsr').textContent=(dsrVal!==undefined&&dsrVal!==null)?(Number(dsrVal)*100).toFixed(1)+'%':'—';
-  const archMap={X15_APEX:'Barra-SemiCov + CTA-MinVar + MH-Tangency',X15_GROWTH:'65% Barra-EWMA PEAD + 35% CTA_V3',X15_HAR3:'Full-Stack HAR Barra + CTA-MinVar',X14_GROWTH:'65% PEAD-GP-MV + 35% CTA_V3',X14_APEX:'Joint Multi-Asset MV (25-55% CTA)',X14_PIT:'45% PEAD-GP-MV + 55% CTA_V3',X12_GROWTH:'65% COMP_A + 35% CTA_V3',X12_APEX:'45% COMP_A + 55% CTA_V3',X12_PIT:'45% [COMP_A+BAB] + 55% CTA_V3',X11_APEX:'80% D1 + 14% ML + 6% SECREL'};
+  const archMap={X16_THERM:'5F-Thermometer + PW-Corr45 + Barra-SemiCov + CTA-MinVar',X15_APEX:'Barra-SemiCov + CTA-MinVar + MH-Tangency',X15_GROWTH:'65% Barra-EWMA PEAD + 35% CTA_V3',X15_HAR3:'Full-Stack HAR Barra + CTA-MinVar',X14_GROWTH:'65% PEAD-GP-MV + 35% CTA_V3',X14_APEX:'Joint Multi-Asset MV (25-55% CTA)',X14_PIT:'45% PEAD-GP-MV + 55% CTA_V3',X12_GROWTH:'65% COMP_A + 35% CTA_V3',X12_APEX:'45% COMP_A + 55% CTA_V3',X12_PIT:'45% [COMP_A+BAB] + 55% CTA_V3',X11_APEX:'80% D1 + 14% ML + 6% SECREL'};
   document.getElementById('kArch').textContent=archMap[act]||(x.role||'Research archive');
   document.getElementById('rows').innerHTML=a.map(s=>{
     const mddStr=(s.mdd_20bps!==undefined&&s.mdd_20bps!==null)?(Number(s.mdd_20bps)*100).toFixed(2)+'%':'—';
@@ -145,7 +145,7 @@ function initCurveChart(race){
   const series=[];
   (race.strategies||[]).forEach(s=>{
     if(s.nav_points&&s.nav_points.length>1){
-      series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id==='X15_APEX'?3.0:(s.id==='X15_GROWTH'||s.id==='X15_LEV14'?2.3:1.8),ytd:s.ytd_return_pct,pts:s.nav_points});
+      series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id===activeStrategyId?3.0:(s.id==='X15_APEX'||s.id==='X15_LEV14'?2.3:1.8),ytd:s.ytd_return_pct,pts:s.nav_points});
     }
   });
   const spy=race.spy_benchmark||{};

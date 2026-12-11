@@ -72,9 +72,9 @@ def test_weekly_digest_and_pluggable_notifier():
     out_w = tmp / "weekly_digest.json"
     res = wd.build_weekly_digest(root=ROOT, out_path=out_w)
     assert out_w.exists()
-    assert res["promotion_gate"]["candidate_id"] == "X16_THERM"
+    assert res["promotion_gate"]["candidate_id"] == "X16_THERM_IBIT5"
     assert res["promotion_gate"]["min_days_required"] == 90
-    assert "X15_APEX" in res["headline_zh"]
+    assert "X16_THERM" in res["headline_zh"]
 
     # No secrets -> empty dispatch, never raises
     assert nf.dispatch_message("title", "body", env={}) == []

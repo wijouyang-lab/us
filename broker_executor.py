@@ -72,7 +72,7 @@ def load_x15_desired_targets(
     pending_csv: Path,
     positions_csv: Path,
     today_ny: str,
-    active_strategy: str = "X15_APEX",
+    active_strategy: Optional[str] = None,
 ) -> Tuple[Dict[str, float], Dict[str, float], str]:
     """Derive broker target weights and reference prices from X15_APEX pending orders or open positions.
 
@@ -112,7 +112,8 @@ def load_x15_desired_targets(
                 if not elig or elig > today_ny:
                     continue
                 row_strat = str(r.get("strategy_id", "")).strip()
-                if row_strat and row_strat != active_strategy:
+                allowed_strats = {active_strategy} if active_strategy else set(m.X15_STRATEGY_IDS)
+                if row_strat and row_strat not in allowed_strats:
                     continue
                 eligible_pending.append(r)
 

@@ -1,34 +1,36 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T04:52:16+00:00",
+  "generated_at": "2026-12-11T05:20:16+00:00",
   "asof_date": "2026-12-10",
   "regime": "BEAR_DEFENSIVE",
   "thermometer_score_100": 61.1,
   "implied_corr_10d": 0.3957,
-  "headline_zh": "截至 2026-12-10，主策略 X15_APEX 处于 BEAR_DEFENSIVE 状态（5因子温度计 61.1/100），2026 YTD 收益 +16.92%（跑赢大盘 SPY +13.94%）。 双账本对账状态 HEALTHY_ALIGNED（已连续追踪 2 交易日，最大偏差 0.29%）。 影子冠军 X16_THERM 已观察第 1/90 天。",
+  "headline_zh": "截至 2026-12-10，主策略 X16_THERM 处于 BEAR_DEFENSIVE 状态（5因子温度计 61.1/100），2026 YTD 收益 +18.60%（跑赢大盘 SPY +15.62%）。 双账本对账状态 INTRADAY_SETTLEMENT_LAG（已连续追踪 2 交易日，最大偏差 0.09%）。 影子挑战者 X16_THERM_IBIT5 已观察第 1/90 天。",
   "standings": {
+    "active_id": "X16_THERM",
+    "active_ytd_pct": 18.6,
     "x15_ytd_pct": 16.92,
     "x16_therm_ytd_pct": 18.6,
     "x16_ibit5_ytd_pct": 16.84,
     "spy_ytd_pct": 2.98,
-    "alpha_vs_spy_pct": 13.94
+    "alpha_vs_spy_pct": 15.62
   },
   "promotion_gate": {
-    "candidate_id": "X16_THERM",
+    "candidate_id": "X16_THERM_IBIT5",
     "inception_date": "2026-12-10",
     "days_observed": 1,
     "min_days_required": 90,
     "days_remaining": 89,
-    "ytd_edge_pct": 1.68,
+    "ytd_edge_pct": -1.76,
     "eligible_for_review": false
   },
   "reconcile": {
-    "health_status": "HEALTHY_ALIGNED",
-    "csv_equity": 50190.4,
+    "health_status": "INTRADAY_SETTLEMENT_LAG",
+    "csv_equity": 50000.0,
     "broker_equity": 50044.2,
-    "diff_pct": -0.291,
+    "diff_pct": 0.088,
     "sessions_tracked": 2,
-    "max_abs_diff_pct": 0.291,
-    "weighted_slippage_bps": 29.8
+    "max_abs_diff_pct": 0.088,
+    "weighted_slippage_bps": null
   }
 }

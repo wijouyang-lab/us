@@ -31,6 +31,8 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> D
 
     by_id = {s["id"]: s for s in race.get("strategies", []) if isinstance(s, dict) and s.get("id")}
     spy = race.get("spy_benchmark") or {}
+    active_id = str((dash.get("strategy") or {}).get("id") or "X16_THERM")
+    active_s = by_id.get(active_id) or by_id.get("X16_THERM") or {}
     x15_s = by_id.get("X15_APEX") or {}
     therm_s = by_id.get("X16_THERM") or {}
     ibit_s = by_id.get("X16_THERM_IBIT5") or {}
@@ -42,13 +44,17 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> D
         asof_d = date.today()
     days_obs = max(1, (asof_d - SHADOW_INCEPTION_DATE).days + 1)
 
+    active_ytd = active_s.get("ytd_return_pct")
     x15_ytd = x15_s.get("ytd_return_pct")
     spy_ytd = spy.get("ytd_return_pct")
     therm_ytd = therm_s.get("ytd_return_pct")
     ibit_ytd = ibit_s.get("ytd_return_pct")
 
-    alpha_vs_spy = round(float(x15_ytd) - float(spy_ytd), 2) if (x15_ytd is not None and spy_ytd is not None) else None
-    therm_edge = round(float(therm_ytd) - float(x15_ytd), 2) if (therm_ytd is not None and x15_ytd is not None) else None
+    cand_id = "X16_THERM_IBIT5" if active_id == "X16_THERM" else "X16_THERM"
+    cand_ytd = ibit_ytd if cand_id == "X16_THERM_IBIT5" else therm_ytd
+
+    alpha_vs_spy = round(float(active_ytd) - float(spy_ytd), 2) if (active_ytd is not None and spy_ytd is not None) else None
+    cand_edge = round(float(cand_ytd) - float(active_ytd), 2) if (cand_ytd is not None and active_ytd is not None) else None
 
     sig = dash.get("signals") or {}
     th = sig.get("thermometer") or {}
@@ -64,15 +70,15 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> D
     slip_bps = pp.get("weighted_slippage_bps")
 
     headline_zh = (
-        f"截至 {asof_str}，主策略 X15_APEX 处于 {regime} 状态"
+        f"截至 {asof_str}，主策略 {active_id} 处于 {regime} 状态"
         + (f"（5因子温度计 {th_score}/100）" if th_score is not None else "")
-        + f"，2026 YTD 收益 {x15_ytd:+.2f}%（跑赢大盘 SPY {alpha_vs_spy:+.2f}%）。"
-        if (x15_ytd is not None and alpha_vs_spy is not None)
-        else f"截至 {asof_str}，主策略 X15_APEX 处于 {regime} 状态。"
+        + f"，2026 YTD 收益 {active_ytd:+.2f}%（跑赢大盘 SPY {alpha_vs_spy:+.2f}%）。"
+        if (active_ytd is not None and alpha_vs_spy is not None)
+        else f"截至 {asof_str}，主策略 {active_id} 处于 {regime} 状态。"
     )
     headline_zh += (
         f" 双账本对账状态 {health_status}（已连续追踪 {sessions_tracked} 交易日，最大偏差 {max_drift:.2f}%）。"
-        f" 影子冠军 X16_THERM 已观察第 {days_obs}/{PROMOTION_MIN_DAYS} 天。"
+        f" 影子挑战者 {cand_id} 已观察第 {days_obs}/{PROMOTION_MIN_DAYS} 天。"
     )
 
     payload = {
@@ -84,6 +90,8 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> D
         "implied_corr_10d": th.get("implied_corr_10d"),
         "headline_zh": headline_zh,
         "standings": {
+            "active_id": active_id,
+            "active_ytd_pct": active_ytd,
             "x15_ytd_pct": x15_ytd,
             "x16_therm_ytd_pct": therm_ytd,
             "x16_ibit5_ytd_pct": ibit_ytd,
@@ -91,13 +99,13 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> D
             "alpha_vs_spy_pct": alpha_vs_spy,
         },
         "promotion_gate": {
-            "candidate_id": "X16_THERM",
+            "candidate_id": cand_id,
             "inception_date": SHADOW_INCEPTION_DATE.isoformat(),
             "days_observed": days_obs,
             "min_days_required": PROMOTION_MIN_DAYS,
             "days_remaining": max(0, PROMOTION_MIN_DAYS - days_obs),
-            "ytd_edge_pct": therm_edge,
-            "eligible_for_review": bool(days_obs >= PROMOTION_MIN_DAYS and (therm_edge or 0.0) > 0.0),
+            "ytd_edge_pct": cand_edge,
+            "eligible_for_review": bool(days_obs >= PROMOTION_MIN_DAYS and (cand_edge or 0.0) > 0.0),
         },
         "reconcile": {
             "health_status": health_status,

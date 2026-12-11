@@ -61,7 +61,7 @@ def run_preflight_checks(root: Path = ROOT) -> Dict[str, object]:
     # 3. Registry & Strategy Lab anchor
     reg = json.loads((root / "strategy_registry.json").read_text(encoding="utf-8"))
     arch_ids = {s["id"] for s in reg.get("strategy_archive", [])}
-    reg_ok = (reg.get("active_strategy_id") == "X15_APEX") and ("X7_TRIN_ME" in arch_ids) and ("X16_THERM" in arch_ids)
+    reg_ok = (reg.get("active_strategy_id") in {"X16_THERM", "X15_APEX"}) and ("X7_TRIN_ME" in arch_ids) and ("X16_THERM" in arch_ids) and ("X15_APEX" in arch_ids)
     add("strategy_registry", "PASS" if reg_ok else "FAIL", f"active={reg.get('active_strategy_id')}, archive_count={len(arch_ids)}")
 
     # 4. Data freshness

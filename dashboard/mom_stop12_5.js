@@ -64,7 +64,7 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     asof:p.last_update||rt.generated_at||''
   };
   if(typeof window.__renderBrokerReconcile==='function') window.__renderBrokerReconcile();
-  txt('momStrategyName',s.name||'X15_APEX');
+  txt('momStrategyName',s.name||'X16_THERM');
   txt('momStrategyEffective',s.effective_date);
   txt('momStrategyReturn',pct(s.backtest_return));
   txt('momStrategyMaxDD',pct(s.backtest_max_drawdown));
@@ -178,7 +178,7 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
     };
     thEl.innerHTML='<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#ffffff">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
-      +'<div><strong style="font-size:13px;color:#0f172a">🌡️ 5因子牛熊风险温度计 + 隐含相关性危机门控</strong> <span style="font-size:11px;color:#64748b">（X16_THERM 影子观察指标 · 0 极度健康 → 100 极端风险）</span></div>'
+      +'<div><strong style="font-size:13px;color:#0f172a">🌡️ 5因子牛熊风险温度计 + 隐含相关性危机门控</strong> <span style="font-size:11px;color:#64748b">（X16_THERM 主策略实时驱动指标 · 0 极度健康 → 100 极端风险）</span></div>'
       +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
       +'<span style="font-size:18px;font-weight:900;color:'+(sc>=55?'#dc2626':(sc<30?'#16a34a':'#1d4ed8'))+'">'+sc.toFixed(1)+' <span style="font-size:11px;font-weight:600;color:#64748b">/ 100</span></span>'
       +'<span style="padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:'+gearMeta.bg+';color:'+gearMeta.fg+';border:1px solid '+gearMeta.bd+'">'+esc(gearMeta.lbl)+'</span>'
@@ -308,11 +308,11 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   if(!el||!r||!r.strategies) return;
   var byId={};
   r.strategies.forEach(function(s){byId[s.id]=s;});
-  var picks=['X15_APEX','X16_THERM','X16_THERM_IBIT5','X16_SHIELD','X15_LEV14'].filter(function(id){return byId[id];});
+  var picks=['X16_THERM','X15_APEX','X16_THERM_IBIT5','X16_SHIELD','X15_LEV14'].filter(function(id){return byId[id];});
   var spy=r.spy_benchmark||{};
   var html=picks.map(function(id,idx){
     var s=byId[id], y=Number(s.ytd_return_pct||0), sh=Number(s.ytd_sharpe||0), md=Number(s.ytd_mdd_pct||0);
-    var lbl=id==='X15_LEV14'?'🔬 X15_LEV14 (1.4x研究)':(id==='X16_THERM'?'🌡 X16_THERM (R85温度计)':(id==='X16_THERM_IBIT5'?'₿ X16_THERM_IBIT5 (5%卫星)':(id==='X16_SHIELD'?'🛡 X16_SHIELD (R80盾)':(idx===0?'🏆 '+esc(id):esc(id)))));
+    var lbl=id==='X15_LEV14'?'🔬 X15_LEV14 (1.4x研究)':(id==='X16_THERM'?'🏆 X16_THERM (活跃主策略)':(id==='X16_THERM_IBIT5'?'₿ X16_THERM_IBIT5 (5%卫星)':(id==='X16_SHIELD'?'🛡 X16_SHIELD (R80盾)':esc(id))));
     return '<div class="lab-chip'+(idx===0?' win':'')+'"'+(id==='X15_LEV14'?' style="border-color:#fdba74;background:#fff7ed"':'')+'>'+lbl
       +'<strong>'+(y>=0?'+':'')+y.toFixed(2)+'%</strong>'
       +' <span style="color:#64748b">· 夏普 '+sh.toFixed(2)+' · 回撤 '+md.toFixed(1)+'%</span></div>';
@@ -458,13 +458,13 @@ fetch('./dashboard/data/weekly_digest.json?t='+Date.now(),{cache:'no-store'}).th
   el.innerHTML='<details style="margin-top:10px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;overflow:hidden">'
     +'<summary style="cursor:pointer;padding:10px 14px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#0f172a;list-style:none">'
     +'<span>📋 每周量化健康体检卡 · 截至 '+esc(w.asof_date||'—')+'</span>'
-    +'<span style="font-weight:600;font-size:11.5px;color:#475569">X15_APEX '+pctFmt(s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+' · 对账 '+esc(r.health_status||'—')+' · 展开详情 ▾</span>'
+    +'<span style="font-weight:600;font-size:11.5px;color:#475569">'+esc(s.active_id||'X16_THERM')+' '+pctFmt(s.active_ytd_pct!==undefined?s.active_ytd_pct:s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+' · 对账 '+esc(r.health_status||'—')+' · 展开详情 ▾</span>'
     +'</summary>'
     +'<div style="padding:12px 14px;font-size:12px;color:#334155;border-top:1px solid #eef2f6">'
     +'<div style="margin-bottom:8px;line-height:1.6">'+esc(w.headline_zh||'')+'</div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">'
-    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">2026 YTD 超额收益</div><div style="font-size:14px;font-weight:800;color:#166534;margin-top:2px">'+pctFmt(s.alpha_vs_spy_pct)+'</div><div style="font-size:10.5px;color:#64748b">X15 '+pctFmt(s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+'</div></div>'
-    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">X16_THERM 晋升倒计时</div><div style="font-size:14px;font-weight:800;color:#1d4ed8;margin-top:2px">第 '+esc(p.days_observed||0)+' / 90 天</div><div style="font-size:10.5px;color:#64748b">领先 X15 '+pctFmt(p.ytd_edge_pct)+'（需满 90 天评估）</div></div>'
+    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">2026 YTD 超额收益</div><div style="font-size:14px;font-weight:800;color:#166534;margin-top:2px">'+pctFmt(s.alpha_vs_spy_pct)+'</div><div style="font-size:10.5px;color:#64748b">'+esc(s.active_id||'X16_THERM')+' '+pctFmt(s.active_ytd_pct!==undefined?s.active_ytd_pct:s.x15_ytd_pct)+' vs SPY '+pctFmt(s.spy_ytd_pct)+'</div></div>'
+    +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">'+esc(p.candidate_id||'X16_THERM_IBIT5')+' 影子观察</div><div style="font-size:14px;font-weight:800;color:#1d4ed8;margin-top:2px">第 '+esc(p.days_observed||0)+' / 90 天</div><div style="font-size:10.5px;color:#64748b">相对主策略 '+pctFmt(p.ytd_edge_pct)+'（需满 90 天评估）</div></div>'
     +'<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:10.5px;color:#64748b">双账本实盘放行门控</div><div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:2px">'+esc(r.sessions_tracked||0)+' / 20 交易日</div><div style="font-size:10.5px;color:#64748b">最大偏差 '+Number(r.max_abs_diff_pct||0).toFixed(2)+'% · 滑点 '+(r.weighted_slippage_bps!==null&&r.weighted_slippage_bps!==undefined?Number(r.weighted_slippage_bps).toFixed(1)+' bps':'—')+'</div></div>'
     +'</div></div></details>';
 }).catch(function(){});

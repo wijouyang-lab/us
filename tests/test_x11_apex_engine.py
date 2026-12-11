@@ -276,7 +276,7 @@ def test_mom_stop12_5_scan_x11_cleans_stale_ids_and_preserves_real_files():
 
 def test_registry_and_strategy_lab_register_all_x11_champions_and_x7_benchmark():
     reg = json.loads((ROOT / "strategy_registry.json").read_text(encoding="utf-8"))
-    assert reg["active_strategy_id"] in ("X15_APEX", "X15_GROWTH", "X14_APEX", "X14_GROWTH", "X12_GROWTH", "X11_APEX")
+    assert reg["active_strategy_id"] in ("X16_THERM", "X15_APEX", "X15_GROWTH", "X14_APEX", "X14_GROWTH", "X12_GROWTH", "X11_APEX")
     assert reg["model_id"] == "deepseek-flash"
     assert reg["auto_fallback"] is False
 

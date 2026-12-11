@@ -20,7 +20,7 @@ def test_meta_cash_preserved():
     assert float(m['cash'])>=0.0 and float(m['equity'])>0.0 and abs(float(m['equity'])-(float(m['cash'])+mv))<1.0
 
 def test_registry_active():
-    r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X15_APEX' and r['status']=='ACTIVE_PAPER_STRATEGY'
+    r=json.loads(Path('strategy_registry.json').read_text()); assert r['active_strategy_id']=='X16_THERM' and r['status']=='ACTIVE_PAPER_STRATEGY'
 
 def test_pending_50():
     p=pd.read_csv('mom_stop12_5_pending_orders.csv'); legacy=p[p.strategy_id.astype(str)=='MOM_STOP12_5']; assert len(p)>=50 and len(legacy)==50 and legacy.order_id.nunique()==50
@@ -34,10 +34,10 @@ def test_no_positions():
         op=p[p.status.astype(str).str.upper()=='OPEN']
         assert (op.shares.astype(float)>0).all() and (op.market_value.astype(float)>0).all()
         assert float(op.weight_pct.astype(float).sum())<=100.5
-        assert set(op.strategy_id.astype(str))=={'X15_APEX'}
+        assert set(op.strategy_id.astype(str)).issubset({'X16_THERM','X15_APEX'})
 
 def test_dashboard_contract():
-    d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text()); assert d['strategy']['name'] in ('MOM_STOP12.5','X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3','X11_APEX','X12_GROWTH','X12_APEX','X12_PIT','X14_GROWTH','X14_APEX','X14_PIT','X15_APEX','X15_GROWTH','X15_HAR3'); assert d['portfolio']['pending_orders']
+    d=json.loads(Path('dashboard/data/mom_stop12_5.json').read_text()); assert d['strategy']['name'] in ('MOM_STOP12.5','X2_DUAL_ENGINE_G3_X1','X6_SUPER_RPSPRO_V3','X11_APEX','X12_GROWTH','X12_APEX','X12_PIT','X14_GROWTH','X14_APEX','X14_PIT','X15_APEX','X15_GROWTH','X15_HAR3','X16_THERM'); assert d['portfolio']['pending_orders']
 
 def test_dashboard_ui():
     s=Path('index.html').read_text(encoding='utf-8'); assert 'Active Strategy:' in s and 'momStrategyName' in s and 'mom_stop12_5.js' in s
