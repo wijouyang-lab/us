@@ -47,7 +47,12 @@ jobs:
           CLAWSOCKET_LIVE_MODEL: deepseek-flash
           CLAWSOCKET_AUTO_FALLBACK: "0"
           ENABLE_AI_REASON_BACKFILL: "1"
-        run: python review.py
+        run: |
+          if [ -z "${CLAWSOCKET_API_KEY}" ] || [ -z "${CLAWSOCKET_BASE_URL}" ]; then
+            echo "ℹ️ Legacy Core_Dragon review.py skipped (CLAWSOCKET secrets not configured); running X15_APEX & Alpaca EOD cleanly."
+            exit 0
+          fi
+          python review.py
 
       # $50,000 长期模拟投资组合：只读取 trade_history 的推荐与 Review 裁决，
       # 不重新实现止损；账本由 portfolio_50000.py 确定性维护并幂等落盘。

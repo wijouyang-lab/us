@@ -471,6 +471,7 @@ def test_review_workflow_self_sufficient_for_x15_external_trigger():
     assert "python shadow_race.py" in wf
     assert "python broker_executor.py --broker alpaca_paper --sync-only" in wf
     assert 'if: "!cancelled()"' in wf
+    assert "CLAWSOCKET_API_KEY" in wf and "skipped" in wf
     assert "提交 X15_APEX 独立账本" in wf
 
 
@@ -600,6 +601,28 @@ def test_x16_therm_5factor_bidirectional_thermometer_isolated_and_causal():
     spy_indep = pd.DataFrame({"SPY": stk_indep.mean(axis=1)}, index=dates[:50])
     assert x15.compute_implied_stock_correlation(stk_indep, spy_indep) < 0.15
     assert "X16_THERM" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+
+
+def test_homepage_thermometer_reconcile_and_review_guard_contracts():
+    """Verify thermometer export, CSV-vs-Alpaca reconcile UI hooks, and review.yml missing-key graceful skip."""
+    dash = json.loads((ROOT / "dashboard" / "data" / "mom_stop12_5.json").read_text(encoding="utf-8"))
+    th = dash.get("signals", {}).get("thermometer")
+    assert isinstance(th, dict)
+    assert 0.0 <= float(th["score_100"]) <= 100.0
+    assert 0.0 <= float(th["implied_corr_10d"]) <= 1.0
+    assert th["gear"] in {"CALM_BULL_OFFENSE", "BALANCED_BULL", "TOP_WARNING", "BEAR_DEFENSIVE"}
+
+    idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    mom_js = (ROOT / "dashboard" / "mom_stop12_5.js").read_text(encoding="utf-8")
+    assert 'id="momThermometerBox"' in idx_html
+    assert "momThermometerBox" in mom_js
+    assert "brokerReconcileBar" in mom_js
+    assert "__renderBrokerReconcile" in mom_js
+
+    rev_yml = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
+    assert "CLAWSOCKET_API_KEY" in rev_yml
+    assert "exit 0" in rev_yml
+
 
 
 

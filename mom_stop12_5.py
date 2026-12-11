@@ -1280,6 +1280,34 @@ def _compute_dashboard_signals(df: pd.DataFrame, pos: pd.DataFrame, pend: pd.Dat
         out["sector_weights_pct"] = dict(sorted(sec_w.items(), key=lambda kv: -kv[1]))
         out["max_single_stock_pct"] = round(max_stk, 2)
         out["max_sector_pct"] = round(max(sec_w.values()), 2) if sec_w else 0.0
+
+        # R82+R85 5-Factor Bidirectional Regime Risk Thermometer + Pollet-Wilson Implied Correlation
+        try:
+            import x15_engine as _x15
+            close_piv = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()
+            if "SPY" in close_piv.columns:
+                valid_d = close_piv.index[close_piv["SPY"].notna()]
+                close_piv = close_piv.loc[valid_d]
+                etf_c = close_piv[[c for c in close_piv.columns if c in X11_ETF_SET]].copy()
+                stk_c = close_piv[[c for c in close_piv.columns if c in sectors and c not in X11_ETF_SET and not str(c).startswith("^")]].copy()
+                vix_ser = close_piv["^VIX"].dropna() if "^VIX" in close_piv.columns else None
+                risk_5f, tdiag = _x15.compute_regime_thermometer_5f(stk_c, etf_c, vix_ser)
+                vx_v = out.get("vix_latest") if out.get("vix_latest") is not None else 20.0
+                if not out["is_bull"]:
+                    gear = "BEAR_DEFENSIVE"
+                elif tdiag.get("corr_gate_active") or risk_5f >= 0.55:
+                    gear = "TOP_WARNING"
+                elif risk_5f < 0.30 and (not out["is_rate_hike"]) and vx_v < 18.5:
+                    gear = "CALM_BULL_OFFENSE"
+                else:
+                    gear = "BALANCED_BULL"
+                out["thermometer"] = {
+                    "score_100": round(risk_5f * 100.0, 1),
+                    "gear": gear,
+                    **tdiag,
+                }
+        except Exception:
+            pass
     except Exception:
         pass
     return out

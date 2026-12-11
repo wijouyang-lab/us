@@ -55,6 +55,15 @@ function renderSparkline(hist,eq){
 fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return JSON.parse(t.replace(/\bNaN\b/g,'null'));}).then(function(d){
   var s=d.strategy||{},p=d.portfolio||{},rt=d.runtime||{};
   var eq=Number(p.equity||50000);
+  window.__momLiveSummary={
+    equity:eq,
+    cash:Number(p.cash||0),
+    return_pct:(p.return_pct===undefined||p.return_pct===null)?0:Number(p.return_pct),
+    positions:(p.positions||[]).slice(),
+    pending_count:(p.pending_orders||[]).filter(function(o){return o.status==='PENDING_NEXT_OPEN';}).length,
+    asof:p.last_update||rt.generated_at||''
+  };
+  if(typeof window.__renderBrokerReconcile==='function') window.__renderBrokerReconcile();
   txt('momStrategyName',s.name||'X15_APEX');
   txt('momStrategyEffective',s.effective_date);
   txt('momStrategyReturn',pct(s.backtest_return));
@@ -135,6 +144,56 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
       +'<div class="mom-light '+l2Cls+'"><div class="ml-top"><span>🏦 加息禁债开关</span><span>'+(hike?'🟠 禁国债':'🟢 允许')+'</span></div><div class="ml-val">'+esc(l2Val)+'</div><div class="ml-sub">'+esc(l2Sub)+'</div></div>'
       +'<div class="mom-light '+l3Cls+'"><div class="ml-top"><span>📉 信用利差预警</span><span>'+(cred?'🔴 预警':'🟢 正常')+'</span></div><div class="ml-val">'+esc(l3Val)+'</div><div class="ml-sub">'+esc(l3Sub)+'</div></div>'
       +'<div class="mom-light '+l4Cls+'"><div class="ml-top"><span>🌡️ 市场恐慌 VIX</span><span>'+(calm?'🟢 低波':'🟡 防守')+'</span></div><div class="ml-val">'+esc(l4Val)+'</div><div class="ml-sub">'+esc(l4Sub)+'</div></div>';
+  }
+
+  // R82 + R85 5-Factor Bidirectional Regime Risk Thermometer & Pollet-Wilson Implied Correlation
+  var th=sig.thermometer||null;
+  var thEl=document.getElementById('momThermometerBox');
+  if(thEl&&th&&th.score_100!==undefined&&th.score_100!==null){
+    var sc=Math.max(0,Math.min(100,Number(th.score_100)));
+    var gear=String(th.gear||'BALANCED_BULL');
+    var gearMeta={
+      CALM_BULL_OFFENSE:{lbl:'🟢 低波进攻档 (CTA 15-40%)',bg:'#dcfce7',fg:'#166534',bd:'#86efac'},
+      BALANCED_BULL:{lbl:'🔵 均衡牛市档 (CTA 25-55%)',bg:'#dbeafe',fg:'#1e40af',bd:'#93c5fd'},
+      TOP_WARNING:{lbl:'🟠 顶部预警档 (CTA 自动抬升防守)',bg:'#ffedd5',fg:'#9a3412',bd:'#fdba74'},
+      BEAR_DEFENSIVE:{lbl:'🛡️ 熊市防御档 (100% 宏观避险)',bg:'#fee2e2',fg:'#991b1b',bd:'#fca5a5'}
+    }[gear]||{lbl:gear,bg:'#f1f5f9',fg:'#334155',bd:'#cbd5e1'};
+    var b50=(Number(th.breadth50||0)*100).toFixed(1)+'%';
+    var nhnl=(Number(th.nh_nl_ema10||0)*100);
+    var nhnlTxt=(nhnl>=0?'+':'')+nhnl.toFixed(2)+'%';
+    var cr63t=(Number(th.cred_r63||0)*100);
+    var cr63Txt=(cr63t>=0?'+':'')+cr63t.toFixed(2)+'%';
+    var vxr=Number(th.vix_rel60||1).toFixed(2)+'x';
+    var defR=(Number(th.def_rot63||0)*100);
+    var defTxt=(defR>=0?'+':'')+defR.toFixed(2)+'%';
+    var cgR=(Number(th.dbc_gld63||0)*100);
+    var cgTxt=(cgR>=0?'+':'')+cgR.toFixed(2)+'%';
+    var impC=Number(th.implied_corr_10d||0.25);
+    var corrHot=!!th.corr_gate_active;
+    var fCard=function(t,v,sub,alert){
+      return '<div style="padding:7px 9px;border-radius:8px;border:1px solid '+(alert?'#fca5a5':'#e2e8f0')+';background:'+(alert?'#fef2f2':'#f8fafc')+'">'
+        +'<div style="font-size:10.5px;color:#64748b;display:flex;justify-content:space-between;gap:4px"><span>'+t+'</span>'+(alert?'<strong style="color:#dc2626">预警</strong>':'')+'</div>'
+        +'<div style="font-size:13.5px;font-weight:800;color:'+(alert?'#b91c1c':'#0f172a')+';margin-top:2px">'+esc(v)+'</div>'
+        +'<div style="font-size:10px;color:#64748b;margin-top:1px">'+esc(sub)+'</div></div>';
+    };
+    thEl.innerHTML='<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#ffffff">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
+      +'<div><strong style="font-size:13px;color:#0f172a">🌡️ 5因子牛熊风险温度计 + 隐含相关性危机门控</strong> <span style="font-size:11px;color:#64748b">（X16_THERM 影子观察指标 · 0 极度健康 → 100 极端风险）</span></div>'
+      +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+      +'<span style="font-size:18px;font-weight:900;color:'+(sc>=55?'#dc2626':(sc<30?'#16a34a':'#1d4ed8'))+'">'+sc.toFixed(1)+' <span style="font-size:11px;font-weight:600;color:#64748b">/ 100</span></span>'
+      +'<span style="padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:'+gearMeta.bg+';color:'+gearMeta.fg+';border:1px solid '+gearMeta.bd+'">'+esc(gearMeta.lbl)+'</span>'
+      +'</div></div>'
+      +'<div style="position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#10b981 0%,#38bdf8 30%,#f59e0b 60%,#ef4444 100%);margin:4px 0 10px">'
+      +'<div title="当前风险分 '+sc.toFixed(1)+'" style="position:absolute;top:-3px;left:calc('+sc.toFixed(1)+'% - 7px);width:14px;height:16px;border-radius:4px;background:#0f172a;border:2px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">'
+      +fCard('内部广度 Breadth50',b50,'新高-新低 '+nhnlTxt,Number(th.breadth50||0.5)<0.42)
+      +fCard('信用利差 LQD/IEF',cr63Txt,'63日走势（<0 趋紧）',cr63t<-1.5)
+      +fCard('波动率相对均线',vxr,'VIX / 60日均值',Number(th.vix_rel60||1)>1.15)
+      +fCard('防御板块轮动',defTxt,'(XLU+XLP+XLV)/(XLY+XLK+XLI)',defR>3.0)
+      +fCard('商品/黄金比率',cgTxt,'DBC/GLD 63日增长代理',cgR<-5.0)
+      +fCard('隐含平均相关性',impC.toFixed(3),corrHot?'已触发 >0.45 危机增配':'Pollet-Wilson 阈值 0.45',corrHot)
+      +'</div></div>';
   }
 
   // Risk Budget & GICS Sector Exposure Strip
@@ -313,7 +372,45 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       }).join('')
       +'</tbody></table></div>';
   }
-  html+='</div>';
+  html+='<div id="brokerReconcileBar"></div></div>';
   el.innerHTML=html;
+  window.__brokerLiveSummary={
+    equity:Number(acct.equity||0),
+    cash:Number(acct.cash||0),
+    return_pct:ret,
+    positions:pos
+  };
+  window.__renderBrokerReconcile=function(){
+    var bar=document.getElementById('brokerReconcileBar');
+    var m=window.__momLiveSummary, br=window.__brokerLiveSummary;
+    if(!bar||!m||!br) return;
+    var eqDiff=br.equity-m.equity;
+    var eqDiffPct=m.equity>0?(eqDiff/m.equity*100):0;
+    var csvPos=m.positions||[];
+    var brPos=br.positions||[];
+    var csvMap={};
+    csvPos.forEach(function(x){if(x&&x.ticker) csvMap[String(x.ticker).toUpperCase()]=x;});
+    var slipParts=[];
+    brPos.forEach(function(bp){
+      var sym=String(bp.symbol||'').toUpperCase();
+      var cp=csvMap[sym];
+      if(cp&&Number(cp.entry_price)>0&&Number(bp.avg_entry_price)>0){
+        var bps=(Number(bp.avg_entry_price)/Number(cp.entry_price)-1)*10000;
+        slipParts.push(sym+' '+(bps>=0?'+':'')+bps.toFixed(1)+' bps');
+      }
+    });
+    var posSync=(csvPos.length===brPos.length);
+    var slipTxt=slipParts.length?slipParts.join(' · '):(csvPos.length===0&&brPos.length>0?'CSV 待今晚收盘对账入库（Alpaca 已盘中先行成交）':'暂无重叠持仓可比对');
+    var badge=posSync
+      ?'<span style="padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:11px">✅ 持仓标的已对齐 ('+brPos.length+' 只)</span>'
+      :'<span style="padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:11px">⏳ 结算时差：CSV '+csvPos.length+' 只 vs Alpaca '+brPos.length+' 只</span>';
+    bar.innerHTML='<div style="padding:9px 14px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
+      +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>⚖️ CSV 理论账本 vs Alpaca 券商对账</strong>'+badge+'</div>'
+      +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
+      +'<span>净值差：<strong style="color:'+(Math.abs(eqDiffPct)<=1?'#0f172a':'#b45309')+'">'+(eqDiff>=0?'+':'')+money(eqDiff)+' ('+(eqDiffPct>=0?'+':'')+eqDiffPct.toFixed(2)+'%)</strong></span>'
+      +'<span>成交滑点：<strong>'+esc(slipTxt)+'</strong></span>'
+      +'</div></div>';
+  };
+  window.__renderBrokerReconcile();
 }).catch(function(){});
 })();

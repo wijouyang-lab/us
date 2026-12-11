@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T15:20:32+00:00",
+  "generated_at": "2026-12-11T04:16:57+00:00",
   "strategy": {
     "id": "X15_APEX",
     "name": "X15_APEX",
@@ -49,7 +49,20 @@
     "sector_weights_pct": {},
     "max_single_stock_pct": 0.0,
     "max_sector_pct": 0.0,
-    "asof_date": "2026-12-09"
+    "asof_date": "2026-12-09",
+    "thermometer": {
+      "score_100": 49.5,
+      "gear": "BEAR_DEFENSIVE",
+      "risk_5f": 0.4954,
+      "breadth50": 0.57,
+      "nh_nl_ema10": 0.0236,
+      "cred_r63": -0.0076,
+      "vix_rel60": 1.074,
+      "def_rot63": 0.1175,
+      "dbc_gld63": -0.0063,
+      "implied_corr_10d": 0.3922,
+      "corr_gate_active": false
+    }
   },
   "portfolio": {
     "portfolio_id": "US-50000-001",
@@ -1083,7 +1096,7 @@
     ]
   },
   "runtime": {
-    "generated_at": "2026-12-10T15:20:32+00:00",
+    "generated_at": "2026-12-11T04:16:57+00:00",
     "last_signal_at": "2026-12-10T14:09:03+00:00",
     "last_portfolio_update": "2026-12-09T22:24:55.959369+00:00",
     "stale": false
