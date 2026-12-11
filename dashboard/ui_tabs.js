@@ -26,7 +26,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 17 策略赛马',macro:'🌍 宏观与情绪',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 18 策略赛马',macro:'🌍 宏观与情绪',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');

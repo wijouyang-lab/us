@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Attribution & Risk Tearsheet · X15_APEX</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#171b24;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:22px;margin:0}.muted{color:#64748b}.small{font-size:12px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid #d9e0ea;background:#fff;color:#171b24;text-decoration:none;font-weight:600;font-size:13px}
+.btn:hover{background:#f1f5f9}.btn.primary{background:#0f172a;color:#fff;border-color:#0f172a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:14px 16px}
+.kpi .k-lbl{font-size:11.5px;color:#64748b;font-weight:600}.kpi .k-val{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.kpi .k-sub{font-size:11.5px;color:#64748b;margin-top:3px}
+.card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px}
+.card-h{padding:13px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-h h2{font-size:16px;margin:0}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:10px 11px;border-bottom:1px solid #eef1f6;text-align:right;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.hm-pos{background:#dcfce7;color:#166534;font-weight:700}.hm-hi{background:#bbf7d0;color:#14532d;font-weight:800}
+.hm-neg{background:#fee2e2;color:#991b1b;font-weight:700}.hm-lo{background:#fecaca;color:#7f1d1d;font-weight:800}
+.hm-flat{background:#f8fafc;color:#475569}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.etf{background:#dbeafe;color:#1e40af}
+.chart-pad{padding:14px 16px}
+</style></head>
+<body><main class="wrap">
+  <div class="top">
+    <div>
+      <h1>📊 Performance Attribution & Risk Tearsheet</h1>
+      <div class="muted small" id="attrMeta">Loading institutional tearsheet…</div>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="index.html">← 返回首页看板</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 18 策略实验室</a>
+    </div>
+  </div>
+
+  <section class="kpis" id="attrKpis"></section>
+
+  <section class="card">
+    <div class="card-h"><h2>📅 2026 逐月收益热力图（Monthly Returns Heatmap）</h2><span class="muted small">同口径 T+1 扣滑点实时收益对比</span></div>
+    <div class="table-wrap" id="heatmapWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>🌊 水下回撤对比曲线（Underwater Drawdown · 2026 YTD）</h2><span class="muted small"><span style="color:#2563eb;font-weight:700">● X15_APEX</span> · <span style="color:#0284c7;font-weight:700">● X16_THERM</span> · <span style="color:#ef4444;font-weight:700">● SPY</span></span></div>
+    <div class="chart-pad" id="underwaterWrap"><div class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>🛡️ 实盘持仓风控与止损安全垫透视（US-50000-001）</h2><span class="muted small">宏观/避险 ETF 免个股止损；个股受移动止损 + 券商 -15% GTC 硬止损双重保护</span></div>
+    <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>⚖️ CSV 理论开盘价 vs Alpaca 真实成交滑点账本</h2><span class="muted small" id="slipMeta">Loading…</span></div>
+    <div class="table-wrap" id="slipWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+</main>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
+const usd=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':('$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  document.getElementById('attrMeta').textContent=`截至 ${d.asof_date||'—'} · 当前状态 ${d.regime||'—'} · 更新于 ${(d.generated_at||'').replace('T',' ').slice(0,16)} UTC`;
+
+  // 1. Summary KPIs
+  const sumById={}; (d.summary||[]).forEach(x=>sumById[x.id]=x);
+  const x15=sumById.X15_APEX||{}, x16=sumById.X16_THERM||{}, spy=sumById.SPY||{};
+  const rc=d.reconcile_summary||{}; const ep=rc.equity_parity||{};
+  document.getElementById('attrKpis').innerHTML=[
+    {lbl:'X15_APEX 2026 YTD (主策略)',val:pct(x15.ytd_return_pct),sub:`夏普 ${Number(x15.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(x15.ytd_mdd_pct)} · 胜月 ${x15.win_months||'—'}`,col:'#166534'},
+    {lbl:'X16_THERM 2026 YTD (影子 #1)',val:pct(x16.ytd_return_pct),sub:`夏普 ${Number(x16.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(x16.ytd_mdd_pct)} · 胜月 ${x16.win_months||'—'}`,col:'#0284c7'},
+    {lbl:'标普 SPY 基准 2026 YTD',val:pct(spy.ytd_return_pct),sub:`最大回撤 ${pct(spy.ytd_mdd_pct)} · 胜月 ${spy.win_months||'—'}`,col:'#475569'},
+    {lbl:'双账本实盘对账健康度',val:esc(rc.health_status||'—'),sub:`CSV ${usd(ep.csv_equity)} vs Alpaca ${usd(ep.broker_equity)} (${pct(ep.diff_pct)})`,col:'#0f172a'},
+  ].map(k=>`<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+
+  // 2. Monthly Returns Heatmap
+  const months=d.months||[];
+  const mr=d.monthly_returns_pct||{};
+  const hmCls=v=>v===undefined||v===null?'hm-flat':(v>=3?'hm-hi':(v>0?'hm-pos':(v<=-3?'hm-lo':(v<0?'hm-neg':'hm-flat'))));
+  const rowOrder=[['X15_APEX','🏆 X15_APEX (主策略)'],['X16_THERM','🌡 X16_THERM (影子)'],['X16_THERM_IBIT5','₿ X16_THERM_IBIT5'],['SPY','标普 SPY']];
+  let hm='<table><thead><tr><th>策略</th>'+months.map(m=>`<th>${esc(m.slice(5))}月</th>`).join('')+'<th>2026 YTD</th><th>胜月</th></tr></thead><tbody>';
+  rowOrder.forEach(([id,lbl])=>{
+    const mp=mr[id]||{}; const s=sumById[id]||{};
+    hm+=`<tr><td><strong>${lbl}</strong></td>`+months.map(m=>{const v=mp[m];return `<td class="${hmCls(v)}">${v===undefined?'—':pct(v)}</td>`;}).join('')+`<td><strong>${pct(s.ytd_return_pct)}</strong></td><td>${esc(s.win_months||'—')}</td></tr>`;
+  });
+  hm+='</tbody></table>';
+  document.getElementById('heatmapWrap').innerHTML=hm;
+
+  // 3. Underwater Drawdown SVG Chart
+  const uw=d.underwater_curves||{};
+  const curves=[{id:'SPY',pts:uw.SPY||[],col:'#ef4444',dash:true,w:2.0},{id:'X16_THERM',pts:uw.X16_THERM||[],col:'#0284c7',dash:false,w:2.0},{id:'X15_APEX',pts:uw.X15_APEX||[],col:'#2563eb',dash:false,w:2.6}];
+  const allD=[...new Set(curves.flatMap(c=>c.pts.map(p=>p.date)))].sort();
+  if(allD.length>1){
+    let minDD=-2;
+    curves.forEach(c=>c.pts.forEach(p=>{if(Number(p.dd_pct)<minDD)minDD=Number(p.dd_pct);}));
+    minDD=Math.floor(minDD-1.5);
+    const W=960,H=220,pl=50,pr=18,pt=14,pb=26,pw=W-pl-pr,ph=H-pt-pb;
+    const xOf=i=>pl+(i/(allD.length-1))*pw;
+    const yOf=v=>pt+((0-v)/(0-minDD))*ph;
+    let g='';
+    for(let k=0;k<=4;k++){
+      const v=minDD*(k/4), y=yOf(v);
+      g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="#eef1f6"/>`;
+      g+=`<text x="${pl-7}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${v.toFixed(1)}%</text>`;
+    }
+    const step=Math.max(1,Math.floor(allD.length/6));
+    const lx=xOf(allD.length-1); let prevX=-999;
+    for(let i=0;i<allD.length-1;i+=step){
+      const x=xOf(i); if(lx-x<56 || x-prevX<52) continue;
+      g+=`<text x="${x.toFixed(1)}" y="${H-6}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#64748b">${allD[i].slice(5)}</text>`;
+      prevX=x;
+    }
+    g+=`<text x="${lx.toFixed(1)}" y="${H-6}" text-anchor="end" font-size="10.5" fill="#64748b">${allD[allD.length-1].slice(5)}</text>`;
+    curves.forEach(c=>{
+      const m=new Map(c.pts.map(p=>[p.date,Number(p.dd_pct)]));
+      let last=0;
+      const dPath=allD.map((dt,i)=>{if(m.has(dt))last=m.get(dt);return `${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(last).toFixed(1)}`;}).join(' ');
+      g+=`<path d="${dPath}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
+    });
+    document.getElementById('underwaterWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:220px;display:block">${g}</svg>`;
+  }
+
+  // 4. Per-Position Stop-Cushion & Risk Table
+  const pr=d.positions_risk||[];
+  document.getElementById('posRiskWrap').innerHTML=pr.length
+    ?'<table><thead><tr><th>标的</th><th>类别</th><th>买入日 (天数)</th><th>股数</th><th>均价 → 现价</th><th>涨跌幅</th><th>市值 (占比)</th><th>浮盈亏</th><th>止损位 / 安全垫</th></tr></thead><tbody>'
+      +pr.map(x=>{
+        const stp=x.stop_price?`${usd(x.stop_price)} (安全垫 ${pct(x.stop_cushion_pct)})`:'<span class="pill etf">ETF 免止损</span>';
+        const col=Number(x.unrealized_pnl)>=0?'#166534':'#b91c1c';
+        return `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.asset_type)}</td><td>${esc(x.entry_date)} (${x.hold_days}d)</td><td>${x.shares}</td><td>${usd(x.entry_price)} → ${usd(x.last_price)}</td><td style="color:${col};font-weight:700">${pct(x.return_pct)}</td><td>${usd(x.market_value)} (${x.weight_pct}%)</td><td style="color:${col};font-weight:700">${usd(x.unrealized_pnl)}</td><td>${stp}</td></tr>`;
+      }).join('')+'</tbody></table>'
+    :'<div style="padding:14px" class="muted">当前无持仓。</div>';
+
+  // 5. CSV vs Alpaca Fill Slippage Attribution
+  const rh=rc.rolling_health||{};
+  document.getElementById('slipMeta').textContent=`加权滑点 ${rc.weighted_slippage_bps!==null&&rc.weighted_slippage_bps!==undefined?rc.weighted_slippage_bps+' bps':'—'} · 已连续追踪 ${rh.sessions_tracked||0} 交易日 · 最大净值偏差 ${rh.max_abs_equity_diff_pct||0}%`;
+  const rt=d.reconcile_tickers||[];
+  document.getElementById('slipWrap').innerHTML=rt.length
+    ?'<table><thead><tr><th>标的</th><th>CSV 理论股数</th><th>Alpaca 整数股</th><th>CSV 开盘价</th><th>Alpaca 成交均价</th><th>成交滑点 (bps)</th><th>权重差</th></tr></thead><tbody>'
+      +rt.map(x=>`<tr><td><strong>${esc(x.symbol)}</strong></td><td>${x.csv_shares}</td><td>${x.broker_shares}</td><td>${usd(x.csv_entry_price)}</td><td>${usd(x.broker_entry_price)}</td><td style="font-weight:700;color:${Math.abs(Number(x.slippage_bps||0))<=30?'#166534':'#b45309'}">${x.slippage_bps>=0?'+':''}${x.slippage_bps} bps</td><td>${pct(x.weight_diff_pct)}</td></tr>`).join('')
+      +'</tbody></table>'
+    :'<div style="padding:14px" class="muted">暂无重叠成交标的。</div>';
+}).catch(e=>{document.getElementById('attrMeta').textContent='Failed to load attribution.json: '+e;});
+</script></body></html>
