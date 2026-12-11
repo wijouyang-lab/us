@@ -1,0 +1,19 @@
+current_id,new_group,action,data_source
+runtimeStrip,Runtime,Keep / compact,runtimes
+gmBar,Market Overview,Merge,market
+marketIndicatorsCard,Market Overview,Merge,market_indicators
+macroCard,Market Overview,Merge + collapse,macro
+skillSerenityCard,Market Overview,Merge + collapse,skill_serenity
+newsCard,Market News,Keep,news_data
+portfolioSec,Long-Term Account,Keep/Merge,portfolio_50000
+stoppedCard,Long-Term Account,Merge,portfolio transactions
+profitCard,Long-Term Account,Merge,portfolio transactions
+tradeCard,Options Summary,Keep,options
+review,Strategy Review,Merge,review
+histList,Strategy Review,Merge,history
+oversoldCard,Research Center / status,Move,oversold_candidates
+strategyLabLink,Research Center,Move,static
+quantSec,Research Center,Move,quant
+dividendQualitySection,Research Center,Move,dividend_quality
+decisionInputsCard,Research Center,Move,decision_inputs
+detail,Stock Detail,Keep,stocks
