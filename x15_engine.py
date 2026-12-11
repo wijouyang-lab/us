@@ -120,6 +120,7 @@ SHADOW_ONLY_MODES = ("X16_SHIELD", "X16_THERM")
 BREADTH_SHIELD_MIN = 0.32      # % of S&P 500 stocks above SMA50 below which breadth top-divergence fires
 BREADTH_SHIELD_BAND = (0.55, 0.72)
 BREADTH_SHIELD_BASE_CTA = 0.65
+POLLET_WILSON_CORR_THRESH = 0.45  # R85 macro lockstep crisis gate: Var(SPY,20d)/Mean(Var(stk,20d)) 10d avg > 0.45
 
 VOL_CAP_NORM = 0.13
 VOL_CAP_HIKE = 0.12
@@ -221,6 +222,7 @@ def compute_regime_thermometer_5f(
     f_com = float(np.clip((0.02 - dbc_gld63) / 0.12, 0.0, 1.0))
 
     risk_5f = round(0.20 * (f_int + f_cred + f_vix + f_def + f_com), 4)
+    imp_corr = compute_implied_stock_correlation(close_stk, etf_close)
     return risk_5f, {
         "risk_5f": risk_5f,
         "breadth50": round(breadth50, 4),
@@ -229,7 +231,25 @@ def compute_regime_thermometer_5f(
         "vix_rel60": round(vix_rel60, 4),
         "def_rot63": round(def_rot63, 4),
         "dbc_gld63": round(dbc_gld63, 4),
+        "implied_corr_10d": imp_corr,
+        "corr_gate_active": bool(imp_corr > POLLET_WILSON_CORR_THRESH),
     }
+
+
+def compute_implied_stock_correlation(close_stk: pd.DataFrame, etf_close: pd.DataFrame) -> float:
+    """R85 Pollet-Wilson (2010 JF) implied average stock correlation: 10d mean of Var(SPY,20d)/Mean(Var(stk,20d))."""
+    if "SPY" not in etf_close.columns or len(etf_close) < 30 or len(close_stk) < 30 or close_stk.shape[1] < 20:
+        return 0.25
+    spy_r = etf_close["SPY"].tail(45).pct_change().dropna()
+    stk_r = close_stk.reindex(spy_r.index).pct_change().clip(-0.35, 0.35)
+    spy_var20 = spy_r.rolling(20, min_periods=15).var()
+    stk_var20 = stk_r.rolling(20, min_periods=15).var()
+    avg_stk_var = stk_var20.mean(axis=1)
+    ratio = (spy_var20 / avg_stk_var.clip(lower=1e-8)).clip(0.0, 1.0).dropna()
+    if len(ratio) < 5:
+        return 0.25
+    val = float(ratio.tail(10).mean())
+    return round(val, 4) if np.isfinite(val) else 0.25
 
 
 def pick_fresh_leaders(
@@ -619,6 +639,10 @@ def compute_x15_targets(
                 else:
                     u = float(np.clip((risk_5f - 0.45) / 0.40, 0.0, 1.0))
                     lo_t, hi_t, base_t = 0.25 + 0.35 * u, 0.55 + 0.25 * u, 0.40 + 0.30 * u
+                if therm_diag is not None and therm_diag.get("corr_gate_active", False):
+                    lo_t = min(0.70, lo_t + 0.15)
+                    hi_t = min(0.85, hi_t + 0.15)
+                    base_t = min(0.75, base_t + 0.15)
                 blended = joint_multihorizon_tangency(
                     f, d_eq_capped, d_cta, scales=cfg["joint_scales"],
                     base_cta_w=base_t, cta_band=(lo_t, hi_t),

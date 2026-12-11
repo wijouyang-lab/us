@@ -469,6 +469,8 @@ def test_review_workflow_self_sufficient_for_x15_external_trigger():
     assert wf.index("python quant_factor_price.py") < wf.index("python mom_stop12_5.py --mode execute")
     assert "python mom_stop12_5.py --mode mark" in wf
     assert "python shadow_race.py" in wf
+    assert "python broker_executor.py --broker alpaca_paper --sync-only" in wf
+    assert 'if: "!cancelled()"' in wf
     assert "提交 X15_APEX 独立账本" in wf
 
 
@@ -557,7 +559,7 @@ def test_x16_therm_5factor_bidirectional_thermometer_isolated_and_causal():
     ids = {s["id"]: s for s in reg["strategy_archive"]}
     assert "X16_THERM" in ids
     assert ids["X16_THERM"]["status"] == "SHADOW_CHALLENGER"
-    assert abs(ids["X16_THERM"]["sharpe_20bps"] - 1.264) < 1e-6
+    assert abs(ids["X16_THERM"]["sharpe_20bps"] - 1.270) < 1e-6
 
     race_ids = [sid for sid, _, _ in sr.RACE_STRATEGIES]
     assert "X16_THERM" in race_ids
@@ -587,6 +589,16 @@ def test_x16_therm_5factor_bidirectional_thermometer_isolated_and_causal():
     vix_stress = pd.Series(np.linspace(15.0, 28.0, 90), index=dates)
     r_stress, _ = x15.compute_regime_thermometer_5f(stk_dn, etf_stress, vix_stress)
     assert r_stress > 0.70, f"Expected stressed risk_5f > 0.70, got {r_stress}"
+
+    # Pollet-Wilson Implied Correlation: lockstep stocks -> >0.80, independent random stocks -> <0.20
+    rng = np.random.default_rng(42)
+    spy_r = rng.normal(0.0, 0.015, size=50)
+    spy_px = pd.DataFrame({"SPY": 100.0 * np.cumprod(1.0 + spy_r)}, index=dates[:50])
+    stk_lock = pd.DataFrame({f"S{i}": 100.0 * np.cumprod(1.0 + spy_r) for i in range(40)}, index=dates[:50])
+    assert x15.compute_implied_stock_correlation(stk_lock, spy_px) > 0.80
+    stk_indep = pd.DataFrame({f"S{i}": 100.0 * np.cumprod(1.0 + rng.normal(0.0, 0.02, size=50)) for i in range(40)}, index=dates[:50])
+    spy_indep = pd.DataFrame({"SPY": stk_indep.mean(axis=1)}, index=dates[:50])
+    assert x15.compute_implied_stock_correlation(stk_indep, spy_indep) < 0.15
     assert "X16_THERM" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
 
 

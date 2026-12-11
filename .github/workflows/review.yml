@@ -37,6 +37,7 @@ jobs:
           git config user.name "github-actions[bot]"
 
       - name: 运行美股盘后复盘
+        id: legacy_review
         env:
           TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
           EMAIL_ACCOUNT: ${{ secrets.EMAIL_ACCOUNT }}
@@ -53,6 +54,11 @@ jobs:
       # 买入决策已前置到 scan（flag 门控）时，review 跳过 process_buys（--no-buy）；
       # flag 未设（默认）→ 走 else 分支，与改动前逐字节一致。
       - name: MOM_STOP12.5 paper mark / execute
+        id: x15_eod
+        if: "!cancelled()"
+        env:
+          ALPACA_PAPER_API_KEY: ${{ secrets.ALPACA_PAPER_API_KEY }}
+          ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY }}
         run: |
           python quant_factor_price.py
           python mom_stop12_5.py --mode execute
@@ -60,6 +66,7 @@ jobs:
           python mom_stop12_5.py --mode scan
           python mom_stop12_5.py --mode dashboard
           python shadow_race.py
+          python broker_executor.py --broker alpaca_paper --sync-only || echo "⚠️ Alpaca sync skipped"
 
       - name: 更新 $50,000 Portfolio Ledger
         if: hashFiles('.review_session_ready') != '' && hashFiles('.review_session_skipped') == ''
@@ -141,8 +148,8 @@ jobs:
           # 会在 origin/main 上的 Pending 已被 Scan 更新/新增时拒绝 push，避免 rebase 静默丢行。
           git rm -f us_stocks_pending_*.csv 2>/dev/null || true
 
-          # MOM_STOP12.5 independent ledger payload
-          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json; do
+          # MOM_STOP12.5 independent ledger payload (+ read-only Alpaca Paper snapshot)
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
 
@@ -180,10 +187,10 @@ jobs:
           git status --porcelain
           exit 1
 
-      - name: 提交 X15_APEX 独立账本（旧复盘跳过时兜底）
-        if: success() && (hashFiles('.review_session_ready') == '' || hashFiles('.review_session_skipped') != '')
+      - name: 提交 X15_APEX 独立账本（旧复盘跳过或失败时兜底）
+        if: "!cancelled() && steps.x15_eod.outcome == 'success' && (steps.legacy_review.outcome != 'success' || hashFiles('.review_session_ready') == '' || hashFiles('.review_session_skipped') != '')"
         run: |
-          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json; do
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

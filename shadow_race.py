@@ -29,7 +29,7 @@ RACE_STRATEGIES = [
     ("X15_APEX", "X15_APEX", "Primary Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
-    ("X16_THERM", "X16_THERM", "Shadow Challenger (R82 5因子双向牛熊温度计 · 双十年全胜)"),
+    ("X16_THERM", "X16_THERM", "Shadow Challenger (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
