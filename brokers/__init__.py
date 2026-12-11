@@ -12,6 +12,7 @@ from brokers.base import (
     OrderResult,
 )
 from brokers.alpaca_paper import AlpacaPaperAdapter
+from brokers.ibkr_paper import IBKRPaperAdapter
 
 __all__ = [
     "AccountInfo",
@@ -20,4 +21,5 @@ __all__ = [
     "LiveQuote",
     "OrderResult",
     "AlpacaPaperAdapter",
+    "IBKRPaperAdapter",
 ]

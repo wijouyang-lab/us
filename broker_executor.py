@@ -37,6 +37,7 @@ import pandas as pd
 import mom_stop12_5 as m
 from brokers.alpaca_paper import AlpacaPaperAdapter
 from brokers.base import BrokerAdapter, LiveQuote
+from brokers.ibkr_paper import IBKRPaperAdapter
 
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / "dashboard" / "data" / "broker_paper.json"
@@ -450,18 +451,25 @@ def run_broker_cycle(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="X15_APEX Paper Broker Executor (Alpaca Paper)")
-    ap.add_argument("--broker", choices=["alpaca_paper"], default="alpaca_paper")
+    ap = argparse.ArgumentParser(description="X15_APEX Paper Broker Executor (Alpaca Paper / IBKR Paper)")
+    ap.add_argument("--broker", choices=["alpaca_paper", "ibkr_paper"], default="alpaca_paper")
     ap.add_argument("--sync-only", action="store_true", help="Read-only sync of broker account/positions/orders")
     args = ap.parse_args()
 
-    key = os.environ.get("ALPACA_PAPER_API_KEY", "").strip()
-    sec = os.environ.get("ALPACA_PAPER_SECRET_KEY", "").strip()
-    if not key or not sec:
-        print("SKIP_NO_CREDENTIALS: ALPACA_PAPER_API_KEY / ALPACA_PAPER_SECRET_KEY not set.", file=sys.stderr)
-        return 0
-
-    adapter = AlpacaPaperAdapter(api_key=key, secret_key=sec)
+    if args.broker == "ibkr_paper":
+        acct_id = os.environ.get("IBKR_PAPER_ACCOUNT_ID", "").strip()
+        if not acct_id:
+            print("SKIP_NO_CREDENTIALS: IBKR_PAPER_ACCOUNT_ID not set.", file=sys.stderr)
+            return 0
+        gw_url = os.environ.get("IBKR_GATEWAY_URL", "").strip() or None
+        adapter: BrokerAdapter = IBKRPaperAdapter(account_id=acct_id, gateway_url=gw_url)
+    else:
+        key = os.environ.get("ALPACA_PAPER_API_KEY", "").strip()
+        sec = os.environ.get("ALPACA_PAPER_SECRET_KEY", "").strip()
+        if not key or not sec:
+            print("SKIP_NO_CREDENTIALS: ALPACA_PAPER_API_KEY / ALPACA_PAPER_SECRET_KEY not set.", file=sys.stderr)
+            return 0
+        adapter = AlpacaPaperAdapter(api_key=key, secret_key=sec)
     snap = run_broker_cycle(adapter, sync_only=args.sync_only)
     print(json.dumps({
         "broker": snap["broker"],
