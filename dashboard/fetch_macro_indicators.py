@@ -27,8 +27,13 @@ import sys
 import time
 import tempfile
 import urllib.request
-from datetime import datetime, timezone
+from calendar import monthrange
+from datetime import date, datetime, time as dtime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+US_ET = ZoneInfo("America/New_York")
+CN_BJ = ZoneInfo("Asia/Shanghai")
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "dashboard" / "data" / "macro_indicators.json"
@@ -97,6 +102,138 @@ def _item(key, name, value, unit, date, prev=None, change=None, source="", note=
         "date": date, "prev": prev, "change": change,
         "source": source, "note": note,
     }
+
+
+def _nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
+    """Return the n-th occurrence (1-indexed; n=-1 for last) of weekday (Mon=0..Sun=6) in year/month."""
+    last_day = monthrange(year, month)[1]
+    if n > 0:
+        first_wd = date(year, month, 1).weekday()
+        day = 1 + (weekday - first_wd) % 7 + (n - 1) * 7
+        return date(year, month, min(day, last_day))
+    last_wd = date(year, month, last_day).weekday()
+    day = last_day - (last_wd - weekday) % 7
+    return date(year, month, day)
+
+
+def _first_business_day(year: int, month: int) -> date:
+    """First Mon-Fri business day of month (skipping Jan 1 New Year's Day)."""
+    d = date(year, month, 1)
+    if month == 1 and d.day == 1:
+        d = date(year, month, 2)
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return d
+
+
+def _next_month(year: int, month: int) -> tuple[int, int]:
+    return (year + 1, 1) if month == 12 else (year, month + 1)
+
+
+def _prev_month_first(ref_d: date) -> str:
+    y, m = (ref_d.year - 1, 12) if ref_d.month == 1 else (ref_d.year, ref_d.month - 1)
+    return f"{y:04d}-{m:02d}-01"
+
+
+# Official US Macro Release Schedules (all times in America/New_York; DST auto-converted to Beijing time)
+RELEASE_SCHEDULES = {
+    "unrate":        ("monthly", "first_fri", 8, 30, "每月首个周五 美东08:30 (BLS)"),
+    "nonfarm":       ("monthly", "first_fri", 8, 30, "每月首个周五 美东08:30 (BLS)"),
+    "adp":           ("monthly", "first_wed", 8, 15, "每月首个周三 美东08:15 (ADP)"),
+    "cpi_yoy":       ("monthly", "second_wed", 8, 30, "每月约12日/次周三 美东08:30 (BLS)"),
+    "core_cpi_yoy":  ("monthly", "second_wed", 8, 30, "每月约12日/次周三 美东08:30 (BLS)"),
+    "cpi_mom":       ("monthly", "second_wed", 8, 30, "每月约12日/次周三 美东08:30 (BLS)"),
+    "ism":           ("monthly", "first_bday", 10, 0, "每月首个工作日 美东10:00 (ISM)"),
+    "umich":         ("monthly", "last_fri", 10, 0, "每月最后一个周五 美东10:00 (密歇根终值)"),
+    "eia_crude":     ("weekly",  "wed", 10, 30, "每周三 美东10:30 (EIA)"),
+    "eia_crude_chg": ("weekly",  "wed", 10, 30, "每周三 美东10:30 (EIA)"),
+    "claims":        ("weekly",  "thu", 8, 30, "每周四 美东08:30 (DOL)"),
+}
+
+
+def _avoid_major_us_holiday(d: date, move_forward: bool = True) -> date:
+    """Skip major fixed US federal holidays (Jan 1 New Year, Jul 4 Independence, Dec 25 Christmas)."""
+    if (d.month, d.day) == (1, 1):
+        # For NFP (first Friday = Jan 1), BLS shifts 1 week to Jan 8; otherwise next weekday
+        return d + timedelta(days=7) if d.weekday() == 4 else _first_business_day(d.year, d.month)
+    if (d.month, d.day) == (12, 25):
+        return d - timedelta(days=1) if not move_forward else d + timedelta(days=3)
+    if (d.month, d.day) == (7, 4):
+        return d - timedelta(days=1) if d.weekday() > 0 else d + timedelta(days=1)
+    return d
+
+
+def compute_next_release(key: str, now_utc: datetime | None = None, latest_date: str | None = None) -> dict:
+    """Deterministically compute the next official US release datetime (ET & Beijing) for indicator `key`."""
+    spec = RELEASE_SCHEDULES.get(key)
+    if not spec:
+        return {}
+    freq, rule, hh, mm, rule_zh = spec
+    now_et = (now_utc or datetime.now(timezone.utc)).astimezone(US_ET)
+
+    if freq == "weekly":
+        wd = 2 if rule == "wed" else 3  # Wed=2, Thu=3
+        days_ahead = (wd - now_et.weekday()) % 7
+        cand_d = now_et.date() + timedelta(days=days_ahead)
+        cand_et = datetime.combine(cand_d, dtime(hh, mm), tzinfo=US_ET)
+        if cand_et <= now_et:
+            cand_et = datetime.combine(cand_d + timedelta(days=7), dtime(hh, mm), tzinfo=US_ET)
+    else:
+        y, m = now_et.year, now_et.month
+        # If the previous month's data is ALREADY published (e.g. Nov CPI published in early Dec),
+        # the next release is for the current month -> published next calendar month!
+        prev_y, prev_m = (y - 1, 12) if m == 1 else (y, m - 1)
+        if latest_date and len(str(latest_date)) >= 7:
+            try:
+                ly, lm = int(str(latest_date)[:4]), int(str(latest_date)[5:7])
+                if (ly, lm) >= (prev_y, prev_m):
+                    y, m = _next_month(y, m)
+            except Exception:
+                pass
+        for _ in range(3):
+            if rule == "first_fri":
+                cd = _avoid_major_us_holiday(_nth_weekday(y, m, 4, 1), move_forward=True)
+            elif rule == "first_wed":
+                cd = _avoid_major_us_holiday(_nth_weekday(y, m, 2, 1), move_forward=True)
+            elif rule == "second_wed":
+                # BLS CPI typically falls on 2nd Tue/Wed between 10th and 15th
+                cd = _nth_weekday(y, m, 2, 2)
+                if cd.day < 10:
+                    cd = _nth_weekday(y, m, 2, 3)
+            elif rule == "first_bday":
+                cd = _first_business_day(y, m)
+            else:  # last_fri
+                cd = _avoid_major_us_holiday(_nth_weekday(y, m, 4, -1), move_forward=False)
+            cand_et = datetime.combine(cd, dtime(hh, mm), tzinfo=US_ET)
+            if cand_et > now_et:
+                break
+            y, m = _next_month(y, m)
+
+    cand_bj = cand_et.astimezone(CN_BJ)
+    return {
+        "release_freq": freq,
+        "release_rule": rule_zh,
+        "next_release_date": cand_et.strftime("%Y-%m-%d"),
+        "next_release_et": cand_et.strftime("%Y-%m-%d %H:%M ET"),
+        "next_release_bj": cand_bj.strftime("%Y-%m-%d %H:%M 北京"),
+    }
+
+
+def enrich_items_with_schedule(items: list, now_utc: datetime | None = None) -> list:
+    """Attach release_freq, date fallback (for ISM), and next_release ET/BJ fields to every indicator item."""
+    ref_utc = now_utc or datetime.now(timezone.utc)
+    ref_et_date = ref_utc.astimezone(US_ET).date()
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        k = str(it.get("key") or "")
+        # Ensure ISM (or any valued monthly indicator missing a raw date) has its latest completed month date
+        if it.get("value") is not None and not it.get("date"):
+            it["date"] = _prev_month_first(ref_et_date)
+        sched = compute_next_release(k, now_utc=ref_utc, latest_date=it.get("date"))
+        if sched:
+            it.update(sched)
+    return items
 
 
 
@@ -261,7 +398,7 @@ def build_items():
             it["source_status"] = "fallback"
         else:
             it["source_status"] = "primary"
-    return items
+    return enrich_items_with_schedule(items)
 
 
 def _ism_pmi():

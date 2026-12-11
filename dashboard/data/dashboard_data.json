@@ -11920,6 +11920,7 @@
   "macro_indicators": {
     "schema": 1,
     "generated_at": "2026-12-11T05:00:59Z",
+    "source": "FRED + ISM + EIA",
     "count": 11,
     "ok": 11,
     "items": [
@@ -11932,8 +11933,13 @@
         "prev": 4.1,
         "change": -0.1,
         "source": "FRED UNRATE",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月首个周五 美东08:30 (BLS)",
+        "next_release_date": "2027-01-08",
+        "next_release_et": "2027-01-08 08:30 ET",
+        "next_release_bj": "2027-01-08 21:30 北京"
       },
       {
         "key": "nonfarm",
@@ -11944,8 +11950,13 @@
         "prev": 144.0,
         "change": -6.0,
         "source": "FRED PAYEMS（月增）",
+        "note": "单位：千人",
         "source_status": "primary",
-        "note": "单位：千人"
+        "release_freq": "monthly",
+        "release_rule": "每月首个周五 美东08:30 (BLS)",
+        "next_release_date": "2027-01-08",
+        "next_release_et": "2027-01-08 08:30 ET",
+        "next_release_bj": "2027-01-08 21:30 北京"
       },
       {
         "key": "cpi_yoy",
@@ -11956,8 +11967,13 @@
         "prev": null,
         "change": null,
         "source": "FRED CPIAUCNS",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月约12日/次周三 美东08:30 (BLS)",
+        "next_release_date": "2027-01-13",
+        "next_release_et": "2027-01-13 08:30 ET",
+        "next_release_bj": "2027-01-13 21:30 北京"
       },
       {
         "key": "core_cpi_yoy",
@@ -11968,8 +11984,13 @@
         "prev": null,
         "change": null,
         "source": "FRED CPILFESL",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月约12日/次周三 美东08:30 (BLS)",
+        "next_release_date": "2027-01-13",
+        "next_release_et": "2027-01-13 08:30 ET",
+        "next_release_bj": "2027-01-13 21:30 北京"
       },
       {
         "key": "cpi_mom",
@@ -11980,8 +12001,13 @@
         "prev": null,
         "change": null,
         "source": "FRED CPIAUCSL",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月约12日/次周三 美东08:30 (BLS)",
+        "next_release_date": "2027-01-13",
+        "next_release_et": "2027-01-13 08:30 ET",
+        "next_release_bj": "2027-01-13 21:30 北京"
       },
       {
         "key": "umich",
@@ -11992,20 +12018,30 @@
         "prev": 48.1,
         "change": -0.1,
         "source": "FRED UMCSENT",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月最后一个周五 美东10:00 (密歇根终值)",
+        "next_release_date": "2026-12-24",
+        "next_release_et": "2026-12-24 10:00 ET",
+        "next_release_bj": "2026-12-24 23:00 北京"
       },
       {
         "key": "ism",
         "name": "ISM制造业PMI",
         "value": 53.8,
         "unit": "",
-        "date": null,
+        "date": "2026-11-01",
         "prev": null,
         "change": null,
         "source": "tradingeconomics.com",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "monthly",
+        "release_rule": "每月首个工作日 美东10:00 (ISM)",
+        "next_release_date": "2027-01-04",
+        "next_release_et": "2027-01-04 10:00 ET",
+        "next_release_bj": "2027-01-04 23:00 北京"
       },
       {
         "key": "adp",
@@ -12016,20 +12052,30 @@
         "prev": 67.0,
         "change": 76.0,
         "source": "FRED ADPMNUSNERSA（月增）",
+        "note": "单位：千人",
         "source_status": "primary",
-        "note": "单位：千人"
+        "release_freq": "monthly",
+        "release_rule": "每月首个周三 美东08:15 (ADP)",
+        "next_release_date": "2027-01-06",
+        "next_release_et": "2027-01-06 08:15 ET",
+        "next_release_bj": "2027-01-06 21:15 北京"
       },
       {
         "key": "eia_crude",
         "name": "每周EIA原油库存",
-        "value": 424555.0,
+        "value": 424555,
         "unit": "千桶",
         "date": "2026-12-04",
-        "prev": 422194.0,
-        "change": 2361.0,
+        "prev": 422194,
+        "change": 2361,
         "source": "EIA API",
+        "note": null,
         "source_status": "primary",
-        "note": null
+        "release_freq": "weekly",
+        "release_rule": "每周三 美东10:30 (EIA)",
+        "next_release_date": "2026-12-16",
+        "next_release_et": "2026-12-16 10:30 ET",
+        "next_release_bj": "2026-12-16 23:30 北京"
       },
       {
         "key": "eia_crude_chg",
@@ -12040,8 +12086,13 @@
         "prev": null,
         "change": null,
         "source": "EIA API（环比）",
+        "note": "百万桶",
         "source_status": "primary",
-        "note": "百万桶"
+        "release_freq": "weekly",
+        "release_rule": "每周三 美东10:30 (EIA)",
+        "next_release_date": "2026-12-16",
+        "next_release_et": "2026-12-16 10:30 ET",
+        "next_release_bj": "2026-12-16 23:30 北京"
       },
       {
         "key": "claims",
@@ -12052,8 +12103,13 @@
         "prev": 181.0,
         "change": 12.0,
         "source": "FRED ICSA",
+        "note": "单位：千人",
         "source_status": "primary",
-        "note": "单位：千人"
+        "release_freq": "weekly",
+        "release_rule": "每周四 美东08:30 (DOL)",
+        "next_release_date": "2026-12-17",
+        "next_release_et": "2026-12-17 08:30 ET",
+        "next_release_bj": "2026-12-17 21:30 北京"
       }
     ]
   },

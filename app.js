@@ -2005,6 +2005,122 @@
     body.innerHTML = html;
   }
 
+  /* 美股关键宏观指标官方发布日历（客户端兜底 + 倒计时计算，确保每项数据永不缺日期与下次发布时间） */
+  var MACRO_SCHED_RULES = {
+    unrate:        { freq: 'monthly', kind: 'first_fri',  et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每月首个周五 美东08:30 (BLS)' },
+    nonfarm:       { freq: 'monthly', kind: 'first_fri',  et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每月首个周五 美东08:30 (BLS)' },
+    adp:           { freq: 'monthly', kind: 'first_wed',  et: '08:15', bjW: '21:15', bjS: '20:15', rule: '每月首个周三 美东08:15 (ADP)' },
+    cpi_yoy:       { freq: 'monthly', kind: 'second_wed', et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每月约12日/次周三 美东08:30 (BLS)' },
+    core_cpi_yoy:  { freq: 'monthly', kind: 'second_wed', et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每月约12日/次周三 美东08:30 (BLS)' },
+    cpi_mom:       { freq: 'monthly', kind: 'second_wed', et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每月约12日/次周三 美东08:30 (BLS)' },
+    ism:           { freq: 'monthly', kind: 'first_bday', et: '10:00', bjW: '23:00', bjS: '22:00', rule: '每月首个工作日 美东10:00 (ISM)' },
+    umich:         { freq: 'monthly', kind: 'last_fri',   et: '10:00', bjW: '23:00', bjS: '22:00', rule: '每月最后一个周五 美东10:00 (密歇根终值)' },
+    eia_crude:     { freq: 'weekly',  kind: 'wed',        et: '10:30', bjW: '23:30', bjS: '22:30', rule: '每周三 美东10:30 (EIA)' },
+    eia_crude_chg: { freq: 'weekly',  kind: 'wed',        et: '10:30', bjW: '23:30', bjS: '22:30', rule: '每周三 美东10:30 (EIA)' },
+    claims:        { freq: 'weekly',  kind: 'thu',        et: '08:30', bjW: '21:30', bjS: '20:30', rule: '每周四 美东08:30 (DOL)' }
+  };
+
+  function _pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function _fmtYMD(dt) { return dt.getUTCFullYear() + '-' + _pad2(dt.getUTCMonth() + 1) + '-' + _pad2(dt.getUTCDate()); }
+  function _isUsDstApprox(dt) {
+    var m = dt.getUTCMonth() + 1;
+    return m >= 4 && m <= 10;
+  }
+  function _nthWdUtc(y, m0, wd, n) {
+    if (n > 0) {
+      var f = new Date(Date.UTC(y, m0, 1)).getUTCDay();
+      var d = 1 + ((wd - f + 7) % 7) + (n - 1) * 7;
+      return new Date(Date.UTC(y, m0, d));
+    }
+    var last = new Date(Date.UTC(y, m0 + 1, 0));
+    var ld = last.getUTCDay();
+    var diff = (ld - wd + 7) % 7;
+    return new Date(Date.UTC(y, m0, last.getUTCDate() - diff));
+  }
+  function _firstBdayUtc(y, m0) {
+    var d = new Date(Date.UTC(y, m0, m0 === 0 ? 2 : 1));
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+    return d;
+  }
+  function _inferKeyFromIndicator(name) {
+    var s = String(name || '');
+    if (/失业率/.test(s)) return 'unrate';
+    if (/非农/.test(s)) return 'nonfarm';
+    if (/核心CPI/.test(s)) return 'core_cpi_yoy';
+    if (/CPI月率/.test(s)) return 'cpi_mom';
+    if (/CPI/.test(s)) return 'cpi_yoy';
+    if (/密歇根/.test(s)) return 'umich';
+    if (/ISM|PMI/.test(s)) return 'ism';
+    if (/ADP/.test(s)) return 'adp';
+    if (/EIA|原油/.test(s)) return 'eia_crude';
+    if (/初请/.test(s)) return 'claims';
+    return '';
+  }
+
+  function macroScheduleInfo(key, it) {
+    var k = key || (it && it.key) || _inferKeyFromIndicator(it && (it.name || it.indicator));
+    var spec = MACRO_SCHED_RULES[k] || null;
+    var now = new Date();
+    var todayStr = now.getFullYear() + '-' + _pad2(now.getMonth() + 1) + '-' + _pad2(now.getDate());
+    var nextDate = (it && it.next_release_date) ? String(it.next_release_date).slice(0, 10) : '';
+    var nextBj = (it && it.next_release_bj) ? String(it.next_release_bj) : '';
+    var nextEt = (it && it.next_release_et) ? String(it.next_release_et) : '';
+    var rule = (it && it.release_rule) ? String(it.release_rule) : (spec ? spec.rule : '');
+    var freq = (it && it.release_freq) ? String(it.release_freq) : (spec ? spec.freq : 'monthly');
+
+    if ((!nextDate || nextDate < todayStr) && spec) {
+      var ref = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      var cand = null;
+      if (spec.freq === 'weekly') {
+        var wd = spec.kind === 'wed' ? 3 : 4; // Sun=0..Sat=6
+        var add = (wd - ref.getUTCDay() + 7) % 7;
+        if (add === 0) add = 7;
+        cand = new Date(ref.getTime() + add * 86400000);
+      } else {
+        var y = ref.getUTCFullYear(), m0 = ref.getUTCMonth();
+        for (var step = 0; step < 3; step++) {
+          if (spec.kind === 'first_fri') cand = _nthWdUtc(y, m0, 5, 1);
+          else if (spec.kind === 'first_wed') cand = _nthWdUtc(y, m0, 3, 1);
+          else if (spec.kind === 'second_wed') {
+            cand = _nthWdUtc(y, m0, 3, 2);
+            if (cand.getUTCDate() < 10) cand = _nthWdUtc(y, m0, 3, 3);
+          } else if (spec.kind === 'first_bday') cand = _firstBdayUtc(y, m0);
+          else cand = _nthWdUtc(y, m0, 5, -1);
+          if (cand.getTime() > ref.getTime()) break;
+          m0 += 1; if (m0 > 11) { m0 = 0; y += 1; }
+        }
+      }
+      if (cand) {
+        nextDate = _fmtYMD(cand);
+        var bjT = _isUsDstApprox(cand) ? spec.bjS : spec.bjW;
+        nextBj = nextDate + ' ' + bjT + ' 北京';
+        nextEt = nextDate + ' ' + spec.et + ' ET';
+      }
+    }
+
+    var countdown = '';
+    if (nextDate) {
+      var t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var p = nextDate.split('-');
+      if (p.length === 3) {
+        var t1 = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var days = Math.round((t1 - t0) / 86400000);
+        if (days <= 0) countdown = '今日';
+        else if (days === 1) countdown = '明日';
+        else countdown = days + '天后';
+      }
+    }
+    return { freq: freq, rule: rule, nextDate: nextDate, nextBj: nextBj, nextEt: nextEt, countdown: countdown };
+  }
+
+  function macroDateLabel(rawDate, freq) {
+    if (!rawDate) return '';
+    var s = String(rawDate).trim();
+    if (freq === 'weekly' && s.length >= 10) return '截至 ' + s.slice(0, 10);
+    if (s.length >= 7) return '数据期 ' + s.slice(0, 7);
+    return s;
+  }
+
   function macroForecastRow(it) {
     if (!it) return '';
     var d = num(it.surprise);
@@ -2015,6 +2131,10 @@
       else if (d < -0.05) { dir = '低于预期'; cls = 'down'; }
       else { dir = '符合预期'; cls = 'flat'; }
     }
+    var sched = macroScheduleInfo(it.key, it);
+    var nextTag = sched.nextBj
+      ? '<span class="mf-d" title="' + esc((sched.nextEt || '') + (sched.rule ? ' · ' + sched.rule : '')) + '" style="color:#1d4ed8;font-weight:600">⏰ 下次 ' + esc(sched.nextBj.slice(5)) + (sched.countdown ? ' (' + esc(sched.countdown) + ')' : '') + '</span>'
+      : '';
     var nums = '<span>预期 <b>' + nv(it.forecast, 2) + unit + '</b></span>' +
       '<span>实际 <b class="' + cls + '">' + nv(it.actual, 2) + unit + '</b></span>' +
       '<span>差值 <b class="' + cls + '">' +
@@ -2022,8 +2142,9 @@
       '<span class="mf-dir ' + cls + '">' + dir + '</span>';
     return '<div class="mf-row">' +
       '<div class="mf-h"><b>' + esc(it.indicator || NA) + '</b>' +
-        (it.period ? '<span class="mf-p">' + esc(it.period) + '</span>' : '') +
+        (it.period ? '<span class="mf-p">📅 ' + esc(it.period) + '</span>' : '') +
         (it.released_at ? '<span class="mf-d">' + esc(it.released_at) + '</span>' : '') +
+        nextTag +
       '</div>' +
       '<div class="mf-nums">' + nums + '</div>' +
       (it.impact ? '<div class="mf-imp">' + esc(it.impact) + '</div>' : '') +
@@ -2057,14 +2178,21 @@
     var chgCls = chg === null ? '' : (chg > 0 ? 'up' : (chg < 0 ? 'down' : 'flat'));
     var chgTxt = chg === null ? '' : ((chg > 0 ? '+' : '') + fmt(chg, unit === '%' ? 2 : 0) +
       (unit === '%' ? 'pp' : (unit === 'K' ? 'K' : '')));
+    var sched = macroScheduleInfo(it.key, it);
+    var f = forecastFor(it.key);
+    var dateTxt = macroDateLabel(it.date, sched.freq) || (f && f.period ? ('数据期 ' + String(f.period)) : '');
     var meta = [];
     if (it.prev != null) {
       meta.push('前值 ' + (unit === 'K' ? fmt(it.prev, 0) + 'K'
         : unit === '%' ? fmt(it.prev, 2) + '%' : fmt(it.prev, 1)));
     }
     if (it.source) meta.push(it.source);
-    if (it.date) meta.push('数据期 ' + String(it.date).slice(0, 7));
-    var f = forecastFor(it.key);
+    var schedHtml = '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:5px;border-top:1px dashed #e2e8f0;font-size:11px;line-height:1.35">' +
+      (dateTxt ? '<span style="padding:1px 6px;border-radius:6px;background:#f1f5f9;color:#334155;font-weight:600">📅 ' + esc(dateTxt) + '</span>' : '') +
+      (sched.nextBj
+        ? '<span title="' + esc((sched.nextEt || '') + (sched.rule ? ' · ' + sched.rule : '')) + '" style="padding:1px 6px;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-weight:600">⏰ 下次 ' + esc(sched.nextBj.slice(5)) + (sched.countdown ? ' · ' + esc(sched.countdown) : '') + '</span>'
+        : '') +
+      '</div>';
     var fHtml = '';
     if (f) {
       /* 实际值以当前指标为准（不同页面可能修订），避免卡片数值与「实际」打架 */
@@ -2092,7 +2220,8 @@
       ((DATA && DATA.macro_cpi_ai && DATA.macro_cpi_ai.analyses && DATA.macro_cpi_ai.analyses[it.key])
         ? '<div class="macro-ai-b">🤖 ' + esc(DATA.macro_cpi_ai.analyses[it.key]) + '</div>'
         : '') +
-      (meta.length ? '<div class="macro-econ-m">' + esc(meta.join(' · ')) + '</div>' : '') +
+      schedHtml +
+      (meta.length ? '<div class="macro-econ-m" style="margin-top:4px">' + esc(meta.join(' · ')) + '</div>' : '') +
       '</div>';
   }
 
