@@ -80,3 +80,18 @@ def test_fifo_tax_ledger_exact_short_and_long_term_matching():
     assert abs(res["long_term_pnl"] - 997.0) < 0.02
     assert abs(res["short_term_pnl"] - 248.25) < 0.02
     assert out_csv.exists()
+
+
+def test_preflight_live_check_and_capital_calculator():
+    import scripts.preflight_live_check as plc
+
+    res = plc.run_preflight_checks(root=ROOT)
+    assert res["fail_count"] == 0, f"Preflight failures: {res}"
+    assert res["overall_status"] in ("PAPER_HEALTHY_OBSERVING", "READY_FOR_LIVE_REVIEW")
+    by_name = {c["check"]: c["status"] for c in res["checks"]}
+    assert by_name["production_guardrails"] == "PASS"
+    assert by_name["physical_paper_locks"] == "PASS"
+    assert by_name["ledger_accounting_integrity"] == "PASS"
+    perf = (ROOT / "performance.html").read_text(encoding="utf-8")
+    assert "capCalcOut" in perf and "signedUsd" in perf
+

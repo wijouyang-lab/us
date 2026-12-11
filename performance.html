@@ -60,11 +60,27 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     <div class="card-h"><h2>⚖️ CSV 理论开盘价 vs Alpaca 真实成交滑点账本</h2><span class="muted small" id="slipMeta">Loading…</span></div>
     <div class="table-wrap" id="slipWrap"><div style="padding:14px" class="muted">Loading…</div></div>
   </section>
+
+  <section class="card">
+    <div class="card-h"><h2>🧮 实盘资金与风险底线试算器（基于 Round 89 10,000 次蒙特卡洛）</h2><span class="muted small">输入未来计划投入资金，即时测算仓位上限、99% 最坏回撤金额与 IBKR 期权增厚门槛</span></div>
+    <div class="chart-pad">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <label for="capInput" style="font-weight:700;font-size:13px">计划实盘资金 (USD)：</label>
+        <input id="capInput" type="number" min="10000" max="10000000" step="10000" value="50000" style="padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-weight:700;width:140px"/>
+        <button type="button" class="btn" data-cap="50000">$50K</button>
+        <button type="button" class="btn" data-cap="100000">$100K</button>
+        <button type="button" class="btn" data-cap="150000">$150K</button>
+        <button type="button" class="btn" data-cap="300000">$300K</button>
+      </div>
+      <div class="kpis" id="capCalcOut" style="margin-bottom:0"></div>
+    </div>
+  </section>
 </main>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
 const usd=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':('$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));
+const signedUsd=v=>{if(v===null||v===undefined||!Number.isFinite(Number(v)))return '—';const n=Number(v);return (n>=0?'+$':'-$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});};
 
 fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   document.getElementById('attrMeta').textContent=`截至 ${d.asof_date||'—'} · 当前状态 ${d.regime||'—'} · 更新于 ${(d.generated_at||'').replace('T',' ').slice(0,16)} UTC`;
@@ -124,7 +140,7 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       const dPath=allD.map((dt,i)=>{if(m.has(dt))last=m.get(dt);return `${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(last).toFixed(1)}`;}).join(' ');
       g+=`<path d="${dPath}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
     });
-    document.getElementById('underwaterWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:220px;display:block">${g}</svg>`;
+    document.getElementById('underwaterWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:220px;display:block">${g}</svg>`;
   }
 
   // 4. Per-Position Stop-Cushion & Risk Table
@@ -134,7 +150,7 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       +pr.map(x=>{
         const stp=x.stop_price?`${usd(x.stop_price)} (安全垫 ${pct(x.stop_cushion_pct)})`:'<span class="pill etf">ETF 免止损</span>';
         const col=Number(x.unrealized_pnl)>=0?'#166534':'#b91c1c';
-        return `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.asset_type)}</td><td>${esc(x.entry_date)} (${x.hold_days}d)</td><td>${x.shares}</td><td>${usd(x.entry_price)} → ${usd(x.last_price)}</td><td style="color:${col};font-weight:700">${pct(x.return_pct)}</td><td>${usd(x.market_value)} (${x.weight_pct}%)</td><td style="color:${col};font-weight:700">${usd(x.unrealized_pnl)}</td><td>${stp}</td></tr>`;
+        return `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.asset_type)}</td><td>${esc(x.entry_date)} (${x.hold_days}d)</td><td>${x.shares}</td><td>${usd(x.entry_price)} → ${usd(x.last_price)}</td><td style="color:${col};font-weight:700">${pct(x.return_pct)}</td><td>${usd(x.market_value)} (${Number(x.weight_pct||0).toFixed(1)}%)</td><td style="color:${col};font-weight:700">${signedUsd(x.unrealized_pnl)}</td><td>${stp}</td></tr>`;
       }).join('')+'</tbody></table>'
     :'<div style="padding:14px" class="muted">当前无持仓。</div>';
 
@@ -148,4 +164,22 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       +'</tbody></table>'
     :'<div style="padding:14px" class="muted">暂无重叠成交标的。</div>';
 }).catch(e=>{document.getElementById('attrMeta').textContent='Failed to load attribution.json: '+e;});
+
+function renderCapCalc(){
+  const inp=document.getElementById('capInput'), out=document.getElementById('capCalcOut');
+  if(!inp||!out) return;
+  const cap=Math.max(10000,Number(inp.value)||50000);
+  const f0=n=>'$'+Math.round(n).toLocaleString();
+  const optReady=cap>=120000;
+  const contracts=Math.floor((cap*0.50)/60000);
+  out.innerHTML=[
+    {lbl:'单股上限 (10%) / 行业上限 (25%)',val:`${f0(cap*0.10)} / ${f0(cap*0.25)}`,sub:`现金安全垫 (2%) ${f0(cap*0.02)} · 满仓上限 ${f0(cap*0.98)}`,col:'#0f172a'},
+    {lbl:'10 年中位预期净值 (X15 / X16)',val:`${f0(cap*3.23)} / ${f0(cap*3.49)}`,sub:`5 年最差 5% 分位仍约 ${f0(cap*1.33)} (+5.9%/yr)`,col:'#166534'},
+    {lbl:'99% 百年极端回撤心理底线',val:`-${f0(cap*0.222)} (-22.2%)`,sub:`常规 95% 坏年回撤约 -${f0(cap*0.115)} (-11.5%) · 仅 SPY 的 1/3`,col:'#b91c1c'},
+    {lbl:'Round 90 期权备兑 VRP 解锁状态',val:optReady?`✅ 已解锁 (${contracts} 张 SPY Call)`:'⏳ 建议 ≥ $120K 解锁',sub:optReady?'可按 50% 名义本金平滑卖月度 +4% OTM Call（IBKR 3/4 级）':'1 张 SPY 合约名义本金约 $60K；当前专心跑 1.0x 现货最稳',col:optReady?'#166534':'#92400e'},
+  ].map(k=>`<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="font-size:17px;color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+}
+document.getElementById('capInput')?.addEventListener('input',renderCapCalc);
+document.querySelectorAll('[data-cap]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('capInput');if(i){i.value=b.getAttribute('data-cap');renderCapCalc();}}));
+renderCapCalc();
 </script></body></html>
