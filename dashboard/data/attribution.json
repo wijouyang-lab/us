@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T05:20:16+00:00",
-  "asof_date": "2026-12-10",
+  "generated_at": "2026-12-11T22:27:02+00:00",
+  "asof_date": "2026-12-11",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
     {
       "id": "X15_APEX",
-      "ytd_return_pct": 16.92,
-      "ytd_sharpe": 1.042,
+      "ytd_return_pct": 16.73,
+      "ytd_sharpe": 1.022,
       "ytd_mdd_pct": -5.26,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -15,8 +15,8 @@
     },
     {
       "id": "X16_THERM",
-      "ytd_return_pct": 18.6,
-      "ytd_sharpe": 1.167,
+      "ytd_return_pct": 18.41,
+      "ytd_sharpe": 1.147,
       "ytd_mdd_pct": -5.25,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -24,8 +24,8 @@
     },
     {
       "id": "X16_THERM_IBIT5",
-      "ytd_return_pct": 16.84,
-      "ytd_sharpe": 1.016,
+      "ytd_return_pct": 16.64,
+      "ytd_sharpe": 0.997,
       "ytd_mdd_pct": -6.47,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -33,7 +33,7 @@
     },
     {
       "id": "SPY",
-      "ytd_return_pct": 2.98,
+      "ytd_return_pct": 3.24,
       "ytd_sharpe": null,
       "ytd_mdd_pct": -11.46,
       "win_months": "6/12",
@@ -68,7 +68,7 @@
       "2026-09": 2.71,
       "2026-10": 2.58,
       "2026-11": -4.8,
-      "2026-12": 1.29
+      "2026-12": 1.12
     },
     "X16_THERM": {
       "2026-01": 10.09,
@@ -82,7 +82,7 @@
       "2026-09": 2.68,
       "2026-10": 2.59,
       "2026-11": -5.06,
-      "2026-12": 1.3
+      "2026-12": 1.13
     },
     "X16_THERM_IBIT5": {
       "2026-01": 10.09,
@@ -96,7 +96,7 @@
       "2026-09": 2.87,
       "2026-10": 2.29,
       "2026-11": -6.23,
-      "2026-12": 1.14
+      "2026-12": 0.97
     },
     "SPY": {
       "2026-01": 1.4,
@@ -110,7 +110,7 @@
       "2026-09": -0.37,
       "2026-10": 0.71,
       "2026-11": -6.61,
-      "2026-12": -2.13
+      "2026-12": -1.88
     }
   },
   "underwater_curves": {
@@ -356,9 +356,9 @@
         "nav": 58018.6
       },
       {
-        "date": "2026-12-10",
-        "dd_pct": -3.57,
-        "nav": 58460.73
+        "date": "2026-12-11",
+        "dd_pct": -3.73,
+        "nav": 58364.83
       }
     ],
     "X16_THERM": [
@@ -603,9 +603,9 @@
         "nav": 58853.45
       },
       {
-        "date": "2026-12-10",
-        "dd_pct": -3.83,
-        "nav": 59301.93
+        "date": "2026-12-11",
+        "dd_pct": -3.99,
+        "nav": 59204.65
       }
     ],
     "SPY": [
@@ -850,29 +850,81 @@
         "nav": 53043.17
       },
       {
-        "date": "2026-12-10",
-        "dd_pct": -9.7,
-        "nav": 51487.92
+        "date": "2026-12-11",
+        "dd_pct": -9.47,
+        "nav": 51618.92
       }
     ]
   },
-  "positions_risk": [],
-  "reconcile_tickers": [],
-  "reconcile_summary": {
-    "health_status": "INTRADAY_SETTLEMENT_LAG",
-    "equity_parity": {
-      "csv_equity": 50000.0,
-      "csv_cash": 50000.0,
-      "broker_equity": 50044.2,
-      "broker_cash": 1171.34,
-      "diff_usd": 44.2,
-      "diff_pct": 0.088
+  "positions_risk": [
+    {
+      "ticker": "UUP",
+      "asset_type": "MACRO/HAVEN ETF",
+      "shares": 1057.26,
+      "entry_date": "2026-12-11",
+      "hold_days": 0,
+      "entry_price": 30.12,
+      "last_price": 30.17,
+      "return_pct": 0.15,
+      "market_value": 31897.58,
+      "weight_pct": 63.8,
+      "unrealized_pnl": 15.73,
+      "stop_price": null,
+      "stop_cushion_pct": null,
+      "broker_hard_stop_price": null
     },
-    "weighted_slippage_bps": null,
+    {
+      "ticker": "SHY",
+      "asset_type": "MACRO/HAVEN ETF",
+      "shares": 210.45,
+      "entry_date": "2026-12-11",
+      "hold_days": 0,
+      "entry_price": 81.44,
+      "last_price": 81.43,
+      "return_pct": -0.01,
+      "market_value": 17136.97,
+      "weight_pct": 34.28,
+      "unrealized_pnl": -19.24,
+      "stop_price": null,
+      "stop_cushion_pct": null,
+      "broker_hard_stop_price": null
+    }
+  ],
+  "reconcile_tickers": [
+    {
+      "symbol": "SHY",
+      "csv_shares": 210.4503,
+      "broker_shares": 210,
+      "csv_entry_price": 81.44,
+      "broker_entry_price": 81.33,
+      "slippage_bps": -13.5,
+      "weight_diff_pct": -0.11
+    },
+    {
+      "symbol": "UUP",
+      "csv_shares": 1057.2614,
+      "broker_shares": 1052,
+      "csv_entry_price": 30.125,
+      "broker_entry_price": 30.18,
+      "slippage_bps": 18.3,
+      "weight_diff_pct": -0.31
+    }
+  ],
+  "reconcile_summary": {
+    "health_status": "HEALTHY_ALIGNED",
+    "equity_parity": {
+      "csv_equity": 49996.49,
+      "csv_cash": 961.94,
+      "broker_equity": 50006.29,
+      "broker_cash": 1171.33,
+      "diff_usd": 9.8,
+      "diff_pct": 0.02
+    },
+    "weighted_slippage_bps": 7.2,
     "rolling_health": {
-      "sessions_tracked": 2,
+      "sessions_tracked": 3,
       "max_abs_equity_diff_pct": 0.088,
-      "mean_slippage_bps": 0.0,
+      "mean_slippage_bps": 3.6,
       "live_readiness_gates": {
         "min_20_sessions": false,
         "max_drift_under_1pct": true,

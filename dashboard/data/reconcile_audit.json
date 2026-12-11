@@ -1,33 +1,49 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T05:20:16+00:00",
-  "session_date_ny": "2026-12-10",
+  "generated_at": "2026-12-11T22:27:02+00:00",
+  "session_date_ny": "2026-12-11",
   "broker": "alpaca_paper",
   "account_id": "PA3FUT9ER",
-  "health_status": "INTRADAY_SETTLEMENT_LAG",
+  "health_status": "HEALTHY_ALIGNED",
   "equity_parity": {
-    "csv_equity": 50000.0,
-    "csv_cash": 50000.0,
-    "broker_equity": 50044.2,
-    "broker_cash": 1171.34,
-    "diff_usd": 44.2,
-    "diff_pct": 0.088
+    "csv_equity": 49996.49,
+    "csv_cash": 961.94,
+    "broker_equity": 50006.29,
+    "broker_cash": 1171.33,
+    "diff_usd": 9.8,
+    "diff_pct": 0.02
   },
   "position_parity": {
-    "symbols_aligned": false,
-    "matched_count": 0,
+    "symbols_aligned": true,
+    "matched_count": 2,
     "csv_only": [],
-    "broker_only": [
-      "SHY",
-      "UUP"
-    ],
-    "weighted_slippage_bps": null,
-    "tickers": []
+    "broker_only": [],
+    "weighted_slippage_bps": 7.2,
+    "tickers": [
+      {
+        "symbol": "SHY",
+        "csv_shares": 210.4503,
+        "broker_shares": 210,
+        "csv_entry_price": 81.44,
+        "broker_entry_price": 81.33,
+        "slippage_bps": -13.5,
+        "weight_diff_pct": -0.11
+      },
+      {
+        "symbol": "UUP",
+        "csv_shares": 1057.2614,
+        "broker_shares": 1052,
+        "csv_entry_price": 30.125,
+        "broker_entry_price": 30.18,
+        "slippage_bps": 18.3,
+        "weight_diff_pct": -0.31
+      }
+    ]
   },
   "rolling_health": {
-    "sessions_tracked": 2,
+    "sessions_tracked": 3,
     "max_abs_equity_diff_pct": 0.088,
-    "mean_slippage_bps": 0.0,
+    "mean_slippage_bps": 3.6,
     "live_readiness_gates": {
       "min_20_sessions": false,
       "max_drift_under_1pct": true,
