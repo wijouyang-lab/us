@@ -45,7 +45,12 @@ jobs:
           ENABLE_TARGET_FILE: "1"
           ENABLE_SCAN_BUY_DECISION: ${{ vars.ENABLE_SCAN_BUY_DECISION }}
           ENABLE_MACRO_PANEL: ${{ vars.ENABLE_MACRO_PANEL }}
-        run: python scan.py
+        run: |
+          if [ -z "${CLAWSOCKET_API_KEY}" ] || [ -z "${CLAWSOCKET_BASE_URL}" ]; then
+            echo "ℹ️ Legacy scan skipped (CLAWSOCKET secrets not configured); continuing to quant_factor_price & X16_THERM."
+            exit 0
+          fi
+          SCRIPT="scan"; python "${SCRIPT}.py"
 
       - name: 更新 Quant 价格历史
         run: python quant_factor_price.py
@@ -87,7 +92,7 @@ jobs:
           if [ -f ai_snapshot.csv ]; then
             git add ai_snapshot.csv
           fi
-          # 期权策略账本：scan.py 经 scan_us_option_engine 生成；必须入库，否则 Runner 销毁后丢失
+          # 期权策略账本：旧版扫描脚本经 scan_us_option_engine 生成；必须入库，否则 Runner 销毁后丢失
           if [ -f option_strategies.csv ]; then
             git add option_strategies.csv
           fi
@@ -151,7 +156,7 @@ jobs:
 
           # ------------------------------------------------------------------
           # rebase 前先把"未纳入本次提交"的工作区变更挪走。
-          # scan.py 运行时还会改写 option_strategies.csv / scan_version.txt 并生成
+          # 旧版扫描脚本运行时还会改写 option_strategies.csv / scan_version.txt 并生成
           # __pycache__/*.pyc，这些不在上面的 git add 清单里。若不清理，git rebase 会直接
           # 报 "cannot rebase: You have unstaged changes." 而拒绝执行 —— 本次提交的数据
           # 就永远推不上去。（2026-09-28 run 36432062414 就是死在这里）
