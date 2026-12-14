@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-14T13:02:32Z",
+  "generated_at": "2026-12-14T13:17:24Z",
   "fear_greed": {
-    "score": 27.91,
+    "score": 29.2,
     "rating": "fear",
-    "timestamp": "2026-12-14T12:43:58+00:00",
+    "timestamp": "2026-12-14T12:58:58+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 2.4,
@@ -19,8 +19,8 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 41.6,
-        "rating": "fear"
+        "score": 50.6,
+        "rating": "neutral"
       },
       "market_volatility_vix": {
         "score": 50,
@@ -38,12 +38,12 @@
     "history_30d": [
       {
         "date": "2026-12-14",
-        "score": 27.91,
+        "score": 29.2,
         "rating": "fear"
       },
       {
         "date": "2026-12-11",
-        "score": 27.91,
+        "score": 29.2,
         "rating": "fear"
       },
       {
