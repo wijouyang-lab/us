@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T22:27:02+00:00",
-  "session_date_ny": "2026-12-11",
+  "generated_at": "2026-12-14T22:29:03+00:00",
+  "session_date_ny": "2026-12-14",
   "broker": "alpaca_paper",
   "account_id": "PA3FUT9ER",
   "health_status": "HEALTHY_ALIGNED",
   "equity_parity": {
-    "csv_equity": 49996.49,
+    "csv_equity": 50138.14,
     "csv_cash": 961.94,
-    "broker_equity": 50006.29,
+    "broker_equity": 50183.16,
     "broker_cash": 1171.33,
-    "diff_usd": 9.8,
-    "diff_pct": 0.02
+    "diff_usd": 45.02,
+    "diff_pct": 0.09
   },
   "position_parity": {
     "symbols_aligned": true,
@@ -41,9 +41,9 @@
     ]
   },
   "rolling_health": {
-    "sessions_tracked": 3,
-    "max_abs_equity_diff_pct": 0.088,
-    "mean_slippage_bps": 3.6,
+    "sessions_tracked": 4,
+    "max_abs_equity_diff_pct": 0.09,
+    "mean_slippage_bps": 4.8,
     "live_readiness_gates": {
       "min_20_sessions": false,
       "max_drift_under_1pct": true,

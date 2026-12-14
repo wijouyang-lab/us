@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T22:27:02+00:00",
-  "asof_date": "2026-12-11",
+  "generated_at": "2026-12-14T22:29:03+00:00",
+  "asof_date": "2026-12-14",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
     {
       "id": "X15_APEX",
-      "ytd_return_pct": 16.73,
-      "ytd_sharpe": 1.022,
+      "ytd_return_pct": 17.06,
+      "ytd_sharpe": 1.043,
       "ytd_mdd_pct": -5.26,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -15,8 +15,8 @@
     },
     {
       "id": "X16_THERM",
-      "ytd_return_pct": 18.41,
-      "ytd_sharpe": 1.147,
+      "ytd_return_pct": 18.74,
+      "ytd_sharpe": 1.168,
       "ytd_mdd_pct": -5.25,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -24,8 +24,8 @@
     },
     {
       "id": "X16_THERM_IBIT5",
-      "ytd_return_pct": 16.64,
-      "ytd_sharpe": 0.997,
+      "ytd_return_pct": 16.97,
+      "ytd_sharpe": 1.018,
       "ytd_mdd_pct": -6.47,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -33,7 +33,7 @@
     },
     {
       "id": "SPY",
-      "ytd_return_pct": 3.24,
+      "ytd_return_pct": 2.09,
       "ytd_sharpe": null,
       "ytd_mdd_pct": -11.46,
       "win_months": "6/12",
@@ -68,7 +68,7 @@
       "2026-09": 2.71,
       "2026-10": 2.58,
       "2026-11": -4.8,
-      "2026-12": 1.12
+      "2026-12": 1.41
     },
     "X16_THERM": {
       "2026-01": 10.09,
@@ -82,7 +82,7 @@
       "2026-09": 2.68,
       "2026-10": 2.59,
       "2026-11": -5.06,
-      "2026-12": 1.13
+      "2026-12": 1.42
     },
     "X16_THERM_IBIT5": {
       "2026-01": 10.09,
@@ -96,7 +96,7 @@
       "2026-09": 2.87,
       "2026-10": 2.29,
       "2026-11": -6.23,
-      "2026-12": 0.97
+      "2026-12": 1.26
     },
     "SPY": {
       "2026-01": 1.4,
@@ -110,7 +110,7 @@
       "2026-09": -0.37,
       "2026-10": 0.71,
       "2026-11": -6.61,
-      "2026-12": -1.88
+      "2026-12": -2.97
     }
   },
   "underwater_curves": {
@@ -273,7 +273,7 @@
       {
         "date": "2026-08-17",
         "dd_pct": -3.77,
-        "nav": 57549.38
+        "nav": 57549.37
       },
       {
         "date": "2026-08-24",
@@ -356,9 +356,9 @@
         "nav": 58018.6
       },
       {
-        "date": "2026-12-11",
-        "dd_pct": -3.73,
-        "nav": 58364.83
+        "date": "2026-12-14",
+        "dd_pct": -3.46,
+        "nav": 58529.94
       }
     ],
     "X16_THERM": [
@@ -603,9 +603,9 @@
         "nav": 58853.45
       },
       {
-        "date": "2026-12-11",
-        "dd_pct": -3.99,
-        "nav": 59204.65
+        "date": "2026-12-14",
+        "dd_pct": -3.72,
+        "nav": 59372.14
       }
     ],
     "SPY": [
@@ -850,9 +850,9 @@
         "nav": 53043.17
       },
       {
-        "date": "2026-12-11",
-        "dd_pct": -9.47,
-        "nav": 51618.92
+        "date": "2026-12-14",
+        "dd_pct": -10.48,
+        "nav": 51043.66
       }
     ]
   },
@@ -862,13 +862,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 1057.26,
       "entry_date": "2026-12-11",
-      "hold_days": 0,
+      "hold_days": 3,
       "entry_price": 30.12,
-      "last_price": 30.17,
-      "return_pct": 0.15,
-      "market_value": 31897.58,
-      "weight_pct": 63.8,
-      "unrealized_pnl": 15.73,
+      "last_price": 30.3,
+      "return_pct": 0.58,
+      "market_value": 32035.02,
+      "weight_pct": 63.89,
+      "unrealized_pnl": 153.17,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -878,13 +878,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 210.45,
       "entry_date": "2026-12-11",
-      "hold_days": 0,
+      "hold_days": 3,
       "entry_price": 81.44,
-      "last_price": 81.43,
-      "return_pct": -0.01,
-      "market_value": 17136.97,
-      "weight_pct": 34.28,
-      "unrealized_pnl": -19.24,
+      "last_price": 81.45,
+      "return_pct": 0.01,
+      "market_value": 17141.18,
+      "weight_pct": 34.19,
+      "unrealized_pnl": -15.04,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -913,18 +913,18 @@
   "reconcile_summary": {
     "health_status": "HEALTHY_ALIGNED",
     "equity_parity": {
-      "csv_equity": 49996.49,
+      "csv_equity": 50138.14,
       "csv_cash": 961.94,
-      "broker_equity": 50006.29,
+      "broker_equity": 50183.16,
       "broker_cash": 1171.33,
-      "diff_usd": 9.8,
-      "diff_pct": 0.02
+      "diff_usd": 45.02,
+      "diff_pct": 0.09
     },
     "weighted_slippage_bps": 7.2,
     "rolling_health": {
-      "sessions_tracked": 3,
-      "max_abs_equity_diff_pct": 0.088,
-      "mean_slippage_bps": 3.6,
+      "sessions_tracked": 4,
+      "max_abs_equity_diff_pct": 0.09,
+      "mean_slippage_bps": 4.8,
       "live_readiness_gates": {
         "min_20_sessions": false,
         "max_drift_under_1pct": true,
