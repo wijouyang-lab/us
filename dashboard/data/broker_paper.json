@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T14:58:51+00:00",
+  "generated_at": "2026-12-15T22:29:28+00:00",
   "session_date_ny": "2026-12-15",
   "broker": "alpaca_paper",
   "is_paper": true,
-  "market_open": true,
+  "market_open": false,
   "target_source": "open_positions_sync (2 open)",
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 50146.86,
+    "equity": 50119.85,
     "cash": 1171.33,
-    "buying_power": 51318.19,
+    "buying_power": 51291.18,
     "initial_capital": 50000.0,
-    "return_pct": 0.29,
+    "return_pct": 0.24,
     "positions_count": 2
   },
   "guardrails": {
     "macro_shock_active": false,
-    "spy_change_pct": 0.05,
-    "vix_level": 23.8,
+    "spy_change_pct": -1.14,
+    "vix_level": 25.4,
     "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
@@ -32,22 +32,22 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 30.295,
-      "market_value": 31870.34,
-      "weight_pct": 63.55,
-      "unrealized_pl": 120.98,
-      "unrealized_plpc": 0.38,
+      "current_price": 30.26,
+      "market_value": 31833.52,
+      "weight_pct": 63.51,
+      "unrealized_pl": 84.16,
+      "unrealized_plpc": 0.27,
       "is_etf": true
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 81.4533,
-      "market_value": 17105.19,
-      "weight_pct": 34.11,
-      "unrealized_pl": 25.89,
-      "unrealized_plpc": 0.15,
+      "current_price": 81.5,
+      "market_value": 17115.0,
+      "weight_pct": 34.15,
+      "unrealized_pl": 35.7,
+      "unrealized_plpc": 0.21,
       "is_etf": true
     }
   ],
@@ -85,5 +85,10 @@
       "status": "FILLED"
     }
   ],
-  "last_run_actions": []
+  "last_run_actions": [
+    {
+      "action": "SYNC_ONLY",
+      "detail": "Read-only broker state refresh"
+    }
+  ]
 }
