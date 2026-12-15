@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T22:24:58+00:00",
+  "generated_at": "2026-12-15T14:28:53+00:00",
   "strategy": {
     "id": "X16_THERM",
     "name": "X16_THERM",
@@ -22,7 +22,7 @@
     "max_drawdown_target": 0.25,
     "model_id": "deepseek-flash",
     "auto_fallback": false,
-    "last_signal_at": "2026-12-14T22:24:57+00:00",
+    "last_signal_at": "2026-12-15T14:28:51+00:00",
     "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
     "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED"
   },
@@ -53,9 +53,9 @@
     "thermometer": {
       "score_100": 71.9,
       "gear": "BEAR_DEFENSIVE",
-      "risk_5f": 0.719,
-      "breadth50": 0.3467,
-      "nh_nl_ema10": -0.0365,
+      "risk_5f": 0.7186,
+      "breadth50": 0.348,
+      "nh_nl_ema10": -0.0364,
       "cred_r63": -0.0158,
       "vix_rel60": 1.2469,
       "def_rot63": 0.1129,
@@ -1065,8 +1065,8 @@
     ]
   },
   "runtime": {
-    "generated_at": "2026-12-14T22:24:58+00:00",
-    "last_signal_at": "2026-12-14T22:24:57+00:00",
+    "generated_at": "2026-12-15T14:28:53+00:00",
+    "last_signal_at": "2026-12-15T14:28:51+00:00",
     "last_portfolio_update": "2026-12-14T22:24:50.571247+00:00",
     "stale": false
   }
