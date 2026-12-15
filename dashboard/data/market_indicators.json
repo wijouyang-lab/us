@@ -1,13 +1,13 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-15T14:33:16Z",
+  "generated_at": "2026-12-15T14:47:26Z",
   "fear_greed": {
-    "score": 24.71,
-    "rating": "extreme fear",
-    "timestamp": "2026-12-15T14:15:02+00:00",
+    "score": 25.94,
+    "rating": "fear",
+    "timestamp": "2026-12-15T14:45:02+00:00",
     "subindicators": {
       "market_momentum_sp500": {
-        "score": 1.4,
+        "score": 2.6,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -19,32 +19,32 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 25.6,
-        "rating": "fear"
+        "score": 17.8,
+        "rating": "extreme fear"
       },
       "market_volatility_vix": {
         "score": 50,
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.4,
+        "score": 8.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 8.4,
+        "score": 12.6,
         "rating": "extreme fear"
       }
     },
     "history_30d": [
       {
         "date": "2026-12-15",
-        "score": 24.71,
-        "rating": "extreme fear"
+        "score": 25.94,
+        "rating": "fear"
       },
       {
         "date": "2026-12-14",
-        "score": 24.71,
-        "rating": "extreme fear"
+        "score": 25.77,
+        "rating": "fear"
       },
       {
         "date": "2026-12-11",
