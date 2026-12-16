@@ -7,38 +7,38 @@
   },
   "horizon_maturity": {
     "5D": {
-      "max_sample_count": 12855,
+      "max_sample_count": 12856,
       "mature": true
     },
     "10D": {
-      "max_sample_count": 11355,
+      "max_sample_count": 11652,
       "mature": true
     },
     "20D": {
-      "max_sample_count": 8365,
+      "max_sample_count": 8663,
       "mature": true
     }
   },
   "sample_counts": {
     "max_N_by_horizon": {
       "5D": {
-        "max_sample_count": 12855,
+        "max_sample_count": 12856,
         "mature": true
       },
       "10D": {
-        "max_sample_count": 11355,
+        "max_sample_count": 11652,
         "mature": true
       },
       "20D": {
-        "max_sample_count": 8365,
+        "max_sample_count": 8663,
         "mature": true
       }
     }
   },
   "validation_status": {
     "status_counts": {
-      "INCONCLUSIVE": 61,
-      "PROMISING": 11
+      "INCONCLUSIVE": 60,
+      "PROMISING": 12
     },
     "promising": [
       "ATR_Pct",
@@ -51,6 +51,7 @@
       "Realized_Volatility_20D_Pct",
       "Realized_Volatility_20D_Pct",
       "ZScore_20D",
+      "Beta_60D_SPY",
       "Beta_60D_SPY"
     ],
     "regime_dependent": []
