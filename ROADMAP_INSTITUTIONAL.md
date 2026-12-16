@@ -42,14 +42,14 @@
 
 ## 阶段 2：数据层解耦 + `$0` 免费非价量正交因子（独立研究验证）
 
-- [ ] **2.1 数据适配器抽象层（`DataProvider`）**：抽离价格与成分股读取为统一接口（默认保持 `$0` 免费 `yfinance`/FRED，预留 Norgate Data 等含退市股数据源标准插槽）。
-- [ ] **2.2 宏观、流动性与波动率领先指标（严格 `T+1` 生效，仅在 `2006–2021` 设计）**：
-  - 美联储净流动性（周四盘后公布、`T+1` 生效，4 周/13 周变化率与动量方向）对比现有 `^IRX / TLT / LQD-IEF` 的正交增量；
-  - FRED 高收益债信用利差（`BAMLH0A0HYM2`）与美债期限利差（`T10Y2Y`）；
+- [x] **2.1 数据适配器抽象层（`DataProvider`）**：抽离价格、成分股与宏观序列读取为统一接口（`data_providers/`，默认 `$0` 免费 `FreeLocalYahooFredProvider`，预留含退市股 `NorgateDataProvider` 标准插槽，含 `apply_publication_lag` 严格无未来函数对齐与单测）。
+- [x] **2.2 宏观、流动性与波动率领先指标（严格 `T+1` 生效，仅在 `2006–2021` 设计）**：
+  - 美联储净流动性（`WALCL - WTREGEN - RRPONTSYD`，周四盘后公布 `+2 自然日 + T+1` 生效，4 周/13 周变化率与连续温度计检验）；
+  - FRED 信用利差（诚实记录 `BAMLH0A0HYM2` 公开 CSV 受 ICE 版权限制仅近 3 年，改用 23 年全历史 `BAA10Y`）与美债期限利差（`T10Y2Y`）；
   - 波动率期限结构（`^VIX / ^VIX3M` 升贴水状态）。
-- [ ] **2.3 历史时间点（Point-in-Time）基本面与财报因子**：
-  - 基于 SEC EDGAR 免费财报数据（严格按 `filing_date` 生效）构建低换手质量/盈余因子（FCF 质量/应计项、财报盈余惊喜 SUE、盈利预期修正代理）；覆盖率不足项诚实跳过。
-- [ ] **2.4 唯一一次 `2022–2026` 留出集终考**：在 Full-Torture + Clean Date_Added PIT 下完成唯一一次终考，仅通过者可作为独立影子挑战者注册进 Strategy Lab，绝不改动 `X16_THERM`。
+- [x] **2.3 历史时间点（Point-in-Time）基本面与财报因子**：
+  - 基于官方 SEC EDGAR `filing_date` 严格对齐数据测试应计项排雷（`F1_ACCRUAL_VETO`）、现金流质量（`F2_FCF_QUAL_TILT`）、季度盈余惊喜（`F3_SUE_Q_TILT`）与公告后漂移代理（`F4_FILING_REV_PROXY`）；诚实记录卖方一致预期修正无 `$0` PIT 历史并跳过。
+- [x] **2.4 唯一一次 `2022–2026` 留出集终考**：对锁定的 3 个代表性候选（`M2_FED_LIQ_13W`、`M5_T10Y2Y_REC_STEEP`、`F1_ACCRUAL_VETO`）执行唯一一次 Full-Torture + Clean `Date_Added` PIT 终考，**全部未通过并诚实废弃（零回头调参）**，完整报告归档于 `docs/PHASE2_ORTHOGONAL_FACTORS_REPORT.md`，`X16_THERM` 保持绝对冻结。
 
 ---
 
@@ -65,6 +65,6 @@
 
 | 阶段 | 状态 | 提交哈希 | 关键结论 |
 |---|---|---|---|
-| 阶段 1 | ✅ 已完成 | 见本次提交 | Kill Switch 4项熔断 + 开盘前5分保护/TWAP2/MOC + 宽止损自动撤旧挂新 + OOS 门控看板 + CLAWSOCKET 隔离 + 美联储净流动性只读曲线；`X16_THERM` 零改动 |
-| 阶段 2 | ⏳ 待确认 | — | 等待阶段 1 验收后启动 |
+| 阶段 1 | ✅ 已完成 | `e9ad381b` | Kill Switch 4项熔断 + 开盘前5分保护/TWAP2/MOC + 宽止损自动撤旧挂新 + OOS 门控看板 + CLAWSOCKET 隔离 + 美联储净流动性只读曲线；`X16_THERM` 零改动 |
+| 阶段 2 | ✅ 已完成 | 见本次提交 | `DataProvider` 解耦 + 20 年 FRED/EDGAR PIT 正交验证；`2022–2026` 留出集唯一终考 0/3 通过、全部诚实废弃，报告见 `docs/PHASE2_ORTHOGONAL_FACTORS_REPORT.md` |
 | 阶段 3 | ⏳ 待确认 | — | 等待阶段 2 验收后启动 |
