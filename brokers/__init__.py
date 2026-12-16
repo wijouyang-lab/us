@@ -13,6 +13,7 @@ from brokers.base import (
 )
 from brokers.alpaca_paper import AlpacaPaperAdapter
 from brokers.ibkr_paper import IBKRPaperAdapter
+from brokers.kill_switch import KillSwitchConfig, KillSwitchReport, evaluate_kill_switch
 
 __all__ = [
     "AccountInfo",
@@ -22,4 +23,7 @@ __all__ = [
     "OrderResult",
     "AlpacaPaperAdapter",
     "IBKRPaperAdapter",
+    "KillSwitchConfig",
+    "KillSwitchReport",
+    "evaluate_kill_switch",
 ]

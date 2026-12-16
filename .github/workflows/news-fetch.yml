@@ -38,8 +38,18 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-          CLAWSOCKET_LIVE_MODEL: claude-fable-5-1
-        run: python dashboard/fetch_news.py
+          GPT_MODEL: deepseek-flash
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: |
+          if [ -z "${FINNHUB_API_KEY:-}" ]; then
+            echo "INFO: FINNHUB_API_KEY not configured; skipping news-fetch cleanly (exit 0)."
+            exit 0
+          fi
+          if [ -z "${CLAWSOCKET_API_KEY:-}" ] || [ -z "${CLAWSOCKET_BASE_URL:-}" ]; then
+            echo "INFO: CLAWSOCKET credentials unset; running raw Finnhub news fetch without AI commentary."
+          fi
+          python dashboard/fetch_news.py
 
       - name: 提交新闻数据
         run: |

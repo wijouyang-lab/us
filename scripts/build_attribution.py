@@ -173,6 +173,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
             "equity_parity": audit.get("equity_parity") or {},
             "weighted_slippage_bps": (audit.get("position_parity") or {}).get("weighted_slippage_bps"),
             "rolling_health": audit.get("rolling_health") or {},
+            "live_readiness_gates": audit.get("live_readiness_gates") or {},
         },
     }
     target.parent.mkdir(parents=True, exist_ok=True)

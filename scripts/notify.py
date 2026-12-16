@@ -40,13 +40,17 @@ def detect_material_events(root: Path = ROOT) -> List[str]:
 
     if broker_p.exists():
         b = json.loads(broker_p.read_text(encoding="utf-8"))
+        ks = b.get("kill_switch") or {}
+        if ks.get("triggered"):
+            ks_reasons = "; ".join(str(x) for x in (ks.get("reasons") or [])[:4])
+            events.append(f"🚨 账户级硬熔断（Kill Switch）已触发，全部下单已中止：{ks_reasons}")
         grd = b.get("guardrails") or {}
         if grd.get("macro_shock_active"):
             events.append(f"🛑 宏观黑天鹅熔断触发：SPY {grd.get('spy_change_pct')}% / VIX {grd.get('vix_level')}，暂停所有新买单")
         for act in b.get("last_run_actions") or []:
             st = str(act.get("status") or "").upper()
-            if st in ("SUBMITTED", "BLOCKED_GUARDRAIL"):
-                events.append(f"🏦 券商动作 [{st}]：{act.get('side')} {act.get('symbol')} {act.get('qty') or ''} ({act.get('detail') or ''})")
+            if st in ("SUBMITTED", "BLOCKED_GUARDRAIL", "KILL_SWITCH_TRIGGERED"):
+                events.append(f"🏦 券商动作 [{st}]：{act.get('side') or ''} {act.get('symbol') or ''} {act.get('qty') or ''} ({act.get('detail') or ''})")
 
     if audit_p.exists():
         a = json.loads(audit_p.read_text(encoding="utf-8"))

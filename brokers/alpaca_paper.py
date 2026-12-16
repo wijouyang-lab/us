@@ -293,3 +293,44 @@ class AlpacaPaperAdapter(BrokerAdapter):
             filled_qty=int(round(_safe_float(d.get("filled_qty"), 0.0) or 0.0)),
             filled_avg_price=_safe_float(d.get("filled_avg_price")),
         )
+
+    def submit_moc_order(
+        self,
+        symbol: str,
+        side: str,
+        qty: int,
+        client_order_id: str,
+    ) -> OrderResult:
+        """Submit a Market-On-Close (MOC, time_in_force='cls') auction order on Alpaca Paper.
+
+        Note: Alpaca accepts MOC orders prior to 15:50 ET (NYSE) / 15:55 ET (NASDAQ).
+        Strictly integer shares; paper-only endpoint enforced in __init__.
+        """
+        iqty = int(qty)
+        if iqty < 1:
+            raise ValueError(f"Integer share qty >= 1 required, got {qty}")
+        side_l = side.strip().lower()
+        if side_l not in ("buy", "sell"):
+            raise ValueError(f"Invalid side: {side}")
+        payload = {
+            "symbol": symbol.strip().upper(),
+            "qty": str(iqty),
+            "side": side_l,
+            "type": "market",
+            "time_in_force": "cls",
+            "client_order_id": str(client_order_id)[:48],
+        }
+        d = self._req("POST", f"{self._trading_url}/v2/orders", json_body=payload)
+        return OrderResult(
+            order_id=str(d.get("id") or ""),
+            client_order_id=str(d.get("client_order_id") or payload["client_order_id"]),
+            symbol=payload["symbol"],
+            side=side_l.upper(),
+            qty=iqty,
+            order_type="MOC",
+            limit_price=None,
+            stop_price=None,
+            status=str(d.get("status") or "NEW").upper(),
+            filled_qty=int(round(_safe_float(d.get("filled_qty"), 0.0) or 0.0)),
+            filled_avg_price=_safe_float(d.get("filled_avg_price")),
+        )

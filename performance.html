@@ -156,9 +156,18 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       }).join('')+'</tbody></table>'
     :'<div style="padding:14px" class="muted">当前无持仓。</div>';
 
-  // 5. CSV vs Alpaca Fill Slippage Attribution
+  // 5. CSV vs Alpaca Fill Slippage Attribution & OOS live_readiness_gates
   const rh=rc.rolling_health||{};
-  document.getElementById('slipMeta').textContent=`加权滑点 ${rc.weighted_slippage_bps!==null&&rc.weighted_slippage_bps!==undefined?rc.weighted_slippage_bps+' bps':'—'} · 已连续追踪 ${rh.sessions_tracked||0} 交易日 · 最大净值偏差 ${rh.max_abs_equity_diff_pct||0}%`;
+  const lg=rc.live_readiness_gates||{};
+  const gBadge=(ok,txt)=>`<span class="pill ${ok?'ok':'warn'}" style="margin-left:6px">${ok?'✅':'⏳'} ${esc(txt)}</span>`;
+  const sessN=Number(rh.sessions_tracked||0);
+  const maxDrift=rh.max_abs_equity_diff_pct!==null&&rh.max_abs_equity_diff_pct!==undefined?Number(rh.max_abs_equity_diff_pct).toFixed(2)+'%':'—';
+  const meanSlip=rh.mean_slippage_bps!==null&&rh.mean_slippage_bps!==undefined?Number(rh.mean_slippage_bps).toFixed(1)+' bps':(rc.weighted_slippage_bps!==null&&rc.weighted_slippage_bps!==undefined?Number(rc.weighted_slippage_bps).toFixed(1)+' bps':'—');
+  document.getElementById('slipMeta').innerHTML=
+    `加权滑点 ${rc.weighted_slippage_bps!==null&&rc.weighted_slippage_bps!==undefined?esc(rc.weighted_slippage_bps)+' bps':'—'}`
+    +gBadge(!!lg.min_20_sessions_tracked,`OOS ${sessN}/20 交易日`)
+    +gBadge(!!lg.max_drift_under_1pct,`最大漂移 ${maxDrift} (<1%)`)
+    +gBadge(!!lg.mean_slippage_under_30bps,`均滑点 ${meanSlip} (<30bps)`);
   const rt=d.reconcile_tickers||[];
   document.getElementById('slipWrap').innerHTML=rt.length
     ?'<table><thead><tr><th>标的</th><th>CSV 理论股数</th><th>Alpaca 整数股</th><th>CSV 开盘价</th><th>Alpaca 成交均价</th><th>成交滑点 (bps)</th><th>权重差</th></tr></thead><tbody>'

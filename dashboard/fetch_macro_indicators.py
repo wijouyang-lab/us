@@ -50,16 +50,20 @@ def _get(url: str, timeout: int = 20) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-def fred_series(series_id: str):
-    """返回 [(date_str, float)] 升序；失败返回 []。FRED 在部分 Runner 上很慢，重试并放宽超时。"""
+def fred_series(series_id: str, start_date: str | None = None, timeout: int = 12, retries: int = 2):
+    """返回 [(date_str, float)] 升序；失败返回 []。支持 cosd 截断起始日期加速抓取。"""
     text = ""
-    for attempt in range(1):
+    qs = f"id={series_id}" + (f"&cosd={start_date}" if start_date else "")
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?{qs}"
+    for attempt in range(max(1, retries)):
         try:
-            text = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=8)
-            break
+            text = _get(url, timeout=timeout)
+            if text and "observation_date" in text[:120]:
+                break
         except Exception as exc:
             print(f"[WARN] FRED {series_id} 第 {attempt+1} 次失败：{exc}", file=sys.stderr)
-            time.sleep(2)
+            if attempt + 1 < retries:
+                time.sleep(2)
     try:
         rows = []
         reader = csv.DictReader(io.StringIO(text))
@@ -77,6 +81,126 @@ def fred_series(series_id: str):
     except Exception as exc:
         print(f"[WARN] FRED {series_id} 失败：{exc}", file=sys.stderr)
         return []
+
+
+def _latest_on_or_before(rows: list[tuple[str, float]], target_date: str, max_lag_days: int = 7) -> float | None:
+    """Return latest value in ascending [(iso_date, val)] on or before target_date within max_lag_days."""
+    try:
+        td = date.fromisoformat(target_date[:10])
+    except Exception:
+        return None
+    best_val = None
+    for d_str, v in rows:
+        if d_str > target_date:
+            break
+        try:
+            dd = date.fromisoformat(d_str[:10])
+        except Exception:
+            continue
+        if 0 <= (td - dd).days <= max_lag_days:
+            best_val = float(v)
+    return best_val
+
+
+def compute_fed_net_liquidity(
+    walcl_rows: list[tuple[str, float]],
+    wtregen_rows: list[tuple[str, float]],
+    rrp_rows: list[tuple[str, float]],
+    max_weeks: int = 52,
+) -> dict:
+    """Compute read-only weekly Fed Net Liquidity: Net_Liquidity = WALCL - WTREGEN - RRPONTSYD.
+
+    Official FRED units:
+      - WALCL (Fed Total Assets, H.4.1 Wed level): Millions of USD -> divide by 1,000 for Billions.
+      - WTREGEN (Treasury General Account TGA, H.4.1 Wed level): Millions of USD -> divide by 1,000 for Billions.
+      - RRPONTSYD (Overnight Reverse Repo, NY Fed daily): Billions of USD -> already in Billions.
+    Strictly read-only macro display; NEVER alters X16_THERM trading logic.
+    """
+    if not walcl_rows or not wtregen_rows or not rrp_rows:
+        return {
+            "status": "unavailable",
+            "formula": "Net_Liquidity = WALCL - WTREGEN - RRPONTSYD",
+            "read_only": True,
+            "latest": None,
+            "series": [],
+        }
+
+    aligned = []
+    for w_date, walcl_m in walcl_rows:
+        tga_m = _latest_on_or_before(wtregen_rows, w_date, max_lag_days=7)
+        rrp_b = _latest_on_or_before(rrp_rows, w_date, max_lag_days=7)
+        if tga_m is None or rrp_b is None:
+            continue
+        walcl_b = round(float(walcl_m) / 1000.0, 2)
+        tga_b = round(float(tga_m) / 1000.0, 2)
+        rrp_bv = round(float(rrp_b), 2)
+        net_b = round(walcl_b - tga_b - rrp_bv, 2)
+        net_t = round(net_b / 1000.0, 3)
+        aligned.append({
+            "date": w_date,
+            "net_b": net_b,
+            "net_t": net_t,
+            "walcl_b": walcl_b,
+            "tga_b": tga_b,
+            "rrp_b": rrp_bv,
+        })
+
+    if not aligned:
+        return {
+            "status": "unavailable",
+            "formula": "Net_Liquidity = WALCL - WTREGEN - RRPONTSYD",
+            "read_only": True,
+            "latest": None,
+            "series": [],
+        }
+
+    tail = aligned[-max(1, int(max_weeks)):]
+    cur = aligned[-1]
+    prev_4w = aligned[-5] if len(aligned) >= 5 else None
+    prev_13w = aligned[-14] if len(aligned) >= 14 else None
+
+    chg_4w_b = round(cur["net_b"] - prev_4w["net_b"], 2) if prev_4w else None
+    chg_4w_pct = round((cur["net_b"] / prev_4w["net_b"] - 1.0) * 100.0, 2) if (prev_4w and prev_4w["net_b"]) else None
+    chg_13w_b = round(cur["net_b"] - prev_13w["net_b"], 2) if prev_13w else None
+    chg_13w_pct = round((cur["net_b"] / prev_13w["net_b"] - 1.0) * 100.0, 2) if (prev_13w and prev_13w["net_b"]) else None
+
+    if chg_4w_b is not None and chg_4w_b >= 50.0:
+        direction = "expanding"
+    elif chg_4w_b is not None and chg_4w_b <= -50.0:
+        direction = "contracting"
+    else:
+        direction = "neutral"
+
+    return {
+        "status": "ok",
+        "asof_date": cur["date"],
+        "formula": "Net_Liquidity = WALCL - WTREGEN - RRPONTSYD",
+        "units": "Billions USD (display in Trillions)",
+        "source": "FRED (WALCL, WTREGEN, RRPONTSYD)",
+        "read_only": True,
+        "latest": {
+            "net_liquidity_b": cur["net_b"],
+            "net_liquidity_t": cur["net_t"],
+            "walcl_b": cur["walcl_b"],
+            "tga_b": cur["tga_b"],
+            "rrp_b": cur["rrp_b"],
+            "chg_4w_b": chg_4w_b,
+            "chg_4w_pct": chg_4w_pct,
+            "chg_13w_b": chg_13w_b,
+            "chg_13w_pct": chg_13w_pct,
+            "direction": direction,
+        },
+        "series": tail,
+    }
+
+
+def fetch_fed_net_liquidity(lookback_days: int = 560, max_weeks: int = 52) -> dict:
+    """Fetch WALCL, WTREGEN, RRPONTSYD from free FRED CSV endpoints and compute Net Liquidity."""
+    start_d = (date.today() - timedelta(days=lookback_days)).isoformat()
+    walcl = fred_series("WALCL", start_date=start_d, timeout=15, retries=2)
+    wtregen = fred_series("WTREGEN", start_date=start_d, timeout=15, retries=2)
+    rrp = fred_series("RRPONTSYD", start_date=start_d, timeout=15, retries=2)
+    return compute_fed_net_liquidity(walcl, wtregen, rrp, max_weeks=max_weeks)
 
 
 def _month_key(d: str) -> str:
@@ -484,7 +608,22 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
+    out = Path(args.out)
+    prev_liq = None
+    if out.exists():
+        try:
+            old_payload = json.loads(out.read_text(encoding="utf-8"))
+            if isinstance(old_payload, dict) and isinstance(old_payload.get("fed_net_liquidity"), dict):
+                if old_payload["fed_net_liquidity"].get("status") == "ok":
+                    prev_liq = old_payload["fed_net_liquidity"]
+        except Exception:
+            prev_liq = None
+
     items = build_items()
+    fed_liq = fetch_fed_net_liquidity()
+    if fed_liq.get("status") != "ok" and prev_liq is not None:
+        fed_liq = dict(prev_liq)
+        fed_liq["stale_preserved"] = True
     ok = sum(1 for i in items if i["value"] is not None)
     payload = {
         "schema": 1,
@@ -493,11 +632,11 @@ def main(argv=None) -> int:
         "count": len(items),
         "ok": ok,
         "items": items,
+        "fed_net_liquidity": fed_liq,
     }
     if args.dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
-    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=out.name + ".", suffix=".tmp", dir=str(out.parent))
     try:

@@ -42,22 +42,25 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-production.txt
 
-      - name: Run serenity skill (flag-gated)
+      - name: Run serenity skill (flag-gated & CLAWSOCKET-guarded)
         if: env.ENABLE_SKILL_SERENITY == '1'
-        run: python skills/run_serenity.py
         env:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
+          GPT_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
           # 段 3：启用联网 tool loop（web_search / ticker_news / company_facts）。
           # 工具失败会降级为 online_degraded；整体失败自动回退离线（mode=offline_screening，结果仍可用）。
           SERENITY_ONLINE: "1"
           SERENITY_PRESCREEN: "15"
-          # 工具预算：prompt 要求"每只至少一次工具"+"TOP 10 用 company_facts"
-          # ≈ 15 + 10 = 25 次；每轮上限 6 个 → 约 5 轮工具 + 1 轮作答。
-          # 第四次运行用 10 轮/30 次恰好撞顶（少了作答轮）→ 整体回退离线。
-          # 故放宽到 14 轮 / 40 次（留出作答轮与冗余）。
           SERENITY_TOOL_MAX_ROUNDS: "18"
           SERENITY_TOOL_MAX_CALLS: "60"
+        run: |
+          if [ -z "${CLAWSOCKET_API_KEY:-}" ] || [ -z "${CLAWSOCKET_BASE_URL:-}" ]; then
+            echo "INFO: CLAWSOCKET_API_KEY / CLAWSOCKET_BASE_URL not configured; skipping run_serenity.py cleanly (exit 0)."
+            exit 0
+          fi
+          python skills/run_serenity.py
 
       - name: Commit if changed
         run: |

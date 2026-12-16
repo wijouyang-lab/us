@@ -1750,6 +1750,53 @@
       }
     }
 
+    /* 美联储净流动性曲线（只读参考：WALCL - WTREGEN - RRPONTSYD，绝不改动 X16_THERM 交易逻辑） */
+    var fl = ind && ind.fed_net_liquidity;
+    if (fl && fl.status === 'ok' && fl.latest && Array.isArray(fl.series) && fl.series.length >= 2) {
+      var lt = fl.latest;
+      var pts = fl.series;
+      var vals = pts.map(function (p) { return Number(p.net_t); }).filter(function (v) { return isFinite(v); });
+      var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+      var pad = Math.max(0.05, (mx - mn) * 0.16);
+      mn -= pad; mx += pad;
+      var W = 620, H = 115, pl = 48, pr = 12, pt = 12, pb = 22, pw = W - pl - pr, ph = H - pt - pb;
+      var xOf = function (i) { return pl + (pts.length === 1 ? pw / 2 : (i / (pts.length - 1)) * pw); };
+      var yOf = function (v) { return pt + ph - ((v - mn) / Math.max(1e-6, mx - mn)) * ph; };
+      var lineD = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + xOf(i).toFixed(1) + ',' + yOf(Number(p.net_t)).toFixed(1); }).join(' ');
+      var areaD = lineD + ' L' + xOf(pts.length - 1).toFixed(1) + ',' + (pt + ph).toFixed(1) + ' L' + xOf(0).toFixed(1) + ',' + (pt + ph).toFixed(1) + ' Z';
+      var dirMap = {
+        expanding: { txt: '🟢 流动性扩张', bg: '#dcfce7', fg: '#166534' },
+        contracting: { txt: '🔴 流动性收缩', bg: '#fee2e2', fg: '#991b1b' },
+        neutral: { txt: '⚪ 流动性平稳', bg: '#f1f5f9', fg: '#334155' }
+      };
+      var dm = dirMap[lt.direction] || dirMap.neutral;
+      var fmtB = function (v) { return (v === null || v === undefined || !isFinite(Number(v))) ? '—' : ((Number(v) >= 0 ? '+$' : '-$') + Math.abs(Number(v)).toFixed(0) + 'B'); };
+      var fmtP = function (v) { return (v === null || v === undefined || !isFinite(Number(v))) ? '' : (' (' + (Number(v) >= 0 ? '+' : '') + Number(v).toFixed(2) + '%)'); };
+      var svgLiq = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:115px;display:block">'
+        + '<line x1="' + pl + '" y1="' + pt + '" x2="' + (W - pr) + '" y2="' + pt + '" stroke="#e2e8f0" stroke-dasharray="3,3"/>'
+        + '<line x1="' + pl + '" y1="' + (pt + ph) + '" x2="' + (W - pr) + '" y2="' + (pt + ph) + '" stroke="#cbd5e1"/>'
+        + '<text x="' + (pl - 6) + '" y="' + (pt + 4) + '" text-anchor="end" font-size="9.5" fill="#64748b">$' + mx.toFixed(2) + 'T</text>'
+        + '<text x="' + (pl - 6) + '" y="' + (pt + ph + 3) + '" text-anchor="end" font-size="9.5" fill="#64748b">$' + mn.toFixed(2) + 'T</text>'
+        + '<text x="' + pl + '" y="' + (H - 5) + '" font-size="9.5" fill="#64748b">' + esc(pts[0].date) + '</text>'
+        + '<text x="' + (W - pr) + '" y="' + (H - 5) + '" text-anchor="end" font-size="9.5" fill="#64748b">' + esc(pts[pts.length - 1].date) + '</text>'
+        + '<path d="' + areaD + '" fill="rgba(14,165,233,0.10)"/>'
+        + '<path d="' + lineD + '" fill="none" stroke="#0284c7" stroke-width="2.2"/>'
+        + '</svg>';
+      econHtml += '<div class="news-sub" style="margin-top:12px">💧 美联储净流动性（WALCL − TGA − ON RRP · 只读宏观参考）</div>'
+        + '<div id="fedNetLiquidityCard" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#ffffff">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px">'
+        + '<div><strong style="font-size:16px;color:#0f172a">$' + Number(lt.net_liquidity_t).toFixed(3) + 'T</strong>'
+        + ' <span style="font-size:11px;color:#64748b">(' + esc(fl.asof_date || '') + ' · 资产 $' + Number(lt.walcl_b / 1000).toFixed(2) + 'T − TGA $' + Number(lt.tga_b).toFixed(0) + 'B − RRP $' + Number(lt.rrp_b).toFixed(0) + 'B)</span></div>'
+        + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
+        + '<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:' + dm.bg + ';color:' + dm.fg + '">' + dm.txt + '</span>'
+        + '<span style="font-size:11px;color:#334155">4周 <strong>' + fmtB(lt.chg_4w_b) + fmtP(lt.chg_4w_pct) + '</strong></span>'
+        + '<span style="font-size:11px;color:#334155">13周 <strong>' + fmtB(lt.chg_13w_b) + fmtP(lt.chg_13w_pct) + '</strong></span>'
+        + '</div></div>'
+        + svgLiq
+        + '<div style="font-size:10.5px;color:#64748b;margin-top:2px">来源：FRED 周频 WALCL / WTREGEN / RRPONTSYD（每周四美东盘后更新 · 仅作宏观展示，不改动 X16_THERM 交易信号）</div>'
+        + '</div>';
+    }
+
     /* 预期 vs 实际：只读 DATA.macro_forecast（维护者按契约写入），
        surprise 由后端算好（actual - forecast），这里只负责展示与着色。 */
     var mf = DATA && DATA.macro_forecast;

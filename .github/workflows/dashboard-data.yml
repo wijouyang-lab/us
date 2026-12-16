@@ -127,8 +127,9 @@ jobs:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
 
-      - name: Fetch macro indicators (11 items)
+      - name: Fetch macro indicators (11 items + Fed Net Liquidity)
         # FRED + ISM + EIA（官方 API 优先）；逐项 fail-closed，只写 macro_indicators.json。
         run: python dashboard/fetch_macro_indicators.py
         continue-on-error: true
@@ -148,24 +149,36 @@ jobs:
           FMP_KEY_2: ${{ secrets.FMP_KEY_2 }}
 
       - name: CPI expected-diff AI (only on change)
-        # 只有 CPI/核心CPI 的期间/预期/实际变化时才调用 AI；signature 相同直接跳过。
-        run: python dashboard/macro_cpi_ai.py
+        # 只有 CPI/核心CPI 的期间/预期/实际变化时才调用 AI；无 CLAWSOCKET 密钥时优雅跳过。
         continue-on-error: true
         timeout-minutes: 5
         env:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: |
+          if [ -z "${CLAWSOCKET_API_KEY:-}" ] || [ -z "${CLAWSOCKET_BASE_URL:-}" ]; then
+            echo "INFO: CLAWSOCKET credentials unset; skipping macro_cpi_ai.py cleanly (exit 0)."
+            exit 0
+          fi
+          python dashboard/macro_cpi_ai.py
 
       - name: Translate news headlines (cache + AI)
-        # 只翻译缓存里没有的新标题（每次最多 40 条）；无密钥时只套缓存、不清空。
-        run: python dashboard/translate_news.py
+        # 只翻译缓存里没有的新标题（每次最多 40 条）；无 CLAWSOCKET 密钥时优雅跳过并保留既有缓存。
         continue-on-error: true
         timeout-minutes: 8
         env:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           GPT_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: |
+          if [ -z "${CLAWSOCKET_API_KEY:-}" ] || [ -z "${CLAWSOCKET_BASE_URL:-}" ]; then
+            echo "INFO: CLAWSOCKET credentials unset; skipping translate_news.py cleanly (exit 0)."
+            exit 0
+          fi
+          python dashboard/translate_news.py
 
       - name: Verify serenity research priorities (online)
         # SEC EDGAR + yfinance + news_data：只补证据，不改 skill 的排名。

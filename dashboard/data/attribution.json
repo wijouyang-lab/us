@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T22:29:31+00:00",
+  "generated_at": "2026-12-16T14:50:52+00:00",
   "asof_date": "2026-12-15",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
@@ -930,6 +930,7 @@
         "max_drift_under_1pct": true,
         "mean_slippage_under_30bps": true
       }
-    }
+    },
+    "live_readiness_gates": {}
   }
 }

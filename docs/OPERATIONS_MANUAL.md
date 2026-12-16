@@ -98,3 +98,22 @@ flowchart TD
 | 盘中 Alpaca 已成交但 CSV 还是 0 持仓 | 正常结算时差：Alpaca 美东 `09:40` 成交，CSV 在美东 `16:30` 盘后 `review.yml` 入账 | 等待收盘后 `review.yml` 自动运行即可 100% 对齐 |
 | `review.yml` 日志显示旧版 `review.py` 被跳过 | 未配置 `CLAWSOCKET_API_KEY/BASE_URL` | **正常行为**：已做安全隔离，不影响 `X15_APEX`、`shadow_race.py` 与 Alpaca 同步 |
 | 某日新买股票被 Alpaca 护栏拦截 | 触发 4 道防黑天鹅护栏之一（大盘跌超 `-3%` / VIX `≥ 35` / 个股跳空 `>+3%` 或 `<-7%`） | 查看首页「最近券商委托记录」或 `dashboard/data/broker_paper.json` 的 `last_run_actions` 明细 |
+| `alpaca-paper.yml` 报 `KILL_SWITCH` | 触发账户级硬熔断（核心数据缺失/陈旧、单日跳变 `> ±45%`、同日重复单、双账本净值漂移 `> 1.5%`） | 核查 `dashboard/data/broker_paper.json` 的 `kill_switch.checks`，排除数据异常或对账漂移后再手动重跑 |
+
+---
+
+## 7. 机构级执行优化、账户级熔断与盘中黑天鹅止损（Phase 1）
+
+1. **账户级硬熔断（`brokers/kill_switch.py`）**：在所有下单动作之前独立执行 4 项检查，任一命中即中止当日全部下单并输出 `::error::[KILL_SWITCH]` + 触发 `scripts/notify.py` 紧急推送：
+   - 核心宏观/避险标的（`SPY / UUP / SHY / ^IRX / GLD / TLT / IEF`）缺失或陈旧（超过 5 个自然日）；
+   - 任意监控标的较前收盘出现疑似未复权拆股/脏数据跳变（单日涨跌幅 `> ±45%` 且无拆股白名单记录）；
+   - 同一交易日检测到相同 `(symbol, side)` 重复下单（豁免保护性 GTC 止损单与合法 `twap2` 分批单）；
+   - 本地 CSV 账本与券商模拟盘净值漂移 `> 1.5%`。
+2. **执行方式与滑点评估（`--execution-mode`）**：
+   - **`limit`（默认，美东 `09:35–09:45`）**：代码硬性避开开盘前 5 分钟（`09:30–09:35 ET`）高点差剧烈波动期；买入采用 `+0.3%` 限价保护单（且不超参考价 `+3%`），卖出采用 `-0.5%` 限价保护单，**实盘测试双账本平均滑点仅 ~5 bps**。
+   - **`twap2`（大额分批限价）**：当单笔名义金额 `≥ $15,000`（可调 `--twap-threshold-usd`）时自动拆成两笔整数股限价单，间隔 3 分钟二次询价并复核限价保护带。
+   - **`moc`（收盘集合竞价 `time_in_force="cls"`）可行性结论**：Alpaca Paper 已在 `brokers/alpaca_paper.py` 封装 `submit_moc_order()`（美东 `15:50` 前提交），但 **当前默认不推荐直接替换 `09:40` 限价单**：原因在于 `X16_THERM` 全套回测与 `mom_stop12_5.py` 理论账本严格按 **T+1 开盘价** 成交；若改为当日或次日收盘 MOC，将引入全天隔夜/日内偏差并导致双账本对账漂移。`moc` 保留为显式可选模式，供未来研究与大资金阶段评估。
+3. **盘中黑天鹅宽止损（`-12%` 至 `-15%` 可选，默认 `-15%`）**：
+   - 仅对**个股持仓**挂出 GTC 硬止损（宏观/避险 ETF 豁免），可通过 `--intraday-stop-pct 0.12..0.15` 调节或 `--disable-intraday-stop` 关闭；
+   - **自动撤旧挂新**：当个股因加减仓/部分成交导致持仓股数变化，或目标止损价偏离现有挂单超过 `1.5%` 时，自动先撤销旧止损单再挂出最新精确股数/价格的 GTC 止损单；次日 T+1 卖出调仓时严格先撤止损单再卖股，零冲突。
+4. **美联储净流动性曲线（只读展示）**：`dashboard/fetch_macro_indicators.py` 通过 FRED 免费接口拉取周频 `WALCL`（美联储总资产，百万美元）、`WTREGEN`（财政部 TGA，百万美元）与 `RRPONTSYD`（隔夜逆回购，十亿美元），统一换算为十亿/万亿美元并计算 `Net_Liquidity = WALCL - WTREGEN - RRPONTSYD` 及近 4 周/13 周变化，在首页「宏观与情绪」面板以只读 SVG 曲线展示，**绝不改动已冻结的 `X16_THERM` 主策略**。

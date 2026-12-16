@@ -112,3 +112,13 @@ class BrokerAdapter(ABC):
         time_in_force: str = "gtc",
     ) -> OrderResult:
         """Submit a protective integer-share stop order (e.g. -15% GTC hard stop)."""
+
+    def submit_moc_order(
+        self,
+        symbol: str,
+        side: str,
+        qty: int,
+        client_order_id: str,
+    ) -> OrderResult:
+        """Submit an optional Market-On-Close (MOC, TIF='cls') integer-share auction order."""
+        raise NotImplementedError(f"{self.broker_name} does not implement submit_moc_order")

@@ -339,20 +339,28 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
   }
   var ret=Number(acct.return_pct||0);
   var rcol=ret>=0?'#166534':'#b91c1c';
+  var ks=b.kill_switch||{};
+  var ksTrig=!!ks.triggered;
+  var execPol=b.execution_policy||{};
   var mktBadge=b.market_open?'<span class="mom-pill bull">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
+  var ksBadge=ksTrig
+    ?'<span class="mom-pill bear">🚨 Kill Switch 熔断触发</span>'
+    :'<span class="mom-pill bull">🔒 账户级熔断守卫正常</span>';
   var shockBadge=grd.macro_shock_active?'<span class="mom-pill bear">🚨 宏观熔断暂停买入</span>':'<span class="mom-pill bull">🛡 4道护栏正常</span>';
   var spyTxt=grd.spy_change_pct!==null&&grd.spy_change_pct!==undefined?((grd.spy_change_pct>=0?'+':'')+Number(grd.spy_change_pct).toFixed(2)+'%'):'—';
   var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
-  var html='<div style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;overflow:hidden">'
-    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#f8fafc,#eff6ff);border-bottom:1px solid #e2e8f0">'
-    +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · Alpaca Paper</strong> <span style="font-size:11px;color:#64748b">账号 '+esc(acct.account_id)+' · 物理隔离 · 仅整数股</span></div>'
-    +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+shockBadge+'<span style="font-size:11px;color:#64748b">同步 '+esc((b.generated_at||'').replace('T',' ').slice(0,16))+' UTC</span></div>'
+  var execModeTxt=String(execPol.mode||grd.execution_mode||'limit').toUpperCase();
+  var html='<div style="border:1px solid '+(ksTrig?'#fca5a5':'#cbd5e1')+';border-radius:12px;background:#ffffff;overflow:hidden">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,'+(ksTrig?'#fef2f2,#fee2e2':'#f8fafc,#eff6ff')+');border-bottom:1px solid #e2e8f0">'
+    +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · Alpaca Paper</strong> <span style="font-size:11px;color:#64748b">账号 '+esc(acct.account_id)+' · 物理隔离 · 仅整数股 · '+esc(execModeTxt)+'</span></div>'
+    +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+ksBadge+shockBadge+'<span style="font-size:11px;color:#64748b">同步 '+esc((b.generated_at||'').replace('T',' ').slice(0,16))+' UTC</span></div>'
     +'</div>'
+    +(ksTrig?'<div style="padding:8px 14px;background:#fef2f2;border-bottom:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700">🚨 Kill Switch 已中止全部新单：'+esc((ks.reasons||[]).join(' | '))+'</div>':'')
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
     +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.equity)+'</div></div>'
     +'<div><div style="color:#64748b">收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
     +'<div><div style="color:#64748b">可用现金</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.cash)+'</div></div>'
-    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">限价+'+(grd.buy_gap_up_max_pct||3)+'% / 熔断'+(grd.buy_gap_down_min_pct||-7)+'% / 止损'+(grd.intraday_hard_stop_pct||-15)+'%</div></div>'
+    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">避开前'+(execPol.open_avoid_minutes||5)+'分 · 限价+'+(grd.buy_gap_up_max_pct||3)+'% / 止损'+(grd.intraday_hard_stop_pct!==null&&grd.intraday_hard_stop_pct!==undefined?grd.intraday_hard_stop_pct:-15)+'%</div></div>'
     +'</div>';
   var pos=b.positions||[];
   if(pos.length){
@@ -372,8 +380,29 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       }).join('')
       +'</tbody></table></div>';
   }
-  html+='<div id="brokerReconcileBar"></div><div id="brokerDualCurveBox"></div></div>';
+  html+='<div id="brokerReconcileBar"></div><div id="brokerOosGatesBar"></div><div id="brokerDualCurveBox"></div></div>';
   el.innerHTML=html;
+  // Fetch live_readiness_gates from reconcile_audit.json for explicit OOS tracking
+  fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(aud){
+    var gEl=document.getElementById('brokerOosGatesBar');
+    if(!gEl||!aud) return;
+    var rh=aud.rolling_health||{};
+    var g=aud.live_readiness_gates||{};
+    var sess=Number(rh.sessions_tracked||0);
+    var maxD=rh.max_abs_equity_diff_pct!==null&&rh.max_abs_equity_diff_pct!==undefined?Number(rh.max_abs_equity_diff_pct):null;
+    var avgS=rh.mean_slippage_bps!==null&&rh.mean_slippage_bps!==undefined?Number(rh.mean_slippage_bps):(aud.weighted_slippage_bps!==null&&aud.weighted_slippage_bps!==undefined?Number(aud.weighted_slippage_bps):null);
+    var pill=function(ok,lbl){
+      return '<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:'+(ok?'#dcfce7':'#fef3c7')+';color:'+(ok?'#166534':'#92400e')+'">'+(ok?'✅ ':'⏳ ')+esc(lbl)+'</span>';
+    };
+    var p1=pill(!!g.min_20_sessions_tracked,'OOS 追踪 '+sess+'/20 交易日');
+    var p2=pill(!!g.max_drift_under_1pct,'最大漂移 '+(maxD!==null?maxD.toFixed(2)+'%':'—')+' (<1.0%)');
+    var p3=pill(!!g.mean_slippage_under_30bps,'平均滑点 '+(avgS!==null?(avgS>=0?'+':'')+avgS.toFixed(1)+' bps':'—')+' (<30bps)');
+    var allOk=!!g.ready_for_real_money;
+    gEl.innerHTML='<div style="padding:8px 14px;background:#ffffff;border-top:1px solid #eef2f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
+      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>🎯 样本外实盘放行门控（live_readiness_gates）</strong>'+p1+p2+p3+'</div>'
+      +'<span style="font-size:11px;font-weight:700;color:'+(allOk?'#166534':'#64748b')+'">'+(allOk?'✅ 全部门控通过（可评估小资金上线）':'🔒 X16_THERM 参数冻结验证中')+'</span>'
+      +'</div>';
+  }).catch(function(){});
   window.__brokerLiveSummary={
     equity:Number(acct.equity||0),
     cash:Number(acct.cash||0),

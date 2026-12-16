@@ -36,8 +36,9 @@ import pandas as pd
 
 import mom_stop12_5 as m
 from brokers.alpaca_paper import AlpacaPaperAdapter
-from brokers.base import BrokerAdapter, LiveQuote
+from brokers.base import BrokerAdapter, LiveQuote, OrderResult
 from brokers.ibkr_paper import IBKRPaperAdapter
+from brokers.kill_switch import KillSwitchConfig, KillSwitchReport, evaluate_kill_switch
 
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / "dashboard" / "data" / "broker_paper.json"
@@ -51,7 +52,14 @@ BUY_GAP_DOWN_MIN = -0.07           # Black-Swan Guard: block BUY if gapped down 
 BUY_LIMIT_SLIP_BUFFER = 0.003      # +0.30% marketable limit buffer on approved BUYs
 SELL_LIMIT_SLIP_BUFFER = 0.005     # -0.50% marketable limit buffer on protective SELLs
 INTRADAY_HARD_STOP_PCT = 0.15      # R78B verified: wide -15% GTC broker stop on individual stocks (not ETFs)
-REBALANCE_DEADBAND = 0.02          # 2% weight deadband matching X15_APEX
+INTRADAY_HARD_STOP_MIN_PCT = 0.12  # Floor: never tighter than -12% (avoid interfering with T+1 daily logic)
+INTRADAY_HARD_STOP_MAX_PCT = 0.15  # Ceiling: black-swan catastrophic protection cap (-15%)
+INTRADAY_STOP_REPLACE_TOL = 0.015  # Auto cancel-old / replace-new if open stop price drifts > 1.5% or qty differs
+OPEN_AVOID_FIRST_MINUTES = 5       # Avoid 09:30-09:35 ET opening-bell spread/slippage chop
+DEFAULT_TWAP_THRESHOLD_USD = 15000.0
+DEFAULT_TWAP_WAIT_SEC = 180.0
+VALID_EXECUTION_MODES = ("limit", "twap2", "moc")
+REBALANCE_DEADBAND = 0.02          # 2% weight deadband matching X16_THERM / X15_APEX
 MAX_TOTAL_EXPOSURE = 0.98          # 1.0x zero-leverage cap (keep >= 2% cash buffer)
 
 
@@ -60,12 +68,39 @@ def _ny_today(now_utc: Optional[datetime] = None) -> str:
     return dt.astimezone(NY_TZ).date().isoformat()
 
 
-def _make_client_order_id(prefix: str, session_date: str, side: str, symbol: str, qty: int) -> str:
-    raw = f"{prefix}_{session_date}_{side.upper()}_{symbol.upper()}_{int(qty)}"
+def _is_in_open_avoid_window(now_utc: datetime, avoid_minutes: int = OPEN_AVOID_FIRST_MINUTES) -> Tuple[bool, str]:
+    """Return True if NY wall-clock time is within the high-slippage opening chop window (09:30..09:30+N ET)."""
+    if avoid_minutes <= 0:
+        return False, ""
+    ny_dt = now_utc.astimezone(NY_TZ)
+    mins_since_midnight = ny_dt.hour * 60 + ny_dt.minute
+    open_start = 9 * 60 + 30
+    open_end = open_start + int(avoid_minutes)
+    if open_start <= mins_since_midnight < open_end:
+        return True, (
+            f"{ny_dt.strftime('%H:%M:%S')} ET is inside the 09:30-{open_end // 60:02d}:{open_end % 60:02d} ET "
+            f"high-slippage open window; deferring orders to 09:35-09:45 ET marketable-limit window"
+        )
+    return False, ""
+
+
+def _validate_intraday_stop_pct(pct: float) -> float:
+    val = float(pct)
+    if not (INTRADAY_HARD_STOP_MIN_PCT <= val <= INTRADAY_HARD_STOP_MAX_PCT):
+        raise ValueError(
+            f"intraday_stop_pct must be between {INTRADAY_HARD_STOP_MIN_PCT:.2f} and "
+            f"{INTRADAY_HARD_STOP_MAX_PCT:.2f} (12%-15% black-swan band), got {pct}"
+        )
+    return val
+
+
+def _make_client_order_id(prefix: str, session_date: str, side: str, symbol: str, qty: int, suffix: str = "") -> str:
+    sfx = f"_{suffix}" if suffix else ""
+    raw = f"{prefix}_{session_date}_{side.upper()}_{symbol.upper()}_{int(qty)}{sfx}"
     if len(raw) <= 48:
         return raw
     h = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
-    return f"{prefix[:10]}_{session_date}_{side[:1].upper()}_{symbol[:8].upper()}_{h}"
+    return f"{prefix[:8]}_{session_date}_{side[:1].upper()}_{symbol[:6].upper()}_{h}{sfx[:4]}"
 
 
 def load_x15_desired_targets(
@@ -207,6 +242,51 @@ def evaluate_buy_price_guardrails(quote: LiveQuote, ref_close: Optional[float]) 
     return True, round(limit_px, 2), f"OK (no ref close, limit ${limit_px:.2f})"
 
 
+def _submit_side_order(
+    *,
+    adapter: BrokerAdapter,
+    symbol: str,
+    side: str,
+    qty: int,
+    limit_price: float,
+    today_ny: str,
+    execution_mode: str,
+    twap_threshold_usd: float,
+    twap_wait_sec: float,
+    ref_close: Optional[float] = None,
+) -> List[OrderResult]:
+    """Submit a SELL or BUY order using configured execution_mode ('limit', 'twap2', or 'moc')."""
+    mode = execution_mode.lower()
+    if mode == "moc":
+        coid = _make_client_order_id("X15MOC", today_ny, side, symbol, qty)
+        return [adapter.submit_moc_order(symbol, side, qty, coid)]
+
+    notional = qty * limit_price
+    if mode == "twap2" and notional >= twap_threshold_usd and qty >= 2:
+        q1 = qty // 2
+        q2 = qty - q1
+        results: List[OrderResult] = []
+        coid1 = _make_client_order_id("X15", today_ny, side, symbol, q1, suffix="T1")
+        results.append(adapter.submit_limit_order(symbol, side, q1, limit_price, coid1, time_in_force="day"))
+        if twap_wait_sec > 0:
+            time.sleep(twap_wait_sec)
+        # Re-quote tranche 2 & enforce collar on BUY
+        q_fresh = adapter.get_quote(symbol)
+        if side.upper() == "BUY":
+            ok2, lim2, _ = evaluate_buy_price_guardrails(q_fresh, ref_close)
+            if not ok2 or lim2 is None:
+                return results
+            px2 = lim2
+        else:
+            px2 = round(q_fresh.price * (1.0 - SELL_LIMIT_SLIP_BUFFER), 2)
+        coid2 = _make_client_order_id("X15", today_ny, side, symbol, q2, suffix="T2")
+        results.append(adapter.submit_limit_order(symbol, side, q2, px2, coid2, time_in_force="day"))
+        return results
+
+    coid = _make_client_order_id("X15", today_ny, side, symbol, qty)
+    return [adapter.submit_limit_order(symbol, side, qty, limit_price, coid, time_in_force="day")]
+
+
 def run_broker_cycle(
     adapter: BrokerAdapter,
     pending_csv: Path = ROOT / "mom_stop12_5_pending_orders.csv",
@@ -215,10 +295,24 @@ def run_broker_cycle(
     sync_only: bool = False,
     now_utc: Optional[datetime] = None,
     settle_wait_sec: float = 4.0,
+    execution_mode: str = "limit",
+    twap_threshold_usd: float = DEFAULT_TWAP_THRESHOLD_USD,
+    twap_wait_sec: float = DEFAULT_TWAP_WAIT_SEC,
+    enable_intraday_stop: bool = True,
+    intraday_stop_pct: float = INTRADAY_HARD_STOP_PCT,
+    open_avoid_minutes: int = OPEN_AVOID_FIRST_MINUTES,
+    price_history_csv: Optional[Path] = None,
+    meta_json: Optional[Path] = None,
+    kill_switch_config: Optional[KillSwitchConfig] = None,
 ) -> Dict[str, object]:
     """Run one complete broker-agnostic execution or read-only sync cycle."""
     if not adapter.is_paper:
         raise RuntimeError("SAFETY_BLOCK: broker_executor.py currently permits PAPER adapters only!")
+
+    exec_mode = execution_mode.strip().lower()
+    if exec_mode not in VALID_EXECUTION_MODES:
+        raise ValueError(f"Unsupported execution_mode={execution_mode!r}; expected one of {VALID_EXECUTION_MODES}")
+    stop_pct = _validate_intraday_stop_pct(intraday_stop_pct)
 
     ts_now = now_utc or datetime.now(timezone.utc)
     today_ny = _ny_today(ts_now)
@@ -240,19 +334,87 @@ def run_broker_cycle(
         today_ny=today_ny,
     )
 
+    # Resolve kill-switch reference files cleanly (production uses ROOT files; isolated temp-dir tests stay isolated)
+    is_prod_pending = pending_csv.resolve() == (ROOT / "mom_stop12_5_pending_orders.csv").resolve()
+    eff_price_csv = price_history_csv
+    if eff_price_csv is None:
+        if is_prod_pending:
+            eff_price_csv = ROOT / "quant_factor_price_history.csv"
+        else:
+            cand = pending_csv.parent / "quant_factor_price_history.csv"
+            eff_price_csv = cand if cand.exists() else None
+    eff_meta_json = meta_json
+    if eff_meta_json is None:
+        if is_prod_pending:
+            eff_meta_json = ROOT / "mom_stop12_5_meta.json"
+        else:
+            cand_m = pending_csv.parent / "mom_stop12_5_meta.json"
+            eff_meta_json = cand_m if cand_m.exists() else None
+
+    # Pre-compute intended SELL/BUY symbols + gather live quotes for dirty-data jump detection
+    equity_pre = max(acct.equity, 0.0)
+    planned_sides: List[Tuple[str, str]] = []
+    for sym, pos in sorted(positions.items()):
+        tgt_w = targets.get(sym, 0.0)
+        cur_w = (pos.market_value / equity_pre) if equity_pre > 0 else 0.0
+        if tgt_w <= 1e-6 or (cur_w - tgt_w) >= REBALANCE_DEADBAND:
+            planned_sides.append((sym, "SELL"))
+    for sym, tgt_w in sorted(targets.items(), key=lambda x: -x[1]):
+        cur_val = positions[sym].market_value if sym in positions else 0.0
+        cur_w = (cur_val / equity_pre) if equity_pre > 0 else 0.0
+        if (tgt_w - cur_w) >= REBALANCE_DEADBAND and max(0.0, tgt_w * equity_pre - cur_val) > 10.0:
+            planned_sides.append((sym, "BUY"))
+
+    watch_syms = set(targets.keys()) | set(positions.keys())
+    live_q_map: Dict[str, Tuple[float, Optional[float]]] = {}
+    for sym in sorted(watch_syms | {"SPY"}):
+        try:
+            q_chk = adapter.get_quote(sym)
+            live_q_map[sym] = (q_chk.price, q_chk.prev_close)
+        except Exception:
+            pass
+
+    ks_report: KillSwitchReport = evaluate_kill_switch(
+        today_ny=today_ny,
+        broker_equity=acct.equity,
+        recent_orders=recent_orders,
+        planned_sides=[] if sync_only else planned_sides,
+        price_history_csv=eff_price_csv,
+        meta_json=eff_meta_json,
+        live_quotes=live_q_map,
+        watch_symbols=watch_syms,
+        config=kill_switch_config,
+    )
+
+    in_open_avoid, open_avoid_detail = _is_in_open_avoid_window(ts_now, avoid_minutes=open_avoid_minutes)
+
     if sync_only:
         actions.append({"action": "SYNC_ONLY", "detail": "Read-only broker state refresh"})
+    elif ks_report.triggered:
+        ks_msg = " | ".join(ks_report.reasons)
+        print(f"::error::[KILL_SWITCH] Aborting all orders on {today_ny}: {ks_msg}", file=sys.stderr)
+        actions.append({
+            "action": "KILL_SWITCH_TRIGGERED",
+            "status": "KILL_SWITCH_TRIGGERED",
+            "detail": ks_msg,
+        })
     elif not market_open:
         actions.append({"action": "SKIP_MARKET_CLOSED", "detail": f"US market closed on {today_ny}; no orders submitted"})
+    elif in_open_avoid and exec_mode != "moc":
+        actions.append({
+            "action": "SKIP_OPEN_VOLATILITY_WINDOW",
+            "status": "SKIP_OPEN_VOLATILITY_WINDOW",
+            "detail": open_avoid_detail,
+        })
     elif not targets and not positions:
-        actions.append({"action": "NO_TARGETS", "detail": "No X15_APEX targets or open broker positions"})
+        actions.append({"action": "NO_TARGETS", "detail": "No X16_THERM / X15_APEX targets or open broker positions"})
     else:
         # Track client_order_ids already submitted today (open or filled) for strict idempotency
         todays_coids = {
             str(o.get("client_order_id") or "")
             for o in recent_orders
             if str(o.get("created_at") or "").startswith(today_ny)
-            and str(o.get("status") or "").upper() not in ("CANCELED", "EXPIRED", "REJECTED")
+            and str(o.get("status") or "").upper() not in ("CANCELED", "CANCELLED", "EXPIRED", "REJECTED")
         }
         open_by_sym: Dict[str, List[Dict[str, object]]] = {}
         for o in open_orders:
@@ -289,18 +451,30 @@ def run_broker_cycle(
                     adapter.cancel_order(oid)
             q = adapter.get_quote(sym)
             lim = round(q.price * (1.0 - SELL_LIMIT_SLIP_BUFFER), 2)
-            res = adapter.submit_limit_order(sym, "SELL", qty, lim, coid, time_in_force="day")
-            sells_submitted += 1
-            todays_coids.add(coid)
-            actions.append({
-                "symbol": sym,
-                "side": "SELL",
-                "qty": qty,
-                "limit_price": lim,
-                "status": res.status,
-                "order_id": res.order_id,
-                "detail": reason,
-            })
+            res_list = _submit_side_order(
+                adapter=adapter,
+                symbol=sym,
+                side="SELL",
+                qty=qty,
+                limit_price=lim,
+                today_ny=today_ny,
+                execution_mode=exec_mode,
+                twap_threshold_usd=twap_threshold_usd,
+                twap_wait_sec=twap_wait_sec,
+            )
+            sells_submitted += len(res_list)
+            for res in res_list:
+                todays_coids.add(res.client_order_id)
+                actions.append({
+                    "symbol": sym,
+                    "side": "SELL",
+                    "qty": res.qty,
+                    "order_type": res.order_type,
+                    "limit_price": res.limit_price,
+                    "status": res.status,
+                    "order_id": res.order_id,
+                    "detail": f"{reason} ({exec_mode})",
+                })
 
         if sells_submitted > 0 and settle_wait_sec > 0:
             time.sleep(settle_wait_sec)
@@ -350,52 +524,91 @@ def run_broker_cycle(
             ):
                 actions.append({"symbol": sym, "side": "BUY", "status": "SKIPPED_IDEMPOTENT", "detail": coid})
                 continue
-            res = adapter.submit_limit_order(sym, "BUY", qty, lim_px, coid, time_in_force="day")
-            avail_cash = max(0.0, avail_cash - qty * lim_px)
-            todays_coids.add(coid)
-            actions.append({
-                "symbol": sym,
-                "side": "BUY",
-                "qty": qty,
-                "limit_price": lim_px,
-                "status": res.status,
-                "order_id": res.order_id,
-                "detail": f"target {tgt_w * 100:.1f}% · {reason}",
-            })
+            res_list = _submit_side_order(
+                adapter=adapter,
+                symbol=sym,
+                side="BUY",
+                qty=qty,
+                limit_price=lim_px,
+                today_ny=today_ny,
+                execution_mode=exec_mode,
+                twap_threshold_usd=twap_threshold_usd,
+                twap_wait_sec=twap_wait_sec,
+                ref_close=ref_prices.get(sym),
+            )
+            for res in res_list:
+                avail_cash = max(0.0, avail_cash - res.qty * (res.limit_price or lim_px))
+                todays_coids.add(res.client_order_id)
+                actions.append({
+                    "symbol": sym,
+                    "side": "BUY",
+                    "qty": res.qty,
+                    "order_type": res.order_type,
+                    "limit_price": res.limit_price,
+                    "status": res.status,
+                    "order_id": res.order_id,
+                    "detail": f"target {tgt_w * 100:.1f}% · {reason} ({exec_mode})",
+                })
 
-        # Refresh broker state briefly before checking protective -15% stops on individual stocks
+        # Refresh broker state briefly before synchronizing protective -12%..-15% stops on individual stocks
         if actions and settle_wait_sec > 0:
             time.sleep(min(2.0, settle_wait_sec))
         acct = adapter.get_account()
         positions = adapter.get_positions()
         open_orders = adapter.get_open_orders()
-        open_stops = {
-            str(o.get("symbol", "")).upper()
-            for o in open_orders
-            if str(o.get("side", "")).upper() == "SELL" and "STOP" in str(o.get("order_type", "")).upper()
-        }
+        open_stops_by_sym: Dict[str, List[Dict[str, object]]] = {}
+        for o in open_orders:
+            if str(o.get("side", "")).upper() == "SELL" and "STOP" in str(o.get("order_type", "")).upper():
+                open_stops_by_sym.setdefault(str(o.get("symbol", "")).upper(), []).append(o)
 
-        # 3. Guardrail #4: Attach wide -15% GTC hard crash stop on held INDIVIDUAL STOCKS (exempting ETFs)
-        for sym, pos in sorted(positions.items()):
-            if sym in m.X11_ETF_SET or sym in open_stops or pos.qty < 1:
-                continue
-            base_px = pos.avg_entry_price if pos.avg_entry_price > 0 else pos.current_price
-            stop_px = round(base_px * (1.0 - INTRADAY_HARD_STOP_PCT), 2)
-            if stop_px <= 0:
-                continue
-            coid = _make_client_order_id("X15STP", today_ny, "SELL", sym, pos.qty)
-            if coid in todays_coids:
-                continue
-            res = adapter.submit_stop_order(sym, "SELL", pos.qty, stop_px, coid, time_in_force="gtc")
-            actions.append({
-                "symbol": sym,
-                "side": "SELL_STOP",
-                "qty": pos.qty,
-                "stop_price": stop_px,
-                "status": res.status,
-                "order_id": res.order_id,
-                "detail": f"protective -{int(INTRADAY_HARD_STOP_PCT * 100)}% GTC hard stop",
-            })
+        # 3. Guardrail #4: Auto-synchronized wide -12%..-15% GTC crash stop on INDIVIDUAL STOCKS (exempting ETFs)
+        #    Auto cancel-old / replace-new whenever qty changes or stop price drifts > 1.5%; zero conflict with T+1 SELLs.
+        if enable_intraday_stop:
+            for sym, pos in sorted(positions.items()):
+                if sym in m.X11_ETF_SET or pos.qty < 1:
+                    continue
+                base_px = pos.avg_entry_price if pos.avg_entry_price > 0 else pos.current_price
+                stop_px = round(base_px * (1.0 - stop_pct), 2)
+                if stop_px <= 0:
+                    continue
+
+                existing_stops = open_stops_by_sym.get(sym, [])
+                if len(existing_stops) == 1:
+                    ex = existing_stops[0]
+                    ex_qty = int(round(float(ex.get("qty") or 0)))
+                    ex_sp = float(ex.get("stop_price") or 0.0)
+                    qty_matches = ex_qty == pos.qty
+                    price_close = ex_sp > 0 and abs(ex_sp / stop_px - 1.0) <= INTRADAY_STOP_REPLACE_TOL
+                    if qty_matches and price_close:
+                        continue
+
+                # Cancel stale / mismatched stops before replacing
+                replaced_count = 0
+                for ex in existing_stops:
+                    oid = str(ex.get("order_id") or "")
+                    if oid:
+                        adapter.cancel_order(oid)
+                        replaced_count += 1
+
+                sp_tag = f"S{int(round(stop_px * 100))}"
+                coid = _make_client_order_id("X15STP", today_ny, "SELL", sym, pos.qty, suffix=sp_tag)
+                if coid in todays_coids:
+                    continue
+                res = adapter.submit_stop_order(sym, "SELL", pos.qty, stop_px, coid, time_in_force="gtc")
+                todays_coids.add(coid)
+                actions.append({
+                    "symbol": sym,
+                    "side": "SELL_STOP",
+                    "qty": pos.qty,
+                    "stop_price": stop_px,
+                    "status": res.status,
+                    "order_id": res.order_id,
+                    "replaced_stops": replaced_count,
+                    "detail": (
+                        f"protective -{stop_pct * 100:.1f}% GTC hard stop"
+                        + (f" (auto-replaced {replaced_count} stale)" if replaced_count else "")
+                    ),
+                })
 
         recent_orders = adapter.get_recent_orders(limit=25)
 
@@ -424,6 +637,17 @@ def run_broker_cycle(
         "is_paper": True,
         "market_open": market_open,
         "target_source": target_source,
+        "kill_switch": ks_report.to_dict(),
+        "execution_policy": {
+            "mode": exec_mode,
+            "open_avoid_minutes": int(open_avoid_minutes),
+            "recommended_window_et": "09:35-09:45 ET",
+            "buy_collar_pct": round(BUY_LIMIT_SLIP_BUFFER * 100.0, 2),
+            "sell_collar_pct": round(-SELL_LIMIT_SLIP_BUFFER * 100.0, 2),
+            "twap_threshold_usd": round(float(twap_threshold_usd), 2),
+            "intraday_stop_enabled": bool(enable_intraday_stop),
+            "intraday_stop_pct": round(-stop_pct * 100.0, 1),
+        },
         "account": {
             "account_id": acct.account_id,
             "status": acct.status,
@@ -438,7 +662,9 @@ def run_broker_cycle(
             **macro,
             "buy_gap_up_max_pct": round(BUY_GAP_UP_MAX * 100.0, 1),
             "buy_gap_down_min_pct": round(BUY_GAP_DOWN_MIN * 100.0, 1),
-            "intraday_hard_stop_pct": round(-INTRADAY_HARD_STOP_PCT * 100.0, 1),
+            "intraday_hard_stop_pct": round(-stop_pct * 100.0, 1) if enable_intraday_stop else None,
+            "open_avoid_minutes": int(open_avoid_minutes),
+            "execution_mode": exec_mode,
             "integer_shares_only": True,
             "zero_leverage_cap_pct": round(MAX_TOTAL_EXPOSURE * 100.0, 1),
         },
@@ -451,7 +677,7 @@ def run_broker_cycle(
     _record_broker_history(
         history_json=output_json.parent / "broker_paper_history.json",
         snapshot=snapshot,
-        meta_json=ROOT / "mom_stop12_5_meta.json",
+        meta_json=eff_meta_json or (ROOT / "mom_stop12_5_meta.json"),
         positions_csv=positions_csv,
     )
     return snapshot
@@ -539,9 +765,30 @@ def _record_broker_history(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="X15_APEX Paper Broker Executor (Alpaca Paper / IBKR Paper)")
+    ap = argparse.ArgumentParser(description="X16_THERM / X15_APEX Paper Broker Executor (Alpaca Paper / IBKR Paper)")
     ap.add_argument("--broker", choices=["alpaca_paper", "ibkr_paper"], default="alpaca_paper")
     ap.add_argument("--sync-only", action="store_true", help="Read-only sync of broker account/positions/orders")
+    ap.add_argument(
+        "--execution-mode",
+        choices=list(VALID_EXECUTION_MODES),
+        default="limit",
+        help="Execution mode: limit (09:35-09:45 ET marketable limit collar), twap2 (2-tranche limit), or moc (close auction)",
+    )
+    ap.add_argument("--twap-threshold-usd", type=float, default=DEFAULT_TWAP_THRESHOLD_USD, help="Notional threshold for twap2 split")
+    ap.add_argument("--twap-wait-sec", type=float, default=DEFAULT_TWAP_WAIT_SEC, help="Seconds between twap2 tranches")
+    ap.add_argument(
+        "--intraday-stop-pct",
+        type=float,
+        default=INTRADAY_HARD_STOP_PCT,
+        help="Wide black-swan intraday stop on individual stocks (0.12 to 0.15)",
+    )
+    ap.add_argument("--disable-intraday-stop", action="store_true", help="Disable optional intraday black-swan hard stops")
+    ap.add_argument(
+        "--open-avoid-minutes",
+        type=int,
+        default=OPEN_AVOID_FIRST_MINUTES,
+        help="Avoid submitting non-MOC orders in first N minutes after 09:30 ET open (default: 5)",
+    )
     args = ap.parse_args()
 
     if args.broker == "ibkr_paper":
@@ -558,7 +805,16 @@ def main() -> int:
             print("SKIP_NO_CREDENTIALS: ALPACA_PAPER_API_KEY / ALPACA_PAPER_SECRET_KEY not set.", file=sys.stderr)
             return 0
         adapter = AlpacaPaperAdapter(api_key=key, secret_key=sec)
-    snap = run_broker_cycle(adapter, sync_only=args.sync_only)
+    snap = run_broker_cycle(
+        adapter,
+        sync_only=args.sync_only,
+        execution_mode=args.execution_mode,
+        twap_threshold_usd=args.twap_threshold_usd,
+        twap_wait_sec=args.twap_wait_sec,
+        enable_intraday_stop=not args.disable_intraday_stop,
+        intraday_stop_pct=args.intraday_stop_pct,
+        open_avoid_minutes=args.open_avoid_minutes,
+    )
     print(json.dumps({
         "broker": snap["broker"],
         "is_paper": snap["is_paper"],
@@ -566,6 +822,8 @@ def main() -> int:
         "equity": snap["account"]["equity"],
         "cash": snap["account"]["cash"],
         "positions_count": snap["account"]["positions_count"],
+        "kill_switch_triggered": snap["kill_switch"]["triggered"],
+        "execution_mode": snap["execution_policy"]["mode"],
         "macro_shock_active": snap["guardrails"]["macro_shock_active"],
         "actions": snap["last_run_actions"],
     }, indent=2, ensure_ascii=False))
