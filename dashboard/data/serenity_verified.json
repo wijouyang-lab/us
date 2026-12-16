@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T13:17:33Z",
+  "generated_at": "2026-12-16T13:20:06Z",
   "source": "SEC EDGAR + yfinance + news_data",
   "mode": "online_verification",
   "count": 10,
@@ -36,6 +36,11 @@
       "earnings_date": "2027-02-10",
       "filings": [
         {
+          "form": "8-K",
+          "date": "2026-12-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm"
+        },
+        {
           "form": "10-Q",
           "date": "2026-11-04",
           "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm"
@@ -44,11 +49,6 @@
           "form": "8-K",
           "date": "2026-11-04",
           "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000068/app-20261029.htm"
-        },
-        {
-          "form": "10-Q",
-          "date": "2026-08-05",
-          "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000059/app-20260630.htm"
         }
       ],
       "news": [],
