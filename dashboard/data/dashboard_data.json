@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:32:45Z",
+  "generated_at": "2026-12-16T09:47:40Z",
   "stocks": [
     {
       "ticker": "AES",
@@ -78,7 +78,7 @@
         "bars_used": 1,
         "last_bar_date": "2026-12-04",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-16T09:32:31Z",
+        "computed_at": "2026-12-16T09:47:29Z",
         "status": "insufficient"
       },
       "ohlcv_status": "insufficient(1 bars)",
@@ -161,7 +161,7 @@
         "bars_used": 180,
         "last_bar_date": "2026-12-14",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-16T09:32:31Z",
+        "computed_at": "2026-12-16T09:47:29Z",
         "status": "ok"
       },
       "ohlcv_status": "ok",
@@ -185,7 +185,7 @@
         "change_1d": -1.009,
         "change_5d": -3.8101,
         "change_20d": -7.3509,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -203,7 +203,7 @@
         "change_1d": -1.1547,
         "change_5d": -3.2947,
         "change_20d": -7.6318,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -221,7 +221,7 @@
         "change_1d": -1.1837,
         "change_5d": -2.1711,
         "change_20d": -7.2704,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "daily_close_frozen",
@@ -235,16 +235,16 @@
         "name": "VIX",
         "group": "volatility",
         "unit": "index point",
-        "price": 24.24,
-        "change_1d": -1.5035,
-        "change_5d": 4.2132,
-        "change_20d": 5.8053,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 24.2,
+        "change_1d": -1.666,
+        "change_5d": 4.0413,
+        "change_20d": 5.6307,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412620,
+        "quote_ts": 1797413520,
         "last_bar_date": "2026-12-14"
       },
       {
@@ -257,7 +257,7 @@
         "change_1d": -0.4116,
         "change_5d": -3.2974,
         "change_20d": -6.1118,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -275,7 +275,7 @@
         "change_1d": 0.0,
         "change_5d": null,
         "change_20d": null,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -293,7 +293,7 @@
         "change_1d": -0.6801,
         "change_5d": -3.3905,
         "change_20d": -6.1835,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -311,7 +311,7 @@
         "change_1d": 0.0191,
         "change_5d": -2.2922,
         "change_20d": -4.3423,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -325,16 +325,16 @@
         "name": "DXY",
         "group": "fx",
         "unit": "index point",
-        "price": 106.279,
-        "change_1d": 0.3389,
-        "change_5d": 1.5663,
-        "change_20d": 2.7744,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 106.222,
+        "change_1d": 0.2851,
+        "change_5d": 1.5119,
+        "change_20d": 2.7193,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-14"
       },
       {
@@ -343,16 +343,16 @@
         "name": "Gold",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 3672.5,
-        "change_1d": -1.7549,
-        "change_5d": -3.2815,
-        "change_20d": -4.6847,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 3682.1001,
+        "change_1d": -1.4981,
+        "change_5d": -3.0286,
+        "change_20d": -4.4355,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -361,16 +361,16 @@
         "name": "Silver",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 42.105,
-        "change_1d": -1.94,
-        "change_5d": -6.275,
-        "change_20d": -10.0032,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 42.155,
+        "change_1d": -1.8236,
+        "change_5d": -6.1637,
+        "change_20d": -9.8963,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -379,16 +379,16 @@
         "name": "Copper",
         "group": "commodity",
         "unit": "usd/lb",
-        "price": 5.2935,
-        "change_1d": 0.9536,
-        "change_5d": -3.7983,
-        "change_20d": -11.7382,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 5.3085,
+        "change_1d": 1.2396,
+        "change_5d": -3.5257,
+        "change_20d": -11.4881,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -397,16 +397,16 @@
         "name": "WTI",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 76.33,
-        "change_1d": 0.3286,
-        "change_5d": -7.2427,
-        "change_20d": -10.9543,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 76.18,
+        "change_1d": 0.1314,
+        "change_5d": -7.425,
+        "change_20d": -11.1293,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -415,16 +415,16 @@
         "name": "Brent",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 82.16,
-        "change_1d": -1.2144,
-        "change_5d": -9.4656,
-        "change_20d": -11.1207,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "price": 82.06,
+        "change_1d": -1.3346,
+        "change_5d": -9.5758,
+        "change_20d": -11.2289,
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413760,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -437,12 +437,12 @@
         "change_1d": 2.0509,
         "change_5d": 8.9825,
         "change_20d": 25.9129,
-        "updated_at": "2026-12-16T09:32:31Z",
+        "updated_at": "2026-12-16T09:47:29Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797412920,
+        "quote_ts": 1797413820,
         "last_bar_date": "2026-12-15"
       }
     ],
@@ -455,12 +455,12 @@
       "yfinance"
     ],
     "refresh_policy": "indices_frozen_outside_session; rates_cnbc_24h; commodities_forex_24h（禁止复用旧 JSON 宏观缓存）",
-    "updated_at": "2026-12-16T09:32:43Z"
+    "updated_at": "2026-12-16T09:47:39Z"
   },
   "options": [],
   "review": {
     "window_days": 30,
-    "as_of_us": "2026-12-16 04:32:45",
+    "as_of_us": "2026-12-16 04:47:40",
     "window_start": "2026-11-16",
     "core_closed_count": 0,
     "core_open_count": 0,
@@ -3076,8 +3076,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 172.46,
-        "cur_price": 174.01,
-        "pnl_pct": 0.9,
+        "cur_price": 174.18,
+        "pnl_pct": 1.0,
         "days_held": 89,
         "stop_loss": null,
         "score": "74.0",
@@ -7078,8 +7078,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 418.88,
-        "cur_price": 162.47,
-        "pnl_pct": -61.21,
+        "cur_price": 162.31,
+        "pnl_pct": -61.25,
         "days_held": 96,
         "stop_loss": null,
         "score": "N/A",
@@ -7929,8 +7929,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 54.54,
-        "cur_price": 44.4896,
-        "pnl_pct": -18.43,
+        "cur_price": 44.5,
+        "pnl_pct": -18.41,
         "days_held": 104,
         "stop_loss": null,
         "score": "0",
@@ -8297,8 +8297,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 51.97,
-        "cur_price": 52.81,
-        "pnl_pct": 1.62,
+        "cur_price": 53.08,
+        "pnl_pct": 2.14,
         "days_held": 106,
         "stop_loss": null,
         "score": "0",
@@ -11531,8 +11531,8 @@
     ],
     "network_status": "ok",
     "kline_bars_target": 180,
-    "market_updated_at": "2026-12-16T09:32:43Z",
-    "technical_updated_at": "2026-12-16T09:32:45Z",
+    "market_updated_at": "2026-12-16T09:47:39Z",
+    "technical_updated_at": "2026-12-16T09:47:40Z",
     "counts": {
       "core": 2,
       "observation": 0,
@@ -11631,11 +11631,11 @@
   },
   "market_indicators": {
     "schema_version": "market_indicators.v1",
-    "generated_at": "2026-12-16T09:32:29Z",
+    "generated_at": "2026-12-16T09:47:28Z",
     "fear_greed": {
       "score": 22.06,
       "rating": "extreme fear",
-      "timestamp": "2026-12-16T09:16:16+00:00",
+      "timestamp": "2026-12-16T09:31:16+00:00",
       "subindicators": {
         "market_momentum_sp500": {
           "score": 1.2,
@@ -11843,10 +11843,10 @@
   },
   "macro_forecast": {
     "schema": 1,
-    "generated_at": "2026-12-16T09:32:23Z",
+    "generated_at": "2026-12-16T09:47:22Z",
     "as_of": null,
     "source": "TradingEconomics 指标页（自动解析）",
-    "count": 6,
+    "count": 7,
     "items": [
       {
         "key": "unrate",
@@ -11883,6 +11883,18 @@
         "unit": "%",
         "released_at": null,
         "impact": "实际 2.9% vs 预期 2.8%（+0.1）。"
+      },
+      {
+        "key": "cpi_mom",
+        "indicator": "季调后CPI月率",
+        "period": "2026年11月",
+        "forecast": 0.2,
+        "actual": -0.1,
+        "previous": null,
+        "surprise": -0.3,
+        "unit": "%",
+        "released_at": null,
+        "impact": "实际 -0.1% vs 预期 0.2%（-0.3）。"
       },
       {
         "key": "umich",
@@ -11924,7 +11936,7 @@
   },
   "macro_indicators": {
     "schema": 1,
-    "generated_at": "2026-12-16T09:32:19Z",
+    "generated_at": "2026-12-16T09:47:19Z",
     "count": 11,
     "ok": 11,
     "items": [
@@ -12063,8 +12075,8 @@
     ]
   },
   "decision_inputs": {
-    "generated_at": "2026-12-16T09:32:28Z",
-    "asof": "2026-12-16T09:32:19Z",
+    "generated_at": "2026-12-16T09:47:27Z",
+    "asof": "2026-12-16T09:47:19Z",
     "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
     "count": 15,
     "features": [
@@ -12117,9 +12129,9 @@
         "key": "cpi_mom_surprise",
         "label": "CPI月率预期差",
         "group": "宏观",
-        "value": null,
+        "value": -0.3,
         "unit": "pp",
-        "status": "missing",
+        "status": "ok",
         "source": "macro_forecast"
       },
       {
@@ -12171,7 +12183,7 @@
         "key": "serenity_verified",
         "label": "已核验",
         "group": "供应链",
-        "value": 9.0,
+        "value": 8.0,
         "unit": "/10",
         "status": "ok",
         "source": "serenity_verified"
@@ -12301,14 +12313,15 @@
     "error": null
   },
   "serenity_verified": {
-    "generated_at": "2026-12-16T09:32:27Z",
+    "generated_at": "2026-12-16T09:47:27Z",
     "source": "SEC EDGAR + yfinance + news_data",
     "count": 10,
     "items": [
       {
         "ticker": "DHR",
-        "earnings_date": "2027-01-27",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12333,8 +12346,9 @@
       },
       {
         "ticker": "APP",
-        "earnings_date": "2027-02-10",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12359,8 +12373,9 @@
       },
       {
         "ticker": "CME",
-        "earnings_date": "2027-02-03",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12385,8 +12400,9 @@
       },
       {
         "ticker": "XYL",
-        "earnings_date": "2027-02-09",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12411,8 +12427,9 @@
       },
       {
         "ticker": "JCI",
-        "earnings_date": "2027-02-03",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12437,12 +12454,13 @@
       },
       {
         "ticker": "AES",
-        "earnings_date": "2027-03-01",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "SEC 文件",
           "新闻"
         ],
-        "status": "verified",
+        "status": "not_found",
         "filings": [],
         "news": []
       },
@@ -12460,8 +12478,9 @@
       },
       {
         "ticker": "EOG",
-        "earnings_date": "2027-02-23",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12486,8 +12505,9 @@
       },
       {
         "ticker": "APA",
-        "earnings_date": "2027-02-24",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
@@ -12512,8 +12532,9 @@
       },
       {
         "ticker": "CNP",
-        "earnings_date": "2027-02-18",
+        "earnings_date": null,
         "missing": [
+          "财报日",
           "新闻"
         ],
         "status": "verified",
