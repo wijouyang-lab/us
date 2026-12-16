@@ -10,12 +10,8 @@ name: skill-weekly
 #   `[skip ci]` + 只碰该 JSON ⇒ 不会触发任何其它 workflow。
 # ---------------------------------------------------------------------------
 on:
+  # 已移除 GitHub 原生 schedule，改为按需外部/手动 workflow_dispatch。
   workflow_dispatch:
-  schedule:
-    # 周日 UTC 20:00 = 北京周一 04:00 = 美东周日 16:00
-    # 原为 UTC 22:00（北京周一 06:00）—— 与 review（北京 06:23）只差 23 分钟。
-    # 虽然 concurrency group 独立，两者仍落在同一夜间窗口，故前移 2 小时拉开距离。
-    - cron: '0 20 * * 0'
 
 concurrency:
   group: skill-weekly          # 独立 group，绝不与 us-stock-portfolio-ledger 抢

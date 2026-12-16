@@ -46,8 +46,8 @@ def test_review_keeps_only_dispatch_and_existing_weekday_schedule():
 def test_dashboard_refresh_schedule_and_push_scope_remain_narrow():
     workflow, trigger, events, crons = _workflow("dashboard-data.yml")
 
-    assert events == {"schedule", "workflow_dispatch", "push", "workflow_run"}
-    assert crons == ["*/15 13-21 * * 1-5"]
+    assert events == {"workflow_dispatch", "push", "workflow_run"}
+    assert crons == []
     assert re.search(r"(?m)^    branches: \[main\]$", trigger)
     for path in (
         "dashboard_export.py",
@@ -63,6 +63,26 @@ def test_dashboard_refresh_schedule_and_push_scope_remain_narrow():
     assert "branches: [main]" in trigger
     assert "github.event.workflow_run.conclusion == 'success'" in workflow
     assert "github.event.workflow_run.head_branch == 'main'" in workflow
+
+
+def test_all_business_workflows_are_externally_triggered_and_watchdogs_remain():
+    for name in (
+        "scan.yml",
+        "review.yml",
+        "alpaca-paper.yml",
+        "dashboard-data.yml",
+        "paper-trading.yml",
+        "watchlist-brief.yml",
+        "market-ai-commentary.yml",
+        "skill-weekly.yml",
+    ):
+        _wf, _tr, events, crons = _workflow(name)
+        assert "workflow_dispatch" in events, f"{name} must support external workflow_dispatch"
+        assert "schedule" not in events and crons == [], f"{name} must not have native GitHub schedule"
+
+    for wd in ("scan-watchdog.yml", "paper-observation-watchdog.yml"):
+        _wf, _tr, events, crons = _workflow(wd)
+        assert "schedule" in events and len(crons) == 1, f"safety watchdog {wd} keeps its single schedule"
 
 
 def test_quant_research_does_not_gain_an_independent_schedule():

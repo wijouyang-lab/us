@@ -28,14 +28,15 @@ flowchart TD
 
 ## 2. 每日自动运行时间表（美东 ET / 北京时间）
 
-> **触发原则**：`scan.yml` 与 `review.yml` 保持 **`workflow_dispatch` 外部定时触发**（绝不加 GitHub 原生 `schedule`，避免 GitHub 免费队列延迟）；`alpaca-paper.yml` 自带美东开盘 `09:40` / 收盘 `16:15` 窗口保护并支持手动触发。
+> **触发原则（方案 B · 全部业务工作流外部单源调度）**：所有业务工作流（`scan.yml`、`alpaca-paper.yml`、`review.yml`、`dashboard-data.yml`、`paper-trading.yml`、`watchlist-brief.yml`、`market-ai-commentary.yml`、`skill-weekly.yml`）均已移除 GitHub 原生 `schedule:`，统一由外部调度器按 **`America/New_York`（美东时区，自动适配冬/夏令时）** 通过 `workflow_dispatch` 精准触发；仓库仅保留 `scan-watchdog.yml` 与 `paper-observation-watchdog.yml` 两个轻量化看门狗防外部调度器失灵。
 
-| 工作流 | 触发方式 | 运行时间（冬令时参考） | 核心职责 |
+| 工作流 | 外部触发时间（`America/New_York` 周一至周五） | POST Body (`workflow_dispatch`) | 核心职责 |
 |---|---|---|---|
-| `scan.yml` | 外部触发 `workflow_dispatch` | 美东开盘前 ~30 分钟 | 更新日线历史 -> `mom_stop12_5.py --mode scan` 生成下个交易日开盘挂单（月末调仓 / 止损触发 / 3日熊市清仓） |
-| `alpaca-paper.yml` | 自动窗口 + 手动 `workflow_dispatch` | 美东 `09:40`（`execute`） & `16:15`（`sync_only`） | 按 `X15_APEX` 目标仓位执行 4 道防黑天鹅护栏 + 限价下单；收盘同步真实成交并运行 `reconcile_audit.py` |
-| `review.yml` | 外部触发 `workflow_dispatch` | 美东 `16:30` 收盘后（北京次日 `05:30`） | 更新收盘价 -> CSV 账本 `execute`/`mark`/`scan`/`dashboard` -> 18 策略 `shadow_race.py` -> Alpaca 收盘只读同步 & 双账本对账落盘 |
-| `market.yml` / `news.yml` | 定时 / 外部触发 | 盘中 / 盘后 | 刷新首页宏观指数、板块热力图与新闻讲话板块 |
+| `scan.yml` | 美东 `09:00`（开盘前 30 分钟） | `{"ref":"main"}` | 更新日线历史 -> `mom_stop12_5.py --mode scan` 生成下个交易日开盘挂单（并级联 `news-fetch.yml` 与看板刷新） |
+| `alpaca-paper.yml` | 美东 `09:40`（开盘后 10 分钟） | `{"ref":"main","inputs":{"mode":"execute"}}` | 执行 Kill Switch 4 项熔断 + 避开前 5 分钟高滑点 + 限价下单 + 个股宽止损自动同步 |
+| `alpaca-paper.yml` | 美东 `16:15`（收盘后 15 分钟） | `{"ref":"main","inputs":{"mode":"sync_only"}}` | 只读同步 Alpaca 真实持仓、净值、`reconcile_audit.py` 与 `execution_audit.py` |
+| `review.yml` | 美东 `16:30`（收盘后 30 分钟） | `{"ref":"main"}` | 更新收盘价 -> CSV 账本 `execute`/`mark`/`scan`/`dashboard` -> 19 策略 `shadow_race.py` -> 双账本对账落盘 |
+| `dashboard-data.yml` | 盘中 `09:45–16:00`（按需每 15–30 分钟或早/中/尾盘） | `{"ref":"main"}` | 刷新首页全球行情、K 线、宏观指标与美联储净流动性只读曲线 |
 
 ---
 

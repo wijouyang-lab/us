@@ -35,8 +35,9 @@ def test_dashboard_writer_job_has_main_ref_guard():
 
 def test_dashboard_writer_documents_fifteen_minute_cadence():
     source = WORKFLOW.read_text(encoding="utf-8")
-    assert '- cron: "*/15 13-21 * * 1-5"' in source
-    assert "工作日每 15 分钟刷新" in source
+    assert "workflow_dispatch:" in source
+    assert "schedule:" not in source.split("permissions:")[0]
+    assert "外部定时触发器单源调度" in source
 
 
 def test_dashboard_stop_comments_match_schedule_and_fresh_intraday_data():

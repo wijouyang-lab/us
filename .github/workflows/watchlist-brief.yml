@@ -5,9 +5,8 @@ name: Watchlist Brief
 #   2) schedule —— 工作日收盘后（ET 16:30 ≈ UTC 20:30，夏令时）
 #   3) workflow_run —— 美股盘中扫描成功后自动跑
 on:
+  # 已改为手动/外部 workflow_dispatch + Scan 成功后自动级联，移除 GitHub 原生 schedule。
   workflow_dispatch:
-  schedule:
-    - cron: '30 20 * * 1-5'
   workflow_run:
     workflows: ["美股盘中扫描"]
     types: [completed]

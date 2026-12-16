@@ -6,9 +6,7 @@ name: Dashboard Data Refresh
 # 不调用 AI API、不硬编码行情数值。
 
 on:
-  schedule:
-    # 工作日每 15 分钟刷新；GitHub cron 可能延迟或漏跑，不能作为真实交易止损保证。
-    - cron: "*/15 13-21 * * 1-5"
+  # 由外部定时触发器单源调度（不再使用 GitHub 原生 schedule）；保留 push 改动触发与 Scan 成功后自动刷新。
   workflow_dispatch:
     inputs:
       kline_bars:

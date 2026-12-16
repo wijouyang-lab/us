@@ -2,12 +2,8 @@ name: Paper Trading
 
 # Scan 成功后先登记信号/观察日；美股收盘后独立刷新完整 OHLCV，再处理模拟成交。
 on:
+  # 已由外部触发器（review.yml）与 Scan 完成后的 workflow_run 驱动；移除 GitHub 原生 schedule。
   workflow_dispatch:
-  schedule:
-    # 20:30 UTC = 16:30 ET during DST; 21:30 UTC = 16:30 ET during standard time.
-    # Runtime ET guard below skips the schedule that fires before the close.
-    - cron: "30 20 * * 1-5"
-    - cron: "30 21 * * 1-5"
   workflow_run:
     workflows: ["美股盘中扫描"]
     types: [completed]

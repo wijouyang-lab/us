@@ -6,6 +6,7 @@ name: Alpaca Paper Execution (X15_APEX)
 #   - 永不修改 mom_stop12_5_*.csv；代码硬锁 https://paper-api.alpaca.markets 且强校验 PK 纸账户密钥
 
 on:
+  # 由外部定时触发器按 America/New_York 时区单源调度（09:40 ET execute / 16:15 ET sync_only）；GitHub 不再原生 schedule。
   workflow_dispatch:
     inputs:
       mode:
@@ -16,13 +17,6 @@ on:
         options:
           - execute
           - sync_only
-  schedule:
-    # 09:40 ET: 13:40 UTC (EDT) / 14:40 UTC (EST)
-    - cron: "40 13 * * 1-5"
-    - cron: "40 14 * * 1-5"
-    # 16:15 ET: 20:15 UTC (EDT) / 21:15 UTC (EST)
-    - cron: "15 20 * * 1-5"
-    - cron: "15 21 * * 1-5"
 
 permissions:
   contents: write

@@ -9,9 +9,7 @@ name: 市场情绪 AI 解读
 #   · 只提交这一个 JSON 文件，绝不 git add -A。
 
 on:
-  schedule:
-    # 22:40 UTC ≈ 美东 18:40（夏令时），在 dashboard-data 收盘后刷新之后
-    - cron: "40 22 * * 1-5"
+  # 已移除 GitHub 原生 schedule，改为按需外部/手动 workflow_dispatch（无 CLAWSOCKET 密钥时优雅跳过）。
   workflow_dispatch:
 
 permissions:
