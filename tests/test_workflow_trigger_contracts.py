@@ -28,7 +28,7 @@ def test_scan_has_single_github_schedule_after_external_scheduler_removed():
 
     assert events == {"workflow_dispatch"}
     assert crons == []
-    assert "run: python scan.py" in workflow
+    assert "quant_factor_price.py" in workflow
     assert "mom_stop12_5.py --mode scan" in workflow
     assert re.search(r"(?m)^  group: us-stock-ledger$", workflow)
     assert re.search(r"(?m)^  cancel-in-progress: false$", workflow)

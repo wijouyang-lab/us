@@ -58,6 +58,7 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
 
   <section class="card">
     <div class="card-h"><h2>⚖️ CSV 理论开盘价 vs Alpaca 真实成交滑点账本</h2><span class="muted small" id="slipMeta">Loading…</span></div>
+    <div id="execAuditStrip" style="padding:10px 16px;border-bottom:1px solid #eef1f6;background:#f8fafc;font-size:12px;color:#334155">Loading execution quality & Kill Switch audit…</div>
     <div class="table-wrap" id="slipWrap"><div style="padding:14px" class="muted">Loading…</div></div>
   </section>
 
@@ -175,6 +176,21 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       +'</tbody></table>'
     :'<div style="padding:14px" class="muted">暂无重叠成交标的。</div>';
 }).catch(e=>{document.getElementById('attrMeta').textContent='Failed to load attribution.json: '+e;});
+
+fetch('./dashboard/data/execution_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(ea=>{
+  const el=document.getElementById('execAuditStrip');
+  if(!el||!ea) return;
+  const eq=ea.execution_quality||{};
+  const ks=ea.kill_switch_audit||{};
+  const fr=eq.limit_fill_rate_pct!==null&&eq.limit_fill_rate_pct!==undefined?`${eq.limit_fill_rate_pct}% (${eq.filled_count||0}/${(eq.filled_count||0)+(eq.unfilled_or_canceled_count||0)})`:'—';
+  const ci=eq.mean_collar_improvement_bps!==null&&eq.mean_collar_improvement_bps!==undefined?`${eq.mean_collar_improvement_bps>=0?'+':''}${eq.mean_collar_improvement_bps} bps`:'—';
+  const ksOk=ks.current_status!=='TRIGGERED';
+  el.innerHTML=`<strong>📋 执行质量与熔断审计（Execution Audit）</strong>：`
+    +`限价单成交率 <strong>${esc(fr)}</strong> · `
+    +`限价保护改善 <strong>${esc(ci)}</strong> · `
+    +`<span class="pill ${ksOk?'ok':'warn'}">${ksOk?'🔒 Kill Switch 正常':'🚨 Kill Switch 触发'}</span> `
+    +`<span class="muted">(历史触发 ${esc(ks.triggers_total||0)} / ${esc(ks.sessions_audited||0)} 次巡检)</span>`;
+}).catch(()=>{});
 
 function renderCapCalc(){
   const inp=document.getElementById('capInput'), out=document.getElementById('capCalcOut');

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-16T15:24:19+00:00",
+  "session_date_ny": "2026-12-15",
+  "execution_quality": {
+    "rebalance_orders_seen": 2,
+    "filled_count": 2,
+    "unfilled_or_canceled_count": 0,
+    "limit_fill_rate_pct": 100.0,
+    "mean_collar_improvement_bps": 27.3,
+    "weighted_arrival_slippage_bps": 7.2,
+    "rolling_mean_slippage_bps": 5.4,
+    "sessions_tracked": 5
+  },
+  "kill_switch_audit": {
+    "current_status": "ARMED_OK",
+    "sessions_audited": 1,
+    "triggers_total": 0,
+    "last_reasons": []
+  },
+  "live_readiness_gates": {},
+  "recent_rebalance_orders": [
+    {
+      "created_at": "2026-12-10T17:42:34.124574Z",
+      "symbol": "SHY",
+      "side": "BUY",
+      "order_type": "LIMIT",
+      "qty": 210,
+      "filled_qty": 210,
+      "limit_price": 81.56,
+      "filled_avg_price": 81.33,
+      "collar_improvement_bps": 28.2,
+      "status": "FILLED"
+    },
+    {
+      "created_at": "2026-12-10T17:42:33.974948Z",
+      "symbol": "UUP",
+      "side": "BUY",
+      "order_type": "LIMIT",
+      "qty": 1052,
+      "filled_qty": 1052,
+      "limit_price": 30.26,
+      "filled_avg_price": 30.18,
+      "collar_improvement_bps": 26.4,
+      "status": "FILLED"
+    }
+  ],
+  "kill_switch_log": [
+    {
+      "session_date": "2026-12-15",
+      "checked_at": "2026-12-15T22:29:28+00:00",
+      "kill_switch_triggered": false,
+      "kill_switch_reasons": [],
+      "macro_shock_active": false,
+      "execution_mode": "limit",
+      "blocked_actions_count": 0
+    }
+  ]
+}

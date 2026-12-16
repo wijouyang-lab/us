@@ -67,4 +67,14 @@
 |---|---|---|---|
 | 阶段 1 | ✅ 已完成 | `e9ad381b` | Kill Switch 4项熔断 + 开盘前5分保护/TWAP2/MOC + 宽止损自动撤旧挂新 + OOS 门控看板 + CLAWSOCKET 隔离 + 美联储净流动性只读曲线；`X16_THERM` 零改动 |
 | 阶段 2 | ✅ 已完成 | `87840703` | `DataProvider` 解耦 + 20 年 FRED/EDGAR PIT 正交验证；`2022–2026` 留出集唯一终考 0/3 通过、全部诚实废弃，报告见 `docs/PHASE2_ORTHOGONAL_FACTORS_REPORT.md` |
-| 阶段 3 | ✅ 已完成 | 见本次提交 | 3–5 日低相关均值回归（`r=0.184 < 0.25`）+ 尾部对冲代理 + 10 组风险平价/核心卫星完成 `2022–2026` 唯一终考，报告见 `docs/PHASE3_MULTISTRATEGY_RISK_PARITY_REPORT.md`；`X16_THERM` 稳居帕累托最优 |
+| 阶段 3 | ✅ 已完成 | `91ef17f2` | 3–5 日低相关均值回归（`r=0.184 < 0.25`）+ 尾部对冲代理 + 10 组风险平价/核心卫星完成 `2022–2026` 唯一终考，报告见 `docs/PHASE3_MULTISTRATEGY_RISK_PARITY_REPORT.md`；`X16_THERM` 稳居帕累托最优 |
+| 阶段 4 | ✅ 已完成 | 见本次提交 | 全仓遗留单测清零 + 执行质量/熔断审计 + `X16_DEF_CTA20` 只读防守参照 + 非价量宏观与 RMT/HRP/Kritzman 吸收率跨资产终考，报告见 `docs/PHASE4_MATH_NONPV_CROSS_ASSET_REPORT.md` |
+
+---
+
+## 阶段 4：运维零遗留闭环 + 非价量与数学物理跨资产研究（RMT / HRP / Kritzman 吸收率）
+
+- [x] **4.1 修绿全仓 5 条历史遗留单测**：修复 `test_x2_dual_engine.py`、`test_workflow_trigger_contracts.py` 与 `refresh_sp500_pit_prices.py`（CRLF 规范化），达成全仓 1,500+ 单测 100% 全绿。
+- [x] **4.2 逐笔执行质量与熔断审计（`scripts/execution_audit.py`）**：接入 `alpaca-paper.yml` 与 `performance.html`，持久审计限价成交率、保护带改善 bps、到达价滑点与 Kill Switch 历史巡检日志。
+- [x] **4.3 策略实验室新增只读防守参照 `X16_DEF_CTA20`**：在 `shadow_race.py` 新增 `80% X16_THERM + 20% 纯宏观 CTA` 实盘只读对照。
+- [x] **4.4 非价量宏观 + 数学物理跨资产盲测（`2006–2021` IS → `2022–2026` 唯一终考）**：测试 Marchenko-Pastur RMT 去噪、层次风险平价 HRP、精确 ERC、纯非价量宏观 Carry（FRED `DFII10`/`T10YIE`/`NFCI` + EDGAR 盈利广度）与 Kritzman 特征值吸收率；完整报告归档于 `docs/PHASE4_MATH_NONPV_CROSS_ASSET_REPORT.md`。

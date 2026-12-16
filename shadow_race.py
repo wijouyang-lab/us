@@ -31,6 +31,7 @@ RACE_STRATEGIES = [
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
     ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)"),
+    ("X16_DEF_CTA20", "X16_DEF_CTA20", "Shadow Defensive Frontier (P3 80% X16_THERM + 20% 纯宏观CTA · 留出集Calmar 1.99)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
     ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
@@ -83,6 +84,38 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
         return tgt, diag
+    if mode == "X16_DEF_CTA20":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        # 20% Pure 0%-Equity Macro CTA Trend sleeve (GLD/SLV/DBC/UUP + non-hike TLT/IEF/TIP, inv-vol weighted, else SHY)
+        is_hike = bool(diag.get("is_rate_hike", False))
+        cands = ["GLD", "SLV", "DBC", "UUP"] + ([] if is_hike else ["TLT", "IEF", "TIP"])
+        iv: Dict[str, float] = {}
+        for tk in cands:
+            if tk in etf_close.columns:
+                s = etf_close[tk].dropna()
+                if len(s) >= 150:
+                    sma150 = float(s.iloc[-150:].mean())
+                    r63 = float(s.iloc[-1] / s.iloc[-64] - 1.0)
+                    v60 = float(s.pct_change().iloc[-60:].std() * math.sqrt(252.0))
+                    if float(s.iloc[-1]) > sma150 and r63 > 0.0 and math.isfinite(v60):
+                        iv[tk] = 1.0 / max(v60, 0.04)
+        cta_w: Dict[str, float] = {}
+        if iv:
+            tot_iv = sum(iv.values())
+            cta_w = {k: (v / tot_iv) * x15.MAX_TOTAL for k, v in iv.items()}
+        else:
+            cta_w = {x11.SAFE: x15.MAX_TOTAL}
+        merged: Dict[str, float] = {}
+        for k, w in base_tgt.items():
+            merged[k] = merged.get(k, 0.0) + 0.80 * w
+        for k, w in cta_w.items():
+            merged[k] = merged.get(k, 0.0) + 0.20 * w
+        diag = dict(diag)
+        diag["mode"] = "X16_DEF_CTA20"
+        return merged, diag
     if mode in x15.X15_MODES or mode in x15.SHADOW_ONLY_MODES:
         return x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
