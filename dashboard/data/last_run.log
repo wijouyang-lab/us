@@ -5,14 +5,17 @@ dashboard_export.py —— Dashboard 真实数据导出（只读）
 pending CSV（本次 Scan 新推荐）：us_stocks_pending_20261210.csv
 当前有效股票池：2 个事件（trade_history 有效持仓 + pending 新推荐，非「当天新推荐」）
 行情提供者优先级    ： yfinance -> yahoo_http -> stooq
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
 $AES: possibly delisted; no price data found  (period=1d)
 $2YY=F: possibly delisted; no price data found  (period=1d)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: XAUUSD=X"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
 $XAUUSD=X: No data found, symbol may be delisted
 
 1 Failed download:
 ['XAUUSD=X']: No data found, symbol may be delisted
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: XAUUSD=X"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
 $XAUUSD=X: No data found, symbol may be delisted
 $XAUUSD=X: No data found, symbol may be delisted
 $XAGUSD=X: No data found, symbol may be delisted
@@ -24,7 +27,6 @@ $XAGUSD=X: No data found, symbol may be delisted
 全球市场：15/15 可用，实时 15 只（CNBC 现货收益率 0 只；盘外静态收盘 0 只；绝不使用旧 JSON 宏观缓存）
 $EDGM: possibly delisted; no price data found  (period=1d)
 $HIRU: possibly delisted; no price data found  (period=1d)
-$RGBP: possibly delisted; no price data found  (period=1d)
 已读取 workflow runtimes：runtimes.json
 --------------------------------------------------------------
 pending CSV          : us_stocks_pending_20261210.csv   股票名单来源：active_events
