@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:07:59Z",
+  "generated_at": "2026-12-16T15:21:31Z",
   "stocks": [
     {
       "ticker": "AES",
@@ -78,7 +78,7 @@
         "bars_used": 1,
         "last_bar_date": "2026-12-04",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-16T15:07:45Z",
+        "computed_at": "2026-12-16T15:21:17Z",
         "status": "insufficient"
       },
       "ohlcv_status": "insufficient(1 bars)",
@@ -95,14 +95,14 @@
       "recommendation_tag": "Core_Dragon",
       "ai_snapshot_id": "VST|2026-12-10|Core_Dragon",
       "ai_snapshot_date": "2026-12-10",
-      "price": 131.1,
+      "price": 130.605,
       "price_source": "realtime",
-      "current_price": 131.1,
-      "current_price_updated_at": "2026-12-16T15:07:00Z",
+      "current_price": 130.605,
+      "current_price_updated_at": "2026-12-16T15:21:00Z",
       "pending_price": 135.26,
       "pending_price_source": "Premarket_Price",
       "prev_close": 137.04,
-      "change_1d": 1.2981,
+      "change_1d": 0.9156,
       "change_1d_source": "computed(current vs last completed close)",
       "pending_change_1d": -1.3,
       "pending_change_1d_source": "Premarket_Change_Pct",
@@ -161,7 +161,7 @@
         "bars_used": 180,
         "last_bar_date": "2026-12-15",
         "bars_source": "yfinance",
-        "computed_at": "2026-12-16T15:07:46Z",
+        "computed_at": "2026-12-16T15:21:17Z",
         "status": "ok"
       },
       "ohlcv_status": "ok",
@@ -181,16 +181,16 @@
         "name": "Dow Jones",
         "group": "index",
         "unit": "index point",
-        "price": 47619.4883,
-        "change_1d": -0.1971,
-        "change_5d": -6.1478,
-        "change_20d": -7.7288,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 47738.0195,
+        "change_1d": 0.0514,
+        "change_5d": -5.9142,
+        "change_20d": -7.4991,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433620,
+        "quote_ts": 1797434460,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -199,16 +199,16 @@
         "name": "S&P 500",
         "group": "index",
         "unit": "index point",
-        "price": 6914.6899,
-        "change_1d": 0.308,
-        "change_5d": -4.718,
-        "change_20d": -6.7673,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 6932.3901,
+        "change_1d": 0.5647,
+        "change_5d": -4.4741,
+        "change_20d": -6.5286,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433620,
+        "quote_ts": 1797434460,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -217,16 +217,16 @@
         "name": "Nasdaq",
         "group": "index",
         "unit": "index point",
-        "price": 23281.3281,
-        "change_1d": 0.7569,
-        "change_5d": -3.0999,
-        "change_20d": -5.012,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 23329.9668,
+        "change_1d": 0.9674,
+        "change_5d": -2.8974,
+        "change_20d": -4.8136,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433620,
+        "quote_ts": 1797434460,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -235,16 +235,16 @@
         "name": "VIX",
         "group": "volatility",
         "unit": "index point",
-        "price": 25.17,
-        "change_1d": -0.9055,
-        "change_5d": 15.3,
-        "change_20d": -1.139,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 24.76,
+        "change_1d": -2.5197,
+        "change_5d": 13.4219,
+        "change_20d": -2.7494,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797432720,
+        "quote_ts": 1797433560,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -253,16 +253,16 @@
         "name": "US10Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 4.851,
-        "change_1d": 0.248,
-        "change_5d": -3.0576,
-        "change_20d": -5.2724,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 4.861,
+        "change_1d": 0.4546,
+        "change_5d": -2.8577,
+        "change_20d": -5.0771,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797432720,
+        "quote_ts": 1797433560,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -275,7 +275,7 @@
         "change_1d": 0.0,
         "change_5d": null,
         "change_20d": null,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
@@ -289,16 +289,16 @@
         "name": "US5Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 4.667,
-        "change_1d": -0.1284,
-        "change_5d": -3.7335,
-        "change_20d": -5.4306,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 4.676,
+        "change_1d": 0.0642,
+        "change_5d": -3.5479,
+        "change_20d": -5.2482,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797432720,
+        "quote_ts": 1797433560,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -307,16 +307,16 @@
         "name": "US30Y",
         "group": "rate",
         "unit": "percent yield",
-        "price": 5.268,
-        "change_1d": 0.4768,
-        "change_5d": -1.8446,
-        "change_20d": -3.64,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 5.279,
+        "change_1d": 0.6866,
+        "change_5d": -1.6397,
+        "change_20d": -3.4388,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797432720,
+        "quote_ts": 1797433560,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -325,16 +325,16 @@
         "name": "DXY",
         "group": "fx",
         "unit": "index point",
-        "price": 106.273,
-        "change_1d": 0.5231,
-        "change_5d": 1.4636,
-        "change_20d": 2.6296,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 106.356,
+        "change_1d": 0.6016,
+        "change_5d": 1.5429,
+        "change_20d": 2.7098,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -343,16 +343,16 @@
         "name": "Gold",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 3664.5,
-        "change_1d": -1.9689,
-        "change_5d": -3.4921,
-        "change_20d": -4.8923,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 3650.8999,
+        "change_1d": -2.3327,
+        "change_5d": -3.8503,
+        "change_20d": -5.2453,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -361,16 +361,16 @@
         "name": "Silver",
         "group": "commodity",
         "unit": "usd/oz",
-        "price": 42.105,
-        "change_1d": -1.94,
-        "change_5d": -6.275,
-        "change_20d": -10.0032,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 42.04,
+        "change_1d": -2.0914,
+        "change_5d": -6.4197,
+        "change_20d": -10.1421,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -379,16 +379,16 @@
         "name": "Copper",
         "group": "commodity",
         "unit": "usd/lb",
-        "price": 5.32,
-        "change_1d": 1.4589,
-        "change_5d": -3.3167,
-        "change_20d": -11.2964,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 5.321,
+        "change_1d": 1.478,
+        "change_5d": -3.2985,
+        "change_20d": -11.2797,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -397,16 +397,16 @@
         "name": "WTI",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 77.71,
-        "change_1d": 2.1425,
-        "change_5d": -5.5657,
-        "change_20d": -9.3444,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 77.76,
+        "change_1d": 2.2082,
+        "change_5d": -5.5049,
+        "change_20d": -9.286,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -415,16 +415,16 @@
         "name": "Brent",
         "group": "energy",
         "unit": "usd/bbl",
-        "price": 83.72,
-        "change_1d": 0.6613,
-        "change_5d": -7.7466,
-        "change_20d": -9.4331,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 83.79,
+        "change_1d": 0.7455,
+        "change_5d": -7.6694,
+        "change_20d": -9.3574,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       },
       {
@@ -433,16 +433,16 @@
         "name": "Natural Gas",
         "group": "energy",
         "unit": "usd/mmbtu",
-        "price": 3.92,
-        "change_1d": 1.7653,
-        "change_5d": 8.6776,
-        "change_20d": 25.5605,
-        "updated_at": "2026-12-16T15:07:46Z",
+        "price": 3.915,
+        "change_1d": 1.6355,
+        "change_5d": 8.5389,
+        "change_20d": 25.4004,
+        "updated_at": "2026-12-16T15:21:17Z",
         "available": true,
         "source": "yfinance",
         "price_kind": "live",
         "error": null,
-        "quote_ts": 1797433020,
+        "quote_ts": 1797433860,
         "last_bar_date": "2026-12-15"
       }
     ],
@@ -455,12 +455,12 @@
       "yfinance"
     ],
     "refresh_policy": "indices_frozen_outside_session; rates_cnbc_24h; commodities_forex_24h（禁止复用旧 JSON 宏观缓存）",
-    "updated_at": "2026-12-16T15:07:57Z"
+    "updated_at": "2026-12-16T15:21:29Z"
   },
   "options": [],
   "review": {
     "window_days": 30,
-    "as_of_us": "2026-12-16 10:07:59",
+    "as_of_us": "2026-12-16 10:21:31",
     "window_start": "2026-11-16",
     "core_closed_count": 0,
     "core_open_count": 0,
@@ -2662,8 +2662,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 248.21,
-        "cur_price": 236.86500549316406,
-        "pnl_pct": -4.57,
+        "cur_price": 236.15499877929688,
+        "pnl_pct": -4.86,
         "days_held": 85,
         "stop_loss": null,
         "score": "64.2",
@@ -3076,8 +3076,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 172.46,
-        "cur_price": 175.19500732421875,
-        "pnl_pct": 1.59,
+        "cur_price": 174.66000366210938,
+        "pnl_pct": 1.28,
         "days_held": 89,
         "stop_loss": null,
         "score": "74.0",
@@ -3145,8 +3145,8 @@
         "tag": "Observation",
         "status": "观察推荐",
         "rec_price": 412.0,
-        "cur_price": 327.0199890136719,
-        "pnl_pct": -20.63,
+        "cur_price": 327.260009765625,
+        "pnl_pct": -20.57,
         "days_held": 89,
         "stop_loss": null,
         "score": "74.7",
@@ -7078,8 +7078,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 418.88,
-        "cur_price": 169.38499450683594,
-        "pnl_pct": -59.56,
+        "cur_price": 168.6699981689453,
+        "pnl_pct": -59.73,
         "days_held": 96,
         "stop_loss": null,
         "score": "N/A",
@@ -7630,8 +7630,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 47.57,
-        "cur_price": 46.81010055541992,
-        "pnl_pct": -1.6,
+        "cur_price": 46.834999084472656,
+        "pnl_pct": -1.55,
         "days_held": 99,
         "stop_loss": null,
         "score": "0",
@@ -7929,8 +7929,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 54.54,
-        "cur_price": 44.0099983215332,
-        "pnl_pct": -19.31,
+        "cur_price": 44.29499816894531,
+        "pnl_pct": -18.78,
         "days_held": 104,
         "stop_loss": null,
         "score": "0",
@@ -7998,8 +7998,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 21.98,
-        "cur_price": 17.190099716186523,
-        "pnl_pct": -21.79,
+        "cur_price": 17.260000228881836,
+        "pnl_pct": -21.47,
         "days_held": 104,
         "stop_loss": null,
         "score": "0",
@@ -8297,8 +8297,8 @@
         "tag": "Observation",
         "status": "Observation_Closed",
         "rec_price": 51.97,
-        "cur_price": 52.584999084472656,
-        "pnl_pct": 1.18,
+        "cur_price": 52.845001220703125,
+        "pnl_pct": 1.68,
         "days_held": 106,
         "stop_loss": null,
         "score": "0",
@@ -9470,7 +9470,7 @@
         "tag": "Trap_Warning",
         "status": "Active",
         "rec_price": 0.0,
-        "cur_price": 0.0004,
+        "cur_price": 0.0003000000142492354,
         "pnl_pct": null,
         "days_held": 196,
         "stop_loss": null,
@@ -11531,8 +11531,8 @@
     ],
     "network_status": "ok",
     "kline_bars_target": 180,
-    "market_updated_at": "2026-12-16T15:07:57Z",
-    "technical_updated_at": "2026-12-16T15:07:59Z",
+    "market_updated_at": "2026-12-16T15:21:29Z",
+    "technical_updated_at": "2026-12-16T15:21:31Z",
     "counts": {
       "core": 2,
       "observation": 0,
@@ -11631,18 +11631,18 @@
   },
   "market_indicators": {
     "schema_version": "market_indicators.v1",
-    "generated_at": "2026-12-16T15:07:44Z",
+    "generated_at": "2026-12-16T15:21:16Z",
     "fear_greed": {
-      "score": 21.69,
+      "score": 21.37,
       "rating": "extreme fear",
-      "timestamp": "2026-12-16T15:06:34+00:00",
+      "timestamp": "2026-12-16T15:15:41+00:00",
       "subindicators": {
         "market_momentum_sp500": {
           "score": 1.6,
           "rating": "extreme fear"
         },
         "stock_price_strength": {
-          "score": 35.2,
+          "score": 34.6,
           "rating": "fear"
         },
         "stock_price_breadth": {
@@ -11650,7 +11650,7 @@
           "rating": "fear"
         },
         "put_call_options": {
-          "score": 11.8,
+          "score": 9.2,
           "rating": "extreme fear"
         },
         "market_volatility_vix": {
@@ -11658,18 +11658,18 @@
           "rating": "neutral"
         },
         "junk_bond_demand": {
-          "score": 4.4,
+          "score": 5,
           "rating": "extreme fear"
         },
         "safe_haven_demand": {
-          "score": 11.8,
+          "score": 12,
           "rating": "extreme fear"
         }
       },
       "history_30d": [
         {
           "date": "2026-12-16",
-          "score": 21.69,
+          "score": 21.37,
           "rating": "extreme fear"
         },
         {
@@ -11843,7 +11843,7 @@
   },
   "macro_forecast": {
     "schema": 1,
-    "generated_at": "2026-12-16T15:07:39Z",
+    "generated_at": "2026-12-16T15:21:09Z",
     "as_of": null,
     "source": "TradingEconomics 指标页（自动解析）",
     "count": 6,
@@ -11924,7 +11924,7 @@
   },
   "macro_indicators": {
     "schema": 1,
-    "generated_at": "2026-12-16T15:07:33Z",
+    "generated_at": "2026-12-16T15:21:07Z",
     "count": 11,
     "ok": 11,
     "items": [
@@ -12060,449 +12060,11 @@
         "source_status": "fallback",
         "note": null
       }
-    ],
-    "fed_net_liquidity": {
-      "status": "ok",
-      "asof_date": "2026-12-09",
-      "formula": "Net_Liquidity = WALCL - WTREGEN - RRPONTSYD",
-      "units": "Billions USD (display in Trillions)",
-      "source": "FRED (WALCL, WTREGEN, RRPONTSYD)",
-      "read_only": true,
-      "latest": {
-        "net_liquidity_b": 5875.31,
-        "net_liquidity_t": 5.875,
-        "walcl_b": 6743.11,
-        "tga_b": 867.52,
-        "rrp_b": 0.28,
-        "chg_4w_b": 30.96,
-        "chg_4w_pct": 0.53,
-        "chg_13w_b": 18.46,
-        "chg_13w_pct": 0.32,
-        "direction": "neutral"
-      },
-      "series": [
-        {
-          "date": "2025-12-17",
-          "net_b": 5713.41,
-          "net_t": 5.713,
-          "walcl_b": 6556.86,
-          "tga_b": 833.09,
-          "rrp_b": 10.36
-        },
-        {
-          "date": "2025-12-24",
-          "net_b": 5739.31,
-          "net_t": 5.739,
-          "walcl_b": 6581.23,
-          "tga_b": 837.12,
-          "rrp_b": 4.8
-        },
-        {
-          "date": "2025-12-31",
-          "net_b": 5697.32,
-          "net_t": 5.697,
-          "walcl_b": 6640.62,
-          "tga_b": 837.31,
-          "rrp_b": 105.99
-        },
-        {
-          "date": "2026-01-07",
-          "net_b": 5772.87,
-          "net_t": 5.773,
-          "walcl_b": 6573.6,
-          "tga_b": 796.15,
-          "rrp_b": 4.58
-        },
-        {
-          "date": "2026-01-14",
-          "net_b": 5799.31,
-          "net_t": 5.799,
-          "walcl_b": 6581.7,
-          "tga_b": 779.17,
-          "rrp_b": 3.22
-        },
-        {
-          "date": "2026-01-21",
-          "net_b": 5711.98,
-          "net_t": 5.712,
-          "walcl_b": 6584.58,
-          "tga_b": 869.26,
-          "rrp_b": 3.34
-        },
-        {
-          "date": "2026-01-28",
-          "net_b": 5663.43,
-          "net_t": 5.663,
-          "walcl_b": 6587.57,
-          "tga_b": 923.04,
-          "rrp_b": 1.1
-        },
-        {
-          "date": "2026-02-04",
-          "net_b": 5694.73,
-          "net_t": 5.695,
-          "walcl_b": 6605.91,
-          "tga_b": 908.77,
-          "rrp_b": 2.41
-        },
-        {
-          "date": "2026-02-11",
-          "net_b": 5706.02,
-          "net_t": 5.706,
-          "walcl_b": 6622.38,
-          "tga_b": 915.31,
-          "rrp_b": 1.05
-        },
-        {
-          "date": "2026-02-18",
-          "net_b": 5699.81,
-          "net_t": 5.7,
-          "walcl_b": 6613.4,
-          "tga_b": 912.73,
-          "rrp_b": 0.86
-        },
-        {
-          "date": "2026-02-25",
-          "net_b": 5725.03,
-          "net_t": 5.725,
-          "walcl_b": 6613.8,
-          "tga_b": 887.61,
-          "rrp_b": 1.16
-        },
-        {
-          "date": "2026-03-04",
-          "net_b": 5795.96,
-          "net_t": 5.796,
-          "walcl_b": 6628.89,
-          "tga_b": 832.05,
-          "rrp_b": 0.88
-        },
-        {
-          "date": "2026-03-11",
-          "net_b": 5807.6,
-          "net_t": 5.808,
-          "walcl_b": 6646.34,
-          "tga_b": 838.19,
-          "rrp_b": 0.55
-        },
-        {
-          "date": "2026-03-18",
-          "net_b": 5802.19,
-          "net_t": 5.802,
-          "walcl_b": 6655.94,
-          "tga_b": 853.05,
-          "rrp_b": 0.7
-        },
-        {
-          "date": "2026-03-25",
-          "net_b": 5782.3,
-          "net_t": 5.782,
-          "walcl_b": 6657.16,
-          "tga_b": 874.08,
-          "rrp_b": 0.78
-        },
-        {
-          "date": "2026-04-01",
-          "net_b": 5825.51,
-          "net_t": 5.826,
-          "walcl_b": 6675.34,
-          "tga_b": 847.72,
-          "rrp_b": 2.11
-        },
-        {
-          "date": "2026-04-08",
-          "net_b": 5945.31,
-          "net_t": 5.945,
-          "walcl_b": 6693.87,
-          "tga_b": 748.38,
-          "rrp_b": 0.18
-        },
-        {
-          "date": "2026-04-15",
-          "net_b": 5954.13,
-          "net_t": 5.954,
-          "walcl_b": 6705.7,
-          "tga_b": 751.35,
-          "rrp_b": 0.22
-        },
-        {
-          "date": "2026-04-22",
-          "net_b": 5700.91,
-          "net_t": 5.701,
-          "walcl_b": 6707.42,
-          "tga_b": 1005.97,
-          "rrp_b": 0.54
-        },
-        {
-          "date": "2026-04-29",
-          "net_b": 5717.27,
-          "net_t": 5.717,
-          "walcl_b": 6699.95,
-          "tga_b": 981.93,
-          "rrp_b": 0.75
-        },
-        {
-          "date": "2026-05-06",
-          "net_b": 5830.12,
-          "net_t": 5.83,
-          "walcl_b": 6709.51,
-          "tga_b": 877.76,
-          "rrp_b": 1.63
-        },
-        {
-          "date": "2026-05-13",
-          "net_b": 5886.2,
-          "net_t": 5.886,
-          "walcl_b": 6728.5,
-          "tga_b": 838.58,
-          "rrp_b": 3.72
-        },
-        {
-          "date": "2026-05-20",
-          "net_b": 5907.48,
-          "net_t": 5.907,
-          "walcl_b": 6713.64,
-          "tga_b": 781.29,
-          "rrp_b": 24.87
-        },
-        {
-          "date": "2026-05-27",
-          "net_b": 5872.23,
-          "net_t": 5.872,
-          "walcl_b": 6704.38,
-          "tga_b": 830.3,
-          "rrp_b": 1.85
-        },
-        {
-          "date": "2026-06-03",
-          "net_b": 5833.72,
-          "net_t": 5.834,
-          "walcl_b": 6711.49,
-          "tga_b": 875.71,
-          "rrp_b": 2.06
-        },
-        {
-          "date": "2026-06-10",
-          "net_b": 5896.89,
-          "net_t": 5.897,
-          "walcl_b": 6725.4,
-          "tga_b": 828.12,
-          "rrp_b": 0.39
-        },
-        {
-          "date": "2026-06-17",
-          "net_b": 5848.88,
-          "net_t": 5.849,
-          "walcl_b": 6736.42,
-          "tga_b": 880.71,
-          "rrp_b": 6.83
-        },
-        {
-          "date": "2026-06-24",
-          "net_b": 5812.42,
-          "net_t": 5.812,
-          "walcl_b": 6735.65,
-          "tga_b": 918.7,
-          "rrp_b": 4.53
-        },
-        {
-          "date": "2026-07-01",
-          "net_b": 5843.32,
-          "net_t": 5.843,
-          "walcl_b": 6724.56,
-          "tga_b": 880.24,
-          "rrp_b": 1.0
-        },
-        {
-          "date": "2026-07-08",
-          "net_b": 5958.2,
-          "net_t": 5.958,
-          "walcl_b": 6735.61,
-          "tga_b": 774.06,
-          "rrp_b": 3.35
-        },
-        {
-          "date": "2026-07-15",
-          "net_b": 5986.66,
-          "net_t": 5.987,
-          "walcl_b": 6743.03,
-          "tga_b": 756.22,
-          "rrp_b": 0.15
-        },
-        {
-          "date": "2026-07-22",
-          "net_b": 5917.38,
-          "net_t": 5.917,
-          "walcl_b": 6747.38,
-          "tga_b": 829.62,
-          "rrp_b": 0.38
-        },
-        {
-          "date": "2026-07-29",
-          "net_b": 5824.83,
-          "net_t": 5.825,
-          "walcl_b": 6738.19,
-          "tga_b": 910.78,
-          "rrp_b": 2.58
-        },
-        {
-          "date": "2026-08-05",
-          "net_b": 5839.6,
-          "net_t": 5.84,
-          "walcl_b": 6748.57,
-          "tga_b": 907.32,
-          "rrp_b": 1.65
-        },
-        {
-          "date": "2026-08-12",
-          "net_b": 5795.28,
-          "net_t": 5.795,
-          "walcl_b": 6759.95,
-          "tga_b": 963.95,
-          "rrp_b": 0.72
-        },
-        {
-          "date": "2026-08-19",
-          "net_b": 5791.77,
-          "net_t": 5.792,
-          "walcl_b": 6745.7,
-          "tga_b": 953.61,
-          "rrp_b": 0.32
-        },
-        {
-          "date": "2026-08-26",
-          "net_b": 5779.47,
-          "net_t": 5.779,
-          "walcl_b": 6730.91,
-          "tga_b": 950.74,
-          "rrp_b": 0.7
-        },
-        {
-          "date": "2026-09-02",
-          "net_b": 5768.74,
-          "net_t": 5.769,
-          "walcl_b": 6737.2,
-          "tga_b": 967.93,
-          "rrp_b": 0.53
-        },
-        {
-          "date": "2026-09-09",
-          "net_b": 5856.85,
-          "net_t": 5.857,
-          "walcl_b": 6740.62,
-          "tga_b": 883.34,
-          "rrp_b": 0.43
-        },
-        {
-          "date": "2026-09-16",
-          "net_b": 5864.14,
-          "net_t": 5.864,
-          "walcl_b": 6746.55,
-          "tga_b": 877.03,
-          "rrp_b": 5.38
-        },
-        {
-          "date": "2026-09-23",
-          "net_b": 5770.16,
-          "net_t": 5.77,
-          "walcl_b": 6747.7,
-          "tga_b": 977.08,
-          "rrp_b": 0.46
-        },
-        {
-          "date": "2026-09-30",
-          "net_b": 5782.82,
-          "net_t": 5.783,
-          "walcl_b": 6743.03,
-          "tga_b": 948.67,
-          "rrp_b": 11.54
-        },
-        {
-          "date": "2026-10-07",
-          "net_b": 5864.97,
-          "net_t": 5.865,
-          "walcl_b": 6747.56,
-          "tga_b": 880.25,
-          "rrp_b": 2.34
-        },
-        {
-          "date": "2026-10-14",
-          "net_b": 5872.07,
-          "net_t": 5.872,
-          "walcl_b": 6755.64,
-          "tga_b": 883.37,
-          "rrp_b": 0.2
-        },
-        {
-          "date": "2026-10-21",
-          "net_b": 5801.36,
-          "net_t": 5.801,
-          "walcl_b": 6753.6,
-          "tga_b": 952.0,
-          "rrp_b": 0.24
-        },
-        {
-          "date": "2026-10-28",
-          "net_b": 5745.73,
-          "net_t": 5.746,
-          "walcl_b": 6745.64,
-          "tga_b": 999.73,
-          "rrp_b": 0.18
-        },
-        {
-          "date": "2026-11-04",
-          "net_b": 5790.75,
-          "net_t": 5.791,
-          "walcl_b": 6748.15,
-          "tga_b": 957.17,
-          "rrp_b": 0.23
-        },
-        {
-          "date": "2026-11-11",
-          "net_b": 5844.35,
-          "net_t": 5.844,
-          "walcl_b": 6758.87,
-          "tga_b": 914.37,
-          "rrp_b": 0.15
-        },
-        {
-          "date": "2026-11-18",
-          "net_b": 5824.51,
-          "net_t": 5.825,
-          "walcl_b": 6741.45,
-          "tga_b": 916.61,
-          "rrp_b": 0.33
-        },
-        {
-          "date": "2026-11-25",
-          "net_b": 5829.7,
-          "net_t": 5.83,
-          "walcl_b": 6732.04,
-          "tga_b": 902.04,
-          "rrp_b": 0.3
-        },
-        {
-          "date": "2026-12-02",
-          "net_b": 5774.19,
-          "net_t": 5.774,
-          "walcl_b": 6737.77,
-          "tga_b": 962.7,
-          "rrp_b": 0.88
-        },
-        {
-          "date": "2026-12-09",
-          "net_b": 5875.31,
-          "net_t": 5.875,
-          "walcl_b": 6743.11,
-          "tga_b": 867.52,
-          "rrp_b": 0.28
-        }
-      ]
-    }
+    ]
   },
   "decision_inputs": {
-    "generated_at": "2026-12-16T15:07:43Z",
-    "asof": "2026-12-16T15:07:33Z",
+    "generated_at": "2026-12-16T15:21:15Z",
+    "asof": "2026-12-16T15:21:07Z",
     "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
     "count": 14,
     "features": [
@@ -12564,7 +12126,7 @@
         "key": "fg_score",
         "label": "恐惧贪婪",
         "group": "情绪",
-        "value": 23.71,
+        "value": 21.69,
         "unit": "",
         "status": "ok",
         "source": "market_indicators"
@@ -12730,7 +12292,7 @@
     "error": null
   },
   "serenity_verified": {
-    "generated_at": "2026-12-16T15:07:43Z",
+    "generated_at": "2026-12-16T15:21:15Z",
     "source": "SEC EDGAR + yfinance + news_data",
     "count": 10,
     "items": [
