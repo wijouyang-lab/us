@@ -1,29 +1,69 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T22:29:28+00:00",
-  "session_date_ny": "2026-12-15",
+  "generated_at": "2026-12-16T22:26:30+00:00",
+  "session_date_ny": "2026-12-16",
   "broker": "alpaca_paper",
   "is_paper": true,
   "market_open": false,
   "target_source": "open_positions_sync (2 open)",
+  "kill_switch": {
+    "triggered": false,
+    "reasons": [],
+    "checks": {
+      "core_data_freshness": {
+        "ok": true,
+        "missing": [],
+        "stale": [],
+        "max_stale_days": 5
+      },
+      "dirty_data_jump": {
+        "ok": true,
+        "threshold_pct": 45.0,
+        "alerts": []
+      },
+      "same_day_duplicate": {
+        "ok": true,
+        "alerts": []
+      },
+      "equity_drift": {
+        "ok": true,
+        "csv_equity": 50360.12,
+        "broker_equity": 50367.19,
+        "drift_pct": 0.014,
+        "limit_pct": 1.5
+      }
+    }
+  },
+  "execution_policy": {
+    "mode": "limit",
+    "open_avoid_minutes": 5,
+    "recommended_window_et": "09:35-09:45 ET",
+    "buy_collar_pct": 0.3,
+    "sell_collar_pct": -0.5,
+    "twap_threshold_usd": 15000.0,
+    "intraday_stop_enabled": true,
+    "intraday_stop_pct": -15.0
+  },
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 50119.85,
+    "equity": 50367.19,
     "cash": 1171.33,
-    "buying_power": 51291.18,
+    "buying_power": 51538.52,
     "initial_capital": 50000.0,
-    "return_pct": 0.24,
+    "return_pct": 0.73,
     "positions_count": 2
   },
   "guardrails": {
     "macro_shock_active": false,
-    "spy_change_pct": -1.14,
-    "vix_level": 25.4,
+    "spy_change_pct": 1.11,
+    "vix_level": 23.77,
     "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
     "intraday_hard_stop_pct": -15.0,
+    "open_avoid_minutes": 5,
+    "execution_mode": "limit",
     "integer_shares_only": true,
     "zero_leverage_cap_pct": 98.0
   },
@@ -32,22 +72,22 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 30.26,
-      "market_value": 31833.52,
-      "weight_pct": 63.51,
-      "unrealized_pl": 84.16,
-      "unrealized_plpc": 0.27,
+      "current_price": 30.5,
+      "market_value": 32086.0,
+      "weight_pct": 63.7,
+      "unrealized_pl": 336.64,
+      "unrealized_plpc": 1.06,
       "is_etf": true
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 81.5,
-      "market_value": 17115.0,
-      "weight_pct": 34.15,
-      "unrealized_pl": 35.7,
-      "unrealized_plpc": 0.21,
+      "current_price": 81.4755,
+      "market_value": 17109.85,
+      "weight_pct": 33.97,
+      "unrealized_pl": 30.55,
+      "unrealized_plpc": 0.18,
       "is_etf": true
     }
   ],
