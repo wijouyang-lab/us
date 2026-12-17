@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T22:26:32+00:00",
+  "updated_at": "2026-12-17T22:27:48+00:00",
   "broker": "alpaca_paper",
   "points": [
     {
@@ -79,6 +79,19 @@
       "csv_positions_count": 2,
       "equity_diff": 7.07,
       "equity_diff_pct": 0.014,
+      "avg_slippage_bps": 7.2
+    },
+    {
+      "date": "2026-12-17",
+      "broker": "alpaca_paper",
+      "broker_equity": 50191.43,
+      "broker_cash": 1171.33,
+      "broker_return_pct": 0.38,
+      "broker_positions_count": 2,
+      "csv_equity": 50161.49,
+      "csv_positions_count": 2,
+      "equity_diff": 29.94,
+      "equity_diff_pct": 0.06,
       "avg_slippage_bps": 7.2
     }
   ]

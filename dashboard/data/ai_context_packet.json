@@ -1,12 +1,12 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:57:33Z",
-  "asof_date": "2026-12-16",
+  "generated_at": "2026-12-17T22:27:54Z",
+  "asof_date": "2026-12-17",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
   "portfolio": {
     "csv_equity": null,
-    "broker_equity": 50367.19,
+    "broker_equity": 50191.43,
     "broker_cash": 1171.33,
     "reconcile_health": "HEALTHY_ALIGNED",
     "kill_switch_triggered": false,
@@ -16,18 +16,18 @@
       {
         "symbol": "UUP",
         "qty": 1052,
-        "weight_pct": 63.7,
-        "unrealized_plpc": 1.06,
-        "stop_policy": null,
+        "weight_pct": 63.61,
+        "unrealized_plpc": 0.56,
+        "stop_policy": "ETF_BLACKSWAN_-10%",
         "open_stop_price": null,
         "stop_cushion_pct": null
       },
       {
         "symbol": "SHY",
         "qty": 210,
-        "weight_pct": 33.97,
-        "unrealized_plpc": 0.18,
-        "stop_policy": null,
+        "weight_pct": 34.05,
+        "unrealized_plpc": 0.07,
+        "stop_policy": "CASH_EXEMPT",
         "open_stop_price": null,
         "stop_cushion_pct": null
       }
@@ -36,23 +36,23 @@
   "macro_and_crisis": {
     "regime": "BEAR_DEFENSIVE",
     "thermometer": {
-      "score_100": 70.5,
+      "score_100": 57.4,
       "gear": "BEAR_DEFENSIVE",
-      "risk_5f": 0.705,
-      "breadth50": 0.276,
-      "nh_nl_ema10": -0.0652,
-      "cred_r63": -0.0202,
-      "vix_rel60": 1.1842,
-      "def_rot63": 0.1106,
-      "dbc_gld63": 0.0291,
-      "implied_corr_10d": 0.3947,
+      "risk_5f": 0.574,
+      "breadth50": 0.34,
+      "nh_nl_ema10": -0.0523,
+      "cred_r63": -0.0159,
+      "vix_rel60": 1.011,
+      "def_rot63": 0.099,
+      "dbc_gld63": 0.0484,
+      "implied_corr_10d": 0.3965,
       "corr_gate_active": false
     },
     "crisis_overall_level": "warn",
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.935,
+    "vix_vix3m_ratio": 0.926,
     "kritzman_ar_pct": 78.02,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -67,10 +67,40 @@
     "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 7,
-    "news_bearish_count": 8,
-    "news_net_tilt": -0.067,
+    "news_bullish_count": 11,
+    "news_bearish_count": 4,
+    "news_net_tilt": 0.467,
     "top_directional_news": [
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Top News",
+        "headline": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+        "headline_cn": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Seeking Alpha",
+        "headline": "2027 Outlook: Tech Rebound To Power S&P 500 Past 8,500 (SP500)",
+        "headline_cn": "2027 年展望：科技反弹推动标准普尔 500 指数突破 8,500 点 (SP500)"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Top News",
+        "headline": "GOP military oversight chairman sold entire SpaceX stake as scrutiny of Musk mounts",
+        "headline_cn": "随着对马斯克的审查加剧，共和党军事监督主席出售了 SpaceX 的全部股份"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
+        "headline_cn": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "CEO Economy",
+        "headline": "Chip stocks power Wall Street's sharpest rally in months as S&P 500 jumps 3.11%",
+        "headline_cn": "芯片股带动华尔街数月来最大涨幅，标准普尔 500 指数上涨 3.11%"
+      },
       {
         "sentiment": "bearish",
         "source": "CNBC Top News",
@@ -79,45 +109,15 @@
       },
       {
         "sentiment": "bullish",
-        "source": "CNBC Top News",
-        "headline": "S&P 500 surges 2%, Nasdaq jumps nearly 3% as tech stock comeback gains steam: Live updates",
-        "headline_cn": "随着科技股卷土重来，标准普尔 500 指数飙升 2%，纳斯达克指数上涨近 3%：实时更新"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Top News",
-        "headline": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
-        "headline_cn": "奥兹博士错过了道德截止日期，在联邦资助公告当天出售了医院债券"
+        "source": "Yahoo! Finance Canada",
+        "headline": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
+        "headline_cn": "人工智能股持续上涨，标普500指数大涨3.2%，道指涨逾千点"
       },
       {
         "sentiment": "bullish",
         "source": "Reuters",
-        "headline": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
-        "headline_cn": "标准普尔 500 指数、纳斯达克指数上涨 2%，芯片延续涨势；卢特尼克证词成为焦点"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Top News",
-        "headline": "JPMorgan says banks are trading like there’s a recession coming",
-        "headline_cn": "摩根大通表示，银行的交易方式就像经济衰退即将来临一样"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Economy",
-        "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
-        "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "Bloomberg",
-        "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
-        "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Finance",
-        "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-        "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
+        "headline": "Stocks surge, Nasdaq jumps nearly 4% as tech rally heats up",
+        "headline_cn": "科技股涨势升温，股市飙升，纳斯达克指数上涨近 4%"
       }
     ],
     "high_impact_policy": [
@@ -147,6 +147,14 @@
         "title": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
       },
       {
+        "date": "2026-12-15",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
+      },
+      {
         "date": "2026-12-14",
         "source": "白宫 / 财政 / 关税政策",
         "tags": [
@@ -161,14 +169,6 @@
           "关税贸易"
         ],
         "title": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
-      },
-      {
-        "date": "2026-12-11",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
       }
     ]
   },
@@ -647,12 +647,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.71,
-      "broker_paper": 17.52,
+      "mom_stop12_5": 0.05,
+      "broker_paper": 0.0,
       "macro_risk_radar": 0.1,
-      "news_data": 0.09,
-      "policy_radar": 0.1,
-      "sp500_leaders": 0.1
+      "news_data": 0.36,
+      "policy_radar": 0.11,
+      "sp500_leaders": 0.11
     },
     "stale_feeds": []
   },

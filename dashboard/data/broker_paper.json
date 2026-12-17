@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T22:26:30+00:00",
-  "session_date_ny": "2026-12-16",
+  "generated_at": "2026-12-17T22:27:46+00:00",
+  "session_date_ny": "2026-12-17",
   "broker": "alpaca_paper",
   "is_paper": true,
   "market_open": false,
@@ -27,9 +27,9 @@
       },
       "equity_drift": {
         "ok": true,
-        "csv_equity": 50360.12,
-        "broker_equity": 50367.19,
-        "drift_pct": 0.014,
+        "csv_equity": 50161.49,
+        "broker_equity": 50191.43,
+        "drift_pct": 0.06,
         "limit_pct": 1.5
       }
     }
@@ -42,26 +42,40 @@
     "sell_collar_pct": -0.5,
     "twap_threshold_usd": 15000.0,
     "intraday_stop_enabled": true,
-    "intraday_stop_pct": -15.0
+    "intraday_stop_pct": -15.0,
+    "etf_catastrophic_stop_pct": -10.0,
+    "cash_proxy_exempt_etfs": [
+      "BIL",
+      "SGOV",
+      "SHV",
+      "SHY"
+    ]
   },
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 50367.19,
+    "equity": 50191.43,
     "cash": 1171.33,
-    "buying_power": 51538.52,
+    "buying_power": 51362.76,
     "initial_capital": 50000.0,
-    "return_pct": 0.73,
+    "return_pct": 0.38,
     "positions_count": 2
   },
   "guardrails": {
     "macro_shock_active": false,
-    "spy_change_pct": 1.11,
-    "vix_level": 23.77,
+    "spy_change_pct": 3.3,
+    "vix_level": 20.38,
     "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
     "intraday_hard_stop_pct": -15.0,
+    "etf_catastrophic_stop_pct": -10.0,
+    "cash_proxy_exempt_etfs": [
+      "BIL",
+      "SGOV",
+      "SHV",
+      "SHY"
+    ],
     "open_avoid_minutes": 5,
     "execution_mode": "limit",
     "integer_shares_only": true,
@@ -72,23 +86,33 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 30.5,
-      "market_value": 32086.0,
-      "weight_pct": 63.7,
-      "unrealized_pl": 336.64,
-      "unrealized_plpc": 1.06,
-      "is_etf": true
+      "current_price": 30.35,
+      "market_value": 31928.2,
+      "weight_pct": 63.61,
+      "unrealized_pl": 178.84,
+      "unrealized_plpc": 0.56,
+      "is_etf": true,
+      "is_cash_proxy": false,
+      "stop_policy": "ETF_BLACKSWAN_-10%",
+      "open_stop_price": null,
+      "open_stop_qty": 0,
+      "stop_cushion_pct": null
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 81.4755,
-      "market_value": 17109.85,
-      "weight_pct": 33.97,
-      "unrealized_pl": 30.55,
-      "unrealized_plpc": 0.18,
-      "is_etf": true
+      "current_price": 81.39,
+      "market_value": 17091.9,
+      "weight_pct": 34.05,
+      "unrealized_pl": 12.6,
+      "unrealized_plpc": 0.07,
+      "is_etf": true,
+      "is_cash_proxy": true,
+      "stop_policy": "CASH_EXEMPT",
+      "open_stop_price": null,
+      "open_stop_qty": 0,
+      "stop_cushion_pct": null
     }
   ],
   "recent_orders": [
