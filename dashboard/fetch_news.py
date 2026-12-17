@@ -434,7 +434,10 @@ def classify_macro_news_sentiment(text: str) -> str:
         "additional hikes", "hawkish", "higher for longer", "tightening", "inflation is too high",
         "sticky inflation", "recession", "sanctions", "tariff", "tariffs", "trade war",
         "crash", "plunge", "selloff", "sell-off", "default", "shutdown", "hurting the us economy",
+        "budget deficit", "deficit surged", "month low", "year low", "disappointing", "disappoints",
+        "fell short", "hasn't done", "isn't riding to", "defy trump on rates", "costing the u.s.",
         "加息", "转鹰", "鹰派", "点阵图转鹰", "缩表", "紧缩", "收紧", "通胀过高", "制裁", "关税", "衰退", "暴跌", "崩盘",
+        "赤字", "低点", "大幅下滑", "大幅低于预期", "持续疲软", "令人失望", "造成", "损失", "没有给",
     )
     bull_strong = (
         "rate cut", "rate cuts", "cuts rates", "cut interest rates", "dovish", "easing",
@@ -446,8 +449,8 @@ def classify_macro_news_sentiment(text: str) -> str:
     bear_weak = (
         "slump", "sink", "sinks", "fall", "falls", "drop", "drops", "miss", "misses",
         "downgrade", "layoff", "layoffs", "warning", "warns", "cuts forecast", "cuts guidance",
-        "cuts spending", "job cuts", "loss", "losses", "weak", "inflation", "risk",
-        "下跌", "大跌", "重挫", "低于预期", "下调", "裁员", "警告", "亏损", "通胀", "承压",
+        "cuts spending", "job cuts", "loss", "losses", "weak", "inflation", "risk", "deficit", "debt",
+        "下跌", "大跌", "重挫", "低于预期", "下调", "裁员", "警告", "亏损", "通胀", "承压", "债务", "疲软", "放缓",
     )
     bull_weak = (
         "beat", "beats", "upgrade", "strong", "growth", "profit", "optimistic", "gain", "gains",
@@ -455,8 +458,10 @@ def classify_macro_news_sentiment(text: str) -> str:
     )
     b_score = 0
     s_score = 0
-    # Guard: "despite ... call for a cut" is NOT a rate cut!
+    # Guard: "despite ... call for a cut" is NOT a rate cut; "deficit surged" is NOT a stock surge
     t_adj = re.sub(r"despite[^.,;]*call for a cut", "", t)
+    t_adj = re.sub(r"deficit\s+surg\w*", "budget deficit", t_adj)
+    t_adj = re.sub(r"inflation\s+jump\w*|inflation\s+surg\w*", "sticky inflation", t_adj)
     for w in bear_strong:
         if w in t_adj:
             s_score += 2
@@ -557,7 +562,7 @@ def fetch_market_news_rss_fallback(
             except Exception:
                 zh_cache = {}
         changed = False
-        for it in out[:14]:
+        for it in out[:max_items]:
             h = _headline_hash(it["headline"])
             if h in zh_cache and zh_cache[h]:
                 it["headline_cn"] = zh_cache[h]
@@ -626,7 +631,8 @@ def run(api_key: str, tickers: list[str], include_market: bool,
                 errors.append(f"{sym}: {err}")
             time.sleep(SLEEP_BETWEEN)
     elif rss_fallback and isinstance(prior_payload.get("ticker_news"), dict):
-        ticker_news = prior_payload["ticker_news"]
+        # Only retain ticker_news for active tickers (avoid dumping stale unrelated legacy stocks)
+        ticker_news = {k: v for k, v in prior_payload["ticker_news"].items() if k in set(tickers)}
 
     error = "; ".join(errors) if errors else None
 
@@ -679,6 +685,66 @@ def run(api_key: str, tickers: list[str], include_market: bool,
     apply_translations(market_news, cache)
     for sym in ticker_news:
         apply_translations(ticker_news[sym], cache)
+
+    # Free $0 bilingual translation + macro-aware sentiment enrichment for ANY untranslated market_news
+    # (covers Finnhub articles when CLAWSOCKET_API_KEY is unset, as well as RSS fallback items)
+    if rss_fallback and market_news:
+        zh_cp = DATA_DIR / "news_zh_cache.json"
+        zh_cache: dict = {}
+        if zh_cp.exists():
+            try:
+                raw_zc = json.loads(zh_cp.read_text(encoding="utf-8"))
+                if isinstance(raw_zc, dict):
+                    zh_cache = raw_zc
+            except Exception:
+                zh_cache = {}
+        zh_changed = False
+        for it in market_news[:25]:
+            hl = str(it.get("headline") or "").strip()
+            if not hl:
+                continue
+            if not it.get("headline_cn"):
+                h = _headline_hash(hl)
+                if h in zh_cache and zh_cache[h]:
+                    it["headline_cn"] = zh_cache[h]
+                else:
+                    zh = _free_translate_headline_zh(hl)
+                    if zh:
+                        it["headline_cn"] = zh
+                        zh_cache[h] = zh
+                        zh_changed = True
+            c_sent = classify_macro_news_sentiment(f"{hl} {it.get('headline_cn') or ''} {it.get('summary') or ''}")
+            if it.get("sentiment") not in _VALID_SENTIMENT or c_sent != "neutral":
+                it["sentiment"] = c_sent
+            if it.get("market_relevant") is None:
+                it["market_relevant"] = True
+        # Also translate & classify any active ticker_news items so ZERO English-only news slips through!
+        for sym, tlist in ticker_news.items():
+            for it in (tlist or [])[:8]:
+                hl = str(it.get("headline") or "").strip()
+                if not hl:
+                    continue
+                if not it.get("headline_cn"):
+                    h = _headline_hash(hl)
+                    if h in zh_cache and zh_cache[h]:
+                        it["headline_cn"] = zh_cache[h]
+                    else:
+                        zh = _free_translate_headline_zh(hl)
+                        if zh:
+                            it["headline_cn"] = zh
+                            zh_cache[h] = zh
+                            zh_changed = True
+                c_sent = classify_macro_news_sentiment(f"{hl} {it.get('headline_cn') or ''} {it.get('summary') or ''}")
+                if it.get("sentiment") not in _VALID_SENTIMENT or c_sent != "neutral":
+                    it["sentiment"] = c_sent
+                if it.get("market_relevant") is None:
+                    it["market_relevant"] = True
+        if zh_changed:
+            if len(zh_cache) > 600:
+                keys = list(zh_cache.keys())[-600:]
+                zh_cache = {k: zh_cache[k] for k in keys}
+            zh_cp.parent.mkdir(parents=True, exist_ok=True)
+            zh_cp.write_text(json.dumps(zh_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     payload = build_output(market_news, ticker_news, error)
 

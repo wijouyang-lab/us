@@ -2497,12 +2497,14 @@
     var t = fmtBJ(x.datetime);
     var src = x.source ? ' · ' + esc(x.source) : '';
     var url = x.url || '';
-    var title = x.headline_cn || x.headline;
+    var trMap = (DATA && DATA.translations) || {};
+    var title = x.headline_cn || trMap[x.headline] || x.headline;
     var head = '<a class="news-h" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
       esc(title) + '</a>';
-    var sent = (x.sentiment === 'bullish' || x.sentiment === 'bearish' || x.sentiment === 'neutral')
+    var rawSent = (x.sentiment === 'bullish' || x.sentiment === 'bearish' || x.sentiment === 'neutral')
       ? (x.sentiment === 'bullish' ? 'bull' : (x.sentiment === 'bearish' ? 'bear' : 'neutral'))
-      : newsSentiment(x);
+      : 'neutral';
+    var sent = rawSent !== 'neutral' ? rawSent : newsSentiment(x);
     var badge = '<span class="sent-badge s-' + sent + '">' + sentLabel(sent) + '</span>';
     /* rationale：1 句中文简评（≤30字）；为空则不渲染该行 */
     var rationale = x.rationale

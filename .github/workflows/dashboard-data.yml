@@ -155,9 +155,10 @@ jobs:
                   nd = json.loads(np.read_text(encoding="utf-8"))
                   has_mkt = bool(nd.get("market_news"))
                   has_err = bool(nd.get("error"))
+                  missing_cn = any(not x.get("headline_cn") for x in (nd.get("market_news") or [])[:10])
                   ts = datetime.fromisoformat(str(nd.get("generated_at", "")).replace("Z", "+00:00"))
                   age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
-                  need_news = (not has_mkt) or has_err or (age_h >= 4.0)
+                  need_news = (not has_mkt) or has_err or missing_cn or (age_h >= 4.0)
               except Exception:
                   need_news = True
           if need_news:

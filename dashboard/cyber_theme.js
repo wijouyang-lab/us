@@ -224,16 +224,18 @@
     color: #7dd3fc !important;
   }
 
-  /* === Root CSS Variable Override for app.css (eliminates ALL var(--card)/var(--soft) white boxes!) === */
+  /* === Root CSS Variable Override for app.css (eliminates ALL var(--card)/var(--soft)/var(--bg-2) white boxes!) === */
   html.dark-theme {
     --bg: #050814;
+    --bg-2: rgba(13, 22, 46, 0.88);
+    --line: rgba(56, 189, 248, 0.22);
     --card: rgba(11, 19, 38, 0.88);
     --soft: rgba(15, 25, 50, 0.82);
     --border: rgba(56, 189, 248, 0.24);
     --border-2: rgba(56, 189, 248, 0.16);
     --text: #f8fafc;
     --text-2: #dbe7ff;
-    --text-3: #b8c7de;
+    --text-3: #cbd5e1;
     --accent: #38bdf8;
     --accent-2: #60a5fa;
     --accent-soft: rgba(56, 189, 248, 0.16);
@@ -246,6 +248,52 @@
     --p5-ink: #f8fafc;
     --p5-muted: #cbd5e1;
   }
+
+  /* === Fix CNN Fear & Greed SVG Ring Black Text + 7 Subindicators + Alpaca Header Gradient === */
+  html.dark-theme svg text[fill="#14171d"],
+  html.dark-theme svg text[fill="#0f172a"],
+  html.dark-theme svg text[fill="#171b24"] {
+    fill: #ffffff !important;
+  }
+  html.dark-theme svg circle[stroke="#eaedf3"] {
+    stroke: rgba(148, 163, 184, 0.26) !important;
+  }
+  html.dark-theme .mi-fg .rl { color: #e2ecff !important; font-weight: 700; }
+  html.dark-theme .mi-sub-item {
+    background: rgba(13, 22, 46, 0.88) !important;
+    border-color: rgba(56, 189, 248, 0.26) !important;
+    color: #dbe7ff !important;
+  }
+  html.dark-theme .mi-sub-item b { color: #ffffff !important; }
+  html.dark-theme .mi-sub-item em {
+    font-style: normal; padding: 1px 6px; border-radius: 999px; font-weight: 700; margin-left: 3px;
+  }
+  html.dark-theme .mi-fear-extreme { background: rgba(244,63,94,.24) !important; color: #fda4af !important; border: 1px solid rgba(251,113,133,.45); }
+  html.dark-theme .mi-fear { background: rgba(245,158,11,.22) !important; color: #fcd34d !important; border: 1px solid rgba(251,191,36,.45); }
+  html.dark-theme .mi-neutral { background: rgba(148,163,184,.22) !important; color: #e2e8f0 !important; border: 1px solid rgba(148,163,184,.4); }
+  html.dark-theme .mi-greed { background: rgba(16,185,129,.22) !important; color: #6ee7b7 !important; border: 1px solid rgba(52,211,153,.45); }
+  html.dark-theme .mi-greed-extreme { background: rgba(16,185,129,.32) !important; color: #34d399 !important; border: 1px solid rgba(52,211,153,.55); }
+  html.dark-theme .mi-bar-track { background: rgba(148, 163, 184, 0.22) !important; }
+  html.dark-theme [style*="linear-gradient(90deg,#f8fafc"],
+  html.dark-theme [style*="linear-gradient(90deg, #f8fafc"] {
+    background: linear-gradient(90deg, rgba(11,22,48,.92), rgba(20,30,62,.88)) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme [style*="linear-gradient(90deg,#fef2f2"] {
+    background: linear-gradient(90deg, rgba(69,10,10,.78), rgba(127,29,29,.65)) !important;
+    border-color: rgba(251, 113, 133, 0.45) !important;
+    color: #fecdd3 !important;
+  }
+  /* Crisp US-convention sentiment badges in dark/cyber mode: Bull = Green, Bear = Red */
+  html.dark-theme .sent-badge.s-bull { color: #34d399 !important; background: rgba(16,185,129,.20) !important; border-color: rgba(52,211,153,.48) !important; }
+  html.dark-theme .sent-badge.s-bear { color: #fb7185 !important; background: rgba(244,63,94,.20) !important; border-color: rgba(251,113,133,.48) !important; }
+  html.dark-theme .sent-badge.s-neutral { color: #cbd5e1 !important; background: rgba(148,163,184,.18) !important; border-color: rgba(148,163,184,.38) !important; }
+  html.dark-theme .news-item.sent-bull, html.dark-theme .macro-spk.sent-bull { border-left-color: #34d399 !important; }
+  html.dark-theme .news-item.sent-bear, html.dark-theme .macro-spk.sent-bear { border-left-color: #fb7185 !important; }
+  html.dark-theme .news-h { color: #f1f5f9 !important; }
+  html.dark-theme .news-h:hover { color: #67e8f9 !important; }
+  html.dark-theme .news-t, html.dark-theme .news-src { color: #cbd5e1 !important; }
 
   /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
   html.dark-theme #momStrategySec,
