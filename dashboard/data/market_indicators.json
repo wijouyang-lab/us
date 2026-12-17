@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-17T12:58:25Z",
+  "generated_at": "2026-12-17T13:06:48Z",
   "fear_greed": {
-    "score": 26.2,
+    "score": 26.14,
     "rating": "fear",
-    "timestamp": "2026-12-17T12:38:35+00:00",
+    "timestamp": "2026-12-17T12:48:25+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 2.6,
@@ -19,7 +19,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 34.6,
+        "score": 34,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -38,12 +38,12 @@
     "history_30d": [
       {
         "date": "2026-12-17",
-        "score": 26.2,
+        "score": 26.14,
         "rating": "fear"
       },
       {
         "date": "2026-12-16",
-        "score": 26.2,
+        "score": 26.14,
         "rating": "fear"
       },
       {
@@ -152,37 +152,37 @@
     "next_meeting": "2027-01-27",
     "current_target": "4.00%-4.25%",
     "effr": 4.14,
-    "trade_date": "2026-12-15",
+    "trade_date": "2026-12-16",
     "probabilities": {
-      "hold": 17.3,
-      "hike_25bp": 82.7
+      "hold": 19.6,
+      "hike_25bp": 80.4
     },
     "meetings": [
       {
         "date": "2027-01-27",
         "contract": "ZQF7",
         "probabilities": {
-          "hold": 17.3,
-          "hike_25bp": 82.7
+          "hold": 19.6,
+          "hike_25bp": 80.4
         }
       },
       {
         "date": "2027-03-17",
         "contract": "ZQH7",
         "probabilities": {
-          "hold": 5.5,
-          "hike_25bp": 38.1,
-          "hike_50bp": 56.3
+          "hold": 6.3,
+          "hike_25bp": 39.0,
+          "hike_50bp": 54.8
         }
       },
       {
         "date": "2027-04-28",
         "contract": "ZQJ7",
         "probabilities": {
-          "hold": 4.0,
-          "hike_25bp": 29.1,
-          "hike_50bp": 51.3,
-          "hike_75bp": 15.7
+          "hold": 4.5,
+          "hike_25bp": 29.9,
+          "hike_50bp": 50.4,
+          "hike_75bp": 15.3
         }
       }
     ],
