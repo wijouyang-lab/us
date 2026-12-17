@@ -30,13 +30,18 @@ from __future__ import annotations
 
 import argparse
 import csv
+import email.utils
 import hashlib
+import html
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -403,33 +408,225 @@ def write_output(payload: dict, out_path: Path) -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+RSS_MARKET_FEEDS = (
+    ("CNBC Markets", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+    ("CNBC Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
+    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
+    ("Google News US Markets", "https://news.google.com/rss/search?q=US+stock+market+OR+Federal+Reserve+OR+S%26P+500&hl=en-US&gl=US&ceid=US:en"),
+)
+
+
+def _clean_rss_text(raw: str) -> str:
+    txt = html.unescape(html.unescape(raw or ""))
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html.unescape(txt).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def classify_macro_news_sentiment(text: str) -> str:
+    """Deterministic macro & monetary-policy aware sentiment: 'bullish' | 'bearish' | 'neutral'."""
+    t = (text or "").lower()
+    if not t:
+        return "neutral"
+    bear_strong = (
+        "rate hike", "rate hikes", "raises rates", "raised interest rates", "raises interest rates",
+        "raising interest rates", "lifts key interest rate", "hikes rates", "more hikes",
+        "additional hikes", "hawkish", "higher for longer", "tightening", "inflation is too high",
+        "sticky inflation", "recession", "sanctions", "tariff", "tariffs", "trade war",
+        "crash", "plunge", "selloff", "sell-off", "default", "shutdown", "hurting the us economy",
+        "加息", "转鹰", "鹰派", "点阵图转鹰", "缩表", "紧缩", "收紧", "通胀过高", "制裁", "关税", "衰退", "暴跌", "崩盘",
+    )
+    bull_strong = (
+        "rate cut", "rate cuts", "cuts rates", "cut interest rates", "dovish", "easing",
+        "yields ease", "yields fall", "disinflation", "soft landing", "stimulus", "record high",
+        "beats expectations", "raises guidance", "buyback", "rebound", "rebounds", "rally", "rallies",
+        "surge", "surges", "soar", "soars",
+        "降息", "转鸽", "鸽派", "宽松", "扩表", "收益率回落", "软着陆", "刺激", "超预期", "创新高", "大涨", "反弹", "回购",
+    )
+    bear_weak = (
+        "slump", "sink", "sinks", "fall", "falls", "drop", "drops", "miss", "misses",
+        "downgrade", "layoff", "layoffs", "warning", "warns", "cuts forecast", "cuts guidance",
+        "cuts spending", "job cuts", "loss", "losses", "weak", "inflation", "risk",
+        "下跌", "大跌", "重挫", "低于预期", "下调", "裁员", "警告", "亏损", "通胀", "承压",
+    )
+    bull_weak = (
+        "beat", "beats", "upgrade", "strong", "growth", "profit", "optimistic", "gain", "gains",
+        "利好", "上涨", "上调", "增长", "盈利",
+    )
+    b_score = 0
+    s_score = 0
+    # Guard: "despite ... call for a cut" is NOT a rate cut!
+    t_adj = re.sub(r"despite[^.,;]*call for a cut", "", t)
+    for w in bear_strong:
+        if w in t_adj:
+            s_score += 2
+    for w in bull_strong:
+        if w in t_adj:
+            b_score += 2
+    for w in bear_weak:
+        if w in t_adj:
+            s_score += 1
+    for w in bull_weak:
+        if w in t_adj:
+            b_score += 1
+    if b_score > s_score:
+        return "bullish"
+    if s_score > b_score:
+        return "bearish"
+    return "neutral"
+
+
+def _free_translate_headline_zh(text: str, timeout: int = 6) -> str:
+    clean = (text or "").strip()
+    if not clean:
+        return ""
+    try:
+        q = urllib.parse.quote(clean[:320])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with URLOPEN(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        if isinstance(data, list) and data and isinstance(data[0], list):
+            return "".join(str(seg[0]) for seg in data[0] if isinstance(seg, list) and seg and seg[0]).strip()
+    except Exception:
+        return ""
+    return ""
+
+
+def fetch_market_news_rss_fallback(
+    max_items: int = 18,
+    timeout: int = 8,
+    translate_zh: bool = True,
+    cache_path: Path | None = None,
+) -> list[dict]:
+    """$0 free multi-source US financial RSS fallback when Finnhub general news times out or key is absent."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for src_label, url in RSS_MARKET_FEEDS:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; USQuantNews/1.0)"})
+            with URLOPEN(req, timeout=timeout) as resp:
+                raw = resp.read()
+            root = ET.fromstring(raw)
+        except Exception:
+            continue
+        for item in root.findall(".//item"):
+            headline = _clean_rss_text(item.findtext("title") or "")
+            link = (item.findtext("link") or "").strip()
+            desc = _clean_rss_text(item.findtext("description") or "")[:240]
+            pub = item.findtext("pubDate") or ""
+            if not headline or len(headline) < 12:
+                continue
+            k = headline.lower()[:72]
+            if k in seen:
+                continue
+            seen.add(k)
+            ts = int(time.time())
+            if pub:
+                try:
+                    dt = email.utils.parsedate_to_datetime(pub)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    ts = int(dt.timestamp())
+                except Exception:
+                    pass
+            sent = classify_macro_news_sentiment(headline + " " + desc)
+            out.append({
+                "headline": headline,
+                "source": src_label,
+                "url": link,
+                "datetime": ts,
+                "summary": desc if desc.lower() != headline.lower() else "",
+                "sentiment": sent,
+                "market_relevant": True,
+            })
+            if len(out) >= max_items:
+                break
+        if len(out) >= max_items:
+            break
+
+    out.sort(key=lambda x: int(x.get("datetime") or 0), reverse=True)
+    if translate_zh and out:
+        cp = cache_path or (DATA_DIR / "news_zh_cache.json")
+        zh_cache: dict = {}
+        if cp.exists():
+            try:
+                zh_cache = json.loads(cp.read_text(encoding="utf-8"))
+                if not isinstance(zh_cache, dict):
+                    zh_cache = {}
+            except Exception:
+                zh_cache = {}
+        changed = False
+        for it in out[:14]:
+            h = _headline_hash(it["headline"])
+            if h in zh_cache and zh_cache[h]:
+                it["headline_cn"] = zh_cache[h]
+            else:
+                zh = _free_translate_headline_zh(it["headline"])
+                if zh:
+                    it["headline_cn"] = zh
+                    zh_cache[h] = zh
+                    changed = True
+            # Re-classify with bilingual text so Chinese terms are also captured
+            it["sentiment"] = classify_macro_news_sentiment(f"{it['headline']} {it.get('headline_cn', '')} {it.get('summary', '')}")
+        if changed:
+            if len(zh_cache) > 600:
+                keys = list(zh_cache.keys())[-600:]
+                zh_cache = {k: zh_cache[k] for k in keys}
+            cp.parent.mkdir(parents=True, exist_ok=True)
+            cp.write_text(json.dumps(zh_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
 def run(api_key: str, tickers: list[str], include_market: bool,
         out_path: Path = OUT_PATH_DEFAULT, position_tickers: list[str] | None = None,
-        translate_fn=None, cache_path: Path | None = None) -> dict:
+        translate_fn=None, cache_path: Path | None = None,
+        rss_fallback: bool = False) -> dict:
     """抓取主流程。返回最终 payload（也负责落盘，遵循 R1）。
 
     - position_tickers：当前持仓 ticker 列表（决定翻译范围 + 前端过滤）；None 时从 CSV 读。
     - translate_fn：headlines -> {headline: {headline_cn, sentiment}}；None 时用 ClawSocket 批量翻译。
     - cache_path：翻译缓存文件路径；None 时用默认路径。
+    - rss_fallback：True 时，若 Finnhub 市场新闻超时/失败或无 key，自动降级至 $0 免费多源财经 RSS 并做中文翻译。
     """
+    prior_payload: dict = {}
+    if rss_fallback and out_path.exists():
+        try:
+            prior_payload = json.loads(out_path.read_text(encoding="utf-8"))
+        except Exception:
+            prior_payload = {}
+
     market_news: list = []
     ticker_news: dict = {}
     errors: list[str] = []
 
     if include_market:
-        items, err = fetch_market_news(api_key)
-        market_news = items
-        if err:
-            errors.append(err)
-        if tickers:
-            time.sleep(SLEEP_BETWEEN)
+        if api_key:
+            items, err = fetch_market_news(api_key)
+            market_news = items
+            if err:
+                errors.append(err)
+            if tickers:
+                time.sleep(SLEEP_BETWEEN)
+        if rss_fallback and not market_news:
+            rss_items = fetch_market_news_rss_fallback(max_items=18)
+            if rss_items:
+                market_news = rss_items
+                # Market fallback succeeded — clear market-level timeout error
+                errors = []
+            elif isinstance(prior_payload.get("market_news"), list) and prior_payload["market_news"]:
+                market_news = prior_payload["market_news"]
+                errors = []
 
-    for sym in tickers:
-        items, err = fetch_company_news(api_key, sym)
-        ticker_news[sym] = items
-        if err:
-            errors.append(f"{sym}: {err}")
-        time.sleep(SLEEP_BETWEEN)
+    if api_key:
+        for sym in tickers:
+            items, err = fetch_company_news(api_key, sym)
+            ticker_news[sym] = items
+            if err:
+                errors.append(f"{sym}: {err}")
+            time.sleep(SLEEP_BETWEEN)
+    elif rss_fallback and isinstance(prior_payload.get("ticker_news"), dict):
+        ticker_news = prior_payload["ticker_news"]
 
     error = "; ".join(errors) if errors else None
 
@@ -445,7 +642,7 @@ def run(api_key: str, tickers: list[str], include_market: bool,
     # 仅当缓存条目完整（含 headline_cn 且含 rationale 键）才视为命中；
     # 旧缓存缺 rationale 键 → 视为未命中 → 重译以补全 rationale。
     missing = [t["headline"] for t in targets
-               if not _cache_complete(cache.get(_headline_hash(t["headline"])))]
+               if not t.get("headline_cn") and not _cache_complete(cache.get(_headline_hash(t["headline"])))]
     if missing:
         try:
             translated = translate_fn(missing) or {}
@@ -510,13 +707,15 @@ def main(argv=None, out_path: Path | None = None,
                     help="持仓 CSV 路径（默认 <仓库根>/portfolio_50000_positions.csv）")
     ap.add_argument("--cache", default=None,
                     help="翻译缓存路径（默认 dashboard/data/news_translation_cache.json）")
+    ap.add_argument("--rss-fallback", action="store_true",
+                    help="Finnhub 超时/无 key 时自动降级至 $0 免费多源财经 RSS（CNBC/Yahoo/Google News）")
     args = ap.parse_args(argv)
 
     root = Path(args.data_dir) if args.data_dir else REPO_ROOT_DEFAULT
     out = Path(args.out) if args.out else (out_path or OUT_PATH_DEFAULT)
     key = os.environ.get("FINNHUB_API_KEY")
 
-    if not key:
+    if not key and not args.rss_fallback:
         # key 缺失：写空结构 + error，让前端明确展示，不崩
         print("⚠️ FINNHUB_API_KEY 未设置 → 写 error 空结构")
         write_output(build_output([], {}, "FINNHUB_API_KEY not set"), out)
@@ -534,8 +733,9 @@ def main(argv=None, out_path: Path | None = None,
     position_tickers = read_position_tickers(positions_path)
     cache_path = Path(args.cache) if args.cache else TRANSLATION_CACHE_PATH
 
-    run(key, tickers, include_market=not args.no_market, out_path=out,
-        position_tickers=position_tickers, cache_path=cache_path)
+    run(key or "", tickers, include_market=not args.no_market, out_path=out,
+        position_tickers=position_tickers, cache_path=cache_path,
+        rss_fallback=bool(args.rss_fallback))
     return 0
 
 

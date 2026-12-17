@@ -191,6 +191,19 @@ def test_macro_risk_radar_and_catalyst_timeline_and_theme(tmp_path):
     assert "dualEquityCard" in (ROOT / "performance.html").read_text(encoding="utf-8")
 
     wf = (ROOT / ".github" / "workflows" / "dashboard-data.yml").read_text(encoding="utf-8")
-    for fname in ("macro_risk_radar.json", "catalyst_timeline.json"):
+    for fname in ("macro_risk_radar.json", "catalyst_timeline.json", "news_zh_cache.json"):
         assert wf.count(fname) >= 2
+
+
+def test_hawkish_fed_speech_and_news_sentiment_classification():
+    from dashboard.fetch_news import classify_macro_news_sentiment
+    assert classify_macro_news_sentiment("美联储第二次加息25基点，点阵图转鹰，预示明年加息2-3次") == "bearish"
+    assert classify_macro_news_sentiment("Fed raises rates, sees more hikes coming; Warsh says inflation is too high") == "bearish"
+    assert classify_macro_news_sentiment("Fed Raises Interest Rates Despite Trump's Call for a Cut") == "bearish"
+    assert classify_macro_news_sentiment("US Treasury's Bessent announces new Iran sanctions") == "bearish"
+    assert classify_macro_news_sentiment("Fed delivers 25bps rate cut and turns dovish, yields ease") == "bullish"
+    assert classify_macro_news_sentiment("美联储宣布降息25基点，点阵图转鸽，美股大涨") == "bullish"
+    app_txt = (ROOT / "app.js").read_text(encoding="utf-8")
+    assert "点阵图转鹰" in app_txt and "raises interest rates" in app_txt
+    assert "data-extra-rt" in (ROOT / "dashboard" / "ops_health_and_theme.js").read_text(encoding="utf-8")
 

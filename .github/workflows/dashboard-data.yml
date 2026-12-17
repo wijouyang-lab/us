@@ -148,6 +148,25 @@ jobs:
           import json, subprocess, sys
           from datetime import datetime, timezone
           from pathlib import Path
+          np = Path("dashboard/data/news_data.json")
+          need_news = True
+          if np.exists():
+              try:
+                  nd = json.loads(np.read_text(encoding="utf-8"))
+                  has_mkt = bool(nd.get("market_news"))
+                  has_err = bool(nd.get("error"))
+                  ts = datetime.fromisoformat(str(nd.get("generated_at", "")).replace("Z", "+00:00"))
+                  age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
+                  need_news = (not has_mkt) or has_err or (age_h >= 4.0)
+              except Exception:
+                  need_news = True
+          if need_news:
+              subprocess.run([sys.executable, "dashboard/fetch_news.py", "--rss-fallback"], check=False)
+          EOF
+          python - << 'EOF'
+          import json, subprocess, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
           p = Path("dashboard/data/sec_smart_money.json")
           stale = True
           if p.exists():
@@ -351,6 +370,7 @@ jobs:
           if [ -f dashboard/data/decision_inputs.json ]; then git add dashboard/data/decision_inputs.json; fi
           if [ -f dashboard/data/ohlcv.json ]; then git add dashboard/data/ohlcv.json; fi
           if [ -f dashboard/data/news_translations.json ]; then git add dashboard/data/news_translations.json; fi
+          if [ -f dashboard/data/news_zh_cache.json ]; then git add dashboard/data/news_zh_cache.json; fi
           # Verified CAT/BAC targeted sample: exporter preserves old snapshot when
           # the research sources are absent, so this path only changes on valid data.
           if [ -f dashboard/data/dividend_quality.json ]; then git add dashboard/data/dividend_quality.json; fi
@@ -362,7 +382,7 @@ jobs:
           STAGED="$(git diff --cached --name-only)"
           echo "待提交文件："
           echo "$STAGED"
-          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
+          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|news_zh_cache\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
             echo "::error::检测到非预期文件进入提交范围，已中止提交"
             exit 1
           fi
@@ -390,7 +410,7 @@ jobs:
               # 回退掉。这里只保留本轮数据文件，其它路径一律恢复成 origin/main 版本。
               for f in $(git diff --cached --name-only); do
                 case "$f" in
-                  dashboard/data/dashboard_data.json|dashboard/data/last_run.json|dashboard/data/last_run.log|dashboard/data/market_indicators.json|dashboard/data/oversold_candidates.json|dashboard/data/macro_forecast.json|dashboard/data/macro_indicators.json|dashboard/data/policy_radar.json|dashboard/data/policy_zh_cache.json|dashboard/data/sector_rotation.json|dashboard/data/sp500_leaders.json|dashboard/data/sec_smart_money.json|dashboard/data/macro_risk_radar.json|dashboard/data/catalyst_timeline.json|dashboard/data/us_macro_calendar.ics|dashboard/data/macro_cpi_ai.json|dashboard/data/news_data.json|dashboard/data/news_translations.json|dashboard/data/serenity_verified.json|dashboard/data/decision_inputs.json|dashboard/data/intraday.json|dashboard/data/ohlcv.json|dashboard/data/dividend_quality.json|portfolio_50000_positions.csv|portfolio_50000_transactions.csv|portfolio_50000_txn_time.csv|portfolio_50000_history.csv)
+                  dashboard/data/dashboard_data.json|dashboard/data/last_run.json|dashboard/data/last_run.log|dashboard/data/market_indicators.json|dashboard/data/oversold_candidates.json|dashboard/data/macro_forecast.json|dashboard/data/macro_indicators.json|dashboard/data/policy_radar.json|dashboard/data/policy_zh_cache.json|dashboard/data/sector_rotation.json|dashboard/data/sp500_leaders.json|dashboard/data/sec_smart_money.json|dashboard/data/macro_risk_radar.json|dashboard/data/catalyst_timeline.json|dashboard/data/us_macro_calendar.ics|dashboard/data/macro_cpi_ai.json|dashboard/data/news_data.json|dashboard/data/news_translations.json|dashboard/data/news_zh_cache.json|dashboard/data/serenity_verified.json|dashboard/data/decision_inputs.json|dashboard/data/intraday.json|dashboard/data/ohlcv.json|dashboard/data/dividend_quality.json|portfolio_50000_positions.csv|portfolio_50000_transactions.csv|portfolio_50000_txn_time.csv|portfolio_50000_history.csv)
                     ;;
                   *)
                     git checkout origin/main -- "$f" 2>/dev/null || true

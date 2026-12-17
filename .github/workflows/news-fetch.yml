@@ -49,7 +49,7 @@ jobs:
           if [ -z "${CLAWSOCKET_API_KEY:-}" ] || [ -z "${CLAWSOCKET_BASE_URL:-}" ]; then
             echo "INFO: CLAWSOCKET credentials unset; running raw Finnhub news fetch without AI commentary."
           fi
-          python dashboard/fetch_news.py
+          python dashboard/fetch_news.py --rss-fallback
 
       - name: 提交新闻数据
         run: |

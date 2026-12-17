@@ -153,10 +153,11 @@
       fetch(p.url + '?t=' + Date.now(), { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
         .then(d => {
-          if (!d) return { name: p.name, ok: false, ageTxt: '不可达', state: 'err', note: 'HTTP 失败' };
+          if (!d) return { id: p.id, name: p.name, ok: false, ageTxt: '不可达', state: 'err', note: 'HTTP 失败' };
           const a = fmtAge(p.ts(d));
           const stale = a.hours > p.warnH;
           return {
+            id: p.id,
             name: p.name,
             ok: !stale,
             ageTxt: a.txt,
@@ -164,7 +165,7 @@
             note: p.note ? p.note(d) : (stale ? '超过刷新窗口' : '在线正常'),
           };
         })
-        .catch(() => ({ name: p.name, ok: false, ageTxt: '异常', state: 'err', note: '读取失败' }))
+        .catch(() => ({ id: p.id, name: p.name, ok: false, ageTxt: '异常', state: 'err', note: '读取失败' }))
     )).then(results => {
       const okN = results.filter(r => r.state === 'ok').length;
       const warnN = results.filter(r => r.state === 'warn').length;
@@ -172,6 +173,33 @@
       const dot = errN > 0 ? '🔴' : (warnN > 0 ? '🟡' : '🟢');
       const sumEl = document.getElementById('opsHealthSum');
       const gridEl = document.getElementById('opsHealthGrid');
+
+      // Also enrich index.html's top #runtimeStrip (alongside SCAN & REVIEW) with ALPACA / 行情刷新 / 20策略赛马 / 宏观政策SEC
+      const rtStrip = document.getElementById('runtimeStrip');
+      if (rtStrip && !rtStrip.querySelector('[data-extra-rt]')) {
+        const byId = Object.fromEntries(results.map(r => [r.id, r]));
+        const extraSpecs = [
+          { key: 'broker', label: 'ALPACA', r: byId.broker },
+          { key: 'dash', label: '行情刷新', r: byId.dash },
+          { key: 'race', label: '20 策略赛马', r: byId.race },
+          { key: 'macro', label: '宏观/政策/SEC', r: byId.macro },
+        ];
+        extraSpecs.forEach(sp => {
+          if (!sp.r) return;
+          const ok = sp.r.state === 'ok';
+          const warn = sp.r.state === 'warn';
+          const stTxt = ok ? '成功' : (warn ? '偏旧' : '异常');
+          const stCls = ok ? 'ok' : (warn ? 'warn' : 'err');
+          const div = document.createElement('div');
+          div.className = 'rt-item';
+          div.setAttribute('data-extra-rt', sp.key);
+          div.innerHTML = `<div class="rt-line"><span class="rt-name">${esc(sp.label)}</span>`
+            + `<span class="rt-status ${stCls}">${stTxt}</span></div>`
+            + `<div class="rt-line"><span class="rt-val">${esc(sp.r.ageTxt)} · ${esc(sp.r.note)}</span></div>`;
+          rtStrip.appendChild(div);
+        });
+      }
+
       if (sumEl) {
         const inlinePills = results.map(r => {
           const ic = r.state === 'ok' ? '🟢' : (r.state === 'warn' ? '🟡' : '🔴');

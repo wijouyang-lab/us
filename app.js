@@ -1667,7 +1667,11 @@
       var g = news.generated_at || '';
       uEl.textContent = g ? ('更新 ' + g.replace('T', ' ').replace('Z', ' UTC')) : '';
     }
-    if (news.error) {
+    var hasMarket = Array.isArray(news.market_news) && news.market_news.length > 0;
+    var hasTicker = news.ticker_news && Object.keys(news.ticker_news).some(function (k) {
+      return Array.isArray(news.ticker_news[k]) && news.ticker_news[k].length > 0;
+    });
+    if (news.error && !hasMarket && !hasTicker) {
       mEl.innerHTML = '<div class="na">新闻暂不可用：' + esc(news.error) + '</div>';
       tEl.innerHTML = '';
       return;
@@ -2426,19 +2430,53 @@
     return m ? parseFloat(m[0]) : null;
   }
 
-  /* 新闻/讲话情绪：关键词打分（纯展示，不改数据） */
-  var SENT_BULL = ['rally', 'surge', 'soar', 'beat', 'beats', 'upgrade', 'record high', 'strong',
-    'growth', 'profit', 'optimistic', 'gain', 'gains', 'rebound', 'buyback', 'raises guidance',
-    '利好', '上涨', '大涨', '超预期', '上调', '增长', '反弹', '创新高', '盈利'];
-  var SENT_BEAR = ['plunge', 'slump', 'fall', 'falls', 'drop', 'miss', 'misses', 'downgrade',
-    'layoff', 'recession', 'warning', 'warns', 'cut', 'cuts', 'loss', 'losses', 'weak',
-    'selloff', 'crash', 'risk', 'tariff', 'inflation', '利空', '下跌', '暴跌', '低于预期',
-    '下调', '裁员', '衰退', '警告', '亏损', '关税', '通胀'];
+  /* 新闻/讲话情绪：宏观+央行鹰鸽关键词加权打分（纯展示，不改数据） */
+  var SENT_BULL_STRONG = [
+    'rate cut', 'rate cuts', 'cuts rates', 'cut interest rates', 'dovish', 'easing',
+    'yields ease', 'yields fall', 'disinflation', 'soft landing', 'stimulus', 'pause hikes',
+    'record high', 'raises guidance', 'beats expectations', 'buyback',
+    '降息', '转鸽', '鸽派', '宽松', '扩表', '收益率回落', '软着陆', '刺激', '减税', '停火', '超预期', '创新高', '大涨', '回购'
+  ];
+  var SENT_BEAR_STRONG = [
+    'rate hike', 'rate hikes', 'raises rates', 'raised interest rates', 'raises interest rates',
+    'raising interest rates', 'lifts key interest rate', 'hikes rates', 'more hikes',
+    'additional hikes', 'hawkish', 'higher for longer', 'tightening', 'inflation is too high',
+    'sticky inflation', 'yields top', 'yields surge', 'sanctions', 'tariff', 'tariffs',
+    'trade war', 'recession', 'shutdown', 'default', 'debt ceiling', 'hurting the us economy',
+    '加息', '转鹰', '鹰派', '点阵图转鹰', '收紧', '紧缩', '缩表', '通胀过高', '通胀反弹',
+    '制裁', '关税', '贸易战', '衰退', '停摆', '违约', '暴跌', '崩盘', '重挫', '冲击经济'
+  ];
+  var SENT_BULL = [
+    'rally', 'rallies', 'surge', 'surges', 'soar', 'soars', 'beat', 'beats', 'upgrade',
+    'strong', 'growth', 'profit', 'optimistic', 'gain', 'gains', 'rebound', 'rebounds',
+    '利好', '上涨', '上调', '增长', '反弹', '盈利'
+  ];
+  var SENT_BEAR = [
+    'plunge', 'slump', 'sink', 'sinks', 'fall', 'falls', 'drop', 'drops', 'miss', 'misses',
+    'downgrade', 'layoff', 'layoffs', 'warning', 'warns', 'cuts forecast', 'cuts guidance',
+    'cuts spending', 'job cuts', 'dividend cut', 'loss', 'losses', 'weak', 'selloff',
+    'sell-off', 'crash', 'risk', 'inflation', 'reckoning',
+    '利空', '下跌', '大跌', '低于预期', '下调', '裁员', '警告', '亏损', '通胀', '承压'
+  ];
   function newsSentiment(x) {
-    var t = ((x && (x.headline_cn || x.headline || x.content_cn || x.content)) || '').toLowerCase();
+    var trMap = (DATA && DATA.translations) || {};
+    var parts = [];
+    if (x) {
+      if (x.headline) { parts.push(x.headline); if (trMap[x.headline]) parts.push(trMap[x.headline]); }
+      if (x.headline_cn) parts.push(x.headline_cn);
+      if (x.content) { parts.push(x.content); if (trMap[x.content]) parts.push(trMap[x.content]); }
+      if (x.content_cn) parts.push(x.content_cn);
+      if (x.summary) parts.push(x.summary);
+    }
+    var t = parts.join(' ').toLowerCase();
+    if (!t) return 'neutral';
+    // Guard: "despite ... call for a cut" is NOT a rate cut
+    t = t.replace(/despite[^.,;]*call for a cut/g, '');
     var bull = 0, bear = 0;
-    SENT_BULL.forEach(function (w) { if (t.indexOf(w.toLowerCase()) >= 0) bull++; });
-    SENT_BEAR.forEach(function (w) { if (t.indexOf(w.toLowerCase()) >= 0) bear++; });
+    SENT_BULL_STRONG.forEach(function (w) { if (t.indexOf(w) >= 0) bull += 2; });
+    SENT_BEAR_STRONG.forEach(function (w) { if (t.indexOf(w) >= 0) bear += 2; });
+    SENT_BULL.forEach(function (w) { if (t.indexOf(w) >= 0) bull += 1; });
+    SENT_BEAR.forEach(function (w) { if (t.indexOf(w) >= 0) bear += 1; });
     if (bull > bear) return 'bull';
     if (bear > bull) return 'bear';
     return 'neutral';
