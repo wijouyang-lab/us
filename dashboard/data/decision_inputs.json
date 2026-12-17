@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T13:06:46Z",
-  "asof": "2026-12-17T13:06:07Z",
+  "generated_at": "2026-12-17T13:21:43Z",
+  "asof": "2026-12-17T13:21:06Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -62,7 +62,7 @@
       "key": "fg_score",
       "label": "恐惧贪婪",
       "group": "情绪",
-      "value": 26.2,
+      "value": 26.14,
       "unit": "",
       "status": "ok",
       "source": "market_indicators"
@@ -71,7 +71,7 @@
       "key": "fed_hold",
       "label": "最近会议按兵不动概率",
       "group": "情绪",
-      "value": 17.3,
+      "value": 19.6,
       "unit": "%",
       "status": "ok",
       "source": "market_indicators"
@@ -125,7 +125,7 @@
       "key": "news_bear",
       "label": "新闻利空",
       "group": "新闻",
-      "value": 4,
+      "value": 3,
       "unit": "/18",
       "status": "ok",
       "source": "news_data"
