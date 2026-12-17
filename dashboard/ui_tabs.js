@@ -4,6 +4,7 @@ const groups={
   strategy:['momStrategySec','strategyLabLink'],
   race:[],
   macro:['marketIndicatorsCard','macroCard'],
+  policy:[],
   news:['newsCard']
 };
 const legacyIds=['portfolioSec','oversoldCard','tradeCard'];
@@ -26,7 +27,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 18 策略赛马',macro:'🌍 宏观与情绪',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 19 策略赛马',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
@@ -56,6 +57,24 @@ for(const [k,ids] of Object.entries(groups)){
     const n=document.getElementById(id);
     if(n){panels[k].appendChild(n); n.style.display='';}
   }
+}
+
+// Mount dedicated Sector Rotation card inside 🌍 宏观与行业 tab (top of panel)
+const secRotCard=document.createElement('section');
+secRotCard.className='card sec';
+secRotCard.id='sectorRotationCard';
+secRotCard.innerHTML='<div class="sec-h"><h2>📊 美股 10 大行业轮动热力图（SPDR GICS ETFs）</h2><span class="sec-sub" id="sectorRotSub">加载中…</span></div><div id="sectorRotBody" style="font-size:12.5px;color:#64748b">加载行业轮动数据…</div>';
+if(panels.macro){
+  panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
+}
+
+// Mount dedicated US Policy & Central Bank Radar card inside 🏛️ 政策与央行 tab
+const polCard=document.createElement('section');
+polCard.className='card sec';
+polCard.id='policyRadarCard';
+polCard.innerHTML='<div class="sec-h"><h2>🏛️ 美国政策与央行雷达（美联储 · 白宫 · 财政 · 关税 · SEC）</h2><span class="sec-sub" id="policyRadarSub">加载中…</span></div><div id="policyRadarBody" style="font-size:12.5px;color:#64748b">加载官方政策动态…</div>';
+if(panels.policy){
+  panels.policy.appendChild(polCard);
 }
 
 // =========================================================================
