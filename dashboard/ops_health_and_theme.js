@@ -44,7 +44,9 @@
     html.dark-theme #fedNetLiquidityCard, html.dark-theme #kritzmanArBox > div,
     html.dark-theme #secSmartMoneyCard [style*="background:#ffffff"],
     html.dark-theme #policyRadarBody [style*="background:#ffffff"],
-    html.dark-theme #macroRiskRadarBody [style*="background:#ffffff"] {
+    html.dark-theme #macroRiskRadarBody [style*="background:#ffffff"],
+    html.dark-theme #catalystBody [style*="background:#ffffff"],
+    html.dark-theme #dailyBriefGrid > div {
       background: #0f172a !important; border-color: #1f2937 !important; color: #e2e8f0 !important;
     }
     html.dark-theme a { color: #60a5fa; }
@@ -126,18 +128,25 @@
   function mountOpsHealthStrip() {
     const path = (window.location.pathname || '').toLowerCase();
     if (path.indexOf('strategy_lab') >= 0) return;
-    if (document.getElementById('opsHealthBar')) return;
 
-    const anchor = document.getElementById('tabbar') || document.getElementById('topTabBar') || document.querySelector('.top');
-    if (!anchor || !anchor.parentNode) return;
+    const rtStrip = document.getElementById('runtimeStrip');
+    const isIndexWithRuntime = Boolean(rtStrip);
 
-    const bar = document.createElement('details');
-    bar.id = 'opsHealthBar';
-    bar.style.cssText = 'max-width:1240px;margin:8px auto 10px;border:1px solid #e2e8f0;border-radius:11px;background:#ffffff;padding:7px 12px;font-size:12px;color:#334155';
-    bar.innerHTML = '<summary id="opsHealthSum" style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700">'
-      + '<span>📡 全链路系统心跳：检测中…</span><span style="font-size:11px;color:#64748b">点击展开 7 条自动化链路详情 ▾</span></summary>'
-      + '<div id="opsHealthGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px;margin-top:8px"></div>';
-    anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    // On performance.html (no #runtimeStrip), render the standalone #opsHealthBar.
+    // On index.html, unify directly into #runtimeStrip (eliminating duplicate top status bars!).
+    let bar = null;
+    if (!isIndexWithRuntime) {
+      if (document.getElementById('opsHealthBar')) return;
+      const anchor = document.getElementById('tabbar') || document.getElementById('topTabBar') || document.querySelector('.top');
+      if (!anchor || !anchor.parentNode) return;
+      bar = document.createElement('details');
+      bar.id = 'opsHealthBar';
+      bar.style.cssText = 'max-width:1240px;margin:8px auto 10px;border:1px solid #e2e8f0;border-radius:11px;background:#ffffff;padding:7px 12px;font-size:12px;color:#334155';
+      bar.innerHTML = '<summary id="opsHealthSum" style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700">'
+        + '<span>📡 全链路系统心跳：检测中…</span><span style="font-size:11px;color:#64748b">点击展开 7 条自动化链路详情 ▾</span></summary>'
+        + '<div id="opsHealthGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px;margin-top:8px"></div>';
+      anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    }
 
     const probes = [
       { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 24, ts: d => d.generated_at || d.updated_at },
@@ -171,11 +180,7 @@
       const warnN = results.filter(r => r.state === 'warn').length;
       const errN = results.filter(r => r.state === 'err').length;
       const dot = errN > 0 ? '🔴' : (warnN > 0 ? '🟡' : '🟢');
-      const sumEl = document.getElementById('opsHealthSum');
-      const gridEl = document.getElementById('opsHealthGrid');
 
-      // Also enrich index.html's top #runtimeStrip (alongside SCAN & REVIEW) with ALPACA / 行情刷新 / 20策略赛马 / 宏观政策SEC
-      const rtStrip = document.getElementById('runtimeStrip');
       if (rtStrip && !rtStrip.querySelector('[data-extra-rt]')) {
         const byId = Object.fromEntries(results.map(r => [r.id, r]));
         const extraSpecs = [
@@ -198,8 +203,25 @@
             + `<div class="rt-line"><span class="rt-val">${esc(sp.r.ageTxt)} · ${esc(sp.r.note)}</span></div>`;
           rtStrip.appendChild(div);
         });
+        // Add compact expandable full-7-pipeline drawer button inside #runtimeStrip
+        const detailToggle = document.createElement('details');
+        detailToggle.id = 'opsHealthDrawer';
+        detailToggle.style.cssText = 'flex:1 1 100%;margin-top:4px;border-top:1px dashed rgba(148,163,184,0.35);padding-top:4px;font-size:11.5px';
+        detailToggle.innerHTML = `<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:#64748b;font-weight:700">`
+          + `<span>${dot} 全链路心跳：${okN}/${results.length} 正常</span><span style="color:#2563eb">展开 7 条链路明细 ▾</span></summary>`
+          + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:6px;margin-top:6px">`
+          + results.map(r => {
+            const col = r.state === 'ok' ? '#16a34a' : (r.state === 'warn' ? '#d97706' : '#dc2626');
+            const bg = r.state === 'ok' ? 'rgba(22,163,74,0.08)' : (r.state === 'warn' ? 'rgba(217,119,6,0.10)' : 'rgba(220,38,38,0.10)');
+            return `<div style="border:1px solid ${col}44;background:${bg};border-radius:7px;padding:5px 8px">`
+              + `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:11px"><span>${esc(r.name)}</span><span style="color:${col}">${esc(r.ageTxt)}</span></div>`
+              + `<div style="font-size:10px;color:#64748b;margin-top:1px">${esc(r.note)}</div></div>`;
+          }).join('') + `</div>`;
+        rtStrip.appendChild(detailToggle);
       }
 
+      const sumEl = document.getElementById('opsHealthSum');
+      const gridEl = document.getElementById('opsHealthGrid');
       if (sumEl) {
         const inlinePills = results.map(r => {
           const ic = r.state === 'ok' ? '🟢' : (r.state === 'warn' ? '🟡' : '🔴');

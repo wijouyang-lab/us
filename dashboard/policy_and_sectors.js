@@ -291,12 +291,8 @@
     ];
     let activeCat = 'all';
 
-    const kpiHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">`
-      + `<div style="padding:10px 12px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff">`
-      + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:11px;color:#1e40af;font-weight:700">📅 下次 FOMC 利率决议</span><a href="./dashboard/data/us_macro_calendar.ics" download="us_macro_calendar.ics" style="padding:2px 8px;border-radius:999px;background:#2563eb;color:#ffffff;font-size:10.5px;font-weight:700;text-decoration:none">📥 订阅日历 (.ics)</a></div>`
-      + `<div style="font-size:17px;font-weight:900;color:#0f172a;margin-top:2px">${esc(fomc.next_date || '—')} <span style="font-size:12px;color:#2563eb">(剩 ${fomc.days_until ?? '—'} 天)</span></div>`
-      + `<div style="font-size:11px;color:#475569;margin-top:2px">${fomc.has_dot_plot_sep ? '⭐ 含季度点阵图 SEP 与经济预测' : '常规议息会议'} · 上次 ${esc(fomc.prev_date || '—')}</div>`
-      + `</div>`
+    // Streamlined 2-card KPI bar (FOMC countdown already featured in #catalystTimelineCard directly above)
+    const kpiHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px">`
       + `<div style="padding:10px 12px;border-radius:10px;border:1px solid #bae6fd;background:#f0f9ff">`
       + `<div style="font-size:11px;color:#0369a1;font-weight:700">💧 美联储净流动性（WALCL−TGA−RRP）</div>`
       + `<div style="font-size:17px;font-weight:900;color:#0f172a;margin-top:2px">${fl ? ('$' + Number(fl.latest.net_liquidity_t).toFixed(3) + 'T') : '—'}</div>`
@@ -575,4 +571,66 @@
       renderCat();
     })
     .catch(() => {});
+
+  // =========================================================================
+  // 7. 10-Second Daily Cockpit Action Brief (Top of Tab 1 ⚡ 策略与模拟盘)
+  // =========================================================================
+  Promise.all([
+    fetch('./dashboard/data/mom_stop12_5.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./dashboard/data/macro_risk_radar.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./dashboard/data/sector_rotation.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./dashboard/data/catalyst_timeline.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([mom, risk, sec, cat]) => {
+    const grid = document.getElementById('dailyBriefGrid');
+    const meta = document.getElementById('dailyBriefMeta');
+    if (!grid) return;
+
+    const sig = (mom && mom.signals) || {};
+    const pos = Array.isArray(mom && mom.positions) ? mom.positions : [];
+    const pend = Array.isArray(mom && mom.pending_orders) ? mom.pending_orders.filter(o => o && o.status === 'PENDING_NEXT_OPEN') : [];
+    const regime = String((mom && mom.regime) || sig.regime || '—');
+    const isBull = /BULL/i.test(regime);
+    const holdTxt = pos.slice(0, 4).map(p => `${p.ticker} ${Number(p.weight_pct || 0).toFixed(0)}%`).join(' + ') || '空仓现金';
+    const actTile = pend.length > 0
+      ? { bg: '#fffbeb', bd: '#fcd34d', fg: '#92400e', lbl: '⚡ 今日待执行调仓', val: `${pend.length} 笔挂单待开盘成交`, sub: `当前持仓：${holdTxt}` }
+      : { bg: '#f0fdf4', bd: '#86efac', fg: '#166534', lbl: '✅ 今日操作结论', val: '无新挂单 · 继续持有', sub: `实盘持仓：${holdTxt}` };
+
+    const th = (mom && mom.thermometer) || sig.thermometer || {};
+    const thScore = th.score !== undefined ? `${th.score}/5` : (sig.above_sma200_pct !== undefined ? `广度 ${sig.above_sma200_pct}%` : '5 因子温度计');
+    const regTile = isBull
+      ? { bg: '#eff6ff', bd: '#93c5fd', fg: '#1e40af', lbl: '🌡️ 主策略市场体制', val: `🟢 ${regime}`, sub: `X16_THERM 进攻模式 · ${thScore}` }
+      : { bg: '#fef2f2', bd: '#fca5a5', fg: '#991b1b', lbl: '🌡️ 主策略市场体制', val: `🔴 ${regime}`, sub: `X16_THERM 避险防守 · 严守 0% 个股纪律` };
+
+    const hyV = risk && risk.hy_oas && risk.hy_oas.latest != null ? `${Number(risk.hy_oas.latest).toFixed(2)}%` : '—';
+    const vtV = risk && risk.vix_term_structure && risk.vix_term_structure.latest != null ? `${Number(risk.vix_term_structure.latest).toFixed(2)}x` : '—';
+    const arV = sec && sec.absorption_ratio && sec.absorption_ratio.latest ? `${Number(sec.absorption_ratio.latest.ar_pct).toFixed(0)}%` : '—';
+    const rLv = (risk && risk.overall && risk.overall.level) || 'ok';
+    const riskTile = rLv === 'danger'
+      ? { bg: '#fef2f2', bd: '#fca5a5', fg: '#991b1b', lbl: '🚨 宏观风险预警', val: '🔴 多项红灯共振', sub: `HY ${hyV} · VIX/3M ${vtV} · 吸收率 ${arV}` }
+      : (rLv === 'warn'
+        ? { bg: '#fffbeb', bd: '#fcd34d', fg: '#92400e', lbl: '🚨 宏观风险预警', val: '🟡 警戒观察状态', sub: `HY ${hyV} · VIX/3M ${vtV} · 吸收率 ${arV}` }
+        : { bg: '#f0fdf4', bd: '#86efac', fg: '#166534', lbl: '🚨 宏观风险预警', val: '🟢 整体健康', sub: `HY ${hyV} · VIX/3M ${vtV} · 吸收率 ${arV}` });
+
+    const evs = Array.isArray(cat && cat.events) ? cat.events : [];
+    const nextHi = evs.find(e => e.impact === 'high') || evs[0] || null;
+    const catTile = nextHi
+      ? {
+        bg: '#f8fafc', bd: '#cbd5e1', fg: '#0f172a',
+        lbl: '📅 最近重大催化',
+        val: `${nextHi.days_until === 0 ? '🔥 今天' : (nextHi.days_until === 1 ? '⚡ 明天' : 'T-' + nextHi.days_until + '天')} · ${nextHi.date.slice(5)}`,
+        sub: String(nextHi.title || '').replace(/^[🏛️📊🧙📑💰\s]+/, ''),
+      }
+      : { bg: '#f8fafc', bd: '#cbd5e1', fg: '#475569', lbl: '📅 最近重大催化', val: '近期日程平稳', sub: '暂无高影响事件' };
+
+    if (meta) {
+      meta.textContent = `截至 ${sig.asof_date || (cat && cat.asof_date) || '—'} · 策略仅依据客观价量/国债利率运行，网页情报均为只读参考`;
+    }
+    grid.innerHTML = [actTile, regTile, riskTile, catTile].map(t =>
+      `<div style="border:1px solid ${t.bd};background:${t.bg};border-radius:9px;padding:8px 10px">`
+      + `<div style="font-size:10.5px;font-weight:700;color:${t.fg};opacity:.9">${esc(t.lbl)}</div>`
+      + `<div style="font-size:13.5px;font-weight:900;color:${t.fg};margin-top:2px">${esc(t.val)}</div>`
+      + `<div style="font-size:11px;color:#475569;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(t.sub)}">${esc(t.sub)}</div>`
+      + `</div>`
+    ).join('');
+  });
 })();

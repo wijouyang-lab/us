@@ -3,12 +3,13 @@
 const groups={
   strategy:['momStrategySec','strategyLabLink'],
   race:[],
+  stocks:[],
   macro:['marketIndicatorsCard','macroCard'],
   policy:[],
   news:['newsCard']
 };
 const legacyIds=['portfolioSec','oversoldCard','tradeCard'];
-for(const id of ['dividendQualitySection','quantSec','stoppedCard','profitCard','skillSerenityCard']){
+for(const id of ['dividendQualitySection','quantSec','stoppedCard','profitCard','skillSerenityCard','decisionInputsCard']){
   const n=document.getElementById(id); if(n) n.remove();
 }
 const gm=document.getElementById('gmBar'); if(gm) gm.style.display='none';
@@ -27,7 +28,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 20 策略赛马',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 20 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
@@ -59,7 +60,28 @@ for(const [k,ids] of Object.entries(groups)){
   }
 }
 
-// Mount dedicated Wall Street Crisis Radar, Sector Rotation + Kritzman AR, S&P 500 Leaders, and SEC Smart Money inside 🌍 宏观与行业 tab
+// 10-Second Daily Cockpit Action Brief right at the top of Tab 1 (⚡ 策略与模拟盘)
+const briefSec=document.createElement('section');
+briefSec.className='card sec';
+briefSec.id='dailyActionBrief';
+briefSec.style.cssText='padding:12px 14px;border-left:4px solid #2563eb';
+briefSec.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><strong style="font-size:13.5px;color:#0f172a">📌 今日 10 秒投资速览（Daily Cockpit Brief）</strong><span id="dailyBriefMeta" style="font-size:11px;color:#64748b">同步中…</span></div>'
+  +'<div id="dailyBriefGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:12px"><div style="color:#64748b">正在汇总今日策略动作、市场体制、宏观预警与近期催化…</div></div>';
+if(panels.strategy){
+  panels.strategy.insertBefore(briefSec,panels.strategy.firstChild);
+}
+
+// Streamline #strategyLabLink in Tab 1 into a sleek 1-row quick-action bar (avoiding overlap with Tab 2)
+const labLinkEl=document.getElementById('strategyLabLink');
+if(labLinkEl){
+  const h2=labLinkEl.querySelector('.sec-h');
+  const p=labLinkEl.querySelector('p');
+  if(h2) h2.style.display='none';
+  if(p) p.style.display='none';
+  labLinkEl.style.padding='12px 14px';
+}
+
+// Mount Wall Street Crisis Radar + Sector Rotation + Kritzman AR inside 🌍 宏观与行业 (pure macro & sectors)
 const riskRadarCard=document.createElement('section');
 riskRadarCard.className='card sec';
 riskRadarCard.id='macroRiskRadarCard';
@@ -70,6 +92,7 @@ secRotCard.className='card sec';
 secRotCard.id='sectorRotationCard';
 secRotCard.innerHTML='<div class="sec-h"><h2>📊 美股 10 大行业轮动热力图 &amp; Kritzman 吸收率</h2><span class="sec-sub" id="sectorRotSub">加载中…</span></div><div id="sectorRotBody" style="font-size:12.5px;color:#64748b">加载行业轮动数据…</div><div id="kritzmanArBox" style="margin-top:12px"></div>';
 
+// Mount S&P 500 Leaders + SEC Smart Money inside dedicated 🔎 强股与聪明钱 tab
 const ldrCard=document.createElement('section');
 ldrCard.className='card sec';
 ldrCard.id='sp500LeadersCard';
@@ -80,9 +103,11 @@ smCard.className='card sec';
 smCard.id='secSmartMoneyCard';
 smCard.innerHTML='<div class="sec-h"><h2>🕵️ SEC 聪明钱雷达（顶级机构 13F 季报 &amp; 高管 Form 4 增减持）</h2><span class="sec-sub" id="secSmSub">加载中…</span></div><div id="secSmBody" style="font-size:12.5px;color:#64748b">加载 SEC EDGAR 官方公告…</div>';
 
+if(panels.stocks){
+  panels.stocks.appendChild(ldrCard);
+  panels.stocks.appendChild(smCard);
+}
 if(panels.macro){
-  panels.macro.insertBefore(smCard,panels.macro.firstChild);
-  panels.macro.insertBefore(ldrCard,panels.macro.firstChild);
   panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
   panels.macro.insertBefore(riskRadarCard,panels.macro.firstChild);
 }
@@ -354,28 +379,12 @@ if(typeof MutationObserver!=='undefined'){
 }
 scheduleSync();
 
-// Tuck collapsed Legacy Core_Dragon / Review / History archive cleanly at page bottom (keeping Tab 1 100% pure X15_APEX)
-const archiveDetails=document.createElement('details');
-archiveDetails.id='legacyArchiveDetails';
-archiveDetails.className='card sec';
-archiveDetails.style.cssText='margin:14px auto 8px;max-width:1200px';
-const archiveSummary=document.createElement('summary');
-archiveSummary.style.cssText='cursor:pointer;font-weight:650;font-size:13px;color:#64748b;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px';
-archiveSummary.innerHTML='<span>📂 历史归档 · 旧版 Core_Dragon / Review 复盘 / History 跟踪趋势（点击展开）</span><span style="font-size:11.5px;font-weight:500">已停买 · 仅供历史存档查阅</span>';
-archiveDetails.appendChild(archiveSummary);
-const archiveBody=document.createElement('div');
-archiveBody.style.marginTop='12px';
-for(const id of legacyIds){const n=document.getElementById(id);if(n)archiveBody.appendChild(n);}
+// Cleanly remove obsolete legacy Core_Dragon / Review / History DOM nodes (archived permanently in git history)
+for(const id of legacyIds){const n=document.getElementById(id);if(n)n.remove();}
 const gridBottom=document.querySelector('.grid-bottom');
-if(gridBottom) archiveBody.appendChild(gridBottom);
+if(gridBottom) gridBottom.remove();
 document.querySelectorAll('.app > section.card').forEach(n=>{
-  if(!n.closest('[id^="tab-"]')&&n.id!=='runtimeStrip') archiveBody.appendChild(n);
+  if(!n.closest('[id^="tab-"]')&&n.id!=='runtimeStrip') n.remove();
 });
-if(archiveBody.children.length>0){
-  archiveDetails.appendChild(archiveBody);
-  const foot=document.getElementById('footInfo');
-  if(foot&&foot.parentNode) foot.parentNode.insertBefore(archiveDetails,foot);
-  else app.appendChild(archiveDetails);
-}
 select('strategy');
 })();

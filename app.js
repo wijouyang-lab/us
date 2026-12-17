@@ -1686,14 +1686,17 @@
         m.slice(0, 10).map(newsRow).join('');
     }
 
-    /* 持仓联动：只显示当前持仓 ticker（news.positions），空仓显示「暂无持仓」 */
+    /* 持仓联动：只显示当前真实持仓个股；熊市纯避险 ETF 期或无匹配个股时自动隐藏无关旧股 */
     var tk = news.ticker_news || {};
-    var positions = news.positions || [];
+    var positions = (news.positions || []).filter(function (sym) {
+      return Array.isArray(tk[sym]) && tk[sym].filter(isNewsVisible).length > 0;
+    });
     if (!positions.length) {
-      tEl.innerHTML = '<div class="news-sub">🏷️ 持仓 / 推荐联动</div>' +
-        '<div class="na">暂无持仓</div>';
+      tEl.innerHTML = '';
+      if (tEl.style) tEl.style.display = 'none';
       return;
     }
+    if (tEl.style) tEl.style.display = '';
     var pool = {};
     STOCKS.forEach(function (s) { if (s.ticker) pool[String(s.ticker).toUpperCase()] = (s.bucket || ''); });
     tEl.innerHTML = '<div class="news-sub">🏷️ 持仓 / 推荐联动</div>' + positions.map(function (sym) {
