@@ -138,9 +138,20 @@ def build_weekly_report(
 
 def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Generate Weekly Quant Digest")
-    ap.add_argument("--notify", action="store_true", help="Also push summary to configured ntfy/Bark/Telegram channels")
+    ap.add_argument("--notify", action="store_true", help="Always push summary to configured ntfy/Bark/Telegram channels")
+    ap.add_argument(
+        "--friday-notify",
+        action="store_true",
+        help="Push summary automatically only on Fridays (US market week close; UTC Friday/Saturday early AM)",
+    )
     args = ap.parse_args(argv)
-    build_weekly_report(notify=bool(args.notify))
+    should_notify = bool(args.notify)
+    if args.friday_notify and not should_notify:
+        # review.yml runs after NY close (Fri 16:00-22:00 ET = Fri 21:00..Sat 03:00 UTC)
+        now_utc = datetime.now(timezone.utc)
+        if (now_utc.weekday() == 4 and now_utc.hour >= 20) or (now_utc.weekday() == 5 and now_utc.hour <= 6):
+            should_notify = True
+    build_weekly_report(notify=should_notify)
     return 0
 
 

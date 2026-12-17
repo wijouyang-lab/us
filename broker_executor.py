@@ -636,9 +636,40 @@ def run_broker_cycle(
         recent_orders = adapter.get_recent_orders(limit=25)
 
     # Refresh final read-only snapshot for web dashboard
+    final_open_orders = adapter.get_open_orders() if (not sync_only and market_open) else open_orders
+    open_stop_map: Dict[str, Dict[str, object]] = {}
+    for oo in final_open_orders:
+        if str(oo.get("side", "")).upper() == "SELL" and "STOP" in str(oo.get("order_type", "")).upper():
+            sym_k = str(oo.get("symbol", "")).upper()
+            sp_val = float(oo.get("stop_price") or 0.0)
+            if sym_k and sp_val > 0 and sym_k not in open_stop_map:
+                open_stop_map[sym_k] = {
+                    "order_id": oo.get("order_id"),
+                    "stop_price": round(sp_val, 2),
+                    "qty": int(round(float(oo.get("qty") or 0))),
+                    "status": oo.get("status"),
+                }
+
     initial_cap = 50000.0
-    pos_list = [
-        {
+    pos_list = []
+    for _, p in sorted(positions.items(), key=lambda x: -x[1].market_value):
+        sym_u = p.symbol.upper()
+        is_cash_etf = sym_u in CASH_PROXY_ETF_SET
+        is_etf = sym_u in m.X11_ETF_SET
+        stp_info = open_stop_map.get(sym_u)
+        open_sp = stp_info["stop_price"] if stp_info else None
+        open_sq = stp_info["qty"] if stp_info else 0
+        cushion = (
+            round(((p.current_price - float(open_sp)) / p.current_price) * 100.0, 2)
+            if (open_sp is not None and p.current_price > 0)
+            else None
+        )
+        policy_lbl = (
+            "CASH_EXEMPT"
+            if is_cash_etf
+            else (f"ETF_BLACKSWAN_-{int(round(etf_stop_pct * 100))}%" if is_etf else f"STOCK_-{int(round(stop_pct * 100))}%")
+        )
+        pos_list.append({
             "symbol": p.symbol,
             "qty": p.qty,
             "avg_entry_price": round(p.avg_entry_price, 4),
@@ -647,10 +678,13 @@ def run_broker_cycle(
             "weight_pct": round((p.market_value / acct.equity * 100.0) if acct.equity > 0 else 0.0, 2),
             "unrealized_pl": round(p.unrealized_pl, 2),
             "unrealized_plpc": round(p.unrealized_plpc * 100.0, 2),
-            "is_etf": p.symbol in m.X11_ETF_SET,
-        }
-        for _, p in sorted(positions.items(), key=lambda x: -x[1].market_value)
-    ]
+            "is_etf": is_etf,
+            "is_cash_proxy": is_cash_etf,
+            "stop_policy": policy_lbl,
+            "open_stop_price": open_sp,
+            "open_stop_qty": open_sq,
+            "stop_cushion_pct": cushion,
+        })
 
     snapshot = {
         "schema": 1,

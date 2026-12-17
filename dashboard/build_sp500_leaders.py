@@ -160,6 +160,52 @@ def build_sp500_leaders(
     resilient.sort(key=lambda r: float(r["rel_spy_63d_pct"] if r["rel_spy_63d_pct"] is not None else -999.0), reverse=True)
     resilient_top = resilient[:top_resilient]
 
+    # Enrich only displayed shortlist (~30 stocks) with 30d price series, 20d high, theoretical adaptive stop & 14d earnings minefield
+    earnings_map: Dict[str, Dict[str, object]] = {}
+    cat_path = REPO / "dashboard" / "data" / "catalyst_timeline.json"
+    if cat_path.exists():
+        try:
+            cat_d = json.loads(cat_path.read_text(encoding="utf-8"))
+            for ev in (cat_d.get("events") or []):
+                if str(ev.get("category") or "") == "earnings" and ev.get("ticker"):
+                    tk_e = str(ev["ticker"]).strip().upper()
+                    du = ev.get("days_until")
+                    if tk_e and (tk_e not in earnings_map):
+                        earnings_map[tk_e] = {
+                            "earnings_date": ev.get("date"),
+                            "earnings_days_until": du,
+                            "earnings_minefield_14d": bool(du is not None and 0 <= int(du) <= 14),
+                        }
+        except Exception:
+            pass
+
+    def _enrich_item(item: Dict[str, object]) -> None:
+        tk = str(item.get("ticker") or "")
+        if tk in close_stk.columns:
+            s = close_stk[tk].dropna()
+            if len(s) >= 20:
+                hi20 = float(s.tail(20).max())
+                v60_dec = (float(item["vol60_pct"]) / 100.0) if item.get("vol60_pct") is not None else 0.24
+                stop_dist = min(0.26, max(0.12, 0.85 * v60_dec))
+                t_stop = round(hi20 * (1.0 - stop_dist), 2)
+                px_cur = float(item.get("close") or s.iloc[-1])
+                item["high_20d"] = round(hi20, 2)
+                item["theoretical_stop_price"] = t_stop
+                item["stop_cushion_pct"] = round(((px_cur - t_stop) / px_cur) * 100.0, 2) if px_cur > 0 else None
+            tail30 = s.tail(30)
+            item["spark_30d"] = [[dt.strftime("%Y-%m-%d"), round(float(v), 2)] for dt, v in tail30.items()]
+        einfo = earnings_map.get(tk)
+        if einfo:
+            item.update(einfo)
+        else:
+            item["earnings_date"] = None
+            item["earnings_days_until"] = None
+            item["earnings_minefield_14d"] = False
+
+    for lst in (x16_top, resilient_top):
+        for it in lst:
+            _enrich_item(it)
+
     return {
         "schema": 1,
         "status": "ok",

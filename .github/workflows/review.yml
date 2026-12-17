@@ -70,6 +70,12 @@ jobs:
           NOTIFY_DINGTALK_WEBHOOK: ${{ secrets.NOTIFY_DINGTALK_WEBHOOK }}
           NOTIFY_DISCORD_WEBHOOK: ${{ secrets.NOTIFY_DISCORD_WEBHOOK }}
           NOTIFY_BARK_URL: ${{ secrets.NOTIFY_BARK_URL }}
+          ALERT_NTFY_TOPIC: ${{ secrets.ALERT_NTFY_TOPIC }}
+          ALERT_BARK_URL: ${{ secrets.ALERT_BARK_URL }}
+          ALERT_TG_BOT_TOKEN: ${{ secrets.ALERT_TG_BOT_TOKEN }}
+          ALERT_TG_CHAT_ID: ${{ secrets.ALERT_TG_CHAT_ID }}
+          ALERT_DISCORD_WEBHOOK: ${{ secrets.ALERT_DISCORD_WEBHOOK }}
+          ALERT_PUSHPLUS_TOKEN: ${{ secrets.ALERT_PUSHPLUS_TOKEN }}
         run: |
           python quant_factor_price.py
           python mom_stop12_5.py --mode execute
@@ -81,6 +87,7 @@ jobs:
           python scripts/reconcile_audit.py --summary || true
           python scripts/weekly_digest.py || true
           python scripts/build_attribution.py || true
+          python scripts/generate_weekly_report.py --friday-notify || true
           python scripts/notify.py --check-events || true
 
       - name: 更新 $50,000 Portfolio Ledger
@@ -164,7 +171,7 @@ jobs:
           git rm -f us_stocks_pending_*.csv 2>/dev/null || true
 
           # MOM_STOP12.5 independent ledger payload (+ read-only Alpaca Paper snapshot, reconcile audit, weekly digest & attribution)
-          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/weekly_digest.json dashboard/data/attribution.json; do
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/weekly_digest.json dashboard/data/weekly_report.json docs/LATEST_WEEKLY_REPORT.md dashboard/data/attribution.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
 
@@ -205,7 +212,7 @@ jobs:
       - name: 提交 X15_APEX 独立账本（旧复盘跳过或失败时兜底）
         if: "!cancelled() && steps.x15_eod.outcome == 'success' && (steps.legacy_review.outcome != 'success' || hashFiles('.review_session_ready') == '' || hashFiles('.review_session_skipped') != '')"
         run: |
-          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/weekly_digest.json dashboard/data/attribution.json; do
+          for f in quant_factor_price_history.csv strategy_registry.json mom_stop12_5_meta.json mom_stop12_5_positions.csv mom_stop12_5_transactions.csv mom_stop12_5_pending_orders.csv mom_stop12_5_history.csv dashboard/data/mom_stop12_5.json dashboard/data/x11_shadow_race.json dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/weekly_digest.json dashboard/data/weekly_report.json docs/LATEST_WEEKLY_REPORT.md dashboard/data/attribution.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

@@ -87,4 +87,8 @@
 - [x] **5.2 5 合 1 免费开源能力集成**：本地托管 TradingView `lightweight-charts` v5.4.0 交互缩放图表、SEC EDGAR 官方免费 Form 13F（5 大顶级机构）& Form 4 高管增减持雷达、纯 NumPy QuantStats 机构风险归因与 6×6 相关性热力图、Finviz 行业树图、RFC 5545 宏观/FOMC `.ics` 日历订阅、`$0` 手机秒级推送（`notifications/alert_dispatcher.py` + `docs/MOBILE_ALERTS_SETUP.md`）。
 - [x] **5.3 6-Tab OMEGA 赛博指挥舱与移动端适配**：新增「📌 今日 10 秒投资速览」、华尔街危机三合一预警仪（HY OAS / 10Y-2Y / VIX-VIX3M）、未来 45 天催化时间轴、3D 线框地球与实时双时区钟、全站暗黑毛玻璃高对比度及 390px 手机竖屏自适应；金融新闻 18/18 免费中文翻译与央行鹰鸽加权情绪分类。
 - [x] **5.4 IBKR 迁移加固与本地理论账本整股对齐**：加固 `brokers/ibkr_paper.py`（补齐 `submit_moc_order`、全单 `outsideRth=False`、严格整股校验、`ping_session` 保活）、新增离线演练 `scripts/ibkr_migration_drill.py` 与 `docs/IBKR_MIGRATION_RUNBOOK.md`；将 `mom_stop12_5.py` 未来所有调仓/买入成交同步对齐为纯整数股（零改动 `X16_THERM` 选股信号与历史记录）。
-- [x] **5.5 历史三大危机回放器、自动周报与全仓库 1,500+ 回归审计**：`performance.html` 新增 2008/2020/2022 危机回撤压力对比器；新增 `scripts/generate_weekly_report.py`（产出 `docs/LATEST_WEEKLY_REPORT.md` 与 `dashboard/data/weekly_report.json` 并支持 `--notify` 手机推送）。
+- [x] **5.5 历史三大危机回放器、自动周报与全仓库 1,500+ 回归审计**：`performance.html` 新增 2008/2020/2022 危机回撤压力对比器；新增 `scripts/generate_weekly_report.py`（产出 `docs/LATEST_WEEKLY_REPORT.md` 与 `dashboard/data/weekly_report.json` 并接入 `review.yml` 周五盘后自动推送手机）。
+- [x] **5.6 实盘防坑闭环（非现金 ETF -10% 黑天鹅硬止损 + 8 大故障混沌压测 + What-If 压力模拟器 + 个股深度体检弹窗）**：
+  - `broker_executor.py` 为除 `SHY/SGOV/BIL/SHV` 现金短债外的所有非现金 ETF 自动挂出 `-10%` GTC 黑天鹅硬止损并在前端透视实时挂单价与安全垫，支持一键导出中文对账 CSV；
+  - `scripts/chaos_drill.py` 实现 8 大实盘极端故障（重复触发、未复权拆股 +52% 跳变、503 断网、部分成交止损错配、VIX 45 宏观熔断、开盘前 5 分抢跑、2.4% 净值漂移、AK/U 实盘密钥与外网网关）全自动混沌压测（`8/8 PASS`）并展示于 `performance.html`；
+  - Tab 3 标普龙头与 SEC Form 4 接入点击个股机构深度体检弹窗（`dashboard/stock_xray_modal.js`），含 30 日走势、理论自适应止损、14 天财报地雷预警与高管/13F 交叉验证。

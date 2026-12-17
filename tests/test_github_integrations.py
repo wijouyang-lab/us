@@ -233,5 +233,27 @@ def test_ibkr_migration_drill_and_weekly_report(tmp_path):
     assert (tmp_path / "weekly.md").exists()
     assert (tmp_path / "weekly.json").exists()
     assert "X16_THERM" in rep["markdown"]
-    assert "crisisReplayOut" in (ROOT / "performance.html").read_text(encoding="utf-8")
+    perf_txt = (ROOT / "performance.html").read_text(encoding="utf-8")
+    assert "crisisReplayOut" in perf_txt
+    assert "whatIfStressCard" in perf_txt
+    assert "weeklyReportCard" in perf_txt
+    assert "chaosDrillCard" in perf_txt
+
+
+def test_chaos_drill_8_scenarios_and_stock_xray_and_review_weekly_wiring(tmp_path):
+    from scripts.chaos_drill import run_chaos_drill
+
+    rep = run_chaos_drill(out_path=tmp_path / "chaos.json")
+    assert rep["passed"] is True
+    assert rep["passed_count"] == 8 and rep["total_count"] == 8
+    assert (tmp_path / "chaos.json").exists()
+
+    rev_wf = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
+    assert "generate_weekly_report.py --friday-notify" in rev_wf
+    assert "dashboard/data/weekly_report.json" in rev_wf
+
+    idx_txt = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "stock_xray_modal.js" in idx_txt
+    assert "openStockXray" in (ROOT / "dashboard" / "stock_xray_modal.js").read_text(encoding="utf-8")
+    assert "momExportCsvBtn" in (ROOT / "dashboard" / "mom_stop12_5.js").read_text(encoding="utf-8")
 

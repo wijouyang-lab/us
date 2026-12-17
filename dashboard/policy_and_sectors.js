@@ -213,6 +213,10 @@
       if (!body || !d || d.status !== 'ok') return;
 
       const sm = d.summary || {};
+      window.__SP500_LEADERS_MAP = window.__SP500_LEADERS_MAP || {};
+      (d.x16_candidates || []).concat(d.bear_resilient || []).forEach(it => {
+        if (it && it.ticker) window.__SP500_LEADERS_MAP[String(it.ticker).toUpperCase()] = it;
+      });
       if (sub) {
         sub.textContent = `截至 ${d.asof_date || '—'} · 标普 500 站上200日年线 ${sm.above_sma200_count}/${sm.universe_evaluated} 只 (${sm.above_sma200_pct}%) · 达标 X16 选股门槛 ${sm.passing_x16_filter_count} 只`;
       }
@@ -229,9 +233,12 @@
           const passBadge = x.passes_x16_filter
             ? '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#dcfce7;color:#166534">✅ 达标</span>'
             : '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#f1f5f9;color:#64748b">观察</span>';
+          const earnWarn = x.earnings_minefield_14d
+            ? ` <span style="padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:#fef3c7;color:#92400e" title="未来14天内发布财报：注意财报跳空风险">⚠️ 财报T-${esc(x.earnings_days_until)}d</span>`
+            : '';
           return `<tr>`
             + `<td style="color:#64748b;font-weight:700">#${idx + 1}</td>`
-            + `<td><strong style="font-size:13px;color:#0f172a">${esc(x.ticker)}</strong></td>`
+            + `<td><button type="button" class="xray-trigger" data-xray="${esc(x.ticker)}" style="background:none;border:none;padding:0;font-size:13px;font-weight:800;color:#0f172a;cursor:pointer" title="点击打开机构深度体检卡">🔎 ${esc(x.ticker)}</button>${earnWarn}</td>`
             + `<td style="color:#475569;font-size:11.5px">${esc(x.sector)}</td>`
             + `<td style="text-align:right;font-weight:600">$${Number(x.close || 0).toFixed(2)}</td>`
             + `<td style="text-align:right;${cStyle(x.ret_20d_pct)}">${fmtPct(x.ret_20d_pct)}</td>`
@@ -359,6 +366,7 @@
       if (!body || !d) return;
       const funds = Array.isArray(d.institutions_13f) ? d.institutions_13f : [];
       const f4 = Array.isArray(d.form4_insiders) ? d.form4_insiders : [];
+      window.__SEC_SM_DATA = d;
       if (sub) {
         sub.textContent = `SEC EDGAR 官方免费直连 · ${funds.length} 家顶级机构 13F · 高管公开市场增持 ${d.form4_buy_count || 0} 笔 / 减持 ${d.form4_sell_count || 0} 笔`;
       }
@@ -402,7 +410,7 @@
                   ? '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#dcfce7;color:#166534">🟢 高管增持</span>'
                   : '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:#fee2e2;color:#991b1b">🔴 内部减持</span>';
                 return `<tr style="${isBuy ? 'background:#f0fdf4' : ''}">`
-                  + `<td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:#0f172a;text-decoration:none">${esc(x.ticker)} ↗</a></td>`
+                  + `<td><button type="button" class="xray-trigger" data-xray="${esc(x.ticker)}" style="background:none;border:none;padding:0;font-weight:800;color:#0f172a;cursor:pointer" title="点击查看个股深度体检卡">🔎 ${esc(x.ticker)}</button> <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:#2563eb;text-decoration:none" title="打开 SEC 原件">↗</a></td>`
                   + `<td>${badge}</td>`
                   + `<td>${esc(x.insider)}</td>`
                   + `<td style="color:#64748b;font-size:11px">${esc(x.role)}</td>`
@@ -612,6 +620,13 @@
         : { bg: '#f0fdf4', bd: '#86efac', fg: '#166534', lbl: '🚨 宏观风险预警', val: '🟢 整体健康', sub: `HY ${hyV} · VIX/3M ${vtV} · 吸收率 ${arV}` });
 
     const evs = Array.isArray(cat && cat.events) ? cat.events : [];
+    window.__CATALYST_EARNINGS_MAP = window.__CATALYST_EARNINGS_MAP || {};
+    evs.forEach(e => {
+      if (e && e.category === 'earnings' && e.ticker) {
+        const tke = String(e.ticker).toUpperCase();
+        if (!window.__CATALYST_EARNINGS_MAP[tke]) window.__CATALYST_EARNINGS_MAP[tke] = e;
+      }
+    });
     const nextHi = evs.find(e => e.impact === 'high') || evs[0] || null;
     const catTile = nextHi
       ? {

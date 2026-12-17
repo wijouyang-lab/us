@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-17T15:00:56Z",
+  "passed": true,
+  "passed_count": 8,
+  "total_count": 8,
+  "scenarios": [
+    {
+      "id": "duplicate_webhook_idempotency",
+      "title_zh": "1. 外部触发 3 秒重复脉冲防重单",
+      "passed": true,
+      "detail": "首次提交 2 笔（买入+止损），3 秒后二次脉冲提交 0 笔重复单"
+    },
+    {
+      "id": "dirty_split_jump_kill_switch",
+      "title_zh": "2. 拆股未复权脏数据 (+52% 跳变) 熔断",
+      "passed": true,
+      "detail": "Kill Switch 瞬间截获 >45% 异常跳变，中止全部下单（0 笔成交）"
+    },
+    {
+      "id": "network_503_mid_execution",
+      "title_zh": "3. 卖后买前券商 503 断网保护",
+      "passed": true,
+      "detail": "先卖后买顺序已收回现金，遇 503 立即安全中断，绝无裸杠杆超买"
+    },
+    {
+      "id": "partial_fill_stop_qty_reconcile",
+      "title_zh": "4. 部分成交止损股数错配自动撤旧挂新",
+      "passed": true,
+      "detail": "旧 100 股错配止损单已自动撤销，重挂 NVDA 65 股 (-15%) 与 UUP 650 股 (-10%)"
+    },
+    {
+      "id": "macro_shock_vix45_spy_crash",
+      "title_zh": "5. 极端恐慌 (SPY -4.2% / VIX 45) 只卖不买",
+      "passed": true,
+      "detail": "宏观熔断自动放行防御卖出，100% 拦截高危新买单"
+    },
+    {
+      "id": "open_chop_window_deferral",
+      "title_zh": "6. 开盘前 5 分钟高滑点窗口拦截",
+      "passed": true,
+      "detail": "09:32 ET 自动顺延，避开开盘宽点差高滑点区"
+    },
+    {
+      "id": "equity_drift_kill_switch",
+      "title_zh": "7. 双账本净值漂移 >1.5% 强制叫停",
+      "passed": true,
+      "detail": "模拟 2.4% 净值漂移即刻触发账户熔断，阻止错账下单"
+    },
+    {
+      "id": "live_account_physical_lock",
+      "title_zh": "8. 实盘密钥 (AK/U账号) 与外网网关三重物理锁",
+      "passed": true,
+      "detail": "Alpaca AK 实盘密钥、IBKR U 实盘账号及非本地网关全部硬拦截"
+    }
+  ]
+}

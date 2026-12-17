@@ -63,8 +63,36 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
   </section>
 
   <section class="card">
-    <div class="card-h"><h2>🛡️ 实盘持仓风控与止损安全垫透视（US-50000-001）</h2><span class="muted small">宏观/避险 ETF 免个股止损；个股受移动止损 + 券商 -15% GTC 硬止损双重保护</span></div>
+    <div class="card-h"><h2>🛡️ 实盘持仓风控与止损安全垫透视（US-50000-001）</h2><span class="muted small">现金短债（SHY）免止损；非现金 ETF 挂券商 -10% 黑天鹅硬止损；个股受移动止损 + 券商 -15% GTC 硬止损双重保护</span></div>
     <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card" id="whatIfStressCard">
+    <div class="card-h"><h2>🔥 极端暴跌 What-If 压力模拟器（基于当前真实持仓）</h2><span class="muted small">拖动滑块即时测算黑天鹅冲击下的组合剩余净值与自动触发的护栏止损</span></div>
+    <div class="chart-pad">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button type="button" class="btn" data-wi="-12,-4,32">⚡ 闪崩日（美股 -12% / 非现金ETF -4% / VIX 32）</button>
+        <button type="button" class="btn" data-wi="-18,-11,42">🌊 股汇双杀（美股 -18% / 非现金ETF -11% / VIX 42）</button>
+        <button type="button" class="btn" data-wi="-35,-14,58">🌋 极端危机（美股 -35% / 非现金ETF -14% / VIX 58）</button>
+        <button type="button" class="btn" data-wi="0,0,18">↺ 重置</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px">
+        <div>
+          <label style="font-size:12px;font-weight:700;display:flex;justify-content:space-between"><span>美股 / 个股冲击</span><strong id="wiEqVal" style="color:#dc2626">-15%</strong></label>
+          <input id="wiEqSlider" type="range" min="-45" max="10" step="1" value="-15" style="width:100%"/>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;display:flex;justify-content:space-between"><span>非现金避险 ETF（UUP/GLD/TLT）</span><strong id="wiEtfVal" style="color:#d97706">-8%</strong></label>
+          <input id="wiEtfSlider" type="range" min="-20" max="15" step="1" value="-8" style="width:100%"/>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;display:flex;justify-content:space-between"><span>VIX 恐慌指数</span><strong id="wiVixVal" style="color:#7c3aed">38</strong></label>
+          <input id="wiVixSlider" type="range" min="12" max="75" step="1" value="38" style="width:100%"/>
+        </div>
+      </div>
+      <div class="kpis" id="whatIfOut" style="margin-bottom:8px"></div>
+      <div id="whatIfTriggers" style="font-size:12px;color:#475569"></div>
+    </div>
   </section>
 
   <section class="card" id="dualEquityCard">
@@ -76,6 +104,22 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     <div class="card-h"><h2>⚖️ CSV 理论开盘价 vs Alpaca 真实成交滑点账本</h2><span class="muted small" id="slipMeta">Loading…</span></div>
     <div id="execAuditStrip" style="padding:10px 16px;border-bottom:1px solid #eef1f6;background:#f8fafc;font-size:12px;color:#334155">Loading execution quality & Kill Switch audit…</div>
     <div class="table-wrap" id="slipWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card" id="weeklyReportCard">
+    <div class="card-h">
+      <h2>📋 机构周报 &amp; 持仓审计中心（Weekly Quant Digest）</h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="muted small" id="weeklyReportMeta">Loading weekly digest…</span>
+        <button type="button" class="btn" id="copyWeeklyBtn" style="padding:4px 10px;font-size:12px">📋 复制周报</button>
+      </div>
+    </div>
+    <div class="chart-pad" id="weeklyReportWrap"><div class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card" id="chaosDrillCard">
+    <div class="card-h"><h2>🧪 8 大极端故障混沌压测体检（Chaos Engineering Drill）</h2><span class="muted small" id="chaosDrillMeta">Loading chaos drill…</span></div>
+    <div class="chart-pad" id="chaosDrillWrap"><div class="muted">Loading…</div></div>
   </section>
 
   <section class="card">
@@ -241,10 +285,17 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
 
   // 4. Per-Position Stop-Cushion & Risk Table
   const pr=d.positions_risk||[];
+  const CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
+  window.__perfPositionsRisk=pr;
+  window.__perfBaseEquity=Number((ep&&ep.csv_equity)||50000);
+  if(typeof window.renderWhatIfStress==='function') window.renderWhatIfStress();
   document.getElementById('posRiskWrap').innerHTML=pr.length
     ?'<table><thead><tr><th>标的</th><th>类别</th><th>买入日 (天数)</th><th>股数</th><th>均价 → 现价</th><th>涨跌幅</th><th>市值 (占比)</th><th>浮盈亏</th><th>止损位 / 安全垫</th></tr></thead><tbody>'
       +pr.map(x=>{
-        const stp=x.stop_price?`${usd(x.stop_price)} (安全垫 ${pct(x.stop_cushion_pct)})`:'<span class="pill etf">ETF 免止损</span>';
+        const tkU=String(x.ticker||'').toUpperCase();
+        const stp=x.stop_price
+          ?`${usd(x.stop_price)} (安全垫 ${pct(x.stop_cushion_pct)})`
+          :(CASH_EX[tkU]?'<span class="pill etf">现金短债(免止损)</span>':`<span class="pill warn">🛡 黑天鹅 ${usd(Number(x.entry_price||x.last_price||0)*0.90)} (-10%)</span>`);
         const col=Number(x.unrealized_pnl)>=0?'#166534':'#b91c1c';
         return `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.asset_type)}</td><td>${esc(x.entry_date)} (${x.hold_days}d)</td><td>${x.shares}</td><td>${usd(x.entry_price)} → ${usd(x.last_price)}</td><td style="color:${col};font-weight:700">${pct(x.return_pct)}</td><td>${usd(x.market_value)} (${Number(x.weight_pct||0).toFixed(1)}%)</td><td style="color:${col};font-weight:700">${signedUsd(x.unrealized_pnl)}</td><td>${stp}</td></tr>`;
       }).join('')+'</tbody></table>'
@@ -347,6 +398,110 @@ function renderCapCalc(){
       +'</div>';
   }
 }
+fetch('./dashboard/data/weekly_report.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(wr=>{
+  const wrap=document.getElementById('weeklyReportWrap'), meta=document.getElementById('weeklyReportMeta');
+  if(!wrap||!wr) return;
+  if(meta) meta.textContent=`截至 ${wr.asof_date||'—'} · 自动同步 review.yml（周五收盘推送手机）`;
+  const mdRaw=String(wr.markdown||'');
+  const lines=mdRaw.split('\n').map(ln=>{
+    const s=ln.trim();
+    if(!s) return '';
+    if(s.startsWith('# ')) return '';
+    if(s.startsWith('## ')) return `<div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:#0f172a">${esc(s.slice(3))}</div>`;
+    if(s.startsWith('> ')) return `<div class="muted small" style="margin-bottom:6px">${esc(s.slice(2).replace(/`/g,''))}</div>`;
+    if(s.startsWith('- ')) return `<div style="font-size:12.5px;margin:2px 0;padding-left:10px">• ${esc(s.slice(2).replace(/\*\*/g,'').replace(/`/g,''))}</div>`;
+    return `<div style="font-size:12.5px;margin:2px 0">${esc(s)}</div>`;
+  }).join('');
+  wrap.innerHTML=`<div class="kpis" style="margin-bottom:10px">`
+    +`<div class="kpi"><div class="k-lbl">X16_THERM YTD</div><div class="k-val" style="font-size:18px;color:#166534">${pct(wr.x16_ytd_pct)}</div><div class="k-sub">状态 ${esc(wr.regime||'—')}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">跑赢标普 Alpha</div><div class="k-val" style="font-size:18px;color:${Number(wr.alpha_vs_spy_pct||0)>=0?'#166534':'#b91c1c'}">${pct(wr.alpha_vs_spy_pct)}</div><div class="k-sub">SPY YTD ${pct(wr.spy_ytd_pct)}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">Alpaca 真实净值</div><div class="k-val" style="font-size:18px">${usd(wr.broker_equity)}</div><div class="k-sub">OOS 已追踪 ${esc(wr.sessions_tracked||0)} / 20 交易日</div></div>`
+    +`<div class="kpi"><div class="k-lbl">宏观风险雷达</div><div class="k-val" style="font-size:16px">${esc(wr.overall_risk||'—')}</div><div class="k-sub">只读参考（不改策略）</div></div>`
+    +`</div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc">${lines}</div>`;
+  const cpBtn=document.getElementById('copyWeeklyBtn');
+  if(cpBtn){
+    cpBtn.onclick=()=>{
+      if(navigator.clipboard) navigator.clipboard.writeText(mdRaw).then(()=>{cpBtn.textContent='✅ 已复制';setTimeout(()=>cpBtn.textContent='📋 复制周报',1800);}).catch(()=>{});
+    };
+  }
+}).catch(()=>{});
+
+fetch('./dashboard/data/chaos_drill.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cd=>{
+  const wrap=document.getElementById('chaosDrillWrap'), meta=document.getElementById('chaosDrillMeta');
+  if(!wrap||!cd) return;
+  const sc=Array.isArray(cd.scenarios)?cd.scenarios:[];
+  if(meta){
+    meta.innerHTML=`<span class="pill ${cd.passed?'ok':'warn'}">${cd.passed?'✅ 全部通过':'⚠️ 存在异常'} ${cd.passed_count||0}/${cd.total_count||sc.length}</span> · 演练于 ${esc((cd.generated_at||'').replace('T',' ').slice(0,16))} UTC`;
+  }
+  wrap.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">'
+    +sc.map(x=>`<div style="border:1px solid ${x.passed?'#bbf7d0':'#fecaca'};border-radius:10px;padding:10px 12px;background:${x.passed?'#f0fdf4':'#fef2f2'}">`
+      +`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="font-size:12.5px;color:#0f172a">${esc(x.title_zh||x.id)}</strong><span class="pill ${x.passed?'ok':'warn'}">${x.passed?'PASS':'FAIL'}</span></div>`
+      +`<div style="font-size:11.5px;color:#475569;margin-top:4px">${esc(x.detail||'')}</div>`
+      +`</div>`).join('')
+    +'</div>';
+}).catch(()=>{});
+
+function renderWhatIfStress(){
+  const eqS=document.getElementById('wiEqSlider'), etfS=document.getElementById('wiEtfSlider'), vixS=document.getElementById('wiVixSlider');
+  const out=document.getElementById('whatIfOut'), trg=document.getElementById('whatIfTriggers');
+  if(!eqS||!etfS||!vixS||!out) return;
+  const eqPct=Number(eqS.value)/100, etfPct=Number(etfS.value)/100, vixVal=Number(vixS.value);
+  document.getElementById('wiEqVal').textContent=(eqPct>=0?'+':'')+Math.round(eqPct*100)+'%';
+  document.getElementById('wiEtfVal').textContent=(etfPct>=0?'+':'')+Math.round(etfPct*100)+'%';
+  document.getElementById('wiVixVal').textContent=String(vixVal);
+  const pr=window.__perfPositionsRisk||[];
+  const baseEq=Math.max(1000,Number(window.__perfBaseEquity)||50000);
+  const CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
+  let rawLoss=0, cappedLoss=0, fired=[];
+  pr.forEach(x=>{
+    const tk=String(x.ticker||'').toUpperCase();
+    const mv=Number(x.market_value||0);
+    if(mv<=0) return;
+    if(CASH_EX[tk]){
+      // 1-3Y T-Bill safe harbor: tiny +-0.3% sensitivity
+      const dCash=mv*(vixVal>=40?0.004:0.001);
+      rawLoss+=dCash; cappedLoss+=dCash;
+      return;
+    }
+    const isEtf=String(x.asset_type||'').toUpperCase().indexOf('ETF')>=0 || ['UUP','GLD','TLT','DBC','SLV','IEF','LQD','QQQ','SPY'].indexOf(tk)>=0;
+    const shock=isEtf?etfPct:eqPct;
+    const rawPnl=mv*shock;
+    const stopCap=isEtf?-0.10:-0.15;
+    const effShock=Math.max(shock,stopCap);
+    const capPnl=mv*effShock;
+    rawLoss+=rawPnl;
+    cappedLoss+=capPnl;
+    if(shock<stopCap){
+      fired.push(`${tk} 触发 ${isEtf?'-10% 非现金ETF':'-15% 个股'} GTC 硬止损（免额外亏损 ${usd(capPnl-rawPnl)}）`);
+    }
+  });
+  const postEq=baseEq+cappedLoss;
+  const postDd=(cappedLoss/baseEq)*100;
+  const saved=cappedLoss-rawLoss;
+  if(eqPct<=-0.03||vixVal>=35) fired.push(`宏观熔断护栏触发（SPY ≤ -3% 或 VIX ≥ 35 → 暂停全部新买入）`);
+  out.innerHTML=[
+    {lbl:'冲击后组合估算净值',val:usd(postEq),sub:`基准净值 ${usd(baseEq)}`,col:postDd<=-8?'#b91c1c':'#0f172a'},
+    {lbl:'护栏保护后估算盈亏',val:`${signedUsd(cappedLoss)} (${pct(postDd)})`,sub:`无硬止损裸扛将达 ${signedUsd(rawLoss)}`,col:cappedLoss>=0?'#166534':'#b91c1c'},
+    {lbl:'硬止损直接少亏金额',val:saved>1?`+${usd(saved)}`:'$0.00',sub:saved>1?'券商盘中 GTC 硬止损自动截断尾部暴跌':'当前冲击尚未击穿任何硬止损防线',col:saved>1?'#166534':'#64748b'},
+    {lbl:'触发护栏 / 止损数',val:`${fired.length} 项`,sub:vixVal>=35?'防黑天鹅状态：只允许卖出/止损':'正常监控状态',col:fired.length?'#d97706':'#166534'},
+  ].map(k=>`<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="font-size:17px;color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+  if(trg){
+    trg.innerHTML=fired.length
+      ?'<strong>⚡ 本情景自动触发的保护机制：</strong>'+fired.map(t=>`<span class="pill warn" style="margin:2px 4px">${esc(t)}</span>`).join('')
+      :'<span class="pill ok">✅ 当前冲击强度下所有持仓均在安全垫内，未触发硬止损。</span>';
+  }
+}
+window.renderWhatIfStress=renderWhatIfStress;
+['wiEqSlider','wiEtfSlider','wiVixSlider'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderWhatIfStress));
+document.querySelectorAll('[data-wi]').forEach(btn=>btn.addEventListener('click',()=>{
+  const parts=(btn.getAttribute('data-wi')||'0,0,18').split(',');
+  document.getElementById('wiEqSlider').value=parts[0];
+  document.getElementById('wiEtfSlider').value=parts[1];
+  document.getElementById('wiVixSlider').value=parts[2];
+  renderWhatIfStress();
+}));
+renderWhatIfStress();
+
 document.getElementById('capInput')?.addEventListener('input',renderCapCalc);
 document.querySelectorAll('[data-cap]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('capInput');if(i){i.value=b.getAttribute('data-cap');renderCapCalc();}}));
 renderCapCalc();

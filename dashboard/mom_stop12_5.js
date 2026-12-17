@@ -278,10 +278,28 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
       }).join('');
       posEl.innerHTML=tblShell(
         '当前持仓明细 ('+openPos.length+' 只)',
-        'US-50000-001 · '+esc(s.name||'X15_APEX'),
+        'US-50000-001 · '+esc(s.name||'X15_APEX')+' <button type="button" id="momExportCsvBtn" style="margin-left:8px;padding:3px 9px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">📥 导出对账 CSV</button>',
         ['代码','股数','均价','现价','市值','占比','浮盈亏','移动止损线'],
         posRows
       );
+      var expBtn=document.getElementById('momExportCsvBtn');
+      if(expBtn){
+        expBtn.onclick=function(){
+          var csvRows=[['类型','日期/状态','代码','方向','股数','成交/均价','现价/金额','浮盈亏/备注']];
+          openPos.forEach(function(x){
+            csvRows.push(['持仓',x.status||'OPEN',x.ticker||'','HOLD',Number(x.shares||0).toFixed(2),Number(x.entry_price||0).toFixed(4),Number(x.last_price||0).toFixed(4),Number(x.unrealized_pnl||0).toFixed(2)]);
+          });
+          (p.transactions||[]).forEach(function(t){
+            csvRows.push(['成交',t.execution_date||'',t.ticker||'',t.action||'',Number(t.shares||0).toFixed(2),Number(t.price||0).toFixed(4),Number(t.amount||0).toFixed(2),String(t.reason||'').replace(/,/g,' ')]);
+          });
+          var csv='\uFEFF'+csvRows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+          var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+          var a=document.createElement('a');
+          a.href=URL.createObjectURL(blob);
+          a.download='X16_THERM_reconcile_'+(new Date().toISOString().slice(0,10))+'.csv';
+          document.body.appendChild(a); a.click(); a.remove();
+        };
+      }
     } else {
       posEl.innerHTML='';
     }
@@ -376,10 +394,25 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     +'</div>';
   var pos=b.positions||[];
   if(pos.length){
-    html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th></tr></thead><tbody>'
+    var CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
+    html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th><th>券商 GTC 硬止损 / 安全垫</th></tr></thead><tbody>'
       +pos.map(function(p){
         var pl=Number(p.unrealized_pl||0), pc=pl>=0?'#166534':'#b91c1c';
-        return '<tr><td><strong>'+esc(p.symbol)+'</strong>'+(p.is_etf?' <span style="font-size:10px;color:#64748b">ETF</span>':'')+'</td><td>'+esc(p.qty)+'</td><td>'+money(p.avg_entry_price)+'</td><td>'+money(p.current_price)+'</td><td style="font-weight:700">'+money(p.market_value)+'</td><td>'+Number(p.weight_pct||0).toFixed(1)+'%</td><td style="color:'+pc+';font-weight:700">'+(pl>=0?'+':'')+money(pl)+' ('+(Number(p.unrealized_plpc||0)>=0?'+':'')+Number(p.unrealized_plpc||0).toFixed(2)+'%)</td></tr>';
+        var symU=String(p.symbol||'').toUpperCase();
+        var stpHtml='';
+        if(p.open_stop_price!==null&&p.open_stop_price!==undefined&&Number(p.open_stop_price)>0){
+          var cush=p.stop_cushion_pct!==null&&p.stop_cushion_pct!==undefined?Number(p.stop_cushion_pct):null;
+          var cCol=cush!==null&&cush<=3?'#dc2626':'#166534';
+          stpHtml='<span style="color:'+cCol+';font-weight:700">🛡 '+money(p.open_stop_price)+'</span>'
+            +(cush!==null?' <span style="font-size:10.5px;color:#64748b">(垫 '+(cush>=0?'+':'')+cush.toFixed(1)+'%)</span>':'');
+        }else if(p.is_cash_proxy||CASH_EX[symU]){
+          stpHtml='<span style="color:#64748b;font-size:11px">现金短债(免止损)</span>';
+        }else{
+          var pctLbl=p.is_etf?'-10%':'-15%';
+          var estPx=Number(p.avg_entry_price||p.current_price||0)*(p.is_etf?0.90:0.85);
+          stpHtml='<span style="color:#d97706;font-size:11px;font-weight:700" title="下次美股开盘执行时自动在 Alpaca 挂出 GTC 硬止损单">⏳ 待开盘挂 '+(estPx>0?money(estPx):'')+' ('+pctLbl+')</span>';
+        }
+        return '<tr><td><strong>'+esc(p.symbol)+'</strong>'+(p.is_etf?' <span style="font-size:10px;color:#64748b">ETF</span>':'')+'</td><td>'+esc(p.qty)+'</td><td>'+money(p.avg_entry_price)+'</td><td>'+money(p.current_price)+'</td><td style="font-weight:700">'+money(p.market_value)+'</td><td>'+Number(p.weight_pct||0).toFixed(1)+'%</td><td style="color:'+pc+';font-weight:700">'+(pl>=0?'+':'')+money(pl)+' ('+(Number(p.unrealized_plpc||0)>=0?'+':'')+Number(p.unrealized_plpc||0).toFixed(2)+'%)</td><td>'+stpHtml+'</td></tr>';
       }).join('')
       +'</tbody></table></div>';
   }
