@@ -11,7 +11,8 @@ Architecture:
   2. Gap-Up Limit Collar: block BUY if live price > +3.0% above ref close; approved BUYs use Limit Order
      at min(live_price * 1.003, ref_close * 1.03) — NEVER bare market orders on BUYs.
   3. Gap-Down Black-Swan Cancel: block BUY if live price < -7.0% below ref close (avoid catching falling knives).
-  4. Sell-Before-Buy + Integer Shares + -15% GTC Hard Stop on Individual Stocks (exempting macro/haven ETFs).
+  4. Sell-Before-Buy + Integer Shares + GTC Hard Crash Stops: -15% on Individual Stocks and -10% Black-Swan Stop
+     on Non-Cash Macro/Sector ETFs (only cash-proxy short-Treasury ETFs like SHY/SGOV/BIL/SHV remain exempt).
 
 Physical isolation:
   - Strictly paper-only (refuses any adapter where is_paper is not True).
@@ -51,9 +52,13 @@ BUY_GAP_UP_MAX = 0.03              # Limit Collar: block BUY if gapped up > +3.0
 BUY_GAP_DOWN_MIN = -0.07           # Black-Swan Guard: block BUY if gapped down < -7.0% vs reference close
 BUY_LIMIT_SLIP_BUFFER = 0.003      # +0.30% marketable limit buffer on approved BUYs
 SELL_LIMIT_SLIP_BUFFER = 0.005     # -0.50% marketable limit buffer on protective SELLs
-INTRADAY_HARD_STOP_PCT = 0.15      # R78B verified: wide -15% GTC broker stop on individual stocks (not ETFs)
+INTRADAY_HARD_STOP_PCT = 0.15      # R78B verified: wide -15% GTC broker stop on individual stocks
 INTRADAY_HARD_STOP_MIN_PCT = 0.12  # Floor: never tighter than -12% (avoid interfering with T+1 daily logic)
 INTRADAY_HARD_STOP_MAX_PCT = 0.15  # Ceiling: black-swan catastrophic protection cap (-15%)
+ETF_CATASTROPHIC_STOP_PCT = 0.10   # Wide -10% black-swan GTC hard stop on non-cash ETFs (UUP/GLD/TLT/DBC/QQQ...)
+ETF_CATASTROPHIC_STOP_MIN_PCT = 0.08
+ETF_CATASTROPHIC_STOP_MAX_PCT = 0.15
+CASH_PROXY_ETF_SET = frozenset({"SHY", "SGOV", "BIL", "SHV"})  # Cash-equivalent short-Treasury safe harbors (exempt)
 INTRADAY_STOP_REPLACE_TOL = 0.015  # Auto cancel-old / replace-new if open stop price drifts > 1.5% or qty differs
 OPEN_AVOID_FIRST_MINUTES = 5       # Avoid 09:30-09:35 ET opening-bell spread/slippage chop
 DEFAULT_TWAP_THRESHOLD_USD = 15000.0
@@ -90,6 +95,16 @@ def _validate_intraday_stop_pct(pct: float) -> float:
         raise ValueError(
             f"intraday_stop_pct must be between {INTRADAY_HARD_STOP_MIN_PCT:.2f} and "
             f"{INTRADAY_HARD_STOP_MAX_PCT:.2f} (12%-15% black-swan band), got {pct}"
+        )
+    return val
+
+
+def _validate_etf_stop_pct(pct: float) -> float:
+    val = float(pct)
+    if not (ETF_CATASTROPHIC_STOP_MIN_PCT <= val <= ETF_CATASTROPHIC_STOP_MAX_PCT):
+        raise ValueError(
+            f"etf_catastrophic_stop_pct must be between {ETF_CATASTROPHIC_STOP_MIN_PCT:.2f} and "
+            f"{ETF_CATASTROPHIC_STOP_MAX_PCT:.2f} (8%-15% ETF black-swan band), got {pct}"
         )
     return val
 
@@ -300,6 +315,7 @@ def run_broker_cycle(
     twap_wait_sec: float = DEFAULT_TWAP_WAIT_SEC,
     enable_intraday_stop: bool = True,
     intraday_stop_pct: float = INTRADAY_HARD_STOP_PCT,
+    etf_catastrophic_stop_pct: float = ETF_CATASTROPHIC_STOP_PCT,
     open_avoid_minutes: int = OPEN_AVOID_FIRST_MINUTES,
     price_history_csv: Optional[Path] = None,
     meta_json: Optional[Path] = None,
@@ -313,6 +329,7 @@ def run_broker_cycle(
     if exec_mode not in VALID_EXECUTION_MODES:
         raise ValueError(f"Unsupported execution_mode={execution_mode!r}; expected one of {VALID_EXECUTION_MODES}")
     stop_pct = _validate_intraday_stop_pct(intraday_stop_pct)
+    etf_stop_pct = _validate_etf_stop_pct(etf_catastrophic_stop_pct)
 
     ts_now = now_utc or datetime.now(timezone.utc)
     today_ny = _ny_today(ts_now)
@@ -561,14 +578,19 @@ def run_broker_cycle(
             if str(o.get("side", "")).upper() == "SELL" and "STOP" in str(o.get("order_type", "")).upper():
                 open_stops_by_sym.setdefault(str(o.get("symbol", "")).upper(), []).append(o)
 
-        # 3. Guardrail #4: Auto-synchronized wide -12%..-15% GTC crash stop on INDIVIDUAL STOCKS (exempting ETFs)
+        # 3. Guardrail #4: Auto-synchronized wide GTC crash stops on ALL risk assets:
+        #    - Individual stocks: -12%..-15% (default -15%)
+        #    - Non-cash Macro/Sector ETFs (UUP, GLD, TLT, DBC, SLV, QQQ...): -8%..-15% (default -10%)
+        #    - Cash-proxy short-Treasury ETFs (SHY, SGOV, BIL, SHV): exempt (final cash safe harbor)
         #    Auto cancel-old / replace-new whenever qty changes or stop price drifts > 1.5%; zero conflict with T+1 SELLs.
         if enable_intraday_stop:
             for sym, pos in sorted(positions.items()):
-                if sym in m.X11_ETF_SET or pos.qty < 1:
+                if sym in CASH_PROXY_ETF_SET or pos.qty < 1:
                     continue
+                is_etf_pos = sym in m.X11_ETF_SET
+                eff_stop_pct = etf_stop_pct if is_etf_pos else stop_pct
                 base_px = pos.avg_entry_price if pos.avg_entry_price > 0 else pos.current_price
-                stop_px = round(base_px * (1.0 - stop_pct), 2)
+                stop_px = round(base_px * (1.0 - eff_stop_pct), 2)
                 if stop_px <= 0:
                     continue
 
@@ -596,6 +618,7 @@ def run_broker_cycle(
                     continue
                 res = adapter.submit_stop_order(sym, "SELL", pos.qty, stop_px, coid, time_in_force="gtc")
                 todays_coids.add(coid)
+                stop_kind = "ETF black-swan" if is_etf_pos else "protective"
                 actions.append({
                     "symbol": sym,
                     "side": "SELL_STOP",
@@ -605,7 +628,7 @@ def run_broker_cycle(
                     "order_id": res.order_id,
                     "replaced_stops": replaced_count,
                     "detail": (
-                        f"protective -{stop_pct * 100:.1f}% GTC hard stop"
+                        f"{stop_kind} -{eff_stop_pct * 100:.1f}% GTC hard stop"
                         + (f" (auto-replaced {replaced_count} stale)" if replaced_count else "")
                     ),
                 })
@@ -647,6 +670,8 @@ def run_broker_cycle(
             "twap_threshold_usd": round(float(twap_threshold_usd), 2),
             "intraday_stop_enabled": bool(enable_intraday_stop),
             "intraday_stop_pct": round(-stop_pct * 100.0, 1),
+            "etf_catastrophic_stop_pct": round(-etf_stop_pct * 100.0, 1),
+            "cash_proxy_exempt_etfs": sorted(CASH_PROXY_ETF_SET),
         },
         "account": {
             "account_id": acct.account_id,
@@ -663,6 +688,8 @@ def run_broker_cycle(
             "buy_gap_up_max_pct": round(BUY_GAP_UP_MAX * 100.0, 1),
             "buy_gap_down_min_pct": round(BUY_GAP_DOWN_MIN * 100.0, 1),
             "intraday_hard_stop_pct": round(-stop_pct * 100.0, 1) if enable_intraday_stop else None,
+            "etf_catastrophic_stop_pct": round(-etf_stop_pct * 100.0, 1) if enable_intraday_stop else None,
+            "cash_proxy_exempt_etfs": sorted(CASH_PROXY_ETF_SET),
             "open_avoid_minutes": int(open_avoid_minutes),
             "execution_mode": exec_mode,
             "integer_shares_only": True,
@@ -791,6 +818,12 @@ def main() -> int:
         default=INTRADAY_HARD_STOP_PCT,
         help="Wide black-swan intraday stop on individual stocks (0.12 to 0.15)",
     )
+    ap.add_argument(
+        "--etf-stop-pct",
+        type=float,
+        default=ETF_CATASTROPHIC_STOP_PCT,
+        help="Wide black-swan intraday stop on non-cash ETFs such as UUP/GLD/TLT/DBC (0.08 to 0.15; SHY exempt)",
+    )
     ap.add_argument("--disable-intraday-stop", action="store_true", help="Disable optional intraday black-swan hard stops")
     ap.add_argument(
         "--open-avoid-minutes",
@@ -822,6 +855,7 @@ def main() -> int:
         twap_wait_sec=args.twap_wait_sec,
         enable_intraday_stop=not args.disable_intraday_stop,
         intraday_stop_pct=args.intraday_stop_pct,
+        etf_catastrophic_stop_pct=args.etf_stop_pct,
         open_avoid_minutes=args.open_avoid_minutes,
     )
     print(json.dumps({

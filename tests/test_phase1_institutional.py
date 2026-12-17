@@ -313,15 +313,18 @@ def test_open_avoid_window_twap2_split_and_moc_execution_modes():
     assert buys[0].client_order_id.endswith("_T1") and buys[1].client_order_id.endswith("_T2")
     assert snap_twap["execution_policy"]["mode"] == "twap2"
 
-    # 3. MOC mode submits Market-On-Close auction order
+    # 3. MOC mode submits Market-On-Close auction order (+ -10% black-swan GTC stop on non-cash ETF UUP)
     broker_moc = MockExecBroker(cash=50000.0, quotes=quotes)
     be.run_broker_cycle(
         broker_moc, pending_csv=pend, positions_csv=pos, output_json=out,
         now_utc=datetime(2026, 12, 15, 20, 30, tzinfo=timezone.utc), settle_wait_sec=0,
         execution_mode="moc",
     )
-    assert len(broker_moc.submitted) == 1
-    assert broker_moc.submitted[0].order_type == "MOC"
+    moc_buys = [o for o in broker_moc.submitted if o.side == "BUY"]
+    moc_stops = [o for o in broker_moc.submitted if o.order_type == "STOP"]
+    assert len(moc_buys) == 1
+    assert moc_buys[0].order_type == "MOC"
+    assert len(moc_stops) == 1 and moc_stops[0].symbol == "UUP" and abs(moc_stops[0].stop_price - 27.0) < 1e-6
 
     # 4. Verify AlpacaPaperAdapter.submit_moc_order payload uses TIF='cls'
     adp = AlpacaPaperAdapter(api_key="PKTESTKEY12345", secret_key="secret")

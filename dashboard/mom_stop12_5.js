@@ -250,9 +250,21 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
   if(posEl){
     var openPos=(p.positions||[]).filter(function(x){return String(x.status||'OPEN').toUpperCase()==='OPEN';});
     if(openPos.length){
+      var CASH_PROXY_ETFS={SHY:1,SGOV:1,BIL:1,SHV:1};
       var posRows=openPos.map(function(x){
         var upnl=Number(x.unrealized_pnl||0);
         var ucol=upnl>=0?'#166534':'#b91c1c';
+        var tkU=String(x.ticker||'').toUpperCase();
+        var stopCell='';
+        if(Number(x.stop_price||0)>0){
+          stopCell=money(x.stop_price);
+        }else if(CASH_PROXY_ETFS[tkU]){
+          stopCell='<span style="color:#64748b">现金短债(免止损)</span>';
+        }else{
+          var ep=Number(x.entry_price||x.last_price||0);
+          var cStop=ep>0?money(ep*0.90):'-10%';
+          stopCell='<span style="color:#d97706;font-weight:700" title="券商层自动挂出 -10% GTC 黑天鹅硬止损保命单（不干扰 X16_THERM 月末轮动）">🛡 黑天鹅 '+cStop+' (-10%)</span>';
+        }
         return '<tr>'
           +'<td><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;font-weight:800;color:#0f172a">'+esc(x.ticker)+'</span></td>'
           +'<td>'+Number(x.shares||0).toFixed(2)+'</td>'
@@ -261,7 +273,7 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
           +'<td style="font-weight:700">'+money(x.market_value)+'</td>'
           +'<td>'+Number(x.weight_pct||0).toFixed(1)+'%</td>'
           +'<td style="color:'+ucol+';font-weight:700">'+(upnl>=0?'+':'')+money(upnl)+'</td>'
-          +'<td>'+(Number(x.stop_price||0)>0?money(x.stop_price):'<span style="color:#64748b">ETF免止损</span>')+'</td>'
+          +'<td>'+stopCell+'</td>'
           +'</tr>';
       }).join('');
       posEl.innerHTML=tblShell(
@@ -360,7 +372,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.equity)+'</div></div>'
     +'<div><div style="color:#64748b">收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
     +'<div><div style="color:#64748b">可用现金</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.cash)+'</div></div>'
-    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">避开前'+(execPol.open_avoid_minutes||5)+'分 · 限价+'+(grd.buy_gap_up_max_pct||3)+'% / 止损'+(grd.intraday_hard_stop_pct!==null&&grd.intraday_hard_stop_pct!==undefined?grd.intraday_hard_stop_pct:-15)+'%</div></div>'
+    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">避开前'+(execPol.open_avoid_minutes||5)+'分 · 个股止损'+(grd.intraday_hard_stop_pct!==null&&grd.intraday_hard_stop_pct!==undefined?grd.intraday_hard_stop_pct:-15)+'% / 非现金ETF '+(grd.etf_catastrophic_stop_pct!==null&&grd.etf_catastrophic_stop_pct!==undefined?grd.etf_catastrophic_stop_pct:-10)+'%</div></div>'
     +'</div>';
   var pos=b.positions||[];
   if(pos.length){

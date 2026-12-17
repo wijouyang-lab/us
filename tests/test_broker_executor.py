@@ -160,7 +160,7 @@ def test_alpaca_paper_adapter_enforces_triple_physical_paper_lock():
         be.run_broker_cycle(fake_live, settle_wait_sec=0)
 
 
-def test_guardrails_block_gap_up_and_gap_down_and_attach_15pct_stop_only_on_stocks():
+def test_guardrails_block_gap_up_and_gap_down_and_attach_tiered_stops():
     d = _mk_tmp()
     pend = d / "pending.csv"
     pos = d / "pos.csv"
@@ -169,7 +169,8 @@ def test_guardrails_block_gap_up_and_gap_down_and_attach_15pct_stop_only_on_stoc
         {"order_id": "1", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "OKSTK", "side": "BUY", "target_weight": 0.10, "reference_price": 100.0, "status": "PENDING_NEXT_OPEN"},
         {"order_id": "2", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "GAPUP", "side": "BUY", "target_weight": 0.10, "reference_price": 100.0, "status": "PENDING_NEXT_OPEN"},
         {"order_id": "3", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "CRASH", "side": "BUY", "target_weight": 0.10, "reference_price": 100.0, "status": "PENDING_NEXT_OPEN"},
-        {"order_id": "4", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "UUP", "side": "BUY", "target_weight": 0.50, "reference_price": 30.0, "status": "PENDING_NEXT_OPEN"},
+        {"order_id": "4", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "UUP", "side": "BUY", "target_weight": 0.45, "reference_price": 30.0, "status": "PENDING_NEXT_OPEN"},
+        {"order_id": "5", "strategy_id": "X15_APEX", "signal_date": "2026-12-09", "eligible_execution_date": "2026-12-10", "ticker": "SHY", "side": "BUY", "target_weight": 0.30, "reference_price": 82.0, "status": "PENDING_NEXT_OPEN"},
     ]).to_csv(pend, index=False)
 
     broker = FakePaperBroker(
@@ -177,10 +178,11 @@ def test_guardrails_block_gap_up_and_gap_down_and_attach_15pct_stop_only_on_stoc
         quotes={
             "SPY": LiveQuote("SPY", 725.0, 724.0),
             "^VIX": LiveQuote("^VIX", 18.5, 19.0),
-            "OKSTK": LiveQuote("OKSTK", 101.0, 100.0),   # +1.0% -> ALLOWED
+            "OKSTK": LiveQuote("OKSTK", 101.0, 100.0),   # +1.0% -> ALLOWED (-15% stock GTC stop)
             "GAPUP": LiveQuote("GAPUP", 105.0, 100.0),   # +5.0% -> BLOCKED (> +3%)
             "CRASH": LiveQuote("CRASH", 91.0, 100.0),    # -9.0% -> BLOCKED (< -7%)
-            "UUP": LiveQuote("UUP", 30.10, 30.0),        # +0.3% -> ALLOWED (ETF exempt from stop)
+            "UUP": LiveQuote("UUP", 30.10, 30.0),        # +0.3% -> ALLOWED (-10% ETF black-swan GTC stop)
+            "SHY": LiveQuote("SHY", 82.00, 82.0),        #  0.0% -> ALLOWED (cash-proxy short-Treasury EXEMPT)
         },
     )
 
@@ -190,12 +192,14 @@ def test_guardrails_block_gap_up_and_gap_down_and_attach_15pct_stop_only_on_stoc
     )
 
     buys = [o for o in broker.submitted if o.side == "BUY"]
-    stops = [o for o in broker.submitted if o.order_type == "STOP"]
-    assert {o.symbol for o in buys} == {"OKSTK", "UUP"}
+    stops = {o.symbol: o for o in broker.submitted if o.order_type == "STOP"}
+    assert {o.symbol for o in buys} == {"OKSTK", "UUP", "SHY"}
     assert all(o.order_type == "LIMIT" and isinstance(o.qty, int) for o in buys)
-    # Only individual stock OKSTK receives the -15% GTC hard crash stop; ETF UUP is exempt!
-    assert [o.symbol for o in stops] == ["OKSTK"]
-    assert abs(stops[0].stop_price - round(101.0 * 0.85, 2)) < 1e-6
+    # Tiered crash stops: stock OKSTK gets -15%, non-cash ETF UUP gets -10%, cash-proxy SHY is exempt!
+    assert set(stops.keys()) == {"OKSTK", "UUP"}
+    assert abs(stops["OKSTK"].stop_price - round(101.0 * 0.85, 2)) < 1e-6
+    assert abs(stops["UUP"].stop_price - round(30.10 * 0.90, 2)) < 1e-6
+    assert snap["guardrails"]["etf_catastrophic_stop_pct"] == -10.0
 
     blocked = {a["symbol"]: a["detail"] for a in snap["last_run_actions"] if a["status"] == "BLOCKED_GUARDRAIL"}
     assert "GAP_UP_COLLAR" in blocked["GAPUP"]
