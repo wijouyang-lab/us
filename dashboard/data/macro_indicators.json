@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T13:21:06Z",
+  "generated_at": "2026-12-17T13:36:05Z",
   "source": "FRED + ISM + EIA",
   "count": 11,
   "ok": 11,
@@ -178,7 +178,7 @@
     {
       "key": "claims",
       "name": "每周初请失业金人数",
-      "value": 193.0,
+      "value": 181.0,
       "unit": "K",
       "date": "2026-11-01",
       "prev": null,
@@ -188,9 +188,9 @@
       "source_status": "fallback",
       "release_freq": "weekly",
       "release_rule": "每周四 美东08:30 (DOL)",
-      "next_release_date": "2026-12-17",
-      "next_release_et": "2026-12-17 08:30 ET",
-      "next_release_bj": "2026-12-17 21:30 北京"
+      "next_release_date": "2026-12-24",
+      "next_release_et": "2026-12-24 08:30 ET",
+      "next_release_bj": "2026-12-24 21:30 北京"
     }
   ],
   "fed_net_liquidity": {
