@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T14:51:39Z",
-  "asof": "2026-12-17T14:51:00Z",
+  "generated_at": "2026-12-17T14:58:35Z",
+  "asof": "2026-12-17T14:57:56Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -116,8 +116,8 @@
       "key": "news_bull",
       "label": "新闻利好",
       "group": "新闻",
-      "value": 1,
-      "unit": "/18",
+      "value": 3,
+      "unit": "/28",
       "status": "ok",
       "source": "news_data"
     },
@@ -125,8 +125,8 @@
       "key": "news_bear",
       "label": "新闻利空",
       "group": "新闻",
-      "value": 3,
-      "unit": "/18",
+      "value": 1,
+      "unit": "/28",
       "status": "ok",
       "source": "news_data"
     },
