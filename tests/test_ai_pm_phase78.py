@@ -62,11 +62,12 @@ def test_mcp_jsonrpc_server_exposes_8_isolated_tools():
 
     r_list = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = {t["name"] for t in r_list["result"]["tools"]}
-    assert len(TOOL_SPECS) == 11
+    assert len(TOOL_SPECS) == 13
     assert {
         "get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock",
         "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts",
         "get_macro_surprise_quadrant", "analyze_proposed_portfolio_risk",
+        "estimate_execution_slippage", "check_market_calendar_and_blackout",
     }.issubset(names)
     # Physical isolation: NO live broker order execution tool exists
     assert not any("alpaca" in n or "ibkr" in n or "live_order" in n for n in names)
@@ -393,7 +394,29 @@ def test_phase12_model_arena_daily_brief_and_12point_health_doctor(tmp_path):
     assert (tmp_path / "rk.json").exists() and (tmp_path / "brief.md").exists()
     assert "每日 AI-CIO 投委会简报" in (tmp_path / "brief.md").read_text(encoding="utf-8")
 
-    # 3. Full 12-Point Repository & CI Health Doctor
+    # 3. Full 14-Point Repository & CI Health Doctor
     doc = run_ci_health_doctor()
     assert doc["passed"] is True, [c for c in doc["checks"] if not c["passed"]]
-    assert doc["passed_count"] == 12 and doc["total_count"] == 12
+    assert doc["passed_count"] == 14 and doc["total_count"] == 14
+
+
+def test_phase13_liquidity_impact_nyse_calendar_and_demo_console(tmp_path):
+    from ai_pm.liquidity_impact import estimate_execution_slippage
+    from ai_pm.market_calendar import check_market_calendar_and_blackout
+    from scripts.ai_pm_demo_console import run_demo_console
+
+    # 1. Almgren-Chriss liquidity & slippage scaling: larger AUM increases estimated slippage & triggers twap2
+    s50k = estimate_execution_slippage({"UUP": 0.60, "SHY": 0.38}, equity_usd=50_000.0)
+    s5m = estimate_execution_slippage({"UUP": 0.60, "SHY": 0.38}, equity_usd=5_000_000.0)
+    assert s50k["weighted_est_slippage_bps"] > 0 and s5m["weighted_est_slippage_bps"] > s50k["weighted_est_slippage_bps"]
+    assert s50k["est_max_safe_aum_m_usd"] is not None and s50k["est_max_safe_aum_m_usd"] > 0.25
+    assert any(o["recommended_mode"] == "twap2" for o in s50k["orders"])
+
+    # 2. NYSE Calendar Guard: Christmas Eve half-day (13:00 ET / MOC 12:45 ET) & Christmas Day holiday
+    hd = check_market_calendar_and_blackout("2026-12-24", data_dir=tmp_path)
+    assert hd["is_open_session"] is True and hd["is_half_day"] is True and hd["moc_cutoff_et"] == "12:45 ET"
+    hol = check_market_calendar_and_blackout("2026-12-25", data_dir=tmp_path)
+    assert hol["is_open_session"] is False and hol["is_nyse_holiday"] is True and hol["next_trading_session"] == "2026-12-28"
+
+    # 3. 1-Command Demo Console runs cleanly end-to-end
+    assert run_demo_console() == 0

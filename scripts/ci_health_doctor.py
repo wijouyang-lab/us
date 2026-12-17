@@ -121,12 +121,12 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
             lock_ok = True
     _add("paper_locks", "7. Alpaca AK & IBKR U live credentials hard-blocked", lock_ok, "Triple paper locks armed")
 
-    # 8. All 11 MCP Tools discoverable & zero live-order tool exposed
+    # 8. All 13 MCP Tools discoverable & zero live-order tool exposed
     from ai_pm.mcp_server import TOOL_SPECS, handle_jsonrpc_request
     r_tools = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     t_names = [t["name"] for t in r_tools["result"]["tools"]]
-    mcp_ok = len(TOOL_SPECS) == 11 and len(t_names) == 11 and not any("alpaca" in n or "live_order" in n for n in t_names)
-    _add("mcp_11_tools", "8. All 11 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
+    mcp_ok = len(TOOL_SPECS) == 13 and len(t_names) == 13 and not any("alpaca" in n or "live_order" in n for n in t_names)
+    _add("mcp_13_tools", "8. All 13 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
 
     # 9. 20-Case Reasoning LLM Fuzz & Token Budget Benchmark
     from ai_pm.prompt_eval_bench import run_prompt_and_fuzz_benchmark
@@ -157,6 +157,26 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
     miss_docs = [d for d in req_docs if not (repo / d).exists() or (repo / d).stat().st_size < 200]
     _add("docs_complete", "12. All 5 institutional playbooks & runbooks present", len(miss_docs) == 0,
          f"{len(req_docs)}/{len(req_docs)} docs verified" if not miss_docs else f"missing: {miss_docs}")
+
+    # 13. Almgren-Chriss Liquidity Slippage & NYSE Calendar Guard live smoke check
+    from ai_pm.liquidity_impact import estimate_execution_slippage
+    from ai_pm.market_calendar import check_market_calendar_and_blackout
+    liq = estimate_execution_slippage({"UUP": 0.60, "SHY": 0.38}, equity_usd=50000.0)
+    cal_hd = check_market_calendar_and_blackout("2026-12-24", data_dir=repo / "dashboard" / "data")
+    cal_hol = check_market_calendar_and_blackout("2026-12-25", data_dir=repo / "dashboard" / "data")
+    ok_lc = (
+        liq.get("weighted_est_slippage_bps") is not None
+        and cal_hd.get("is_half_day") is True and cal_hd.get("moc_cutoff_et") == "12:45 ET"
+        and cal_hol.get("is_nyse_holiday") is True and cal_hol.get("is_open_session") is False
+    )
+    _add("liquidity_calendar", "13. Almgren-Chriss slippage & NYSE holiday/half-day guard", ok_lc,
+         f"slip={liq.get('weighted_est_slippage_bps')}bps, cap=${liq.get('est_max_safe_aum_m_usd')}M, 12-24 half-day & 12-25 holiday verified")
+
+    # 14. All 3 HTML pages wired with Cyber Dark high-contrast support
+    cy_js = (repo / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
+    ok_cy = all("cyber_theme.js" in (repo / pg).read_text(encoding="utf-8") for pg in ("index.html", "performance.html", "strategy_lab.html")) and ("#macroEulerArenaCard" in cy_js) and (".w .hero" in cy_js or "html.dark-theme .hero" in cy_js)
+    _add("cyber_3pages", "14. All 3 HTML pages wired with Cyber Dark high-contrast CSS", ok_cy,
+         "index.html + performance.html + strategy_lab.html verified")
 
     passed_n = sum(1 for c in checks if c["passed"])
     return {

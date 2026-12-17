@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:52:56Z",
+  "generated_at": "2026-12-17T15:57:33Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -52,7 +52,7 @@
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.934,
+    "vix_vix3m_ratio": 0.935,
     "kritzman_ar_pct": 78.02,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -68,9 +68,21 @@
   },
   "sentiment_and_policy": {
     "news_bullish_count": 7,
-    "news_bearish_count": 7,
-    "news_net_tilt": 0.0,
+    "news_bearish_count": 8,
+    "news_net_tilt": -0.067,
     "top_directional_news": [
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review",
+        "headline_cn": "嘉信理财 (Charles Schwab) 表示 Thinkorswim 中断是由于网络安全审查期间发现的可疑活动造成的"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Top News",
+        "headline": "S&P 500 surges 2%, Nasdaq jumps nearly 3% as tech stock comeback gains steam: Live updates",
+        "headline_cn": "随着科技股卷土重来，标准普尔 500 指数飙升 2%，纳斯达克指数上涨近 3%：实时更新"
+      },
       {
         "sentiment": "bearish",
         "source": "CNBC Top News",
@@ -79,9 +91,15 @@
       },
       {
         "sentiment": "bullish",
+        "source": "Reuters",
+        "headline": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+        "headline_cn": "标准普尔 500 指数、纳斯达克指数上涨 2%，芯片延续涨势；卢特尼克证词成为焦点"
+      },
+      {
+        "sentiment": "bearish",
         "source": "CNBC Top News",
-        "headline": "S&P 500 surges 2%, Nasdaq jumps 3% as tech stock comeback gains steam: Live updates",
-        "headline_cn": "随着科技股卷土重来，标准普尔 500 指数飙升 2%，纳斯达克指数上涨 3%：实时更新"
+        "headline": "JPMorgan says banks are trading like there’s a recession coming",
+        "headline_cn": "摩根大通表示，银行的交易方式就像经济衰退即将来临一样"
       },
       {
         "sentiment": "bearish",
@@ -91,7 +109,7 @@
       },
       {
         "sentiment": "bullish",
-        "source": "Bloomberg.com",
+        "source": "Bloomberg",
         "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
         "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
       },
@@ -100,24 +118,6 @@
         "source": "CNBC Finance",
         "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
         "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Top News",
-        "headline": "Proptech funding falls in 2026, but construction is a clear winner",
-        "headline_cn": "2026 年房地产科技资金将减少，但建筑业显然是赢家"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Top News",
-        "headline": "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
-        "headline_cn": "彼得森：金融体系最大的网络风险是美联储每天5万亿美元的Venmo"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "24/7 Wall St.",
-        "headline": "The S&P 500 Is on Track for Its Longest Monthly Losing Streak Since 2011",
-        "headline_cn": "标准普尔 500 指数有望迎来 2011 年以来最长的月度下跌"
       }
     ],
     "high_impact_policy": [
@@ -147,14 +147,6 @@
         "title": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
       },
       {
-        "date": "2026-12-15",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
-      },
-      {
         "date": "2026-12-14",
         "source": "白宫 / 财政 / 关税政策",
         "tags": [
@@ -169,10 +161,42 @@
           "关税贸易"
         ],
         "title": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
+      },
+      {
+        "date": "2026-12-11",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
       }
     ]
   },
   "catalysts_14d": {
+    "market_calendar": {
+      "schema": "ai_market_calendar.v1",
+      "date_ny": "2026-12-17",
+      "weekday": "Thursday",
+      "is_open_session": true,
+      "is_weekend": false,
+      "is_nyse_holiday": false,
+      "holiday_name": null,
+      "is_half_day": false,
+      "half_day_name": null,
+      "market_close_et": "16:00 ET",
+      "moc_cutoff_et": "15:45 ET",
+      "next_trading_session": "2026-12-18",
+      "macro_blackout_active": true,
+      "macro_blackout_events": [
+        {
+          "date": "2026-12-18",
+          "days_until": 1,
+          "category": "opex",
+          "title": "🧙 美股四巫日（股指/个股期货与期权同日到期）"
+        }
+      ],
+      "execution_advice": "HIGH_VOL_MACRO_EVENT_WINDOW -> keep strict limit collars (+0.3%/-0.5%), avoid aggressive chase"
+    },
     "upcoming_macro_high_impact": [
       {
         "date": "2026-12-18",
@@ -623,12 +647,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.63,
-      "broker_paper": 17.44,
-      "macro_risk_radar": 0.27,
-      "news_data": 0.52,
-      "policy_radar": 0.28,
-      "sp500_leaders": 0.28
+      "mom_stop12_5": 1.71,
+      "broker_paper": 17.52,
+      "macro_risk_radar": 0.1,
+      "news_data": 0.09,
+      "policy_radar": 0.1,
+      "sp500_leaders": 0.1
     },
     "stale_feeds": []
   },

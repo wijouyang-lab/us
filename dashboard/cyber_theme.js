@@ -334,6 +334,50 @@
     border-color: rgba(56, 189, 248, 0.38) !important;
     color: #e0f2fe !important;
   }
+  /* === Strategy Lab (strategy_lab.html) High-Contrast Cyber Dark Polish === */
+  html.dark-theme .hero,
+  html.dark-theme .w .card,
+  html.dark-theme .w .kpi {
+    background: rgba(11, 19, 38, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.26) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme .w .back,
+  html.dark-theme .w .ctrl-btn,
+  html.dark-theme .w .pill {
+    background: rgba(15, 25, 50, 0.88) !important;
+    border-color: rgba(56, 189, 248, 0.30) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme .w .pill.on,
+  html.dark-theme .w .ctrl-btn.on {
+    background: rgba(56, 189, 248, 0.24) !important;
+    border-color: #38bdf8 !important;
+    color: #ffffff !important;
+  }
+  html.dark-theme .w table,
+  html.dark-theme .w td {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(56, 189, 248, 0.16) !important;
+  }
+  html.dark-theme .w th {
+    background: rgba(15, 25, 50, 0.92) !important;
+    color: #93c5fd !important;
+    border-color: rgba(56, 189, 248, 0.24) !important;
+  }
+  html.dark-theme .w tr.active td {
+    background: rgba(56, 189, 248, 0.14) !important;
+    color: #ffffff !important;
+  }
+  html.dark-theme .w tbody tr:hover td {
+    background: rgba(56, 189, 248, 0.10) !important;
+  }
+  html.dark-theme .w .badge.active { background: rgba(16,185,129,.24) !important; color: #6ee7b7 !important; }
+  html.dark-theme .w .badge.challenger { background: rgba(245,158,11,.22) !important; color: #fcd34d !important; }
+  html.dark-theme .w .badge.baseline,
+  html.dark-theme .w .badge.archived { background: rgba(148,163,184,.22) !important; color: #cbd5e1 !important; }
+  html.dark-theme .w .badge.margin { background: rgba(249,115,22,.22) !important; color: #fdba74 !important; border-color: rgba(251,146,60,.45) !important; }
 
   /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
   html.dark-theme #momStrategySec,

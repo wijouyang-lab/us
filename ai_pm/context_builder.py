@@ -257,6 +257,11 @@ def build_ai_context_packet(
         macro_quad = compute_macro_surprise_quadrant(data_dir=data_dir, out_path=data_dir / "macro_surprise_quadrant.json")
     except Exception:
         macro_quad = {}
+    try:
+        from ai_pm.market_calendar import check_market_calendar_and_blackout
+        mkt_cal = check_market_calendar_and_blackout(data_dir=data_dir)
+    except Exception:
+        mkt_cal = {}
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -290,6 +295,7 @@ def build_ai_context_packet(
             "high_impact_policy": high_policy,
         },
         "catalysts_14d": {
+            "market_calendar": mkt_cal,
             "upcoming_macro_high_impact": upcoming_macro,
             "earnings_minefield_14d": earnings_minefield_14d,
         },

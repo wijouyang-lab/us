@@ -214,6 +214,19 @@ def tool_analyze_proposed_portfolio_risk(args: Dict[str, Any]) -> Dict[str, Any]
     return analyze_portfolio_risk(target_weights=tw, equity_usd=eq, lookback_days=lb)
 
 
+def tool_estimate_execution_slippage(args: Dict[str, Any]) -> Dict[str, Any]:
+    from ai_pm.liquidity_impact import estimate_execution_slippage
+    tw = dict(args.get("target_weights") or {})
+    eq = float(args.get("equity_usd", 50000.0))
+    return estimate_execution_slippage(target_weights=tw, equity_usd=eq)
+
+
+def tool_check_market_calendar_and_blackout(args: Dict[str, Any]) -> Dict[str, Any]:
+    from ai_pm.market_calendar import check_market_calendar_and_blackout
+    td = args.get("target_date")
+    return check_market_calendar_and_blackout(target_date=str(td) if td else None, data_dir=DATA_DIR)
+
+
 TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_portfolio_snapshot", "description": "Read current X16_THERM & Alpaca Paper equity, holdings, stop cushions & reconcile status.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_macro_crisis_radar", "description": "Read Fed Net Liquidity, HY OAS, 10Y-2Y curve, VIX/VIX3M, Kritzman AR & news sentiment.", "inputSchema": {"type": "object", "properties": {}}},
@@ -226,6 +239,8 @@ TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "fetch_sec_8k_alerts", "description": "Read official SEC EDGAR Form 8-K material disclosures (Item 4.02 restatements, 5.02 exec departures, 2.02 earnings).", "inputSchema": {"type": "object", "properties": {"ticker": {"type": "string"}}}},
     {"name": "get_macro_surprise_quadrant", "description": "Compute US Macro Economic Surprise Index (-100..+100) and Bridgewater 4-Quadrant regime (Goldilocks/Reflation/Stagflation/Slowdown).", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "analyze_proposed_portfolio_risk", "description": "Compute 60d covariance volatility, 95% VaR/CVaR, SPY beta, high-correlation pair warnings & exact Euler risk contributions for proposed target_weights.", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "equity_usd": {"type": "number"}, "lookback_days": {"type": "integer"}}, "required": ["target_weights"]}},
+    {"name": "estimate_execution_slippage", "description": "Almgren-Chriss square-root market impact, 20d ADV liquidity, execution mode (limit/twap2/reject) & safe AUM capacity estimator.", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "equity_usd": {"type": "number"}}, "required": ["target_weights"]}},
+    {"name": "check_market_calendar_and_blackout", "description": "Check NYSE full holidays, 13:00 ET early-close half-days (MOC cutoff 12:45 ET) & FOMC/CPI/NFP high-volatility blackout windows.", "inputSchema": {"type": "object", "properties": {"target_date": {"type": "string"}}}},
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
@@ -240,6 +255,8 @@ TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
     "fetch_sec_8k_alerts": tool_fetch_sec_8k_alerts,
     "get_macro_surprise_quadrant": tool_get_macro_surprise_quadrant,
     "analyze_proposed_portfolio_risk": tool_analyze_proposed_portfolio_risk,
+    "estimate_execution_slippage": tool_estimate_execution_slippage,
+    "check_market_calendar_and_blackout": tool_check_market_calendar_and_blackout,
 }
 
 

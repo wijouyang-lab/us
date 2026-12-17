@@ -147,3 +147,11 @@
 - [x] **12.1 多模型 AI 影子竞技场（`ai_pm/model_arena.py` → `dashboard/data/ai_model_arena.json`）**：支持 `X16_THERM` 数学锚点、4 角色投委会、语义排雷器及任意外接大模型同台独立 `$50,000` 整股复利赛马（15 bps 滑点 + 10 道硬风控），按净收益与合规率自动排名。
 - [x] **12.2 实盘欧拉风险快照与每日 AI-CIO 投研简报（`ai_pm/daily_brief_md.py`）**：产出 `dashboard/data/portfolio_risk_live.json` 与 `docs/LATEST_AI_DAILY_BRIEF.md`，并在 `performance.html` 上墙展示桥水四象限、60D 波动/VaR/Beta、精确欧拉风险贡献与多模型竞技场排行榜（同步适配赛博暗黑模式）。
 - [x] **12.3 12 项全仓库与 CI 自动化体检医生（`scripts/ci_health_doctor.py`）**：一键校验全部 YAML、并发锁、三页前端本地静态资源、13 份核心 JSON、零 `sklearn`、物理纸账户锁、11 个 MCP 工具、20 组模糊压测、12 题考场、8 大混沌压测与 5 份机构手册（`12/12 PASS` 并永久写进 pytest 守卫）。
+
+---
+
+## 阶段 13：Almgren-Chriss 滑点容量、NYSE 半天市/FOMC 禁区与 14 项全仓验收（已完成 ✅）
+
+- [x] **13.1 Almgren-Chriss 滑点与流动性容量估算器（`ai_pm/liquidity_impact.py` + MCP 工具 #12）**：基于本地 20 日日均成交额（`ADV20`）与 60 日波动实时估算单边滑点（bps）、占日成交比、自动推荐执行方式（`limit`/`twap2`/`ILLIQUID_REJECT`）与最大安全资金容量。
+- [x] **13.2 NYSE 休市/13:00 ET 半天市与 FOMC/CPI 交易禁区守卫（`ai_pm/market_calendar.py` + MCP 工具 #13）**：覆盖 2026–2028 全部 NYSE 休市与半天市（自动提示 MOC 12:45 ET 截单）并联动 `catalyst_timeline.json` 注入 `ai_context_packet.json`。
+- [x] **13.3 `strategy_lab.html` 赛博暗黑收官 + 1 命令演练台（`scripts/ai_pm_demo_console.py`）+ `ci_health_doctor.py` 升级至 `14/14 PASS`**。
