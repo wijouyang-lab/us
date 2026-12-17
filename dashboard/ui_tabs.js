@@ -379,12 +379,18 @@ if(typeof MutationObserver!=='undefined'){
 }
 scheduleSync();
 
-// Cleanly remove obsolete legacy Core_Dragon / Review / History DOM nodes (archived permanently in git history)
-for(const id of legacyIds){const n=document.getElementById(id);if(n)n.remove();}
+// Hide obsolete legacy Core_Dragon / Review / History sections cleanly (archived in git history;
+// kept in a hidden off-screen sink so legacy app.js renderers never throw on missing DOM nodes).
+const hiddenSink=document.createElement('div');
+hiddenSink.id='hiddenLegacySink';
+hiddenSink.style.display='none';
+hiddenSink.setAttribute('aria-hidden','true');
+for(const id of legacyIds){const n=document.getElementById(id);if(n)hiddenSink.appendChild(n);}
 const gridBottom=document.querySelector('.grid-bottom');
-if(gridBottom) gridBottom.remove();
+if(gridBottom) hiddenSink.appendChild(gridBottom);
 document.querySelectorAll('.app > section.card').forEach(n=>{
-  if(!n.closest('[id^="tab-"]')&&n.id!=='runtimeStrip') n.remove();
+  if(!n.closest('[id^="tab-"]')&&n.id!=='runtimeStrip'&&n.id!=='gmBar') hiddenSink.appendChild(n);
 });
+if(hiddenSink.children.length>0) app.appendChild(hiddenSink);
 select('strategy');
 })();

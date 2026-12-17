@@ -2787,7 +2787,8 @@
         '<div class="gm-c ' + (cVal === null ? 'na' : dirCls(cVal)) + '">' + cTxt + '</div></div>';
     });
     html += '</div>';
-    $('#gmBar').innerHTML = html;
+    var gmEl = $('#gmBar');
+    if (gmEl) gmEl.innerHTML = html;
   }
 
   /* Review 里程碑索引 key（normalize 里用 msKey 建 REV_MS 索引，供其它模块复用） */
@@ -2871,7 +2872,8 @@
     // Core 胜率：仅当样本（core_closed_count）≥ 10 时显示真实值；样本不足时显示「—」（不改数值逻辑）。
     var coreWinRate = (r.core_closed_win_rate !== null && (r.core_closed_count || 0) >= 10)
       ? r.core_closed_win_rate : null;
-    $('#reviewTiles').innerHTML =
+    var rtEl = $('#reviewTiles');
+    if (rtEl) rtEl.innerHTML =
       reviewTile('Core Closed', r.core_closed_count, r.core_closed_count_status, r.core_closed_unresolved) +
       reviewTile('Core Open', r.core_open_count, r.core_open_count_status, r.core_open_unresolved) +
       reviewTile('Actual Active', r.actual_active_count, r.actual_active_count_status, r.actual_active_unresolved) +
@@ -2892,7 +2894,8 @@
     }
     html += '<div class="note">统计口径与 review.py 保持一致（近 ' + (r.window_days || 30) +
       ' 天，Closed 需命中 CLOSED_STOCK_STATUSES 且能取到 PnL）。价格来源：' + esc(r.price_source || NA) + '</div>';
-    $('#reviewNotes').innerHTML = html;
+    var rnEl = $('#reviewNotes');
+    if (rnEl) rnEl.innerHTML = html;
   }
 
 
