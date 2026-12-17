@@ -1,26 +1,46 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-17T14:46:16Z",
+  "generated_at": "2026-12-17T15:21:40Z",
   "market_news": [
+    {
+      "headline": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
+      "datetime": 1797520877,
+      "summary": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "奥兹博士错过了道德截止日期，在联邦资助公告当天出售了医院债券"
+    },
     {
       "headline": "Lutnick says he expects Alice Huang to be indicted ‘very soon’: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html",
-      "datetime": 1797518640,
+      "datetime": 1797520595,
       "summary": "Follow Howard Lutnick’s Senate Banking testimony on Nvidia AI chips, U.S. export controls and what lawmakers want to know about shipments to China.",
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "卢特尼克表示，他预计爱丽丝·黄“很快”就会被起诉：实时更新"
     },
     {
-      "headline": "Nasdaq jumps for a second day as tech stocks attempt late 2026 comeback: Live updates",
+      "headline": "S&P 500 surges 2%, Nasdaq jumps 3% as tech stock comeback gains steam: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html",
-      "datetime": 1797518554,
+      "datetime": 1797520586,
       "summary": "Traders are weighing the tech-led rebound while concerns about rate hikes and cybersecurity continue to weigh on sentiment.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "科技股试图在 2026 年末卷土重来，纳斯达克指数连续第二天上涨：实时更新"
+      "headline_cn": "随着科技股卷土重来，标准普尔 500 指数飙升 2%，纳斯达克指数上涨 3%：实时更新"
+    },
+    {
+      "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "datetime": 1797520191,
+      "summary": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息"
     },
     {
       "headline": "New York City Council votes on delivery bill Amazon has fought for months",
@@ -33,8 +53,38 @@
       "headline_cn": "纽约市议会就送货法案进行投票 亚马逊已奋斗数月"
     },
     {
-      "headline": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+      "headline": "Stocks making the biggest moves Thursday: Moderna, Broadcom, Lennar, MillerKnoll & more",
       "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1797518253,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周四涨幅最大的股票：Moderna、Broadcom、Lennar、MillerKnoll 等"
+    },
+    {
+      "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5",
+      "datetime": 1797518232,
+      "summary": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
+    },
+    {
+      "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+      "datetime": 1797517928,
+      "summary": "The policymaker noted there are growing signs that while price increases from energy and tariffs are beginning to wane",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
+    },
+    {
+      "headline": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+      "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
       "datetime": 1797517801,
       "summary": "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers.",
@@ -61,26 +111,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数"
-    },
-    {
-      "headline": "The VIP events topping the calendar for the ultra-wealthy in 2027",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/the-vip-events-topping-the-calendar-for-the-ultra-wealthy-in-2027.html",
-      "datetime": 1797516693,
-      "summary": "CNBC is launching the Inside Wealth Calendar — your guide to the most intriguing events on the global wealth circuit in 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2027 年超级富豪日历上最重要的 VIP 活动"
-    },
-    {
-      "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "datetime": 1797516542,
-      "summary": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息"
     },
     {
       "headline": "Proptech funding falls in 2026, but construction is a clear winner",
@@ -123,16 +153,6 @@
       "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么"
     },
     {
-      "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5",
-      "datetime": 1797514782,
-      "summary": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
-    },
-    {
       "headline": "Here are Thursday's biggest analyst calls: Nvidia, SpaceX, Wells Fargo, Microsoft, Oracle, Cava, & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/thursdays-top-analyst-calls-on-wall-street-include-spacex-nvidia.html",
@@ -171,16 +191,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "今日美国股市：标普 500 指数期货因技术实力和数据观察而攀升"
-    },
-    {
-      "headline": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
-      "datetime": 1797513118,
-      "summary": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "奥兹博士错过了道德截止日期，在联邦资助公告当天出售了医院债券"
     },
     {
       "headline": "JPMorgan says Wells Fargo is the best bank to buy at a tough time for the sector",
@@ -261,16 +271,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "人工智能股票抛售已经到来，市场状况良好"
-    },
-    {
-      "headline": "Berkshire Hathaway Stock Gained 26% While the S&P 500 Lost Nearly Half Its Value From 2000 to 2002. Can It Hold Up Like That Again?",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQTlJOekE5LUxFRkMwTEtpOVkyOXVCaDlTczVnWG90TGo3ZTg3WC1Cdzh2MXM3SDVoVE9SZDVVX2NwMmYxNGRJSnVRbk5EQWZVdi00X3pWVlZqQWQtVFNFLWJ5cjlDUFdBSUs0VFhBS2hnMEhLTGdTaTFlRGhpaE5TTlBUMk9iWXRJVkZ3d09scDctNEF3MzJENG5zbTdnRmxzNVA3MHJWN1FJZWMxb29XUk9SZkJZUlVLTGdLR3Q3Q2tZQmVXRkd3X3hvbmxRa3hWX0liWGtQMno4cmI3cXQ2aWR5TVlvQVluYm13bmJZTzh1NGpyaXBrN19haXpEdXM?oc=5",
-      "datetime": 1797501602,
-      "summary": "Berkshire Hathaway Stock Gained 26% While the S&P 500 Lost Nearly Half Its Value From 2000 to 2002. Can It Hold Up Like That Again? The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "从 2000 年到 2002 年，伯克希尔·哈撒韦公司的股票上涨了 26%，而标准普尔 500 指数则下跌了近一半。它能再次保持这样的势头吗？"
     },
     {
       "headline": "The Stock Market Has Done This Only 14 Times in the Last 50 Years, and History Is Clear About What Comes Next in 2027",
