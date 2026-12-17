@@ -114,3 +114,12 @@
 - [x] **8.1 多模型统一路由与双模型共识闸门（`ai_pm/llm_router.py`）**：原生支持 OpenAI/DeepSeek、Gemini、Anthropic Claude 及本地 Ollama（严格 localhost 锁），内置每日 Token 预算上限、JSON 自动修复与双模型分歧自动回退 `X16_THERM` 机制。
 - [x] **8.2 Human-in-the-Loop 半自动审批流（`ai_pm/approval_gate.py`）**：偏离 `≥5%` 或触发个股否决时生成限时审批单，超时 30 分钟未人工批准自动安全回退冻结 `X16_THERM` 基准。
 - [x] **8.3 历史 PIT 事件排雷离线实证回测（`scripts/ai_historical_replay.py`）**：扫描 2022–2026 真实放量暴跌冲击与系统性危机减仓阀，量化误杀率并沉淀实证结论至 `docs/PHASE8_AI_EVENT_VETO_REPLAY.md`。
+
+---
+
+## 阶段 9：AI 操盘全链路合龙、真模型实考与全仓终极验收封箱（已完成 ✅）
+
+- [x] **9.1 统一每日 AI 操盘总控（`ai_pm/run_daily_ai_desk.py`）**：一条命令打通上下文防注入打包 → 4 角色投委会 / 多模型双共识路由 → 10 道硬风控笼子 → 半自动审批入队 → 审计日记 + 5/20 日归因 → 独立 `$50K` 影子复利账本 → 主动手机预警，并接入 `review.yml`。
+- [x] **9.2 12 题考场升级真大模型实考模式（`ai_pm/stress_exam.py --live`）**：支持对任意真实 Gemini / Claude / DeepSeek / OpenAI / Ollama 模型现场跑通 12 道黑天鹅与注入考题并出具上岗证书。
+- [x] **9.3 《AI 操盘接入与晋升实盘操作手册》与 MCP 模板**：交付 `docs/AI_PM_OPERATIONS_PLAYBOOK.md` 与 `ai_pm/mcp_config.example.json`。
+- [x] **9.4 赛博暗黑高对比度收官与全仓库 1,530+ 单测 100% 全绿封箱**。

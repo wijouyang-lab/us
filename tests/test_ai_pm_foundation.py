@@ -181,9 +181,8 @@ def test_proactive_risk_alert_monitor_triggers(tmp_path):
 
 def test_phase6_wiring_in_review_and_performance():
     rev = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
-    assert "ai_pm/context_builder.py" in rev
-    assert "ai_pm/shadow_pm.py" in rev
-    assert "scripts/risk_alert_monitor.py" in rev
+    assert "ai_pm/run_daily_ai_desk.py" in rev
+    assert "dashboard/data/ai_shadow_ledger.json" in rev
     perf = (ROOT / "performance.html").read_text(encoding="utf-8")
     assert "aiShadowPmCard" in perf
     assert (ROOT / "ai_pm" / "global_arsenal.json").exists()

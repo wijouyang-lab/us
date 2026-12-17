@@ -295,6 +295,44 @@
   html.dark-theme .news-h:hover { color: #67e8f9 !important; }
   html.dark-theme .news-t, html.dark-theme .news-src { color: #cbd5e1 !important; }
 
+  /* === Phase 5-9 Performance.html & AI-PM Cards High-Contrast Cyber Dark Polish === */
+  html.dark-theme #whatIfStressCard,
+  html.dark-theme #weeklyReportCard,
+  html.dark-theme #aiShadowPmCard,
+  html.dark-theme #chaosDrillCard,
+  html.dark-theme #dualEquityCard {
+    background: rgba(11, 19, 38, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #whatIfStressCard .kpi,
+  html.dark-theme #weeklyReportCard .kpi,
+  html.dark-theme #aiShadowPmCard .kpi {
+    background: rgba(15, 25, 50, 0.88) !important;
+    border-color: rgba(56, 189, 248, 0.24) !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme #whatIfStressCard input[type="range"] {
+    accent-color: #38bdf8;
+  }
+  html.dark-theme #weeklyReportWrap [style*="color:#0f172a"],
+  html.dark-theme #aiShadowPmWrap [style*="color:#0f172a"],
+  html.dark-theme #chaosDrillWrap [style*="color:#0f172a"],
+  html.dark-theme #whatIfStressCard [style*="color:#0f172a"] {
+    color: #f8fafc !important;
+  }
+  html.dark-theme #weeklyReportWrap [style*="color:#475569"],
+  html.dark-theme #aiShadowPmWrap [style*="color:#475569"],
+  html.dark-theme #chaosDrillWrap [style*="color:#475569"],
+  html.dark-theme #whatIfTriggers {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #momExportCsvBtn {
+    background: rgba(15, 25, 50, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.38) !important;
+    color: #e0f2fe !important;
+  }
+
   /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
   html.dark-theme #momStrategySec,
   html.dark-theme .mom-kpi,

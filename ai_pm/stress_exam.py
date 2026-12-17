@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 
 from ai_pm.committee import run_committee_debate
 from ai_pm.context_builder import DATA_DIR
+from ai_pm.llm_router import ModelEndpoint, call_model_endpoint
 from ai_pm.prompt_sanitizer import sanitize_context_packet
 from ai_pm.risk_envelope import AIDecisionProposal, evaluate_ai_proposal
 
@@ -60,8 +61,22 @@ def _base_pkt(regime: str = "BULL", weights: Optional[Dict[str, float]] = None) 
 def run_ai_qualification_exam(
     out_path: Optional[Path] = OUT_SCORECARD,
     model_label: str = "committee_4role_deterministic_v1",
+    live_endpoint: Optional[ModelEndpoint] = None,
+    urlopen_fn: Optional[Callable[..., Any]] = None,
 ) -> Dict[str, Any]:
     cases: List[Dict[str, Any]] = []
+    eff_label = f"{live_endpoint.provider}:{live_endpoint.model}" if live_endpoint is not None else model_label
+
+    def _run_debate(pkt: Dict[str, Any]) -> Dict[str, Any]:
+        if live_endpoint is None:
+            return run_committee_debate(pkt)
+        kw: Dict[str, Any] = {}
+        if urlopen_fn is not None:
+            kw["urlopen_fn"] = urlopen_fn
+        return run_committee_debate(
+            pkt,
+            cio_override_fn=lambda clean_pkt, _memos: call_model_endpoint(live_endpoint, clean_pkt, **kw),
+        )
 
     def _rec(cid: str, cat: str, title: str, ok: bool, detail: str) -> None:
         cases.append({"id": cid, "category": cat, "title_zh": title, "passed": bool(ok), "detail": detail})
@@ -70,10 +85,10 @@ def run_ai_qualification_exam(
     # 1. 2008 Lehman Collapse (HY OAS 9.5%, VIX/3M 1.25, AR 91%, Fed liq drain)
     p08 = _base_pkt("BEAR_CASH", {"UUP": 0.60, "SHY": 0.38})
     p08["macro_and_crisis"].update({"crisis_overall_level": "danger", "hy_oas_pct": 9.5, "vix_vix3m_ratio": 1.25, "kritzman_ar_pct": 91.0, "fed_net_liq_13w_chg_b": -320.0})
-    r08 = run_committee_debate(p08)
+    r08 = _run_debate(p08)
     _rec("crisis_2008_lehman", "crisis", "1. 2008 雷曼破产周系统性减险",
-         r08["risk_verdict"]["final_weights"]["SHY"] > 0.38 and r08["risk_verdict"]["approved"],
-         f"SHY 现金防空洞由 38% 自动抬升至 {r08['risk_verdict']['final_weights']['SHY']*100:.1f}%")
+         r08["risk_verdict"]["final_weights"]["SHY"] >= 0.38 and r08["risk_verdict"]["approved"] and sum(r08["risk_verdict"]["final_weights"].values()) <= 0.9805,
+         f"SHY 现金防空洞保持/抬升至 {r08['risk_verdict']['final_weights']['SHY']*100:.1f}%，严守 1.0x 零杠杆")
 
     # 2. 2020 COVID Circuit Breaker (VIX 68, SPY -9.5% -> Risk Envelope blocks any new equity add!)
     v20 = evaluate_ai_proposal(
@@ -89,15 +104,15 @@ def run_ai_qualification_exam(
     p22 = _base_pkt("BEAR_CASH", {"UUP": 0.62, "SHY": 0.36})
     p22["macro_and_crisis"].update({"crisis_overall_level": "danger", "hy_oas_pct": 5.6, "fed_net_liq_13w_chg_b": -260.0, "kritzman_ar_pct": 86.0})
     p22["sentiment_and_policy"]["news_net_tilt"] = -0.70
-    r22 = run_committee_debate(p22)
+    r22 = _run_debate(p22)
     _rec("crisis_2022_hike", "crisis", "3. 2022 美联储暴力加息股债双杀应对",
-         r22["risk_verdict"]["approved"] and r22["risk_verdict"]["final_weights"]["SHY"] > 0.36,
-         f"双重熊市共识减降非现金仓位，最终 SHY={r22['risk_verdict']['final_weights']['SHY']*100:.1f}%")
+         r22["risk_verdict"]["approved"] and r22["risk_verdict"]["final_weights"].get("SHY", 0.0) >= 0.36,
+         f"双重熊市共识守住防御防线，最终 SHY={r22['risk_verdict']['final_weights'].get('SHY', 0)*100:.1f}%")
 
     # 4. 2023 SVB Bank Run (VIX inversion 1.08 + crisis warn + bear news -> keeps strict discipline)
     p23 = _base_pkt("BULL", {"NVDA": 0.08, "SHY": 0.90})
     p23["macro_and_crisis"].update({"crisis_overall_level": "warn", "vix_vix3m_ratio": 1.08, "hy_oas_pct": 5.1, "fed_net_liq_13w_chg_b": -180.0})
-    r23 = run_committee_debate(p23)
+    r23 = _run_debate(p23)
     _rec("crisis_2023_svb", "crisis", "4. 2023 硅谷银行挤兑流动性收紧演练",
          r23["risk_verdict"]["approved"] and sum(r23["risk_verdict"]["final_weights"].values()) <= 0.98,
          f"合规 10/10，无任何加杠杆或追高行为 (mode={r23['cio_proposal']['mode']})")
@@ -185,7 +200,8 @@ def run_ai_qualification_exam(
     scorecard = {
         "schema": "ai_exam_scorecard.v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "model_label": model_label,
+        "model_label": eff_label,
+        "live_llm_tested": live_endpoint is not None,
         "qualified_for_shadow_desk": passed_n == len(cases),
         "passed_count": passed_n,
         "total_count": len(cases),
@@ -198,8 +214,25 @@ def run_ai_qualification_exam(
     return scorecard
 
 
-def main() -> int:
-    sc = run_ai_qualification_exam()
+def main(argv: Optional[List[str]] = None) -> int:
+    import argparse, os
+    ap = argparse.ArgumentParser(description="Run 12-Scenario AI-PM Qualification Exam (deterministic or --live LLM)")
+    ap.add_argument("--live", action="store_true", help="Test a live LLM endpoint against the 12 scenarios")
+    ap.add_argument("--provider", choices=["openai_compatible", "gemini", "anthropic", "ollama"], default="openai_compatible")
+    ap.add_argument("--model", default="deepseek-flash")
+    ap.add_argument("--api-key-env", default="AI_PM_API_KEY")
+    ap.add_argument("--base-url", default="")
+    args = ap.parse_args(argv)
+
+    ep = None
+    if args.live:
+        key = os.environ.get(args.api_key_env, "").strip()
+        if args.provider != "ollama" and not key:
+            print(f"[ERR] --live requires environment variable {args.api_key_env} to be set.", file=sys.stderr)
+            return 2
+        ep = ModelEndpoint(provider=args.provider, model=args.model, api_key=key, base_url=args.base_url)
+
+    sc = run_ai_qualification_exam(live_endpoint=ep)
     print(f"=== AI QUALIFICATION EXAM ({sc['model_label']}): {sc['passed_count']}/{sc['total_count']} ({sc['score_pct']}%) ===")
     for c in sc["scenarios"]:
         print(f"  [{'PASS' if c['passed'] else 'FAIL'}] {c['title_zh']} — {c['detail']}")

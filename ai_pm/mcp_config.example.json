@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "us-quant-ai-pm": {
+      "command": "python",
+      "args": [
+        "ai_pm/mcp_server.py"
+      ],
+      "cwd": "C:/Users/ouyan/Desktop/us-work/us",
+      "description": "Read-only & sandboxed US Quant AI-PM institutional tool server (8 tools, zero live broker execution)"
+    }
+  }
+}

@@ -185,3 +185,69 @@ def test_human_in_the_loop_approval_gate_and_timeout_fallback(tmp_path):
     decide_ticket(tk["ticket_id"], approve=True, queue_path=q_path, now_utc=t0 + timedelta(minutes=5))
     r_app = resolve_effective_weights(tk["ticket_id"], queue_path=q_path, now_utc=t0 + timedelta(minutes=6))
     assert r_app["used_ai"] is True and r_app["weights"] == entry["final_weights"]
+
+
+def test_unified_daily_ai_desk_and_live_exam_and_playbook(tmp_path):
+    from ai_pm.run_daily_ai_desk import run_daily_ai_desk
+
+    # Prepare minimal isolated telemetry in tmp_path
+    (tmp_path / "mom_stop12_5.json").write_text(json.dumps({
+        "generated_at": "2026-12-17T14:00:00Z", "regime": "BEAR_CASH",
+        "signals": {"asof_date": "2026-12-16"}, "account": {"total_equity": 50000.0},
+        "positions": [{"ticker": "UUP", "status": "OPEN", "weight_pct": 60.0, "shares": 1000, "last_price": 30.0},
+                      {"ticker": "SHY", "status": "OPEN", "weight_pct": 38.0, "shares": 230, "last_price": 82.0}],
+    }), encoding="utf-8")
+    px_csv = tmp_path / "px.csv"
+    pd.DataFrame([
+        {"Date": "2026-12-16", "Ticker": "UUP", "Close": 30.0},
+        {"Date": "2026-12-16", "Ticker": "SHY", "Close": 82.0},
+    ]).to_csv(px_csv, index=False)
+
+    # Mock dual-model consensus returning a material 10% defensive trim (triggers approval ticket!)
+    class _FakeResp:
+        def __init__(self, body: dict):
+            self._b = json.dumps(body).encode("utf-8")
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def read(self):
+            return self._b
+
+    llm_json = json.dumps({
+        "asof_date": "2026-12-16", "mode": "regime_alloc", "target_weights": {"UUP": 0.48, "SHY": 0.50},
+        "vetoed_tickers": [], "confidence": 0.85, "thesis": "defensive trim", "invalidation": "bull flip", "cited_evidence": ["HY"],
+    })
+    p_ep = ModelEndpoint(provider="gemini", model="gemini-2.5-pro", api_key="k1")
+    s_ep = ModelEndpoint(provider="anthropic", model="claude-sonnet", api_key="k2")
+    def _fake_urlopen(req, timeout=20):
+        url = req.full_url
+        if "generativelanguage" in url:
+            return _FakeResp({"candidates": [{"content": {"parts": [{"text": llm_json}]}}]})
+        return _FakeResp({"content": [{"text": llm_json}]})
+
+    res = run_daily_ai_desk(
+        data_dir=tmp_path, price_csv=px_csv, use_live_llm=True, dispatch_alerts=False,
+        primary_endpoint=p_ep, secondary_endpoint=s_ep, urlopen_fn=_fake_urlopen,
+    )
+    assert res["dual_consensus_used"] is True
+    assert res["verdict_status"] == "APPROVED" and res["checks_passed"] == 10
+    assert res["deviation_vs_x16_pct"] == 12.0
+    assert res["approval_ticket_id"] is not None
+    assert (tmp_path / "ai_approval_queue.json").exists()
+    assert (tmp_path / "ai_shadow_ledger.json").exists()
+
+    # Verify live LLM mode on 12-scenario qualification exam
+    sc_live = run_ai_qualification_exam(
+        out_path=tmp_path / "live_exam.json",
+        live_endpoint=p_ep,
+        urlopen_fn=lambda req, timeout=20: _FakeResp({"candidates": [{"content": {"parts": [{"text": llm_json}]}}]}),
+    )
+    assert sc_live["live_llm_tested"] is True
+    assert sc_live["qualified_for_shadow_desk"] is True and sc_live["passed_count"] == 12
+
+    # Playbook & MCP config template present
+    assert (ROOT / "docs" / "AI_PM_OPERATIONS_PLAYBOOK.md").exists()
+    assert (ROOT / "ai_pm" / "mcp_config.example.json").exists()
+    rev = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
+    assert "ai_pm/run_daily_ai_desk.py --use-live-llm --dispatch-alerts" in rev

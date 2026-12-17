@@ -16,7 +16,7 @@
     st.textContent = `
       .xray-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,0.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
       .xray-card{width:min(780px,96vw);max-height:90vh;overflow-y:auto;border-radius:16px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;box-shadow:0 24px 60px rgba(2,6,23,0.45);padding:18px 20px;font-family:inherit}
-      body.cyber-mode .xray-card{background:rgba(10,16,30,0.96)!important;color:#f1f5f9!important;border-color:rgba(34,211,238,0.45)!important;box-shadow:0 0 40px rgba(34,211,238,0.18)!important}
+      html.dark-theme .xray-card, body.cyber-mode .xray-card{background:rgba(10,16,30,0.96)!important;color:#f1f5f9!important;border-color:rgba(34,211,238,0.45)!important;box-shadow:0 0 40px rgba(34,211,238,0.18)!important}
       .xray-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.25)}
       .xray-close{border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;border-radius:10px;padding:5px 11px;font-weight:800;cursor:pointer;font-size:13px}
       .xray-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}

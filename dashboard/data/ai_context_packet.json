@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:30:12Z",
+  "generated_at": "2026-12-17T15:37:14Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -62,21 +62,39 @@
     "sp500_above_sma200_pct": 37.4
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 8,
-    "news_bearish_count": 6,
-    "news_net_tilt": 0.143,
+    "news_bullish_count": 7,
+    "news_bearish_count": 7,
+    "news_net_tilt": 0.0,
     "top_directional_news": [
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
+        "headline_cn": "奥兹博士错过了道德截止日期，在联邦资助公告当天出售了医院债券"
+      },
       {
         "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Nasdaq jumps for a second day as tech stocks attempt late 2026 comeback: Live updates",
-        "headline_cn": "科技股试图在 2026 年末卷土重来，纳斯达克指数连续第二天上涨：实时更新"
+        "headline": "S&P 500 surges 2%, Nasdaq jumps 3% as tech stock comeback gains steam: Live updates",
+        "headline_cn": "随着科技股卷土重来，标准普尔 500 指数飙升 2%，纳斯达克指数上涨 3%：实时更新"
       },
       {
         "sentiment": "bearish",
         "source": "CNBC Economy",
         "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
         "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Bloomberg.com",
+        "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
+        "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Finance",
+        "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+        "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
       },
       {
         "sentiment": "bearish",
@@ -95,24 +113,6 @@
         "source": "24/7 Wall St.",
         "headline": "The S&P 500 Is on Track for Its Longest Monthly Losing Streak Since 2011",
         "headline_cn": "标准普尔 500 指数有望迎来 2011 年以来最长的月度下跌"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "CNBC Finance",
-        "headline": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
-        "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "Bloomberg.com",
-        "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
-        "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "Simply Wall St",
-        "headline": "US Stock Market Today: S&P 500 Futures Climb On Tech Strength And Data Watch",
-        "headline_cn": "今日美国股市：标普 500 指数期货因技术实力和数据观察而攀升"
       }
     ],
     "high_impact_policy": [
@@ -538,12 +538,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.25,
-      "broker_paper": 17.06,
-      "macro_risk_radar": 0.39,
-      "news_data": 0.73,
-      "policy_radar": 0.4,
-      "sp500_leaders": 0.4
+      "mom_stop12_5": 1.37,
+      "broker_paper": 17.18,
+      "macro_risk_radar": 0.26,
+      "news_data": 0.26,
+      "policy_radar": 0.27,
+      "sp500_leaders": 0.27
     },
     "stale_feeds": []
   },
