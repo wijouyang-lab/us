@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-17T06:07:19Z",
+  "generated_at": "2026-12-17T06:14:12Z",
   "fear_greed": {
     "score": 22.57,
     "rating": "extreme fear",
-    "timestamp": "2026-12-16T23:59:53+00:00",
+    "timestamp": "2026-12-17T01:00:00+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 2.6,
@@ -36,6 +36,11 @@
       }
     },
     "history_30d": [
+      {
+        "date": "2026-12-17",
+        "score": 22.57,
+        "rating": "extreme fear"
+      },
       {
         "date": "2026-12-16",
         "score": 22.57,

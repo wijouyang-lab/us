@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T06:05:36Z",
+  "generated_at": "2026-12-17T06:14:03Z",
   "read_only": true,
   "overall": {
     "level": "warn",
@@ -376,7 +376,8 @@
       }
     ],
     "level": "warn",
-    "label_zh": "🟡 信用压力抬升 (3.8–5.0%)"
+    "label_zh": "🟡 信用压力抬升 (3.8–5.0%)",
+    "stale_preserved": true
   },
   "yield_curve_10y2y": {
     "status": "ok",
@@ -746,7 +747,8 @@
       }
     ],
     "level": "warn",
-    "label_zh": "🟡 曲线偏平坦 (0–0.25%)"
+    "label_zh": "🟡 曲线偏平坦 (0–0.25%)",
+    "stale_preserved": true
   },
   "vix_term_structure": {
     "status": "ok",
