@@ -430,4 +430,149 @@
       renderSM();
     })
     .catch(() => {});
+
+  // =========================================================================
+  // 5. Wall Street 3-in-1 Crisis Early-Warning Panel (HY OAS + 10Y-2Y + VIX/VIX3M)
+  // =========================================================================
+  fetch('./dashboard/data/macro_risk_radar.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      const body = document.getElementById('macroRiskRadarBody');
+      const sub = document.getElementById('macroRiskRadarSub');
+      if (!body || !d) return;
+      const ov = d.overall || {};
+      if (sub) {
+        sub.textContent = `${ov.label_zh || ''} · 仅作宏观只读预警，不改动 X16_THERM 交易信号`;
+      }
+
+      const lvlStyle = lv => {
+        if (lv === 'danger') return { bg: '#fef2f2', bd: '#fca5a5', fg: '#991b1b', stroke: '#dc2626' };
+        if (lv === 'warn') return { bg: '#fffbeb', bd: '#fcd34d', fg: '#92400e', stroke: '#d97706' };
+        return { bg: '#f0fdf4', bd: '#86efac', fg: '#166534', stroke: '#16a34a' };
+      };
+
+      function miniSpark(series, strokeCol, refLine) {
+        const pts = Array.isArray(series) ? series : [];
+        if (pts.length < 2) return '';
+        const vals = pts.map(p => Number(p.value)).filter(Number.isFinite);
+        let mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+        if (refLine !== null && refLine !== undefined) {
+          mn = Math.min(mn, refLine);
+          mx = Math.max(mx, refLine);
+        }
+        const pad = Math.max(0.05, (mx - mn) * 0.15);
+        mn -= pad; mx += pad;
+        const W = 240, H = 48;
+        const xOf = i => (i / Math.max(1, pts.length - 1)) * W;
+        const yOf = v => H - 4 - ((v - mn) / Math.max(1e-6, mx - mn)) * (H - 8);
+        const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(Number(p.value)).toFixed(1)}`).join(' ');
+        const refSvg = (refLine !== null && refLine !== undefined)
+          ? `<line x1="0" y1="${yOf(refLine).toFixed(1)}" x2="${W}" y2="${yOf(refLine).toFixed(1)}" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,3" opacity="0.65"/>`
+          : '';
+        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:48px;display:block;margin-top:6px">${refSvg}<path d="${path}" fill="none" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+      }
+
+      const hy = d.hy_oas || {};
+      const yc = d.yield_curve_10y2y || {};
+      const vt = d.vix_term_structure || {};
+      const cards = [
+        {
+          title: '💳 高收益债信用利差 (HY OAS)',
+          val: hy.latest != null ? Number(hy.latest).toFixed(2) + '%' : '—',
+          chg: hy.chg_20d != null ? `20日 ${(hy.chg_20d >= 0 ? '+' : '')}${Number(hy.chg_20d).toFixed(2)}%` : '',
+          meta: `FRED BAMLH0A0HYM2 · 截至 ${hy.asof_date || '—'} · 警戒线 ≥5.0%`,
+          lvl: hy.level,
+          badge: hy.label_zh,
+          spark: miniSpark(hy.series, lvlStyle(hy.level).stroke, 5.0),
+        },
+        {
+          title: '📐 美债收益率曲线 (10Y − 2Y)',
+          val: yc.latest != null ? ((yc.latest >= 0 ? '+' : '') + Number(yc.latest).toFixed(2) + '%') : '—',
+          chg: yc.chg_20d != null ? `20日 ${(yc.chg_20d >= 0 ? '+' : '')}${Number(yc.chg_20d).toFixed(2)}%` : '',
+          meta: `FRED T10Y2Y · 截至 ${yc.asof_date || '—'} · 倒挂线 0.0%`,
+          lvl: yc.level,
+          badge: yc.label_zh,
+          spark: miniSpark(yc.series, lvlStyle(yc.level).stroke, 0.0),
+        },
+        {
+          title: '⚡ 波动率期限结构 (VIX / VIX3M)',
+          val: vt.latest != null ? Number(vt.latest).toFixed(2) + 'x' : '—',
+          chg: (vt.vix != null && vt.vix3m != null) ? `VIX ${vt.vix} / 3M ${vt.vix3m}` : '',
+          meta: `截至 ${vt.asof_date || '—'} · 倒挂线 ≥1.00x (近月恐慌超过远月)`,
+          lvl: vt.level,
+          badge: vt.label_zh,
+          spark: miniSpark(vt.series, lvlStyle(vt.level).stroke, 1.0),
+        },
+      ];
+
+      body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">`
+        + cards.map(c => {
+          const st = lvlStyle(c.lvl);
+          return `<div style="border:1px solid ${st.bd};border-radius:10px;padding:11px 12px;background:#ffffff">`
+            + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="font-size:12px;color:#0f172a">${esc(c.title)}</strong><span style="font-size:10.5px;color:#64748b">${esc(c.chg)}</span></div>`
+            + `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px">`
+            + `<span style="font-size:21px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums">${esc(c.val)}</span>`
+            + `<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:${st.bg};color:${st.fg}">${esc(c.badge || '—')}</span>`
+            + `</div>${c.spark}`
+            + `<div style="font-size:10.5px;color:#64748b;margin-top:3px">${esc(c.meta)}</div></div>`;
+        }).join('') + `</div>`;
+    })
+    .catch(() => {});
+
+  // =========================================================================
+  // 6. Upcoming 45-Day Market Catalyst Timeline (FOMC + Macro + OpEx + Earnings)
+  // =========================================================================
+  fetch('./dashboard/data/catalyst_timeline.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      const body = document.getElementById('catalystBody');
+      const sub = document.getElementById('catalystSub');
+      if (!body || !d) return;
+      const evs = Array.isArray(d.events) ? d.events : [];
+      if (sub) {
+        sub.textContent = `截至 ${d.asof_date || '—'} · 未来 ${d.horizon_days || 45} 天共 ${evs.length} 个关键催化事件`;
+      }
+      let fCat = 'all';
+      const fDefs = [
+        { id: 'all', lbl: `全部 (${evs.length})` },
+        { id: 'high', lbl: `🔴 高影响 (${evs.filter(e => e.impact === 'high').length})` },
+        { id: 'macro_fomc', lbl: `📊 宏观/FOMC (${evs.filter(e => e.category === 'macro' || e.category === 'fomc').length})` },
+        { id: 'opex', lbl: `🧙 期权/四巫日 (${evs.filter(e => e.category === 'opex').length})` },
+        { id: 'earnings', lbl: `💰 核心财报 (${evs.filter(e => e.category === 'earnings').length})` },
+      ];
+      function renderCat() {
+        const list = evs.filter(e => {
+          if (fCat === 'all') return true;
+          if (fCat === 'high') return e.impact === 'high';
+          if (fCat === 'macro_fomc') return e.category === 'macro' || e.category === 'fomc';
+          return e.category === fCat;
+        });
+        const bar = fDefs.map(f => {
+          const on = f.id === fCat;
+          return `<button type="button" data-cf="${f.id}" style="padding:4px 10px;border-radius:999px;border:1px solid ${on ? '#0f172a' : '#cbd5e1'};background:${on ? '#0f172a' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11px;font-weight:700;cursor:pointer">${esc(f.lbl)}</button>`;
+        }).join('');
+        const cards = list.slice(0, 12).map(e => {
+          const dLeft = Number(e.days_until ?? 0);
+          const dTag = dLeft === 0 ? '🔥 今天' : (dLeft === 1 ? '⚡ 明天' : `T-${dLeft}天`);
+          const isHi = e.impact === 'high';
+          return `<div style="border:1px solid ${isHi ? '#fecaca' : '#e2e8f0'};border-left:3.5px solid ${isHi ? '#ef4444' : '#3b82f6'};border-radius:9px;padding:9px 11px;background:#ffffff">`
+            + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px">`
+            + `<strong style="color:${isHi ? '#b91c1c' : '#1d4ed8'}">${esc(e.date)} · ${dTag}</strong>`
+            + `<span style="color:#64748b">${esc(e.time_bj || '')}</span></div>`
+            + `<div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:3px">${esc(e.title)}</div>`
+            + `<div style="font-size:11px;color:#64748b;margin-top:2px">${esc(e.detail || '')}</div>`
+            + `</div>`;
+        }).join('');
+        body.innerHTML = `<div id="catFilterBar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px">`
+          + `<div style="display:flex;gap:5px;flex-wrap:wrap">${bar}</div>`
+          + `<a href="./dashboard/data/us_macro_calendar.ics" download="us_macro_calendar.ics" style="padding:4px 10px;border-radius:999px;background:#2563eb;color:#ffffff;font-size:11px;font-weight:700;text-decoration:none">📥 导出到手机日历 (.ics)</a>`
+          + `</div>`
+          + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">${cards || '<div style="color:#64748b;padding:8px">当前筛选窗口内无事件。</div>'}</div>`;
+        body.querySelectorAll('#catFilterBar button').forEach(b => {
+          b.onclick = () => { fCat = b.getAttribute('data-cf') || 'all'; renderCat(); };
+        });
+      }
+      renderCat();
+    })
+    .catch(() => {});
 })();

@@ -141,6 +141,8 @@ jobs:
           python dashboard/fetch_policy_radar.py || true
           python dashboard/build_sector_rotation.py || true
           python dashboard/build_sp500_leaders.py || true
+          python dashboard/build_macro_risk_radar.py || true
+          python dashboard/build_catalyst_timeline.py || true
           python dashboard/build_macro_calendar_ics.py || true
           python - << 'EOF'
           import json, subprocess, sys
@@ -340,6 +342,8 @@ jobs:
           if [ -f dashboard/data/sector_rotation.json ]; then git add dashboard/data/sector_rotation.json; fi
           if [ -f dashboard/data/sp500_leaders.json ]; then git add dashboard/data/sp500_leaders.json; fi
           if [ -f dashboard/data/sec_smart_money.json ]; then git add dashboard/data/sec_smart_money.json; fi
+          if [ -f dashboard/data/macro_risk_radar.json ]; then git add dashboard/data/macro_risk_radar.json; fi
+          if [ -f dashboard/data/catalyst_timeline.json ]; then git add dashboard/data/catalyst_timeline.json; fi
           if [ -f dashboard/data/us_macro_calendar.ics ]; then git add dashboard/data/us_macro_calendar.ics; fi
           if [ -f dashboard/data/macro_forecast.json ]; then git add dashboard/data/macro_forecast.json; fi
           if [ -f dashboard/data/macro_cpi_ai.json ]; then git add dashboard/data/macro_cpi_ai.json; fi
@@ -358,7 +362,7 @@ jobs:
           STAGED="$(git diff --cached --name-only)"
           echo "待提交文件："
           echo "$STAGED"
-          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
+          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
             echo "::error::检测到非预期文件进入提交范围，已中止提交"
             exit 1
           fi
@@ -386,7 +390,7 @@ jobs:
               # 回退掉。这里只保留本轮数据文件，其它路径一律恢复成 origin/main 版本。
               for f in $(git diff --cached --name-only); do
                 case "$f" in
-                  dashboard/data/dashboard_data.json|dashboard/data/last_run.json|dashboard/data/last_run.log|dashboard/data/market_indicators.json|dashboard/data/oversold_candidates.json|dashboard/data/macro_forecast.json|dashboard/data/macro_indicators.json|dashboard/data/policy_radar.json|dashboard/data/policy_zh_cache.json|dashboard/data/sector_rotation.json|dashboard/data/sp500_leaders.json|dashboard/data/sec_smart_money.json|dashboard/data/us_macro_calendar.ics|dashboard/data/macro_cpi_ai.json|dashboard/data/news_data.json|dashboard/data/news_translations.json|dashboard/data/serenity_verified.json|dashboard/data/decision_inputs.json|dashboard/data/intraday.json|dashboard/data/ohlcv.json|dashboard/data/dividend_quality.json|portfolio_50000_positions.csv|portfolio_50000_transactions.csv|portfolio_50000_txn_time.csv|portfolio_50000_history.csv)
+                  dashboard/data/dashboard_data.json|dashboard/data/last_run.json|dashboard/data/last_run.log|dashboard/data/market_indicators.json|dashboard/data/oversold_candidates.json|dashboard/data/macro_forecast.json|dashboard/data/macro_indicators.json|dashboard/data/policy_radar.json|dashboard/data/policy_zh_cache.json|dashboard/data/sector_rotation.json|dashboard/data/sp500_leaders.json|dashboard/data/sec_smart_money.json|dashboard/data/macro_risk_radar.json|dashboard/data/catalyst_timeline.json|dashboard/data/us_macro_calendar.ics|dashboard/data/macro_cpi_ai.json|dashboard/data/news_data.json|dashboard/data/news_translations.json|dashboard/data/serenity_verified.json|dashboard/data/decision_inputs.json|dashboard/data/intraday.json|dashboard/data/ohlcv.json|dashboard/data/dividend_quality.json|portfolio_50000_positions.csv|portfolio_50000_transactions.csv|portfolio_50000_txn_time.csv|portfolio_50000_history.csv)
                     ;;
                   *)
                     git checkout origin/main -- "$f" 2>/dev/null || true

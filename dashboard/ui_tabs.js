@@ -59,7 +59,12 @@ for(const [k,ids] of Object.entries(groups)){
   }
 }
 
-// Mount dedicated Sector Rotation + Kritzman AR card and S&P 500 Leaders Radar inside 🌍 宏观与行业 tab
+// Mount dedicated Wall Street Crisis Radar, Sector Rotation + Kritzman AR, S&P 500 Leaders, and SEC Smart Money inside 🌍 宏观与行业 tab
+const riskRadarCard=document.createElement('section');
+riskRadarCard.className='card sec';
+riskRadarCard.id='macroRiskRadarCard';
+riskRadarCard.innerHTML='<div class="sec-h"><h2>🚨 华尔街危机三合一预警仪（信用利差 · 收益率曲线 · VIX 期限结构）</h2><span class="sec-sub" id="macroRiskRadarSub">加载中…</span></div><div id="macroRiskRadarBody" style="font-size:12.5px;color:#64748b">加载危机领先指标…</div>';
+
 const secRotCard=document.createElement('section');
 secRotCard.className='card sec';
 secRotCard.id='sectorRotationCard';
@@ -79,14 +84,21 @@ if(panels.macro){
   panels.macro.insertBefore(smCard,panels.macro.firstChild);
   panels.macro.insertBefore(ldrCard,panels.macro.firstChild);
   panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
+  panels.macro.insertBefore(riskRadarCard,panels.macro.firstChild);
 }
 
-// Mount dedicated US Policy & Central Bank Radar card inside 🏛️ 政策与央行 tab
+// Mount Catalyst Timeline + US Policy & Central Bank Radar inside 🏛️ 政策与央行 tab
+const catCard=document.createElement('section');
+catCard.className='card sec';
+catCard.id='catalystTimelineCard';
+catCard.innerHTML='<div class="sec-h"><h2>📅 未来 45 天市场催化时间轴（FOMC · 宏观 · 四巫日 OpEx · 核心财报）</h2><span class="sec-sub" id="catalystSub">加载中…</span></div><div id="catalystBody" style="font-size:12.5px;color:#64748b">加载近期催化日程…</div>';
+
 const polCard=document.createElement('section');
 polCard.className='card sec';
 polCard.id='policyRadarCard';
 polCard.innerHTML='<div class="sec-h"><h2>🏛️ 美国政策与央行雷达（美联储 · 白宫 · 财政 · 关税 · SEC）</h2><span class="sec-sub" id="policyRadarSub">加载中…</span></div><div id="policyRadarBody" style="font-size:12.5px;color:#64748b">加载官方政策动态…</div>';
 if(panels.policy){
+  panels.policy.appendChild(catCard);
   panels.policy.appendChild(polCard);
 }
 

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-17T06:05:40Z",
+  "asof_date": "2026-12-17",
+  "horizon_days": 45,
+  "count": 10,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "days_until": 0,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 每周初请失业金人数",
+      "time_bj": "2026-12-17 21:30 北京",
+      "detail": "前值 193.0K（2026-11-01）· 每周四 美东08:30 (DOL)"
+    },
+    {
+      "date": "2026-12-18",
+      "days_until": 1,
+      "category": "opex",
+      "impact": "high",
+      "title": "🧙 美股四巫日（股指/个股期货与期权同日到期）",
+      "time_bj": "2026-12-18 美股收盘波动放大",
+      "detail": "四重衍生品结算，尾盘成交量与 Gamma 波动常显著放大"
+    },
+    {
+      "date": "2026-12-23",
+      "days_until": 6,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 每周EIA原油库存",
+      "time_bj": "2026-12-23 23:30 北京",
+      "detail": "前值 422481千桶（20??-12-11）· 每周三 美东10:30 (EIA)"
+    },
+    {
+      "date": "2027-01-04",
+      "days_until": 18,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 ISM制造业PMI",
+      "time_bj": "2027-01-04 23:00 北京",
+      "detail": "前值 52.2（2026-11-01）· 每月首个工作日 美东10:00 (ISM)"
+    },
+    {
+      "date": "2027-01-06",
+      "days_until": 20,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 ADP就业人数",
+      "time_bj": "2027-01-06 21:15 北京",
+      "detail": "前值 76.0K（2026-11-01）· 每月首个周三 美东08:15 (ADP)"
+    },
+    {
+      "date": "2027-01-08",
+      "days_until": 22,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 美国非农就业 & 失业率报告",
+      "time_bj": "2027-01-08 21:30 北京",
+      "detail": "前值 -6.0K（2026-11-01）· 每月首个周五 美东08:30 (BLS)"
+    },
+    {
+      "date": "2027-01-13",
+      "days_until": 27,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 美国 CPI 通胀全套数据（名义/核心/环比）",
+      "time_bj": "2027-01-13 21:30 北京",
+      "detail": "前值 3.7%（2026-11-01）· 每月约12日/次周三 美东08:30 (BLS)"
+    },
+    {
+      "date": "2027-01-15",
+      "days_until": 29,
+      "category": "opex",
+      "impact": "medium",
+      "title": "📑 美股月度期权到期日（OpEx）",
+      "time_bj": "2027-01-15 美股收盘波动放大",
+      "detail": "月度标准期权结算日，注意大权重股 Pinning 效应"
+    },
+    {
+      "date": "2027-01-27",
+      "days_until": 41,
+      "category": "fomc",
+      "impact": "high",
+      "title": "🏛️ 美联储 FOMC 利率决议",
+      "time_bj": "2027-01-27 次日凌晨 02:00/03:00 北京",
+      "detail": "美联储货币政策声明与主席新闻发布会，直接影响全球估值与美元利率"
+    },
+    {
+      "date": "2027-01-29",
+      "days_until": 43,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 密歇根大学消费者信心指数终值",
+      "time_bj": "2027-01-29 23:00 北京",
+      "detail": "前值 55.7（2026-11-01）· 每月最后一个周五 美东10:00 (密歇根终值)"
+    }
+  ]
+}

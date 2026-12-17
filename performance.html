@@ -67,6 +67,11 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">Loading…</div></div>
   </section>
 
+  <section class="card" id="dualEquityCard">
+    <div class="card-h"><h2>📈 CSV 理论账本 vs Alpaca Paper 真实净值逐日追踪</h2><span class="muted small" id="dualEqMeta">Loading dual-ledger history…</span></div>
+    <div class="chart-pad" id="dualEqChart"><div class="muted">Loading…</div></div>
+  </section>
+
   <section class="card">
     <div class="card-h"><h2>⚖️ CSV 理论开盘价 vs Alpaca 真实成交滑点账本</h2><span class="muted small" id="slipMeta">Loading…</span></div>
     <div id="execAuditStrip" style="padding:10px 16px;border-bottom:1px solid #eef1f6;background:#f8fafc;font-size:12px;color:#334155">Loading execution quality & Kill Switch audit…</div>
@@ -89,7 +94,8 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
   </section>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
-<script src="dashboard/lw_charts_bridge.js?v=20261217c"></script>
+<script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261217d"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
@@ -275,6 +281,36 @@ fetch('./dashboard/data/execution_audit.json?t='+Date.now(),{cache:'no-store'}).
     +`限价保护改善 <strong>${esc(ci)}</strong> · `
     +`<span class="pill ${ksOk?'ok':'warn'}">${ksOk?'🔒 Kill Switch 正常':'🚨 Kill Switch 触发'}</span> `
     +`<span class="muted">(历史触发 ${esc(ks.triggers_total||0)} / ${esc(ks.sessions_audited||0)} 次巡检)</span>`;
+}).catch(()=>{});
+
+fetch('./dashboard/data/broker_paper_history.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(bh=>{
+  const host=document.getElementById('dualEqChart');
+  const meta=document.getElementById('dualEqMeta');
+  if(!host||!bh||!Array.isArray(bh.points)||!bh.points.length) return;
+  const pts=bh.points.filter(p=>p&&p.date&&Number(p.broker_equity)>0);
+  if(!pts.length){ host.innerHTML='<div class="muted">暂无双账本历史记录。</div>'; return; }
+  const last=pts[pts.length-1];
+  const diffs=pts.map(p=>Math.abs(Number(p.equity_diff_pct||0))).filter(Number.isFinite);
+  const maxD=diffs.length?Math.max.apply(null,diffs):0;
+  if(meta){
+    meta.innerHTML=`已追踪 <strong>${pts.length}</strong> 个交易日 · 最大漂移 <strong>${maxD.toFixed(2)}%</strong> · 最新净值差 <strong>${signedUsd(last.equity_diff)} (${pct(last.equity_diff_pct)})</strong>`;
+  }
+  const brData=pts.map(p=>({time:p.date,value:Number(p.broker_equity)}));
+  const csvData=pts.filter(p=>Number(p.csv_equity)>0).map(p=>({time:p.date,value:Number(p.csv_equity)}));
+  if(pts.length>=2 && window.LWBridge && window.LWBridge.isReady()){
+    window.LWBridge.renderMultiLine(host,{
+      mode:'nav',
+      height:215,
+      baseline:50000,
+      hint:'CSV 理论 (蓝虚线) vs Alpaca 实盘 (绿实线)',
+      series:[
+        {id:'Alpaca_Paper',label:'Alpaca 真实净值',color:'#10b981',dashed:false,width:3,showLastValue:true,data:brData},
+        {id:'CSV_Ledger',label:'CSV 理论账本',color:'#2563eb',dashed:true,width:2,showLastValue:true,data:csvData},
+      ].filter(s=>s.data.length>=2)
+    });
+  } else {
+    host.innerHTML=`<div class="muted small">已记录 ${pts.length} 个交易日（满 2 个交易日自动绘制交互双线图）：最新 Alpaca ${usd(last.broker_equity)} vs CSV ${usd(last.csv_equity)}。</div>`;
+  }
 }).catch(()=>{});
 
 function renderCapCalc(){

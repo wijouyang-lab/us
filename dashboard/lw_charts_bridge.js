@@ -36,27 +36,40 @@
     }
   }
 
+  var _activeCharts = [];
+
+  function _isDark() {
+    return typeof document !== 'undefined' && document.documentElement.classList.contains('dark-theme');
+  }
+
+  function _themeColors(dark) {
+    return dark
+      ? { bg: '#111827', text: '#cbd5e1', vGrid: '#1f2937', hGrid: '#1e293b', border: '#334155' }
+      : { bg: '#ffffff', text: '#475569', vGrid: '#f1f5f9', hGrid: '#eef2f6', border: '#e2e8f0' };
+  }
+
   function _baseChartOptions(width, height) {
+    var tc = _themeColors(_isDark());
     return {
       width: Math.max(260, Math.floor(width || 600)),
       height: height || 300,
       layout: {
-        background: { type: 'solid', color: '#ffffff' },
-        textColor: '#475569',
+        background: { type: 'solid', color: tc.bg },
+        textColor: tc.text,
         fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif',
         fontSize: 11,
         attributionLogo: true,
       },
       grid: {
-        vertLines: { color: '#f1f5f9' },
-        horzLines: { color: '#eef2f6' },
+        vertLines: { color: tc.vGrid },
+        horzLines: { color: tc.hGrid },
       },
       rightPriceScale: {
-        borderColor: '#e2e8f0',
+        borderColor: tc.border,
         scaleMargins: { top: 0.1, bottom: 0.1 },
       },
       timeScale: {
-        borderColor: '#e2e8f0',
+        borderColor: tc.border,
         timeVisible: false,
         rightOffset: 3,
       },
@@ -94,11 +107,30 @@
       };
       window.addEventListener('resize', onWin);
     }
+    _activeCharts.push(chart);
     return function () {
+      _activeCharts = _activeCharts.filter(function (c) { return c !== chart; });
       if (ro) try { ro.disconnect(); } catch (e) {}
       if (onWin) window.removeEventListener('resize', onWin);
       try { chart.remove(); } catch (e) {}
     };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('terminal-theme-changed', function (ev) {
+      var dark = ev && ev.detail ? Boolean(ev.detail.dark) : _isDark();
+      var tc = _themeColors(dark);
+      _activeCharts.forEach(function (ch) {
+        try {
+          ch.applyOptions({
+            layout: { background: { type: 'solid', color: tc.bg }, textColor: tc.text },
+            grid: { vertLines: { color: tc.vGrid }, horzLines: { color: tc.hGrid } },
+            rightPriceScale: { borderColor: tc.border },
+            timeScale: { borderColor: tc.border },
+          });
+        } catch (e) {}
+      });
+    });
   }
 
   function _makeToolbar(container, chart, extraHint) {

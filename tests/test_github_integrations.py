@@ -158,3 +158,39 @@ def test_dashboard_export_preserves_fed_net_liquidity():
     assert isinstance(fl, dict) and fl.get("status") == "ok"
     assert len(fl.get("series") or []) >= 20
     assert any(it.get("next_release_bj") for it in (mi.get("items") or []))
+
+
+def test_macro_risk_radar_and_catalyst_timeline_and_theme(tmp_path):
+    from dashboard.build_catalyst_timeline import build_catalyst_timeline, third_friday
+    from dashboard.build_macro_risk_radar import classify_hy_oas, classify_vix_term, classify_yield_curve
+
+    assert classify_hy_oas(5.5)["level"] == "danger"
+    assert classify_hy_oas(3.1)["level"] == "ok"
+    assert classify_yield_curve(-0.2)["level"] == "danger"
+    assert classify_vix_term(1.05)["level"] == "danger"
+    assert classify_vix_term(0.85)["level"] == "ok"
+
+    # Quad witching Dec 2026 = Dec 18, 2026
+    assert third_friday(2026, 12) == date(2026, 12, 18)
+
+    out_cat = tmp_path / "cat.json"
+    res = build_catalyst_timeline(
+        macro_json=ROOT / "dashboard" / "data" / "macro_indicators.json",
+        out_json=out_cat,
+        ref_date=date(2026, 12, 17),
+        horizon_days=45,
+        fetch_earnings=False,
+    )
+    assert res["count"] >= 6
+    assert any(e["category"] == "opex" and e["date"] == "2026-12-18" for e in res["events"])
+    assert any(e["category"] == "fomc" and e["date"] == "2027-01-27" for e in res["events"])
+
+    # Theme & Ops Health wired on all 3 pages + dual-equity card on performance.html
+    for page in ("index.html", "strategy_lab.html", "performance.html"):
+        assert "ops_health_and_theme.js" in (ROOT / page).read_text(encoding="utf-8"), page
+    assert "dualEquityCard" in (ROOT / "performance.html").read_text(encoding="utf-8")
+
+    wf = (ROOT / ".github" / "workflows" / "dashboard-data.yml").read_text(encoding="utf-8")
+    for fname in ("macro_risk_radar.json", "catalyst_timeline.json"):
+        assert wf.count(fname) >= 2
+
