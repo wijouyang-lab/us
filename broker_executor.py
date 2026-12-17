@@ -680,6 +680,15 @@ def run_broker_cycle(
         meta_json=eff_meta_json or (ROOT / "mom_stop12_5_meta.json"),
         positions_csv=positions_csv,
     )
+    # Optional $0 mobile push alerts (ntfy / Bark / Telegram / Discord / PushPlus) — fail-silent no-op if unconfigured
+    try:
+        from notifications.alert_dispatcher import notify_broker_execution, notify_kill_switch
+        if ks_report.triggered:
+            notify_kill_switch(list(ks_report.reasons), today_ny)
+        elif not sync_only and actions:
+            notify_broker_execution(today_ny, adapter.broker_name, list(actions), float(acct.equity))
+    except Exception:
+        pass
     return snapshot
 
 

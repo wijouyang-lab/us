@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-17T05:50:23Z",
+  "read_only": true,
+  "source": "SEC EDGAR Official API (Form 4 & Form 13F-HR · $0 Free · Point-in-Time filing_date)",
+  "status": {
+    "form4": "ok",
+    "form13f": "ok"
+  },
+  "scanned_tickers": 22,
+  "form4_buy_count": 2,
+  "form4_sell_count": 12,
+  "form4_insiders": [
+    {
+      "ticker": "CLX",
+      "action": "BUY",
+      "action_zh": "高管增持",
+      "insider": "Breber Pierre R",
+      "role": "董事 (Director)",
+      "shares": 4000,
+      "price": 100.06,
+      "value_usd": 400250.8,
+      "transaction_date": "2026-11-04",
+      "filing_date": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/21076/000122520826008735/xslF345X06/doc4.xml"
+    },
+    {
+      "ticker": "ALLE",
+      "action": "BUY",
+      "action_zh": "高管增持",
+      "insider": "MIZELL STEVEN",
+      "role": "董事 (Director)",
+      "shares": 170,
+      "price": 158.28,
+      "value_usd": 26907.6,
+      "transaction_date": "2026-08-28",
+      "filing_date": "2026-08-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1579241/000118940326000011/xslF345X06/wk-form4_1788198882.xml"
+    },
+    {
+      "ticker": "DLTR",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "Aflatooni Robert",
+      "role": "Chief Information Officer",
+      "shares": 2266,
+      "price": 146.21,
+      "value_usd": 331318.88,
+      "transaction_date": "2026-12-14",
+      "filing_date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570326000143/xslF345X06/form4.xml"
+    },
+    {
+      "ticker": "VRSN",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "BIDZOS D JAMES",
+      "role": "Exec. Chairman, Pres, & CEO",
+      "shares": 1000,
+      "price": 329.2,
+      "value_usd": 329200.0,
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000120481626000074/xslF345X06/wk-form4_1797460128.xml"
+    },
+    {
+      "ticker": "VRSN",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "BIDZOS D JAMES",
+      "role": "Exec. Chairman, Pres, & CEO",
+      "shares": 920,
+      "price": 327.22,
+      "value_usd": 301042.68,
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000120481626000074/xslF345X06/wk-form4_1797460128.xml"
+    },
+    {
+      "ticker": "VRSN",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "BIDZOS D JAMES",
+      "role": "Exec. Chairman, Pres, & CEO",
+      "shares": 520,
+      "price": 325.89,
+      "value_usd": 169461.66,
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000120481626000074/xslF345X06/wk-form4_1797460128.xml"
+    },
+    {
+      "ticker": "VRSN",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "BIDZOS D JAMES",
+      "role": "Exec. Chairman, Pres, & CEO",
+      "shares": 340,
+      "price": 324.72,
+      "value_usd": 110404.19,
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000120481626000074/xslF345X06/wk-form4_1797460128.xml"
+    },
+    {
+      "ticker": "RCL",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "Lake Robert Alexander",
+      "role": "SVP,  CLO & Secretary",
+      "shares": 1500,
+      "price": 345.41,
+      "value_usd": 518115.0,
+      "transaction_date": "2026-12-11",
+      "filing_date": "2026-12-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/884887/000169782026000014/xslF345X06/wk-form4_1797283354.xml"
+    },
+    {
+      "ticker": "PTC",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "CHRISTENSON ALICE",
+      "role": "Chief Accounting Officer",
+      "shares": 3000,
+      "price": 196.34,
+      "value_usd": 589005.0,
+      "transaction_date": "2026-12-10",
+      "filing_date": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/857005/000200748026000009/xslF345X06/section16.xml"
+    },
+    {
+      "ticker": "NDAQ",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "SKULE JEREMY",
+      "role": "EVP, CSO",
+      "shares": 2250,
+      "price": 115.06,
+      "value_usd": 258885.0,
+      "transaction_date": "2026-12-10",
+      "filing_date": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1120193/000119312526494426/xslF345X06/ownership.xml"
+    },
+    {
+      "ticker": "PTC",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "CHRISTENSON ALICE",
+      "role": "Chief Accounting Officer",
+      "shares": 393,
+      "price": 196.32,
+      "value_usd": 77153.76,
+      "transaction_date": "2026-12-10",
+      "filing_date": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/857005/000200748026000009/xslF345X06/section16.xml"
+    },
+    {
+      "ticker": "AAPL",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "Newstead Jennifer",
+      "role": "SVP, GC and Government Affairs",
+      "shares": 2398,
+      "price": 350.37,
+      "value_usd": 840187.26,
+      "transaction_date": "2026-12-08",
+      "filing_date": "2026-12-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126047716/xslF345X06/form4.xml"
+    },
+    {
+      "ticker": "VLTO",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "Bystrom Mattias",
+      "role": "SVP, PQI",
+      "shares": 9069,
+      "price": 119.35,
+      "value_usd": 1082385.15,
+      "transaction_date": "2026-12-07",
+      "filing_date": "2026-12-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1967680/000199168426000006/xslF345X06/wk-form4_1796853952.xml"
+    },
+    {
+      "ticker": "VLTO",
+      "action": "SELL",
+      "action_zh": "内部减持",
+      "insider": "Beneteau Lesley",
+      "role": "SVP, CHRO",
+      "shares": 6405,
+      "price": 119.53,
+      "value_usd": 765589.65,
+      "transaction_date": "2026-12-07",
+      "filing_date": "2026-12-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1967680/000199163626000008/xslF345X06/wk-form4_1796853748.xml"
+    }
+  ],
+  "institutions_13f": [
+    {
+      "cik": "0001067983",
+      "name_zh": "伯克希尔·哈撒韦 (巴菲特)",
+      "name_en": "Berkshire Hathaway",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-09-30",
+      "total_aum_b": 304.2,
+      "top_holdings": [
+        {
+          "issuer": "Apple Inc",
+          "cusip": "037833100",
+          "value_m": 75901.2,
+          "weight_pct": 24.95,
+          "shares": 227917808
+        },
+        {
+          "issuer": "American Express Co",
+          "cusip": "025816109",
+          "value_m": 46104.8,
+          "weight_pct": 15.16,
+          "shares": 151610700
+        },
+        {
+          "issuer": "Coca Cola Co",
+          "cusip": "191216100",
+          "value_m": 34432.0,
+          "weight_pct": 11.32,
+          "shares": 400000000
+        },
+        {
+          "issuer": "Alphabet Inc",
+          "cusip": "02079K305",
+          "value_m": 27110.5,
+          "weight_pct": 8.91,
+          "shares": 78791167
+        },
+        {
+          "issuer": "Bank Of Amer Corp",
+          "cusip": "060505104",
+          "value_m": 24812.5,
+          "weight_pct": 8.16,
+          "shares": 455860908
+        },
+        {
+          "issuer": "Chevron Corporation",
+          "cusip": "166764100",
+          "value_m": 17230.4,
+          "weight_pct": 5.66,
+          "shares": 84375856
+        },
+        {
+          "issuer": "Occidental Pete Corp",
+          "cusip": "674599105",
+          "value_m": 14656.6,
+          "weight_pct": 4.82,
+          "shares": 264941431
+        },
+        {
+          "issuer": "Moodys Corp",
+          "cusip": "615369105",
+          "value_m": 11203.3,
+          "weight_pct": 3.68,
+          "shares": 24669778
+        }
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/"
+    },
+    {
+      "cik": "0001336528",
+      "name_zh": "潘兴广场 (阿克曼)",
+      "name_en": "Pershing Square",
+      "filing_date": "2026-05-15",
+      "report_date": "2026-03-31",
+      "total_aum_b": 13.71,
+      "top_holdings": [
+        {
+          "issuer": "Brookfield Corp",
+          "cusip": "11271J107",
+          "value_m": 2415.9,
+          "weight_pct": 17.62,
+          "shares": 59697208
+        },
+        {
+          "issuer": "Amazon Com Inc",
+          "cusip": "023135106",
+          "value_m": 2385.1,
+          "weight_pct": 17.39,
+          "shares": 11451981
+        },
+        {
+          "issuer": "Uber Technologies Inc",
+          "cusip": "90353T100",
+          "value_m": 2154.9,
+          "weight_pct": 15.71,
+          "shares": 29958771
+        },
+        {
+          "issuer": "Microsoft Corp",
+          "cusip": "594918104",
+          "value_m": 2093.0,
+          "weight_pct": 15.26,
+          "shares": 5654078
+        },
+        {
+          "issuer": "Restaurant Brands Intl Inc",
+          "cusip": "76131D103",
+          "value_m": 1673.5,
+          "weight_pct": 12.2,
+          "shares": 22645483
+        },
+        {
+          "issuer": "Meta Platforms Inc",
+          "cusip": "30303M102",
+          "value_m": 1522.4,
+          "weight_pct": 11.1,
+          "shares": 2660861
+        },
+        {
+          "issuer": "Howard Hughes Holdings Inc",
+          "cusip": "44267T102",
+          "value_m": 1192.6,
+          "weight_pct": 8.7,
+          "shares": 18852064
+        },
+        {
+          "issuer": "Seaport Entmt Group Inc",
+          "cusip": "812215200",
+          "value_m": 107.9,
+          "weight_pct": 0.79,
+          "shares": 5023780
+        }
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126002336/"
+    },
+    {
+      "cik": "0001350694",
+      "name_zh": "桥水基金 (达利欧)",
+      "name_en": "Bridgewater Associates",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-09-30",
+      "total_aum_b": 22.99,
+      "top_holdings": [
+        {
+          "issuer": "State Str Spdr S&P 500 Etf T",
+          "cusip": "78462F103",
+          "value_m": 2595.5,
+          "weight_pct": 11.29,
+          "shares": 3403317
+        },
+        {
+          "issuer": "Ishares Tr",
+          "cusip": "464287200",
+          "value_m": 1154.9,
+          "weight_pct": 5.02,
+          "shares": 1508053
+        },
+        {
+          "issuer": "Nvidia Corporation",
+          "cusip": "67066G104",
+          "value_m": 613.9,
+          "weight_pct": 2.67,
+          "shares": 2688221
+        },
+        {
+          "issuer": "Broadcom Inc",
+          "cusip": "11135F101",
+          "value_m": 461.7,
+          "weight_pct": 2.01,
+          "shares": 1314746
+        },
+        {
+          "issuer": "Lam Research Corp",
+          "cusip": "512807306",
+          "value_m": 348.2,
+          "weight_pct": 1.51,
+          "shares": 1059885
+        },
+        {
+          "issuer": "Advanced Micro Devices Inc",
+          "cusip": "007903107",
+          "value_m": 300.6,
+          "weight_pct": 1.31,
+          "shares": 491337
+        },
+        {
+          "issuer": "Applied Matls Inc",
+          "cusip": "038222105",
+          "value_m": 288.1,
+          "weight_pct": 1.25,
+          "shares": 563379
+        },
+        {
+          "issuer": "Micron Technology Inc",
+          "cusip": "595112103",
+          "value_m": 252.6,
+          "weight_pct": 1.1,
+          "shares": 237119
+        }
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/"
+    },
+    {
+      "cik": "0001536411",
+      "name_zh": "杜肯家族办公室 (德鲁肯米勒)",
+      "name_en": "Duquesne Family Office",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-09-30",
+      "total_aum_b": 4.15,
+      "top_holdings": [
+        {
+          "issuer": "Natera Inc",
+          "cusip": "632307104",
+          "value_m": 1306.3,
+          "weight_pct": 31.49,
+          "shares": 3160666
+        },
+        {
+          "issuer": "Seagate Technology Hldngs Pl",
+          "cusip": "G7997R103",
+          "value_m": 315.2,
+          "weight_pct": 7.6,
+          "shares": 341790
+        },
+        {
+          "issuer": "Amazon Com Inc",
+          "cusip": "023135106",
+          "value_m": 192.5,
+          "weight_pct": 4.64,
+          "shares": 772600
+        },
+        {
+          "issuer": "Fox Corp",
+          "cusip": "35137L105",
+          "value_m": 190.8,
+          "weight_pct": 4.6,
+          "shares": 3046050
+        },
+        {
+          "issuer": "Ypf Sociedad Anonima",
+          "cusip": "984245100",
+          "value_m": 177.6,
+          "weight_pct": 4.28,
+          "shares": 3541897
+        },
+        {
+          "issuer": "Unity Software Inc",
+          "cusip": "91332U101",
+          "value_m": 161.9,
+          "weight_pct": 3.9,
+          "shares": 3956385
+        },
+        {
+          "issuer": "Sea Ltd",
+          "cusip": "81141R100",
+          "value_m": 155.1,
+          "weight_pct": 3.74,
+          "shares": 1592765
+        },
+        {
+          "issuer": "Ishares Inc",
+          "cusip": "464286400",
+          "value_m": 125.8,
+          "weight_pct": 3.03,
+          "shares": 3377570
+        }
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000011/"
+    },
+    {
+      "cik": "0001656456",
+      "name_zh": "阿帕卢萨资产 (大卫·泰珀)",
+      "name_en": "Appaloosa Management",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-09-30",
+      "total_aum_b": 7.56,
+      "top_holdings": [
+        {
+          "issuer": "Micron Technology Inc",
+          "cusip": "595112103",
+          "value_m": 1331.4,
+          "weight_pct": 17.61,
+          "shares": 1250000
+        },
+        {
+          "issuer": "Amazon Com Inc",
+          "cusip": "023135106",
+          "value_m": 1114.9,
+          "weight_pct": 14.75,
+          "shares": 4475000
+        },
+        {
+          "issuer": "Taiwan Semiconductor Manufac",
+          "cusip": "874039100",
+          "value_m": 718.5,
+          "weight_pct": 9.5,
+          "shares": 1575000
+        },
+        {
+          "issuer": "Space Exploration Techn Corp",
+          "cusip": "84615Q103",
+          "value_m": 556.5,
+          "weight_pct": 7.36,
+          "shares": 3883329
+        },
+        {
+          "issuer": "Uber Technologies Inc",
+          "cusip": "90353T100",
+          "value_m": 501.2,
+          "weight_pct": 6.63,
+          "shares": 7315000
+        },
+        {
+          "issuer": "Nvidia Corporation",
+          "cusip": "67066G104",
+          "value_m": 456.8,
+          "weight_pct": 6.04,
+          "shares": 2000000
+        },
+        {
+          "issuer": "Ishares Inc",
+          "cusip": "464286772",
+          "value_m": 385.0,
+          "weight_pct": 5.09,
+          "shares": 2106149
+        },
+        {
+          "issuer": "Meta Platforms Inc",
+          "cusip": "30303M102",
+          "value_m": 380.7,
+          "weight_pct": 5.04,
+          "shares": 525000
+        }
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/"
+    }
+  ]
+}

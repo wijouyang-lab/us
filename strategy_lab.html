@@ -93,7 +93,10 @@
   </div>
 </section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
-</main><script>
+</main>
+<script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
+<script src="dashboard/lw_charts_bridge.js?v=20261217c"></script>
+<script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
 const pct=(v,d=2)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+(Number(v)*100).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+'%');
 const num=(v,d=3)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':Number(v).toFixed(d);
@@ -185,8 +188,23 @@ function initCurveChart(race){
   let chartGeom=null;
   function renderChart(){
     const active=series.filter(s=>visible.has(s.id));
-    const W=960,H=320,pl=56,pr=18,pt=16,pb=30,pw=W-pl-pr,ph=H-pt-pb;
     const toYVal=nav=>mode==='pct'?((nav/50000-1)*100):nav;
+    if(window.LWBridge&&window.LWBridge.isReady()&&stage){
+      stage.style.height='auto';
+      const ok=window.LWBridge.renderMultiLine(stage,{
+        mode,
+        height:330,
+        baseline:mode==='pct'?0:50000,
+        series:active.map(s=>({
+          id:s.id,label:s.label,color:s.color,dashed:s.dashed,
+          width:s.id===activeStrategyId?3:Math.round(s.width||2),
+          showLastValue:s.id===activeStrategyId||s.id==='SPY',
+          data:allDates.map((d,i)=>({time:d,value:Number(toYVal(s.vals[i]).toFixed(2))}))
+        }))
+      });
+      if(ok){ chartGeom=null; return; }
+    }
+    const W=960,H=320,pl=56,pr=18,pt=16,pb=30,pw=W-pl-pr,ph=H-pt-pb;
     let mn=Infinity,mx=-Infinity;
     active.forEach(s=>s.vals.forEach(v=>{const y=toYVal(v);if(y<mn)mn=y;if(y>mx)mx=y;}));
     if(!Number.isFinite(mn)||!Number.isFinite(mx)){mn=-5;mx=15;}

@@ -59,6 +59,158 @@ def _underwater_from_nav(nav_points: List[Dict[str, object]]) -> List[Dict[str, 
     return out
 
 
+def _daily_returns_series(nav_points: List[Dict[str, object]]) -> pd.Series:
+    """Convert nav_points [{date, nav}] into a clean daily return Series indexed by ISO date."""
+    if not nav_points or len(nav_points) < 2:
+        return pd.Series(dtype=float)
+    by_d: Dict[str, float] = {}
+    for pt in nav_points:
+        d = str(pt.get("date") or "")[:10]
+        v = float(pt.get("nav") or 0.0)
+        if d and v > 0:
+            by_d[d] = v
+    if len(by_d) < 2:
+        return pd.Series(dtype=float)
+    s = pd.Series(by_d).sort_index()
+    return s.pct_change().dropna()
+
+
+def compute_quantstats_metrics(
+    sid: str,
+    nav_points: List[Dict[str, object]],
+    spy_rets: pd.Series,
+    exact_summary: Optional[Dict[str, object]] = None,
+    rf_annual: float = 0.04,
+) -> Dict[str, object]:
+    """Pure-NumPy QuantStats-grade institutional risk metrics (auto-scaled to actual sampling cadence)."""
+    rets = _daily_returns_series(nav_points)
+    if len(rets) < 5:
+        return {"id": sid, "sessions": int(len(rets))}
+    r = rets.to_numpy(dtype=float)
+    n = len(r)
+    # Estimate true annualization factor from actual calendar dates (e.g. ~52/yr for weekly-sampled nav_points, ~252/yr for daily)
+    try:
+        d0 = date.fromisoformat(str(rets.index[0])[:10])
+        d1 = date.fromisoformat(str(rets.index[-1])[:10])
+        span_years = max(0.08, (d1 - d0).days / 365.25)
+        ppy = float(np.clip(n / span_years, 12.0, 252.0))
+    except Exception:
+        ppy = 52.0
+
+    rf_p = rf_annual / ppy
+    ex = r - rf_p
+    ex_sum = exact_summary or {}
+    cum = float(ex_sum["ytd_return_pct"]) / 100.0 if ex_sum.get("ytd_return_pct") is not None else float(np.prod(1.0 + r) - 1.0)
+    ann_ret = float((1.0 + cum) ** (1.0 / max(0.25, span_years)) - 1.0) if (cum > -0.99 and "span_years" in locals()) else cum
+    vol = float(np.std(r, ddof=1) * np.sqrt(ppy)) if n > 1 else 0.0
+    sharpe = (
+        float(ex_sum["ytd_sharpe"])
+        if ex_sum.get("ytd_sharpe") is not None
+        else (float((np.mean(ex) / np.std(r, ddof=1)) * np.sqrt(ppy)) if (n > 1 and np.std(r, ddof=1) > 1e-12) else 0.0)
+    )
+
+    # Downside deviation for Sortino
+    down = np.minimum(0.0, ex)
+    down_std = float(np.sqrt(np.mean(down ** 2)) * np.sqrt(ppy))
+    sortino = float((np.mean(ex) * ppy) / down_std) if down_std > 1e-12 else 0.0
+
+    # Max Drawdown & Calmar (prefer exact daily MDD from shadow race when available)
+    eq = np.cumprod(1.0 + r)
+    pk = np.maximum.accumulate(eq)
+    dd = eq / pk - 1.0
+    mdd = float(ex_sum["ytd_mdd_pct"]) / 100.0 if ex_sum.get("ytd_mdd_pct") is not None else float(np.min(dd))
+    calmar = float(ann_ret / abs(mdd)) if abs(mdd) > 1e-9 else 0.0
+
+    # Omega ratio (threshold = period rf)
+    gains = float(np.sum(np.maximum(0.0, ex)))
+    losses = float(np.sum(np.maximum(0.0, -ex)))
+    omega = float(gains / losses) if losses > 1e-12 else 9.99
+
+    # Tail ratio (95th / |5th| percentile)
+    p95 = float(np.percentile(r, 95))
+    p05 = float(np.percentile(r, 5))
+    tail_ratio = float(abs(p95) / abs(p05)) if abs(p05) > 1e-12 else 0.0
+
+    # Historical 95% Period VaR & CVaR (Expected Shortfall)
+    var_95 = p05
+    tail_r = r[r <= p05]
+    cvar_95 = float(np.mean(tail_r)) if len(tail_r) else var_95
+
+    # Profit factor, win period rate, max consecutive losing periods
+    pos_sum = float(np.sum(r[r > 0]))
+    neg_sum = float(abs(np.sum(r[r < 0])))
+    profit_factor = float(pos_sum / neg_sum) if neg_sum > 1e-12 else 9.99
+    win_pct = float(np.mean(r > 0) * 100.0)
+    max_consec_loss = 0
+    cur_loss = 0
+    for v in r:
+        if v < 0:
+            cur_loss += 1
+            if cur_loss > max_consec_loss:
+                max_consec_loss = cur_loss
+        else:
+            cur_loss = 0
+
+    # Beta & Annualized Alpha vs SPY
+    beta = None
+    alpha_ann = None
+    if len(spy_rets) >= 5:
+        aligned = pd.concat([rets.rename("s"), spy_rets.rename("m")], axis=1).dropna()
+        if len(aligned) >= 5:
+            var_m = float(np.var(aligned["m"].to_numpy(dtype=float), ddof=1))
+            if var_m > 1e-12:
+                cov = float(np.cov(aligned["s"].to_numpy(dtype=float), aligned["m"].to_numpy(dtype=float), ddof=1)[0, 1])
+                beta = round(cov / var_m, 3)
+                mean_s = float(aligned["s"].mean())
+                mean_m = float(aligned["m"].mean())
+                alpha_ann = round(((mean_s - rf_p) - beta * (mean_m - rf_p)) * ppy * 100.0, 2)
+
+    return {
+        "id": sid,
+        "periods": n,
+        "cadence": "weekly" if ppy < 100 else "daily",
+        "ytd_return_pct": round(cum * 100.0, 2),
+        "ytd_mdd_pct": round(mdd * 100.0, 2),
+        "ann_vol_pct": round(vol * 100.0, 2),
+        "sharpe": round(sharpe, 3),
+        "sortino": round(sortino, 2),
+        "calmar": round(calmar, 2),
+        "omega": round(min(9.99, omega), 2),
+        "tail_ratio": round(tail_ratio, 2),
+        "var_95_pct": round(var_95 * 100.0, 2),
+        "cvar_95_pct": round(cvar_95 * 100.0, 2),
+        "profit_factor": round(min(9.99, profit_factor), 2),
+        "win_period_pct": round(win_pct, 1),
+        "max_consec_loss": int(max_consec_loss),
+        "best_period_pct": round(float(np.max(r)) * 100.0, 2),
+        "worst_period_pct": round(float(np.min(r)) * 100.0, 2),
+        "beta_vs_spy": beta,
+        "alpha_ann_pct": alpha_ann,
+    }
+
+
+def compute_correlation_matrix(series_map: Dict[str, List[Dict[str, object]]]) -> Dict[str, object]:
+    """Compute pairwise daily-return Pearson correlation matrix across core strategies + SPY."""
+    cols: Dict[str, pd.Series] = {}
+    for sid, pts in series_map.items():
+        s = _daily_returns_series(pts)
+        if len(s) >= 5:
+            cols[sid] = s
+    if len(cols) < 2:
+        return {"labels": [], "matrix": []}
+    df = pd.DataFrame(cols).dropna(how="all")
+    labels = list(df.columns)
+    corr = df.corr()
+    mat: List[List[Optional[float]]] = []
+    for r_lbl in labels:
+        row: List[Optional[float]] = []
+        for c_lbl in labels:
+            v = corr.loc[r_lbl, c_lbl]
+            row.append(round(float(v), 2) if pd.notna(v) else None)
+        mat.append(row)
+    return {"labels": labels, "matrix": mat}
+
+
 def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dict[str, object]:
     dash_p = root / "dashboard" / "data" / "mom_stop12_5.json"
     race_p = root / "dashboard" / "data" / "x11_shadow_race.json"
@@ -91,8 +243,28 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
     underwater = {
         "X15_APEX": _underwater_from_nav((by_id.get("X15_APEX") or {}).get("nav_points") or []),
         "X16_THERM": _underwater_from_nav((by_id.get("X16_THERM") or {}).get("nav_points") or []),
+        "X16_THERM_AR": _underwater_from_nav((by_id.get("X16_THERM_AR") or {}).get("nav_points") or []),
         "SPY": _underwater_from_nav(spy.get("nav_points") or []),
     }
+
+    # 2b. Institutional QuantStats Risk Metrics & Correlation Matrix
+    spy_rets = _daily_returns_series(spy.get("nav_points") or [])
+    qs_ids = ["X16_THERM", "X16_THERM_AR", "X16_DEF_CTA20", "X15_APEX", "X7_TRIN_ME", "SPY"]
+    qs_series_map: Dict[str, List[Dict[str, object]]] = {}
+    for qid in qs_ids:
+        pts = (spy.get("nav_points") or []) if qid == "SPY" else ((by_id.get(qid) or {}).get("nav_points") or [])
+        if pts:
+            qs_series_map[qid] = pts
+    quantstats_metrics = [
+        compute_quantstats_metrics(
+            qid,
+            pts,
+            spy_rets,
+            exact_summary=spy if qid == "SPY" else (by_id.get(qid) or {}),
+        )
+        for qid, pts in qs_series_map.items()
+    ]
+    correlation_matrix = compute_correlation_matrix(qs_series_map)
 
     # 3. Per-Position Stop-Cushion & Risk Transparency
     positions_risk: List[Dict[str, object]] = []
@@ -166,6 +338,8 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
         "months": all_months,
         "monthly_returns_pct": monthly_series,
         "underwater_curves": underwater,
+        "quantstats_metrics": quantstats_metrics,
+        "correlation_matrix": correlation_matrix,
         "positions_risk": positions_risk,
         "reconcile_tickers": (audit.get("position_parity") or {}).get("tickers") or [],
         "reconcile_summary": {

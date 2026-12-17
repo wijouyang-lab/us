@@ -1792,7 +1792,7 @@
         + '<span style="font-size:11px;color:#334155">4周 <strong>' + fmtB(lt.chg_4w_b) + fmtP(lt.chg_4w_pct) + '</strong></span>'
         + '<span style="font-size:11px;color:#334155">13周 <strong>' + fmtB(lt.chg_13w_b) + fmtP(lt.chg_13w_pct) + '</strong></span>'
         + '</div></div>'
-        + svgLiq
+        + '<div id="fedNetLiquidityChart">' + svgLiq + '</div>'
         + '<div style="font-size:10.5px;color:#64748b;margin-top:2px">来源：FRED 周频 WALCL / WTREGEN / RRPONTSYD（每周四美东盘后更新 · 仅作宏观展示，不改动 X16_THERM 交易信号）</div>'
         + '</div>';
     }
@@ -1814,6 +1814,20 @@
     }
 
     wrap.innerHTML = econHtml + spkHtml;
+    if (fl && fl.status === 'ok' && Array.isArray(fl.series) && fl.series.length >= 2 && window.LWBridge && window.LWBridge.isReady()) {
+      var flHost = document.getElementById('fedNetLiquidityChart');
+      if (flHost) {
+        window.LWBridge.renderAreaSeries(flHost, {
+          height: 155,
+          lineColor: '#0284c7',
+          topColor: 'rgba(14,165,233,0.22)',
+          bottomColor: 'rgba(14,165,233,0.01)',
+          hint: 'FRED 周频净流动性 ($T)',
+          valueFormatter: function (v) { return '$' + Number(v).toFixed(3) + 'T'; },
+          data: fl.series.map(function (p) { return { time: p.date, value: Number(p.net_t) }; })
+        });
+      }
+    }
   }
 
 

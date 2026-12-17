@@ -70,7 +70,13 @@ ldrCard.className='card sec';
 ldrCard.id='sp500LeadersCard';
 ldrCard.innerHTML='<div class="sec-h"><h2>🔎 标普 500 龙头候选 &amp; 逆势强势股雷达（只读观察）</h2><span class="sec-sub" id="sp500LdrSub">加载中…</span></div><div id="sp500LdrBody" style="font-size:12.5px;color:#64748b">加载标普 500 成分股扫描…</div>';
 
+const smCard=document.createElement('section');
+smCard.className='card sec';
+smCard.id='secSmartMoneyCard';
+smCard.innerHTML='<div class="sec-h"><h2>🕵️ SEC 聪明钱雷达（顶级机构 13F 季报 &amp; 高管 Form 4 增减持）</h2><span class="sec-sub" id="secSmSub">加载中…</span></div><div id="secSmBody" style="font-size:12.5px;color:#64748b">加载 SEC EDGAR 官方公告…</div>';
+
 if(panels.macro){
+  panels.macro.insertBefore(smCard,panels.macro.firstChild);
   panels.macro.insertBefore(ldrCard,panels.macro.firstChild);
   panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
 }
@@ -136,8 +142,23 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   }
   function drawChart(){
     const act=series.filter(s=>vis.has(s.id));
-    const W=960,H=300,pl=56,pr=18,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
     const toY=nav=>mode==='pct'?((nav/50000-1)*100):nav;
+    if(window.LWBridge&&window.LWBridge.isReady()&&stage){
+      stage.style.height='auto';
+      const ok=window.LWBridge.renderMultiLine(stage,{
+        mode,
+        height:300,
+        baseline:mode==='pct'?0:50000,
+        series:act.map(s=>({
+          id:s.id,label:s.label,color:s.color,dashed:s.dashed,
+          width:s.id==='X16_THERM'?3:Math.round(s.width||2),
+          showLastValue:s.id==='X16_THERM'||s.id==='SPY',
+          data:allDates.map((d,i)=>({time:d,value:Number(toY(s.vals[i]).toFixed(2))}))
+        }))
+      });
+      if(ok){ geom=null; return; }
+    }
+    const W=960,H=300,pl=56,pr=18,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
     let mn=Infinity,mx=-Infinity;
     act.forEach(s=>s.vals.forEach(v=>{const y=toY(v);if(y<mn)mn=y;if(y>mx)mx=y;}));
     const pad=Math.max((mx-mn)*0.12,mode==='pct'?1.5:500); mn-=pad; mx+=pad;

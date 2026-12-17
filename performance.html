@@ -48,8 +48,18 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
   </section>
 
   <section class="card">
-    <div class="card-h"><h2>🌊 水下回撤对比曲线（Underwater Drawdown · 2026 YTD）</h2><span class="muted small"><span style="color:#2563eb;font-weight:700">● X15_APEX</span> · <span style="color:#0284c7;font-weight:700">● X16_THERM</span> · <span style="color:#ef4444;font-weight:700">● SPY</span></span></div>
+    <div class="card-h"><h2>🌊 水下回撤对比曲线（Underwater Drawdown · 2026 YTD）</h2><span class="muted small"><span style="color:#0284c7;font-weight:700">● X16_THERM</span> · <span style="color:#7c3aed;font-weight:700">● X16_THERM_AR</span> · <span style="color:#2563eb;font-weight:700">● X15_APEX</span> · <span style="color:#ef4444;font-weight:700">● SPY</span></span></div>
     <div class="chart-pad" id="underwaterWrap"><div class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card" id="quantstatsCard">
+    <div class="card-h"><h2>📐 机构级 QuantStats 风险归因矩阵（2026 YTD）</h2><span class="muted small">纯 NumPy 实算 · Sortino / Calmar / Omega / 95% 周期 VaR &amp; CVaR / 对 SPY Beta &amp; 年化 Alpha</span></div>
+    <div class="table-wrap" id="quantstatsWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <section class="card" id="corrMatrixCard">
+    <div class="card-h"><h2>🧩 核心策略与标普 500 收益相关性热力矩阵（Correlation Matrix）</h2><span class="muted small">低相关性（蓝色/浅色）代表多策略分散效果更强</span></div>
+    <div class="table-wrap" id="corrMatrixWrap"><div style="padding:14px" class="muted">Loading…</div></div>
   </section>
 
   <section class="card">
@@ -78,6 +88,8 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     </div>
   </section>
 </main>
+<script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
+<script src="dashboard/lw_charts_bridge.js?v=20261217c"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
@@ -113,11 +125,27 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
   hm+='</tbody></table>';
   document.getElementById('heatmapWrap').innerHTML=hm;
 
-  // 3. Underwater Drawdown SVG Chart
+  // 3. Underwater Drawdown Interactive Chart (TradingView Lightweight Charts with SVG fallback)
   const uw=d.underwater_curves||{};
-  const curves=[{id:'SPY',pts:uw.SPY||[],col:'#ef4444',dash:true,w:2.0},{id:'X16_THERM',pts:uw.X16_THERM||[],col:'#0284c7',dash:false,w:2.0},{id:'X15_APEX',pts:uw.X15_APEX||[],col:'#2563eb',dash:false,w:2.6}];
+  const curves=[
+    {id:'X16_THERM',pts:uw.X16_THERM||[],col:'#0284c7',dash:false,w:3},
+    {id:'X16_THERM_AR',pts:uw.X16_THERM_AR||[],col:'#7c3aed',dash:false,w:2},
+    {id:'X15_APEX',pts:uw.X15_APEX||[],col:'#2563eb',dash:false,w:2},
+    {id:'SPY',pts:uw.SPY||[],col:'#ef4444',dash:true,w:2}
+  ].filter(c=>c.pts.length>1);
+  const uwWrap=document.getElementById('underwaterWrap');
+  const lwUwOk=curves.length && window.LWBridge && window.LWBridge.isReady() && window.LWBridge.renderMultiLine(uwWrap,{
+    mode:'pct',
+    height:235,
+    baseline:0,
+    hint:'水下回撤 (%)',
+    series:curves.map(c=>({
+      id:c.id,label:c.id,color:c.col,dashed:c.dash,width:c.w,showLastValue:c.id==='X16_THERM'||c.id==='SPY',
+      data:c.pts.map(p=>({time:p.date,value:Number(p.dd_pct)}))
+    }))
+  });
   const allD=[...new Set(curves.flatMap(c=>c.pts.map(p=>p.date)))].sort();
-  if(allD.length>1){
+  if(!lwUwOk && allD.length>1){
     let minDD=-2;
     curves.forEach(c=>c.pts.forEach(p=>{if(Number(p.dd_pct)<minDD)minDD=Number(p.dd_pct);}));
     minDD=Math.floor(minDD-1.5);
@@ -144,7 +172,63 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
       const dPath=allD.map((dt,i)=>{if(m.has(dt))last=m.get(dt);return `${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(last).toFixed(1)}`;}).join(' ');
       g+=`<path d="${dPath}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
     });
-    document.getElementById('underwaterWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:220px;display:block">${g}</svg>`;
+    uwWrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:220px;display:block">${g}</svg>`;
+  }
+
+  // 3b. Institutional QuantStats Risk Matrix
+  const qs=d.quantstats_metrics||[];
+  const qsWrap=document.getElementById('quantstatsWrap');
+  if(qsWrap){
+    qsWrap.innerHTML=qs.length
+      ?'<table><thead><tr><th>策略</th><th>YTD</th><th>年化波动</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Omega</th><th>Tail 比</th><th>95% VaR</th><th>95% CVaR</th><th>盈亏比</th><th>胜率</th><th>Beta (SPY)</th><th>年化 Alpha</th></tr></thead><tbody>'
+        +qs.map(x=>{
+          const isAct=x.id==='X16_THERM';
+          const bg=isAct?'background:#eff6ff':'';
+          const aCol=Number(x.alpha_ann_pct||0)>=0?'#166534':'#b91c1c';
+          return `<tr style="${bg}"><td><strong>${isAct?'🏆 ':''}${esc(x.id)}</strong></td>`
+            +`<td style="font-weight:700;color:${Number(x.ytd_return_pct||0)>=0?'#166534':'#b91c1c'}">${pct(x.ytd_return_pct)}</td>`
+            +`<td>${x.ann_vol_pct!=null?Number(x.ann_vol_pct).toFixed(1)+'%':'—'}</td>`
+            +`<td style="font-weight:700">${x.sharpe!=null?Number(x.sharpe).toFixed(3):'—'}</td>`
+            +`<td style="font-weight:700;color:${Number(x.sortino||0)>=1?'#166534':'#334155'}">${x.sortino!=null?Number(x.sortino).toFixed(2):'—'}</td>`
+            +`<td>${x.calmar!=null?Number(x.calmar).toFixed(2):'—'}</td>`
+            +`<td>${x.omega!=null?Number(x.omega).toFixed(2):'—'}</td>`
+            +`<td>${x.tail_ratio!=null?Number(x.tail_ratio).toFixed(2):'—'}</td>`
+            +`<td style="color:#b45309">${pct(x.var_95_pct)}</td>`
+            +`<td style="color:#b91c1c">${pct(x.cvar_95_pct)}</td>`
+            +`<td>${x.profit_factor!=null?Number(x.profit_factor).toFixed(2):'—'}</td>`
+            +`<td>${x.win_period_pct!=null?Number(x.win_period_pct).toFixed(1)+'%':'—'}</td>`
+            +`<td>${x.beta_vs_spy!=null?Number(x.beta_vs_spy).toFixed(2):'—'}</td>`
+            +`<td style="font-weight:700;color:${aCol}">${x.alpha_ann_pct!=null?pct(x.alpha_ann_pct):'—'}</td></tr>`;
+        }).join('')+'</tbody></table>'
+      :'<div style="padding:14px" class="muted">暂无 QuantStats 数据。</div>';
+  }
+
+  // 3c. Strategy Return Correlation Heatmap
+  const cm=d.correlation_matrix||{};
+  const cmWrap=document.getElementById('corrMatrixWrap');
+  if(cmWrap && Array.isArray(cm.labels) && cm.labels.length){
+    const corrBg=v=>{
+      if(v===null||v===undefined) return '#f8fafc';
+      const n=Number(v);
+      if(n>=0.95) return '#e2e8f0';
+      if(n>=0.75) return '#fee2e2';
+      if(n>=0.50) return '#ffedd5';
+      if(n>=0.25) return '#e0f2fe';
+      return '#dcfce7';
+    };
+    const corrFg=v=>{
+      const n=Number(v);
+      if(n>=0.75&&n<0.95) return '#991b1b';
+      if(n<0.25) return '#166534';
+      return '#1e293b';
+    };
+    let ch='<table><thead><tr><th>策略</th>'+cm.labels.map(l=>`<th style="text-align:center">${esc(l)}</th>`).join('')+'</tr></thead><tbody>';
+    cm.labels.forEach((rl,i)=>{
+      const row=(cm.matrix||[])[i]||[];
+      ch+=`<tr><td><strong>${esc(rl)}</strong></td>`+row.map(v=>`<td style="text-align:center;font-weight:700;background:${corrBg(v)};color:${corrFg(v)}">${v!=null?Number(v).toFixed(2):'—'}</td>`).join('')+'</tr>';
+    });
+    ch+='</tbody></table>';
+    cmWrap.innerHTML=ch;
   }
 
   // 4. Per-Position Stop-Cushion & Risk Table

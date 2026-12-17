@@ -41,6 +41,11 @@
       }
 
       let activeHorizon = 'ret_63d_pct';
+      let viewMode = 'cards'; // 'cards' | 'treemap'
+      const sp500WeightMap = {
+        XLK: 31.5, XLF: 13.8, XLV: 11.4, XLY: 10.5, XLI: 8.8,
+        XLP: 5.9, XLE: 3.6, XLU: 2.5, XLB: 2.2, XLRE: 2.3, XLC: 8.5,
+      };
       const horizonLabels = {
         ret_1d_pct: '1日',
         ret_5d_pct: '5日',
@@ -49,12 +54,27 @@
         ytd_pct: '年初至今 YTD',
       };
 
+      function finvizColor(v) {
+        if (v === null || v === undefined || !Number.isFinite(Number(v))) return { bg: '#64748b', fg: '#ffffff' };
+        const n = Number(v);
+        if (n >= 8) return { bg: '#15803d', fg: '#ffffff' };
+        if (n >= 3) return { bg: '#16a34a', fg: '#ffffff' };
+        if (n > 0) return { bg: '#22c55e', fg: '#ffffff' };
+        if (n <= -8) return { bg: '#991b1b', fg: '#ffffff' };
+        if (n <= -3) return { bg: '#dc2626', fg: '#ffffff' };
+        return { bg: '#ef4444', fg: '#ffffff' };
+      }
+
       function renderSector() {
         const list = d.sectors.slice().sort((a, b) => Number(b[activeHorizon] ?? -999) - Number(a[activeHorizon] ?? -999));
         const pillsHtml = Object.entries(horizonLabels).map(([k, lbl]) => {
           const on = k === activeHorizon;
           return `<button type="button" data-h="${k}" style="padding:4px 10px;border-radius:999px;border:1px solid ${on ? '#0f172a' : '#cbd5e1'};background:${on ? '#0f172a' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${lbl}</button>`;
         }).join('');
+        const vmBtn = (m, lbl) => {
+          const on = m === viewMode;
+          return `<button type="button" data-vm="${m}" style="padding:4px 10px;border-radius:999px;border:1px solid ${on ? '#2563eb' : '#cbd5e1'};background:${on ? '#2563eb' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${lbl}</button>`;
+        };
 
         const tilesHtml = list.map(s => {
           const val = s[activeHorizon];
@@ -68,6 +88,22 @@
             + `<div style="font-size:10.5px;margin-top:3px;display:flex;justify-content:space-between;opacity:.88"><span>$${Number(s.close || 0).toFixed(2)}</span><span>${trIcon}</span></div>`
             + `</div>`;
         }).join('');
+
+        // Finviz-style proportional market-cap Treemap (flex-wrap weighted blocks)
+        const byWt = d.sectors.slice().sort((a, b) => (sp500WeightMap[b.ticker] || 4) - (sp500WeightMap[a.ticker] || 4));
+        const treemapHtml = `<div style="display:flex;flex-wrap:wrap;gap:4px;background:#0f172a;padding:6px;border-radius:10px;margin-bottom:12px">`
+          + byWt.map(s => {
+            const wt = sp500WeightMap[s.ticker] || 4.0;
+            const fc = finvizColor(s[activeHorizon]);
+            const basis = Math.max(13, Math.min(44, wt * 1.45));
+            const minH = wt >= 11 ? 104 : (wt >= 6 ? 86 : 74);
+            return `<div title="${esc(s.name_zh)} (${esc(s.ticker)}) · 权重约 ${wt}% · 20日 ${fmtPct(s.ret_20d_pct)} · 63日 ${fmtPct(s.ret_63d_pct)}" `
+              + `style="flex:${wt.toFixed(1)} 1 ${basis.toFixed(0)}%;min-height:${minH}px;padding:10px;border-radius:6px;background:${fc.bg};color:${fc.fg};display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box">`
+              + `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:4px"><strong style="font-size:${wt >= 11 ? '16px' : '13px'}">${esc(s.ticker)}</strong><span style="font-size:10px;opacity:.88">~${wt.toFixed(0)}%</span></div>`
+              + `<div style="font-size:11.5px;font-weight:700;opacity:.95">${esc(s.name_zh)}</div>`
+              + `<div style="font-size:${wt >= 11 ? '19px' : '15px'};font-weight:900;font-variant-numeric:tabular-nums">${fmtPct(s[activeHorizon])}</div>`
+              + `</div>`;
+          }).join('') + `</div>`;
 
         const rowsHtml = list.map(s => {
           const cStyle = v => Number(v) >= 0 ? 'color:#166534;font-weight:700' : 'color:#b91c1c;font-weight:700';
@@ -91,9 +127,11 @@
           + `<span style="padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:${rotCol.bg};color:${rotCol.fg}">${esc(sm.rotation_label_zh || '行业轮动')}</span>`
           + `<span style="font-size:12px;color:#334155">防御 vs 周期 63日差：<strong>${fmtPct(sm.def_vs_cyc_63d_pct)}</strong> · 领涨 <strong>${esc(sm.top_leader || '—')}</strong> / 领跌 <strong>${esc(sm.top_laggard || '—')}</strong></span>`
           + `</div>`
+          + `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">`
+          + `<div id="secViewBar" style="display:flex;gap:4px">${vmBtn('cards', '🧱 热力卡片')}${vmBtn('treemap', '🗺️ Finviz 树图')}</div>`
           + `<div id="secHorizonBar" style="display:flex;gap:5px;flex-wrap:wrap">${pillsHtml}</div>`
-          + `</div>`
-          + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:12px">${tilesHtml}</div>`
+          + `</div></div>`
+          + (viewMode === 'treemap' ? treemapHtml : `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:12px">${tilesHtml}</div>`)
           + `<details style="border:1px solid #e2e8f0;border-radius:10px;background:#ffffff;overflow:hidden">`
           + `<summary style="cursor:pointer;padding:8px 12px;background:#f8fafc;font-size:12px;font-weight:700;color:#0f172a;list-style:none">📋 展开 10 大行业多周期强弱明细表（vs 标普 SPY 相对收益）▾</summary>`
           + `<div style="overflow-x:auto;padding:8px 10px"><table class="mom-tbl" style="width:100%;font-size:12px"><thead><tr>`
@@ -102,6 +140,9 @@
 
         body.querySelectorAll('#secHorizonBar button').forEach(btn => {
           btn.onclick = () => { activeHorizon = btn.getAttribute('data-h') || 'ret_63d_pct'; renderSector(); };
+        });
+        body.querySelectorAll('#secViewBar button').forEach(btn => {
+          btn.onclick = () => { viewMode = btn.getAttribute('data-vm') || 'cards'; renderSector(); };
         });
       }
 
@@ -132,7 +173,7 @@
           + `<span>谱熵 <strong>${Number(lt.spectral_entropy).toFixed(3)}</strong></span>`
           + `<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ffffff;border:1px solid #cbd5e1;color:${sigCol}">${esc(lt.regime_zh)}</span>`
           + `</div></div>`
-          + `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:96px;display:block">`
+          + `<div id="kritzmanArChart"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:96px;display:block">`
           + `<line x1="${pl}" y1="${pt}" x2="${W - pr}" y2="${pt}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`
           + `<line x1="${pl}" y1="${pt + ph}" x2="${W - pr}" y2="${pt + ph}" stroke="#cbd5e1"/>`
           + `<text x="${pl - 5}" y="${pt + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${mx.toFixed(0)}%</text>`
@@ -140,9 +181,23 @@
           + `<text x="${pl}" y="${H - 4}" font-size="9.5" fill="#64748b">${esc(pts[0].date)}</text>`
           + `<text x="${W - pr}" y="${H - 4}" text-anchor="end" font-size="9.5" fill="#64748b">${esc(pts[pts.length - 1].date)}</text>`
           + `<path d="${lineD}" fill="none" stroke="#7c3aed" stroke-width="2.1"/>`
-          + `</svg>`
+          + `</svg></div>`
           + `<div style="font-size:10.5px;color:#64748b">纯线性代数前 3 大特征值方差占比（阶段 4 样本内与留出集全象限胜出数学公式；已在策略实验室作为只读影子 <code>X16_THERM_AR</code> 赛马，绝不改动主策略）</div>`
           + `</div>`;
+        if (window.LWBridge && window.LWBridge.isReady()) {
+          const arHost = document.getElementById('kritzmanArChart');
+          if (arHost) {
+            window.LWBridge.renderAreaSeries(arHost, {
+              height: 145,
+              lineColor: '#7c3aed',
+              topColor: 'rgba(124,58,237,0.20)',
+              bottomColor: 'rgba(124,58,237,0.01)',
+              hint: '吸收率 (%)',
+              valueFormatter: v => Number(v).toFixed(1) + '%',
+              data: pts.map(p => ({ time: p.date, value: Number(p.ar_pct) })),
+            });
+          }
+        }
       }
     })
     .catch(() => {});
@@ -238,7 +293,7 @@
 
     const kpiHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">`
       + `<div style="padding:10px 12px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff">`
-      + `<div style="font-size:11px;color:#1e40af;font-weight:700">📅 下次 FOMC 利率决议</div>`
+      + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:11px;color:#1e40af;font-weight:700">📅 下次 FOMC 利率决议</span><a href="./dashboard/data/us_macro_calendar.ics" download="us_macro_calendar.ics" style="padding:2px 8px;border-radius:999px;background:#2563eb;color:#ffffff;font-size:10.5px;font-weight:700;text-decoration:none">📥 订阅日历 (.ics)</a></div>`
       + `<div style="font-size:17px;font-weight:900;color:#0f172a;margin-top:2px">${esc(fomc.next_date || '—')} <span style="font-size:12px;color:#2563eb">(剩 ${fomc.days_until ?? '—'} 天)</span></div>`
       + `<div style="font-size:11px;color:#475569;margin-top:2px">${fomc.has_dot_plot_sep ? '⭐ 含季度点阵图 SEP 与经济预测' : '常规议息会议'} · 上次 ${esc(fomc.prev_date || '—')}</div>`
       + `</div>`
@@ -296,4 +351,83 @@
 
     renderPolicy();
   });
+
+  // =========================================================================
+  // 4. SEC EDGAR $0 Smart Money Radar (Form 13F Super-Investors & Form 4 Insiders)
+  // =========================================================================
+  fetch('./dashboard/data/sec_smart_money.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      const body = document.getElementById('secSmBody');
+      const sub = document.getElementById('secSmSub');
+      if (!body || !d) return;
+      const funds = Array.isArray(d.institutions_13f) ? d.institutions_13f : [];
+      const f4 = Array.isArray(d.form4_insiders) ? d.form4_insiders : [];
+      if (sub) {
+        sub.textContent = `SEC EDGAR 官方免费直连 · ${funds.length} 家顶级机构 13F · 高管公开市场增持 ${d.form4_buy_count || 0} 笔 / 减持 ${d.form4_sell_count || 0} 笔`;
+      }
+      let tab = '13f';
+      const fmtUsdShort = v => {
+        const n = Number(v || 0);
+        if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+        if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+        return '$' + n.toFixed(0);
+      };
+      function renderSM() {
+        const btn = (id, lbl) => {
+          const on = id === tab;
+          return `<button type="button" data-smt="${id}" style="padding:5px 12px;border-radius:999px;border:1px solid ${on ? '#0f172a' : '#cbd5e1'};background:${on ? '#0f172a' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${lbl}</button>`;
+        };
+        let contentHtml = '';
+        if (tab === '13f') {
+          contentHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px">`
+            + funds.map(f => {
+              const rows = (f.top_holdings || []).slice(0, 6).map(h => {
+                const w = Math.min(100, Number(h.weight_pct || 0) * 2.5);
+                return `<div style="margin-top:6px">`
+                  + `<div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:#0f172a;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:66%">${esc(h.issuer)}</span><span style="font-variant-numeric:tabular-nums;color:#334155"><strong>${Number(h.weight_pct || 0).toFixed(1)}%</strong> · $${Number(h.value_m || 0).toLocaleString()}M</span></div>`
+                  + `<div style="height:4px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:2px"><div style="width:${w.toFixed(0)}%;height:100%;background:#2563eb"></div></div>`
+                  + `</div>`;
+              }).join('');
+              return `<div style="border:1px solid #e2e8f0;border-radius:10px;padding:11px 12px;background:#ffffff">`
+                + `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">`
+                + `<div><strong style="font-size:13px;color:#0f172a">${esc(f.name_zh)}</strong><div style="font-size:10.5px;color:#64748b">报告期 ${esc(f.report_date)} · 披露日 ${esc(f.filing_date)}</div></div>`
+                + `<a href="${esc(f.sec_url)}" target="_blank" rel="noopener noreferrer" style="padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap">$${Number(f.total_aum_b || 0).toFixed(1)}B ↗</a>`
+                + `</div>${rows}</div>`;
+            }).join('') + `</div>`;
+        } else {
+          contentHtml = f4.length
+            ? `<div style="overflow-x:auto"><table class="mom-tbl" style="width:100%;font-size:12px"><thead><tr>`
+              + `<th>代码</th><th>方向</th><th>高管/内部人</th><th>职务</th><th style="text-align:right">股数</th><th style="text-align:right">均价</th><th style="text-align:right">金额</th><th>披露日 (PIT)</th>`
+              + `</tr></thead><tbody>`
+              + f4.slice(0, 20).map(x => {
+                const isBuy = x.action === 'BUY';
+                const badge = isBuy
+                  ? '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#dcfce7;color:#166534">🟢 高管增持</span>'
+                  : '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:#fee2e2;color:#991b1b">🔴 内部减持</span>';
+                return `<tr style="${isBuy ? 'background:#f0fdf4' : ''}">`
+                  + `<td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:#0f172a;text-decoration:none">${esc(x.ticker)} ↗</a></td>`
+                  + `<td>${badge}</td>`
+                  + `<td>${esc(x.insider)}</td>`
+                  + `<td style="color:#64748b;font-size:11px">${esc(x.role)}</td>`
+                  + `<td style="text-align:right">${Number(x.shares || 0).toLocaleString()}</td>`
+                  + `<td style="text-align:right">$${Number(x.price || 0).toFixed(2)}</td>`
+                  + `<td style="text-align:right;font-weight:800;color:${isBuy ? '#166534' : '#991b1b'}">${fmtUsdShort(x.value_usd)}</td>`
+                  + `<td style="color:#475569">${esc(x.filing_date)}</td>`
+                  + `</tr>`;
+              }).join('') + `</tbody></table></div>`
+            : `<div style="padding:12px;color:#64748b">近 120 天扫描标普强股池暂无公开市场大额 Form 4 记录。</div>`;
+        }
+        body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">`
+          + `<div id="secSmTabs" style="display:flex;gap:6px;flex-wrap:wrap">`
+          + btn('13f', `🐋 顶级机构 13F 季报 (${funds.length} 家)`)
+          + btn('f4', `👔 高管真金白银增减持 Form 4 (${f4.length} 笔)`)
+          + `</div><span style="font-size:11px;color:#64748b">严格按 SEC filing_date 披露 · 仅作只读研究参考</span></div>` + contentHtml;
+        body.querySelectorAll('#secSmTabs button').forEach(b => {
+          b.onclick = () => { tab = b.getAttribute('data-smt') || '13f'; renderSM(); };
+        });
+      }
+      renderSM();
+    })
+    .catch(() => {});
 })();
