@@ -121,12 +121,12 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
             lock_ok = True
     _add("paper_locks", "7. Alpaca AK & IBKR U live credentials hard-blocked", lock_ok, "Triple paper locks armed")
 
-    # 8. All 13 MCP Tools discoverable & zero live-order tool exposed
+    # 8. All 15 MCP Tools discoverable & zero live-order tool exposed
     from ai_pm.mcp_server import TOOL_SPECS, handle_jsonrpc_request
     r_tools = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     t_names = [t["name"] for t in r_tools["result"]["tools"]]
-    mcp_ok = len(TOOL_SPECS) == 13 and len(t_names) == 13 and not any("alpaca" in n or "live_order" in n for n in t_names)
-    _add("mcp_13_tools", "8. All 13 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
+    mcp_ok = len(TOOL_SPECS) == 15 and len(t_names) == 15 and not any("alpaca" in n or "live_order" in n for n in t_names)
+    _add("mcp_15_tools", "8. All 15 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
 
     # 9. 20-Case Reasoning LLM Fuzz & Token Budget Benchmark
     from ai_pm.prompt_eval_bench import run_prompt_and_fuzz_benchmark
@@ -177,6 +177,21 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
     ok_cy = all("cyber_theme.js" in (repo / pg).read_text(encoding="utf-8") for pg in ("index.html", "performance.html", "strategy_lab.html")) and ("#macroEulerArenaCard" in cy_js) and (".w .hero" in cy_js or "html.dark-theme .hero" in cy_js)
     _add("cyber_3pages", "14. All 3 HTML pages wired with Cyber Dark high-contrast CSS", ok_cy,
          "index.html + performance.html + strategy_lab.html verified")
+
+    # 15. Static Secret-Leak, Live-URL & Force-Push Security Audit
+    from scripts.security_audit import run_security_audit
+    sec = run_security_audit(repo=repo)
+    _add("security_audit", "15. Zero hardcoded secrets, live URLs or force-push", bool(sec["passed"]),
+         f"scanned {sec['files_scanned']} files, 0 findings" if sec["passed"] else f"{sec['findings_count']} findings")
+
+    # 16. Calibration Auditor & IRS 30-Day Wash-Sale Tax Guard smoke check
+    from ai_pm.calibration_auditor import audit_ai_calibration
+    from ai_pm.tax_wash_sale_guard import check_wash_sale_risk
+    cal_rep = audit_ai_calibration(journal_path=repo / "dashboard" / "data" / "ai_decision_journal.jsonl")
+    ws_rep = check_wash_sale_risk(candidate_tickers=["UUP", "SHY"], txns_csv=repo / "mom_stop12_5_transactions.csv")
+    ok_ct = ("governance_status" in cal_rep) and ("active_wash_sale_tickers" in ws_rep)
+    _add("calibration_tax", "16. AI calibration auditor & IRS 30d wash-sale guard", ok_ct,
+         f"calib={cal_rep.get('governance_status')}, active_wash={len(ws_rep.get('active_wash_sale_tickers') or [])}")
 
     passed_n = sum(1 for c in checks if c["passed"])
     return {

@@ -227,6 +227,18 @@ def tool_check_market_calendar_and_blackout(args: Dict[str, Any]) -> Dict[str, A
     return check_market_calendar_and_blackout(target_date=str(td) if td else None, data_dir=DATA_DIR)
 
 
+def tool_audit_ai_calibration_and_bias(_args: Dict[str, Any]) -> Dict[str, Any]:
+    from ai_pm.calibration_auditor import audit_ai_calibration
+    return audit_ai_calibration(journal_path=JOURNAL_PATH)
+
+
+def tool_check_wash_sale_risk(args: Dict[str, Any]) -> Dict[str, Any]:
+    from ai_pm.tax_wash_sale_guard import check_wash_sale_risk
+    cands = args.get("candidate_tickers") or []
+    asof = args.get("asof_date")
+    return check_wash_sale_risk(candidate_tickers=cands, asof_date=str(asof) if asof else None)
+
+
 TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_portfolio_snapshot", "description": "Read current X16_THERM & Alpaca Paper equity, holdings, stop cushions & reconcile status.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_macro_crisis_radar", "description": "Read Fed Net Liquidity, HY OAS, 10Y-2Y curve, VIX/VIX3M, Kritzman AR & news sentiment.", "inputSchema": {"type": "object", "properties": {}}},
@@ -241,6 +253,8 @@ TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "analyze_proposed_portfolio_risk", "description": "Compute 60d covariance volatility, 95% VaR/CVaR, SPY beta, high-correlation pair warnings & exact Euler risk contributions for proposed target_weights.", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "equity_usd": {"type": "number"}, "lookback_days": {"type": "integer"}}, "required": ["target_weights"]}},
     {"name": "estimate_execution_slippage", "description": "Almgren-Chriss square-root market impact, 20d ADV liquidity, execution mode (limit/twap2/reject) & safe AUM capacity estimator.", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "equity_usd": {"type": "number"}}, "required": ["target_weights"]}},
     {"name": "check_market_calendar_and_blackout", "description": "Check NYSE full holidays, 13:00 ET early-close half-days (MOC cutoff 12:45 ET) & FOMC/CPI/NFP high-volatility blackout windows.", "inputSchema": {"type": "object", "properties": {"target_date": {"type": "string"}}}},
+    {"name": "audit_ai_calibration_and_bias", "description": "Compute AI Brier confidence calibration, overconfidence gap, bear/bull tilt & turnover drag from decision journal.", "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "check_wash_sale_risk", "description": "Scan realized losing sales within the past 30 calendar days to warn of IRS Section 1091 wash-sale conflicts before buying.", "inputSchema": {"type": "object", "properties": {"candidate_tickers": {"type": "array", "items": {"type": "string"}}, "asof_date": {"type": "string"}}}},
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
@@ -257,6 +271,8 @@ TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
     "analyze_proposed_portfolio_risk": tool_analyze_proposed_portfolio_risk,
     "estimate_execution_slippage": tool_estimate_execution_slippage,
     "check_market_calendar_and_blackout": tool_check_market_calendar_and_blackout,
+    "audit_ai_calibration_and_bias": tool_audit_ai_calibration_and_bias,
+    "check_wash_sale_risk": tool_check_wash_sale_risk,
 }
 
 

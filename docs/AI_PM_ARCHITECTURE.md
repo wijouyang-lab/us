@@ -12,7 +12,7 @@ flowchart TD
   B --> C["ai_context_packet.json<br/>(~400-2000 tokens 严格 PIT)"]
   C --> D1["ai_pm/committee.py<br/>4 角色多智能体辩论 (Bull/Bear/Macro -> CIO)"]
   C --> D2["ai_pm/llm_router.py<br/>Gemini/Claude/DeepSeek/Ollama + 双模型共识"]
-  C --> D3["ai_pm/mcp_server.py<br/>13 工具只读/沙盒 MCP 协议层"]
+  C --> D3["ai_pm/mcp_server.py<br/>15 工具只读/沙盒 MCP 协议层"]
   D1 --> E["scripts/emergency_halt.py<br/>紧急断电红按钮检查"]
   D2 --> E
   E --> F["ai_pm/risk_envelope.py<br/>10 道不可绕过的确定性硬风控笼子"]
@@ -23,7 +23,7 @@ flowchart TD
 
 ---
 
-## 2. 13 个标准 MCP 机构工具清单（`ai_pm/mcp_server.py`）
+## 2. 15 个标准 MCP 机构工具清单（`ai_pm/mcp_server.py`）
 
 | # | 工具名 | 功能说明 | 权限属性 |
 |---:|---|---|---|
@@ -40,6 +40,8 @@ flowchart TD
 | 11 | `analyze_proposed_portfolio_risk` | 纯 NumPy 计算拟建组合 60D 波动、95% VaR/CVaR、SPY Beta、高相关对预警与精确欧拉风险贡献 | 沙盒计算 |
 | 12 | `estimate_execution_slippage` | Almgren-Chriss 平方根市场冲击、20D 成交额、执行方式推荐与最大安全资金容量 | 沙盒计算 |
 | 13 | `check_market_calendar_and_blackout` | 2026–2028 NYSE 休市日、13:00 ET 半天市（MOC 12:45 截单）与 FOMC/CPI 高波动禁区检查 | 只读 |
+| 14 | `audit_ai_calibration_and_bias` | 计算 AI Brier 置信度校准分、过度自信缺口、偏空/偏多偏差与换手滑点磨损 | 只读审计 |
+| 15 | `check_wash_sale_risk` | 扫描过去 30 个自然日止损卖亏流水，预警 IRS 洗售税务冲突并给出替代代理 | 只读税务 |
 
 ---
 

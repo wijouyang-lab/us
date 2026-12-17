@@ -155,3 +155,11 @@
 - [x] **13.1 Almgren-Chriss 滑点与流动性容量估算器（`ai_pm/liquidity_impact.py` + MCP 工具 #12）**：基于本地 20 日日均成交额（`ADV20`）与 60 日波动实时估算单边滑点（bps）、占日成交比、自动推荐执行方式（`limit`/`twap2`/`ILLIQUID_REJECT`）与最大安全资金容量。
 - [x] **13.2 NYSE 休市/13:00 ET 半天市与 FOMC/CPI 交易禁区守卫（`ai_pm/market_calendar.py` + MCP 工具 #13）**：覆盖 2026–2028 全部 NYSE 休市与半天市（自动提示 MOC 12:45 ET 截单）并联动 `catalyst_timeline.json` 注入 `ai_context_packet.json`。
 - [x] **13.3 `strategy_lab.html` 赛博暗黑收官 + 1 命令演练台（`scripts/ai_pm_demo_console.py`）+ `ci_health_doctor.py` 升级至 `14/14 PASS`**。
+
+---
+
+## 阶段 14：AI 置信度校准审计、IRS 30 天洗售税务守卫与全仓静态安全审计（已完成 ✅）
+
+- [x] **14.1 AI 置信度校准与行为偏差审计器（`ai_pm/calibration_auditor.py` + MCP 工具 #14）**：基于 `ai_decision_journal.jsonl` 量化 Brier 校准分、过度自信缺口、偏空/偏多偏差与换手滑点磨损，并在样本达标后自动给出收紧置信度门槛的元风控建议。
+- [x] **14.2 美股 IRS 30 天洗售（Wash-Sale）与税务守卫（`ai_pm/tax_wash_sale_guard.py` + MCP 工具 #15）**：扫描交易流水识别近 30 自然日亏损卖出标的，在 AI 拟买回前触发洗售冲突预警并统计已实现盈亏。
+- [x] **14.3 全仓库密钥泄露与实盘 URL 静态安全扫描器（`scripts/security_audit.py`）+ `ci_health_doctor.py` 升级至 `16/16 PASS`**。

@@ -62,12 +62,13 @@ def test_mcp_jsonrpc_server_exposes_8_isolated_tools():
 
     r_list = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = {t["name"] for t in r_list["result"]["tools"]}
-    assert len(TOOL_SPECS) == 13
+    assert len(TOOL_SPECS) == 15
     assert {
         "get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock",
         "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts",
         "get_macro_surprise_quadrant", "analyze_proposed_portfolio_risk",
         "estimate_execution_slippage", "check_market_calendar_and_blackout",
+        "audit_ai_calibration_and_bias", "check_wash_sale_risk",
     }.issubset(names)
     # Physical isolation: NO live broker order execution tool exists
     assert not any("alpaca" in n or "ibkr" in n or "live_order" in n for n in names)
@@ -394,10 +395,10 @@ def test_phase12_model_arena_daily_brief_and_12point_health_doctor(tmp_path):
     assert (tmp_path / "rk.json").exists() and (tmp_path / "brief.md").exists()
     assert "每日 AI-CIO 投委会简报" in (tmp_path / "brief.md").read_text(encoding="utf-8")
 
-    # 3. Full 14-Point Repository & CI Health Doctor
+    # 3. Full 16-Point Repository & CI Health Doctor
     doc = run_ci_health_doctor()
     assert doc["passed"] is True, [c for c in doc["checks"] if not c["passed"]]
-    assert doc["passed_count"] == 14 and doc["total_count"] == 14
+    assert doc["passed_count"] == 16 and doc["total_count"] == 16
 
 
 def test_phase13_liquidity_impact_nyse_calendar_and_demo_console(tmp_path):
@@ -420,3 +421,46 @@ def test_phase13_liquidity_impact_nyse_calendar_and_demo_console(tmp_path):
 
     # 3. 1-Command Demo Console runs cleanly end-to-end
     assert run_demo_console() == 0
+
+
+def test_phase14_calibration_auditor_wash_sale_and_security_audit(tmp_path):
+    from ai_pm.calibration_auditor import audit_ai_calibration
+    from ai_pm.tax_wash_sale_guard import check_wash_sale_risk
+    from scripts.security_audit import run_security_audit
+
+    # 1. Calibration Auditor detects overconfident poor win-rate and recommends tightening min_confidence
+    j_path = tmp_path / "journal.jsonl"
+    lines = []
+    for i in range(16):
+        alpha = 0.8 if i < 6 else -0.9  # 6/16 = 37.5% win rate while claiming 0.85 confidence!
+        lines.append(json.dumps({
+            "asof_date": f"2026-11-{i+1:02d}",
+            "confidence": 0.85,
+            "deviation_vs_x16_pct": 10.0,
+            "baseline_weights": {"UUP": 0.60, "SHY": 0.38},
+            "final_weights": {"UUP": 0.50, "SHY": 0.48},
+            "outcomes": {"alpha_20d_pct": alpha},
+        }))
+    j_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    cal = audit_ai_calibration(journal_path=j_path)
+    assert cal["governance_status"] == "THROTTLE_RECOMMENDED"
+    assert cal["recommended_min_confidence"] == 0.75
+    assert cal["overconfidence_gap"] > 0.40 and cal["bear_tilt_count"] == 16
+
+    # 2. IRS 30-Day Wash-Sale Guard flags re-buying a stock sold at a loss 12 days ago
+    tx_csv = tmp_path / "txns.csv"
+    pd.DataFrame([
+        {"execution_date": "2026-11-10", "action": "BUY", "ticker": "NVDA", "shares": 50, "price": 150.0},
+        {"execution_date": "2026-12-05", "action": "SELL", "ticker": "NVDA", "shares": 50, "price": 130.0},
+        {"execution_date": "2026-11-01", "action": "BUY", "ticker": "MSFT", "shares": 20, "price": 400.0},
+        {"execution_date": "2026-12-05", "action": "SELL", "ticker": "MSFT", "shares": 20, "price": 430.0},
+    ]).to_csv(tx_csv, index=False)
+    ws = check_wash_sale_risk(candidate_tickers=["NVDA", "MSFT"], asof_date="2026-12-17", txns_csv=tx_csv)
+    assert ws["has_candidate_conflict"] is True
+    assert ws["active_wash_sale_tickers"] == ["NVDA"]
+    assert ws["candidate_conflicts"][0]["days_remaining_in_window"] == 18
+
+    # 3. Repository Static Security Audit passes with ZERO findings
+    sec = run_security_audit()
+    assert sec["passed"] is True, sec["findings"]
+    assert sec["files_scanned"] >= 20
