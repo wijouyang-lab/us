@@ -117,6 +117,11 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     <div class="chart-pad" id="weeklyReportWrap"><div class="muted">Loading…</div></div>
   </section>
 
+  <section class="card" id="aiShadowPmCard">
+    <div class="card-h"><h2>🤖 AI 影子操盘手 &amp; 主动风险预警雷达（AI-PM Shadow Arena）</h2><span class="muted small" id="aiShadowPmMeta">Loading AI Shadow PM…</span></div>
+    <div class="chart-pad" id="aiShadowPmWrap"><div class="muted">Loading…</div></div>
+  </section>
+
   <section class="card" id="chaosDrillCard">
     <div class="card-h"><h2>🧪 8 大极端故障混沌压测体检（Chaos Engineering Drill）</h2><span class="muted small" id="chaosDrillMeta">Loading chaos drill…</span></div>
     <div class="chart-pad" id="chaosDrillWrap"><div class="muted">Loading…</div></div>
@@ -424,6 +429,44 @@ fetch('./dashboard/data/weekly_report.json?t='+Date.now(),{cache:'no-store'}).th
       if(navigator.clipboard) navigator.clipboard.writeText(mdRaw).then(()=>{cpBtn.textContent='✅ 已复制';setTimeout(()=>cpBtn.textContent='📋 复制周报',1800);}).catch(()=>{});
     };
   }
+}).catch(()=>{});
+
+Promise.all([
+  fetch('./dashboard/data/ai_shadow_pm.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/risk_alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+]).then(([ai,ra])=>{
+  const wrap=document.getElementById('aiShadowPmWrap'), meta=document.getElementById('aiShadowPmMeta');
+  if(!wrap) return;
+  const ld=(ai&&ai.latest_decision)||null;
+  const st=(ai&&ai.journal_stats)||{};
+  const vd=(ld&&ld.verdict)||{};
+  const prox=(ra&&ra.spy_regime_proximity)||null;
+  const alerts=(ra&&Array.isArray(ra.alerts))?ra.alerts:[];
+  if(meta){
+    meta.innerHTML=ld
+      ?`<span class="pill ${vd.fallback_triggered?'warn':'ok'}">${esc(vd.status||'—')} (${esc(vd.checks_passed||0)}/10 硬风控)</span> · 盲测日记 ${esc(st.sessions_logged||0)}/${esc(st.readiness_target_sessions||60)} 交易日 · 物理隔离只读`
+      :'等待首次 AI 影子运行';
+  }
+  const wStr=ld?Object.entries(ld.final_weights||{}).map(([k,v])=>`${k} ${(Number(v)*100).toFixed(0)}%`).join(' + '):'—';
+  const proxStr=prox
+    ?`SPY $${prox.spy_close}（距转牛线 $${prox.bull_line} ${pct(prox.dist_to_bull_pct)} · 距转熊线 $${prox.bear_line} ${pct(prox.dist_to_bear_pct)}）`
+    :'—';
+  const alHtml=alerts.length
+    ?alerts.map(a=>`<div style="padding:7px 10px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;margin-top:6px;font-size:12px"><strong style="color:#991b1b">🔔 ${esc(a.title)}</strong> <span style="color:#475569">— ${esc(a.detail)}</span></div>`).join('')
+    :'<div style="padding:7px 10px;border-radius:8px;border:1px solid #bbf7d0;background:#f0fdf4;margin-top:6px;font-size:12px;color:#166534">✅ 主动预警雷达全绿：牛熊临界、止损安全垫 (<3%)、危机共振与 Kill Switch 均无告警。</div>';
+  wrap.innerHTML=(ld
+    ?`<div class="kpis" style="margin-bottom:10px">`
+      +`<div class="kpi"><div class="k-lbl">AI 决策模型 / 模式</div><div class="k-val" style="font-size:15px">${esc(ld.mode)}</div><div class="k-sub">${esc(ld.model_id)} · 置信度 ${(Number(ld.confidence||0)*100).toFixed(0)}%</div></div>`
+      +`<div class="kpi"><div class="k-lbl">10 道确定性风控笼子</div><div class="k-val" style="font-size:16px;color:${vd.fallback_triggered?'#d97706':'#166534'}">${esc(vd.checks_passed||0)} / 10 PASS</div><div class="k-sub">偏离 X16_THERM ${Number(ld.deviation_vs_x16_pct||0).toFixed(1)}%</div></div>`
+      +`<div class="kpi"><div class="k-lbl">影子目标权重（物理隔离）</div><div class="k-val" style="font-size:15px">${esc(wStr)}</div><div class="k-sub">否决个股：${(ld.vetoed_tickers||[]).length?esc(ld.vetoed_tickers.join(', ')):'无'}</div></div>`
+      +`<div class="kpi"><div class="k-lbl">AI vs X16 归因超额 (5D / 20D)</div><div class="k-val" style="font-size:15px">${st.mean_alpha_5d_pct!=null?pct(st.mean_alpha_5d_pct):'观察中'} / ${st.mean_alpha_20d_pct!=null?pct(st.mean_alpha_20d_pct):'观察中'}</div><div class="k-sub">满 60 交易日后评估是否真跑赢数学</div></div>`
+      +`</div>`
+      +`<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;font-size:12.5px">`
+      +`<div><strong>🧠 AI 核心逻辑（Thesis）：</strong>${esc(ld.thesis)}</div>`
+      +`<div style="margin-top:4px;color:#475569"><strong>🛑 证伪条件（Invalidation）：</strong>${esc(ld.invalidation)}</div>`
+      +`<div style="margin-top:4px;color:#64748b;font-size:11.5px"><strong>📐 牛熊临界测距：</strong>${esc(proxStr)}</div>`
+      +`</div>`
+    :'') + alHtml;
 }).catch(()=>{});
 
 fetch('./dashboard/data/chaos_drill.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cd=>{

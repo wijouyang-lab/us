@@ -1,0 +1,263 @@
+{
+  "schema": "ai_global_arsenal.v1",
+  "generated_at": "2026-12-17T15:11:50Z",
+  "is_window": "2008-01-02..2021-12-31",
+  "oos_holdout_window": "2022-01-03..2026-12-16",
+  "friction_bps_one_way": 15,
+  "approved_etfs": [
+    {
+      "ticker": "SPY",
+      "role": "US_EQUITY",
+      "max_ai_weight": 0.25,
+      "trend_is_sharpe": 0.903,
+      "trend_oos_sharpe": 0.459,
+      "trend_oos_mdd_pct": -19.82,
+      "corr_spy_oos": 1.0,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "QQQ",
+      "role": "US_TECH_EQUITY",
+      "max_ai_weight": 0.2,
+      "trend_is_sharpe": 0.788,
+      "trend_oos_sharpe": 0.527,
+      "trend_oos_mdd_pct": -19.4,
+      "corr_spy_oos": 0.952,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "EFA",
+      "role": "DEV_EXUS_EQUITY",
+      "max_ai_weight": 0.2,
+      "trend_is_sharpe": 0.438,
+      "trend_oos_sharpe": 0.238,
+      "trend_oos_mdd_pct": -14.17,
+      "corr_spy_oos": 0.803,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "EEM",
+      "role": "EMERGING_EQUITY",
+      "max_ai_weight": 0.15,
+      "trend_is_sharpe": 0.303,
+      "trend_oos_sharpe": 0.132,
+      "trend_oos_mdd_pct": -17.94,
+      "corr_spy_oos": 0.701,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "GLD",
+      "role": "GOLD_HAVEN",
+      "max_ai_weight": 0.25,
+      "trend_is_sharpe": 0.226,
+      "trend_oos_sharpe": 0.782,
+      "trend_oos_mdd_pct": -21.44,
+      "corr_spy_oos": 0.187,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "SLV",
+      "role": "SILVER_SATELLITE",
+      "max_ai_weight": 0.1,
+      "trend_is_sharpe": 0.256,
+      "trend_oos_sharpe": 0.465,
+      "trend_oos_mdd_pct": -42.45,
+      "corr_spy_oos": 0.291,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "DBC",
+      "role": "COMMODITIES",
+      "max_ai_weight": 0.2,
+      "trend_is_sharpe": 0.306,
+      "trend_oos_sharpe": 0.111,
+      "trend_oos_mdd_pct": -39.91,
+      "corr_spy_oos": 0.134,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "UUP",
+      "role": "USD_HAVEN",
+      "max_ai_weight": 0.35,
+      "trend_is_sharpe": 0.293,
+      "trend_oos_sharpe": 0.274,
+      "trend_oos_mdd_pct": -11.16,
+      "corr_spy_oos": -0.261,
+      "approved_for_ai_pm": true
+    },
+    {
+      "ticker": "SHY",
+      "role": "CASH_HARBOR",
+      "max_ai_weight": 0.98,
+      "trend_is_sharpe": 0.725,
+      "trend_oos_sharpe": -0.895,
+      "trend_oos_mdd_pct": -4.92,
+      "corr_spy_oos": 0.079,
+      "approved_for_ai_pm": true
+    }
+  ],
+  "rejected_etfs": [
+    {
+      "ticker": "IWM",
+      "role": "US_SMALL_CAP",
+      "max_ai_weight": 0.15,
+      "trend_is_sharpe": 0.587,
+      "trend_oos_sharpe": 0.053,
+      "trend_oos_mdd_pct": -20.34,
+      "corr_spy_oos": 0.854,
+      "approved_for_ai_pm": false
+    },
+    {
+      "ticker": "VNQ",
+      "role": "REAL_ESTATE",
+      "max_ai_weight": 0.15,
+      "trend_is_sharpe": 0.456,
+      "trend_oos_sharpe": -0.596,
+      "trend_oos_mdd_pct": -26.46,
+      "corr_spy_oos": 0.643,
+      "approved_for_ai_pm": false
+    },
+    {
+      "ticker": "TLT",
+      "role": "LONG_TREASURY",
+      "max_ai_weight": 0.25,
+      "trend_is_sharpe": 0.476,
+      "trend_oos_sharpe": -1.136,
+      "trend_oos_mdd_pct": -24.36,
+      "corr_spy_oos": 0.095,
+      "approved_for_ai_pm": false
+    },
+    {
+      "ticker": "IEF",
+      "role": "MID_TREASURY",
+      "max_ai_weight": 0.25,
+      "trend_is_sharpe": 0.551,
+      "trend_oos_sharpe": -0.739,
+      "trend_oos_mdd_pct": -7.12,
+      "corr_spy_oos": 0.089,
+      "approved_for_ai_pm": false
+    },
+    {
+      "ticker": "TIP",
+      "role": "INFLATION_BOND",
+      "max_ai_weight": 0.2,
+      "trend_is_sharpe": 0.66,
+      "trend_oos_sharpe": -0.748,
+      "trend_oos_mdd_pct": -9.12,
+      "corr_spy_oos": 0.179,
+      "approved_for_ai_pm": false
+    },
+    {
+      "ticker": "LQD",
+      "role": "IG_CREDIT",
+      "max_ai_weight": 0.15,
+      "trend_is_sharpe": 0.703,
+      "trend_oos_sharpe": -0.74,
+      "trend_oos_mdd_pct": -9.74,
+      "corr_spy_oos": 0.374,
+      "approved_for_ai_pm": false
+    }
+  ],
+  "strategy_benchmarks": [
+    {
+      "id": "G1_GLOBAL_DUAL_MOM",
+      "is": {
+        "cagr_pct": 10.72,
+        "vol_pct": 14.79,
+        "sharpe": 0.727,
+        "mdd_pct": -18.32,
+        "calmar": 0.59
+      },
+      "oos": {
+        "cagr_pct": 6.47,
+        "vol_pct": 15.35,
+        "sharpe": 0.228,
+        "mdd_pct": -24.44,
+        "calmar": 0.26
+      },
+      "y2008_pct": 12.94,
+      "y2022_pct": -4.04,
+      "corr_spy_oos": 0.368
+    },
+    {
+      "id": "G2_GLOBAL_TREND_IVOL",
+      "is": {
+        "cagr_pct": 7.68,
+        "vol_pct": 7.33,
+        "sharpe": 0.974,
+        "mdd_pct": -12.4,
+        "calmar": 0.62
+      },
+      "oos": {
+        "cagr_pct": 5.07,
+        "vol_pct": 8.02,
+        "sharpe": 0.163,
+        "mdd_pct": -10.58,
+        "calmar": 0.48
+      },
+      "y2008_pct": 6.3,
+      "y2022_pct": -3.95,
+      "corr_spy_oos": 0.5
+    },
+    {
+      "id": "G3_EXUS_MACRO_SLEEVE",
+      "is": {
+        "cagr_pct": 5.97,
+        "vol_pct": 7.41,
+        "sharpe": 0.748,
+        "mdd_pct": -14.76,
+        "calmar": 0.4
+      },
+      "oos": {
+        "cagr_pct": 7.87,
+        "vol_pct": 8.29,
+        "sharpe": 0.477,
+        "mdd_pct": -8.59,
+        "calmar": 0.92
+      },
+      "y2008_pct": 9.78,
+      "y2022_pct": 2.92,
+      "corr_spy_oos": 0.251
+    },
+    {
+      "id": "G4_VOLTARGET_8PCT_GLOBAL",
+      "is": {
+        "cagr_pct": 7.07,
+        "vol_pct": 6.89,
+        "sharpe": 0.949,
+        "mdd_pct": -12.4,
+        "calmar": 0.57
+      },
+      "oos": {
+        "cagr_pct": 4.68,
+        "vol_pct": 7.53,
+        "sharpe": 0.119,
+        "mdd_pct": -11.38,
+        "calmar": 0.41
+      },
+      "y2008_pct": 6.55,
+      "y2022_pct": -3.83,
+      "corr_spy_oos": 0.492
+    },
+    {
+      "id": "G5_ALL_WEATHER_MOMENTUM",
+      "is": {
+        "cagr_pct": 7.14,
+        "vol_pct": 8.2,
+        "sharpe": 0.818,
+        "mdd_pct": -11.41,
+        "calmar": 0.63
+      },
+      "oos": {
+        "cagr_pct": 4.95,
+        "vol_pct": 7.72,
+        "sharpe": 0.151,
+        "mdd_pct": -8.48,
+        "calmar": 0.58
+      },
+      "y2008_pct": -2.09,
+      "y2022_pct": -6.69,
+      "corr_spy_oos": 0.572
+    }
+  ]
+}

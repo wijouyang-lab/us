@@ -1,0 +1,530 @@
+{
+  "schema": "ai_context_packet.v1",
+  "generated_at": "2026-12-17T15:09:50Z",
+  "asof_date": "2026-12-16",
+  "strict_pit_no_lookahead": true,
+  "frozen_live_strategy": "X16_THERM",
+  "portfolio": {
+    "csv_equity": null,
+    "broker_equity": 50367.19,
+    "broker_cash": 1171.33,
+    "reconcile_health": "HEALTHY_ALIGNED",
+    "kill_switch_triggered": false,
+    "baseline_x16_weights": {},
+    "open_positions": [],
+    "broker_positions": [
+      {
+        "symbol": "UUP",
+        "qty": 1052,
+        "weight_pct": 63.7,
+        "unrealized_plpc": 1.06,
+        "stop_policy": null,
+        "open_stop_price": null,
+        "stop_cushion_pct": null
+      },
+      {
+        "symbol": "SHY",
+        "qty": 210,
+        "weight_pct": 33.97,
+        "unrealized_plpc": 0.18,
+        "stop_policy": null,
+        "open_stop_price": null,
+        "stop_cushion_pct": null
+      }
+    ]
+  },
+  "macro_and_crisis": {
+    "regime": "BEAR_DEFENSIVE",
+    "thermometer": {
+      "score_100": 70.5,
+      "gear": "BEAR_DEFENSIVE",
+      "risk_5f": 0.705,
+      "breadth50": 0.276,
+      "nh_nl_ema10": -0.0652,
+      "cred_r63": -0.0202,
+      "vix_rel60": 1.1842,
+      "def_rot63": 0.1106,
+      "dbc_gld63": 0.0291,
+      "implied_corr_10d": 0.3947,
+      "corr_gate_active": false
+    },
+    "crisis_overall_level": "warn",
+    "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
+    "hy_oas_pct": 3.85,
+    "yield_curve_10y2y_pct": 0.17,
+    "vix_vix3m_ratio": 0.933,
+    "kritzman_ar_pct": 78.02,
+    "fed_net_liquidity_t": 5.875,
+    "fed_net_liq_4w_chg_b": 30.96,
+    "fed_net_liq_13w_chg_b": 18.46,
+    "spy_ret_20d_pct": -4.66,
+    "spy_ret_63d_pct": -8.6,
+    "sp500_above_sma200_pct": 37.4
+  },
+  "sentiment_and_policy": {
+    "news_bullish_count": 8,
+    "news_bearish_count": 6,
+    "news_net_tilt": 0.143,
+    "top_directional_news": [
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Top News",
+        "headline": "Nasdaq jumps for a second day as tech stocks attempt late 2026 comeback: Live updates",
+        "headline_cn": "科技股试图在 2026 年末卷土重来，纳斯达克指数连续第二天上涨：实时更新"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Economy",
+        "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Proptech funding falls in 2026, but construction is a clear winner",
+        "headline_cn": "2026 年房地产科技资金将减少，但建筑业显然是赢家"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
+        "headline_cn": "彼得森：金融体系最大的网络风险是美联储每天5万亿美元的Venmo"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "24/7 Wall St.",
+        "headline": "The S&P 500 Is on Track for Its Longest Monthly Losing Streak Since 2011",
+        "headline_cn": "标准普尔 500 指数有望迎来 2011 年以来最长的月度下跌"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Finance",
+        "headline": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+        "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Bloomberg.com",
+        "headline": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
+        "headline_cn": "科技股提振美国股市，而石油上涨冲击债券：市场总结"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Simply Wall St",
+        "headline": "US Stock Market Today: S&P 500 Futures Climb On Tech Strength And Data Watch",
+        "headline_cn": "今日美国股市：标普 500 指数期货因技术实力和数据观察而攀升"
+      }
+    ],
+    "high_impact_policy": [
+      {
+        "date": "2026-12-16",
+        "source": "美联储官员讲话",
+        "tags": [
+          "货币政策",
+          "央行讲话"
+        ],
+        "title": "鲍曼，美国经济的逆流和货币政策前景"
+      },
+      {
+        "date": "2026-12-15",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
+      },
+      {
+        "date": "2026-12-15",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+      },
+      {
+        "date": "2026-12-15",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
+      },
+      {
+        "date": "2026-12-14",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "货币政策"
+        ],
+        "title": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+      },
+      {
+        "date": "2026-12-13",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
+      }
+    ]
+  },
+  "catalysts_14d": {
+    "upcoming_macro_high_impact": [
+      {
+        "date": "2026-12-18",
+        "days_until": 1,
+        "category": "opex",
+        "title": "🧙 美股四巫日（股指/个股期货与期权同日到期）"
+      }
+    ],
+    "earnings_minefield_14d": []
+  },
+  "smart_money_form4": {
+    "CLX": {
+      "buy_usd": 400250.8,
+      "sell_usd": 0.0,
+      "buy_cnt": 1,
+      "sell_cnt": 0
+    },
+    "ALLE": {
+      "buy_usd": 26907.6,
+      "sell_usd": 0.0,
+      "buy_cnt": 1,
+      "sell_cnt": 0
+    },
+    "DLTR": {
+      "buy_usd": 0.0,
+      "sell_usd": 331318.88,
+      "buy_cnt": 0,
+      "sell_cnt": 1
+    },
+    "VRSN": {
+      "buy_usd": 0.0,
+      "sell_usd": 910108.53,
+      "buy_cnt": 0,
+      "sell_cnt": 4
+    },
+    "RCL": {
+      "buy_usd": 0.0,
+      "sell_usd": 518115.0,
+      "buy_cnt": 0,
+      "sell_cnt": 1
+    },
+    "PTC": {
+      "buy_usd": 0.0,
+      "sell_usd": 666158.76,
+      "buy_cnt": 0,
+      "sell_cnt": 2
+    },
+    "NDAQ": {
+      "buy_usd": 0.0,
+      "sell_usd": 258885.0,
+      "buy_cnt": 0,
+      "sell_cnt": 1
+    },
+    "AAPL": {
+      "buy_usd": 0.0,
+      "sell_usd": 840187.26,
+      "buy_cnt": 0,
+      "sell_cnt": 1
+    },
+    "VLTO": {
+      "buy_usd": 0.0,
+      "sell_usd": 1847974.7999999998,
+      "buy_cnt": 0,
+      "sell_cnt": 2
+    }
+  },
+  "sector_rotation": [
+    {
+      "ticker": "XLP",
+      "name_zh": "必选消费",
+      "ret_20d_pct": -4.09,
+      "ret_63d_pct": 5.07,
+      "above_sma200": true
+    },
+    {
+      "ticker": "XLV",
+      "name_zh": "医疗健康",
+      "ret_20d_pct": -4.8,
+      "ret_63d_pct": 4.46,
+      "above_sma200": true
+    },
+    {
+      "ticker": "XLY",
+      "name_zh": "可选消费",
+      "ret_20d_pct": -3.22,
+      "ret_63d_pct": 1.74,
+      "above_sma200": false
+    },
+    {
+      "ticker": "VNQ",
+      "name_zh": "房地产 (REITs)",
+      "ret_20d_pct": -0.05,
+      "ret_63d_pct": 1.1,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLU",
+      "name_zh": "公用事业",
+      "ret_20d_pct": -3.36,
+      "ret_63d_pct": 0.65,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLF",
+      "name_zh": "金融",
+      "ret_20d_pct": -6.83,
+      "ret_63d_pct": -4.85,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLI",
+      "name_zh": "工业",
+      "ret_20d_pct": -2.81,
+      "ret_63d_pct": -5.26,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLB",
+      "name_zh": "原材料",
+      "ret_20d_pct": -5.7,
+      "ret_63d_pct": -5.46,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLE",
+      "name_zh": "能源",
+      "ret_20d_pct": -9.74,
+      "ret_63d_pct": -11.31,
+      "above_sma200": false
+    },
+    {
+      "ticker": "XLK",
+      "name_zh": "信息技术 (科技)",
+      "ret_20d_pct": -4.12,
+      "ret_63d_pct": -16.76,
+      "above_sma200": false
+    }
+  ],
+  "candidate_shortlist": [
+    {
+      "ticker": "VLTO",
+      "sector": "Industrials",
+      "close": 114.6,
+      "ret_20d_pct": -2.77,
+      "ret_63d_pct": 21.28,
+      "vs_sma200_pct": 18.8,
+      "vol60_pct": 23.6,
+      "x16_score": 0.976,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "VEEV",
+      "sector": "Health Care",
+      "close": 266.35,
+      "ret_20d_pct": -3.91,
+      "ret_63d_pct": 2.36,
+      "vs_sma200_pct": 18.92,
+      "vol60_pct": 31.1,
+      "x16_score": 0.975,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "BDX",
+      "sector": "Health Care",
+      "close": 207.59,
+      "ret_20d_pct": -3.93,
+      "ret_63d_pct": 14.73,
+      "vs_sma200_pct": 19.89,
+      "vol60_pct": 24.7,
+      "x16_score": 0.956,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "ALLE",
+      "sector": "Industrials",
+      "close": 179.61,
+      "ret_20d_pct": -4.37,
+      "ret_63d_pct": 17.95,
+      "vs_sma200_pct": 16.57,
+      "vol60_pct": 32.8,
+      "x16_score": 0.952,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "NCPL",
+      "sector": "Unknown",
+      "close": 2.02,
+      "ret_20d_pct": 0.0,
+      "ret_63d_pct": 172.6,
+      "vs_sma200_pct": 118.04,
+      "vol60_pct": 185.0,
+      "x16_score": 0.952,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "close": 220.9,
+      "ret_20d_pct": -2.9,
+      "ret_63d_pct": 21.85,
+      "vs_sma200_pct": 15.35,
+      "vol60_pct": 57.7,
+      "x16_score": 0.945,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "PTC",
+      "sector": "Information Technology",
+      "close": 196.49,
+      "ret_20d_pct": 0.33,
+      "ret_63d_pct": 44.59,
+      "vs_sma200_pct": 28.27,
+      "vol60_pct": 69.6,
+      "x16_score": 0.945,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "HAS",
+      "sector": "Consumer Discretionary",
+      "close": 117.9,
+      "ret_20d_pct": -0.62,
+      "ret_63d_pct": 34.64,
+      "vs_sma200_pct": 23.0,
+      "vol60_pct": 34.1,
+      "x16_score": 0.939,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "TRV",
+      "sector": "Financials",
+      "close": 371.97,
+      "ret_20d_pct": -5.01,
+      "ret_63d_pct": -0.71,
+      "vs_sma200_pct": 7.05,
+      "vol60_pct": 21.0,
+      "x16_score": 0.927,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "CBOE",
+      "sector": "Financials",
+      "close": 363.55,
+      "ret_20d_pct": 1.01,
+      "ret_63d_pct": 33.24,
+      "vs_sma200_pct": 18.5,
+      "vol60_pct": 37.1,
+      "x16_score": 0.926,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "NDAQ",
+      "sector": "Financials",
+      "close": 109.27,
+      "ret_20d_pct": 3.36,
+      "ret_63d_pct": 16.82,
+      "vs_sma200_pct": 16.36,
+      "vol60_pct": 26.7,
+      "x16_score": 0.922,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "close": 327.73,
+      "ret_20d_pct": 6.71,
+      "ret_63d_pct": 8.12,
+      "vs_sma200_pct": 14.5,
+      "vol60_pct": 20.9,
+      "x16_score": 0.92,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "APP",
+      "sector": "Communication Services",
+      "close": 448.21,
+      "ret_20d_pct": 14.66,
+      "ret_63d_pct": 45.49,
+      "vs_sma200_pct": 11.32,
+      "vol60_pct": 91.6,
+      "x16_score": 0.626,
+      "passes_x16_filter": false,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "close": 220.83,
+      "ret_20d_pct": 12.22,
+      "ret_63d_pct": 43.36,
+      "vs_sma200_pct": 87.44,
+      "vol60_pct": 86.0,
+      "x16_score": 0.949,
+      "passes_x16_filter": false,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "CHTR",
+      "sector": "Communication Services",
+      "close": 172.35,
+      "ret_20d_pct": 23.82,
+      "ret_63d_pct": 34.47,
+      "vs_sma200_pct": 13.33,
+      "vol60_pct": 58.9,
+      "x16_score": 0.598,
+      "passes_x16_filter": false,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "CLX",
+      "sector": "Consumer Staples",
+      "close": 109.27,
+      "ret_20d_pct": 0.81,
+      "ret_63d_pct": 31.49,
+      "vs_sma200_pct": 11.79,
+      "vol60_pct": 31.8,
+      "x16_score": 0.631,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    }
+  ],
+  "telemetry_freshness": {
+    "feed_ages_hours": {
+      "mom_stop12_5": 0.92,
+      "broker_paper": 16.72,
+      "macro_risk_radar": 0.19,
+      "news_data": 0.39,
+      "policy_radar": 0.2,
+      "sp500_leaders": 0.13
+    },
+    "stale_feeds": []
+  }
+}

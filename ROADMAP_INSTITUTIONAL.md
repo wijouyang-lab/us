@@ -92,3 +92,13 @@
   - `broker_executor.py` 为除 `SHY/SGOV/BIL/SHV` 现金短债外的所有非现金 ETF 自动挂出 `-10%` GTC 黑天鹅硬止损并在前端透视实时挂单价与安全垫，支持一键导出中文对账 CSV；
   - `scripts/chaos_drill.py` 实现 8 大实盘极端故障（重复触发、未复权拆股 +52% 跳变、503 断网、部分成交止损错配、VIX 45 宏观熔断、开盘前 5 分抢跑、2.4% 净值漂移、AK/U 实盘密钥与外网网关）全自动混沌压测（`8/8 PASS`）并展示于 `performance.html`；
   - Tab 3 标普龙头与 SEC Form 4 接入点击个股机构深度体检弹窗（`dashboard/stock_xray_modal.js`），含 30 日走势、理论自适应止损、14 天财报地雷预警与高管/13F 交叉验证。
+
+---
+
+## 阶段 6：机构级 AI 操盘底座（AI-PM Infrastructure · 物理隔离，主策略 `X16_THERM` 保持冻结 ✅）
+
+- [x] **6.1 统一 AI 投委会上下文打包引擎（`ai_pm/context_builder.py`）**：聚合全仓 12 路实时遥测 JSON，产出严格带 PIT 时间戳、低 Token（~370–2,000 tokens）的标准化机器简报 `dashboard/data/ai_context_packet.json`。
+- [x] **6.2 10 道不可绕过的确定性 AI 硬风控笼子（`ai_pm/risk_envelope.py`）**：强校验 Schema、合法白名单、禁止杠杆/反向 ETF 与做空、`1.0x` 零杠杆（`≤98%`）、单股 `≤10%`、单行业 `≤25%`、单日换手 `≤40%`、宏观恐慌（`VIX≥35`）冻结买入、3 天财报地雷拦截、SEC Form 4 高管超 `$10M` 抛售拦截与低置信度自动回退冻结 `X16_THERM` 基线。
+- [x] **6.3 物理隔离 AI 影子操盘手与决策审计日记（`ai_pm/shadow_pm.py`）**：支持可插拔 LLM API（无 Key 时运行内置 `$0` 确定性语义排雷/危机减仓引擎），每笔决策永久落盘 `dashboard/data/ai_decision_journal.jsonl` 并自动回填 5 日 / 20 日超额收益归因，接入 `review.yml` 与 `performance.html`。
+- [x] **6.4 Human-in-the-Loop 主动预警守卫（`scripts/risk_alert_monitor.py`）**：同日去重监控牛熊临界（SPY 距 200 日线缓冲带 `±1.2%`）、临近止损（`<3%`）、危机三合一红灯、AI 偏离建议与 Kill Switch，支持 `$0` 秒级手机推送。
+- [x] **6.5 全球跨资产武器库 20 年严格盲测（`scripts/research_phase6_global_arsenal.py`）**：严格按 `2008–2021` IS → `2022–2026` 唯一留出集终考（含 15 bps 单边摩擦 + T+1 滞后），验证纯非美+实物卫星 `G3_EXUS_MACRO_SLEEVE`（2008 `+9.8%` / 2022 `+2.9%` / OOS 相关 `+0.251`），沉淀 9 只通过校验的 AI 跨资产白名单至 `ai_pm/global_arsenal.json`（完整报告见 `docs/PHASE6_GLOBAL_CROSS_ASSET_REPORT.md`）。
