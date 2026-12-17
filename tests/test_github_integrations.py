@@ -148,3 +148,13 @@ def test_macro_calendar_ics_and_workflow_whitelists(tmp_path):
     for fname in ("sec_smart_money.json", "us_macro_calendar.ics"):
         assert fname in wf
         assert wf.count(fname.replace(".", r"\.")) >= 1 or wf.count(fname) >= 3
+
+
+def test_dashboard_export_preserves_fed_net_liquidity():
+    import dashboard_export as de
+    mi = de._read_macro_indicators(ROOT)
+    assert isinstance(mi, dict)
+    fl = mi.get("fed_net_liquidity")
+    assert isinstance(fl, dict) and fl.get("status") == "ok"
+    assert len(fl.get("series") or []) >= 20
+    assert any(it.get("next_release_bj") for it in (mi.get("items") or []))

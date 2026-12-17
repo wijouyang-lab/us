@@ -2836,14 +2836,22 @@ def _read_macro_indicators(data_dir: Path):
             "source": clean_text(r.get("source")) or None,
             "source_status": clean_text(r.get("source_status")) or None,
             "note": clean_text(r.get("note")) or None,
+            "release_freq": clean_text(r.get("release_freq")) or None,
+            "release_rule": clean_text(r.get("release_rule")) or None,
+            "next_release_date": clean_text(r.get("next_release_date")) or None,
+            "next_release_et": clean_text(r.get("next_release_et")) or None,
+            "next_release_bj": clean_text(r.get("next_release_bj")) or None,
         })
-    return {
+    out = {
         "schema": int(parse_num(raw.get("schema")) or 1),
         "generated_at": clean_text(raw.get("generated_at")) or None,
         "count": len(items),
         "ok": int(parse_num(raw.get("ok")) or 0),
         "items": items,
     }
+    if isinstance(raw.get("fed_net_liquidity"), dict):
+        out["fed_net_liquidity"] = raw["fed_net_liquidity"]
+    return out
 
 
 # 哨兵：macro_forecast.json 不存在 → 不注入键（前端隐藏「预期 vs 实际」）。
