@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T02:36:26Z",
+  "generated_at": "2026-12-17T02:44:04Z",
   "source": "SEC EDGAR + yfinance + news_data",
   "mode": "online_verification",
   "count": 10,
   "items": [
     {
       "ticker": "DHR",
-      "earnings_date": "2027-01-27",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -27,13 +27,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "APP",
-      "earnings_date": "2027-02-10",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -53,13 +54,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "CME",
-      "earnings_date": "2027-02-03",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -79,13 +81,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "XYL",
-      "earnings_date": "2027-02-09",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -105,13 +108,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "JCI",
-      "earnings_date": "2027-02-03",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -131,20 +135,22 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "AES",
-      "earnings_date": "2027-03-01",
+      "earnings_date": null,
       "filings": [],
       "news": [],
       "missing": [
+        "财报日",
         "SEC 文件",
         "新闻"
       ],
-      "status": "verified"
+      "status": "not_found"
     },
     {
       "ticker": "XLE",
@@ -160,7 +166,7 @@
     },
     {
       "ticker": "EOG",
-      "earnings_date": "2027-02-23",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -180,13 +186,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "APA",
-      "earnings_date": "2027-02-24",
+      "earnings_date": null,
       "filings": [
         {
           "form": "10-Q",
@@ -206,13 +213,14 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
     },
     {
       "ticker": "CNP",
-      "earnings_date": "2027-02-18",
+      "earnings_date": null,
       "filings": [
         {
           "form": "8-K",
@@ -232,6 +240,7 @@
       ],
       "news": [],
       "missing": [
+        "财报日",
         "新闻"
       ],
       "status": "verified"
