@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T09:21:59Z",
-  "market_updated_at": "2026-12-17T09:21:56Z",
-  "technical_updated_at": "2026-12-17T09:21:59Z",
+  "generated_at": "2026-12-17T09:36:55Z",
+  "market_updated_at": "2026-12-17T09:36:53Z",
+  "technical_updated_at": "2026-12-17T09:36:55Z",
   "network_status": "ok",
   "quote_backends": [
     "yfinance",
@@ -23,7 +23,8 @@
     "kline_ok": 0,
     "technical_ok": 1,
     "price_source_breakdown": {
-      "realtime_unverified": 2
+      "realtime_unverified": 1,
+      "realtime": 1
     }
   },
   "review": {
