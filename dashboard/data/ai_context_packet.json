@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:48:12Z",
+  "generated_at": "2026-12-17T15:52:56Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -623,12 +623,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.55,
-      "broker_paper": 17.36,
-      "macro_risk_radar": 0.19,
-      "news_data": 0.44,
-      "policy_radar": 0.2,
-      "sp500_leaders": 0.2
+      "mom_stop12_5": 1.63,
+      "broker_paper": 17.44,
+      "macro_risk_radar": 0.27,
+      "news_data": 0.52,
+      "policy_radar": 0.28,
+      "sp500_leaders": 0.28
     },
     "stale_feeds": []
   },

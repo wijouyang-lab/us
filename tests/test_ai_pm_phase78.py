@@ -354,3 +354,46 @@ def test_phase11_macro_quadrant_euler_risk_and_20case_fuzz(tmp_path):
     assert fb["fuzz_passed"] == 20 and fb["fuzz_total"] == 20
     assert fb["token_budget_ok"] is True
     assert (ROOT / "docs" / "AI_PM_ARCHITECTURE.md").exists()
+
+
+def test_phase12_model_arena_daily_brief_and_12point_health_doctor(tmp_path):
+    from ai_pm.daily_brief_md import build_live_risk_and_daily_brief
+    from ai_pm.model_arena import run_model_arena_cycle
+    from scripts.ci_health_doctor import run_ci_health_doctor
+
+    # 1. Multi-Model Arena with extra custom contestant
+    (tmp_path / "mom_stop12_5.json").write_text(json.dumps({
+        "generated_at": "2026-12-17T14:00:00Z", "regime": "BEAR_CASH",
+        "signals": {"asof_date": "2026-12-16"}, "account": {"total_equity": 50000.0},
+        "positions": [{"ticker": "UUP", "status": "OPEN", "weight_pct": 62.0, "shares": 1000, "last_price": 30.0},
+                      {"ticker": "SHY", "status": "OPEN", "weight_pct": 36.0, "shares": 220, "last_price": 82.0}],
+    }), encoding="utf-8")
+    px_csv = tmp_path / "px.csv"
+    pd.DataFrame([
+        {"Date": "2026-12-16", "Ticker": "UUP", "Close": 30.0},
+        {"Date": "2026-12-16", "Ticker": "SHY", "Close": 82.0},
+    ]).to_csv(px_csv, index=False)
+
+    ar = run_model_arena_cycle(
+        data_dir=tmp_path,
+        price_csv=px_csv,
+        arena_json=tmp_path / "arena.json",
+        extra_contestants={
+            "MOCK_GEMINI_PRO": lambda p: AIDecisionProposal(
+                asof_date="2026-12-16", mode="regime_alloc", target_weights={"UUP": 0.50, "SHY": 0.48},
+                confidence=0.82, thesis="trim UUP", invalidation="bull", model_id="gemini:2.5-pro",
+            ),
+        },
+    )
+    assert ar["contestant_count"] == 4
+    assert {x["contestant_id"] for x in ar["leaderboard"]} == {"X16_THERM_BASELINE", "COMMITTEE_4ROLE", "SEMANTIC_VETO_PM", "MOCK_GEMINI_PRO"}
+
+    # 2. Live Euler Risk & Daily AI-CIO Brief
+    br = build_live_risk_and_daily_brief(data_dir=tmp_path, risk_out=tmp_path / "rk.json", brief_out=tmp_path / "brief.md")
+    assert (tmp_path / "rk.json").exists() and (tmp_path / "brief.md").exists()
+    assert "每日 AI-CIO 投委会简报" in (tmp_path / "brief.md").read_text(encoding="utf-8")
+
+    # 3. Full 12-Point Repository & CI Health Doctor
+    doc = run_ci_health_doctor()
+    assert doc["passed"] is True, [c for c in doc["checks"] if not c["passed"]]
+    assert doc["passed_count"] == 12 and doc["total_count"] == 12

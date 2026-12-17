@@ -139,3 +139,11 @@
 - [x] **11.1 宏观意外指数与桥水四象限引擎（`ai_pm/macro_surprise_engine.py` + MCP 工具 #10）**：基于 `macro_forecast.json` / `macro_indicators.json` 自动过滤月率/年率错配脏数据，实时输出美国宏观意外得分（`-100..+100`）与桥水四象限体制判定，写入 `dashboard/data/macro_surprise_quadrant.json` 并接入 `ai_context_packet.json`。
 - [x] **11.2 纯 NumPy 组合协方差 / VaR / Beta / 欧拉风险贡献诊断器（`ai_pm/portfolio_risk_analyzer.py` + MCP 工具 #11）**：支持 AI 下单前毫秒级量化评估拟建组合的 60 日波动、95% 单日 VaR/CVaR、对 SPY Beta、高相关性预警对与精确欧拉风险贡献占比。
 - [x] **11.3 推理大模型 `<think>` 解析加固 + 20 组模糊压测与全景架构文档**：加固 `ai_pm/llm_router.py` 兼容 DeepSeek-R1/Gemini/Claude 思考块与尾逗号畸形输出；新增 `ai_pm/prompt_eval_bench.py`（`20/20 PASS`）与 `docs/AI_PM_ARCHITECTURE.md`。
+
+---
+
+## 阶段 12：多模型 AI 同台盲测竞技场、实时欧拉风险上墙与 12 项全仓体检医生（已完成 ✅）
+
+- [x] **12.1 多模型 AI 影子竞技场（`ai_pm/model_arena.py` → `dashboard/data/ai_model_arena.json`）**：支持 `X16_THERM` 数学锚点、4 角色投委会、语义排雷器及任意外接大模型同台独立 `$50,000` 整股复利赛马（15 bps 滑点 + 10 道硬风控），按净收益与合规率自动排名。
+- [x] **12.2 实盘欧拉风险快照与每日 AI-CIO 投研简报（`ai_pm/daily_brief_md.py`）**：产出 `dashboard/data/portfolio_risk_live.json` 与 `docs/LATEST_AI_DAILY_BRIEF.md`，并在 `performance.html` 上墙展示桥水四象限、60D 波动/VaR/Beta、精确欧拉风险贡献与多模型竞技场排行榜（同步适配赛博暗黑模式）。
+- [x] **12.3 12 项全仓库与 CI 自动化体检医生（`scripts/ci_health_doctor.py`）**：一键校验全部 YAML、并发锁、三页前端本地静态资源、13 份核心 JSON、零 `sklearn`、物理纸账户锁、11 个 MCP 工具、20 组模糊压测、12 题考场、8 大混沌压测与 5 份机构手册（`12/12 PASS` 并永久写进 pytest 守卫）。

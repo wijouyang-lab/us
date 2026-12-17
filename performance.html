@@ -117,6 +117,11 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
     <div class="chart-pad" id="weeklyReportWrap"><div class="muted">Loading…</div></div>
   </section>
 
+  <section class="card" id="macroEulerArenaCard">
+    <div class="card-h"><h2>🧭 桥水四象限 · 实盘欧拉风险分解 &amp; 多模型 AI 竞技场</h2><span class="muted small" id="macroEulerArenaMeta">Loading institutional risk &amp; arena…</span></div>
+    <div class="chart-pad" id="macroEulerArenaWrap"><div class="muted">Loading…</div></div>
+  </section>
+
   <section class="card" id="aiShadowPmCard">
     <div class="card-h"><h2>🤖 AI 影子操盘手 &amp; 主动风险预警雷达（AI-PM Shadow Arena）</h2><span class="muted small" id="aiShadowPmMeta">Loading AI Shadow PM…</span></div>
     <div class="chart-pad" id="aiShadowPmWrap"><div class="muted">Loading…</div></div>
@@ -146,7 +151,7 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
 <script src="dashboard/ops_health_and_theme.js?v=20261217k"></script>
-<script src="dashboard/cyber_theme.js?v=20261217s"></script>
+<script src="dashboard/cyber_theme.js?v=20261217t"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
@@ -429,6 +434,37 @@ fetch('./dashboard/data/weekly_report.json?t='+Date.now(),{cache:'no-store'}).th
       if(navigator.clipboard) navigator.clipboard.writeText(mdRaw).then(()=>{cpBtn.textContent='✅ 已复制';setTimeout(()=>cpBtn.textContent='📋 复制周报',1800);}).catch(()=>{});
     };
   }
+}).catch(()=>{});
+
+Promise.all([
+  fetch('./dashboard/data/macro_surprise_quadrant.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/portfolio_risk_live.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/ai_model_arena.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+]).then(([mq,rk,ar])=>{
+  const wrap=document.getElementById('macroEulerArenaWrap'), meta=document.getElementById('macroEulerArenaMeta');
+  if(!wrap) return;
+  if(meta && mq) meta.textContent=`桥水四象限：${mq.quadrant||'—'} · 实盘 60D 波动 ${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} · 竞技场 ${(ar&&ar.contestant_count)||0} 位选手`;
+  const kpis=`<div class="kpis" style="margin-bottom:10px">`
+    +`<div class="kpi"><div class="k-lbl">🧭 桥水全天候四象限</div><div class="k-val" style="font-size:15px">${esc(mq&&mq.quadrant||'—')}</div><div class="k-sub">${esc(mq&&mq.quadrant_label_zh||'—')}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">宏观意外 / 增长 / 通胀冲量</div><div class="k-val" style="font-size:15px">${mq&&mq.macro_surprise_index!=null?mq.macro_surprise_index:'—'} / ${mq&&mq.growth_impulse!=null?mq.growth_impulse:'—'} / ${mq&&mq.inflation_impulse!=null?mq.inflation_impulse:'—'}</div><div class="k-sub">占优武器库：${esc(((mq&&mq.favored_arsenal_etfs)||[]).join(', ')||'—')}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">📐 实盘 60D 波动 / SPY Beta</div><div class="k-val" style="font-size:16px">${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} / ${rk&&rk.beta_vs_spy!=null?rk.beta_vs_spy:'—'}</div><div class="k-sub">纯 NumPy 协方差实算（$0 本地）</div></div>`
+    +`<div class="kpi"><div class="k-lbl">95% 单日 VaR / CVaR</div><div class="k-val" style="font-size:15px;color:#b91c1c">${rk&&rk.var_95_1d_usd!=null?signedUsd(rk.var_95_1d_usd):'—'}</div><div class="k-sub">CVaR ${rk&&rk.cvar_95_1d_usd!=null?signedUsd(rk.cvar_95_1d_usd):'—'} (${rk&&rk.var_95_1d_pct!=null?rk.var_95_1d_pct+'%':'—'})</div></div>`
+    +`</div>`;
+  const eb=(rk&&Array.isArray(rk.euler_risk_contributions))?rk.euler_risk_contributions:[];
+  const eulerHtml=eb.length
+    ?`<div style="margin-bottom:10px;overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">📐 实盘持仓精确欧拉风险贡献分解（Euler Risk Decomposition）</div>`
+      +`<table><thead><tr><th>标的</th><th>持仓权重</th><th>欧拉风险贡献占比</th><th>单标年化波动</th></tr></thead><tbody>`
+      +eb.map(x=>`<tr><td><strong>${esc(x.ticker)}</strong></td><td>${Number(x.weight_pct).toFixed(1)}%</td><td style="font-weight:800;color:#0284c7">${Number(x.risk_contrib_pct).toFixed(1)}%</td><td>${Number(x.asset_vol_ann_pct).toFixed(1)}%</td></tr>`).join('')
+      +`</tbody></table></div>`
+    :'';
+  const lb=(ar&&Array.isArray(ar.leaderboard))?ar.leaderboard:[];
+  const arenaHtml=lb.length
+    ?`<div style="overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">🏆 多模型 AI 同台盲测竞技场排行榜（独立 $50,000 · 扣 15bps · 整股）</div>`
+      +`<table><thead><tr><th>排名</th><th>参赛选手</th><th>独立净值</th><th>收益率</th><th>10道风控合规率</th><th>已赛天数</th></tr></thead><tbody>`
+      +lb.map((x,i)=>`<tr><td><strong>#${i+1}</strong></td><td><strong>${esc(x.contestant_id)}</strong></td><td>${usd(x.equity)}</td><td style="font-weight:700;color:${Number(x.return_pct)>=0?'#166534':'#b91c1c'}">${pct(x.return_pct)}</td><td>${Number(x.compliance_rate_pct||0).toFixed(0)}% (${esc(x.latest_checks_passed||0)}/10)</td><td>${esc(x.sessions_logged||0)}d</td></tr>`).join('')
+      +`</tbody></table></div>`
+    :'';
+  wrap.innerHTML=kpis+eulerHtml+arenaHtml;
 }).catch(()=>{});
 
 Promise.all([

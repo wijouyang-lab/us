@@ -155,6 +155,19 @@ def run_daily_ai_desk(
         dispatch=dispatch_alerts,
     )
 
+    # 8. Update Multi-Model AI Shadow Arena + Live Euler Risk Snapshot & Daily CIO Brief (production dir only)
+    try:
+        from ai_pm.model_arena import run_model_arena_cycle
+        run_model_arena_cycle(data_dir=data_dir, price_csv=price_csv, arena_json=data_dir / "ai_model_arena.json", use_env_llms=use_live_llm)
+    except Exception:
+        pass
+    try:
+        from ai_pm.daily_brief_md import DAILY_BRIEF_MD, build_live_risk_and_daily_brief
+        brief_target = DAILY_BRIEF_MD if data_dir.resolve() == DATA_DIR.resolve() else (data_dir / "LATEST_AI_DAILY_BRIEF.md")
+        build_live_risk_and_daily_brief(data_dir=data_dir, risk_out=data_dir / "portfolio_risk_live.json", brief_out=brief_target)
+    except Exception:
+        pass
+
     return {
         "schema": "ai_daily_desk_summary.v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

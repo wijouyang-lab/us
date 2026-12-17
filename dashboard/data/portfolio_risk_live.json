@@ -1,0 +1,24 @@
+{
+  "schema": "ai_portfolio_risk_analysis.v1",
+  "lookback_days": 60,
+  "equity_usd": 50367.19,
+  "gross_exposure_pct": 98.0,
+  "ann_vol_pct": 2.05,
+  "var_95_1d_pct": -0.243,
+  "var_95_1d_usd": -122.57,
+  "cvar_95_1d_pct": -0.364,
+  "cvar_95_1d_usd": -183.5,
+  "beta_vs_spy": -0.034,
+  "high_correlation_warnings": [],
+  "euler_risk_contributions": [
+    {
+      "ticker": "SHY",
+      "weight_pct": 98.0,
+      "risk_contrib_pct": 100.0,
+      "asset_vol_ann_pct": 2.09
+    }
+  ],
+  "missing_tickers": [],
+  "generated_at": "2026-12-17T15:52:57Z",
+  "asof_date": "2026-12-16"
+}

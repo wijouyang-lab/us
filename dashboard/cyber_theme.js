@@ -298,6 +298,7 @@
   /* === Phase 5-9 Performance.html & AI-PM Cards High-Contrast Cyber Dark Polish === */
   html.dark-theme #whatIfStressCard,
   html.dark-theme #weeklyReportCard,
+  html.dark-theme #macroEulerArenaCard,
   html.dark-theme #aiShadowPmCard,
   html.dark-theme #chaosDrillCard,
   html.dark-theme #dualEquityCard {
@@ -307,6 +308,7 @@
   }
   html.dark-theme #whatIfStressCard .kpi,
   html.dark-theme #weeklyReportCard .kpi,
+  html.dark-theme #macroEulerArenaCard .kpi,
   html.dark-theme #aiShadowPmCard .kpi {
     background: rgba(15, 25, 50, 0.88) !important;
     border-color: rgba(56, 189, 248, 0.24) !important;
