@@ -62,8 +62,8 @@ def test_mcp_jsonrpc_server_exposes_8_isolated_tools():
 
     r_list = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = {t["name"] for t in r_list["result"]["tools"]}
-    assert len(TOOL_SPECS) == 8
-    assert {"get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock", "dry_run_risk_envelope", "simulate_whatif_crash"}.issubset(names)
+    assert len(TOOL_SPECS) == 9
+    assert {"get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock", "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts"}.issubset(names)
     # Physical isolation: NO live broker order execution tool exists
     assert not any("alpaca" in n or "ibkr" in n or "live_order" in n for n in names)
 
@@ -248,6 +248,69 @@ def test_unified_daily_ai_desk_and_live_exam_and_playbook(tmp_path):
 
     # Playbook & MCP config template present
     assert (ROOT / "docs" / "AI_PM_OPERATIONS_PLAYBOOK.md").exists()
+    assert (ROOT / "docs" / "DISASTER_RECOVERY_RUNBOOK.md").exists()
     assert (ROOT / "ai_pm" / "mcp_config.example.json").exists()
     rev = (ROOT / ".github" / "workflows" / "review.yml").read_text(encoding="utf-8")
     assert "ai_pm/run_daily_ai_desk.py --use-live-llm --dispatch-alerts" in rev
+
+
+def test_sec_8k_reader_and_emergency_halt_red_button(tmp_path):
+    from datetime import date
+    from ai_pm.run_daily_ai_desk import run_daily_ai_desk
+    from ai_pm.sec_filing_reader import classify_8k_items, parse_recent_8k_filings
+    from scripts.emergency_halt import get_ai_halt_state, set_ai_halt
+
+    sev, lbls = classify_8k_items(["4.02", "5.02"])
+    assert sev == "critical" and len(lbls) == 2
+
+    mock_sub = {
+        "filings": {
+            "recent": {
+                "form": ["8-K", "10-Q"],
+                "filingDate": ["2026-12-15", "2026-12-10"],
+                "accessionNumber": ["0001045810-26-000123", "0001045810-26-000100"],
+                "items": [["4.02", "2.02"], []],
+                "primaryDocument": ["nvda8k.htm", "nvda10q.htm"],
+            }
+        }
+    }
+    evs = parse_recent_8k_filings("NVDA", "0001045810", mock_sub, lookback_days=30, ref_date=date(2026, 12, 17))
+    assert len(evs) == 1 and evs[0]["severity"] == "critical" and "4.02" in evs[0]["items"]
+
+    # Bear Devil's Advocate automatically flags critical 8-K blowup on held stock!
+    pkt_8k = {
+        "asof_date": "2026-12-17",
+        "portfolio": {"baseline_x16_weights": {"NVDA": 0.08, "SHY": 0.90}},
+        "macro_and_crisis": {"regime": "BULL", "crisis_overall_level": "ok"},
+        "sentiment_and_policy": {"news_net_tilt": 0.0, "top_directional_news": [], "high_impact_policy": []},
+        "catalysts_14d": {"earnings_minefield_14d": []},
+        "smart_money_form4": {},
+        "sec_8k_material_events": evs,
+        "candidate_shortlist": [{"ticker": "NVDA", "sector": "Tech"}],
+    }
+    res_c = run_committee_debate(pkt_8k)
+    assert "NVDA" in res_c["cio_proposal"]["vetoed_tickers"]
+    assert res_c["risk_verdict"]["final_weights"]["NVDA"] == 0.04
+
+    # Emergency Halt Red Button forces run_daily_ai_desk to lock 100% to X16_THERM with ZERO LLM calls!
+    (tmp_path / "mom_stop12_5.json").write_text(json.dumps({
+        "generated_at": "2026-12-17T14:00:00Z", "regime": "BEAR_CASH",
+        "signals": {"asof_date": "2026-12-16"}, "account": {"total_equity": 50000.0},
+        "positions": [{"ticker": "UUP", "status": "OPEN", "weight_pct": 60.0, "shares": 1000, "last_price": 30.0},
+                      {"ticker": "SHY", "status": "OPEN", "weight_pct": 38.0, "shares": 230, "last_price": 82.0}],
+    }), encoding="utf-8")
+    px_csv = tmp_path / "px.csv"
+    pd.DataFrame([
+        {"Date": "2026-12-16", "Ticker": "UUP", "Close": 30.0},
+        {"Date": "2026-12-16", "Ticker": "SHY", "Close": 82.0},
+    ]).to_csv(px_csv, index=False)
+
+    set_ai_halt(True, reason="test red button", halt_path=tmp_path / "ai_emergency_halt.json")
+    assert get_ai_halt_state(tmp_path / "ai_emergency_halt.json")["halted"] is True
+    halted_res = run_daily_ai_desk(
+        data_dir=tmp_path, price_csv=px_csv, use_live_llm=True,
+        primary_endpoint=ModelEndpoint(provider="gemini", model="gemini-2.5-pro", api_key="k"),
+        urlopen_fn=lambda *a, **k: (_ for _ in ()).throw(AssertionError("LLM must NOT be called when halted!")),
+    )
+    assert halted_res["model_id"] == "emergency_halt_lock_x16"
+    assert halted_res["deviation_vs_x16_pct"] == 0.0

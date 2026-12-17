@@ -68,44 +68,60 @@ def run_daily_ai_desk(
     alert_state_path = data_dir / "risk_alert_state.json"
     budget_path = data_dir / "ai_llm_budget.json"
 
+    # 0. Emergency Halt Red Button check (if halted -> ZERO LLM calls, force 100% frozen X16_THERM!)
+    from scripts.emergency_halt import get_ai_halt_state
+    halt_state = get_ai_halt_state(halt_path=data_dir / "ai_emergency_halt.json")
+
     # 1. Build sanitized + memory-enriched AI Context Packet
     pkt = build_ai_context_packet(data_dir=data_dir, out_path=pkt_path)
     asof = str(pkt.get("asof_date") or datetime.now(timezone.utc).date().isoformat())
     base_w = (pkt.get("portfolio") or {}).get("baseline_x16_weights") or {"SHY": 0.98}
 
-    # 2. Run 4-role Multi-Agent Committee Debate
-    committee_res = run_committee_debate(packet=pkt, config=config)
-    comm_path.write_text(json.dumps(committee_res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    cio_raw = committee_res["cio_proposal"]
-    chosen_prop = AIDecisionProposal(
-        asof_date=cio_raw["asof_date"],
-        mode=cio_raw["mode"],
-        target_weights=dict(cio_raw["target_weights"]),
-        confidence=float(cio_raw["confidence"]),
-        thesis=str(cio_raw["thesis"]),
-        invalidation=str(cio_raw["invalidation"]),
-        vetoed_tickers=list(cio_raw.get("vetoed_tickers") or []),
-        cited_evidence=list(cio_raw.get("cited_evidence") or []),
-        model_id=str(cio_raw.get("model_id") or "committee_4role_deterministic_v1"),
-    )
+    if halt_state.get("halted"):
+        chosen_prop = AIDecisionProposal(
+            asof_date=asof,
+            mode="baseline_hold",
+            target_weights=dict(base_w),
+            confidence=1.0,
+            thesis=f"🚨 AI 紧急断电锁已开启（{halt_state.get('reason')}）：强制 100% 锁定回冻结主策略 X16_THERM。",
+            invalidation="人工执行 scripts/emergency_halt.py --resume-ai 后恢复影子演练。",
+            model_id="emergency_halt_lock_x16",
+        )
+        consensus_info: Optional[Dict[str, Any]] = None
+    else:
+        # 2. Run 4-role Multi-Agent Committee Debate
+        committee_res = run_committee_debate(packet=pkt, config=config)
+        comm_path.write_text(json.dumps(committee_res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        cio_raw = committee_res["cio_proposal"]
+        chosen_prop = AIDecisionProposal(
+            asof_date=cio_raw["asof_date"],
+            mode=cio_raw["mode"],
+            target_weights=dict(cio_raw["target_weights"]),
+            confidence=float(cio_raw["confidence"]),
+            thesis=str(cio_raw["thesis"]),
+            invalidation=str(cio_raw["invalidation"]),
+            vetoed_tickers=list(cio_raw.get("vetoed_tickers") or []),
+            cited_evidence=list(cio_raw.get("cited_evidence") or []),
+            model_id=str(cio_raw.get("model_id") or "committee_4role_deterministic_v1"),
+        )
 
-    # 3. Optional Live LLM / Dual-Model Consensus Override (only when explicitly configured)
-    p_ep = primary_endpoint or (_build_endpoint_from_env("AI_PM") if use_live_llm else None)
-    s_ep = secondary_endpoint or (_build_endpoint_from_env("AI_PM_SECONDARY") if use_live_llm else None)
-    consensus_info: Optional[Dict[str, Any]] = None
+        # 3. Optional Live LLM / Dual-Model Consensus Override (only when explicitly configured)
+        p_ep = primary_endpoint or (_build_endpoint_from_env("AI_PM") if use_live_llm else None)
+        s_ep = secondary_endpoint or (_build_endpoint_from_env("AI_PM_SECONDARY") if use_live_llm else None)
+        consensus_info = None
 
-    if p_ep is not None:
-        call_kw: Dict[str, Any] = {"budget_path": budget_path}
-        if urlopen_fn is not None:
-            call_kw["urlopen_fn"] = urlopen_fn
-        p_prop = call_model_endpoint(p_ep, pkt, **call_kw)
-        if s_ep is not None:
-            s_prop = call_model_endpoint(s_ep, pkt, **call_kw)
-            cons = evaluate_dual_model_consensus(p_prop, s_prop, base_w, asof)
-            consensus_info = cons.to_dict()
-            chosen_prop = cons.merged_proposal
-        elif p_prop is not None:
-            chosen_prop = p_prop
+        if p_ep is not None:
+            call_kw: Dict[str, Any] = {"budget_path": budget_path}
+            if urlopen_fn is not None:
+                call_kw["urlopen_fn"] = urlopen_fn
+            p_prop = call_model_endpoint(p_ep, pkt, **call_kw)
+            if s_ep is not None:
+                s_prop = call_model_endpoint(s_ep, pkt, **call_kw)
+                cons = evaluate_dual_model_consensus(p_prop, s_prop, base_w, asof)
+                consensus_info = cons.to_dict()
+                chosen_prop = cons.merged_proposal
+            elif p_prop is not None:
+                chosen_prop = p_prop
 
     # 4. Run Isolated Shadow PM (10-Rule Risk Envelope + Journal Upsert + 5d/20d Backfill)
     shadow_snap = run_ai_shadow_cycle(

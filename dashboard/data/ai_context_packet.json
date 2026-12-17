@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:37:14Z",
+  "generated_at": "2026-12-17T15:44:21Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -52,7 +52,7 @@
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.93,
+    "vix_vix3m_ratio": 0.934,
     "kritzman_ar_pct": 78.02,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -234,6 +234,86 @@
       "sell_cnt": 2
     }
   },
+  "sec_8k_material_events": [
+    {
+      "ticker": "NCPL",
+      "filing_date": "2026-12-03",
+      "severity": "critical",
+      "items": [
+        "4.01"
+      ],
+      "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)"
+    },
+    {
+      "ticker": "NCPL",
+      "filing_date": "2026-11-17",
+      "severity": "critical",
+      "items": [
+        "4.01"
+      ],
+      "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)"
+    },
+    {
+      "ticker": "ACN",
+      "filing_date": "2026-12-17",
+      "severity": "high",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 2.02: 季度业绩/指引发布 (Earnings 8-K)"
+    },
+    {
+      "ticker": "NDAQ",
+      "filing_date": "2026-12-11",
+      "severity": "high",
+      "items": [
+        "5.02"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
+    },
+    {
+      "ticker": "ALLE",
+      "filing_date": "2026-12-07",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
+    },
+    {
+      "ticker": "ACN",
+      "filing_date": "2026-12-07",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
+    },
+    {
+      "ticker": "CBOE",
+      "filing_date": "2026-12-07",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
+    },
+    {
+      "ticker": "VEEV",
+      "filing_date": "2026-12-03",
+      "severity": "high",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 2.02: 季度业绩/指引发布 (Earnings 8-K)"
+    }
+  ],
   "sector_rotation": [
     {
       "ticker": "XLP",
@@ -529,7 +609,7 @@
         "asof_date": "2026-12-16",
         "mode": "baseline_hold",
         "deviation_pct": 0.0,
-        "thesis": "当前体制 BEAR_DEFENSIVE，危机雷达 🟡 宏观警戒状态（需关注信用/波动变化），无个股财报/内部人暴雷冲突，影子组合完全尊重并跟随冻结主策略 X16_THERM 基准权重。",
+        "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
         "horizon": "pending",
         "alpha_pct": null,
         "outcome_tag": "PENDING_OUTCOME"
@@ -538,12 +618,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.37,
-      "broker_paper": 17.18,
-      "macro_risk_radar": 0.26,
-      "news_data": 0.26,
-      "policy_radar": 0.27,
-      "sp500_leaders": 0.27
+      "mom_stop12_5": 1.49,
+      "broker_paper": 17.3,
+      "macro_risk_radar": 0.13,
+      "news_data": 0.38,
+      "policy_radar": 0.14,
+      "sp500_leaders": 0.13
     },
     "stale_feeds": []
   },

@@ -235,12 +235,23 @@ def build_ai_context_packet(
     }
     stale_feeds = [k for k, v in feed_ages_h.items() if v is None or v > 48.0]
 
-    # 7. Episodic self-reflection memory (past realized AI vs X16 wins/losses)
+    # 7. Episodic self-reflection memory (past realized AI vs X16 wins/losses) & SEC 8-K material alerts
     try:
         from ai_pm.memory_retriever import build_episodic_memory
         ep_mem = build_episodic_memory(journal_path=data_dir / "ai_decision_journal.jsonl", max_lessons=6)
     except Exception:
         ep_mem = {"total_journal_entries": 0, "lessons": []}
+    sec_8k = _read_json(data_dir / "sec_8k_alerts.json")
+    sec_8k_events = [
+        {
+            "ticker": e.get("ticker"),
+            "filing_date": e.get("filing_date"),
+            "severity": e.get("severity"),
+            "items": e.get("items"),
+            "summary_zh": e.get("summary_zh"),
+        }
+        for e in (sec_8k.get("events") or [])[:8]
+    ]
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -271,6 +282,7 @@ def build_ai_context_packet(
             "earnings_minefield_14d": earnings_minefield_14d,
         },
         "smart_money_form4": insider_net_by_tk,
+        "sec_8k_material_events": sec_8k_events,
         "sector_rotation": sector_ranks,
         "candidate_shortlist": shortlist,
         "episodic_memory": ep_mem,

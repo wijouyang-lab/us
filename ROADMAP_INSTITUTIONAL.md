@@ -123,3 +123,11 @@
 - [x] **9.2 12 题考场升级真大模型实考模式（`ai_pm/stress_exam.py --live`）**：支持对任意真实 Gemini / Claude / DeepSeek / OpenAI / Ollama 模型现场跑通 12 道黑天鹅与注入考题并出具上岗证书。
 - [x] **9.3 《AI 操盘接入与晋升实盘操作手册》与 MCP 模板**：交付 `docs/AI_PM_OPERATIONS_PLAYBOOK.md` 与 `ai_pm/mcp_config.example.json`。
 - [x] **9.4 赛博暗黑高对比度收官与全仓库 1,530+ 单测 100% 全绿封箱**。
+
+---
+
+## 阶段 10：SEC 官方 8-K 暴雷直读、紧急断电红按钮与治理警告清零（已完成 ✅）
+
+- [x] **10.1 SEC EDGAR `$0` 官方 8-K 突发重大公告雷达（`ai_pm/sec_filing_reader.py`）**：严格按官方 `filingDate` 扫描持仓与标普龙头（自动分级 Item `4.02` 财报重述 / `4.01` 审计师变更 / `1.03` 破产 / `3.01` 退市 / `5.02` 高管变动 / `2.02` 业绩发布），已接入 `ai_context_packet.json`、空头挑刺官排雷逻辑、`review.yml` 与 MCP 工具 #9（`fetch_sec_8k_alerts`）。
+- [x] **10.2 紧急一键断电红按钮与 60 秒应急手册**：新增 `scripts/emergency_halt.py`（`--halt-ai` 强制锁回冻结 `X16_THERM` 且零 LLM 调用、`--cancel-broker-orders` 支持乾跑与确认撤单）与 `docs/DISASTER_RECOVERY_RUNBOOK.md`。
+- [x] **10.3 `performance.html` AI 10 日归因表/审批队列/12 题明细升级 + 代码废弃警告清零**：完成前端全透明展示并清理 `quant_production.py` `datetime.utcnow()` 与 `test_turnover_cost_analysis.py` Pandas 警告。

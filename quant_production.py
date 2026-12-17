@@ -41,7 +41,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
@@ -361,7 +361,7 @@ def rollback_to_v1(state):
     new_state["active_model"] = V1_MODEL
     new_state["active_version"] = "V1"
     new_state["rollback_available"] = True
-    new_state["last_change"] = datetime.utcnow().isoformat() + "Z"
+    new_state["last_change"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
     new_state["change_reason"] = "ROLLBACK"
     return new_state
 
@@ -454,7 +454,7 @@ def run_production_governance(config_path=CONFIG_PATH, approval_path=APPROVAL_PA
 
     # 审计记录
     entry = audit_entry(
-        run_date=datetime.utcnow().isoformat() + "Z",
+        run_date=datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         model_id=active_model,
         model_version=active_version,
         config_hash_val=runtime_hash,

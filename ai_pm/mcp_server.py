@@ -187,6 +187,20 @@ def tool_submit_shadow_proposal(args: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def tool_fetch_sec_8k_alerts(args: Dict[str, Any]) -> Dict[str, Any]:
+    """Read cached official SEC EDGAR Form 8-K material corporate events (optionally filtered by ticker)."""
+    d = _read_json("sec_8k_alerts.json")
+    tk = str(args.get("ticker") or "").strip().upper()
+    evs = list(d.get("events") or [])
+    if tk:
+        evs = [e for e in evs if str(e.get("ticker") or "").upper() == tk]
+    return {
+        "generated_at": d.get("generated_at"),
+        "critical_count": sum(1 for e in evs if e.get("severity") == "critical"),
+        "events": evs[:15],
+    }
+
+
 TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_portfolio_snapshot", "description": "Read current X16_THERM & Alpaca Paper equity, holdings, stop cushions & reconcile status.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_macro_crisis_radar", "description": "Read Fed Net Liquidity, HY OAS, 10Y-2Y curve, VIX/VIX3M, Kritzman AR & news sentiment.", "inputSchema": {"type": "object", "properties": {}}},
@@ -196,6 +210,7 @@ TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "dry_run_risk_envelope", "description": "Pre-validate proposed target_weights against all 10 deterministic compliance guardrails.", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "confidence": {"type": "number"}, "thesis": {"type": "string"}, "invalidation": {"type": "string"}}, "required": ["target_weights"]}},
     {"name": "read_decision_journal", "description": "Read historical AI Shadow PM decisions and episodic win/loss memory lessons.", "inputSchema": {"type": "object", "properties": {"limit": {"type": "integer"}}}},
     {"name": "submit_shadow_proposal", "description": "Submit a proposal strictly to the isolated AI Shadow PM sandbox (zero live execution).", "inputSchema": {"type": "object", "properties": {"target_weights": {"type": "object"}, "confidence": {"type": "number"}, "thesis": {"type": "string"}, "invalidation": {"type": "string"}, "mode": {"type": "string"}}, "required": ["target_weights", "confidence", "thesis", "invalidation"]}},
+    {"name": "fetch_sec_8k_alerts", "description": "Read official SEC EDGAR Form 8-K material disclosures (Item 4.02 restatements, 5.02 exec departures, 2.02 earnings).", "inputSchema": {"type": "object", "properties": {"ticker": {"type": "string"}}}},
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
@@ -207,6 +222,7 @@ TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
     "dry_run_risk_envelope": tool_dry_run_risk_envelope,
     "read_decision_journal": tool_read_decision_journal,
     "submit_shadow_proposal": tool_submit_shadow_proposal,
+    "fetch_sec_8k_alerts": tool_fetch_sec_8k_alerts,
 }
 
 

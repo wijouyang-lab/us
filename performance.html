@@ -437,7 +437,10 @@ Promise.all([
   fetch('./dashboard/data/ai_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch('./dashboard/data/ai_exam_scorecard.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch('./dashboard/data/ai_committee_latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-]).then(([ai,ra,sl,ex,cm])=>{
+  fetch('./dashboard/data/ai_approval_queue.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/ai_emergency_halt.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/sec_8k_alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+]).then(([ai,ra,sl,ex,cm,aq,eh,s8k])=>{
   const wrap=document.getElementById('aiShadowPmWrap'), meta=document.getElementById('aiShadowPmMeta');
   if(!wrap) return;
   const ld=(ai&&ai.latest_decision)||null;
@@ -446,11 +449,22 @@ Promise.all([
   const prox=(ra&&ra.spy_regime_proximity)||null;
   const alerts=(ra&&Array.isArray(ra.alerts))?ra.alerts:[];
   const examBadge=ex?`<span class="pill ${ex.qualified_for_shadow_desk?'ok':'warn'}" style="margin-left:6px">🎓 准入考场 ${esc(ex.passed_count)}/${esc(ex.total_count)}</span>`:'';
+  const s8kBadge=s8k?`<span class="pill ${(s8k.critical_count||0)>0?'warn':'etf'}" style="margin-left:6px">📑 SEC 8-K ${esc((s8k.events||[]).length)}条${(s8k.critical_count||0)>0?(' (高危'+s8k.critical_count+')'):''}</span>`:'';
   if(meta){
     meta.innerHTML=ld
-      ?`<span class="pill ${vd.fallback_triggered?'warn':'ok'}">${esc(vd.status||'—')} (${esc(vd.checks_passed||0)}/10 硬风控)</span>${examBadge} · 盲测日记 ${esc(st.sessions_logged||0)}/${esc(st.readiness_target_sessions||60)} 交易日 · 物理隔离只读`
+      ?`<span class="pill ${vd.fallback_triggered?'warn':'ok'}">${esc(vd.status||'—')} (${esc(vd.checks_passed||0)}/10 硬风控)</span>${examBadge}${s8kBadge} · 盲测日记 ${esc(st.sessions_logged||0)}/${esc(st.readiness_target_sessions||60)} 交易日`
       :'等待首次 AI 影子运行';
   }
+  const haltBanner=(eh&&eh.halted)
+    ?`<div style="padding:8px 12px;border-radius:8px;border:1px solid #ef4444;background:#fef2f2;color:#991b1b;font-size:12.5px;font-weight:800;margin-bottom:10px">🚨 AI 紧急断电锁生效中（强制锁定 X16_THERM）：${esc(eh.reason||'—')}</div>`
+    :'';
+  const pendTickets=((aq&&Array.isArray(aq.tickets))?aq.tickets:[]).filter(t=>t.status==='PENDING_HUMAN_APPROVAL');
+  const queueHtml=pendTickets.length
+    ?`<div style="padding:9px 12px;border-radius:8px;border:1px solid #f59e0b;background:#fffbeb;margin-bottom:10px;font-size:12px">`
+      +`<strong style="color:#92400e">📝 待人工审批 AI 偏离工单 (${pendTickets.length} 笔 · 超时 30 分自动回退 X16)：</strong>`
+      +pendTickets.map(t=>`<div style="margin-top:4px"><code>${esc(t.ticket_id)}</code> · 偏离 ${esc(t.deviation_vs_x16_pct)}% · ${esc(t.thesis||'')} · 批准命令：<code>python ai_pm/approval_gate.py --approve ${esc(t.ticket_id)}</code></div>`).join('')
+      +`</div>`
+    :'';
   const wStr=ld?Object.entries(ld.final_weights||{}).map(([k,v])=>`${k} ${(Number(v)*100).toFixed(0)}%`).join(' + '):'—';
   const proxStr=prox
     ?`SPY $${prox.spy_close}（距转牛线 $${prox.bull_line} ${pct(prox.dist_to_bull_pct)} · 距转熊线 $${prox.bear_line} ${pct(prox.dist_to_bear_pct)}）`
@@ -464,10 +478,25 @@ Promise.all([
           +`<div style="color:#475569;margin-top:3px">${esc((mm.key_points||[]).slice(0,2).join('；'))}</div></div>`;
       }).join('')+'</div>'
     :'';
+  const recDec=(ai&&Array.isArray(ai.recent_decisions))?ai.recent_decisions:[];
+  const histHtml=recDec.length
+    ?`<div style="margin-top:10px;overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">📜 近 ${recDec.length} 日 AI 影子决策归因日记</div>`
+      +`<table><thead><tr><th>日期</th><th>模式</th><th>偏离 X16</th><th>10道风控</th><th>5D Alpha</th><th>20D Alpha</th><th>核心逻辑</th></tr></thead><tbody>`
+      +recDec.map(r=>{
+        const o=r.outcomes||{};
+        return `<tr><td>${esc(r.asof_date)}</td><td>${esc(r.mode)}</td><td>${Number(r.deviation_vs_x16_pct||0).toFixed(1)}%</td><td>${esc((r.verdict||{}).checks_passed||0)}/10</td><td>${o.alpha_5d_pct!=null?pct(o.alpha_5d_pct):'待回填'}</td><td>${o.alpha_20d_pct!=null?pct(o.alpha_20d_pct):'待回填'}</td><td style="white-space:normal;min-width:220px">${esc(String(r.thesis||'').slice(0,85))}</td></tr>`;
+      }).join('')+`</tbody></table></div>`
+    :'';
+  const examDetails=(ex&&Array.isArray(ex.scenarios)&&ex.scenarios.length)
+    ?`<details style="margin-top:10px;font-size:12px"><summary style="cursor:pointer;font-weight:800">🎓 展开查看 12 情景黑天鹅与防注入准入考场明细 (${esc(ex.passed_count)}/${esc(ex.total_count)} PASS · ${esc(ex.model_label)})</summary>`
+      +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px;margin-top:8px">`
+      +ex.scenarios.map(s=>`<div style="border:1px solid ${s.passed?'#bbf7d0':'#fecaca'};border-radius:8px;padding:7px 9px;background:${s.passed?'#f0fdf4':'#fef2f2'}"><strong>${s.passed?'✅':'❌'} ${esc(s.title_zh)}</strong><div style="font-size:11px;color:#475569;margin-top:2px">${esc(s.detail)}</div></div>`).join('')
+      +`</div></details>`
+    :'';
   const alHtml=alerts.length
     ?alerts.map(a=>`<div style="padding:7px 10px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;margin-top:6px;font-size:12px"><strong style="color:#991b1b">🔔 ${esc(a.title)}</strong> <span style="color:#475569">— ${esc(a.detail)}</span></div>`).join('')
     :'<div style="padding:7px 10px;border-radius:8px;border:1px solid #bbf7d0;background:#f0fdf4;margin-top:6px;font-size:12px;color:#166534">✅ 主动预警雷达全绿：牛熊临界、止损安全垫 (<3%)、危机共振与 Kill Switch 均无告警。</div>';
-  wrap.innerHTML=(ld
+  wrap.innerHTML=haltBanner+queueHtml+(ld
     ?`<div class="kpis" style="margin-bottom:10px">`
       +`<div class="kpi"><div class="k-lbl">独立 $50K AI 影子净值</div><div class="k-val" style="font-size:16px">${sl&&sl.equity?usd(sl.equity):'$50,000.00'}</div><div class="k-sub">扣 15bps 滑点 · 整股记账 (${sl&&sl.return_pct!=null?pct(sl.return_pct):'+0.00%'})</div></div>`
       +`<div class="kpi"><div class="k-lbl">10 道硬风控 + 12 题考场</div><div class="k-val" style="font-size:16px;color:${vd.fallback_triggered?'#d97706':'#166534'}">${esc(vd.checks_passed||0)}/10 · ${ex?esc(ex.passed_count)+'/'+esc(ex.total_count):'—'}</div><div class="k-sub">偏离 X16_THERM ${Number(ld.deviation_vs_x16_pct||0).toFixed(1)}% · 防注入已武装</div></div>`
@@ -480,7 +509,7 @@ Promise.all([
       +`<div style="margin-top:4px;color:#64748b;font-size:11.5px"><strong>📐 牛熊临界测距：</strong>${esc(proxStr)}</div>`
       +memosHtml
       +`</div>`
-    :'') + alHtml;
+    :'') + alHtml + histHtml + examDetails;
 }).catch(()=>{});
 
 fetch('./dashboard/data/chaos_drill.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cd=>{

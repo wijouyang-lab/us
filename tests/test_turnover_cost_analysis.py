@@ -74,7 +74,7 @@ def test_pit_sector_intervals_attach_by_effective_date():
         {"Ticker": "AAA", "Effective_From": "2026-01-01", "Effective_To": "", "Sector": "New"},
     ])
     history["Effective_From"] = pd.to_datetime(history["Effective_From"])
-    history["Effective_To"] = pd.to_datetime(history["Effective_To"], errors="coerce").fillna(pd.Timestamp.max)
+    history["Effective_To"] = pd.to_datetime(history["Effective_To"], errors="coerce").fillna(pd.Timestamp("2099-12-31"))
     d = pd.DataFrame({
         "Scan_Date": ["2025-06-01", "2026-04-01"],
         "Ticker": ["AAA", "AAA"],

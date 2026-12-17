@@ -142,6 +142,15 @@ def _bear_devils_advocate(pkt: Dict[str, Any]) -> AgentMemo:
                     flagged.append(tk)
                 pts.append(f"持仓 {tk} 近期出现大额高管减持 (${float(v['sell_usd'])/1e6:.1f}M, 0 增持)")
 
+    # Check official SEC EDGAR 8-K critical blowups (Item 4.02 restatement, 1.03 bankruptcy, 3.01 delisting)
+    for ev8 in (pkt.get("sec_8k_material_events") or []):
+        tk = str(ev8.get("ticker") or "").upper()
+        if tk in base_w and tk not in DEFENSIVE_ETF_SET and str(ev8.get("severity") or "") == "critical":
+            risk_score += 0.30
+            if tk not in flagged:
+                flagged.append(tk)
+            pts.append(f"持仓 {tk} 触发 SEC 8-K 重大暴雷公告 ({ev8.get('summary_zh')})")
+
     if not pts:
         pts.append("当前未发现致命系统性尾部风险或持仓财报雷区。")
 
