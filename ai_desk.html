@@ -258,9 +258,22 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   }
   window._aiCopyCmd = txt => copyText(txt, '✅ 已复制命令：' + txt.slice(0, 48));
 
-  function buildCommitteePrompt(ctx, quad, risk, sec8k){
+  function getEffectiveBaselineWeights(ctx, comm){
+    const bw = (ctx && ctx.portfolio && ctx.portfolio.baseline_x16_weights) || {};
+    if(Object.keys(bw).length) return bw;
+    const bp = (ctx && ctx.portfolio && Array.isArray(ctx.portfolio.broker_positions)) ? ctx.portfolio.broker_positions : [];
+    if(bp.length){
+      const out = {};
+      bp.forEach(p => { if(p.symbol && Number(p.weight_pct) > 0) out[String(p.symbol).toUpperCase()] = Number(p.weight_pct) / 100; });
+      if(Object.keys(out).length) return out;
+    }
+    return (comm && comm.risk_verdict && comm.risk_verdict.final_weights) || {SHY: 0.98};
+  }
+
+  function buildCommitteePrompt(ctx, quad, risk, sec8k, comm){
     if(!ctx) return '⚠️ 尚未找到 dashboard/data/ai_context_packet.json，请先运行 python scripts/ops_master.py --ai-desk 生成。';
     const port = ctx.portfolio || {};
+    const effW = getEffectiveBaselineWeights(ctx, comm);
     const mac = ctx.macro_and_crisis || {};
     const th = mac.thermometer || {};
     const sent = ctx.sentiment_and_policy || {};
@@ -283,7 +296,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       ``,
       `【1. 当前冻结基准组合 X16_THERM（US-50000-001）】`,
       `- 券商净值：${usd(port.broker_equity)}（现金 ${usd(port.broker_cash)}），对账状态：${port.reconcile_health || '—'}`,
-      `- 当前基准目标权重：${fmtWeights(port.baseline_x16_weights)}`,
+      `- 当前基准目标权重：${fmtWeights(effW)}`,
       `- 组合实时风险：${rStr}`,
       ``,
       `【2. 宏观温度计与桥水四象限】`,
@@ -357,15 +370,16 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     const crit8k = sec8k ? (sec8k.critical_count || 0) : 0;
     const high8k = sec8k ? (sec8k.high_count || 0) : 0;
     const vd = (comm && comm.risk_verdict) || {};
+    const effBaseW = getEffectiveBaselineWeights(ctx, comm);
     document.getElementById('aiDeskKpis').innerHTML = [
-      {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(ctx && ctx.portfolio && ctx.portfolio.baseline_x16_weights)}`},
+      {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(effBaseW)}`},
       {lbl:'AI 独立影子账本净值 ($50K)', val:usd(ldgEq), sub:`累计收益 ${pct(ldgRet)} · 现金 ${usd(ledger && ledger.cash)}`},
       {lbl:'投委会硬风控验收', val:`${vd.checks_passed ?? '—'}/10 ${vd.status || ''}`, sub:`样本外累计记录 ${js.sessions_logged ?? 0} / ${js.readiness_target_sessions ?? 60} 交易日`},
       {lbl:'SEC 8-K 高危预警 / 95% VaR', val:`${crit8k} 严重 · ${high8k} 高危`, sub:`组合 1D 95% VaR ${risk ? usd(risk.var_95_1d_usd) : '—'} · 波动 ${risk ? risk.ann_vol_pct + '%' : '—'}`},
     ].map(k => `<div class="kpi"><div class="k-lbl">${esc(k.lbl)}</div><div class="k-val">${esc(k.val)}</div><div class="k-sub">${esc(k.sub)}</div></div>`).join('');
 
     // 3. 1-Click Prompt Generator
-    const promptTxt = buildCommitteePrompt(ctx, quad, risk, sec8k);
+    const promptTxt = buildCommitteePrompt(ctx, quad, risk, sec8k, comm);
     const estTok = Math.round(promptTxt.length / 2.2);
     document.getElementById('aiPromptPreview').textContent = promptTxt;
     document.getElementById('promptMetaInfo').textContent = `已自动注入 ${asof} 脱敏 PIT 持仓、宏观四象限、欧拉风险、SEC 8-K 与 10 条硬风控笼（估算约 ${estTok} tokens，零 API 费用即可粘贴给任意顶级大模型）。`;
@@ -376,7 +390,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     // 3.5 In-Browser External AI JSON Verdict Validator & Weight Diff
     const FORBIDDEN_LEV = new Set(['TQQQ','SQQQ','UPRO','SPXU','SPXS','SOXL','SOXS','UVXY','SVXY','VXX','VIXY','LABU','LABD','TNA','TZA','TMF','TMV','QLD','QID','SSO','SDS','SH','PSQ','ARKK','MSTX','NVDL','TSLL']);
     const ETF_WHITELIST = new Set(['SHY','SGOV','BIL','SHV','UUP','GLD','TLT','IEF','LQD','TIP','DBC','SLV','SPY','QQQ','EFA','EEM']);
-    const baseW = (ctx && ctx.portfolio && ctx.portfolio.baseline_x16_weights) || {SHY: 0.98};
+    const baseW = effBaseW;
     function extractJsonReply(raw){
       let s = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<reasoning>[\s\S]*?<\/reasoning>/gi, '').trim();
       const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -473,7 +487,9 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       const roleMap = {
         bull_researcher: '🐂 多头研究员 (Bull)',
         bear_researcher: '🐻 空头风控员 (Bear)',
+        bear_devils_advocate: '🐻 空头魔鬼代言人 (Bear)',
         macro_strategist: '🌐 宏观周期员 (Macro)',
+        macro_liquidity_analyst: '🌐 宏观流动性分析师 (Macro)',
       };
       const stanceCls = s => s === 'BULLISH' ? 'ok' : (s === 'DEFENSIVE' || s === 'BEARISH' ? 'danger' : 'warn');
       document.getElementById('committeeMeta').textContent = `截面 ${comm.asof_date || '—'} · 注入拦截 ${comm.prompt_security_audit ? comm.prompt_security_audit.injection_attempts_blocked : 0} 次`;
