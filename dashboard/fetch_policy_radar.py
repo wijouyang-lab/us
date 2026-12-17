@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import email.utils
 import hashlib
+import html
 import json
 import os
 import re
@@ -202,7 +203,9 @@ def _parse_pubdate_iso(raw_dt: str) -> Tuple[str, str]:
 
 
 def _clean_html(text: str) -> str:
-    txt = re.sub(r"<[^>]+>", " ", text or "")
+    txt = html.unescape(html.unescape(text or ""))
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html.unescape(txt).replace("\xa0", " ")
     txt = re.sub(r"\s+", " ", txt).strip()
     return txt[:260]
 
