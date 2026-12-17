@@ -187,7 +187,8 @@
   html.dark-theme [style*="background:#ffffff"],
   html.dark-theme [style*="background: #ffffff"],
   html.dark-theme [style*="background:#fff;"],
-  html.dark-theme [style*="background:#fff\""],
+  html.dark-theme [style$="background:#fff"],
+  html.dark-theme [style*="background: #fff"],
   html.dark-theme [style*="background:#f8fafc"],
   html.dark-theme [style*="background:#f1f5f9"],
   html.dark-theme [style*="background:#f0f9ff"],
@@ -223,12 +224,108 @@
     color: #7dd3fc !important;
   }
 
-  /* === Universal High-Contrast Ink Override === */
+  /* === Root CSS Variable Override for app.css (eliminates ALL var(--card)/var(--soft) white boxes!) === */
+  html.dark-theme {
+    --bg: #050814;
+    --card: rgba(11, 19, 38, 0.88);
+    --soft: rgba(15, 25, 50, 0.82);
+    --border: rgba(56, 189, 248, 0.24);
+    --border-2: rgba(56, 189, 248, 0.16);
+    --text: #f8fafc;
+    --text-2: #dbe7ff;
+    --text-3: #b8c7de;
+    --accent: #38bdf8;
+    --accent-2: #60a5fa;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --track: rgba(148, 163, 184, 0.22);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --p5-bg: #050814;
+    --p5-card: rgba(11, 19, 38, 0.88);
+    --p5-line: rgba(56, 189, 248, 0.24);
+    --p5-ink: #f8fafc;
+    --p5-muted: #cbd5e1;
+  }
+
+  /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
+  html.dark-theme #momStrategySec,
+  html.dark-theme .mom-kpi,
+  html.dark-theme .mom-box,
+  html.dark-theme .mom-risk-box,
+  html.dark-theme .mom-risk-item,
+  html.dark-theme .mom-meta-strip,
+  html.dark-theme .mom-light,
+  html.dark-theme .chart-wrap,
+  html.dark-theme .gm-cell.hero,
+  html.dark-theme .note,
+  html.dark-theme .tag,
+  html.dark-theme .chip,
+  html.dark-theme .btn-back,
+  html.dark-theme .sentiment-pills button,
+  html.dark-theme .macro-econ,
+  html.dark-theme .mf-row,
+  html.dark-theme .news-ticker,
+  html.dark-theme .ai-obs,
+  html.dark-theme .ai-block,
+  html.dark-theme .ind {
+    background: rgba(10, 18, 38, 0.86) !important;
+    border-color: rgba(56, 189, 248, 0.24) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme .mom-light.ok { background: linear-gradient(135deg, rgba(10,24,42,.9), rgba(16,185,129,.20)) !important; border-left: 4px solid #10b981 !important; }
+  html.dark-theme .mom-light.warn { background: linear-gradient(135deg, rgba(18,22,42,.9), rgba(245,158,11,.20)) !important; border-left: 4px solid #f59e0b !important; }
+  html.dark-theme .mom-light.alert { background: linear-gradient(135deg, rgba(10,22,44,.9), rgba(56,189,248,.22)) !important; border-left: 4px solid #38bdf8 !important; }
+  html.dark-theme .mom-light.danger { background: linear-gradient(135deg, rgba(24,14,34,.9), rgba(244,63,94,.22)) !important; border-left: 4px solid #fb7185 !important; }
+  html.dark-theme .mom-banner {
+    background: rgba(37, 99, 235, 0.20) !important;
+    border-color: rgba(56, 189, 248, 0.40) !important;
+    color: #bae6fd !important;
+  }
+  html.dark-theme #momStrategyStatus {
+    background: rgba(56, 189, 248, 0.18) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    color: #7dd3fc !important;
+  }
+  html.dark-theme .mom-alloc-bar,
+  html.dark-theme .mom-risk-bar,
+  html.dark-theme .mom-wbar-t { background: rgba(148, 163, 184, 0.24) !important; }
+  html.dark-theme .mom-kpi .mk-val,
+  html.dark-theme .mom-box-h strong,
+  html.dark-theme .mom-risk-box strong,
+  html.dark-theme .mom-risk-item strong,
+  html.dark-theme .ml-val,
+  html.dark-theme .mom-meta-strip span b,
+  html.dark-theme .lab-chip strong,
+  html.dark-theme .tag b { color: #ffffff !important; }
+  html.dark-theme .mom-kpi .mk-lbl,
+  html.dark-theme .mom-kpi .mk-sub,
+  html.dark-theme .ml-top,
+  html.dark-theme .ml-sub,
+  html.dark-theme .mom-alloc-legend,
+  html.dark-theme .mom-meta-strip,
+  html.dark-theme .sec-sub,
+  html.dark-theme .muted,
+  html.dark-theme .brand-sub,
+  html.dark-theme .small,
+  html.dark-theme .kpi .k,
+  html.dark-theme .kpi .k-lbl,
+  html.dark-theme .kpi .k-sub { color: #cbd5e1 !important; }
+  html.dark-theme .rt-name {
+    background: rgba(56, 189, 248, 0.18) !important;
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    color: #7dd3fc !important;
+  }
+  html.dark-theme .rt-status.rt-success { background: rgba(16,185,129,.22) !important; color: #34d399 !important; border-color: rgba(52,211,153,.45) !important; }
+  html.dark-theme .rt-status.rt-failed { background: rgba(244,63,94,.24) !important; color: #fb7185 !important; border-color: rgba(251,113,133,.5) !important; }
+  html.dark-theme .rt-status.rt-running, html.dark-theme .rt-status.rt-queued { background: rgba(245,158,11,.22) !important; color: #fbbf24 !important; border-color: rgba(251,191,36,.45) !important; }
+  html.dark-theme .rt-status.rt-skipped, html.dark-theme .rt-status.rt-nodata { background: rgba(148,163,184,.18) !important; color: #cbd5e1 !important; border-color: rgba(148,163,184,.35) !important; }
+
+  /* === Universal High-Contrast Ink Override (Crisp White & Bright Silver, Zero Pale/Dim Text!) === */
   html.dark-theme [style*="color:#0f172a"], html.dark-theme [style*="color: #0f172a"],
-  html.dark-theme [style*="color:#171b24"], html.dark-theme [style*="color:#1e293b"] { color: #f1f5f9 !important; }
+  html.dark-theme [style*="color:#171b24"], html.dark-theme [style*="color:#1e293b"] { color: #ffffff !important; }
   html.dark-theme [style*="color:#334155"], html.dark-theme [style*="color: #334155"],
-  html.dark-theme [style*="color:#475569"] { color: #cbd5e1 !important; }
-  html.dark-theme [style*="color:#64748b"] { color: #94a3b8 !important; }
+  html.dark-theme [style*="color:#475569"] { color: #e2e8f0 !important; }
+  html.dark-theme [style*="color:#64748b"] { color: #cbd5e1 !important; }
   html.dark-theme [style*="color:#166534"], html.dark-theme [style*="color:#15803d"],
   html.dark-theme [style*="color:#14532d"] { color: #34d399 !important; }
   html.dark-theme [style*="color:#b91c1c"], html.dark-theme [style*="color:#991b1b"],
