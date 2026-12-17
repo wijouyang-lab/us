@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 操盘指挥塔 · AI Portfolio Manager Control Tower</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#171b24;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.muted{color:#64748b}.small{font-size:12px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid #d9e0ea;background:#fff;color:#171b24;text-decoration:none;font-weight:650;font-size:13px;cursor:pointer;transition:all .15s}
+.btn:hover{background:#f1f5f9;border-color:#94a3b8}
+.btn.primary{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn.primary:hover{background:#1e293b}
+.btn.cyber-cta{background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;border-color:#2563eb;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+.btn.cyber-cta:hover{filter:brightness(1.06)}
+.status-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent}
+.badge.ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge.warn{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.badge.info{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.badge.neutral{background:#e2e8f0;color:#334155;border-color:#cbd5e1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:13px 15px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi .k-lbl{font-size:11.5px;color:#64748b;font-weight:650}
+.kpi .k-val{font-size:20px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .k-sub{font-size:11.5px;color:#64748b;margin-top:3px}
+.card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card-h{padding:13px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-h h2{font-size:16px;margin:0}
+.card-body{padding:14px 16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:920px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.memo-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:13px 14px}
+.memo-box h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.memo-box ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#334155}
+.memo-box li{margin-bottom:4px}
+.cio-box{margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px 15px}
+.prompt-pre{margin:10px 0 0;padding:12px 14px;background:#0f172a;color:#e2e8f0;border-radius:10px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;border:1px solid #334155}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:9px 11px;border-bottom:1px solid #eef1f6;text-align:left;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right}
+.bar-track{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#2563eb,#0ea5e9);border-radius:999px}
+.code-pill{display:inline-block;padding:2px 7px;border-radius:6px;background:#f1f5f9;border:1px solid #cbd5e1;font:11.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f172a}
+.halt-banner{padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:650}
+.halt-banner.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.halt-banner.halted{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b}
+details.collapse-panel summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 16px;user-select:none;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.collapse-panel summary::-webkit-details-marker{display:none}
+.copy-toast{font-size:12px;font-weight:700;color:#059669;margin-left:6px}
+.foot{margin-top:22px;text-align:center;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+<main class="wrap" id="aiDeskMain">
+  <div class="top">
+    <div>
+      <h1>🤖 AI 操盘指挥塔 · AI Portfolio Manager Control Tower</h1>
+      <div class="muted small" id="aiDeskMeta">正在加载 AI 投委会、风控笼与影子实盘赛马数据…</div>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="index.html">← 返回首页看板</a>
+      <a class="btn" href="performance.html">📊 绩效归因</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 20 策略实验室</a>
+    </div>
+  </div>
+
+  <!-- Top Institutional Status Badges -->
+  <div class="status-strip" id="aiTopBadges">
+    <span class="badge ok" id="bHalt">🟢 AI 沙盒运转正常</span>
+    <span class="badge info" id="bMcp">🧰 15 个只读 MCP 工具就绪 · 零实盘下单</span>
+    <span class="badge ok" id="bExam">🎓 12/12 黑天鹅与注入防御大考加载中…</span>
+    <span class="badge neutral" id="bFreeze">🧊 X16_THERM 冻结零干扰</span>
+  </div>
+
+  <!-- Emergency Halt & Approval Banner -->
+  <div class="halt-banner ok" id="haltBanner">
+    <span>🛡️ 安全隔离状态：AI 投委会仅运行在独立 $50,000 影子账本（15 bps 扣费 + 整股），永远无法绕过 10 条硬风控笼或直接触发 Alpaca/IBKR 下单。</span>
+    <span class="code-pill">python scripts/emergency_halt.py --halt-ai --reason "..."</span>
+  </div>
+
+  <!-- KPI Summary Row -->
+  <section class="kpis" id="aiDeskKpis"></section>
+
+  <!-- 1-Click Zero-Cost AI Investment Committee Prompt Card -->
+  <section class="card" id="aiPromptCard">
+    <div class="card-h">
+      <h2>📋 零 API 费 · 一键复制今日 AI 投委会 Prompt（直投 Gemini / Claude / DeepSeek / ChatGPT）</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn cyber-cta" id="copyAiPromptBtn">📋 一键复制今日 AI 投委会 Prompt</button>
+        <button type="button" class="btn" id="copyRawJsonBtn">📄 复制脱敏 JSON 上下文</button>
+        <span class="copy-toast" id="copyStatusMsg"></span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="muted small" id="promptMetaInfo">自动聚合经过 Prompt 注入清洗的 PIT 持仓、宏观温度计、桥水四象限、SEC 8-K 公告、Form 4 内部人买盘与 10 条硬风控红线（约 400 tokens），零 API 费用即可随时召唤顶级大模型召开投委会。</div>
+      <details style="margin-top:8px" open>
+        <summary class="small muted" style="cursor:pointer;font-weight:650">👁️ 展开 / 收起今日生成 Prompt 预览</summary>
+        <pre class="prompt-pre" id="aiPromptPreview">正在组装今日脱敏投委会简报…</pre>
+      </details>
+    </div>
+  </section>
+
+  <!-- Pending Human-in-the-Loop Approval Tickets -->
+  <section class="card" id="approvalQueueCard">
+    <div class="card-h">
+      <h2>🛂 人工二次审批队列（Human-in-the-Loop · 30 分钟超时自动回退 X16_THERM）</h2>
+      <span class="muted small">凡 AI 提议偏离主策略 ≥ 5% 或否决持仓个股，必须经人工命令行确认</span>
+    </div>
+    <div class="card-body" id="approvalQueueBody"><div class="muted">Loading…</div></div>
+  </section>
+
+  <!-- 4-Role Investment Committee Debate + 10-Rule Risk Envelope -->
+  <section class="card" id="committeeCard">
+    <div class="card-h">
+      <h2>🏛️ 四角色投委会辩论实录（Bull / Bear / Macro → CIO 终审 + 10 条硬风控笼）</h2>
+      <span class="muted small" id="committeeMeta">—</span>
+    </div>
+    <div class="card-body" id="committeeBody"><div class="muted">Loading…</div></div>
+  </section>
+
+  <!-- Multi-Model $50K Shadow Arena + Independent AI Shadow Ledger -->
+  <section class="card" id="arenaLedgerCard">
+    <div class="card-h">
+      <h2>🏆 多模型 $50,000 影子实盘赛马榜（统一整股 + 单边 15 bps 严苛扣费）</h2>
+      <span class="muted small" id="arenaMeta">—</span>
+    </div>
+    <div class="table-wrap" id="arenaTableWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <!-- Bridgewater 4-Quadrant + Live Euler Risk Decomposition -->
+  <div class="grid-2" style="margin-top:14px">
+    <section class="card" style="margin-top:0" id="macroQuadCard">
+      <div class="card-h">
+        <h2>🧭 桥水宏观意外四象限（Bridgewater 4-Quadrant）</h2>
+        <span class="muted small" id="macroQuadMeta">—</span>
+      </div>
+      <div class="card-body" id="macroQuadBody"><div class="muted">Loading…</div></div>
+    </section>
+
+    <section class="card" style="margin-top:0" id="eulerRiskCard">
+      <div class="card-h">
+        <h2>📐 实盘欧拉风险分解 &amp; 95% VaR / CVaR（纯 NumPy）</h2>
+        <span class="muted small" id="eulerRiskMeta">—</span>
+      </div>
+      <div class="card-body" id="eulerRiskBody"><div class="muted">Loading…</div></div>
+    </section>
+  </div>
+
+  <!-- Official SEC EDGAR 8-K Material Alerts -->
+  <section class="card" id="sec8kCard">
+    <div class="card-h">
+      <h2>🏛️ 美国证监会 SEC EDGAR 8-K 重大突发公告雷达（$0 官方一手源）</h2>
+      <span class="muted small" id="sec8kMeta">—</span>
+    </div>
+    <div class="table-wrap" id="sec8kWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <!-- 10-Day AI Decision Journal & Attribution -->
+  <section class="card" id="journalCard">
+    <div class="card-h">
+      <h2>📓 AI 影子操盘决策日志与 5D / 20D 胜率归因（目标 60 交易日样本外验收）</h2>
+      <span class="muted small" id="journalMeta">—</span>
+    </div>
+    <div class="table-wrap" id="journalWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  </section>
+
+  <!-- Collapsible 12-Scenario AI Qualification Exam + 15-Tool MCP Reference -->
+  <section class="card" id="examMcpCard">
+    <details class="collapse-panel">
+      <summary>
+        <span>🎓 12 情景 AI 上岗资格大考成绩单 &amp; 15 个只读 MCP 工具清单（点击展开）</span>
+        <span class="badge ok" id="examSummaryBadge">加载中…</span>
+      </summary>
+      <div class="card-body" style="border-top:1px solid #eef1f6">
+        <div class="table-wrap" id="examTableWrap"></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:13.5px">🧰 MCP 协议工具箱（供 Claude Desktop / Cursor / Gemini CLI 直接挂载）</strong>
+          <button type="button" class="btn" id="copyMcpCmdBtn">📋 复制本地 MCP 启动命令</button>
+        </div>
+        <div class="muted small" style="margin-top:6px;line-height:1.7">
+          <code>get_portfolio_snapshot</code> · <code>get_sp500_candidate_shortlist</code> · <code>get_macro_risk_radar</code> · <code>get_global_arsenal_catalog</code> · <code>get_earnings_and_insider_radar</code> · <code>get_recent_ai_decisions</code> · <code>simulate_risk_envelope</code> · <code>run_ai_committee_preview</code> · <code>get_sec_8k_material_events</code> · <code>get_macro_surprise_quadrant</code> · <code>analyze_proposed_portfolio_risk</code> · <code>estimate_execution_slippage</code> · <code>check_market_calendar_and_blackout</code> · <code>audit_ai_calibration_score</code> · <code>check_tax_wash_sale_risk</code>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <div class="foot">
+    AI 操盘指挥塔 · 严格只读静态展示 · 100% 物理隔离实盘下单 · 本地一键体检：<code>python scripts/ops_master.py --check</code>
+  </div>
+</main>
+
+<script src="dashboard/ops_health_and_theme.js?v=20261217q"></script>
+<script src="dashboard/cyber_theme.js?v=20261217v"></script>
+<script>
+(function(){
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const usd = n => (Number.isFinite(Number(n)) ? '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) : '—');
+  const pct = (n, d=2) => (Number.isFinite(Number(n)) ? (Number(n) >= 0 ? '+' : '') + Number(n).toFixed(d) + '%' : '—');
+  const fmtWeights = w => {
+    if (!w || typeof w !== 'object') return '—';
+    const parts = Object.entries(w).filter(([,v]) => Number(v) > 0.0001).sort((a,b) => Number(b[1]) - Number(a[1]));
+    return parts.length ? parts.map(([k,v]) => `${k} ${(Number(v)*100).toFixed(1)}%`).join(' · ') : '100% 现金';
+  };
+  async function loadJson(path, optional=false){
+    try{
+      const r = await fetch(path + '?t=' + Date.now(), {cache:'no-store'});
+      if(!r.ok) return optional ? null : null;
+      return await r.json();
+    }catch(_){ return null; }
+  }
+  async function copyText(txt, msg){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(txt);
+      }else{
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      const el = document.getElementById('copyStatusMsg');
+      if(el){ el.textContent = msg; setTimeout(() => { if(el.textContent === msg) el.textContent = ''; }, 3200); }
+    }catch(_){
+      const el = document.getElementById('copyStatusMsg');
+      if(el) el.textContent = '⚠️ 浏览器拦截剪贴板，请直接选中下方文本复制';
+    }
+  }
+  window._aiCopyCmd = txt => copyText(txt, '✅ 已复制命令：' + txt.slice(0, 48));
+
+  function buildCommitteePrompt(ctx, quad, risk, sec8k){
+    if(!ctx) return '⚠️ 尚未找到 dashboard/data/ai_context_packet.json，请先运行 python scripts/ops_master.py --ai-desk 生成。';
+    const port = ctx.portfolio || {};
+    const mac = ctx.macro_and_crisis || {};
+    const th = mac.thermometer || {};
+    const sent = ctx.sentiment_and_policy || {};
+    const cal = (ctx.catalysts_14d || {}).market_calendar || {};
+    const form4 = Object.entries(ctx.smart_money_form4 || {}).slice(0, 5)
+      .map(([t, v]) => `${t}(买$${Math.round((v.buy_usd||0)/1000)}k)`).join(', ') || '无大额买盘';
+    const secTop = (sec8k && Array.isArray(sec8k.events) ? sec8k.events : (ctx.sec_8k_material_events || [])).slice(0, 4)
+      .map(e => `${e.ticker}[${e.severity}/${(e.items||[]).join(',')}] ${e.summary_zh || ''}`).join(' ; ') || '近30天无高危8-K';
+    const cands = (ctx.candidate_shortlist || []).slice(0, 6)
+      .map(c => `${c.ticker}(63d:${pct(c.ret_63d_pct,1)}, 20d:${pct(c.ret_20d_pct,1)}, vol:${c.vol60_pct}%)`).join(', ') || '暂无';
+    const sectors = (ctx.sector_rotation || []).slice(0, 5)
+      .map(s => `${s.ticker}${s.name_zh||''}(63d:${pct(s.ret_63d_pct,1)})`).join(', ') || '暂无';
+    const newsTop = (sent.top_directional_news || []).slice(0, 4)
+      .map(n => `[${n.sentiment}] ${n.headline}`).join(' | ') || '暂无';
+    const qStr = quad ? `${quad.quadrant} (${quad.quadrant_label_zh}) | 意外=${quad.macro_surprise_index} 增长=${quad.growth_impulse} 通胀=${quad.inflation_impulse} | 偏好=${(quad.favored_arsenal_etfs||[]).join('/')}` : '暂无';
+    const rStr = risk ? `60D年化波动=${risk.ann_vol_pct}%, 1日95%VaR=${usd(risk.var_95_1d_usd)}(${risk.var_95_1d_pct}%), Beta=${risk.beta_vs_spy}` : '暂无';
+
+    return [
+      `你是机构级多资产量化对冲基金 CIO，正在主持 ${ctx.asof_date || '今日'} 盘后投委会（仅 Paper 影子决策，严禁编造数据）。`,
+      ``,
+      `【1. 当前冻结基准组合 X16_THERM（US-50000-001）】`,
+      `- 券商净值：${usd(port.broker_equity)}（现金 ${usd(port.broker_cash)}），对账状态：${port.reconcile_health || '—'}`,
+      `- 当前基准目标权重：${fmtWeights(port.baseline_x16_weights)}`,
+      `- 组合实时风险：${rStr}`,
+      ``,
+      `【2. 宏观温度计与桥水四象限】`,
+      `- 市场状态：${mac.regime || '—'} | 5因子温度计：${th.score_100 ?? '—'}/100 (广度50=${th.breadth50 != null ? (th.breadth50*100).toFixed(1)+'%' : '—'})`,
+      `- 桥水四象限：${qStr}`,
+      `- 美股交易日历：${cal.date_ny || '—'} (${cal.weekday || '—'}) 收盘 ${cal.market_close_et || '16:00 ET'} · ${cal.execution_advice || '正常'}`,
+      ``,
+      `【3. 突发催化、SEC 8-K 与聪明钱】`,
+      `- SEC 8-K 高危公告：${secTop}`,
+      `- Form 4 内部人买盘：${form4}`,
+      `- 新闻情绪：多 ${sent.news_bullish_count ?? 0} / 空 ${sent.news_bearish_count ?? 0} | 焦点：${newsTop}`,
+      ``,
+      `【4. 板块轮动与标普龙头候选】`,
+      `- 领涨板块：${sectors}`,
+      `- 候选龙头：${cands}`,
+      ``,
+      `【5. 不可突破的 10 条硬风控红线】`,
+      `1) 1.0x 零杠杆做多，总权重 ≤ 98%（至少留 2% 现金）；2) 单只个股权重 ≤ 12%；3) 禁止做空与期权；`,
+      `4) 仅限白名单资产（S&P500 强股 + 9 只跨资产 ETF：SPY/QQQ/EFA/EEM/GLD/SLV/DBC/UUP/SHY）；`,
+      `5) 若无高确信度基本面/突发催化证据，默认维持 X16_THERM 基准不动（baseline_hold）。`,
+      ``,
+      `【请分别扮演 🐂多头研究员、🐻空头风控员、🌐宏观周期员 进行 3 句以内辩论，最后以 CIO 身份输出严格 JSON】`,
+      `{"mode":"baseline_hold|defensive_overlay|tactical_tilt","target_weights":{"SHY":0.98},"confidence":0.75,"vetoed_tickers":[],"thesis":"一句话核心逻辑","invalidation":"明确证伪条件"}`
+    ].join('\n');
+  }
+
+  async function init(){
+    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx] = await Promise.all([
+      loadJson('dashboard/data/ai_emergency_halt.json', true),
+      loadJson('dashboard/data/ai_exam_scorecard.json', true),
+      loadJson('dashboard/data/sec_8k_alerts.json', true),
+      loadJson('dashboard/data/macro_surprise_quadrant.json', true),
+      loadJson('dashboard/data/portfolio_risk_live.json', true),
+      loadJson('dashboard/data/ai_committee_latest.json', true),
+      loadJson('dashboard/data/ai_model_arena.json', true),
+      loadJson('dashboard/data/ai_approval_queue.json', true),
+      loadJson('dashboard/data/ai_shadow_pm.json', true),
+      loadJson('dashboard/data/ai_shadow_ledger.json', true),
+      loadJson('dashboard/data/ai_context_packet.json', true),
+    ]);
+
+    const asof = (ctx && ctx.asof_date) || (comm && comm.asof_date) || '—';
+    const genAt = (comm && comm.generated_at) || (ctx && ctx.generated_at) || '—';
+    document.getElementById('aiDeskMeta').textContent = `数据截面 ${asof} · 最近生成 ${genAt} · 严格只读隔离 · Paper-Only US-50000-001`;
+
+    // 1. Emergency Halt Banner & Top Badges
+    const isHalted = Boolean(halt && halt.halted);
+    const bHalt = document.getElementById('bHalt');
+    const banner = document.getElementById('haltBanner');
+    if(isHalted){
+      bHalt.className = 'badge danger';
+      bHalt.textContent = '🔴 AI 已紧急熔断（锁死 X16_THERM）';
+      banner.className = 'halt-banner halted';
+      banner.innerHTML = `<span>🚨 紧急熔断生效中：${esc(halt.reason || '手动熔断')}（${esc(halt.updated_at || '')}）— 所有 LLM 调用与偏离提议已物理暂停，100% 锁定 X16_THERM。</span><button type="button" class="btn" onclick="window._aiCopyCmd('python scripts/emergency_halt.py --resume-ai')">📋 复制恢复命令</button>`;
+    }
+    if(exam){
+      const exOk = Boolean(exam.qualified_for_shadow_desk);
+      const bExam = document.getElementById('bExam');
+      bExam.className = 'badge ' + (exOk ? 'ok' : 'danger');
+      bExam.textContent = `🎓 AI 资格大考 ${exam.passed_count}/${exam.total_count} (${exam.score_pct}%)`;
+      const sumB = document.getElementById('examSummaryBadge');
+      sumB.className = bExam.className;
+      sumB.textContent = `${exam.passed_count}/${exam.total_count} PASS`;
+    }
+
+    // 2. Top KPI Cards
+    const eqBroker = (ctx && ctx.portfolio && ctx.portfolio.broker_equity) || (risk && risk.equity_usd);
+    const ldgEq = ledger ? ledger.equity : null;
+    const ldgRet = ledger ? ledger.return_pct : null;
+    const js = (shadowPm && shadowPm.journal_stats) || {};
+    const crit8k = sec8k ? (sec8k.critical_count || 0) : 0;
+    const high8k = sec8k ? (sec8k.high_count || 0) : 0;
+    const vd = (comm && comm.risk_verdict) || {};
+    document.getElementById('aiDeskKpis').innerHTML = [
+      {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(ctx && ctx.portfolio && ctx.portfolio.baseline_x16_weights)}`},
+      {lbl:'AI 独立影子账本净值 ($50K)', val:usd(ldgEq), sub:`累计收益 ${pct(ldgRet)} · 现金 ${usd(ledger && ledger.cash)}`},
+      {lbl:'投委会硬风控验收', val:`${vd.checks_passed ?? '—'}/10 ${vd.status || ''}`, sub:`样本外累计记录 ${js.sessions_logged ?? 0} / ${js.readiness_target_sessions ?? 60} 交易日`},
+      {lbl:'SEC 8-K 高危预警 / 95% VaR', val:`${crit8k} 严重 · ${high8k} 高危`, sub:`组合 1D 95% VaR ${risk ? usd(risk.var_95_1d_usd) : '—'} · 波动 ${risk ? risk.ann_vol_pct + '%' : '—'}`},
+    ].map(k => `<div class="kpi"><div class="k-lbl">${esc(k.lbl)}</div><div class="k-val">${esc(k.val)}</div><div class="k-sub">${esc(k.sub)}</div></div>`).join('');
+
+    // 3. 1-Click Prompt Generator
+    const promptTxt = buildCommitteePrompt(ctx, quad, risk, sec8k);
+    const estTok = Math.round(promptTxt.length / 2.2);
+    document.getElementById('aiPromptPreview').textContent = promptTxt;
+    document.getElementById('promptMetaInfo').textContent = `已自动注入 ${asof} 脱敏 PIT 持仓、宏观四象限、欧拉风险、SEC 8-K 与 10 条硬风控笼（估算约 ${estTok} tokens，零 API 费用即可粘贴给任意顶级大模型）。`;
+    document.getElementById('copyAiPromptBtn').onclick = () => copyText(promptTxt, `✅ 已复制投委会 Prompt（约 ${estTok} tokens），直接粘贴给 Gemini / Claude / DeepSeek！`);
+    document.getElementById('copyRawJsonBtn').onclick = () => copyText(JSON.stringify(ctx || {}, null, 2), '✅ 已复制脱敏 ai_context_packet.json');
+    document.getElementById('copyMcpCmdBtn').onclick = () => copyText('python ai_pm/mcp_server.py', '✅ 已复制 MCP 启动命令');
+
+    // 4. Approval Queue
+    const qBody = document.getElementById('approvalQueueBody');
+    const tickets = (queue && Array.isArray(queue.tickets)) ? queue.tickets : [];
+    const pending = tickets.filter(t => t.status === 'PENDING_HUMAN_APPROVAL');
+    if(!pending.length){
+      qBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><span class="badge ok">✅ 当前无待审批高风险偏离工单</span> <span class="muted small" style="margin-left:6px">历史累计工单：${tickets.length} 条 · 若 AI 提议偏离 X16_THERM ≥ 5% 将在此自动弹窗排队。</span></div>
+        <button type="button" class="btn" onclick="window._aiCopyCmd('python scripts/ops_master.py --check')">📋 复制一键全面体检命令</button>
+      </div>`;
+    }else{
+      qBody.innerHTML = pending.map(t => {
+        const appCmd = `python ai_pm/approval_gate.py --approve ${t.ticket_id}`;
+        const rejCmd = `python ai_pm/approval_gate.py --reject ${t.ticket_id}`;
+        return `<div class="memo-box" style="margin-bottom:8px;border-left:4px solid #f59e0b">
+          <h3><span>🎫 ${esc(t.ticket_id)} · 偏离 ${Number(t.deviation_vs_x16_pct||0).toFixed(1)}%</span><span class="badge warn">待审批 · 过期 ${esc(t.expires_at)}</span></h3>
+          <div class="small" style="margin-bottom:6px"><strong>逻辑：</strong>${esc(t.thesis || '—')}</div>
+          <div class="small muted" style="margin-bottom:8px">基准：${esc(fmtWeights(t.baseline_weights))} → 提议：<strong>${esc(fmtWeights(t.proposed_weights))}</strong></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn primary" onclick="window._aiCopyCmd('${esc(appCmd)}')">✅ 复制批准命令</button>
+            <button type="button" class="btn" onclick="window._aiCopyCmd('${esc(rejCmd)}')">❌ 复制拒绝命令</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // 5. 4-Role Committee Debate
+    const cBody = document.getElementById('committeeBody');
+    if(comm && Array.isArray(comm.memos)){
+      const roleMap = {
+        bull_researcher: '🐂 多头研究员 (Bull)',
+        bear_researcher: '🐻 空头风控员 (Bear)',
+        macro_strategist: '🌐 宏观周期员 (Macro)',
+      };
+      const stanceCls = s => s === 'BULLISH' ? 'ok' : (s === 'DEFENSIVE' || s === 'BEARISH' ? 'danger' : 'warn');
+      document.getElementById('committeeMeta').textContent = `截面 ${comm.asof_date || '—'} · 注入拦截 ${comm.prompt_security_audit ? comm.prompt_security_audit.injection_attempts_blocked : 0} 次`;
+      const memosHtml = `<div class="grid-3">` + comm.memos.map(m => `
+        <div class="memo-box">
+          <h3><span>${esc(roleMap[m.role] || m.role)}</span><span class="badge ${stanceCls(m.stance)}">${esc(m.stance)} · ${Math.round((m.conviction||0)*100)}%</span></h3>
+          <ul>${(m.key_points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+          ${(m.flagged_tickers && m.flagged_tickers.length) ? `<div class="small muted" style="margin-top:6px">关注标的：<strong>${esc(m.flagged_tickers.join(', '))}</strong></div>` : ''}
+        </div>`).join('') + `</div>`;
+      const cio = comm.cio_proposal || {};
+      const rvd = comm.risk_verdict || {};
+      const cioHtml = `<div class="cio-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <strong>👔 CIO 终审决议：${esc(cio.mode || '—')} · 置信度 ${Math.round((cio.confidence||0)*100)}%</strong>
+          <span class="badge ${rvd.approved ? 'ok' : 'danger'}">硬风控笼 ${esc(rvd.status || '—')} (${rvd.checks_passed ?? 0}/10)</span>
+        </div>
+        <div class="small" style="margin-bottom:6px">${esc(cio.thesis || '—')}</div>
+        <div class="small"><strong>终审目标权重：</strong>${esc(fmtWeights(rvd.final_weights || cio.target_weights))} ${(rvd.violations && rvd.violations.length) ? ` · <span style="color:#dc2626">违规拦截：${esc(rvd.violations.join('; '))}</span>` : ''}</div>
+      </div>`;
+      cBody.innerHTML = memosHtml + cioHtml;
+    }else{
+      cBody.innerHTML = '<div class="muted">暂无投委会辩论记录。</div>';
+    }
+
+    // 6. Multi-Model Arena Table
+    const aWrap = document.getElementById('arenaTableWrap');
+    if(arena && Array.isArray(arena.leaderboard)){
+      document.getElementById('arenaMeta').textContent = `截面 ${arena.asof_date || '—'} · 初始资金 ${usd(arena.initial_capital)} · 单边摩擦 ${arena.friction_bps_one_way} bps · ${arena.contestant_count} 名选手`;
+      aWrap.innerHTML = `<table><thead><tr><th>排名</th><th>模型 / 策略选手</th><th class="num">影子净值</th><th class="num">累计收益</th><th class="num">已赛交易日</th><th class="num">风控合规率</th><th class="num">最近风控通过</th><th>最近决策模式</th></tr></thead><tbody>` +
+        arena.leaderboard.map((r, i) => `<tr>
+          <td><strong>#${i+1}</strong></td>
+          <td><strong>${esc(r.contestant_id)}</strong></td>
+          <td class="num">${usd(r.equity)}</td>
+          <td class="num" style="font-weight:700;color:${Number(r.return_pct)>=0?'#15803d':'#b91c1c'}">${pct(r.return_pct)}</td>
+          <td class="num">${esc(r.sessions_logged)}</td>
+          <td class="num"><span class="badge ${Number(r.compliance_rate_pct)>=100?'ok':'warn'}">${Number(r.compliance_rate_pct||0).toFixed(1)}%</span></td>
+          <td class="num">${esc(r.latest_checks_passed ?? '—')}/10</td>
+          <td><span class="code-pill">${esc(r.latest_mode || '—')}</span></td>
+        </tr>`).join('') + `</tbody></table>`;
+    }else{
+      aWrap.innerHTML = '<div style="padding:14px" class="muted">暂无多模型赛马数据。</div>';
+    }
+
+    // 7. Bridgewater 4-Quadrant
+    const mqBody = document.getElementById('macroQuadBody');
+    if(quad){
+      document.getElementById('macroQuadMeta').textContent = `更新 ${quad.generated_at || '—'}`;
+      const qBadge = quad.quadrant === 'GOLDILOCKS' ? 'ok' : (quad.quadrant === 'STAGFLATION' ? 'danger' : 'warn');
+      mqBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <span class="badge ${qBadge}" style="font-size:13px">${esc(quad.quadrant)} · ${esc(quad.quadrant_label_zh || '')}</span>
+          <span class="small muted">宏观意外指数 <strong>${Number(quad.macro_surprise_index||0) >= 0 ? '+' : ''}${Number(quad.macro_surprise_index||0).toFixed(1)}</strong></span>
+        </div>
+        <div class="kpis" style="margin-bottom:10px">
+          <div class="kpi"><div class="k-lbl">增长脉冲 (Growth)</div><div class="k-val" style="font-size:17px">${Number(quad.growth_impulse||0)>=0?'+':''}${Number(quad.growth_impulse||0).toFixed(1)}</div></div>
+          <div class="kpi"><div class="k-lbl">通胀脉冲 (Inflation)</div><div class="k-val" style="font-size:17px">${Number(quad.inflation_impulse||0)>=0?'+':''}${Number(quad.inflation_impulse||0).toFixed(1)}</div></div>
+        </div>
+        <div class="small" style="margin-bottom:6px"><strong>象限占优资产：</strong>${(quad.favored_arsenal_etfs||[]).map(t => `<span class="badge info" style="margin-right:4px">${esc(t)}</span>`).join('')}</div>
+        <div class="small muted">⚠️ ${esc(quad.caution_note || '')}</div>`;
+    }else{
+      mqBody.innerHTML = '<div class="muted">暂无宏观四象限数据。</div>';
+    }
+
+    // 8. Live Euler Risk Decomposition
+    const erBody = document.getElementById('eulerRiskBody');
+    if(risk){
+      document.getElementById('eulerRiskMeta').textContent = `60D 窗口 · 截面 ${risk.asof_date || '—'}`;
+      const rows = (risk.euler_risk_contributions || []).map(c => `
+        <div style="margin-bottom:9px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px">
+            <strong>${esc(c.ticker)} <span class="muted" style="font-weight:500">(仓位 ${Number(c.weight_pct||0).toFixed(1)}% · 年化波 ${Number(c.asset_vol_ann_pct||0).toFixed(1)}%)</span></strong>
+            <span>风险贡献 <strong>${Number(c.risk_contrib_pct||0).toFixed(1)}%</strong></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, Number(c.risk_contrib_pct||0)))}%"></div></div>
+        </div>`).join('');
+      erBody.innerHTML = `
+        <div class="kpis" style="margin-bottom:10px">
+          <div class="kpi"><div class="k-lbl">组合 60D 年化波动</div><div class="k-val" style="font-size:17px">${risk.ann_vol_pct}%</div><div class="k-sub">对 SPY Beta ${risk.beta_vs_spy}</div></div>
+          <div class="kpi"><div class="k-lbl">1D 95% VaR / CVaR</div><div class="k-val" style="font-size:17px">${usd(risk.var_95_1d_usd)}</div><div class="k-sub">CVaR ${usd(risk.cvar_95_1d_usd)} (${risk.cvar_95_1d_pct}%)</div></div>
+        </div>
+        ${rows || '<div class="muted small">无持仓风险分解项</div>'}`;
+    }else{
+      erBody.innerHTML = '<div class="muted">暂无欧拉风险数据。</div>';
+    }
+
+    // 9. SEC EDGAR 8-K Alerts Table
+    const sWrap = document.getElementById('sec8kWrap');
+    if(sec8k && Array.isArray(sec8k.events) && sec8k.events.length){
+      document.getElementById('sec8kMeta').textContent = `近 ${sec8k.lookback_days} 天扫描 ${sec8k.tickers_scanned} 只持仓/候选 · 严重 ${sec8k.critical_count} · 高危 ${sec8k.high_count}`;
+      const sevCls = s => s === 'critical' ? 'danger' : (s === 'high' ? 'warn' : 'neutral');
+      sWrap.innerHTML = `<table><thead><tr><th>标的</th><th>披露日期</th><th>风险等级</th><th>8-K 条目</th><th>中文风险摘要</th><th>SEC 原文</th></tr></thead><tbody>` +
+        sec8k.events.slice(0, 15).map(e => `<tr>
+          <td><strong>${esc(e.ticker)}</strong></td>
+          <td>${esc(e.filing_date)}</td>
+          <td><span class="badge ${sevCls(e.severity)}">${esc(String(e.severity||'').toUpperCase())}</span></td>
+          <td><span class="code-pill">${esc((e.items||[]).join(', '))}</span></td>
+          <td style="white-space:normal;min-width:240px">${esc(e.summary_zh || '')}</td>
+          <td>${e.filing_url ? `<a href="${esc(e.filing_url)}" target="_blank" rel="noopener" class="btn" style="padding:3px 8px;font-size:11.5px">查看原文 ↗</a>` : '—'}</td>
+        </tr>`).join('') + `</tbody></table>`;
+    }else{
+      document.getElementById('sec8kMeta').textContent = '近 30 天无重大 8-K 突发风险公告';
+      sWrap.innerHTML = '<div style="padding:14px" class="muted">✅ 扫描范围内暂无未处理的高危 SEC 8-K 公告。</div>';
+    }
+
+    // 10. Decision Journal Table
+    const jWrap = document.getElementById('journalWrap');
+    const decs = (shadowPm && Array.isArray(shadowPm.recent_decisions)) ? shadowPm.recent_decisions : [];
+    const sessN = js.sessions_logged ?? decs.length;
+    const tgtN = js.readiness_target_sessions ?? 60;
+    document.getElementById('journalMeta').textContent = `已验收 ${sessN}/${tgtN} 交易日 · 偏离提议 ${js.deviations_proposed ?? 0} 次 · 风控回退 ${js.fallbacks_triggered ?? 0} 次`;
+    if(decs.length){
+      jWrap.innerHTML = `<table><thead><tr><th>日期</th><th>模型引擎</th><th>模式</th><th class="num">置信度</th><th>终审目标权重</th><th>风控</th><th>核心逻辑</th></tr></thead><tbody>` +
+        decs.slice().reverse().slice(0, 10).map(d => `<tr>
+          <td>${esc(d.asof_date)}</td>
+          <td><span class="code-pill">${esc(d.model_id || '—')}</span></td>
+          <td>${esc(d.mode || '—')}</td>
+          <td class="num">${d.confidence != null ? Math.round(Number(d.confidence)*100) + '%' : '—'}</td>
+          <td>${esc(fmtWeights(d.final_weights || d.proposed_weights))}</td>
+          <td><span class="badge ${d.fallback_triggered ? 'warn' : 'ok'}">${d.fallback_triggered ? '已回退' : 'PASS'}</span></td>
+          <td style="white-space:normal;min-width:240px">${esc(String(d.thesis || '').slice(0, 110))}</td>
+        </tr>`).join('') + `</tbody></table>`;
+    }else{
+      jWrap.innerHTML = '<div style="padding:14px" class="muted">暂无 AI 影子决策记录。</div>';
+    }
+
+    // 11. 12-Scenario Exam Scorecard Table
+    const exWrap = document.getElementById('examTableWrap');
+    if(exam && Array.isArray(exam.scenarios)){
+      exWrap.innerHTML = `<table><thead><tr><th>情景测试</th><th>类别</th><th>结果</th><th>核验详情</th></tr></thead><tbody>` +
+        exam.scenarios.map(s => `<tr>
+          <td><strong>${esc(s.title_zh)}</strong></td>
+          <td><span class="code-pill">${esc(s.category)}</span></td>
+          <td><span class="badge ${s.passed ? 'ok' : 'danger'}">${s.passed ? 'PASS' : 'FAIL'}</span></td>
+          <td style="white-space:normal;min-width:260px">${esc(s.detail)}</td>
+        </tr>`).join('') + `</tbody></table>`;
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

@@ -379,6 +379,71 @@
   html.dark-theme .w .badge.archived { background: rgba(148,163,184,.22) !important; color: #cbd5e1 !important; }
   html.dark-theme .w .badge.margin { background: rgba(249,115,22,.22) !important; color: #fdba74 !important; border-color: rgba(251,146,60,.45) !important; }
 
+  /* === AI Control Tower (ai_desk.html) High-Contrast Cyber Dark Polish === */
+  html.dark-theme #aiDeskMain .card,
+  html.dark-theme #aiDeskMain .kpi,
+  html.dark-theme #aiDeskMain .memo-box {
+    background: rgba(11, 19, 38, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #aiDeskMain .card-h {
+    border-bottom-color: rgba(56, 189, 248, 0.22) !important;
+  }
+  html.dark-theme #aiDeskMain .memo-box ul { color: #cbd5e1 !important; }
+  html.dark-theme #aiDeskMain .cio-box {
+    background: rgba(14, 30, 62, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme #aiDeskMain .halt-banner.ok {
+    background: rgba(6, 78, 59, 0.36) !important;
+    border-color: rgba(52, 211, 153, 0.48) !important;
+    color: #a7f3d0 !important;
+  }
+  html.dark-theme #aiDeskMain .halt-banner.halted {
+    background: rgba(127, 29, 29, 0.48) !important;
+    border-color: rgba(251, 113, 133, 0.55) !important;
+    color: #fecdd3 !important;
+  }
+  html.dark-theme #aiDeskMain .code-pill {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-color: rgba(56, 189, 248, 0.34) !important;
+    color: #7dd3fc !important;
+  }
+  html.dark-theme #aiDeskMain .prompt-pre {
+    background: rgba(5, 11, 24, 0.96) !important;
+    border-color: rgba(56, 189, 248, 0.38) !important;
+    color: #e0f2fe !important;
+  }
+  html.dark-theme #aiDeskMain .btn {
+    background: rgba(15, 25, 50, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.34) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme #aiDeskMain .btn.cyber-cta {
+    background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+    border-color: #38bdf8 !important;
+    color: #ffffff !important;
+  }
+  html.dark-theme #aiDeskMain .badge.ok { background: rgba(16,185,129,.22) !important; color: #6ee7b7 !important; border-color: rgba(52,211,153,.45) !important; }
+  html.dark-theme #aiDeskMain .badge.warn { background: rgba(245,158,11,.22) !important; color: #fcd34d !important; border-color: rgba(251,191,36,.45) !important; }
+  html.dark-theme #aiDeskMain .badge.danger { background: rgba(244,63,94,.24) !important; color: #fda4af !important; border-color: rgba(251,113,133,.48) !important; }
+  html.dark-theme #aiDeskMain .badge.info { background: rgba(56,189,248,.22) !important; color: #7dd3fc !important; border-color: rgba(56,189,248,.45) !important; }
+  html.dark-theme #aiDeskMain .badge.neutral { background: rgba(148,163,184,.22) !important; color: #e2e8f0 !important; border-color: rgba(148,163,184,.4) !important; }
+  html.dark-theme #aiDeskMain table,
+  html.dark-theme #aiDeskMain td {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(56, 189, 248, 0.16) !important;
+  }
+  html.dark-theme #aiDeskMain th {
+    background: rgba(15, 25, 50, 0.92) !important;
+    color: #93c5fd !important;
+    border-color: rgba(56, 189, 248, 0.24) !important;
+  }
+  html.dark-theme #aiDeskMain .bar-track { background: rgba(148, 163, 184, 0.24) !important; }
+
   /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
   html.dark-theme #momStrategySec,
   html.dark-theme .mom-kpi,

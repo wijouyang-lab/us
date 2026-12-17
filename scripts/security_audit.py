@@ -25,7 +25,7 @@ SECRET_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
 )
 
 SCAN_DIRS = ("ai_pm", "brokers", "notifications", "data_providers", "scripts", "dashboard", ".github/workflows")
-TOP_FILES = ("broker_executor.py", "mom_stop12_5.py", "x15_engine.py", "index.html", "performance.html", "strategy_lab.html", "app.js")
+TOP_FILES = ("broker_executor.py", "mom_stop12_5.py", "x15_engine.py", "index.html", "performance.html", "strategy_lab.html", "ai_desk.html", "app.js")
 SCAN_EXTS = {".py", ".js", ".html", ".yml", ".yaml"}
 
 

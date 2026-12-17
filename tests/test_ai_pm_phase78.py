@@ -464,3 +464,39 @@ def test_phase14_calibration_auditor_wash_sale_and_security_audit(tmp_path):
     sec = run_security_audit()
     assert sec["passed"] is True, sec["findings"]
     assert sec["files_scanned"] >= 20
+
+
+def test_phase15_ai_desk_page_and_ops_master_cli():
+    from scripts.ops_master import get_status_snapshot, print_status_dashboard, run_full_check
+
+    # 1. Dedicated 4th page ai_desk.html exists with 1-click prompt generator, all AI feeds & Cyber Dark theme
+    desk_html = (ROOT / "ai_desk.html").read_text(encoding="utf-8")
+    for token in (
+        'id="aiDeskMain"',
+        'id="copyAiPromptBtn"',
+        'id="aiPromptPreview"',
+        "dashboard/data/ai_context_packet.json",
+        "dashboard/data/ai_committee_latest.json",
+        "dashboard/data/ai_model_arena.json",
+        "dashboard/data/ai_approval_queue.json",
+        "dashboard/data/sec_8k_alerts.json",
+        "dashboard/data/macro_surprise_quadrant.json",
+        "dashboard/data/portfolio_risk_live.json",
+        "dashboard/cyber_theme.js",
+    ):
+        assert token in desk_html, f"Missing expected token {token} in ai_desk.html"
+
+    # 2. All 3 sibling pages link cleanly to ai_desk.html
+    for sibling in ("index.html", "performance.html", "strategy_lab.html"):
+        assert 'href="ai_desk.html"' in (ROOT / sibling).read_text(encoding="utf-8"), f"{sibling} missing link to ai_desk.html"
+
+    # 3. Unified Ops Master CLI status + full check (Security + 16/16 Health Doctor + Preflight) all pass
+    snap = get_status_snapshot()
+    assert snap["active_strategy"] == "X16_THERM"
+    assert snap["exam_passed"] == 12 and snap["exam_total"] == 12
+    assert print_status_dashboard() == 0
+
+    chk = run_full_check()
+    assert chk["passed"] is True, chk
+    assert chk["ci_health_doctor"]["passed_count"] == 16
+    assert chk["preflight_live_check"]["fail_count"] == 0

@@ -47,18 +47,18 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
     _add("workflow_locks", "2. us-stock-ledger concurrency lock & no evolve.yml", locks_ok and no_evolve,
          "scan/review/dashboard-data locked; evolve.yml absent")
 
-    # 3. Every local <script src> and <link href> in all 3 HTML pages exists on disk
+    # 3. Every local <script src> and <link href> in all 4 HTML pages exists on disk
     missing_assets = []
-    for page in ("index.html", "performance.html", "strategy_lab.html"):
+    for page in ("index.html", "performance.html", "strategy_lab.html", "ai_desk.html"):
         html = (repo / page).read_text(encoding="utf-8")
         for ref in re.findall(r'(?:src|href)=["\']([^"\']+)["\']', html):
-            if ref.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
+            if ref.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:", "${")):
                 continue
             clean = ref.split("?")[0].lstrip("./")
             if clean and not (repo / clean).exists():
                 missing_assets.append(f"{page}->{clean}")
     _add("html_assets", "3. All local HTML script/link assets exist on disk", len(missing_assets) == 0,
-         "3/3 pages verified (0 broken local references)" if not missing_assets else ", ".join(missing_assets[:6]))
+         "4/4 pages verified (0 broken local references)" if not missing_assets else ", ".join(missing_assets[:6]))
 
     # 4. Critical dashboard JSON data contracts exist and parse as valid JSON
     req_jsons = [
@@ -172,11 +172,17 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
     _add("liquidity_calendar", "13. Almgren-Chriss slippage & NYSE holiday/half-day guard", ok_lc,
          f"slip={liq.get('weighted_est_slippage_bps')}bps, cap=${liq.get('est_max_safe_aum_m_usd')}M, 12-24 half-day & 12-25 holiday verified")
 
-    # 14. All 3 HTML pages wired with Cyber Dark high-contrast support
+    # 14. All 4 HTML pages wired with Cyber Dark high-contrast support
     cy_js = (repo / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
-    ok_cy = all("cyber_theme.js" in (repo / pg).read_text(encoding="utf-8") for pg in ("index.html", "performance.html", "strategy_lab.html")) and ("#macroEulerArenaCard" in cy_js) and (".w .hero" in cy_js or "html.dark-theme .hero" in cy_js)
-    _add("cyber_3pages", "14. All 3 HTML pages wired with Cyber Dark high-contrast CSS", ok_cy,
-         "index.html + performance.html + strategy_lab.html verified")
+    all_4_pages = ("index.html", "performance.html", "strategy_lab.html", "ai_desk.html")
+    ok_cy = (
+        all("cyber_theme.js" in (repo / pg).read_text(encoding="utf-8") for pg in all_4_pages)
+        and ("#macroEulerArenaCard" in cy_js)
+        and (".w .hero" in cy_js or "html.dark-theme .hero" in cy_js)
+        and ("#aiDeskMain" in cy_js)
+    )
+    _add("cyber_4pages", "14. All 4 HTML pages wired with Cyber Dark high-contrast CSS", ok_cy,
+         "index.html + performance.html + strategy_lab.html + ai_desk.html verified")
 
     # 15. Static Secret-Leak, Live-URL & Force-Push Security Audit
     from scripts.security_audit import run_security_audit
