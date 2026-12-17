@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T07:36:03Z",
+  "generated_at": "2026-12-17T07:51:07Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,32 +16,17 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
     "金融监管": 10,
     "货币政策": 16,
     "央行讲话": 12,
-    "关税贸易": 8
+    "关税贸易": 9,
+    "白宫财政": 7
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "HHS.gov",
-      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
-      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
-      "published_at": "2026-12-16T17:00:00Z",
-      "date": "2026-12-16",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
-    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -88,21 +73,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump Hosts a Press Conference - The White House (.gov)",
-      "summary": "President Trump Hosts a Press Conference The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNU1IyNXZ1R1BHeVFLQVpvYlFOQ19kdk4ydlA0RmhaYjRxYld1eFludmx0bS14WjVKMzV6c0w4VFpwQy1XOE1BTUh6bGZRVnFuNEI1TFFJeDRleGxSbUNrRHRJQUZGSlJLaGgzS3RLMW94M1IwNFZfNWpJTHJ2dFRSdw?oc=5",
-      "published_at": "2026-12-15T23:06:16Z",
-      "date": "2026-12-15",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统主持新闻发布会 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -332,6 +302,21 @@
       "title_zh": "押注特朗普关税大转变将大幅削减美国买家的铝成本 - 路透中文网"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief - The White House (.gov)",
+      "summary": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPajhSYmxwWk5GeVY3d3Z3LWZyWjR3QTJEcW5vT25KQWFVbml0Sld3UG1TMlVPY1pXMUkxWWRyaHpERTdMaVlhTlV3WVlIV0VYdFNTRVFZSE5lZGZ1N1VqejlnZ2poOVluczJ3TlNmcEJSbFZlTWcxY1NBcE5MTDBjQzhmWUFCdDBqV2pDVVNtaW9zSVBRSzQ5bDlfUThKX2tFbElxM2gzMUdjYVl4azVwMWE2S05JR19FdmhSeVphYw?oc=5",
+      "published_at": "2026-12-10T20:41:17Z",
+      "date": "2026-12-10",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统的能源主导议程带来真正的缓解，天然气价格暴跌 - 白宫 (.gov)"
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -391,6 +376,21 @@
       ],
       "impact": "high",
       "title_zh": "美联储 - 2026 年 12 月 8 日至 9 日 FOMC 会议 - 美联储 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "US details proposed tariff relief for new Audi plant, Republican senator says - Reuters",
+      "summary": "US details proposed tariff relief for new Audi plant, Republican senator says Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZmZ0NFNlZUxNMzNMTjJpbmJkTWdfTnJEel85a1l6OUxqYmdTUXBEdU95MnFFYnJsLXM1akxOMGJPblFPMk9HeHJIZlBtbWJrcXAzSGRxYms5aDFMSUlvWWdZY01pMjF5OVctZS04dzg4VmYwSzZBM0ExSWtPTnBGTm1JMmc5cllubHlCTTVOZExqYzZJcDROaE85ZlJ4WWZ2MjNXR1VSQlJ4dkJIUlB4N0kxTTZrSF8xWlp6VDlkV2RsTDFjdTF4b0pzT1V3ZUNUY0FwVw?oc=5",
+      "published_at": "2026-12-09T21:22:01Z",
+      "date": "2026-12-09",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "共和党参议员表示，美国详细介绍了奥迪新工厂关税减免的提议 - 路透中文网"
     },
     {
       "category": "fed_monetary",
