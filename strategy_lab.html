@@ -73,7 +73,7 @@
   </div>
 </section>
 <section class="card" id="shadowRaceCard">
-  <div class="card-h"><h2>Live 18-Strategy Shadow Race (2026 YTD · 14 Cash 1.0x + X16_THERM / IBIT5 / SHIELD Challengers + 1 Margin 1.4x Research)</h2><span class="muted small" id="raceMeta">Loading shadow race…</span></div>
+  <div class="card-h"><h2>Live 20-Strategy Shadow Race (2026 YTD · 19 Cash 1.0x incl. X16_THERM / AR / DEF_CTA20 / IBIT5 / SHIELD + 1 Margin 1.4x Research)</h2><span class="muted small" id="raceMeta">Loading shadow race…</span></div>
   <div class="table-wrap">
     <table>
       <thead>
@@ -140,8 +140,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
 }).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
 
 function initCurveChart(race){
-  const palette={X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_THERM:'#0284c7',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X14_APEX:'#7c3aed',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreDefaults=new Set(['X15_APEX','X16_THERM','X16_THERM_IBIT5','X16_SHIELD','X15_GROWTH','X15_LEV14','X14_APEX','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',X16_THERM_AR:'#7c3aed',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreDefaults=new Set(['X16_THERM','X16_THERM_AR','X16_DEF_CTA20','X16_THERM_IBIT5','X16_SHIELD','X15_APEX','X15_GROWTH','X15_LEV14','X7_TRIN_ME','SPY']);
   const series=[];
   (race.strategies||[]).forEach(s=>{
     if(s.nav_points&&s.nav_points.length>1){

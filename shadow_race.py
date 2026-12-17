@@ -31,6 +31,7 @@ RACE_STRATEGIES = [
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
     ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)"),
+    ("X16_THERM_AR", "X16_THERM_AR", "Shadow Math Challenger (P4 Kritzman跨资产吸收率>1.5σ共振减仓 · 四象限全胜)"),
     ("X16_DEF_CTA20", "X16_DEF_CTA20", "Shadow Defensive Frontier (P3 80% X16_THERM + 20% 纯宏观CTA · 留出集Calmar 1.99)"),
     ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
     ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
@@ -83,6 +84,46 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag = dict(diag)
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
+        return tgt, diag
+    if mode == "X16_THERM_AR":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        ar_cols = [c for c in ("SPY", "QQQ", "IWM", "EFA", "EEM", "VNQ", "GLD", "SLV", "DBC", "TLT", "IEF", "TIP", "LQD", "UUP") if c in etf_close.columns]
+        ar_shift_val = 0.0
+        throttle_on = False
+        if len(ar_cols) >= 6 and len(etf_close) >= 260:
+            rdf = etf_close[ar_cols].ffill().pct_change().fillna(0.0).values
+            T_len = len(rdf)
+            win = 126
+            ar_vals = []
+            # Compute trailing 260-day AR series (strictly causal up to last bar)
+            start_i = max(win, T_len - 270)
+            for idx_i in range(start_i, T_len):
+                w_sub = rdf[idx_i - win : idx_i]
+                sd = np.std(w_sub, axis=0, ddof=1)
+                v_m = sd > 1e-8
+                if int(v_m.sum()) >= 6:
+                    cmat = np.nan_to_num(np.corrcoef(w_sub[:, v_m], rowvar=False), nan=0.0)
+                    np.fill_diagonal(cmat, 1.0)
+                    ev = np.sort(np.maximum(np.linalg.eigvalsh(cmat), 1e-12))[::-1]
+                    ar_vals.append(float(ev[:3].sum() / ev.sum()))
+            if len(ar_vals) >= 60:
+                arr = np.asarray(ar_vals, dtype=float)
+                ar15 = float(np.mean(arr[-15:]))
+                ar_mu = float(np.mean(arr[-252:]))
+                ar_sd = max(float(np.std(arr[-252:], ddof=1)), 0.01)
+                ar_shift_val = (ar15 - ar_mu) / ar_sd
+                throttle_on = ar_shift_val > 1.5
+        tgt = dict(base_tgt)
+        if throttle_on:
+            tgt = {k: v * 0.80 for k, v in base_tgt.items()}
+            tgt[x11.SAFE] = tgt.get(x11.SAFE, 0.0) + 0.20 * x15.MAX_TOTAL
+        diag = dict(diag)
+        diag["mode"] = "X16_THERM_AR"
+        diag["ar_shift_sigma"] = round(ar_shift_val, 2)
+        diag["ar_throttle_active"] = throttle_on
         return tgt, diag
     if mode == "X16_DEF_CTA20":
         base_tgt, diag = x15.compute_x15_targets(

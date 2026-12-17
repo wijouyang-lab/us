@@ -1,5 +1,6 @@
-/* Render dedicated US Sector Rotation Heatmap (🌍 宏观与行业) & US Policy / Fed Radar (🏛️ 政策与央行).
- * Strictly read-only dashboard panels; never alters trading logic.
+/* Render US Sector Rotation Heatmap + Kritzman Absorption Ratio + S&P 500 Leaders Radar (🌍 宏观与行业)
+ * and Bilingual US Policy & Central Bank Radar (🏛️ 政策与央行).
+ * Strictly read-only dashboard panels; never alters X16_THERM trading logic.
  */
 (function () {
   'use strict';
@@ -20,7 +21,7 @@
   }
 
   // =========================================================================
-  // 1. US 10-Sector Rotation Heatmap (dashboard/data/sector_rotation.json)
+  // 1. US 10-Sector Rotation Heatmap + Kritzman Absorption Ratio
   // =========================================================================
   fetch('./dashboard/data/sector_rotation.json?t=' + Date.now(), { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : null))
@@ -105,11 +106,110 @@
       }
 
       renderSector();
+
+      // Kritzman Cross-Asset Absorption Ratio SVG Telemetry Card
+      const arBox = document.getElementById('kritzmanArBox');
+      const ar = d.absorption_ratio;
+      if (arBox && ar && ar.status === 'ok' && ar.latest && Array.isArray(ar.series) && ar.series.length >= 2) {
+        const lt = ar.latest;
+        const pts = ar.series;
+        const vals = pts.map(p => Number(p.ar_pct)).filter(v => Number.isFinite(v));
+        let mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+        const pad = Math.max(1.5, (mx - mn) * 0.18);
+        mn -= pad; mx += pad;
+        const W = 640, H = 96, pl = 44, pr = 12, pt = 10, pb = 20, pw = W - pl - pr, ph = H - pt - pb;
+        const xOf = i => pl + (i / Math.max(1, pts.length - 1)) * pw;
+        const yOf = v => pt + ph - ((v - mn) / Math.max(1e-6, mx - mn)) * ph;
+        const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(Number(p.ar_pct)).toFixed(1)}`).join(' ');
+        const sigCol = lt.throttle_active ? '#dc2626' : (Number(lt.shift_sigma) > 0.75 ? '#d97706' : '#16a34a');
+        arBox.innerHTML =
+          `<div style="border:1px solid ${lt.throttle_active ? '#fca5a5' : '#e2e8f0'};border-radius:10px;padding:10px 12px;background:${lt.throttle_active ? '#fef2f2' : '#f8fafc'}">`
+          + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12px">`
+          + `<div><strong>📐 Kritzman 跨资产特征值吸收率（${ar.assets_count} 类全球资产系统性共振遥测）</strong></div>`
+          + `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">`
+          + `<span>吸收率 <strong>${Number(lt.ar_pct).toFixed(1)}%</strong></span>`
+          + `<span>标准跃升 <strong style="color:${sigCol}">${Number(lt.shift_sigma) >= 0 ? '+' : ''}${Number(lt.shift_sigma).toFixed(2)}σ</strong></span>`
+          + `<span>谱熵 <strong>${Number(lt.spectral_entropy).toFixed(3)}</strong></span>`
+          + `<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ffffff;border:1px solid #cbd5e1;color:${sigCol}">${esc(lt.regime_zh)}</span>`
+          + `</div></div>`
+          + `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:96px;display:block">`
+          + `<line x1="${pl}" y1="${pt}" x2="${W - pr}" y2="${pt}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`
+          + `<line x1="${pl}" y1="${pt + ph}" x2="${W - pr}" y2="${pt + ph}" stroke="#cbd5e1"/>`
+          + `<text x="${pl - 5}" y="${pt + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${mx.toFixed(0)}%</text>`
+          + `<text x="${pl - 5}" y="${pt + ph + 3}" text-anchor="end" font-size="9.5" fill="#64748b">${mn.toFixed(0)}%</text>`
+          + `<text x="${pl}" y="${H - 4}" font-size="9.5" fill="#64748b">${esc(pts[0].date)}</text>`
+          + `<text x="${W - pr}" y="${H - 4}" text-anchor="end" font-size="9.5" fill="#64748b">${esc(pts[pts.length - 1].date)}</text>`
+          + `<path d="${lineD}" fill="none" stroke="#7c3aed" stroke-width="2.1"/>`
+          + `</svg>`
+          + `<div style="font-size:10.5px;color:#64748b">纯线性代数前 3 大特征值方差占比（阶段 4 样本内与留出集全象限胜出数学公式；已在策略实验室作为只读影子 <code>X16_THERM_AR</code> 赛马，绝不改动主策略）</div>`
+          + `</div>`;
+      }
     })
     .catch(() => {});
 
   // =========================================================================
-  // 2. US Policy & Central Bank Radar (dashboard/data/policy_radar.json)
+  // 2. S&P 500 Momentum Leaders & Bear-Resilient Strong Stocks Radar
+  // =========================================================================
+  fetch('./dashboard/data/sp500_leaders.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      const body = document.getElementById('sp500LdrBody');
+      const sub = document.getElementById('sp500LdrSub');
+      if (!body || !d || d.status !== 'ok') return;
+
+      const sm = d.summary || {};
+      if (sub) {
+        sub.textContent = `截至 ${d.asof_date || '—'} · 标普 500 站上200日年线 ${sm.above_sma200_count}/${sm.universe_evaluated} 只 (${sm.above_sma200_pct}%) · 达标 X16 选股门槛 ${sm.passing_x16_filter_count} 只`;
+      }
+
+      let activeTab = 'resilient';
+      function renderLeaders() {
+        const list = activeTab === 'candidates' ? (d.x16_candidates || []) : (d.bear_resilient || []);
+        const btn = (id, lbl) => {
+          const on = id === activeTab;
+          return `<button type="button" data-lt="${id}" style="padding:5px 12px;border-radius:999px;border:1px solid ${on ? '#0f172a' : '#cbd5e1'};background:${on ? '#0f172a' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${lbl}</button>`;
+        };
+        const rows = list.map((x, idx) => {
+          const cStyle = v => Number(v) >= 0 ? 'color:#166534;font-weight:700' : 'color:#b91c1c;font-weight:700';
+          const passBadge = x.passes_x16_filter
+            ? '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#dcfce7;color:#166534">✅ 达标</span>'
+            : '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#f1f5f9;color:#64748b">观察</span>';
+          return `<tr>`
+            + `<td style="color:#64748b;font-weight:700">#${idx + 1}</td>`
+            + `<td><strong style="font-size:13px;color:#0f172a">${esc(x.ticker)}</strong></td>`
+            + `<td style="color:#475569;font-size:11.5px">${esc(x.sector)}</td>`
+            + `<td style="text-align:right;font-weight:600">$${Number(x.close || 0).toFixed(2)}</td>`
+            + `<td style="text-align:right;${cStyle(x.ret_20d_pct)}">${fmtPct(x.ret_20d_pct)}</td>`
+            + `<td style="text-align:right;${cStyle(x.ret_63d_pct)}">${fmtPct(x.ret_63d_pct)}</td>`
+            + `<td style="text-align:right;${cStyle(x.rel_spy_63d_pct)}">${fmtPct(x.rel_spy_63d_pct)}</td>`
+            + `<td style="text-align:right;${cStyle(x.vs_sma200_pct)}">${fmtPct(x.vs_sma200_pct)}</td>`
+            + `<td style="text-align:right;color:#475569">${x.vol60_pct !== null && x.vol60_pct !== undefined ? x.vol60_pct + '%' : '—'}</td>`
+            + `<td>${passBadge}</td>`
+            + `</tr>`;
+        }).join('');
+
+        body.innerHTML =
+          `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">`
+          + `<div id="ldrTabBar" style="display:flex;gap:6px;flex-wrap:wrap">`
+          + btn('resilient', `💪 逆势站稳年线强势股 Top ${(d.bear_resilient || []).length}`)
+          + btn('candidates', `🏆 X16_THERM 牛市打分候选 Top ${(d.x16_candidates || []).length}`)
+          + `</div>`
+          + `<span style="font-size:11px;color:#64748b">仅作只读观察参考（熊市期间主策略严格保持 0% 个股纪律，不自动买入）</span>`
+          + `</div>`
+          + `<div style="overflow-x:auto"><table class="mom-tbl" style="width:100%;font-size:12px"><thead><tr>`
+          + `<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">20日</th><th style="text-align:right">63日</th><th style="text-align:right">相对SPY(63日)</th><th style="text-align:right">距200日年线</th><th style="text-align:right">年化波动</th><th>X16 门槛</th>`
+          + `</tr></thead><tbody>${rows}</tbody></table></div>`;
+
+        body.querySelectorAll('#ldrTabBar button').forEach(b => {
+          b.onclick = () => { activeTab = b.getAttribute('data-lt') || 'resilient'; renderLeaders(); };
+        });
+      }
+      renderLeaders();
+    })
+    .catch(() => {});
+
+  // =========================================================================
+  // 3. Bilingual US Policy & Central Bank Radar (with Impact Rating)
   // =========================================================================
   Promise.all([
     fetch('./dashboard/data/policy_radar.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
@@ -123,13 +223,14 @@
     const fomc = pr.fomc || {};
     const fl = mi && mi.fed_net_liquidity && mi.fed_net_liquidity.latest ? mi.fed_net_liquidity : null;
     if (sub) {
-      sub.textContent = `更新 ${(pr.generated_at || '').replace('T', ' ').slice(0, 16)} UTC · 共 ${items.length} 条官方与政策动态 · 只读监控`;
+      sub.textContent = `更新 ${(pr.generated_at || '').replace('T', ' ').slice(0, 16)} UTC · 共 ${items.length} 条（高影响 ${pr.high_impact_count || 0} 条 · 中英双语）`;
     }
 
     const catDefs = [
       { id: 'all', lbl: `全部 (${items.length})` },
+      { id: 'high_only', lbl: `🔴 仅看高影响 (${items.filter(x => x.impact === 'high').length})` },
       { id: 'fed_monetary', lbl: `🏦 美联储决议 (${items.filter(x => x.category === 'fed_monetary').length})` },
-      { id: 'fed_speeches', lbl: `🎙️ 联储官员讲话 (${items.filter(x => x.category === 'fed_speeches').length})` },
+      { id: 'fed_speeches', lbl: `🎙️ 联储讲话 (${items.filter(x => x.category === 'fed_speeches').length})` },
       { id: 'whitehouse_tariff', lbl: `🏛️ 白宫/财政/关税 (${items.filter(x => x.category === 'whitehouse_tariff').length})` },
       { id: 'sec_regulatory', lbl: `⚖️ SEC 监管 (${items.filter(x => x.category === 'sec_regulatory').length})` },
     ];
@@ -153,25 +254,34 @@
       + `</div></div>`
       + `</div>`;
 
+    const impactBadge = imp => {
+      if (imp === 'high') return '<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:#fee2e2;color:#991b1b">🔴 高影响</span>';
+      if (imp === 'medium') return '<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;background:#ffedd5;color:#9a3412">🟠 中影响</span>';
+      return '<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;background:#f1f5f9;color:#64748b">⚪ 常规</span>';
+    };
+
     function renderPolicy() {
-      const filtered = activeCat === 'all' ? items : items.filter(x => x.category === activeCat);
+      const filtered = activeCat === 'all'
+        ? items
+        : (activeCat === 'high_only' ? items.filter(x => x.impact === 'high') : items.filter(x => x.category === activeCat));
       const filterBar = catDefs.map(c => {
         const on = c.id === activeCat;
         return `<button type="button" data-cat="${c.id}" style="padding:5px 11px;border-radius:999px;border:1px solid ${on ? '#2563eb' : '#cbd5e1'};background:${on ? '#2563eb' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${esc(c.lbl)}</button>`;
       }).join('');
 
-      const listHtml = filtered.slice(0, 30).map(it => {
+      const listHtml = filtered.slice(0, 35).map(it => {
         const tagBadges = (it.tags || []).map(tg => `<span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;background:#f1f5f9;color:#334155">${esc(tg)}</span>`).join(' ');
+        const mainTitle = it.title_zh ? it.title_zh : it.title;
+        const subEn = it.title_zh ? `<div style="font-size:11px;color:#64748b;margin-top:2px">${esc(it.title)}</div>` : '';
         const titleHtml = it.url
-          ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;font-weight:700;font-size:13px">${esc(it.title)} ↗</a>`
-          : `<strong style="color:#0f172a;font-size:13px">${esc(it.title)}</strong>`;
-        return `<div style="padding:10px 12px;border-bottom:1px solid #eef2f6">`
-          + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">`
-          + `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:11px;font-weight:700;color:#2563eb">${esc(it.source_label)}</span> ${tagBadges}</div>`
+          ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;font-weight:800;font-size:13.5px">${esc(mainTitle)} ↗</a>`
+          : `<strong style="color:#0f172a;font-size:13.5px">${esc(mainTitle)}</strong>`;
+        return `<div style="padding:10px 12px;border-bottom:1px solid #eef2f6;border-left:3px solid ${it.impact === 'high' ? '#ef4444' : (it.impact === 'medium' ? '#f59e0b' : 'transparent')}">`
+          + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">`
+          + `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${impactBadge(it.impact)} <span style="font-size:11px;font-weight:700;color:#2563eb">${esc(it.source_label)}</span> ${tagBadges}</div>`
           + `<span style="font-size:11px;color:#64748b">${esc(it.date || '')}${it.publisher && it.publisher !== it.source_label ? (' · ' + esc(it.publisher)) : ''}</span>`
           + `</div>`
-          + `<div>${titleHtml}</div>`
-          + (it.summary ? `<div style="font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.45">${esc(it.summary)}</div>` : '')
+          + `<div>${titleHtml}</div>${subEn}`
           + `</div>`;
       }).join('');
 

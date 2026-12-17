@@ -40,6 +40,109 @@ SECTOR_META: List[Tuple[str, str, str]] = [
     ("VNQ", "房地产 (REITs)", "defensive"),
 ]
 
+# 14 Global Cross-Asset ETFs ALREADY present in quant_factor_price_history.csv for Kritzman Absorption Ratio
+AR_MULTI_ASSET_ETFS: Tuple[str, ...] = (
+    "SPY", "QQQ", "IWM", "EFA", "EEM", "VNQ",
+    "GLD", "SLV", "DBC",
+    "TLT", "IEF", "TIP", "LQD", "UUP",
+)
+
+
+def compute_kritzman_absorption_ratio(
+    piv_all: pd.DataFrame,
+    window: int = 126,
+    top_k: int = 3,
+    max_weeks: int = 52,
+) -> Dict[str, object]:
+    """Kritzman et al. (2011 FAJ) Cross-Asset Absorption Ratio & Shannon Spectral Entropy (read-only telemetry).
+
+    Pure linear-algebra systemic coupling gauge across 14 global ETFs:
+      - AR_t = sum(top_k eigenvalues of 126d correlation matrix) / sum(all eigenvalues)
+      - Standardized Shift dAR_t = (AR_15d - AR_252d) / std(AR_252d)
+      - Alert threshold: dAR_t > +1.5 sigma (Phase 4 IS & Holdout positive across all 4 regimes!)
+    """
+    cols = [c for c in AR_MULTI_ASSET_ETFS if c in piv_all.columns]
+    if len(cols) < 6 or len(piv_all) < window + 60:
+        return {"status": "insufficient_data", "read_only": True, "series": []}
+
+    ret_df = piv_all[cols].ffill().pct_change().fillna(0.0)
+    vals = ret_df.values
+    T, N = vals.shape
+    ar = np.full(T, np.nan, dtype=float)
+    ent = np.full(T, np.nan, dtype=float)
+
+    for t in range(window, T):
+        w = vals[t - window : t]  # strictly trailing
+        std = np.std(w, axis=0, ddof=1)
+        valid = std > 1e-8
+        if int(valid.sum()) < 6:
+            continue
+        sub = w[:, valid]
+        corr = np.corrcoef(sub, rowvar=False)
+        corr = np.nan_to_num(corr, nan=0.0)
+        np.fill_diagonal(corr, 1.0)
+        ev = np.sort(np.maximum(np.linalg.eigvalsh(corr), 1e-12))[::-1]
+        tot = float(ev.sum())
+        ar[t] = float(ev[: min(top_k, len(ev))].sum() / tot)
+        p = ev / tot
+        ent[t] = float(-np.sum(p * np.log(p)) / math.log(len(ev)))
+
+    ar_s = pd.Series(ar, index=ret_df.index).ffill()
+    ent_s = pd.Series(ent, index=ret_df.index).ffill()
+    ar15 = ar_s.rolling(15, min_periods=5).mean()
+    ar252 = ar_s.rolling(252, min_periods=60).mean()
+    ar_std = ar_s.rolling(252, min_periods=60).std().clip(lower=0.01)
+    ar_shift = ((ar15 - ar252) / ar_std).fillna(0.0)
+
+    valid_idx = ar_s.dropna().index
+    if len(valid_idx) == 0:
+        return {"status": "insufficient_data", "read_only": True, "series": []}
+
+    last_d = valid_idx[-1]
+    cur_ar = round(float(ar_s.loc[last_d]) * 100.0, 2)
+    cur_shift = round(float(ar_shift.loc[last_d]), 2)
+    cur_ent = round(float(ent_s.loc[last_d]), 3)
+    throttle = bool(cur_shift > 1.5)
+
+    # Sample weekly points (every 5 trading days + exact latest day) for crisp SVG rendering
+    sample_idx = list(valid_idx[::5])
+    if sample_idx[-1] != last_d:
+        sample_idx.append(last_d)
+    sample_idx = sample_idx[-max_weeks:]
+    series = [
+        {
+            "date": dt.strftime("%Y-%m-%d"),
+            "ar_pct": round(float(ar_s.loc[dt]) * 100.0, 2),
+            "shift_sigma": round(float(ar_shift.loc[dt]), 2),
+            "entropy": round(float(ent_s.loc[dt]), 3),
+        }
+        for dt in sample_idx
+    ]
+
+    if cur_shift > 1.5:
+        regime_zh = "🚨 系统性共振预警 (> +1.5σ)"
+    elif cur_shift > 0.75:
+        regime_zh = "🟠 跨资产耦合升温 (+0.75σ~+1.5σ)"
+    else:
+        regime_zh = "🟢 跨资产分散度健康 (< +0.75σ)"
+
+    return {
+        "status": "ok",
+        "asof_date": last_d.strftime("%Y-%m-%d"),
+        "assets_count": len(cols),
+        "window_days": window,
+        "top_k_eigenvectors": top_k,
+        "read_only": True,
+        "latest": {
+            "ar_pct": cur_ar,
+            "shift_sigma": cur_shift,
+            "spectral_entropy": cur_ent,
+            "throttle_active": throttle,
+            "regime_zh": regime_zh,
+        },
+        "series": series,
+    }
+
 
 def _pct_ret(s: pd.Series, lookback: int) -> Optional[float]:
     if len(s) <= lookback:
@@ -69,7 +172,7 @@ def build_sector_rotation(price_csv: Path = PRICE_CSV) -> Dict[str, object]:
         return {"schema": 1, "status": "missing_price_csv", "sectors": []}
 
     df = pd.read_csv(price_csv, usecols=["Date", "Ticker", "Close"])
-    want = {tk for tk, _, _ in SECTOR_META} | {"SPY"}
+    want = {tk for tk, _, _ in SECTOR_META} | set(AR_MULTI_ASSET_ETFS) | {"SPY"}
     df["Ticker"] = df["Ticker"].astype(str).str.strip().str.upper()
     df = df[df["Ticker"].isin(want)].copy()
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
@@ -183,6 +286,7 @@ def build_sector_rotation(price_csv: Path = PRICE_CSV) -> Dict[str, object]:
             "top_laggard": sectors[-1]["ticker"] if sectors else None,
         },
         "sectors": sectors,
+        "absorption_ratio": compute_kritzman_absorption_ratio(piv),
     }
 
 

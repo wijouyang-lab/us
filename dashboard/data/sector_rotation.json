@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "ok",
-  "generated_at": "2026-12-17T05:23:04Z",
+  "generated_at": "2026-12-17T05:20:24Z",
   "asof_date": "2026-12-16",
   "read_only": true,
   "spy_benchmark": {
@@ -182,5 +182,334 @@
       "vs_sma200_pct": -9.45,
       "above_sma200": false
     }
-  ]
+  ],
+  "absorption_ratio": {
+    "status": "ok",
+    "asof_date": "2026-12-16",
+    "assets_count": 14,
+    "window_days": 126,
+    "top_k_eigenvectors": 3,
+    "read_only": true,
+    "latest": {
+      "ar_pct": 78.02,
+      "shift_sigma": 0.56,
+      "spectral_entropy": 0.646,
+      "throttle_active": false,
+      "regime_zh": "🟢 跨资产分散度健康 (< +0.75σ)"
+    },
+    "series": [
+      {
+        "date": "2025-12-15",
+        "ar_pct": 74.3,
+        "shift_sigma": -1.03,
+        "entropy": 0.696
+      },
+      {
+        "date": "2025-12-22",
+        "ar_pct": 74.92,
+        "shift_sigma": -1.05,
+        "entropy": 0.694
+      },
+      {
+        "date": "2025-12-30",
+        "ar_pct": 73.69,
+        "shift_sigma": -1.16,
+        "entropy": 0.702
+      },
+      {
+        "date": "2026-01-07",
+        "ar_pct": 73.46,
+        "shift_sigma": -1.25,
+        "entropy": 0.702
+      },
+      {
+        "date": "2026-01-14",
+        "ar_pct": 73.27,
+        "shift_sigma": -1.36,
+        "entropy": 0.703
+      },
+      {
+        "date": "2026-01-22",
+        "ar_pct": 73.33,
+        "shift_sigma": -1.36,
+        "entropy": 0.705
+      },
+      {
+        "date": "2026-01-29",
+        "ar_pct": 73.6,
+        "shift_sigma": -1.33,
+        "entropy": 0.705
+      },
+      {
+        "date": "2026-02-05",
+        "ar_pct": 74.48,
+        "shift_sigma": -1.2,
+        "entropy": 0.701
+      },
+      {
+        "date": "2026-02-12",
+        "ar_pct": 75.47,
+        "shift_sigma": -0.97,
+        "entropy": 0.691
+      },
+      {
+        "date": "2026-02-20",
+        "ar_pct": 75.87,
+        "shift_sigma": -0.72,
+        "entropy": 0.688
+      },
+      {
+        "date": "2026-02-27",
+        "ar_pct": 75.37,
+        "shift_sigma": -0.59,
+        "entropy": 0.695
+      },
+      {
+        "date": "2026-03-06",
+        "ar_pct": 74.57,
+        "shift_sigma": -0.65,
+        "entropy": 0.7
+      },
+      {
+        "date": "2026-03-13",
+        "ar_pct": 74.67,
+        "shift_sigma": -0.81,
+        "entropy": 0.699
+      },
+      {
+        "date": "2026-03-20",
+        "ar_pct": 74.65,
+        "shift_sigma": -0.93,
+        "entropy": 0.697
+      },
+      {
+        "date": "2026-03-27",
+        "ar_pct": 75.85,
+        "shift_sigma": -0.85,
+        "entropy": 0.678
+      },
+      {
+        "date": "2026-04-06",
+        "ar_pct": 76.18,
+        "shift_sigma": -0.68,
+        "entropy": 0.674
+      },
+      {
+        "date": "2026-04-13",
+        "ar_pct": 76.74,
+        "shift_sigma": -0.48,
+        "entropy": 0.669
+      },
+      {
+        "date": "2026-04-20",
+        "ar_pct": 76.99,
+        "shift_sigma": -0.36,
+        "entropy": 0.663
+      },
+      {
+        "date": "2026-04-27",
+        "ar_pct": 76.87,
+        "shift_sigma": -0.25,
+        "entropy": 0.66
+      },
+      {
+        "date": "2026-05-04",
+        "ar_pct": 77.11,
+        "shift_sigma": -0.18,
+        "entropy": 0.657
+      },
+      {
+        "date": "2026-05-11",
+        "ar_pct": 77.43,
+        "shift_sigma": -0.09,
+        "entropy": 0.648
+      },
+      {
+        "date": "2026-05-18",
+        "ar_pct": 77.86,
+        "shift_sigma": -0.02,
+        "entropy": 0.64
+      },
+      {
+        "date": "2026-05-26",
+        "ar_pct": 78.09,
+        "shift_sigma": 0.1,
+        "entropy": 0.636
+      },
+      {
+        "date": "2026-06-02",
+        "ar_pct": 77.66,
+        "shift_sigma": 0.19,
+        "entropy": 0.643
+      },
+      {
+        "date": "2026-06-09",
+        "ar_pct": 77.36,
+        "shift_sigma": 0.21,
+        "entropy": 0.64
+      },
+      {
+        "date": "2026-06-16",
+        "ar_pct": 77.3,
+        "shift_sigma": 0.18,
+        "entropy": 0.638
+      },
+      {
+        "date": "2026-06-24",
+        "ar_pct": 77.24,
+        "shift_sigma": 0.11,
+        "entropy": 0.639
+      },
+      {
+        "date": "2026-07-01",
+        "ar_pct": 78.2,
+        "shift_sigma": 0.18,
+        "entropy": 0.633
+      },
+      {
+        "date": "2026-07-09",
+        "ar_pct": 77.62,
+        "shift_sigma": 0.23,
+        "entropy": 0.635
+      },
+      {
+        "date": "2026-07-16",
+        "ar_pct": 77.78,
+        "shift_sigma": 0.31,
+        "entropy": 0.632
+      },
+      {
+        "date": "2026-07-23",
+        "ar_pct": 78.15,
+        "shift_sigma": 0.34,
+        "entropy": 0.628
+      },
+      {
+        "date": "2026-07-30",
+        "ar_pct": 78.11,
+        "shift_sigma": 0.44,
+        "entropy": 0.628
+      },
+      {
+        "date": "2026-08-06",
+        "ar_pct": 77.79,
+        "shift_sigma": 0.52,
+        "entropy": 0.62
+      },
+      {
+        "date": "2026-08-13",
+        "ar_pct": 77.99,
+        "shift_sigma": 0.58,
+        "entropy": 0.614
+      },
+      {
+        "date": "2026-08-20",
+        "ar_pct": 78.32,
+        "shift_sigma": 0.6,
+        "entropy": 0.608
+      },
+      {
+        "date": "2026-08-27",
+        "ar_pct": 78.44,
+        "shift_sigma": 0.69,
+        "entropy": 0.605
+      },
+      {
+        "date": "2026-09-03",
+        "ar_pct": 78.76,
+        "shift_sigma": 0.84,
+        "entropy": 0.598
+      },
+      {
+        "date": "2026-09-11",
+        "ar_pct": 78.63,
+        "shift_sigma": 0.99,
+        "entropy": 0.596
+      },
+      {
+        "date": "2026-09-18",
+        "ar_pct": 78.06,
+        "shift_sigma": 1.04,
+        "entropy": 0.605
+      },
+      {
+        "date": "2026-09-25",
+        "ar_pct": 78.67,
+        "shift_sigma": 1.06,
+        "entropy": 0.603
+      },
+      {
+        "date": "2026-10-02",
+        "ar_pct": 78.27,
+        "shift_sigma": 1.1,
+        "entropy": 0.607
+      },
+      {
+        "date": "2026-10-09",
+        "ar_pct": 78.48,
+        "shift_sigma": 1.21,
+        "entropy": 0.612
+      },
+      {
+        "date": "2026-10-16",
+        "ar_pct": 78.67,
+        "shift_sigma": 1.2,
+        "entropy": 0.614
+      },
+      {
+        "date": "2026-10-23",
+        "ar_pct": 78.7,
+        "shift_sigma": 1.17,
+        "entropy": 0.627
+      },
+      {
+        "date": "2026-10-30",
+        "ar_pct": 78.53,
+        "shift_sigma": 1.15,
+        "entropy": 0.632
+      },
+      {
+        "date": "2026-11-06",
+        "ar_pct": 77.52,
+        "shift_sigma": 1.02,
+        "entropy": 0.643
+      },
+      {
+        "date": "2026-11-13",
+        "ar_pct": 77.8,
+        "shift_sigma": 0.82,
+        "entropy": 0.636
+      },
+      {
+        "date": "2026-11-20",
+        "ar_pct": 77.22,
+        "shift_sigma": 0.55,
+        "entropy": 0.648
+      },
+      {
+        "date": "2026-11-30",
+        "ar_pct": 77.93,
+        "shift_sigma": 0.51,
+        "entropy": 0.643
+      },
+      {
+        "date": "2026-12-07",
+        "ar_pct": 77.66,
+        "shift_sigma": 0.53,
+        "entropy": 0.648
+      },
+      {
+        "date": "2026-12-14",
+        "ar_pct": 77.73,
+        "shift_sigma": 0.56,
+        "entropy": 0.648
+      },
+      {
+        "date": "2026-12-16",
+        "ar_pct": 78.02,
+        "shift_sigma": 0.56,
+        "entropy": 0.646
+      }
+    ]
+  }
 }

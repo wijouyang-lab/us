@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import hashlib
 import json
 import os
 import re
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
@@ -29,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "dashboard" / "data" / "policy_radar.json"
+ZH_CACHE = REPO / "dashboard" / "data" / "policy_zh_cache.json"
 US_ET = ZoneInfo("America/New_York")
 UA = {"User-Agent": "US-Quant-Dashboard/1.0 (quant.research@example.com)"}
 
@@ -97,6 +100,89 @@ def classify_policy_tags(title: str, category: str) -> List[str]:
     return tags[:3]
 
 
+def classify_policy_impact(title: str, category: str) -> str:
+    """Deterministic policy market-impact level: 'high' | 'medium' | 'normal'."""
+    low = (title or "").lower()
+    if category == "fed_monetary" or any(k in low for k in (
+        "fomc", "interest rate", "rate cut", "rate hike", "powell", "tariff", "trade war",
+        "recession", "debt ceiling", "emergency", "inflation", "cpi", "sanction", "treasury yield",
+        "monetary policy", "quantitative tightening", "shutdown",
+    )):
+        return "high"
+    if category == "fed_speeches" or any(k in low for k in (
+        "white house", "treasury", "bessent", "executive order", "sec ", "etf", "crypto",
+        "bank", "capital requirement", "antitrust", "trade", "fiscal", "tax",
+    )):
+        return "medium"
+    return "normal"
+
+
+def _free_translate_en_to_zh(text: str, timeout: int = 8) -> Optional[str]:
+    """$0 free public Google Translate gtx endpoint (no API key; fail-closed returns None)."""
+    clean = (text or "").strip()
+    if not clean:
+        return None
+    try:
+        q = urllib.parse.quote(clean[:400])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        if isinstance(data, list) and data and isinstance(data[0], list):
+            zh = "".join(str(seg[0]) for seg in data[0] if isinstance(seg, list) and seg and seg[0])
+            zh = zh.strip()
+            return zh if zh else None
+    except Exception:
+        return None
+    return None
+
+
+def enrich_titles_zh(
+    items: List[Dict[str, object]],
+    cache_path: Path = ZH_CACHE,
+    max_new: int = 50,
+    timeout: int = 8,
+    allow_network: bool = True,
+) -> int:
+    """Incrementally attach `title_zh` to items using a persistent local cache (returns count newly translated)."""
+    cache: Dict[str, str] = {}
+    if cache_path.exists():
+        try:
+            raw = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                cache = {str(k): str(v) for k, v in raw.items() if v}
+        except Exception:
+            cache = {}
+
+    newly = 0
+    for it in items:
+        title = str(it.get("title") or "").strip()
+        if not title:
+            continue
+        h = hashlib.sha1(title.encode("utf-8")).hexdigest()[:16]
+        if h in cache:
+            it["title_zh"] = cache[h]
+        elif allow_network and newly < max_new:
+            zh = _free_translate_en_to_zh(title, timeout=timeout)
+            if zh:
+                cache[h] = zh
+                it["title_zh"] = zh
+                newly += 1
+            else:
+                it["title_zh"] = ""
+        else:
+            it["title_zh"] = ""
+
+    if newly > 0:
+        # Cap cache size cleanly to latest 800 entries
+        if len(cache) > 800:
+            keys = list(cache.keys())[-800:]
+            cache = {k: cache[k] for k in keys}
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return newly
+
+
 def _parse_pubdate_iso(raw_dt: str) -> Tuple[str, str]:
     """Parse RFC822 or ISO RSS timestamp -> (iso_utc_str, yyyy-mm-dd)."""
     s = (raw_dt or "").strip()
@@ -150,6 +236,7 @@ def parse_rss_items(xml_bytes: bytes, category: str, source_label: str, limit: i
             "published_at": iso_ts,
             "date": ymd,
             "tags": classify_policy_tags(title, category),
+            "impact": classify_policy_impact(title, category),
         })
         if len(out) >= limit:
             break
@@ -191,9 +278,17 @@ def fetch_all_policy_feeds(timeout: int = 15, prior_payload: Optional[Dict[str, 
                 source_status[cat] = "unavailable"
 
     all_items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
+    # Ensure cached/prior items also have impact + bilingual title_zh
+    for it in all_items:
+        if not it.get("impact"):
+            it["impact"] = classify_policy_impact(str(it.get("title") or ""), str(it.get("category") or ""))
+    newly_zh = enrich_titles_zh(all_items, cache_path=ZH_CACHE, max_new=50, timeout=8, allow_network=True)
 
     tag_counts: Dict[str, int] = {}
+    high_cnt = 0
     for it in all_items:
+        if it.get("impact") == "high":
+            high_cnt += 1
         for tg in it.get("tags") or []:
             tag_counts[str(tg)] = tag_counts.get(str(tg), 0) + 1
 
@@ -204,6 +299,9 @@ def fetch_all_policy_feeds(timeout: int = 15, prior_payload: Optional[Dict[str, 
         "fomc": compute_next_fomc(),
         "source_status": source_status,
         "tag_counts": tag_counts,
+        "high_impact_count": high_cnt,
+        "zh_translated_count": sum(1 for it in all_items if it.get("title_zh")),
+        "zh_newly_translated": newly_zh,
         "count": len(all_items),
         "items": all_items,
     }

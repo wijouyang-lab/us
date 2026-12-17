@@ -27,7 +27,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 19 策略赛马',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 20 策略赛马',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
@@ -59,12 +59,19 @@ for(const [k,ids] of Object.entries(groups)){
   }
 }
 
-// Mount dedicated Sector Rotation card inside 🌍 宏观与行业 tab (top of panel)
+// Mount dedicated Sector Rotation + Kritzman AR card and S&P 500 Leaders Radar inside 🌍 宏观与行业 tab
 const secRotCard=document.createElement('section');
 secRotCard.className='card sec';
 secRotCard.id='sectorRotationCard';
-secRotCard.innerHTML='<div class="sec-h"><h2>📊 美股 10 大行业轮动热力图（SPDR GICS ETFs）</h2><span class="sec-sub" id="sectorRotSub">加载中…</span></div><div id="sectorRotBody" style="font-size:12.5px;color:#64748b">加载行业轮动数据…</div>';
+secRotCard.innerHTML='<div class="sec-h"><h2>📊 美股 10 大行业轮动热力图 &amp; Kritzman 吸收率</h2><span class="sec-sub" id="sectorRotSub">加载中…</span></div><div id="sectorRotBody" style="font-size:12.5px;color:#64748b">加载行业轮动数据…</div><div id="kritzmanArBox" style="margin-top:12px"></div>';
+
+const ldrCard=document.createElement('section');
+ldrCard.className='card sec';
+ldrCard.id='sp500LeadersCard';
+ldrCard.innerHTML='<div class="sec-h"><h2>🔎 标普 500 龙头候选 &amp; 逆势强势股雷达（只读观察）</h2><span class="sec-sub" id="sp500LdrSub">加载中…</span></div><div id="sp500LdrBody" style="font-size:12.5px;color:#64748b">加载标普 500 成分股扫描…</div>';
+
 if(panels.macro){
+  panels.macro.insertBefore(ldrCard,panels.macro.firstChild);
   panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
 }
 
@@ -84,7 +91,7 @@ const raceSec=document.createElement('section');
 raceSec.className='card sec';
 raceSec.id='embeddedRaceSec';
 raceSec.innerHTML=''
-  +'<div class="sec-h"><div><h2>📈 17 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM / X16_SHIELD (R80-R82 牛熊因子挑战者) 与 X15_LEV14 (1.4x 融资研究对照) · 加载中…</div></div>'
+  +'<div class="sec-h"><div><h2>📈 20 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM（主策略）/ X16_THERM_IBIT5 / X16_THERM_AR / X16_DEF_CTA20 与 X15_LEV14 · 加载中…</div></div>'
   +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
   +'<button type="button" class="emb-ctrl on" id="embModePct">收益率 %</button>'
   +'<button type="button" class="emb-ctrl" id="embModeNav">净值 $</button>'
@@ -113,8 +120,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
       return `<tr style="${idx===0?'background:#eff6ff':(s.is_margin_research?'background:#fff7ed':'')}"><td><strong>${idx===0?'🏆 ':''}${s.id}</strong>${mTag}</td><td style="color:#64748b">${s.role||''}</td><td><span class="mom-pill ${/BULL/i.test(s.regime)?'bull':'bear'}">${s.regime||''}</span></td><td style="text-align:right;font-weight:700;color:${y>=0?'#166534':'#b91c1c'}">${y>=0?'+':''}${y.toFixed(2)}%</td><td style="text-align:right;font-weight:700">${sh.toFixed(3)}</td><td style="text-align:right">${md.toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569">${top||'-'}</td></tr>`;
     }).join('');
   }
-  const palette={X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_THERM:'#0284c7',X16_SHIELD:'#be123c',X14_APEX:'#7c3aed',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreSet=new Set(['X15_APEX','X16_THERM','X16_SHIELD','X15_GROWTH','X15_LEV14','X14_APEX','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',X16_THERM_IBIT5:'#f59e0b',X16_THERM_AR:'#8b5cf6',X16_DEF_CTA20:'#0d9488',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_SHIELD:'#be123c',X14_APEX:'#7c3aed',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#6366f1',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreSet=new Set(['X16_THERM','X16_THERM_IBIT5','X16_THERM_AR','X16_DEF_CTA20','X15_APEX','X15_GROWTH','X7_TRIN_ME','SPY']);
   const series=[];
   r.strategies.forEach(s=>{if(s.nav_points&&s.nav_points.length>1) series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id==='X15_APEX'?3.0:(s.id==='X15_GROWTH'||s.id==='X15_LEV14'?2.2:1.7),ytd:s.ytd_return_pct,pts:s.nav_points});});
   if(spy.nav_points&&spy.nav_points.length>1) series.push({id:'SPY',label:'SPY (标普500)',color:palette.SPY,dashed:true,width:2.0,ytd:spy.ytd_return_pct,pts:spy.nav_points});

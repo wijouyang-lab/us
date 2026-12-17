@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T05:23:04Z",
+  "generated_at": "2026-12-17T05:20:24Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -22,6 +22,9 @@
     "央行讲话": 12,
     "关税贸易": 8
   },
+  "high_impact_count": 22,
+  "zh_translated_count": 48,
+  "zh_newly_translated": 48,
   "count": 48,
   "items": [
     {
@@ -35,7 +38,9 @@
       "date": "2026-12-16",
       "tags": [
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
     },
     {
       "category": "sec_regulatory",
@@ -48,7 +53,9 @@
       "date": "2026-12-16",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 指控投资顾问 RTW 在有争议的董事选举期间多次违规报告实益所有权"
     },
     {
       "category": "fed_speeches",
@@ -62,7 +69,9 @@
       "tags": [
         "货币政策",
         "央行讲话"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "鲍曼，美国经济的逆流和货币政策前景"
     },
     {
       "category": "whitehouse_tariff",
@@ -76,7 +85,9 @@
       "tags": [
         "关税贸易",
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -89,7 +100,9 @@
       "date": "2026-12-15",
       "tags": [
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统主持新闻发布会 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -102,7 +115,9 @@
       "date": "2026-12-15",
       "tags": [
         "关税贸易"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
     },
     {
       "category": "sec_regulatory",
@@ -115,7 +130,9 @@
       "date": "2026-12-15",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 与 CFTC、FINRA 和 NFA 共同举办考试峰会"
     },
     {
       "category": "whitehouse_tariff",
@@ -128,7 +145,9 @@
       "date": "2026-12-15",
       "tags": [
         "关税贸易"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
     },
     {
       "category": "fed_speeches",
@@ -141,7 +160,9 @@
       "date": "2026-12-15",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "鲍曼，介绍性发言"
     },
     {
       "category": "sec_regulatory",
@@ -155,7 +176,9 @@
       "tags": [
         "白宫财政",
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 批准 2027 年 PCAOB 预算和会计支持费"
     },
     {
       "category": "whitehouse_tariff",
@@ -168,7 +191,9 @@
       "date": "2026-12-14",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
     },
     {
       "category": "whitehouse_tariff",
@@ -181,7 +206,9 @@
       "date": "2026-12-13",
       "tags": [
         "关税贸易"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -194,7 +221,9 @@
       "date": "2026-12-11",
       "tags": [
         "关税贸易"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
     },
     {
       "category": "fed_speeches",
@@ -207,7 +236,9 @@
       "date": "2026-12-11",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "库克，《金融稳定分析的持续改进》"
     },
     {
       "category": "sec_regulatory",
@@ -220,7 +251,9 @@
       "date": "2026-12-11",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "美国证券交易委员会提出修正案，以减少负担并简化证券贷款、空头头寸的报告"
     },
     {
       "category": "sec_regulatory",
@@ -233,7 +266,9 @@
       "date": "2026-12-11",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 寻找投资者咨询委员会成员候选人"
     },
     {
       "category": "sec_regulatory",
@@ -246,7 +281,9 @@
       "date": "2026-12-11",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 任命 Steven D. Laughton 连任 PCAOB 委员"
     },
     {
       "category": "sec_regulatory",
@@ -259,7 +296,9 @@
       "date": "2026-12-11",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 发布有关融资动态的员工报告"
     },
     {
       "category": "whitehouse_tariff",
@@ -273,7 +312,9 @@
       "tags": [
         "关税贸易",
         "白宫财政"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "押注特朗普关税大转变将大幅削减美国买家的铝成本 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -286,7 +327,9 @@
       "date": "2026-12-10",
       "tags": [
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统的能源主导议程带来真正的缓解，天然气价格暴跌 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
@@ -299,7 +342,9 @@
       "date": "2026-12-10",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 提议修订投资顾问记录保存规则并解决投资顾问、经纪交易商和其他注册人的渠道外沟通问题"
     },
     {
       "category": "whitehouse_tariff",
@@ -313,7 +358,9 @@
       "tags": [
         "关税贸易",
         "白宫财政"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "在特朗普关税阴影下，莫迪前往欧洲和加拿大达成大型贸易协议 - 半岛电视台"
     },
     {
       "category": "whitehouse_tariff",
@@ -326,7 +373,9 @@
       "date": "2026-12-09",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美联储 - 2026 年 12 月 8 日至 9 日 FOMC 会议 - 美联储 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -339,7 +388,9 @@
       "date": "2026-12-09",
       "tags": [
         "关税贸易"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "共和党参议员表示，美国详细介绍了奥迪新工厂关税减免的提议 - 路透中文网"
     },
     {
       "category": "fed_monetary",
@@ -352,7 +403,9 @@
       "date": "2026-12-09",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美联储发表联邦公开市场委员会声明"
     },
     {
       "category": "fed_monetary",
@@ -365,7 +418,9 @@
       "date": "2026-12-09",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美联储和联邦公开市场委员会发布 12 月 8 日至 9 日 FOMC 会议的经济预测"
     },
     {
       "category": "whitehouse_tariff",
@@ -378,7 +433,9 @@
       "date": "2026-12-09",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
     },
     {
       "category": "sec_regulatory",
@@ -391,7 +448,9 @@
       "date": "2026-12-08",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "美国证券交易委员会提议修订加密资产经纪交易商财务责任要求"
     },
     {
       "category": "sec_regulatory",
@@ -404,7 +463,9 @@
       "date": "2026-12-08",
       "tags": [
         "金融监管"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 指控 26 名个人和 8 家外国和美国实体持续跨境努力保护美国投资者和市场"
     },
     {
       "category": "whitehouse_tariff",
@@ -417,7 +478,9 @@
       "date": "2026-12-05",
       "tags": [
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统对美国技术主导地位进行了历史性投资 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -430,7 +493,9 @@
       "date": "2026-12-03",
       "tags": [
         "白宫财政"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统签署具有里程碑意义的允许改革以削减能源费用并让美国重新建设 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
@@ -443,7 +508,9 @@
       "date": "2026-11-25",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "鲍曼，银行监管现代化：美洲的共同议程"
     },
     {
       "category": "fed_monetary",
@@ -456,7 +523,9 @@
       "date": "2026-11-24",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "2026年10月19日和2026年10月28日董事会贴现率会议纪要"
     },
     {
       "category": "fed_speeches",
@@ -469,7 +538,9 @@
       "date": "2026-11-20",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "库克，《全球背景下的美国经济》"
     },
     {
       "category": "fed_speeches",
@@ -482,7 +553,9 @@
       "date": "2026-11-20",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "沃勒，开幕致辞"
     },
     {
       "category": "fed_speeches",
@@ -496,7 +569,9 @@
       "tags": [
         "货币政策",
         "央行讲话"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "杰斐逊，频繁而复杂的冲击下的货币政策"
     },
     {
       "category": "fed_monetary",
@@ -509,7 +584,9 @@
       "date": "2026-11-18",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "联邦公开市场委员会会议纪要，2026 年 10 月 27 日至 28 日"
     },
     {
       "category": "fed_speeches",
@@ -522,7 +599,9 @@
       "date": "2026-11-18",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "巴尔，投资美国服务不足的社区"
     },
     {
       "category": "fed_speeches",
@@ -535,7 +614,9 @@
       "date": "2026-11-17",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "Waller，支付和代币化市场交叉点的考虑"
     },
     {
       "category": "fed_speeches",
@@ -548,7 +629,9 @@
       "date": "2026-11-16",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "沃什，开幕致辞"
     },
     {
       "category": "fed_speeches",
@@ -561,7 +644,9 @@
       "date": "2026-11-16",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "巴尔，人工智能对金融稳定的一些潜在影响"
     },
     {
       "category": "fed_speeches",
@@ -574,7 +659,9 @@
       "date": "2026-11-14",
       "tags": [
         "央行讲话"
-      ]
+      ],
+      "impact": "medium",
+      "title_zh": "杰斐逊，新技术，老问题：生产力难题和宏观经济"
     },
     {
       "category": "fed_monetary",
@@ -587,7 +674,9 @@
       "date": "2026-11-12",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "美联储宣布修订后的 2027 年联邦公开市场委员会会议暂定时间表"
     },
     {
       "category": "fed_monetary",
@@ -600,7 +689,9 @@
       "date": "2026-10-13",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "2026年8月17日、9月9日和9月16日董事会贴现率会议纪要"
     },
     {
       "category": "fed_monetary",
@@ -613,7 +704,9 @@
       "date": "2026-10-07",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "联邦公开市场委员会会议纪要，2026 年 9 月 15 日至 16 日"
     },
     {
       "category": "fed_monetary",
@@ -626,7 +719,9 @@
       "date": "2026-08-25",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "2026年7月20日和2026年7月29日董事会贴现率会议纪要"
     },
     {
       "category": "fed_monetary",
@@ -639,7 +734,9 @@
       "date": "2026-08-19",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "联邦公开市场委员会会议纪要，2026 年 7 月 28 日至 29 日"
     },
     {
       "category": "fed_monetary",
@@ -652,7 +749,9 @@
       "date": "2026-07-14",
       "tags": [
         "货币政策"
-      ]
+      ],
+      "impact": "high",
+      "title_zh": "2026年6月8日和2026年6月17日董事会贴现率会议纪要"
     }
   ]
 }
