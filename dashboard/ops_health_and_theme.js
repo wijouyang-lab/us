@@ -96,9 +96,10 @@
     // Mount cleanly inside existing nav/top bar on each page
     const navSlot = document.querySelector('.nav-links') ||
       document.querySelector('header.top > div:last-child') ||
-      document.querySelector('#topTabBar');
+      document.getElementById('tabbar') ||
+      document.getElementById('topTabBar');
     if (navSlot) {
-      if (navSlot.id === 'topTabBar') {
+      if (navSlot.id === 'tabbar' || navSlot.id === 'topTabBar') {
         btn.style.marginLeft = 'auto';
       }
       navSlot.appendChild(btn);
@@ -127,7 +128,7 @@
     if (path.indexOf('strategy_lab') >= 0) return;
     if (document.getElementById('opsHealthBar')) return;
 
-    const anchor = document.getElementById('topTabBar') || document.querySelector('.top');
+    const anchor = document.getElementById('tabbar') || document.getElementById('topTabBar') || document.querySelector('.top');
     if (!anchor || !anchor.parentNode) return;
 
     const bar = document.createElement('details');

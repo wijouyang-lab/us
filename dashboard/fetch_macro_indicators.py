@@ -579,7 +579,9 @@ def _eia_items():
             pairs = re.findall(
                 r"<td class='B5'>(\d{2})/(\d{2})&nbsp;</td>\s*<td class='B3'>([\d,]+)&nbsp;",
                 text)
-            rows = [(f"20??-{m}-{d}", int(v.replace(",", ""))) for m, d, v in pairs][::-1]
+            cur_yr = datetime.now(US_ET).year
+            cur_mo = datetime.now(US_ET).month
+            rows = [(f"{cur_yr - 1 if int(m) > cur_mo + 1 else cur_yr}-{m}-{d}", int(v.replace(",", ""))) for m, d, v in pairs][::-1]
         except Exception as exc:
             print(f"[WARN] EIA 网页抓取失败：{exc}", file=sys.stderr)
             rows = []
