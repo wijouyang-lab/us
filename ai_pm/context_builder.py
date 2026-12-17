@@ -235,6 +235,13 @@ def build_ai_context_packet(
     }
     stale_feeds = [k for k, v in feed_ages_h.items() if v is None or v > 48.0]
 
+    # 7. Episodic self-reflection memory (past realized AI vs X16 wins/losses)
+    try:
+        from ai_pm.memory_retriever import build_episodic_memory
+        ep_mem = build_episodic_memory(journal_path=data_dir / "ai_decision_journal.jsonl", max_lessons=6)
+    except Exception:
+        ep_mem = {"total_journal_entries": 0, "lessons": []}
+
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -266,11 +273,18 @@ def build_ai_context_packet(
         "smart_money_form4": insider_net_by_tk,
         "sector_rotation": sector_ranks,
         "candidate_shortlist": shortlist,
+        "episodic_memory": ep_mem,
         "telemetry_freshness": {
             "feed_ages_hours": feed_ages_h,
             "stale_feeds": stale_feeds,
         },
     }
+
+    try:
+        from ai_pm.prompt_sanitizer import sanitize_context_packet
+        packet, _ = sanitize_context_packet(packet)
+    except Exception:
+        pass
 
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:09:50Z",
+  "generated_at": "2026-12-17T15:30:12Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -52,7 +52,7 @@
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.933,
+    "vix_vix3m_ratio": 0.93,
     "kritzman_ar_pct": 78.02,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -516,15 +516,40 @@
       "earnings_days_until": null
     }
   ],
+  "episodic_memory": {
+    "schema": "ai_episodic_memory.v1",
+    "total_journal_entries": 1,
+    "realized_entries": 0,
+    "win_count": 0,
+    "loss_count": 0,
+    "win_rate_pct": null,
+    "mean_realized_alpha_pct": null,
+    "lessons": [
+      {
+        "asof_date": "2026-12-16",
+        "mode": "baseline_hold",
+        "deviation_pct": 0.0,
+        "thesis": "当前体制 BEAR_DEFENSIVE，危机雷达 🟡 宏观警戒状态（需关注信用/波动变化），无个股财报/内部人暴雷冲突，影子组合完全尊重并跟随冻结主策略 X16_THERM 基准权重。",
+        "horizon": "pending",
+        "alpha_pct": null,
+        "outcome_tag": "PENDING_OUTCOME"
+      }
+    ]
+  },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 0.92,
-      "broker_paper": 16.72,
-      "macro_risk_radar": 0.19,
-      "news_data": 0.39,
-      "policy_radar": 0.2,
-      "sp500_leaders": 0.13
+      "mom_stop12_5": 1.25,
+      "broker_paper": 17.06,
+      "macro_risk_radar": 0.39,
+      "news_data": 0.73,
+      "policy_radar": 0.4,
+      "sp500_leaders": 0.4
     },
     "stale_feeds": []
+  },
+  "prompt_security_audit": {
+    "sanitized": true,
+    "injection_attempts_blocked": 0,
+    "events": []
   }
 }

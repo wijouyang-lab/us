@@ -1,0 +1,39 @@
+{
+  "schema": "ai_shadow_ledger.v1",
+  "generated_at": "2026-12-17T15:30:12Z",
+  "last_asof_date": "2026-12-16",
+  "isolated_shadow_only": true,
+  "initial_capital": 50000.0,
+  "equity": 49926.53,
+  "cash": 945.03,
+  "market_value": 48981.5,
+  "return_pct": -0.15,
+  "friction_bps_one_way": 15,
+  "integer_shares_only": true,
+  "positions": {
+    "SHY": {
+      "shares": 601,
+      "avg_price": 81.5,
+      "last_price": 81.5,
+      "market_value": 48981.5
+    }
+  },
+  "nav_history": [
+    {
+      "date": "2026-12-16",
+      "equity": 49926.53,
+      "return_pct": -0.15,
+      "cash": 945.03
+    }
+  ],
+  "trades": [
+    {
+      "date": "2026-12-16",
+      "side": "BUY",
+      "ticker": "SHY",
+      "shares": 601,
+      "price": 81.5,
+      "net_usd": -49054.97
+    }
+  ]
+}

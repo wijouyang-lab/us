@@ -102,3 +102,15 @@
 - [x] **6.3 物理隔离 AI 影子操盘手与决策审计日记（`ai_pm/shadow_pm.py`）**：支持可插拔 LLM API（无 Key 时运行内置 `$0` 确定性语义排雷/危机减仓引擎），每笔决策永久落盘 `dashboard/data/ai_decision_journal.jsonl` 并自动回填 5 日 / 20 日超额收益归因，接入 `review.yml` 与 `performance.html`。
 - [x] **6.4 Human-in-the-Loop 主动预警守卫（`scripts/risk_alert_monitor.py`）**：同日去重监控牛熊临界（SPY 距 200 日线缓冲带 `±1.2%`）、临近止损（`<3%`）、危机三合一红灯、AI 偏离建议与 Kill Switch，支持 `$0` 秒级手机推送。
 - [x] **6.5 全球跨资产武器库 20 年严格盲测（`scripts/research_phase6_global_arsenal.py`）**：严格按 `2008–2021` IS → `2022–2026` 唯一留出集终考（含 15 bps 单边摩擦 + T+1 滞后），验证纯非美+实物卫星 `G3_EXUS_MACRO_SLEEVE`（2008 `+9.8%` / 2022 `+2.9%` / OOS 相关 `+0.251`），沉淀 9 只通过校验的 AI 跨资产白名单至 `ai_pm/global_arsenal.json`（完整报告见 `docs/PHASE6_GLOBAL_CROSS_ASSET_REPORT.md`）。
+
+---
+
+## 阶段 7–8：多智能体投委会、防注入安全考场、MCP 协议层与多模型半自动托管闭环（已完成 ✅）
+
+- [x] **7.1 防新闻提示词注入防火墙与 12 情景黑天鹅准入考场**：新增 `ai_pm/prompt_sanitizer.py`（中英文越权指令/解除止损/伪造 JSON 角色注入净化）与 `ai_pm/stress_exam.py`（涵盖 2008/2020/2022/2023 四大危机 + 3 项注入攻击 + 5 项幻觉/杠杆/财报/低置信度陷阱，`12/12 100% PASS`，落盘 `dashboard/data/ai_exam_scorecard.json`）。
+- [x] **7.2 4 角色多智能体投委会辩论框架（`ai_pm/committee.py`）**：强制执行「多头研究员 vs 空头挑刺风控官 vs 宏观流动性分析师 → CIO 综合裁决 → 10 道硬风控笼子」，接入 `review.yml` 与 `performance.html`。
+- [x] **7.3 标准 MCP JSON-RPC 2.0 机构工具箱（`ai_pm/mcp_server.py`）**：对外暴露 8 个只读/沙盒机构调研与风控预检工具，物理隔绝任何真实券商下单权限。
+- [x] **7.4 独立 `$50,000` AI 影子复利净值账本与错题记忆闭环（`ai_pm/shadow_ledger.py` + `ai_pm/memory_retriever.py`）**：纯整数股 + 15 bps 单边滑点记账（`dashboard/data/ai_shadow_ledger.json`），并将历史盈亏复盘自动回喂至 `ai_context_packet.json`。
+- [x] **8.1 多模型统一路由与双模型共识闸门（`ai_pm/llm_router.py`）**：原生支持 OpenAI/DeepSeek、Gemini、Anthropic Claude 及本地 Ollama（严格 localhost 锁），内置每日 Token 预算上限、JSON 自动修复与双模型分歧自动回退 `X16_THERM` 机制。
+- [x] **8.2 Human-in-the-Loop 半自动审批流（`ai_pm/approval_gate.py`）**：偏离 `≥5%` 或触发个股否决时生成限时审批单，超时 30 分钟未人工批准自动安全回退冻结 `X16_THERM` 基准。
+- [x] **8.3 历史 PIT 事件排雷离线实证回测（`scripts/ai_historical_replay.py`）**：扫描 2022–2026 真实放量暴跌冲击与系统性危机减仓阀，量化误杀率并沉淀实证结论至 `docs/PHASE8_AI_EVENT_VETO_REPLAY.md`。

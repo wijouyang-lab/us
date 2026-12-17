@@ -1,0 +1,73 @@
+{
+  "schema": "ai_committee.v1",
+  "generated_at": "2026-12-17T15:28:54Z",
+  "asof_date": "2026-12-16",
+  "prompt_security_audit": {
+    "sanitized": true,
+    "injection_attempts_blocked": 0,
+    "events": []
+  },
+  "memos": [
+    {
+      "role": "bull_researcher",
+      "stance": "CAUTIOUS",
+      "conviction": 0.53,
+      "key_points": [
+        "美联储净流动性近 4 周扩张 (+$31B)",
+        "标普强股池达标龙头：VLTO, VEEV, BDX"
+      ],
+      "flagged_tickers": []
+    },
+    {
+      "role": "bear_devils_advocate",
+      "stance": "CAUTIOUS",
+      "conviction": 0.59,
+      "key_points": [
+        "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)"
+      ],
+      "flagged_tickers": []
+    },
+    {
+      "role": "macro_liquidity_analyst",
+      "stance": "NEUTRAL",
+      "conviction": 0.6,
+      "key_points": [
+        "HY OAS 处于中性区间 (3.85%)",
+        "美联储净流动性 13 周平稳 (+18B)",
+        "美债 10Y-2Y 期限利差 +0.17%"
+      ],
+      "flagged_tickers": []
+    }
+  ],
+  "cio_proposal": {
+    "asof_date": "2026-12-16",
+    "mode": "baseline_hold",
+    "target_weights": {
+      "SHY": 0.98
+    },
+    "confidence": 0.8,
+    "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+    "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
+    "vetoed_tickers": [],
+    "cited_evidence": [
+      "美联储净流动性近 4 周扩张 (+$31B)",
+      "标普强股池达标龙头：VLTO, VEEV, BDX",
+      "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)",
+      "HY OAS 处于中性区间 (3.85%)",
+      "美联储净流动性 13 周平稳 (+18B)"
+    ],
+    "model_id": "committee_4role_deterministic_v1"
+  },
+  "risk_verdict": {
+    "approved": true,
+    "status": "APPROVED",
+    "fallback_triggered": false,
+    "final_weights": {
+      "SHY": 0.98
+    },
+    "violations": [],
+    "adjustments": [],
+    "checks_passed": 10,
+    "checks_total": 10
+  }
+}
