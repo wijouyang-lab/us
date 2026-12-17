@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T05:41:42Z",
+  "generated_at": "2026-12-17T05:51:34Z",
   "source": "FRED + ISM + EIA",
   "count": 11,
   "ok": 11,
@@ -149,7 +149,7 @@
       "date": "20??-12-11",
       "prev": 424555,
       "change": -2074,
-      "source": "EIA 网页",
+      "source": "EIA API",
       "note": null,
       "source_status": "primary",
       "release_freq": "weekly",
@@ -629,6 +629,7 @@
         "tga_b": 867.52,
         "rrp_b": 0.28
       }
-    ]
+    ],
+    "stale_preserved": true
   }
 }
