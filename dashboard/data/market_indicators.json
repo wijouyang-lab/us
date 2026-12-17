@@ -1,13 +1,13 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-17T16:51:52Z",
+  "generated_at": "2026-12-17T17:06:47Z",
   "fear_greed": {
-    "score": 31.54,
+    "score": 31.66,
     "rating": "fear",
-    "timestamp": "2026-12-17T16:48:33+00:00",
+    "timestamp": "2026-12-17T17:02:08+00:00",
     "subindicators": {
       "market_momentum_sp500": {
-        "score": 8,
+        "score": 8.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -38,7 +38,7 @@
     "history_30d": [
       {
         "date": "2026-12-17",
-        "score": 31.54,
+        "score": 31.66,
         "rating": "fear"
       },
       {
