@@ -185,10 +185,13 @@ def test_macro_risk_radar_and_catalyst_timeline_and_theme(tmp_path):
     assert any(e["category"] == "opex" and e["date"] == "2026-12-18" for e in res["events"])
     assert any(e["category"] == "fomc" and e["date"] == "2027-01-27" for e in res["events"])
 
-    # Theme & Ops Health wired on all 3 pages + dual-equity card on performance.html
+    # Theme & Ops Health + Cyber Terminal Ambience wired on all 3 pages + dual-equity card on performance.html
     for page in ("index.html", "strategy_lab.html", "performance.html"):
-        assert "ops_health_and_theme.js" in (ROOT / page).read_text(encoding="utf-8"), page
+        txt = (ROOT / page).read_text(encoding="utf-8")
+        assert "ops_health_and_theme.js" in txt, page
+        assert "cyber_theme.js" in txt, page
     assert "dualEquityCard" in (ROOT / "performance.html").read_text(encoding="utf-8")
+    assert "cy-live-dot" in (ROOT / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
 
     wf = (ROOT / ".github" / "workflows" / "dashboard-data.yml").read_text(encoding="utf-8")
     for fname in ("macro_risk_radar.json", "catalyst_timeline.json", "news_zh_cache.json"):
