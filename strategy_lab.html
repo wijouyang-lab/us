@@ -96,8 +96,8 @@
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
-<script src="dashboard/ops_health_and_theme.js?v=20261217d"></script>
-<script src="dashboard/cyber_theme.js?v=20261217j"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261217k"></script>
+<script src="dashboard/cyber_theme.js?v=20261217k"></script>
 <script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
 const pct=(v,d=2)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+(Number(v)*100).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+'%');

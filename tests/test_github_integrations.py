@@ -208,5 +208,8 @@ def test_hawkish_fed_speech_and_news_sentiment_classification():
     assert classify_macro_news_sentiment("美联储宣布降息25基点，点阵图转鸽，美股大涨") == "bullish"
     app_txt = (ROOT / "app.js").read_text(encoding="utf-8")
     assert "点阵图转鹰" in app_txt and "raises interest rates" in app_txt
-    assert "data-extra-rt" in (ROOT / "dashboard" / "ops_health_and_theme.js").read_text(encoding="utf-8")
+    ops_txt = (ROOT / "dashboard" / "ops_health_and_theme.js").read_text(encoding="utf-8")
+    assert "sysDockBtn" in ops_txt and "sysAlertBeacon" in ops_txt and "sysTelemetryDrawer" in ops_txt
+    cy_txt = (ROOT / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
+    assert "cyCommandHud" in cy_txt and "cyCanvas" in cy_txt and "cyClkNy" in cy_txt
 
