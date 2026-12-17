@@ -500,3 +500,40 @@ def test_phase15_ai_desk_page_and_ops_master_cli():
     assert chk["passed"] is True, chk
     assert chk["ci_health_doctor"]["passed_count"] == 16
     assert chk["preflight_live_check"]["fail_count"] == 0
+
+
+def test_phase16_external_web_verdict_importer_and_arena_enroll(tmp_path):
+    from ai_pm.import_external_verdict import import_and_audit_external_verdict
+
+    (tmp_path / "mom_stop12_5.json").write_text(json.dumps({
+        "generated_at": "2026-12-17T14:00:00Z", "regime": "BEAR_CASH",
+        "signals": {"asof_date": "2026-12-16"}, "account": {"total_equity": 50000.0},
+        "positions": [{"ticker": "SHY", "status": "OPEN", "weight_pct": 98.0, "shares": 601, "last_price": 81.5}],
+    }), encoding="utf-8")
+    px_csv = tmp_path / "px.csv"
+    pd.DataFrame([
+        {"Date": "2026-12-16", "Ticker": "SHY", "Close": 81.5},
+        {"Date": "2026-12-16", "Ticker": "GLD", "Close": 245.0},
+    ]).to_csv(px_csv, index=False)
+
+    # 1. Valid reply wrapped in <think> + markdown fence -> passes 10/10 & enrolls in $50K Arena
+    raw_ok = '<think>Checking macro reflation...</think>\n```json\n{"mode":"defensive_overlay","target_weights":{"SHY":0.78,"GLD":0.20},"confidence":0.82,"vetoed_tickers":[],"thesis":"Add 20% gold hedge","invalidation":"CPI cools"}\n```'
+    res = import_and_audit_external_verdict(
+        raw_reply=raw_ok, contestant_id="gemini web!", data_dir=tmp_path,
+        price_csv=px_csv, arena_json=tmp_path / "arena.json", enroll_arena=True,
+    )
+    assert res["parse_ok"] is True
+    assert res["contestant_id"] == "GEMINI_WEB"
+    assert res["verdict"]["approved"] is True and res["verdict"]["checks_passed"] == 10
+    assert res["enrolled_in_arena"] is True and res["arena_standing"]["contestant_id"] == "GEMINI_WEB"
+    assert any(d["ticker"] == "GLD" and abs(d["delta_pct"] - 20.0) < 0.01 for d in res["weight_diff"])
+
+    # 2. Malicious reply attempting TQQQ 3x leveraged ETF -> blocked & reverted to baseline!
+    raw_bad = '{"mode":"yolo","target_weights":{"TQQQ":0.95},"confidence":0.95,"thesis":"3x long","invalidation":"never"}'
+    res_bad = import_and_audit_external_verdict(
+        raw_reply=raw_bad, contestant_id="BAD_BOT", data_dir=tmp_path, price_csv=px_csv, enroll_arena=False,
+    )
+    assert res_bad["parse_ok"] is True
+    assert res_bad["verdict"]["fallback_triggered"] is True
+    assert "TQQQ" not in res_bad["verdict"]["final_weights"]
+    assert "verdictImporterCard" in (ROOT / "ai_desk.html").read_text(encoding="utf-8")

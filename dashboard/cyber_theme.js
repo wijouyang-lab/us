@@ -443,6 +443,12 @@
     border-color: rgba(56, 189, 248, 0.24) !important;
   }
   html.dark-theme #aiDeskMain .bar-track { background: rgba(148, 163, 184, 0.24) !important; }
+  html.dark-theme #aiDeskMain textarea,
+  html.dark-theme #aiDeskMain select {
+    background: rgba(5, 11, 24, 0.94) !important;
+    border-color: rgba(56, 189, 248, 0.36) !important;
+    color: #e2ecff !important;
+  }
 
   /* === Override ALL ui_polish.css P7/P8 White-Box Components (Risk Budget, KPIs, Lights, Strategy Box) === */
   html.dark-theme #momStrategySec,

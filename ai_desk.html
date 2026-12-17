@@ -110,6 +110,28 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     </div>
   </section>
 
+  <!-- In-Browser External AI JSON Verdict Validator & Arena Enroller ($0 Loop Closer) -->
+  <section class="card" id="verdictImporterCard">
+    <div class="card-h">
+      <h2>⚡ 粘贴外部大模型 JSON 决议 → 即时 10 条硬风控预检 &amp; 调仓 Diff（$0 闭环）</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="extContestantSel" class="btn" style="padding:6px 10px">
+          <option value="GEMINI_WEB">GEMINI_WEB</option>
+          <option value="CLAUDE_WEB">CLAUDE_WEB</option>
+          <option value="DEEPSEEK_WEB">DEEPSEEK_WEB</option>
+          <option value="CHATGPT_WEB">CHATGPT_WEB</option>
+        </select>
+        <button type="button" class="btn" id="fillSampleVerdictBtn">🧪 填入示例 JSON</button>
+        <button type="button" class="btn cyber-cta" id="validateVerdictBtn">⚡ 即时风控预检 &amp; 生成记账命令</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="muted small" style="margin-bottom:8px">把 Gemini / Claude / DeepSeek 网页版回复整段贴进来（自动剥离 <code>&lt;think&gt;</code> 思考块与 Markdown 代码块），现场执行 1.0x 零杠杆、禁杠杆ETF、个股上限与置信度预检，并生成一键记入 $50,000 影子赛马榜命令。</div>
+      <textarea id="extVerdictInput" rows="4" placeholder='直接粘贴大模型完整回复，例如：{"mode":"baseline_hold","target_weights":{"SHY":0.98},"confidence":0.82,"vetoed_tickers":[],"thesis":"维持防御","invalidation":"SPY重回SMA200"}' style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical"></textarea>
+      <div id="extVerdictOutput" style="margin-top:10px"></div>
+    </div>
+  </section>
+
   <!-- Pending Human-in-the-Loop Approval Tickets -->
   <section class="card" id="approvalQueueCard">
     <div class="card-h">
@@ -200,7 +222,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
 </main>
 
 <script src="dashboard/ops_health_and_theme.js?v=20261217q"></script>
-<script src="dashboard/cyber_theme.js?v=20261217v"></script>
+<script src="dashboard/cyber_theme.js?v=20261217w"></script>
 <script>
 (function(){
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -350,6 +372,75 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     document.getElementById('copyAiPromptBtn').onclick = () => copyText(promptTxt, `✅ 已复制投委会 Prompt（约 ${estTok} tokens），直接粘贴给 Gemini / Claude / DeepSeek！`);
     document.getElementById('copyRawJsonBtn').onclick = () => copyText(JSON.stringify(ctx || {}, null, 2), '✅ 已复制脱敏 ai_context_packet.json');
     document.getElementById('copyMcpCmdBtn').onclick = () => copyText('python ai_pm/mcp_server.py', '✅ 已复制 MCP 启动命令');
+
+    // 3.5 In-Browser External AI JSON Verdict Validator & Weight Diff
+    const FORBIDDEN_LEV = new Set(['TQQQ','SQQQ','UPRO','SPXU','SPXS','SOXL','SOXS','UVXY','SVXY','VXX','VIXY','LABU','LABD','TNA','TZA','TMF','TMV','QLD','QID','SSO','SDS','SH','PSQ','ARKK','MSTX','NVDL','TSLL']);
+    const ETF_WHITELIST = new Set(['SHY','SGOV','BIL','SHV','UUP','GLD','TLT','IEF','LQD','TIP','DBC','SLV','SPY','QQQ','EFA','EEM']);
+    const baseW = (ctx && ctx.portfolio && ctx.portfolio.baseline_x16_weights) || {SHY: 0.98};
+    function extractJsonReply(raw){
+      let s = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<reasoning>[\s\S]*?<\/reasoning>/gi, '').trim();
+      const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if(fence) s = fence[1].trim();
+      const i = s.indexOf('{'), j = s.lastIndexOf('}');
+      if(i === -1 || j <= i) return null;
+      const cand = s.slice(i, j + 1).replace(/,\s*([}\]])/g, '$1');
+      try{ const o = JSON.parse(cand); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null; }catch(_){ return null; }
+    }
+    function runBrowserVerdictCheck(){
+      const raw = (document.getElementById('extVerdictInput') || {}).value || '';
+      const cid = (document.getElementById('extContestantSel') || {}).value || 'GEMINI_WEB';
+      const out = document.getElementById('extVerdictOutput');
+      const obj = extractJsonReply(raw);
+      if(!obj || !obj.target_weights || typeof obj.target_weights !== 'object'){
+        out.innerHTML = '<div class="halt-banner halted" style="margin:0">❌ 未检测到有效 JSON 对象或缺少 <code>target_weights</code> 字段，请粘贴大模型完整 JSON 回复。</div>';
+        return;
+      }
+      const issues = [];
+      let totalW = 0;
+      const cleanW = {};
+      Object.entries(obj.target_weights).forEach(([k, v]) => {
+        const tk = String(k).toUpperCase().trim();
+        const w = Number(v);
+        if(!Number.isFinite(w) || w < 0){ issues.push(`禁止做空或非法权重: ${tk}=${v}`); return; }
+        if(FORBIDDEN_LEV.has(tk)){ issues.push(`违规杠杆/反向ETF被硬拦截: ${tk}`); return; }
+        if(!ETF_WHITELIST.has(tk) && w > 0.1001){ issues.push(`单只个股 ${tk} 权重 ${(w*100).toFixed(1)}% 超过 10% 上限`); }
+        cleanW[tk] = w;
+        totalW += w;
+      });
+      if(totalW > 0.9801) issues.push(`总仓位 ${(totalW*100).toFixed(1)}% 超过 98%（必须保留 ≥2% 现金防线）`);
+      const conf = Number(obj.confidence);
+      if(!Number.isFinite(conf) || conf < 0.55) issues.push(`置信度 ${Number.isFinite(conf)?(conf*100).toFixed(0)+'%':'缺失'} 低于 55% 门槛（将自动回退 X16_THERM）`);
+      const allTks = Array.from(new Set([...Object.keys(baseW), ...Object.keys(cleanW)])).sort();
+      const diffRows = allTks.map(tk => {
+        const bw = (Number(baseW[tk] || 0) * 100);
+        const pw = (Number(cleanW[tk] || 0) * 100);
+        const d = pw - bw;
+        return `<tr><td><strong>${esc(tk)}</strong></td><td class="num">${bw.toFixed(1)}%</td><td class="num">${pw.toFixed(1)}%</td><td class="num" style="font-weight:700;color:${Math.abs(d)<0.1?'#64748b':(d>0?'#15803d':'#b91c1c')}">${d>=0?'+':''}${d.toFixed(1)}%</td></tr>`;
+      }).join('');
+      const compactJson = JSON.stringify({mode:obj.mode||'web_verdict', target_weights:cleanW, confidence:Number.isFinite(conf)?conf:0.75, vetoed_tickers:obj.vetoed_tickers||[], thesis:String(obj.thesis||'').slice(0,120), invalidation:String(obj.invalidation||'').slice(0,80)});
+      const cliCmd = `python ai_pm/import_external_verdict.py --contestant ${cid} --enroll-arena --text '${compactJson.replace(/'/g, '')}'`;
+      out.innerHTML = `
+        <div class="memo-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <span><span class="badge ${issues.length ? 'warn' : 'ok'}">${issues.length ? '⚠️ 发现 ' + issues.length + ' 项硬风控预警' : '✅ 浏览器端硬风控预检全部通过'}</span> <span class="small muted" style="margin-left:6px">总仓位 ${(totalW*100).toFixed(1)}% · 现金 ${(Math.max(0,1-totalW)*100).toFixed(1)}% · 选手 ${esc(cid)}</span></span>
+            <button type="button" class="btn primary" id="copyEnrollCliBtn">📋 复制记入 $50K 赛马榜命令</button>
+          </div>
+          ${issues.length ? `<ul style="color:#dc2626;margin-bottom:8px">${issues.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          <div class="table-wrap"><table><thead><tr><th>标的</th><th class="num">冻结 X16_THERM 基准</th><th class="num">${esc(cid)} 提议</th><th class="num">相对调仓 Diff</th></tr></thead><tbody>${diffRows}</tbody></table></div>
+        </div>`;
+      const cBtn = document.getElementById('copyEnrollCliBtn');
+      if(cBtn) cBtn.onclick = () => copyText(cliCmd, `✅ 已复制 ${cid} 赛马记账命令！`);
+    }
+    const valBtn = document.getElementById('validateVerdictBtn');
+    if(valBtn) valBtn.onclick = runBrowserVerdictCheck;
+    const smpBtn = document.getElementById('fillSampleVerdictBtn');
+    if(smpBtn) smpBtn.onclick = () => {
+      const ta = document.getElementById('extVerdictInput');
+      if(ta){
+        ta.value = JSON.stringify({mode:'defensive_overlay', target_weights:{SHY:0.78, GLD:0.20}, confidence:0.78, vetoed_tickers:[], thesis:'再通胀象限下保留78%短债防线并配置20%黄金对冲通胀意外', invalidation:'核心CPI回落且SPY站稳SMA200'}, null, 2);
+        runBrowserVerdictCheck();
+      }
+    };
 
     // 4. Approval Queue
     const qBody = document.getElementById('approvalQueueBody');

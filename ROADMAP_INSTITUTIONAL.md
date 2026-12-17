@@ -171,3 +171,10 @@
 - [x] **15.1 独立 AI 操盘指挥塔网页（`ai_desk.html`）+ 四页互通导航与全站赛博暗黑模式收官**：独立展示紧急熔断红按钮状态、15 MCP 工具徽章、12/12 上岗大考、四角色投委会辩论实录、多模型 `$50,000` 影子赛马榜、待人工审批队列、SEC EDGAR 8-K 突发公告、桥水四象限、欧拉风险分解与 10 日 AI 决策日志；核心亮点为「📋 一键复制今日 AI 投委会 Prompt」（零 API 费即可直接粘贴到 Gemini / Claude / DeepSeek / ChatGPT 召开投委会）。
 - [x] **15.2 统一本地运维总控 CLI（`scripts/ops_master.py`）**：支持 `--status`（一屏中文全景运维仪表盘）、`--check`（串联 `security_audit.py` + `16/16 ci_health_doctor.py` + `preflight_live_check.py` 一键体检）与 `--ai-desk`（一键刷新 SEC 8-K 雷达 + 每日 AI 投委会 + 15 工具只读沙盒演练台）。
 - [x] **15.3 `ci_health_doctor.py` 与 `security_audit.py` 扩展至全部 4 个前端页面**（`index.html` / `performance.html` / `strategy_lab.html` / `ai_desk.html` 零断链 + 赛博暗黑高对比全覆盖）并跑通全仓 pytest 回归与 `34/34` 稳定性守卫。
+
+---
+
+## 阶段 16：零 API 费外部大模型闭环（JSON 决议预检 + 多模型赛马记账）与线上视觉验收（已完成 ✅）
+
+- [x] **16.1 外部大模型网页版决议审计与赛马记账器（`ai_pm/import_external_verdict.py`）**：支持直接输入 Gemini / Claude / DeepSeek / ChatGPT 网页版原始回复（自动剥离 `<think>` 与 Markdown 代码块），按 10 条硬风控笼校验、输出相对 `X16_THERM` 的仓位 Diff，并可通过 `--enroll-arena` 零 API 费正式记入 `$50,000` 多模型影子赛马榜。
+- [x] **16.2 `ai_desk.html` 网页端即时 JSON 决议预检台（`#verdictImporterCard`）**：浏览器本地零后端实时预检外部大模型 JSON 回复、展示相对 `X16_THERM` 调仓 Diff 并一键生成赛马记账 CLI 命令，同步完成明/暗双模式真机视觉验收。
