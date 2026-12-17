@@ -158,10 +158,13 @@ jobs:
                   missing_cn = any(not x.get("headline_cn") for x in (nd.get("market_news") or [])[:10])
                   ts = datetime.fromisoformat(str(nd.get("generated_at", "")).replace("Z", "+00:00"))
                   age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
-                  need_news = (not has_mkt) or has_err or missing_cn or (age_h >= 4.0)
+                  need_news = (not has_mkt) or has_err or missing_cn or (age_h >= 0.45)
+                  if not need_news:
+                      print(f"INFO: news_data.json is fresh ({age_h:.2f}h < 0.45h); skipping RSS fetch.")
               except Exception:
                   need_news = True
           if need_news:
+              print("INFO: refreshing news_data.json via $0 multi-source RSS...")
               subprocess.run([sys.executable, "dashboard/fetch_news.py", "--rss-fallback"], check=False)
           EOF
           python - << 'EOF'
@@ -370,6 +373,7 @@ jobs:
           if [ -f dashboard/data/serenity_verified.json ]; then git add dashboard/data/serenity_verified.json; fi
           if [ -f dashboard/data/decision_inputs.json ]; then git add dashboard/data/decision_inputs.json; fi
           if [ -f dashboard/data/ohlcv.json ]; then git add dashboard/data/ohlcv.json; fi
+          if [ -f dashboard/data/news_data.json ]; then git add dashboard/data/news_data.json; fi
           if [ -f dashboard/data/news_translations.json ]; then git add dashboard/data/news_translations.json; fi
           if [ -f dashboard/data/news_zh_cache.json ]; then git add dashboard/data/news_zh_cache.json; fi
           # Verified CAT/BAC targeted sample: exporter preserves old snapshot when

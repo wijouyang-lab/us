@@ -194,8 +194,10 @@ def test_macro_risk_radar_and_catalyst_timeline_and_theme(tmp_path):
     assert "cy-live-dot" in (ROOT / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
 
     wf = (ROOT / ".github" / "workflows" / "dashboard-data.yml").read_text(encoding="utf-8")
-    for fname in ("macro_risk_radar.json", "catalyst_timeline.json", "news_zh_cache.json"):
-        assert wf.count(fname) >= 2
+    for fname in ("macro_risk_radar.json", "catalyst_timeline.json", "news_data.json", "news_zh_cache.json"):
+        assert wf.count(fname) >= 3
+    assert "git add dashboard/data/news_data.json" in wf
+    assert "age_h >= 0.45" in wf
 
 
 def test_hawkish_fed_speech_and_news_sentiment_classification():

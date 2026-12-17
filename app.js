@@ -1665,7 +1665,12 @@
     }
     if (uEl) {
       var g = news.generated_at || '';
-      uEl.textContent = g ? ('更新 ' + g.replace('T', ' ').replace('Z', ' UTC')) : '';
+      var bjStr = '';
+      if (g) {
+        var ms = Date.parse(g);
+        if (isFinite(ms)) bjStr = fmtBJ(Math.floor(ms / 1000)) + ' 北京时间';
+      }
+      uEl.textContent = bjStr ? ('更新 ' + bjStr) : (g ? ('更新 ' + g.replace('T', ' ').replace('Z', ' UTC')) : '');
     }
     var hasMarket = Array.isArray(news.market_news) && news.market_news.length > 0;
     var hasTicker = news.ticker_news && Object.keys(news.ticker_news).some(function (k) {

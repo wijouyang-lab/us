@@ -409,10 +409,11 @@ def write_output(payload: dict, out_path: Path) -> None:
 
 
 RSS_MARKET_FEEDS = (
-    ("CNBC Markets", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+    ("CNBC Finance", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),
+    ("CNBC Investing", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"),
+    ("CNBC Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("CNBC Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
-    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
-    ("Google News US Markets", "https://news.google.com/rss/search?q=US+stock+market+OR+Federal+Reserve+OR+S%26P+500&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News US Markets", "https://news.google.com/rss/search?q=US+stock+market+OR+Federal+Reserve+OR+S%26P+500+when:1d&hl=en-US&gl=US&ceid=US:en"),
 )
 
 
@@ -429,10 +430,10 @@ def classify_macro_news_sentiment(text: str) -> str:
     if not t:
         return "neutral"
     bear_strong = (
-        "rate hike", "rate hikes", "raises rates", "raised interest rates", "raises interest rates",
+        "rate hike", "raises rates", "raised interest rates", "raises interest rates",
         "raising interest rates", "lifts key interest rate", "hikes rates", "more hikes",
         "additional hikes", "hawkish", "higher for longer", "tightening", "inflation is too high",
-        "sticky inflation", "recession", "sanctions", "tariff", "tariffs", "trade war",
+        "sticky inflation", "recession", "sanctions", "tariff", "trade war",
         "crash", "plunge", "selloff", "sell-off", "default", "shutdown", "hurting the us economy",
         "budget deficit", "deficit surged", "month low", "year low", "disappointing", "disappoints",
         "fell short", "hasn't done", "isn't riding to", "defy trump on rates", "costing the u.s.",
@@ -440,21 +441,21 @@ def classify_macro_news_sentiment(text: str) -> str:
         "赤字", "低点", "大幅下滑", "大幅低于预期", "持续疲软", "令人失望", "造成", "损失", "没有给",
     )
     bull_strong = (
-        "rate cut", "rate cuts", "cuts rates", "cut interest rates", "dovish", "easing",
+        "rate cut", "cuts rates", "cut interest rates", "dovish", "easing",
         "yields ease", "yields fall", "disinflation", "soft landing", "stimulus", "record high",
-        "beats expectations", "raises guidance", "buyback", "rebound", "rebounds", "rally", "rallies",
-        "surge", "surges", "soar", "soars",
-        "降息", "转鸽", "鸽派", "宽松", "扩表", "收益率回落", "软着陆", "刺激", "超预期", "创新高", "大涨", "反弹", "回购",
+        "beats expectations", "raises guidance", "buyback", "rebound", "rally", "rallies",
+        "surge", "soar", "jumps", "comeback", "boosts",
+        "降息", "转鸽", "鸽派", "宽松", "扩表", "收益率回落", "软着陆", "刺激", "超预期", "创新高", "大涨", "反弹", "回购", "提振",
     )
     bear_weak = (
-        "slump", "sink", "sinks", "fall", "falls", "drop", "drops", "miss", "misses",
-        "downgrade", "layoff", "layoffs", "warning", "warns", "cuts forecast", "cuts guidance",
-        "cuts spending", "job cuts", "loss", "losses", "weak", "inflation", "risk", "deficit", "debt",
+        "slump", "sink", "fall", "drop", "miss", "downgrade", "layoff", "warn",
+        "cuts forecast", "cuts guidance", "cuts spending", "job cuts", "loss", "weak",
+        "inflation", "risk", "deficit", "debt", "losing streak",
         "下跌", "大跌", "重挫", "低于预期", "下调", "裁员", "警告", "亏损", "通胀", "承压", "债务", "疲软", "放缓",
     )
     bull_weak = (
-        "beat", "beats", "upgrade", "strong", "growth", "profit", "optimistic", "gain", "gains",
-        "利好", "上涨", "上调", "增长", "盈利",
+        "beat", "upgrade", "strong", "growth", "profit", "optimistic", "gain", "rise", "climb", "advance",
+        "利好", "上涨", "上调", "增长", "盈利", "连涨",
     )
     b_score = 0
     s_score = 0
@@ -499,14 +500,19 @@ def _free_translate_headline_zh(text: str, timeout: int = 6) -> str:
 
 
 def fetch_market_news_rss_fallback(
-    max_items: int = 18,
+    max_items: int = 28,
     timeout: int = 8,
     translate_zh: bool = True,
     cache_path: Path | None = None,
 ) -> list[dict]:
-    """$0 free multi-source US financial RSS fallback when Finnhub general news times out or key is absent."""
+    """$0 free multi-source US financial RSS fallback when Finnhub general news times out or key is absent.
+
+    Blends the newest items from ALL configured feeds (never stops after feed #1) and sorts
+    strictly by publish timestamp descending so breaking US market headlines always appear first.
+    """
     out: list[dict] = []
     seen: set[str] = set()
+    per_feed_limit = max(12, max_items // 2)
     for src_label, url in RSS_MARKET_FEEDS:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; USQuantNews/1.0)"})
@@ -515,6 +521,7 @@ def fetch_market_news_rss_fallback(
             root = ET.fromstring(raw)
         except Exception:
             continue
+        feed_count = 0
         for item in root.findall(".//item"):
             headline = _clean_rss_text(item.findtext("title") or "")
             link = (item.findtext("link") or "").strip()
@@ -522,8 +529,14 @@ def fetch_market_news_rss_fallback(
             pub = item.findtext("pubDate") or ""
             if not headline or len(headline) < 12:
                 continue
-            k = headline.lower()[:72]
-            if k in seen:
+            item_src = src_label
+            if src_label.startswith("Google News") and " - " in headline:
+                head_part, pub_part = headline.rsplit(" - ", 1)
+                if len(head_part) >= 12 and 2 <= len(pub_part) <= 36:
+                    headline = head_part.strip()
+                    item_src = pub_part.strip()
+            k = re.sub(r"[^a-z0-9]+", " ", headline.lower()).strip()[:64]
+            if not k or k in seen:
                 continue
             seen.add(k)
             ts = int(time.time())
@@ -538,19 +551,19 @@ def fetch_market_news_rss_fallback(
             sent = classify_macro_news_sentiment(headline + " " + desc)
             out.append({
                 "headline": headline,
-                "source": src_label,
+                "source": item_src,
                 "url": link,
                 "datetime": ts,
                 "summary": desc if desc.lower() != headline.lower() else "",
                 "sentiment": sent,
                 "market_relevant": True,
             })
-            if len(out) >= max_items:
+            feed_count += 1
+            if feed_count >= per_feed_limit:
                 break
-        if len(out) >= max_items:
-            break
 
     out.sort(key=lambda x: int(x.get("datetime") or 0), reverse=True)
+    out = out[:max_items]
     if translate_zh and out:
         cp = cache_path or (DATA_DIR / "news_zh_cache.json")
         zh_cache: dict = {}
@@ -614,7 +627,7 @@ def run(api_key: str, tickers: list[str], include_market: bool,
             if tickers:
                 time.sleep(SLEEP_BETWEEN)
         if rss_fallback and not market_news:
-            rss_items = fetch_market_news_rss_fallback(max_items=18)
+            rss_items = fetch_market_news_rss_fallback(max_items=28)
             if rss_items:
                 market_news = rss_items
                 # Market fallback succeeded — clear market-level timeout error
@@ -699,7 +712,7 @@ def run(api_key: str, tickers: list[str], include_market: bool,
             except Exception:
                 zh_cache = {}
         zh_changed = False
-        for it in market_news[:25]:
+        for it in market_news[:28]:
             hl = str(it.get("headline") or "").strip()
             if not hl:
                 continue
