@@ -62,8 +62,12 @@ def test_mcp_jsonrpc_server_exposes_8_isolated_tools():
 
     r_list = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = {t["name"] for t in r_list["result"]["tools"]}
-    assert len(TOOL_SPECS) == 9
-    assert {"get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock", "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts"}.issubset(names)
+    assert len(TOOL_SPECS) == 11
+    assert {
+        "get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock",
+        "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts",
+        "get_macro_surprise_quadrant", "analyze_proposed_portfolio_risk",
+    }.issubset(names)
     # Physical isolation: NO live broker order execution tool exists
     assert not any("alpaca" in n or "ibkr" in n or "live_order" in n for n in names)
 
@@ -314,3 +318,39 @@ def test_sec_8k_reader_and_emergency_halt_red_button(tmp_path):
     )
     assert halted_res["model_id"] == "emergency_halt_lock_x16"
     assert halted_res["deviation_vs_x16_pct"] == 0.0
+
+
+def test_phase11_macro_quadrant_euler_risk_and_20case_fuzz(tmp_path):
+    from ai_pm.macro_surprise_engine import compute_macro_surprise_quadrant
+    from ai_pm.portfolio_risk_analyzer import analyze_portfolio_risk
+    from ai_pm.prompt_eval_bench import run_prompt_and_fuzz_benchmark
+
+    # 1. Macro Surprise & Bridgewater 4-Quadrant (with unit-mismatch guard on CPI!)
+    (tmp_path / "macro_forecast.json").write_text(json.dumps({
+        "items": [
+            {"key": "unrate", "indicator": "失业率", "forecast": 4.1, "actual": 4.4},
+            {"key": "cpi_yoy", "indicator": "CPI", "forecast": 0.3, "actual": 3.7},  # unit mismatch -> skipped!
+            {"key": "core_cpi_yoy", "indicator": "核心CPI", "forecast": 2.8, "actual": 3.1},
+        ]
+    }), encoding="utf-8")
+    (tmp_path / "macro_indicators.json").write_text(json.dumps({
+        "items": [{"key": "core_cpi_yoy", "value": 3.1}, {"key": "nonfarm", "value": 35.0}, {"key": "ism", "value": 47.5}]
+    }), encoding="utf-8")
+    mq = compute_macro_surprise_quadrant(data_dir=tmp_path, out_path=tmp_path / "mq.json")
+    assert mq["quadrant"] == "STAGFLATION"
+    assert any(c["key"] == "cpi_yoy" and c["status"] == "SKIPPED_UNIT_MISMATCH" for c in mq["components"])
+
+    # 2. Pure-NumPy Euler Risk, VaR, Beta & High-Correlation Pair Scanner (via live local CSV)
+    rk = analyze_portfolio_risk({"UUP": 0.62, "SHY": 0.36}, equity_usd=50000.0)
+    assert rk["ann_vol_pct"] > 0 and rk["var_95_1d_usd"] <= 0
+    assert abs(sum(x["risk_contrib_pct"] for x in rk["euler_risk_contributions"]) - 100.0) < 0.2
+    # High correlation check between SPY and QQQ
+    rk_corr = analyze_portfolio_risk({"SPY": 0.50, "QQQ": 0.48}, equity_usd=50000.0)
+    assert any("SPY-QQQ" in w["pair"] or "QQQ-SPY" in w["pair"] for w in rk_corr["high_correlation_warnings"])
+
+    # 3. 20-Case Reasoning-Model (<think>) Fuzz & Token Budget Benchmark
+    fb = run_prompt_and_fuzz_benchmark()
+    assert fb["all_passed"] is True
+    assert fb["fuzz_passed"] == 20 and fb["fuzz_total"] == 20
+    assert fb["token_budget_ok"] is True
+    assert (ROOT / "docs" / "AI_PM_ARCHITECTURE.md").exists()

@@ -131,3 +131,11 @@
 - [x] **10.1 SEC EDGAR `$0` 官方 8-K 突发重大公告雷达（`ai_pm/sec_filing_reader.py`）**：严格按官方 `filingDate` 扫描持仓与标普龙头（自动分级 Item `4.02` 财报重述 / `4.01` 审计师变更 / `1.03` 破产 / `3.01` 退市 / `5.02` 高管变动 / `2.02` 业绩发布），已接入 `ai_context_packet.json`、空头挑刺官排雷逻辑、`review.yml` 与 MCP 工具 #9（`fetch_sec_8k_alerts`）。
 - [x] **10.2 紧急一键断电红按钮与 60 秒应急手册**：新增 `scripts/emergency_halt.py`（`--halt-ai` 强制锁回冻结 `X16_THERM` 且零 LLM 调用、`--cancel-broker-orders` 支持乾跑与确认撤单）与 `docs/DISASTER_RECOVERY_RUNBOOK.md`。
 - [x] **10.3 `performance.html` AI 10 日归因表/审批队列/12 题明细升级 + 代码废弃警告清零**：完成前端全透明展示并清理 `quant_production.py` `datetime.utcnow()` 与 `test_turnover_cost_analysis.py` Pandas 警告。
+
+---
+
+## 阶段 11：宏观意外四象限、欧拉风险分解与推理模型 `<think>` 容错加固（已完成 ✅）
+
+- [x] **11.1 宏观意外指数与桥水四象限引擎（`ai_pm/macro_surprise_engine.py` + MCP 工具 #10）**：基于 `macro_forecast.json` / `macro_indicators.json` 自动过滤月率/年率错配脏数据，实时输出美国宏观意外得分（`-100..+100`）与桥水四象限体制判定，写入 `dashboard/data/macro_surprise_quadrant.json` 并接入 `ai_context_packet.json`。
+- [x] **11.2 纯 NumPy 组合协方差 / VaR / Beta / 欧拉风险贡献诊断器（`ai_pm/portfolio_risk_analyzer.py` + MCP 工具 #11）**：支持 AI 下单前毫秒级量化评估拟建组合的 60 日波动、95% 单日 VaR/CVaR、对 SPY Beta、高相关性预警对与精确欧拉风险贡献占比。
+- [x] **11.3 推理大模型 `<think>` 解析加固 + 20 组模糊压测与全景架构文档**：加固 `ai_pm/llm_router.py` 兼容 DeepSeek-R1/Gemini/Claude 思考块与尾逗号畸形输出；新增 `ai_pm/prompt_eval_bench.py`（`20/20 PASS`）与 `docs/AI_PM_ARCHITECTURE.md`。

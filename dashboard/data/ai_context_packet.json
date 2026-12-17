@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-17T15:44:21Z",
+  "generated_at": "2026-12-17T15:48:12Z",
   "asof_date": "2026-12-16",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -59,7 +59,12 @@
     "fed_net_liq_13w_chg_b": 18.46,
     "spy_ret_20d_pct": -4.66,
     "spy_ret_63d_pct": -8.6,
-    "sp500_above_sma200_pct": 37.4
+    "sp500_above_sma200_pct": 37.4,
+    "bridgewater_quadrant": "REFLATION",
+    "bridgewater_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
+    "macro_surprise_index": -10.6,
+    "growth_impulse": 2.6,
+    "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
     "news_bullish_count": 7,
@@ -618,12 +623,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 1.49,
-      "broker_paper": 17.3,
-      "macro_risk_radar": 0.13,
-      "news_data": 0.38,
-      "policy_radar": 0.14,
-      "sp500_leaders": 0.13
+      "mom_stop12_5": 1.55,
+      "broker_paper": 17.36,
+      "macro_risk_radar": 0.19,
+      "news_data": 0.44,
+      "policy_radar": 0.2,
+      "sp500_leaders": 0.2
     },
     "stale_feeds": []
   },

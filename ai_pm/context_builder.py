@@ -252,6 +252,11 @@ def build_ai_context_packet(
         }
         for e in (sec_8k.get("events") or [])[:8]
     ]
+    try:
+        from ai_pm.macro_surprise_engine import compute_macro_surprise_quadrant
+        macro_quad = compute_macro_surprise_quadrant(data_dir=data_dir, out_path=data_dir / "macro_surprise_quadrant.json")
+    except Exception:
+        macro_quad = {}
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -269,7 +274,14 @@ def build_ai_context_packet(
             "open_positions": open_positions,
             "broker_positions": broker_positions,
         },
-        "macro_and_crisis": macro_brief,
+        "macro_and_crisis": {
+            **macro_brief,
+            "bridgewater_quadrant": macro_quad.get("quadrant"),
+            "bridgewater_quadrant_zh": macro_quad.get("quadrant_label_zh"),
+            "macro_surprise_index": macro_quad.get("macro_surprise_index"),
+            "growth_impulse": macro_quad.get("growth_impulse"),
+            "inflation_impulse": macro_quad.get("inflation_impulse"),
+        },
         "sentiment_and_policy": {
             "news_bullish_count": n_bull,
             "news_bearish_count": n_bear,

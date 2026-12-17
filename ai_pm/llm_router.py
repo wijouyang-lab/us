@@ -42,46 +42,92 @@ class ModelEndpoint:
 
 
 def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
-    """Fault-tolerant JSON object extractor (strips ```json fences and surrounding chatter)."""
-    txt = str(raw_text or "").strip()
+    """Fault-tolerant JSON object extractor hardened for reasoning LLMs.
+
+    Handles:
+      - <think>...</think> and <reasoning>...</reasoning> blocks (DeepSeek-R1 / QwQ / Claude / Gemini Thinking)
+      - UTF-8 BOM, markdown ```json fences, surrounding commentary
+      - Trailing commas before '}' or ']'
+      - Multiple JSON fragments (returns the last complete valid dict if reasoning emitted earlier braces)
+    """
+    txt = str(raw_text or "").lstrip("\ufeff").strip()
     if not txt:
         return None
-    txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.IGNORECASE)
-    txt = re.sub(r"\s*```$", "", txt)
-    try:
-        obj = json.loads(txt)
-        return obj if isinstance(obj, dict) else None
-    except Exception:
-        pass
-    start = txt.find("{")
-    if start < 0:
+    # Strip thinking/reasoning blocks (including unclosed trailing think tag if truncated)
+    txt = re.sub(r"(?is)<(?:think|reasoning|analysis)>.*?</(?:think|reasoning|analysis)>", " ", txt)
+    txt = re.sub(r"(?is)<(?:think|reasoning|analysis)>.*$", " ", txt).strip()
+    if not txt:
         return None
-    depth = 0
-    in_str = False
-    esc = False
-    for i in range(start, len(txt)):
-        ch = txt[i]
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == '"':
-                in_str = False
+    # Remove markdown code fence markers anywhere
+    txt = re.sub(r"```(?:json)?", "", txt, flags=re.IGNORECASE).strip()
+
+    def _reject_constant(val: str) -> Any:
+        raise ValueError(f"Non-standard JSON constant forbidden: {val}")
+
+    def _try_parse(candidate: str) -> Optional[Dict[str, Any]]:
+        try:
+            obj = json.loads(candidate, parse_constant=_reject_constant)
+            return obj if isinstance(obj, dict) else None
+        except Exception:
+            # Repair common LLM trailing commas before } or ]
+            repaired = re.sub(r",\s*([}\]])", r"\1", candidate)
+            try:
+                obj = json.loads(repaired, parse_constant=_reject_constant)
+                return obj if isinstance(obj, dict) else None
+            except Exception:
+                return None
+
+    # If the entire payload is strictly a JSON array (not an object), reject cleanly
+    if txt.startswith("[") and txt.endswith("]"):
+        try:
+            if isinstance(json.loads(txt, parse_constant=_reject_constant), list):
+                return None
+        except Exception:
+            pass
+
+    direct = _try_parse(txt)
+    if direct is not None:
+        return direct
+
+    # Scan all top-level balanced {...} objects and prefer the LAST valid dict (after any prose)
+    found: List[Dict[str, Any]] = []
+    i = 0
+    n = len(txt)
+    while i < n:
+        if txt[i] != "{":
+            i += 1
             continue
-        if ch == '"':
-            in_str = True
-        elif ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                try:
-                    obj = json.loads(txt[start:i + 1])
-                    return obj if isinstance(obj, dict) else None
-                except Exception:
-                    return None
-    return None
+        depth = 0
+        in_str = False
+        esc = False
+        end_idx = -1
+        for j in range(i, n):
+            ch = txt[j]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end_idx = j
+                    break
+        if end_idx > i:
+            parsed = _try_parse(txt[i : end_idx + 1])
+            if parsed is not None:
+                found.append(parsed)
+            i = end_idx + 1
+        else:
+            break
+    return found[-1] if found else None
 
 
 def _check_and_add_budget(est_tokens: int, budget_path: Path = BUDGET_PATH, cap: int = DEFAULT_DAILY_TOKEN_CAP) -> Tuple[bool, int]:
