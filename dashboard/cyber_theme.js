@@ -1,18 +1,17 @@
-/* ⚡ OMEGA QUANT COMMAND CENTER v4 (Cinematic Hedge-Fund Sci-Fi Motion Engine)
+/* ⚡ OMEGA QUANT COMMAND CENTER v4.1 (Cinematic Hedge-Fund Sci-Fi Motion Engine)
  * Pure presentation layer — ZERO modifications to X16_THERM strategy or production ledgers.
- * Dynamic Motion Suite (100% local Canvas + CSS + Web Audio API, zero external CDN deps):
- *   1. Fullscreen 60fps Canvas: Neural Constellation Network + Subtle Matrix Quant Telemetry Rain + Click Shockwave Ripples
+ * Dynamic Motion Suite (100% local Canvas + CSS, zero audio/SFX, zero external CDN deps):
+ *   1. Fullscreen 60fps Canvas: Neural Constellation Network + Matrix Quant Telemetry Rain + Click Shockwaves
  *   2. Real-Time 3D Rotating Wireframe Financial Globe Canvas with Glowing Global Hubs & Capital-Flow Laser Arcs
  *   3. Live 60fps Quant Spectrum & Dual-Harmonic Oscilloscope Canvas inside the Command HUD
- *   4. Energized Flowing Conic-Gradient Laser Perimeter Border + 1.0s Holographic Scramble Boot Decode
+ *   4. Energized Flowing Conic-Gradient Laser Perimeter Border + 0.9s Holographic Scramble Boot Decode
  *   5. Subtle 3D Perspective Tilt + Specular Mouse Spotlight on KPI / Brief Cards + Tab Holographic Slide-In
- *   6. Optional Web Audio API Synthesized Sci-Fi HUD Tactical Click/Hover SFX (muted by default; 1-click toggle)
+ *   6. Silky 60fps rAF-driven ● LIVE Neon Ticker Tape (immune to OS reduced-motion freeze; pauses on hover)
  */
 (function () {
   'use strict';
   const KEY = 'invest_terminal_cyber';
-  const SFX_KEY = 'invest_terminal_sfx';
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // Motion is explicitly controlled via the ⚡ 赛博终端 ON/OFF toggle button
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const css = `
@@ -315,29 +314,21 @@
     display: inline-flex; align-items: center; gap: 5px;
   }
   #cyTape .cy-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; animation: cyDot 1.4s ease-in-out infinite; }
-  #cyTape .cy-track { display: inline-block; padding-left: 92px; animation: cyTape 62s linear infinite; }
-  #cyTape:hover .cy-track { animation-play-state: paused; }
+  #cyTape .cy-track { display: inline-flex; align-items: center; width: max-content; will-change: transform; padding-left: 88px; }
   #cyTape .cy-i { margin: 0 16px; color: #94a3b8; }
   #cyTape .cy-i b { color: #f1f5f9; margin-right: 5px; }
   #cyTape .up { color: #34d399; text-shadow: 0 0 9px rgba(52,211,153,.52); }
   #cyTape .dn { color: #fb7185; text-shadow: 0 0 9px rgba(251,113,133,.52); }
   #cyTape .cy-tag { color: #38bdf8; text-shadow: 0 0 9px rgba(56,189,248,.52); }
 
-  /* === Cyber & SFX Toggle Pills === */
-  #cyberToggleBtn, #cySfxBtn {
+  /* === Cyber Toggle Pill === */
+  #cyberToggleBtn {
     display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
     border: 1px solid rgba(0,229,255,.45); background: #050814; color: #67e8f9;
     font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
     box-shadow: 0 0 12px rgba(0,229,255,.22); transition: all .2s ease;
   }
-  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed); color: #ffffff; border-color: transparent; box-shadow: 0 0 18px rgba(0,229,255,.48); }
-  #cySfxBtn.on { background: rgba(16,185,129,.22); border-color: #34d399; color: #34d399; box-shadow: 0 0 14px rgba(52,211,153,.35); }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.cyber-theme body::before, html.cyber-theme body::after, #cyTape .cy-track, #cyLaserBeam,
-    html.cyber-theme #dailyActionBrief, html.cyber-theme #dailyActionBrief::after,
-    #cyCommandHud::before, #cyTape .cy-live-dot, html.cyber-theme .tab-panel { animation: none !important; }
-  }`;
+  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed); color: #ffffff; border-color: transparent; box-shadow: 0 0 18px rgba(0,229,255,.48); }`;
 
   const st = document.createElement('style');
   st.id = 'cyberThemeCss';
@@ -374,31 +365,6 @@
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved !== '0') apply(true, false);
-
-  // =========================================================================
-  // 0. Synthesized Web Audio API Sci-Fi HUD Tactical Sound Effects (Optional)
-  // =========================================================================
-  let sfxOn = false;
-  try { sfxOn = localStorage.getItem(SFX_KEY) === '1'; } catch (e) {}
-  let audioCtx = null;
-  function playBeep(freq, dur, type, vol) {
-    if (!sfxOn || !isOn()) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
-      gain.gain.setValueAtTime(vol || 0.035, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + dur);
-    } catch (e) {}
-  }
 
   // =========================================================================
   // 1. Snappy 0.9s Cinematic Boot Lock-On Overlay (once per browser tab session)
@@ -481,7 +447,6 @@
     window.addEventListener('click', e => {
       if (!isOn()) return;
       ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 135, alpha: 0.75 });
-      if (e.target && e.target.closest && e.target.closest('button')) playBeep(680, 0.065, 'triangle', 0.04);
     }, { passive: true });
 
     function tick() {
@@ -876,29 +841,14 @@
       b.type = 'button';
       b.id = 'cyberToggleBtn';
       b.textContent = isOn() ? '⚡ 赛博终端 ON' : '⚡ 赛博终端';
-      b.onclick = () => { apply(!isOn(), true); playBeep(820, 0.08, 'sine', 0.04); };
-
-      const sfxBtn = document.createElement('button');
-      sfxBtn.type = 'button';
-      sfxBtn.id = 'cySfxBtn';
-      sfxBtn.title = '开启/关闭科幻 HUD 交互提示音（Web Audio 合成）';
-      sfxBtn.textContent = sfxOn ? '🔊 音效' : '🔇 音效';
-      if (sfxOn) sfxBtn.classList.add('on');
-      sfxBtn.onclick = () => {
-        sfxOn = !sfxOn;
-        try { localStorage.setItem(SFX_KEY, sfxOn ? '1' : '0'); } catch (e) {}
-        sfxBtn.textContent = sfxOn ? '🔊 音效' : '🔇 音效';
-        sfxBtn.classList.toggle('on', sfxOn);
-        if (sfxOn) playBeep(960, 0.09, 'triangle', 0.05);
-      };
+      b.onclick = () => apply(!isOn(), true);
 
       const themeBtn = document.getElementById('themeToggleBtn');
       if (themeBtn && themeBtn.parentNode) {
         themeBtn.parentNode.insertBefore(b, themeBtn.nextSibling);
-        themeBtn.parentNode.insertBefore(sfxBtn, b.nextSibling);
       } else {
         const slot = document.querySelector('.nav-links') || document.querySelector('header.top > div:last-child') || document.getElementById('tabbar');
-        if (slot) { slot.appendChild(b); slot.appendChild(sfxBtn); }
+        if (slot) slot.appendChild(b);
       }
     }
   }
@@ -910,8 +860,27 @@
     const tape = document.createElement('div');
     tape.id = 'cyTape';
     tape.innerHTML = '<span class="cy-live"><span class="cy-live-dot"></span>LIVE</span>'
-      + '<div class="cy-track"><span class="cy-i">⚡ OMEGA QUANT TERMINAL · X16_THERM · PAPER US-50000-001 · SYNCING MARKET TELEMETRY…</span></div>';
+      + '<div class="cy-track" id="cyTapeTrack"><span class="cy-i">⚡ OMEGA QUANT TERMINAL · X16_THERM · PAPER US-50000-001 · SYNCING MARKET TELEMETRY…</span></div>';
     anchor.parentNode.insertBefore(tape, anchor);
+
+    let paused = false;
+    tape.addEventListener('mouseenter', () => { paused = true; });
+    tape.addEventListener('mouseleave', () => { paused = false; });
+
+    let offsetX = 0;
+    let halfWidth = 0;
+    let lastT = performance.now();
+    function spinTape(now) {
+      requestAnimationFrame(spinTape);
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      if (!isOn() || paused || document.hidden || halfWidth <= 10) return;
+      offsetX -= 52 * dt; // smooth 52px/sec constant glide
+      if (Math.abs(offsetX) >= halfWidth) offsetX += halfWidth;
+      const tr = document.getElementById('cyTapeTrack');
+      if (tr) tr.style.transform = `translate3d(${offsetX.toFixed(1)}px,0,0)`;
+    }
+    requestAnimationFrame(spinTape);
 
     Promise.all([
       fetch('./dashboard/data/x11_shadow_race.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -945,9 +914,12 @@
         if (vt != null) html += `<span class="cy-i"><b>VIX/3M</b><span class="${vt >= 0.9 ? 'dn' : 'up'}">${Number(vt).toFixed(2)}x</span></span>`;
       }
       if (!html) return;
-      const track = tape.querySelector('.cy-track');
-      track.innerHTML = html + html;
-      track.style.paddingLeft = '92px';
+      const track = document.getElementById('cyTapeTrack');
+      if (!track) return;
+      track.innerHTML = `<span class="cy-half" style="display:inline-flex;align-items:center">${html}</span>`
+        + `<span class="cy-half" style="display:inline-flex;align-items:center">${html}</span>`;
+      const firstHalf = track.querySelector('.cy-half');
+      if (firstHalf) halfWidth = firstHalf.getBoundingClientRect().width || (track.scrollWidth / 2);
     });
   }
 
