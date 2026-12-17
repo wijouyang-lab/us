@@ -213,3 +213,23 @@ def test_hawkish_fed_speech_and_news_sentiment_classification():
     cy_txt = (ROOT / "dashboard" / "cyber_theme.js").read_text(encoding="utf-8")
     assert "cyCommandHud" in cy_txt and "cyCanvas" in cy_txt and "cyClkNy" in cy_txt
 
+
+def test_ibkr_migration_drill_and_weekly_report(tmp_path):
+    from scripts.generate_weekly_report import build_weekly_report
+    from scripts.ibkr_migration_drill import run_ibkr_migration_drill
+
+    drill = run_ibkr_migration_drill()
+    assert drill["passed"] is True
+    assert drill["orders_rehearsed"] == 3
+    assert all(drill["checks"].values())
+
+    rep = build_weekly_report(
+        out_md=tmp_path / "weekly.md",
+        out_json=tmp_path / "weekly.json",
+        notify=False,
+    )
+    assert (tmp_path / "weekly.md").exists()
+    assert (tmp_path / "weekly.json").exists()
+    assert "X16_THERM" in rep["markdown"]
+    assert "crisisReplayOut" in (ROOT / "performance.html").read_text(encoding="utf-8")
+

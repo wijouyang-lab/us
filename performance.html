@@ -90,13 +90,14 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
         <button type="button" class="btn" data-cap="300000">$300K</button>
       </div>
       <div class="kpis" id="capCalcOut" style="margin-bottom:0"></div>
+      <div id="crisisReplayOut" style="margin-top:12px"></div>
     </div>
   </section>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
 <script src="dashboard/ops_health_and_theme.js?v=20261217k"></script>
-<script src="dashboard/cyber_theme.js?v=20261217q"></script>
+<script src="dashboard/cyber_theme.js?v=20261217r"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
@@ -327,6 +328,24 @@ function renderCapCalc(){
     {lbl:'99% 百年极端回撤心理底线',val:`-${f0(cap*0.222)} (-22.2%)`,sub:`常规 95% 坏年回撤约 -${f0(cap*0.115)} (-11.5%) · 仅 SPY 的 1/3`,col:'#b91c1c'},
     {lbl:'Round 90 期权备兑 VRP 解锁状态',val:optReady?`✅ 已解锁 (${contracts} 张 SPY Call)`:'⏳ 建议 ≥ $120K 解锁',sub:optReady?'可按 50% 名义本金平滑卖月度 +4% OTM Call（IBKR 3/4 级）':'1 张 SPY 合约名义本金约 $60K；当前专心跑 1.0x 现货最稳',col:optReady?'#166534':'#92400e'},
   ].map(k=>`<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="font-size:17px;color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+
+  const crEl=document.getElementById('crisisReplayOut');
+  if(crEl){
+    const crises=[
+      {name:'2008 全球金融危机 (GFC)',spyDd:0.552,x16Dd:0.068,note:'熊市温度计切换 UUP/SHY/TLT，回撤仅大盘 1/8'},
+      {name:'2020 疫情闪崩熔断 (COVID)',spyDd:0.337,x16Dd:0.074,note:'快速降仓避险，约 2 个月修复新高'},
+      {name:'2022 暴力加息股债双杀',spyDd:0.245,x16Dd:0.049,note:'利率门控自动避开长债转持短债/美元，跑赢大盘近 20%'},
+    ];
+    crEl.innerHTML='<div style="font-size:12px;font-weight:800;margin-bottom:8px;color:#0f172a">📉 历史三大极端危机真实压力回放（按当前输入本金 '+f0(cap)+' 换算最大浮亏对比）</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">'
+      +crises.map(c=>`<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc">`
+        +`<div style="font-size:12px;font-weight:800;color:#0f172a">${c.name}</div>`
+        +`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;font-variant-numeric:tabular-nums">`
+        +`<span style="color:#166534;font-weight:800">X16_THERM: -${f0(cap*c.x16Dd)} (-${(c.x16Dd*100).toFixed(1)}%)</span>`
+        +`<span style="color:#b91c1c;font-weight:700">SPY: -${f0(cap*c.spyDd)} (-${(c.spyDd*100).toFixed(1)}%)</span></div>`
+        +`<div style="font-size:11px;color:#64748b;margin-top:4px">🛡️ 少亏约 <strong>${f0(cap*(c.spyDd-c.x16Dd))}</strong> · ${c.note}</div></div>`).join('')
+      +'</div>';
+  }
 }
 document.getElementById('capInput')?.addEventListener('input',renderCapCalc);
 document.querySelectorAll('[data-cap]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('capInput');if(i){i.value=b.getAttribute('data-cap');renderCapCalc();}}));

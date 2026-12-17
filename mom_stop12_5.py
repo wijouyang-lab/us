@@ -1122,8 +1122,13 @@ def execute(paths=None):
                     keep.append(d)
                     continue
                 if tgt_val < cur_val:
-                    trim_sh = (cur_val - tgt_val) / px
+                    trim_sh = float(math.floor((cur_val - tgt_val) / px))
                     trim_sh = min(trim_sh, cur_sh)
+                    if trim_sh < 1.0:
+                        d = dict(rec)
+                        d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": "rebalance held (integer trim < 1 share)"})
+                        keep.append(d)
+                        continue
                     trim_amt = trim_sh * px
                     trim_cost = trim_amt * 0.001
                     basis = float(existing_pos.loc[idx, "cost_basis"]) * (trim_sh / cur_sh)
@@ -1143,10 +1148,10 @@ def execute(paths=None):
                     txn = pd.DataFrame(tr)
                     fills += 1
                     continue
-                add_sh = min((tgt_val - cur_val) / px, cash / (px * 1.001))
-                if add_sh <= 1e-9:
+                add_sh = float(math.floor(min((tgt_val - cur_val) / px, cash / (px * 1.001))))
+                if add_sh < 1.0:
                     d = dict(rec)
-                    d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": "rebalance held (insufficient free cash for top-up)"})
+                    d.update({"status": "FILLED", "execution_status": "FILLED", "actual_execution_date": str(ex.date()), "execution_price": px, "reason": "rebalance held (insufficient free cash for >= 1 integer share)"})
                     keep.append(d)
                     continue
                 add_amt = add_sh * px
@@ -1163,8 +1168,9 @@ def execute(paths=None):
                 txn = pd.DataFrame(tr)
                 fills += 1
                 continue
-            sh = min(shares, cash / (px * 1.001)) if shares > 0 else min((cur_eq * tw) / px, cash / (px * 1.001))
-            if sh <= 0:
+            raw_sh_buy = min(shares, cash / (px * 1.001)) if shares > 0 else min((cur_eq * tw) / px, cash / (px * 1.001))
+            sh = float(math.floor(raw_sh_buy))
+            if sh < 1.0:
                 keep.append(dict(rec))
                 continue
             amount = sh * px

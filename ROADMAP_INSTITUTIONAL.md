@@ -78,3 +78,13 @@
 - [x] **4.2 逐笔执行质量与熔断审计（`scripts/execution_audit.py`）**：接入 `alpaca-paper.yml` 与 `performance.html`，持久审计限价成交率、保护带改善 bps、到达价滑点与 Kill Switch 历史巡检日志。
 - [x] **4.3 策略实验室新增只读防守参照 `X16_DEF_CTA20`**：在 `shadow_race.py` 新增 `80% X16_THERM + 20% 纯宏观 CTA` 实盘只读对照。
 - [x] **4.4 非价量宏观 + 数学物理跨资产盲测（`2006–2021` IS → `2022–2026` 唯一终考）**：测试 Marchenko-Pastur RMT 去噪、层次风险平价 HRP、精确 ERC、纯非价量宏观 Carry（FRED `DFII10`/`T10YIE`/`NFCI` + EDGAR 盈利广度）与 Kritzman 特征值吸收率；完整报告归档于 `docs/PHASE4_MATH_NONPV_CROSS_ASSET_REPORT.md`。
+
+---
+
+## 阶段 5：IBKR 迁移加固、整股对齐、开源终端集成与自动化运维（已完成 ✅）
+
+- [x] **5.1 外部单源定时与全链路系统心跳**：6 条业务工作流迁移至外部触发，顶部折叠式系统监控胶囊（`#sysDockBtn`）聚合全部 9 条链路，任一失败自动点亮闪烁红灯 `🚨 警报`。
+- [x] **5.2 5 合 1 免费开源能力集成**：本地托管 TradingView `lightweight-charts` v5.4.0 交互缩放图表、SEC EDGAR 官方免费 Form 13F（5 大顶级机构）& Form 4 高管增减持雷达、纯 NumPy QuantStats 机构风险归因与 6×6 相关性热力图、Finviz 行业树图、RFC 5545 宏观/FOMC `.ics` 日历订阅、`$0` 手机秒级推送（`notifications/alert_dispatcher.py` + `docs/MOBILE_ALERTS_SETUP.md`）。
+- [x] **5.3 6-Tab OMEGA 赛博指挥舱与移动端适配**：新增「📌 今日 10 秒投资速览」、华尔街危机三合一预警仪（HY OAS / 10Y-2Y / VIX-VIX3M）、未来 45 天催化时间轴、3D 线框地球与实时双时区钟、全站暗黑毛玻璃高对比度及 390px 手机竖屏自适应；金融新闻 18/18 免费中文翻译与央行鹰鸽加权情绪分类。
+- [x] **5.4 IBKR 迁移加固与本地理论账本整股对齐**：加固 `brokers/ibkr_paper.py`（补齐 `submit_moc_order`、全单 `outsideRth=False`、严格整股校验、`ping_session` 保活）、新增离线演练 `scripts/ibkr_migration_drill.py` 与 `docs/IBKR_MIGRATION_RUNBOOK.md`；将 `mom_stop12_5.py` 未来所有调仓/买入成交同步对齐为纯整数股（零改动 `X16_THERM` 选股信号与历史记录）。
+- [x] **5.5 历史三大危机回放器、自动周报与全仓库 1,500+ 回归审计**：`performance.html` 新增 2008/2020/2022 危机回撤压力对比器；新增 `scripts/generate_weekly_report.py`（产出 `docs/LATEST_WEEKLY_REPORT.md` 与 `dashboard/data/weekly_report.json` 并支持 `--notify` 手机推送）。

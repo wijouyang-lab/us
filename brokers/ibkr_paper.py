@@ -103,21 +103,55 @@ class IBKRPaperAdapter(BrokerAdapter):
         self._sess.headers.update({"Accept": "application/json", "Content-Type": "application/json"})
         self._conid_cache: Dict[str, int] = {}
 
-    def _req(self, method: str, path: str, params=None, json_body=None):
+    def _req(self, method: str, path: str, params=None, json_body=None, retries: int = 2):
         url = f"{self._base_url}/{path.lstrip('/')}"
-        resp = self._sess.request(
-            method,
-            url,
-            params=params,
-            json=json_body,
-            timeout=self._timeout,
-            verify=self._verify_ssl,
-        )
-        if resp.status_code >= 400:
-            raise RuntimeError(f"IBKR Gateway {method} {path} failed ({resp.status_code}): {resp.text[:300]}")
-        if not resp.text.strip():
-            return {}
-        return resp.json()
+        last_exc: Optional[Exception] = None
+        for attempt in range(max(1, int(retries))):
+            try:
+                resp = self._sess.request(
+                    method,
+                    url,
+                    params=params,
+                    json=json_body,
+                    timeout=self._timeout,
+                    verify=self._verify_ssl,
+                )
+                if resp.status_code in (502, 503, 504) and attempt + 1 < retries:
+                    continue
+                if resp.status_code >= 400:
+                    raise RuntimeError(f"IBKR Gateway {method} {path} failed ({resp.status_code}): {resp.text[:300]}")
+                if not resp.text.strip():
+                    return {}
+                return resp.json()
+            except RuntimeError:
+                raise
+            except Exception as exc:
+                last_exc = exc
+                if attempt + 1 >= retries:
+                    raise
+        raise RuntimeError(f"IBKR Gateway {method} {path} failed: {last_exc}")
+
+    def ping_session(self) -> bool:
+        """Keep IBKR Client Portal Gateway session alive via /tickle and verify auth status."""
+        try:
+            self._req("POST", "/tickle", retries=1)
+            auth = self._req("GET", "/iserver/auth/status", retries=1) or {}
+            return bool(auth.get("authenticated", False))
+        except Exception:
+            return False
+
+    @staticmethod
+    def _strict_int_qty(qty: object) -> int:
+        """Enforce strict integer shares (IBKR rejects fractional shares on standard LMT/STP/MOC orders)."""
+        if isinstance(qty, bool):
+            raise ValueError(f"Invalid boolean qty: {qty}")
+        if isinstance(qty, float):
+            if not math.isfinite(qty) or not qty.is_integer():
+                raise ValueError(f"Fractional share qty not supported on IBKR: {qty}")
+        iqty = int(qty)
+        if iqty < 1:
+            raise ValueError(f"Integer share qty >= 1 required, got {qty}")
+        return iqty
 
     def _resolve_conid(self, symbol: str) -> int:
         sym = symbol.strip().upper()
@@ -311,9 +345,7 @@ class IBKRPaperAdapter(BrokerAdapter):
         client_order_id: str,
         time_in_force: str = "day",
     ) -> OrderResult:
-        iqty = int(qty)
-        if iqty < 1:
-            raise ValueError(f"Integer share qty >= 1 required, got {qty}")
+        iqty = self._strict_int_qty(qty)
         side_u = side.strip().upper()
         if side_u not in ("BUY", "SELL"):
             raise ValueError(f"Invalid side: {side}")
@@ -331,6 +363,7 @@ class IBKRPaperAdapter(BrokerAdapter):
             "quantity": iqty,
             "price": lp,
             "tif": time_in_force.strip().upper(),
+            "outsideRth": False,
             "cOID": coid,
         }
         d = self._submit_order_with_confirm(order_body)
@@ -348,6 +381,46 @@ class IBKRPaperAdapter(BrokerAdapter):
             filled_avg_price=_ibkr_num(d.get("avgPrice")),
         )
 
+    def submit_moc_order(
+        self,
+        symbol: str,
+        side: str,
+        qty: int,
+        client_order_id: str,
+    ) -> OrderResult:
+        """Submit Market-On-Close (MOC) auction order (strict integer shares, RTH only)."""
+        iqty = self._strict_int_qty(qty)
+        side_u = side.strip().upper()
+        if side_u not in ("BUY", "SELL"):
+            raise ValueError(f"Invalid side: {side}")
+        sym = symbol.strip().upper()
+        conid = self._resolve_conid(sym)
+        coid = str(client_order_id)[:48]
+        order_body = {
+            "acctId": self._account_id,
+            "conid": conid,
+            "orderType": "MOC",
+            "side": side_u,
+            "quantity": iqty,
+            "tif": "DAY",
+            "outsideRth": False,
+            "cOID": coid,
+        }
+        d = self._submit_order_with_confirm(order_body)
+        return OrderResult(
+            order_id=str(d.get("order_id") or d.get("orderId") or ""),
+            client_order_id=coid,
+            symbol=sym,
+            side=side_u,
+            qty=iqty,
+            order_type="MOC",
+            limit_price=None,
+            stop_price=None,
+            status=str(d.get("order_status") or d.get("status") or "SUBMITTED").upper(),
+            filled_qty=int(round(_ibkr_num(d.get("filledQuantity"), 0.0) or 0.0)),
+            filled_avg_price=_ibkr_num(d.get("avgPrice")),
+        )
+
     def submit_stop_order(
         self,
         symbol: str,
@@ -357,9 +430,7 @@ class IBKRPaperAdapter(BrokerAdapter):
         client_order_id: str,
         time_in_force: str = "gtc",
     ) -> OrderResult:
-        iqty = int(qty)
-        if iqty < 1:
-            raise ValueError(f"Integer share qty >= 1 required, got {qty}")
+        iqty = self._strict_int_qty(qty)
         side_u = side.strip().upper()
         if side_u not in ("BUY", "SELL"):
             raise ValueError(f"Invalid side: {side}")
@@ -377,6 +448,7 @@ class IBKRPaperAdapter(BrokerAdapter):
             "quantity": iqty,
             "price": sp,
             "tif": time_in_force.strip().upper(),
+            "outsideRth": False,
             "cOID": coid,
         }
         d = self._submit_order_with_confirm(order_body)

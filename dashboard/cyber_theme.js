@@ -466,6 +466,29 @@
   #cyTape .dn { color: #fb7185; text-shadow: 0 0 9px rgba(251,113,133,.52); }
   #cyTape .cy-tag { color: #38bdf8; text-shadow: 0 0 9px rgba(56,189,248,.52); }
 
+  /* === Mobile 390px Portrait Optimization (smooth 60fps, clean single-row swipeable nav) === */
+  @media (max-width: 640px) {
+    html.cyber-theme #tabbar {
+      flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: 6px 8px !important; gap: 5px !important;
+    }
+    html.cyber-theme #tabbar::-webkit-scrollbar { display: none; }
+    html.cyber-theme #tabbar button[data-tab],
+    #sysDockBtn, #themeToggleBtn, #cyberToggleBtn {
+      padding: 5px 9px !important; font-size: 11.5px !important; flex: 0 0 auto;
+    }
+    #cyCommandHud { padding: 12px 13px !important; margin: 8px 6px 10px !important; border-radius: 14px !important; }
+    .cy-hud-grid { gap: 10px !important; }
+    .cy-globe-wrap, #cyGlobeCanvas { width: 78px !important; height: 78px !important; }
+    .cy-hud-nav { font-size: 23px !important; }
+    #cyScopeCanvas { display: none !important; }
+    .cy-clocks { flex-direction: row !important; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 8px 10px !important; min-width: 0 !important; }
+    .cy-clk-row { gap: 5px; font-size: 10px; }
+    .cy-clk-val { font-size: 12px !important; }
+    .cy-mkt-pill { flex: 1 1 100%; margin-top: 4px; }
+    .cy-hud-chip { font-size: 10.5px; padding: 3px 7px; }
+  }
+
   /* === Cyber Toggle Pill === */
   #cyberToggleBtn {
     display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
@@ -566,7 +589,7 @@
     function resize() {
       W = cv.width = window.innerWidth;
       H = cv.height = window.innerHeight;
-      const targetN = Math.min(64, Math.max(28, Math.floor((W * H) / 25000)));
+      const targetN = W < 640 ? 20 : Math.min(64, Math.max(28, Math.floor((W * H) / 25000)));
       if (nodes.length !== targetN) {
         nodes = Array.from({ length: targetN }, () => ({
           x: Math.random() * W, y: Math.random() * H,
@@ -575,8 +598,8 @@
           hue: Math.random() > 0.35 ? '0,229,255' : '168,85,247',
         }));
       }
-      // Subtle flank data rain columns (keeps center super legible, flanks feel alive!)
-      const colCount = Math.min(18, Math.max(8, Math.floor(W / 95)));
+      // Subtle flank data rain columns (desktop only; skipped on <760px phones for crisp readability & battery)
+      const colCount = W < 760 ? 0 : Math.min(18, Math.max(8, Math.floor(W / 95)));
       drops = Array.from({ length: colCount }, (_, i) => ({
         x: (i < colCount / 2 ? (14 + i * 38) : (W - 22 - (i - Math.floor(colCount / 2)) * 38)),
         y: Math.random() * H,
