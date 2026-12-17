@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T06:21:38Z",
+  "generated_at": "2026-12-17T06:28:25Z",
   "source": "SEC EDGAR + yfinance + news_data",
   "mode": "online_verification",
   "count": 10,
@@ -139,10 +139,14 @@
       "ticker": "AES",
       "earnings_date": "2027-03-01",
       "filings": [],
-      "news": [],
+      "news": [
+        {
+          "title": "Solar Stocks Diverge as Power Infrastructure Leads and Panel Makers Lag",
+          "url": "https://finnhub.io/api/news?id=7497eb1eb97676b8d48e15a78654017c1789361d8ad4acdeac33852c39a889c5"
+        }
+      ],
       "missing": [
-        "SEC 文件",
-        "新闻"
+        "SEC 文件"
       ],
       "status": "verified"
     },
