@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T22:27:48+00:00",
-  "asof_date": "2026-12-17",
+  "generated_at": "2026-12-18T22:29:09+00:00",
+  "asof_date": "2026-12-18",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
     {
       "id": "X15_APEX",
-      "ytd_return_pct": 17.11,
-      "ytd_sharpe": 1.033,
+      "ytd_return_pct": 17.36,
+      "ytd_sharpe": 1.048,
       "ytd_mdd_pct": -5.26,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -15,8 +15,8 @@
     },
     {
       "id": "X16_THERM",
-      "ytd_return_pct": 18.8,
-      "ytd_sharpe": 1.156,
+      "ytd_return_pct": 19.05,
+      "ytd_sharpe": 1.171,
       "ytd_mdd_pct": -5.25,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -24,8 +24,8 @@
     },
     {
       "id": "X16_THERM_IBIT5",
-      "ytd_return_pct": 17.03,
-      "ytd_sharpe": 1.008,
+      "ytd_return_pct": 17.27,
+      "ytd_sharpe": 1.022,
       "ytd_mdd_pct": -6.47,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -33,7 +33,7 @@
     },
     {
       "id": "SPY",
-      "ytd_return_pct": 5.27,
+      "ytd_return_pct": 6.47,
       "ytd_sharpe": null,
       "ytd_mdd_pct": -11.62,
       "win_months": "7/12",
@@ -68,7 +68,7 @@
       "2026-09": 2.71,
       "2026-10": 2.58,
       "2026-11": -4.8,
-      "2026-12": 1.45
+      "2026-12": 1.67
     },
     "X16_THERM": {
       "2026-01": 10.09,
@@ -82,7 +82,7 @@
       "2026-09": 2.68,
       "2026-10": 2.59,
       "2026-11": -5.06,
-      "2026-12": 1.47
+      "2026-12": 1.68
     },
     "X16_THERM_IBIT5": {
       "2026-01": 10.09,
@@ -96,7 +96,7 @@
       "2026-09": 2.87,
       "2026-10": 2.29,
       "2026-11": -6.23,
-      "2026-12": 1.31
+      "2026-12": 1.52
     },
     "SPY": {
       "2026-01": 1.4,
@@ -110,7 +110,7 @@
       "2026-09": -0.37,
       "2026-10": 0.71,
       "2026-11": -6.61,
-      "2026-12": 0.05
+      "2026-12": 1.2
     }
   },
   "underwater_curves": {
@@ -361,9 +361,9 @@
         "nav": 58788.57
       },
       {
-        "date": "2026-12-17",
-        "dd_pct": -3.42,
-        "nav": 58557.48
+        "date": "2026-12-18",
+        "dd_pct": -3.21,
+        "nav": 58680.18
       }
     ],
     "X16_THERM": [
@@ -613,9 +613,9 @@
         "nav": 59634.49
       },
       {
-        "date": "2026-12-17",
-        "dd_pct": -3.67,
-        "nav": 59400.08
+        "date": "2026-12-18",
+        "dd_pct": -3.47,
+        "nav": 59524.54
       }
     ],
     "X16_THERM_AR": [
@@ -641,233 +641,233 @@
       },
       {
         "date": "2026-02-02",
-        "dd_pct": -2.56,
-        "nav": 53634.82
+        "dd_pct": -2.54,
+        "nav": 53646.15
       },
       {
         "date": "2026-02-09",
         "dd_pct": 0.0,
-        "nav": 55615.06
+        "nav": 55497.24
       },
       {
         "date": "2026-02-17",
-        "dd_pct": -2.11,
-        "nav": 54443.48
+        "dd_pct": -2.4,
+        "nav": 54164.07
       },
       {
         "date": "2026-02-24",
         "dd_pct": 0.0,
-        "nav": 56456.21
+        "nav": 56141.55
       },
       {
         "date": "2026-03-03",
         "dd_pct": 0.0,
-        "nav": 56537.57
+        "nav": 56144.72
       },
       {
         "date": "2026-03-10",
-        "dd_pct": 0.0,
-        "nav": 56562.4
+        "dd_pct": -0.1,
+        "nav": 56089.47
       },
       {
         "date": "2026-03-17",
         "dd_pct": 0.0,
-        "nav": 56735.37
+        "nav": 56373.3
       },
       {
         "date": "2026-03-24",
-        "dd_pct": -1.38,
-        "nav": 55954.11
+        "dd_pct": -1.55,
+        "nav": 55499.44
       },
       {
         "date": "2026-03-31",
-        "dd_pct": -0.53,
-        "nav": 56435.01
+        "dd_pct": -0.72,
+        "nav": 55965.47
       },
       {
         "date": "2026-04-08",
-        "dd_pct": -1.13,
-        "nav": 56094.82
+        "dd_pct": -1.3,
+        "nav": 55638.25
       },
       {
         "date": "2026-04-15",
-        "dd_pct": -1.21,
-        "nav": 56050.63
+        "dd_pct": -1.4,
+        "nav": 55586.14
       },
       {
         "date": "2026-04-22",
-        "dd_pct": -0.75,
-        "nav": 56311.39
+        "dd_pct": -0.97,
+        "nav": 55827.42
       },
       {
         "date": "2026-04-29",
-        "dd_pct": -0.3,
-        "nav": 56567.97
+        "dd_pct": -0.59,
+        "nav": 56038.66
       },
       {
         "date": "2026-05-06",
         "dd_pct": 0.0,
-        "nav": 57794.26
+        "nav": 57252.21
       },
       {
         "date": "2026-05-13",
         "dd_pct": 0.0,
-        "nav": 58839.42
+        "nav": 58287.57
       },
       {
         "date": "2026-05-20",
         "dd_pct": -3.14,
-        "nav": 56993.45
+        "nav": 56458.91
       },
       {
         "date": "2026-05-28",
         "dd_pct": -2.37,
-        "nav": 57446.52
+        "nav": 56907.73
       },
       {
         "date": "2026-06-04",
-        "dd_pct": -0.28,
-        "nav": 58676.63
+        "dd_pct": 0.0,
+        "nav": 58493.69
       },
       {
         "date": "2026-06-11",
-        "dd_pct": -0.16,
-        "nav": 58742.63
+        "dd_pct": 0.0,
+        "nav": 58577.13
       },
       {
         "date": "2026-06-18",
         "dd_pct": 0.0,
-        "nav": 60449.05
+        "nav": 60971.67
       },
       {
         "date": "2026-06-26",
-        "dd_pct": -2.35,
-        "nav": 59029.86
+        "dd_pct": -2.57,
+        "nav": 59406.83
       },
       {
         "date": "2026-07-06",
-        "dd_pct": -0.61,
-        "nav": 60080.3
+        "dd_pct": -1.41,
+        "nav": 60114.11
       },
       {
         "date": "2026-07-13",
-        "dd_pct": -0.26,
-        "nav": 60291.92
+        "dd_pct": -1.16,
+        "nav": 60264.57
       },
       {
         "date": "2026-07-20",
-        "dd_pct": -0.66,
-        "nav": 60052.71
+        "dd_pct": -1.74,
+        "nav": 59911.87
       },
       {
         "date": "2026-07-27",
-        "dd_pct": -0.12,
-        "nav": 60373.57
+        "dd_pct": -1.44,
+        "nav": 60094.13
       },
       {
         "date": "2026-08-03",
-        "dd_pct": -0.49,
-        "nav": 60151.43
+        "dd_pct": -2.15,
+        "nav": 59658.5
       },
       {
         "date": "2026-08-10",
-        "dd_pct": -1.83,
-        "nav": 59342.85
+        "dd_pct": -3.64,
+        "nav": 58752.54
       },
       {
         "date": "2026-08-17",
-        "dd_pct": -1.88,
-        "nav": 59313.14
+        "dd_pct": -3.83,
+        "nav": 58636.47
       },
       {
         "date": "2026-08-24",
-        "dd_pct": -3.0,
-        "nav": 58634.14
+        "dd_pct": -4.75,
+        "nav": 58077.0
       },
       {
         "date": "2026-08-31",
-        "dd_pct": -2.34,
-        "nav": 59036.41
+        "dd_pct": -3.99,
+        "nav": 58536.91
       },
       {
         "date": "2026-09-08",
-        "dd_pct": -1.9,
-        "nav": 59300.93
+        "dd_pct": -3.59,
+        "nav": 58784.43
       },
       {
         "date": "2026-09-15",
-        "dd_pct": -0.61,
-        "nav": 60079.54
+        "dd_pct": -2.31,
+        "nav": 59566.24
       },
       {
         "date": "2026-09-22",
-        "dd_pct": -0.06,
-        "nav": 60409.94
+        "dd_pct": -1.81,
+        "nav": 59868.99
       },
       {
         "date": "2026-09-29",
-        "dd_pct": 0.0,
-        "nav": 60644.51
+        "dd_pct": -1.42,
+        "nav": 60107.18
       },
       {
         "date": "2026-10-06",
-        "dd_pct": 0.0,
-        "nav": 61491.87
+        "dd_pct": -0.11,
+        "nav": 60903.57
       },
       {
         "date": "2026-10-13",
         "dd_pct": 0.0,
-        "nav": 61905.1
+        "nav": 61230.1
       },
       {
         "date": "2026-10-20",
-        "dd_pct": -0.72,
-        "nav": 61459.86
+        "dd_pct": -0.62,
+        "nav": 60851.82
       },
       {
         "date": "2026-10-27",
         "dd_pct": 0.0,
-        "nav": 62303.38
+        "nav": 61663.21
       },
       {
         "date": "2026-11-03",
-        "dd_pct": -2.68,
-        "nav": 60635.59
+        "dd_pct": -2.49,
+        "nav": 60130.42
       },
       {
         "date": "2026-11-10",
-        "dd_pct": -3.83,
-        "nav": 59917.07
+        "dd_pct": -3.54,
+        "nav": 59482.59
       },
       {
         "date": "2026-11-17",
-        "dd_pct": -4.16,
-        "nav": 59713.91
+        "dd_pct": -3.84,
+        "nav": 59294.5
       },
       {
         "date": "2026-11-24",
-        "dd_pct": -5.44,
-        "nav": 58913.73
+        "dd_pct": -5.06,
+        "nav": 58541.39
       },
       {
         "date": "2026-12-02",
-        "dd_pct": -4.9,
-        "nav": 59250.73
+        "dd_pct": -4.54,
+        "nav": 58861.1
       },
       {
         "date": "2026-12-09",
-        "dd_pct": -4.91,
-        "nav": 59243.03
+        "dd_pct": -4.56,
+        "nav": 58853.45
       },
       {
         "date": "2026-12-16",
-        "dd_pct": -3.65,
-        "nav": 60029.24
+        "dd_pct": -3.29,
+        "nav": 59634.49
       },
       {
-        "date": "2026-12-17",
-        "dd_pct": -4.03,
-        "nav": 59793.27
+        "date": "2026-12-18",
+        "dd_pct": -3.47,
+        "nav": 59524.54
       }
     ],
     "SPY": [
@@ -1117,9 +1117,9 @@
         "nav": 50949.99
       },
       {
-        "date": "2026-12-17",
-        "dd_pct": -7.69,
-        "nav": 52632.58
+        "date": "2026-12-18",
+        "dd_pct": -6.64,
+        "nav": 53236.39
       }
     ]
   },
@@ -1128,130 +1128,130 @@
       "id": "X16_THERM",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 18.8,
+      "ytd_return_pct": 19.05,
       "ytd_mdd_pct": -5.25,
-      "ann_vol_pct": 12.08,
-      "sharpe": 1.156,
-      "sortino": 1.87,
-      "calmar": 3.85,
-      "omega": 1.51,
+      "ann_vol_pct": 12.05,
+      "sharpe": 1.171,
+      "sortino": 1.9,
+      "calmar": 3.89,
+      "omega": 1.52,
       "tail_ratio": 1.42,
       "var_95_pct": -2.52,
       "cvar_95_pct": -2.75,
-      "profit_factor": 1.71,
+      "profit_factor": 1.72,
       "win_period_pct": 59.2,
       "max_consec_loss": 4,
       "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.242,
-      "alpha_ann_pct": 12.94
+      "beta_vs_spy": 0.23,
+      "alpha_ann_pct": 12.85
     },
     {
       "id": "X16_THERM_AR",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 19.59,
-      "ytd_mdd_pct": -5.53,
-      "ann_vol_pct": 11.64,
-      "sharpe": 1.308,
-      "sortino": 2.01,
-      "calmar": 3.81,
-      "omega": 1.56,
-      "tail_ratio": 1.36,
-      "var_95_pct": -2.48,
-      "cvar_95_pct": -2.79,
-      "profit_factor": 1.77,
-      "win_period_pct": 61.2,
+      "ytd_return_pct": 19.05,
+      "ytd_mdd_pct": -5.25,
+      "ann_vol_pct": 12.05,
+      "sharpe": 1.171,
+      "sortino": 1.9,
+      "calmar": 3.89,
+      "omega": 1.52,
+      "tail_ratio": 1.42,
+      "var_95_pct": -2.52,
+      "cvar_95_pct": -2.75,
+      "profit_factor": 1.72,
+      "win_period_pct": 59.2,
       "max_consec_loss": 4,
-      "best_period_pct": 3.76,
+      "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.248,
-      "alpha_ann_pct": 13.59
+      "beta_vs_spy": 0.23,
+      "alpha_ann_pct": 12.85
     },
     {
       "id": "X16_DEF_CTA20",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 21.22,
-      "ytd_mdd_pct": -8.52,
-      "ann_vol_pct": 13.41,
-      "sharpe": 1.328,
-      "sortino": 1.94,
-      "calmar": 2.68,
-      "omega": 1.59,
-      "tail_ratio": 1.68,
-      "var_95_pct": -2.46,
-      "cvar_95_pct": -3.47,
+      "ytd_return_pct": 20.89,
+      "ytd_mdd_pct": -8.42,
+      "ann_vol_pct": 13.53,
+      "sharpe": 1.26,
+      "sortino": 1.91,
+      "calmar": 2.66,
+      "omega": 1.58,
+      "tail_ratio": 1.66,
+      "var_95_pct": -2.49,
+      "cvar_95_pct": -3.5,
       "profit_factor": 1.78,
       "win_period_pct": 61.2,
       "max_consec_loss": 4,
       "best_period_pct": 4.53,
-      "worst_period_pct": -5.22,
-      "beta_vs_spy": 0.215,
-      "alpha_ann_pct": 15.47
+      "worst_period_pct": -5.12,
+      "beta_vs_spy": 0.208,
+      "alpha_ann_pct": 14.89
     },
     {
       "id": "X15_APEX",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 17.11,
+      "ytd_return_pct": 17.36,
       "ytd_mdd_pct": -5.26,
-      "ann_vol_pct": 11.59,
-      "sharpe": 1.033,
-      "sortino": 1.64,
-      "calmar": 3.49,
-      "omega": 1.46,
+      "ann_vol_pct": 11.56,
+      "sharpe": 1.048,
+      "sortino": 1.67,
+      "calmar": 3.53,
+      "omega": 1.47,
       "tail_ratio": 1.34,
       "var_95_pct": -2.35,
       "cvar_95_pct": -2.97,
-      "profit_factor": 1.66,
+      "profit_factor": 1.67,
       "win_period_pct": 57.1,
       "max_consec_loss": 4,
       "best_period_pct": 3.76,
       "worst_period_pct": -3.39,
-      "beta_vs_spy": 0.259,
-      "alpha_ann_pct": 11.32
+      "beta_vs_spy": 0.246,
+      "alpha_ann_pct": 11.22
     },
     {
       "id": "X7_TRIN_ME",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 2.4,
+      "ytd_return_pct": 2.62,
       "ytd_mdd_pct": -13.52,
-      "ann_vol_pct": 14.01,
-      "sharpe": -0.107,
-      "sortino": -0.27,
-      "calmar": 0.19,
-      "omega": 0.93,
+      "ann_vol_pct": 13.98,
+      "sharpe": -0.095,
+      "sortino": -0.25,
+      "calmar": 0.21,
+      "omega": 0.94,
       "tail_ratio": 0.94,
       "var_95_pct": -3.25,
       "cvar_95_pct": -4.05,
-      "profit_factor": 1.03,
+      "profit_factor": 1.04,
       "win_period_pct": 51.0,
       "max_consec_loss": 6,
       "best_period_pct": 4.31,
       "worst_period_pct": -4.63,
-      "beta_vs_spy": 0.367,
-      "alpha_ann_pct": -3.66
+      "beta_vs_spy": 0.35,
+      "alpha_ann_pct": -3.84
     },
     {
       "id": "SPY",
       "periods": 49,
       "cadence": "weekly",
-      "ytd_return_pct": 5.27,
+      "ytd_return_pct": 6.47,
       "ytd_mdd_pct": -11.62,
-      "ann_vol_pct": 13.17,
-      "sharpe": 0.177,
-      "sortino": 0.27,
-      "calmar": 0.49,
-      "omega": 1.06,
-      "tail_ratio": 1.3,
+      "ann_vol_pct": 13.52,
+      "sharpe": 0.264,
+      "sortino": 0.42,
+      "calmar": 0.59,
+      "omega": 1.1,
+      "tail_ratio": 1.36,
       "var_95_pct": -2.48,
       "cvar_95_pct": -3.04,
-      "profit_factor": 1.19,
+      "profit_factor": 1.22,
       "win_period_pct": 44.9,
       "max_consec_loss": 5,
-      "best_period_pct": 3.95,
+      "best_period_pct": 4.49,
       "worst_period_pct": -3.95,
       "beta_vs_spy": 1.0,
       "alpha_ann_pct": 0.0
@@ -1269,50 +1269,50 @@
     "matrix": [
       [
         1.0,
-        0.99,
+        1.0,
         0.95,
         0.99,
         0.54,
         0.26
       ],
       [
-        0.99,
         1.0,
-        0.96,
-        0.98,
-        0.55,
-        0.28
+        1.0,
+        0.95,
+        0.99,
+        0.54,
+        0.26
       ],
       [
         0.95,
-        0.96,
+        0.95,
         1.0,
-        0.94,
-        0.46,
+        0.95,
+        0.47,
         0.21
       ],
       [
         0.99,
-        0.98,
-        0.94,
+        0.99,
+        0.95,
         1.0,
         0.58,
         0.29
       ],
       [
         0.54,
-        0.55,
-        0.46,
+        0.54,
+        0.47,
         0.58,
         1.0,
-        0.35
+        0.34
       ],
       [
         0.26,
-        0.28,
+        0.26,
         0.21,
         0.29,
-        0.35,
+        0.34,
         1.0
       ]
     ]
@@ -1323,13 +1323,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 1057.26,
       "entry_date": "2026-12-11",
-      "hold_days": 6,
+      "hold_days": 7,
       "entry_price": 30.12,
-      "last_price": 30.34,
-      "return_pct": 0.71,
-      "market_value": 32077.31,
-      "weight_pct": 63.95,
-      "unrealized_pnl": 195.46,
+      "last_price": 30.49,
+      "return_pct": 1.21,
+      "market_value": 32235.9,
+      "weight_pct": 64.13,
+      "unrealized_pnl": 354.05,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1339,13 +1339,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 210.45,
       "entry_date": "2026-12-11",
-      "hold_days": 6,
+      "hold_days": 7,
       "entry_price": 81.44,
-      "last_price": 81.36,
-      "return_pct": -0.1,
-      "market_value": 17122.24,
-      "weight_pct": 34.13,
-      "unrealized_pnl": -33.98,
+      "last_price": 81.11,
+      "return_pct": -0.41,
+      "market_value": 17069.63,
+      "weight_pct": 33.96,
+      "unrealized_pnl": -86.59,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1359,7 +1359,7 @@
       "csv_entry_price": 81.44,
       "broker_entry_price": 81.33,
       "slippage_bps": -13.5,
-      "weight_diff_pct": -0.08
+      "weight_diff_pct": -0.07
     },
     {
       "symbol": "UUP",
@@ -1368,24 +1368,24 @@
       "csv_entry_price": 30.125,
       "broker_entry_price": 30.18,
       "slippage_bps": 18.3,
-      "weight_diff_pct": -0.34
+      "weight_diff_pct": -0.35
     }
   ],
   "reconcile_summary": {
     "health_status": "HEALTHY_ALIGNED",
     "equity_parity": {
-      "csv_equity": 50161.49,
+      "csv_equity": 50267.47,
       "csv_cash": 961.94,
-      "broker_equity": 50191.43,
+      "broker_equity": 50254.67,
       "broker_cash": 1171.33,
-      "diff_usd": 29.94,
-      "diff_pct": 0.06
+      "diff_usd": -12.8,
+      "diff_pct": -0.025
     },
-    "weighted_slippage_bps": 7.2,
+    "weighted_slippage_bps": 7.3,
     "rolling_health": {
-      "sessions_tracked": 7,
+      "sessions_tracked": 8,
       "max_abs_equity_diff_pct": 0.09,
-      "mean_slippage_bps": 6.0,
+      "mean_slippage_bps": 6.2,
       "live_readiness_gates": {
         "min_20_sessions": false,
         "max_drift_under_1pct": true,

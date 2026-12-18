@@ -1,9 +1,9 @@
 {
   "schema": "sec_8k_alerts.v1",
-  "generated_at": "2026-12-17T22:27:53Z",
+  "generated_at": "2026-12-18T22:29:12Z",
   "lookback_days": 30,
   "tickers_scanned": 12,
-  "critical_count": 2,
+  "critical_count": 1,
   "high_count": 8,
   "events": [
     {
@@ -16,17 +16,6 @@
       ],
       "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)",
       "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226055151/form8-k.htm"
-    },
-    {
-      "ticker": "NCPL",
-      "form": "8-K/A",
-      "filing_date": "2026-11-17",
-      "severity": "critical",
-      "items": [
-        "4.01"
-      ],
-      "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226052892/form8-ka.htm"
     },
     {
       "ticker": "ACN",

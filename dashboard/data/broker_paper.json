@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T15:42:01+00:00",
+  "generated_at": "2026-12-18T22:29:06+00:00",
   "session_date_ny": "2026-12-18",
   "broker": "alpaca_paper",
   "is_paper": true,
-  "market_open": true,
+  "market_open": false,
   "target_source": "open_positions_sync (2 open)",
   "kill_switch": {
     "triggered": false,
@@ -27,9 +27,9 @@
       },
       "equity_drift": {
         "ok": true,
-        "csv_equity": 50161.49,
-        "broker_equity": 50250.1,
-        "drift_pct": 0.177,
+        "csv_equity": 50267.47,
+        "broker_equity": 50254.67,
+        "drift_pct": -0.025,
         "limit_pct": 1.5
       }
     }
@@ -57,17 +57,17 @@
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 50250.1,
+    "equity": 50254.67,
     "cash": 1171.33,
-    "buying_power": 51421.43,
+    "buying_power": 51426.0,
     "initial_capital": 50000.0,
-    "return_pct": 0.5,
+    "return_pct": 0.51,
     "positions_count": 2
   },
   "guardrails": {
     "macro_shock_active": false,
-    "spy_change_pct": 0.42,
-    "vix_level": 18.95,
+    "spy_change_pct": 1.13,
+    "vix_level": 17.39,
     "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
@@ -89,26 +89,26 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 30.465,
-      "market_value": 32049.18,
+      "current_price": 30.47,
+      "market_value": 32054.44,
       "weight_pct": 63.78,
-      "unrealized_pl": 299.82,
-      "unrealized_plpc": 0.94,
+      "unrealized_pl": 305.08,
+      "unrealized_plpc": 0.96,
       "is_etf": true,
       "is_cash_proxy": false,
       "stop_policy": "ETF_BLACKSWAN_-10%",
       "open_stop_price": 27.16,
       "open_stop_qty": 1052,
-      "stop_cushion_pct": 10.85
+      "stop_cushion_pct": 10.86
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 81.0933,
-      "market_value": 17029.59,
+      "current_price": 81.09,
+      "market_value": 17028.9,
       "weight_pct": 33.89,
-      "unrealized_pl": -49.71,
+      "unrealized_pl": -50.4,
       "unrealized_plpc": -0.29,
       "is_etf": true,
       "is_cash_proxy": true,
@@ -122,7 +122,7 @@
     {
       "order_id": "7fd9928f-55f6-4f28-958a-550cbf021431",
       "client_order_id": "X15STP_2026-12-18_SELL_UUP_1052_S2716",
-      "created_at": "2026-12-18T15:42:04.751180308Z",
+      "created_at": "2026-12-18T15:42:04.75118Z",
       "filled_at": "",
       "symbol": "UUP",
       "side": "SELL",
@@ -170,14 +170,8 @@
   ],
   "last_run_actions": [
     {
-      "symbol": "UUP",
-      "side": "SELL_STOP",
-      "qty": 1052,
-      "stop_price": 27.16,
-      "status": "PENDING_NEW",
-      "order_id": "7fd9928f-55f6-4f28-958a-550cbf021431",
-      "replaced_stops": 0,
-      "detail": "ETF black-swan -10.0% GTC hard stop"
+      "action": "SYNC_ONLY",
+      "detail": "Read-only broker state refresh"
     }
   ]
 }

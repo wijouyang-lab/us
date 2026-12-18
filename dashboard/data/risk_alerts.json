@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T22:27:54Z",
+  "generated_at": "2026-12-18T22:29:13Z",
   "spy_regime_proximity": {
-    "spy_close": 719.14,
-    "sma200": 735.65,
-    "bull_line": 746.69,
-    "bear_line": 724.62,
-    "dist_to_bull_pct": -3.69,
-    "dist_to_bear_pct": -0.76,
+    "spy_close": 727.39,
+    "sma200": 735.88,
+    "bull_line": 746.92,
+    "bear_line": 724.85,
+    "dist_to_bull_pct": -2.62,
+    "dist_to_bear_pct": 0.35,
     "near_bull_flip": false,
     "near_bear_flip": true
   },
@@ -15,11 +15,11 @@
   "dispatched_count": 0,
   "alerts": [
     {
-      "key": "regime_near_bear_2026-12-17",
+      "key": "regime_near_bear_2026-12-18",
       "severity": "warn",
       "category": "regime_boundary",
       "title": "牛熊临界预警：SPY 逼近 200日线-1.5% 转熊线",
-      "detail": "SPY $719.14 vs 转熊线 $724.62 (仅差 -0.76%)，关注潜在转熊清仓切换"
+      "detail": "SPY $727.39 vs 转熊线 $724.85 (仅差 +0.35%)，关注潜在转熊清仓切换"
     }
   ]
 }

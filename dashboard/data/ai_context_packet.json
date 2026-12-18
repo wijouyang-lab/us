@@ -1,12 +1,12 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-18T05:52:01Z",
-  "asof_date": "2026-12-17",
+  "generated_at": "2026-12-18T22:29:12Z",
+  "asof_date": "2026-12-18",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
   "portfolio": {
     "csv_equity": null,
-    "broker_equity": 50191.43,
+    "broker_equity": 50254.67,
     "broker_cash": 1171.33,
     "reconcile_health": "HEALTHY_ALIGNED",
     "kill_switch_triggered": false,
@@ -16,17 +16,17 @@
       {
         "symbol": "UUP",
         "qty": 1052,
-        "weight_pct": 63.61,
-        "unrealized_plpc": 0.56,
+        "weight_pct": 63.78,
+        "unrealized_plpc": 0.96,
         "stop_policy": "ETF_BLACKSWAN_-10%",
-        "open_stop_price": null,
-        "stop_cushion_pct": null
+        "open_stop_price": 27.16,
+        "stop_cushion_pct": 10.86
       },
       {
         "symbol": "SHY",
         "qty": 210,
-        "weight_pct": 34.05,
-        "unrealized_plpc": 0.07,
+        "weight_pct": 33.89,
+        "unrealized_plpc": -0.29,
         "stop_policy": "CASH_EXEMPT",
         "open_stop_price": null,
         "stop_cushion_pct": null
@@ -36,23 +36,23 @@
   "macro_and_crisis": {
     "regime": "BEAR_DEFENSIVE",
     "thermometer": {
-      "score_100": 57.4,
+      "score_100": 47.0,
       "gear": "BEAR_DEFENSIVE",
-      "risk_5f": 0.574,
-      "breadth50": 0.34,
-      "nh_nl_ema10": -0.0523,
-      "cred_r63": -0.0159,
-      "vix_rel60": 1.011,
-      "def_rot63": 0.099,
-      "dbc_gld63": 0.0484,
-      "implied_corr_10d": 0.3965,
+      "risk_5f": 0.4705,
+      "breadth50": 0.414,
+      "nh_nl_ema10": -0.0391,
+      "cred_r63": -0.0158,
+      "vix_rel60": 0.8614,
+      "def_rot63": 0.1087,
+      "dbc_gld63": 0.0679,
+      "implied_corr_10d": 0.4023,
       "corr_gate_active": false
     },
     "crisis_overall_level": "warn",
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.926,
+    "vix_vix3m_ratio": 0.857,
     "kritzman_ar_pct": 77.89,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -62,65 +62,74 @@
     "sp500_above_sma200_pct": 40.8,
     "bridgewater_quadrant": "REFLATION",
     "bridgewater_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
-    "macro_surprise_index": -10.6,
-    "growth_impulse": 2.6,
+    "macro_surprise_index": -9.1,
+    "growth_impulse": 4.1,
     "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 9,
-    "news_bearish_count": 4,
-    "news_net_tilt": 0.385,
+    "news_bullish_count": 10,
+    "news_bearish_count": 7,
+    "news_net_tilt": 0.176,
     "top_directional_news": [
       {
         "sentiment": "bullish",
-        "source": "Bloomberg.com",
-        "headline": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap",
-        "headline_cn": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "The Motley Fool",
-        "headline": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising",
-        "headline_cn": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升"
-      },
-      {
-        "sentiment": "bearish",
-        "source": "CNBC Economy",
-        "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-        "headline_cn": "日本加息至31年来新高，核心通胀飙升至一年来最高水平"
+        "source": "CNBC Top News",
+        "headline": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+        "headline_cn": "Anthropic 飙升 12%，市值首次突破 2 万亿美元"
       },
       {
         "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Micron's beat-and-raise wasn't enough. What's hitting the stock and how we feel about it",
-        "headline_cn": "美光的击败和加注还不够。是什么影响了股票以及我们对此有何看法"
+        "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+        "headline_cn": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单"
       },
       {
-        "sentiment": "bearish",
+        "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
-        "headline_cn": "纳斯达克 100 指数期货下滑，受美光财报后暴跌拖累：实时更新"
+        "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
+        "headline_cn": "股市大幅反弹引发对未来一周圣诞老人反弹的谨慎希望"
       },
       {
         "sentiment": "bullish",
         "source": "Reuters",
-        "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
-        "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%"
+        "headline": "Stocks rise for third day but Micron stalls chip rally",
+        "headline_cn": "股市连续第三天上涨，但美光科技阻碍芯片涨势"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "WSJ",
+        "headline": "U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears",
+        "headline_cn": "美国股市因通胀、英伟达、人工智能融资担忧而下滑"
       },
       {
         "sentiment": "bullish",
         "source": "CNBC Investing",
-        "headline": "Friday's big stock stories: What’s likely to move the market in the next trading session",
-        "headline_cn": "周五的重大股票故事：下一个交易日可能会影响市场的因素"
+        "headline": "Anthropic gains ground in corporate America as AI giant prepares to join Nasdaq-100",
+        "headline_cn": "随着人工智能巨头准备加入纳斯达克 100 指数，Anthropic 在美国企业界取得进展"
       },
       {
-        "sentiment": "bullish",
+        "sentiment": "bearish",
         "source": "CNBC Top News",
-        "headline": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
-        "headline_cn": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌"
+        "headline": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+        "headline_cn": "在 NSA 发出警告后，微软将后量子密码学准备工作加快至 2027 年"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Finance",
+        "headline": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+        "headline_cn": "纽约联储主席威廉姆斯表示，人工智能驱动的通胀可能需要更高的利率"
       }
     ],
     "high_impact_policy": [
+      {
+        "date": "2026-12-18",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易",
+          "白宫财政"
+        ],
+        "title": "美国中期选举与特朗普“产能过剩”关税骗局 - 彼得森国际经济研究所"
+      },
       {
         "date": "2026-12-16",
         "source": "美联储官员讲话",
@@ -161,14 +170,6 @@
           "货币政策"
         ],
         "title": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
-      },
-      {
-        "date": "2026-12-13",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
       }
     ]
   },
@@ -274,15 +275,6 @@
       "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)"
     },
     {
-      "ticker": "NCPL",
-      "filing_date": "2026-11-17",
-      "severity": "critical",
-      "items": [
-        "4.01"
-      ],
-      "summary_zh": "Item 4.01: 审计师重大变更 (Auditor Change)"
-    },
-    {
       "ticker": "ACN",
       "filing_date": "2026-12-17",
       "severity": "high",
@@ -341,6 +333,17 @@
         "9.01"
       ],
       "summary_zh": "Item 2.02: 季度业绩/指引发布 (Earnings 8-K)"
+    },
+    {
+      "ticker": "NCPL",
+      "filing_date": "2026-11-30",
+      "severity": "high",
+      "items": [
+        "1.01",
+        "3.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 1.01: 重大商业协议或并购"
     }
   ],
   "sector_rotation": [
@@ -426,105 +429,82 @@
       "tickers_requested": 27,
       "tickers_available": 26,
       "live_fetched": 26,
-      "spy_atm_iv_pct": 17.12,
-      "spy_pcr_oi": 1.8,
-      "spy_iv_skew_pct": 9.62,
+      "spy_atm_iv_pct": 14.61,
+      "spy_pcr_oi": 1.79,
+      "spy_iv_skew_pct": 7.97,
       "spy_put_wall": 605.0,
       "spy_call_wall": 800.0,
       "spy_max_pain": 725.0,
-      "qqq_atm_iv_pct": 24.41,
+      "qqq_atm_iv_pct": 20.06,
       "qqq_pcr_oi": 1.15,
-      "hedging_warning_count": 17,
+      "hedging_warning_count": 14,
       "top_hedging_alerts": [
         {
-          "ticker": "QQQ",
-          "iv_skew_pct": 10.37,
-          "pcr_oi": 1.15,
-          "signal_zh": "看跌偏斜陡峭 (+10.4%) · 机构抢购尾部保险 · Put Wall 支撑 $550 / Max Pain $670 / Call Wall 阻力 $700"
-        },
-        {
-          "ticker": "HAS",
-          "iv_skew_pct": 10.15,
-          "pcr_oi": 0.84,
-          "signal_zh": "看跌偏斜陡峭 (+10.2%) · 机构抢购尾部保险 · Put Wall 支撑 $95 / Max Pain $105 / Call Wall 阻力 $130"
-        },
-        {
           "ticker": "SPY",
-          "iv_skew_pct": 9.62,
-          "pcr_oi": 1.8,
-          "signal_zh": "看跌偏斜陡峭 (+9.6%) · 机构抢购尾部保险 · Put Wall 支撑 $605 / Max Pain $725 / Call Wall 阻力 $800"
+          "iv_skew_pct": 7.97,
+          "pcr_oi": 1.79,
+          "signal_zh": "看跌偏斜陡峭 (+8.0%) · 机构抢购尾部保险 · Put Wall 支撑 $605 / Max Pain $725 / Call Wall 阻力 $800"
+        },
+        {
+          "ticker": "QQQ",
+          "iv_skew_pct": 7.76,
+          "pcr_oi": 1.15,
+          "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $600 / Max Pain $670 / Call Wall 阻力 $680"
+        },
+        {
+          "ticker": "XLU",
+          "iv_skew_pct": 7.03,
+          "pcr_oi": 1.98,
+          "signal_zh": "看跌偏斜陡峭 (+7.0%) · 机构抢购尾部保险 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
         },
         {
           "ticker": "XLC",
-          "iv_skew_pct": 9.17,
-          "pcr_oi": 1.37,
-          "signal_zh": "看跌偏斜陡峭 (+9.2%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $110 / Call Wall 阻力 $120"
+          "iv_skew_pct": 6.21,
+          "pcr_oi": 1.42,
+          "signal_zh": "看跌偏斜陡峭 (+6.2%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $110 / Call Wall 阻力 $120"
         },
         {
-          "ticker": "ALLE",
-          "iv_skew_pct": 7.5,
-          "pcr_oi": 10.3,
-          "signal_zh": "看跌偏斜陡峭 (+7.5%) · 机构抢购尾部保险 · Put Wall 支撑 $180 / Max Pain $185 / Call Wall 阻力 $190"
+          "ticker": "MRNA",
+          "iv_skew_pct": 6.02,
+          "pcr_oi": 0.69,
+          "signal_zh": "看跌偏斜陡峭 (+6.0%) · 机构抢购尾部保险 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
         }
       ],
       "top_call_squeeze": [
         {
           "ticker": "PTC",
           "pcr_oi": 0.14,
-          "atm_iv_pct": 5.31,
+          "atm_iv_pct": 4.86,
           "call_wall": 210.0
         },
         {
-          "ticker": "APP",
-          "pcr_oi": 0.51,
-          "atm_iv_pct": 61.41,
-          "call_wall": 600.0
+          "ticker": "BDX",
+          "pcr_oi": 0.23,
+          "atm_iv_pct": 21.44,
+          "call_wall": 210.0
         },
         {
-          "ticker": "CBOE",
-          "pcr_oi": 0.54,
-          "atm_iv_pct": 33.81,
-          "call_wall": 400.0
+          "ticker": "DLTR",
+          "pcr_oi": 0.33,
+          "atm_iv_pct": 33.51,
+          "call_wall": 160.0
+        },
+        {
+          "ticker": "VEEV",
+          "pcr_oi": 0.34,
+          "atm_iv_pct": 31.67,
+          "call_wall": 280.0
+        },
+        {
+          "ticker": "VLTO",
+          "pcr_oi": 0.48,
+          "atm_iv_pct": 24.47,
+          "call_wall": 125.0
         }
       ]
     }
   },
-  "news_sector_catalysts": {
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "net": 2
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "net": 1
-      },
-      {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "net": 1
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "net": -3
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "net": -3
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "net": -1
-      }
-    ]
-  },
+  "news_sector_catalysts": {},
   "candidate_shortlist": [
     {
       "ticker": "VEEV",
@@ -779,12 +759,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 7.46,
-      "broker_paper": 7.4,
-      "macro_risk_radar": 0.25,
-      "news_data": 0.5,
-      "policy_radar": 0.26,
-      "sp500_leaders": 0.26
+      "mom_stop12_5": 0.07,
+      "broker_paper": 0.0,
+      "macro_risk_radar": 0.13,
+      "news_data": 0.38,
+      "policy_radar": 0.13,
+      "sp500_leaders": 0.13
     },
     "stale_feeds": []
   },

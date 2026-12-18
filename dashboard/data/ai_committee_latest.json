@@ -1,7 +1,7 @@
 {
   "schema": "ai_committee.v1",
-  "generated_at": "2026-12-17T22:27:54Z",
-  "asof_date": "2026-12-17",
+  "generated_at": "2026-12-18T22:29:12Z",
+  "asof_date": "2026-12-18",
   "prompt_security_audit": {
     "sanitized": true,
     "injection_attempts_blocked": 0,
@@ -14,8 +14,8 @@
       "conviction": 0.6,
       "key_points": [
         "美联储净流动性近 4 周扩张 (+$31B)",
-        "美股方向性财经新闻偏利多 (净倾度 +0.47)",
-        "标普强股池达标龙头：VLTO, VEEV, BDX"
+        "美股方向性财经新闻偏利多 (净倾度 +0.18)",
+        "标普强股池达标龙头：VEEV, VLTO, NCPL"
       ],
       "flagged_tickers": []
     },
@@ -41,7 +41,7 @@
     }
   ],
   "cio_proposal": {
-    "asof_date": "2026-12-17",
+    "asof_date": "2026-12-18",
     "mode": "baseline_hold",
     "target_weights": {
       "SHY": 0.98
@@ -52,7 +52,7 @@
     "vetoed_tickers": [],
     "cited_evidence": [
       "美联储净流动性近 4 周扩张 (+$31B)",
-      "美股方向性财经新闻偏利多 (净倾度 +0.47)",
+      "美股方向性财经新闻偏利多 (净倾度 +0.18)",
       "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)",
       "HY OAS 处于中性区间 (3.85%)",
       "美联储净流动性 13 周平稳 (+18B)"
