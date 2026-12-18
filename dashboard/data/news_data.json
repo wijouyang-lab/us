@@ -1,16 +1,46 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T22:06:42Z",
+  "generated_at": "2026-12-18T22:36:37Z",
   "market_news": [
+    {
+      "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
+      "datetime": 1797632568,
+      "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降"
+    },
     {
       "headline": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
-      "datetime": 1797631333,
+      "datetime": 1797632020,
       "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "Anthropic 飙升 12%，市值首次突破 2 万亿美元"
+    },
+    {
+      "headline": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTHh0UHgyaTRHMmRPMjNxM1kydTNUUEJvaURUY3RPcXpLckZvdUo2b0hSYVVXT3l6MDN0QzdnWkhMamNPSjBTUHAwV1Y1UjJpWWpYTU9wM1RkNE01aVRfaFh1SmFkT3RMMTdRRWFoT09MOFlKYzJQTGY1WTJjbUFOalc4bVRJSk9QakVoblhod1Azc2ViZ3pFSnFUaFBKQ1R6ZjVnV0lOUHBjQnJxSXpWSVZOVlNpZWtBY3owWEVBLTFaTDltVFFLcEltb3RXMDZ0Q0dDY2R2VEVUYXpyajQ3aUhYYjFUYnV5ZTVXT2hwdw?oc=5",
+      "datetime": 1797631981,
+      "summary": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue? The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "今日股市，12 月 18 日：随着标准普尔 500 指数重回 7,300 点，股市再次飙升。涨势能否继续？"
+    },
+    {
+      "headline": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
+      "datetime": 1797630259,
+      "summary": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "华尔街未来一周通胀数据成为假期缩短一周的头条新闻，因为投资者希望圣诞老人集会"
     },
     {
       "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
@@ -83,16 +113,6 @@
       "headline_cn": "股市连续第三天上涨，但美光科技阻碍芯片涨势"
     },
     {
-      "headline": "U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQVJUSE9rVWhfcGY5Ny1HMUNCYmZoNkhycVFlSHk2bDBEWFlqU0gzaUVoSmQ4dEpMbktwc203NF92bjNVUlY1cElZalRzeWpxczNnM0hRSHhFZDAwUWhTaDFOcVhCMFBJdjJnYmtMNkdyTm9taVVEcnA3ekN6dVJSQlRhcmpsbHV2dGtpZ244QnFhVDA4ZGQtSjFwdDI3cTBLQVE?oc=5",
-      "datetime": 1797625375,
-      "summary": "U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears WSJ",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美国股市因通胀、英伟达、人工智能融资担忧而下滑"
-    },
-    {
       "headline": "S&P 500 And Banking Stocks: An Unusual 2026 Divergence And Our 2027 Outlook (SP500)",
       "source": "Seeking Alpha",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQa1JqUGg0Sk9jZzFqZjFyX3YzbjZxZFVsNi1DTjZXOGZuSmhVblVNMm1neTBtTjNaWUtCMVp3Y2MyUUo4RVc2eHF6NzJFdmJXaVQxV2cxMmlJNVpwRGdISm0tT1pWRHNvT1BMTU9kU2diWlhoZ3FscGdicWItU2NCOHRkMEJZY2NDQ0pCSWlRZ1kyYTZaeHVzOTI5dEJPRmhnbDlDZHR6SkhPLTBSNU5vNldHLXg?oc=5",
@@ -141,16 +161,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "纽约联储主席威廉姆斯表示，人工智能驱动的通胀可能需要更高的利率"
-    },
-    {
-      "headline": "Wall St Week Ahead: Inflation data headlines holiday-shortened week as investors hope for Santa rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
-      "datetime": 1797622557,
-      "summary": "Wall St Week Ahead: Inflation data headlines holiday-shortened week as investors hope for Santa rally Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "华尔街未来一周：通货膨胀数据成为假期缩短的一周的头条新闻，因为投资者希望圣诞老人集会"
     },
     {
       "headline": "Amazon signs deal with rival Zipline to boost drone deliveries",
@@ -223,16 +233,6 @@
       "headline_cn": "2027 年的股市：自 1965 年以来，标准普尔 500 指数每次上涨 5% 以下，都会出现两位数的增长"
     },
     {
-      "headline": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUjNILVVMTGVRQkRYaV9pcHRlMndjMlEtUEduRlpNMUJwdDd3TlUwQVBkZGhsSEdCcGxhMjZLZjJLUVZEdXItRlRiNHJEY2dZV05hRkhpZ1l2bnZMb0x4a1JVZzBsUnQ0YmxOME5BSHdrRlE2N2R2bmRKQVl6RDQtaTVsZVlrb19RRHc0eU9URGpSOVBGNVRZd3NVUWN1bGxJN05WS3J4ek5Cc3BfSXBkdS13?oc=5",
-      "datetime": 1797616696,
-      "summary": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着美光科技的前景冷却人工智能热潮，美国股指期货下跌"
-    },
-    {
       "headline": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
@@ -253,16 +253,6 @@
       "headline_cn": "美联储正在重新考虑如何发出利率信号。什么可以替代“点图”？"
     },
     {
-      "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
-      "datetime": 1797613790,
-      "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降"
-    },
-    {
       "headline": "Constellation Energy is more than an AI power play. Why I'm buying the stock",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/18/constellation-energy-is-more-than-an-ai-power-play-why-im-buying-the-stock.html",
@@ -281,6 +271,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。"
+    },
+    {
+      "headline": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18",
+      "source": "LinkedIn",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY0hFek5NcW1zMzNmYzZ2WXFCRTljYWhwQmpIZ1VNVEpFQmxCdG8tMFFVeUhCaE5McWRBN1lWTGxCTXRUcGlxaFF4WWZUN3ZyVzR2RFlEOGxZNWRzdlJITThTOXdiRWs4ZUpaNVhhZ2xxNFVzMlFucHdCYk1FWWdSejJqTHp5LXkyVzlKOWRmREJsWVY1SURPLUt4ZzBaaGRQZmpYOWZKd2cyRGRqN2RvRngxUQ?oc=5",
+      "datetime": 1797608041,
+      "summary": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18 LinkedIn",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "今日美国股市：道琼斯指数、标准普尔 500 指数、纳斯达克综合指数连续第三天上涨 - CNBC TV18"
     }
   ],
   "ticker_news": {
