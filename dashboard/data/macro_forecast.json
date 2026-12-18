@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T06:21:43Z",
+  "generated_at": "2026-12-18T06:36:36Z",
   "as_of": null,
   "source": "TradingEconomics 指标页（自动解析）",
   "items": [
@@ -36,6 +36,17 @@
       "unit": "%",
       "released_at": null,
       "impact": "实际 2.9% vs 预期 2.8%（+0.1）。"
+    },
+    {
+      "key": "cpi_mom",
+      "indicator": "季调后CPI月率",
+      "period": "2026年11月",
+      "forecast": 0.2,
+      "actual": -0.1,
+      "previous": null,
+      "unit": "%",
+      "released_at": null,
+      "impact": "实际 -0.1% vs 预期 0.2%（-0.3）。"
     },
     {
       "key": "umich",
