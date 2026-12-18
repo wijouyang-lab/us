@@ -3,9 +3,9 @@
   "account_id": "SHADOW-OPT-VRP-50000",
   "strictly_forward_shadow": true,
   "initial_capital": 50000.0,
-  "cash_balance": 50000.0,
+  "cash_balance": 50008.51,
   "realized_pnl": 0.0,
-  "tbill_interest_earned": 0.0,
+  "tbill_interest_earned": 8.51,
   "open_spreads": [],
   "closed_trades": [],
   "equity_curve": [
@@ -16,6 +16,14 @@
       "open_spreads": 0,
       "vix": 20.76,
       "vix_ratio": 0.9432
+    },
+    {
+      "date": "2026-12-18",
+      "nav": 50008.51,
+      "return_pct": 0.017,
+      "open_spreads": 0,
+      "vix": 18.25,
+      "vix_ratio": 0.8745
     }
   ],
   "rules": {
@@ -24,34 +32,34 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-18T13:52:34Z",
-  "asof_date": "2026-12-17",
+  "updated_at": "2026-12-18T18:07:04Z",
+  "asof_date": "2026-12-18",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
-    "asof_date": "2026-12-17",
-    "spy_price": 719.14,
-    "spy_sma50": 742.93,
+    "asof_date": "2026-12-18",
+    "spy_price": 725.56,
+    "spy_sma50": 741.96,
     "spy_above_sma50": false,
-    "vix": 20.76,
-    "vix3m": 22.01,
-    "vix_ratio": 0.9432,
-    "irx_pct": 4.28,
+    "vix": 18.25,
+    "vix3m": 20.87,
+    "vix_ratio": 0.8745,
+    "irx_pct": 4.29,
     "source": "yfinance_live",
     "entry_gate_open": false,
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 50000.0,
-    "total_return_pct": 0.0,
+    "nav": 50008.51,
+    "total_return_pct": 0.017,
     "realized_pnl_usd": 0.0,
     "unrealized_pnl_usd": 0,
-    "tbill_interest_usd": 0.0,
+    "tbill_interest_usd": 8.51,
     "collateral_locked_usd": 0,
     "max_portfolio_risk_usd": 0,
     "max_portfolio_risk_pct": 0.0,
     "open_spreads_count": 0,
     "closed_trades_count": 0,
     "win_rate_pct": null,
-    "tracked_sessions": 1
+    "tracked_sessions": 2
   }
 }
