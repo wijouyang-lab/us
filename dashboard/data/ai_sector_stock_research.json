@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-18T22:06:43Z",
+  "generated_at": "2026-12-18T22:21:49Z",
   "asof_date": "2026-12-17",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "9824c70c34ac6a7d",
+  "llm_input_hash": "b52873476826f1e8",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -17,58 +17,58 @@
     "tickers_requested": 27,
     "tickers_available": 26,
     "live_fetched": 26,
-    "spy_atm_iv_pct": 15.57,
-    "spy_pcr_oi": 1.8,
-    "spy_iv_skew_pct": 7.76,
+    "spy_atm_iv_pct": 14.61,
+    "spy_pcr_oi": 1.79,
+    "spy_iv_skew_pct": 7.97,
     "spy_put_wall": 605.0,
     "spy_call_wall": 800.0,
     "spy_max_pain": 725.0,
-    "qqq_atm_iv_pct": 20.98,
+    "qqq_atm_iv_pct": 20.06,
     "qqq_pcr_oi": 1.15,
     "hedging_warning_count": 14,
     "top_hedging_alerts": [
       {
-        "ticker": "QQQ",
-        "iv_skew_pct": 8.8,
-        "pcr_oi": 1.15,
-        "signal_zh": "看跌偏斜陡峭 (+8.8%) · 机构抢购尾部保险 · Put Wall 支撑 $600 / Max Pain $670 / Call Wall 阻力 $680"
-      },
-      {
         "ticker": "SPY",
-        "iv_skew_pct": 7.76,
-        "pcr_oi": 1.8,
-        "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $605 / Max Pain $725 / Call Wall 阻力 $800"
+        "iv_skew_pct": 7.97,
+        "pcr_oi": 1.79,
+        "signal_zh": "看跌偏斜陡峭 (+8.0%) · 机构抢购尾部保险 · Put Wall 支撑 $605 / Max Pain $725 / Call Wall 阻力 $800"
       },
       {
-        "ticker": "XLB",
-        "iv_skew_pct": 7.41,
-        "pcr_oi": 1.21,
-        "signal_zh": "看跌偏斜陡峭 (+7.4%) · 机构抢购尾部保险 · Put Wall 支撑 $45 / Max Pain $50 / Call Wall 阻力 $60"
+        "ticker": "QQQ",
+        "iv_skew_pct": 7.76,
+        "pcr_oi": 1.15,
+        "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $600 / Max Pain $670 / Call Wall 阻力 $680"
+      },
+      {
+        "ticker": "XLU",
+        "iv_skew_pct": 7.03,
+        "pcr_oi": 1.98,
+        "signal_zh": "看跌偏斜陡峭 (+7.0%) · 机构抢购尾部保险 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
       },
       {
         "ticker": "XLC",
-        "iv_skew_pct": 7.05,
+        "iv_skew_pct": 6.21,
         "pcr_oi": 1.42,
-        "signal_zh": "看跌偏斜陡峭 (+7.0%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $110 / Call Wall 阻力 $120"
+        "signal_zh": "看跌偏斜陡峭 (+6.2%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $110 / Call Wall 阻力 $120"
       },
       {
-        "ticker": "ALLE",
-        "iv_skew_pct": 4.65,
-        "pcr_oi": 6.26,
-        "signal_zh": "看跌未平仓偏高 (PCR 6.26) · 机构偏防御对冲 · Put Wall 支撑 $180 / Max Pain $180 / Call Wall 阻力 $190"
+        "ticker": "MRNA",
+        "iv_skew_pct": 6.02,
+        "pcr_oi": 0.69,
+        "signal_zh": "看跌偏斜陡峭 (+6.0%) · 机构抢购尾部保险 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
       }
     ],
     "top_call_squeeze": [
       {
         "ticker": "PTC",
         "pcr_oi": 0.14,
-        "atm_iv_pct": 5.21,
+        "atm_iv_pct": 4.86,
         "call_wall": 210.0
       },
       {
         "ticker": "BDX",
         "pcr_oi": 0.23,
-        "atm_iv_pct": 24.08,
+        "atm_iv_pct": 21.44,
         "call_wall": 210.0
       },
       {
@@ -80,19 +80,19 @@
       {
         "ticker": "VEEV",
         "pcr_oi": 0.34,
-        "atm_iv_pct": 32.87,
+        "atm_iv_pct": 31.67,
         "call_wall": 280.0
       },
       {
         "ticker": "VLTO",
         "pcr_oi": 0.48,
-        "atm_iv_pct": 23.78,
+        "atm_iv_pct": 24.47,
         "call_wall": 125.0
       }
     ]
   },
   "news_sector_catalysts": {},
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.89%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 15.57%、PCR(OI) 1.8、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 65分)、房地产 (REITs)(VNQ 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 34分)、公用事业(XLU 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.89%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.61%、PCR(OI) 1.79、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 65分)、房地产 (REITs)(VNQ 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 34分)、公用事业(XLU 42分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "sectors": [
     {
       "ticker": "XLV",
@@ -123,10 +123,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 17.82,
-        "implied_move_pct": 4.94,
+        "atm_iv_pct": 17.58,
+        "implied_move_pct": 4.87,
         "pcr_oi": 0.73,
-        "iv_skew_pct": 1.02,
+        "iv_skew_pct": 2.98,
         "put_wall": 150.0,
         "max_pain": 157.0,
         "call_wall": 180.0,
@@ -135,7 +135,7 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 医疗健康 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+9.0%)，63日相对SPY超额 +11.2%；期权看涨占比占优 (PCR 0.73)。",
-      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±4.94% (IV 17.82%)。",
+      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±4.87% (IV 17.58%)。",
       "key_levels": {
         "close": 177.8,
         "put_wall": 150.0,
@@ -213,10 +213,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 15.53,
-        "implied_move_pct": 4.3,
+        "atm_iv_pct": 15.63,
+        "implied_move_pct": 4.33,
         "pcr_oi": 6.58,
-        "iv_skew_pct": -1.29,
+        "iv_skew_pct": -1.46,
         "put_wall": 85.0,
         "max_pain": 90.0,
         "call_wall": 94.0,
@@ -225,64 +225,13 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 必选消费 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+3.3%)，63日相对SPY超额 +11.9%。",
-      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±4.3% (IV 15.53%)。",
+      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±4.33% (IV 15.63%)。",
       "key_levels": {
         "close": 88.02,
         "put_wall": 85.0,
         "max_pain": 90.0,
         "call_wall": 94.0,
         "vs_sma200_pct": 3.27
-      },
-      "ai_analyst_note": null
-    },
-    {
-      "ticker": "XLI",
-      "name_zh": "工业",
-      "group": "cyclical",
-      "close": 163.64,
-      "ret_5d_pct": 0.73,
-      "ret_20d_pct": -0.62,
-      "ret_63d_pct": -3.6,
-      "rel_spy_63d_pct": 1.99,
-      "above_sma200": false,
-      "composite_score": 50.0,
-      "rating": "UNDERWEIGHT",
-      "rating_zh": "低配 Underweight",
-      "resonance_tag": "结构分化 · 区间震荡",
-      "pillars": {
-        "trend": 39.2,
-        "macro": 76.0,
-        "news": 50.0,
-        "options": 44.0
-      },
-      "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 18.91,
-        "implied_move_pct": 5.24,
-        "pcr_oi": 2.26,
-        "iv_skew_pct": -0.82,
-        "put_wall": 160.0,
-        "max_pain": 165.0,
-        "call_wall": 185.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 2.26) · 机构偏防御对冲 · Put Wall 支撑 $160 / Max Pain $165 / Call Wall 阻力 $185"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
-      "bull_thesis_zh": "短期5日动能 +0.7%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±5.24% (IV 18.91%)。",
-      "key_levels": {
-        "close": 163.64,
-        "put_wall": 160.0,
-        "max_pain": 165.0,
-        "call_wall": 185.0,
-        "vs_sma200_pct": -5.09
       },
       "ai_analyst_note": null
     },
@@ -315,19 +264,19 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 23.68,
-        "implied_move_pct": 6.56,
-        "pcr_oi": 2.57,
-        "iv_skew_pct": -5.3,
+        "atm_iv_pct": 20.82,
+        "implied_move_pct": 5.77,
+        "pcr_oi": 2.56,
+        "iv_skew_pct": -1.58,
         "put_wall": 100.0,
         "max_pain": 114.0,
         "call_wall": 120.0,
         "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 2.57) · 机构偏防御对冲 · Put Wall 支撑 $100 / Max Pain $114 / Call Wall 阻力 $120"
+        "signal_zh": "看跌未平仓偏高 (PCR 2.56) · 机构偏防御对冲 · Put Wall 支撑 $100 / Max Pain $114 / Call Wall 阻力 $120"
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
       "bull_thesis_zh": "短期5日动能 +0.9%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-0.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±6.56% (IV 23.68%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-0.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±5.77% (IV 20.82%)。",
       "key_levels": {
         "close": 115.36,
         "put_wall": 100.0,
@@ -366,10 +315,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 18.95,
-        "implied_move_pct": 5.25,
+        "atm_iv_pct": 18.71,
+        "implied_move_pct": 5.18,
         "pcr_oi": 2.28,
-        "iv_skew_pct": -1.27,
+        "iv_skew_pct": 0.26,
         "put_wall": 50.0,
         "max_pain": 55.0,
         "call_wall": 55.0,
@@ -378,7 +327,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
       "bull_thesis_zh": "短期5日动能 -0.8%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-0.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±5.25% (IV 18.95%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-0.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±5.18% (IV 18.71%)。",
       "key_levels": {
         "close": 54.25,
         "put_wall": 50.0,
@@ -398,15 +347,15 @@
       "ret_63d_pct": -3.04,
       "rel_spy_63d_pct": 2.55,
       "above_sma200": false,
-      "composite_score": 45.8,
+      "composite_score": 49.0,
       "rating": "UNDERWEIGHT",
       "rating_zh": "低配 Underweight",
-      "resonance_tag": "趋势与情绪双承压",
+      "resonance_tag": "结构分化 · 区间震荡",
       "pillars": {
         "trend": 36.4,
         "macro": 76.0,
         "news": 50.0,
-        "options": 29.0
+        "options": 45.0
       },
       "news_catalyst": {
         "bullish_count": 0,
@@ -417,25 +366,76 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 21.76,
-        "implied_move_pct": 6.03,
+        "atm_iv_pct": 28.97,
+        "implied_move_pct": 8.02,
         "pcr_oi": 1.21,
-        "iv_skew_pct": 7.41,
+        "iv_skew_pct": 3.15,
         "put_wall": 45.0,
         "max_pain": 50.0,
         "call_wall": 60.0,
-        "options_regime": "ELEVATED_SKEW_WARN",
-        "signal_zh": "看跌偏斜陡峭 (+7.4%) · 机构抢购尾部保险 · Put Wall 支撑 $45 / Max Pain $50 / Call Wall 阻力 $60"
+        "options_regime": "NEUTRAL_PINNED",
+        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $45 / Max Pain $50 / Call Wall 阻力 $60"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 原材料",
       "bull_thesis_zh": "短期5日动能 -2.6%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；期权看跌偏斜偏陡 (+7.41%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.03% (IV 21.76%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±8.02% (IV 28.97%)。",
       "key_levels": {
         "close": 48.47,
         "put_wall": 45.0,
         "max_pain": 50.0,
         "call_wall": 60.0,
         "vs_sma200_pct": -5.03
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLI",
+      "name_zh": "工业",
+      "group": "cyclical",
+      "close": 163.64,
+      "ret_5d_pct": 0.73,
+      "ret_20d_pct": -0.62,
+      "ret_63d_pct": -3.6,
+      "rel_spy_63d_pct": 1.99,
+      "above_sma200": false,
+      "composite_score": 48.8,
+      "rating": "UNDERWEIGHT",
+      "rating_zh": "低配 Underweight",
+      "resonance_tag": "趋势与情绪双承压",
+      "pillars": {
+        "trend": 39.2,
+        "macro": 76.0,
+        "news": 50.0,
+        "options": 38.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 18.41,
+        "implied_move_pct": 5.1,
+        "pcr_oi": 2.26,
+        "iv_skew_pct": 1.87,
+        "put_wall": 160.0,
+        "max_pain": 165.0,
+        "call_wall": 185.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 2.26) · 机构偏防御对冲 · Put Wall 支撑 $160 / Max Pain $165 / Call Wall 阻力 $185"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
+      "bull_thesis_zh": "短期5日动能 +0.7%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±5.1% (IV 18.41%)。",
+      "key_levels": {
+        "close": 163.64,
+        "put_wall": 160.0,
+        "max_pain": 165.0,
+        "call_wall": 185.0,
+        "vs_sma200_pct": -5.09
       },
       "ai_analyst_note": null
     },
@@ -468,10 +468,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 23.64,
-        "implied_move_pct": 6.55,
+        "atm_iv_pct": 24.1,
+        "implied_move_pct": 6.67,
         "pcr_oi": 1.19,
-        "iv_skew_pct": -7.13,
+        "iv_skew_pct": -9.4,
         "put_wall": 50.0,
         "max_pain": 55.0,
         "call_wall": 65.0,
@@ -480,7 +480,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
       "bull_thesis_zh": "短期5日动能 -5.0%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±6.55% (IV 23.64%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；至 2027-01-15 期权隐含双向波动 ±6.67% (IV 24.1%)。",
       "key_levels": {
         "close": 58.69,
         "put_wall": 50.0,
@@ -500,7 +500,7 @@
       "ret_63d_pct": 3.94,
       "rel_spy_63d_pct": 9.53,
       "above_sma200": false,
-      "composite_score": 44.8,
+      "composite_score": 41.6,
       "rating": "UNDERWEIGHT",
       "rating_zh": "低配 Underweight",
       "resonance_tag": "结构分化 · 区间震荡",
@@ -508,7 +508,7 @@
         "trend": 52.8,
         "macro": 32.0,
         "news": 50.0,
-        "options": 38.0
+        "options": 22.0
       },
       "news_catalyst": {
         "bullish_count": 0,
@@ -519,19 +519,19 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 14.63,
-        "implied_move_pct": 4.05,
+        "atm_iv_pct": 16.31,
+        "implied_move_pct": 4.52,
         "pcr_oi": 1.98,
-        "iv_skew_pct": 3.44,
+        "iv_skew_pct": 7.03,
         "put_wall": 40.0,
         "max_pain": 43.0,
         "call_wall": 45.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 1.98) · 机构偏防御对冲 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
+        "options_regime": "ELEVATED_SKEW_WARN",
+        "signal_zh": "看跌偏斜陡峭 (+7.0%) · 机构抢购尾部保险 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 公用事业 估值或利润率",
       "bull_thesis_zh": "短期5日动能 -0.4%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-3.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±4.05% (IV 14.63%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-3.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；期权看跌偏斜偏陡 (+7.03%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±4.52% (IV 16.31%)。",
       "key_levels": {
         "close": 42.72,
         "put_wall": 40.0,
@@ -570,10 +570,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 29.2,
-        "implied_move_pct": 8.09,
+        "atm_iv_pct": 28.72,
+        "implied_move_pct": 7.95,
         "pcr_oi": 1.4,
-        "iv_skew_pct": 0.84,
+        "iv_skew_pct": -2.46,
         "put_wall": 150.0,
         "max_pain": 167.5,
         "call_wall": 220.0,
@@ -582,7 +582,7 @@
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
       "bull_thesis_zh": "短期5日动能 +7.3%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-4.3%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±8.09% (IV 29.2%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-4.3%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±7.95% (IV 28.72%)。",
       "key_levels": {
         "close": 165.48,
         "put_wall": 150.0,
@@ -619,10 +619,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 24.08,
-        "implied_move_pct": 6.67,
+        "atm_iv_pct": 21.44,
+        "implied_move_pct": 5.94,
         "pcr_oi": 0.23,
-        "iv_skew_pct": -1.84,
+        "iv_skew_pct": 0.31,
         "put_wall": 195.0,
         "max_pain": 170.0,
         "call_wall": 210.0,
@@ -630,47 +630,8 @@
         "signal_zh": "看涨期权主导 (PCR 0.23) · 多头动能/Gamma助推 · Put Wall 支撑 $195 / Max Pain $170 / Call Wall 阻力 $210"
       },
       "bull_thesis_zh": "63日相对标普超额 +21.8%（20日 -2.5%，距200日线 +19.6%），60日年化波动 24.4%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.67%（ATM IV 24.08%，PCR 0.23）；筹码墙参考：Put Wall 支撑 $195.0 / Max Pain $170.0 / Call Wall 阻力 $210.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.94%（ATM IV 21.44%，PCR 0.23）；筹码墙参考：Put Wall 支撑 $195.0 / Max Pain $170.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $175.35 或有效击穿 Put Wall $195.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    {
-      "ticker": "VLTO",
-      "sector": "Industrials",
-      "sector_etf": "XLI",
-      "close": 115.14,
-      "ret_20d_pct": -0.81,
-      "ret_63d_pct": 20.97,
-      "rel_spy_63d_pct": 28.0,
-      "vol60_pct": 23.6,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 96.19,
-      "composite_score": 75.3,
-      "rating": "OVERWEIGHT",
-      "rating_zh": "超配 Overweight",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 93.7,
-        "sector_tailwind": 50.0,
-        "options": 72.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 23.78,
-        "implied_move_pct": 6.59,
-        "pcr_oi": 0.48,
-        "iv_skew_pct": -8.31,
-        "put_wall": 110.0,
-        "max_pain": 105.0,
-        "call_wall": 125.0,
-        "options_regime": "CALL_SQUEEZE_BULLISH",
-        "signal_zh": "看涨期权主导 (PCR 0.48) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $125"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +28.0%（20日 -0.8%，距200日线 +19.2%），60日年化波动 23.6%；所属 工业 (XLI) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.59%（ATM IV 23.78%，PCR 0.48）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $125.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $96.19 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "DLTR",
@@ -700,7 +661,7 @@
         "atm_iv_pct": 33.51,
         "implied_move_pct": 9.28,
         "pcr_oi": 0.33,
-        "iv_skew_pct": -13.06,
+        "iv_skew_pct": -10.11,
         "put_wall": 135.0,
         "max_pain": 115.0,
         "call_wall": 160.0,
@@ -710,6 +671,45 @@
       "bull_thesis_zh": "63日相对标普超额 +38.3%（20日 +5.2%，距200日线 +23.1%），60日年化波动 47.7%；所属 必选消费 (XLP) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±9.28%（ATM IV 33.51%，PCR 0.33）；筹码墙参考：Put Wall 支撑 $135.0 / Max Pain $115.0 / Call Wall 阻力 $160.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $114.44 或有效击穿 Put Wall $135.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    {
+      "ticker": "VLTO",
+      "sector": "Industrials",
+      "sector_etf": "XLI",
+      "close": 115.14,
+      "ret_20d_pct": -0.81,
+      "ret_63d_pct": 20.97,
+      "rel_spy_63d_pct": 28.0,
+      "vol60_pct": 23.6,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 96.19,
+      "composite_score": 74.0,
+      "rating": "OVERWEIGHT",
+      "rating_zh": "超配 Overweight",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 93.7,
+        "sector_tailwind": 48.8,
+        "options": 66.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 24.47,
+        "implied_move_pct": 6.78,
+        "pcr_oi": 0.48,
+        "iv_skew_pct": 1.42,
+        "put_wall": 110.0,
+        "max_pain": 105.0,
+        "call_wall": 125.0,
+        "options_regime": "CALL_SQUEEZE_BULLISH",
+        "signal_zh": "看涨期权主导 (PCR 0.48) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $125"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +28.0%（20日 -0.8%，距200日线 +19.2%），60日年化波动 23.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.78%（ATM IV 24.47%，PCR 0.48）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $125.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $96.19 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "CBOE",
@@ -736,10 +736,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 36.11,
-        "implied_move_pct": 10.0,
+        "atm_iv_pct": 33.61,
+        "implied_move_pct": 9.31,
         "pcr_oi": 0.54,
-        "iv_skew_pct": -17.16,
+        "iv_skew_pct": -7.73,
         "put_wall": 290.0,
         "max_pain": 300.0,
         "call_wall": 400.0,
@@ -747,7 +747,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.54) · 多头动能/Gamma助推 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
       "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 49 (低配 Underweight)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±10.0%（ATM IV 36.11%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.31%（ATM IV 33.61%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -802,10 +802,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 32.87,
-        "implied_move_pct": 9.1,
+        "atm_iv_pct": 31.67,
+        "implied_move_pct": 8.77,
         "pcr_oi": 0.34,
-        "iv_skew_pct": -10.73,
+        "iv_skew_pct": -6.53,
         "put_wall": 230.0,
         "max_pain": 210.0,
         "call_wall": 280.0,
@@ -813,7 +813,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.34) · 多头动能/Gamma助推 · Put Wall 支撑 $230 / Max Pain $210 / Call Wall 阻力 $280"
       },
       "bull_thesis_zh": "63日相对标普超额 +8.6%（20日 +0.9%，距200日线 +18.3%），60日年化波动 31.0%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±9.1%（ATM IV 32.87%，PCR 0.34）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $210.0 / Call Wall 阻力 $280.0",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±8.77%（ATM IV 31.67%，PCR 0.34）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $210.0 / Call Wall 阻力 $280.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $207.88 或有效击穿 Put Wall $230.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -828,31 +828,31 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 142.63,
-      "composite_score": 68.0,
+      "composite_score": 69.3,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 92.7,
-        "sector_tailwind": 50.0,
-        "options": 29.0,
+        "sector_tailwind": 48.8,
+        "options": 38.0,
         "event_safety": 69.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 23.35,
-        "implied_move_pct": 6.47,
+        "atm_iv_pct": 23.66,
+        "implied_move_pct": 6.55,
         "pcr_oi": 6.26,
-        "iv_skew_pct": 4.65,
+        "iv_skew_pct": 3.42,
         "put_wall": 180.0,
         "max_pain": 180.0,
         "call_wall": 190.0,
         "options_regime": "INSTITUTIONAL_HEDGING",
         "signal_zh": "看跌未平仓偏高 (PCR 6.26) · 机构偏防御对冲 · Put Wall 支撑 $180 / Max Pain $180 / Call Wall 阻力 $190"
       },
-      "bull_thesis_zh": "63日相对标普超额 +26.0%（20日 -3.2%，距200日线 +16.8%），60日年化波动 32.6%；所属 工业 (XLI) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；🟢 SEC Form 4 高管真金白银增持 $26,908；期权市场定价至 2027-01-15 预期波动 ±6.47%（ATM IV 23.35%，PCR 6.26）；筹码墙参考：Put Wall 支撑 $180.0 / Max Pain $180.0 / Call Wall 阻力 $190.0",
+      "bull_thesis_zh": "63日相对标普超额 +26.0%（20日 -3.2%，距200日线 +16.8%），60日年化波动 32.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；🟢 SEC Form 4 高管真金白银增持 $26,908；期权市场定价至 2027-01-15 预期波动 ±6.55%（ATM IV 23.66%，PCR 6.26）；筹码墙参考：Put Wall 支撑 $180.0 / Max Pain $180.0 / Call Wall 阻力 $190.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $142.63 或有效击穿 Put Wall $180.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -867,23 +867,23 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 63.2,
+      "composite_score": 64.3,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
         "sector_tailwind": 33.5,
-        "options": 66.0,
+        "options": 72.0,
         "event_safety": 65.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 5.21,
-        "implied_move_pct": 1.44,
+        "atm_iv_pct": 4.86,
+        "implied_move_pct": 1.35,
         "pcr_oi": 0.14,
-        "iv_skew_pct": 1.24,
+        "iv_skew_pct": 0.79,
         "put_wall": 190.0,
         "max_pain": 190.0,
         "call_wall": 210.0,
@@ -891,47 +891,8 @@
         "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
       "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.44%（ATM IV 5.21%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.35%（ATM IV 4.86%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    {
-      "ticker": "CCL",
-      "sector": "Consumer Discretionary",
-      "sector_etf": "XLY",
-      "close": 29.34,
-      "ret_20d_pct": 6.42,
-      "ret_63d_pct": 31.51,
-      "rel_spy_63d_pct": 38.54,
-      "vol60_pct": 49.5,
-      "passes_x16_filter": false,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 22.11,
-      "composite_score": 58.8,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "逆势抗跌观察池",
-      "pillars": {
-        "momentum": 69.1,
-        "sector_tailwind": 49.7,
-        "options": 38.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 49.77,
-        "implied_move_pct": 13.78,
-        "pcr_oi": 1.38,
-        "iv_skew_pct": null,
-        "put_wall": 25.0,
-        "max_pain": 28.0,
-        "call_wall": 30.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 1.38) · 机构偏防御对冲 · Put Wall 支撑 $25 / Max Pain $28 / Call Wall 阻力 $30"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +38.5%（20日 +6.4%，距200日线 +9.5%），60日年化波动 49.5%；所属 可选消费 (XLY) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±13.78%（ATM IV 49.77%，PCR 1.38）；筹码墙参考：Put Wall 支撑 $25.0 / Max Pain $28.0 / Call Wall 阻力 $30.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $22.11 或有效击穿 Put Wall $25.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "CHTR",
@@ -958,18 +919,18 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 56.91,
-        "implied_move_pct": 15.76,
+        "atm_iv_pct": 56.26,
+        "implied_move_pct": 15.58,
         "pcr_oi": 0.97,
         "iv_skew_pct": null,
         "put_wall": 120.0,
         "max_pain": 150.0,
         "call_wall": 200.0,
         "options_regime": "HIGH_IV_EVENT",
-        "signal_zh": "隐含波动率高企 (IV 56.9%) · 警惕事件大幅跳空 · Put Wall 支撑 $120 / Max Pain $150 / Call Wall 阻力 $200"
+        "signal_zh": "隐含波动率高企 (IV 56.3%) · 警惕事件大幅跳空 · Put Wall 支撑 $120 / Max Pain $150 / Call Wall 阻力 $200"
       },
       "bull_thesis_zh": "63日相对标普超额 +47.4%（20日 +30.0%，距200日线 +14.0%），60日年化波动 58.9%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.76%（ATM IV 56.91%，PCR 0.97）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.58%（ATM IV 56.26%，PCR 0.97）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $134.73 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -1000,6 +961,45 @@
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
+      "ticker": "CCL",
+      "sector": "Consumer Discretionary",
+      "sector_etf": "XLY",
+      "close": 29.34,
+      "ret_20d_pct": 6.42,
+      "ret_63d_pct": 31.51,
+      "rel_spy_63d_pct": 38.54,
+      "vol60_pct": 49.5,
+      "passes_x16_filter": false,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 22.11,
+      "composite_score": 57.4,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "逆势抗跌观察池",
+      "pillars": {
+        "momentum": 69.1,
+        "sector_tailwind": 49.7,
+        "options": 30.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 51.07,
+        "implied_move_pct": 14.14,
+        "pcr_oi": 1.38,
+        "iv_skew_pct": null,
+        "put_wall": 25.0,
+        "max_pain": 28.0,
+        "call_wall": 30.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 1.38) · 机构偏防御对冲 · Put Wall 支撑 $25 / Max Pain $28 / Call Wall 阻力 $30"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +38.5%（20日 +6.4%，距200日线 +9.5%），60日年化波动 49.5%；所属 可选消费 (XLY) 综合评分为 50 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±14.14%（ATM IV 51.07%，PCR 1.38）；筹码墙参考：Put Wall 支撑 $25.0 / Max Pain $28.0 / Call Wall 阻力 $30.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $22.11 或有效击穿 Put Wall $25.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    {
       "ticker": "MRNA",
       "sector": "Health Care",
       "sector_etf": "XLV",
@@ -1011,31 +1011,31 @@
       "passes_x16_filter": false,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 191.21,
-      "composite_score": 58.1,
+      "composite_score": 54.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "逆势抗跌观察池",
       "pillars": {
         "momentum": 52.8,
         "sector_tailwind": 65.2,
-        "options": 55.0,
+        "options": 33.0,
         "event_safety": 65.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 87.08,
-        "implied_move_pct": 24.12,
+        "atm_iv_pct": 84.95,
+        "implied_move_pct": 23.53,
         "pcr_oi": 0.69,
-        "iv_skew_pct": -5.28,
+        "iv_skew_pct": 6.02,
         "put_wall": 200.0,
         "max_pain": 210.0,
         "call_wall": 240.0,
-        "options_regime": "HIGH_IV_EVENT",
-        "signal_zh": "隐含波动率高企 (IV 87.1%) · 警惕事件大幅跳空 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
+        "options_regime": "ELEVATED_SKEW_WARN",
+        "signal_zh": "看跌偏斜陡峭 (+6.0%) · 机构抢购尾部保险 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
       },
       "bull_thesis_zh": "63日相对标普超额 +47.0%（20日 +21.4%，距200日线 +103.8%），60日年化波动 87.0%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±24.12%（ATM IV 87.08%，PCR 0.69）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $210.0 / Call Wall 阻力 $240.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±23.53%（ATM IV 84.95%，PCR 0.69）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $210.0 / Call Wall 阻力 $240.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $191.21 或有效击穿 Put Wall $200.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -1063,8 +1063,8 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 64.64,
-        "implied_move_pct": 17.9,
+        "atm_iv_pct": 69.08,
+        "implied_move_pct": 19.13,
         "pcr_oi": 0.51,
         "iv_skew_pct": null,
         "put_wall": 360.0,
@@ -1074,7 +1074,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.51) · 多头动能/Gamma助推 · Put Wall 支撑 $360 / Max Pain $380 / Call Wall 阻力 $600"
       },
       "bull_thesis_zh": "63日相对标普超额 +43.4%（20日 +18.8%，距200日线 +11.9%），60日年化波动 91.6%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±17.9%（ATM IV 64.64%，PCR 0.51）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $380.0 / Call Wall 阻力 $600.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±19.13%（ATM IV 69.08%，PCR 0.51）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $380.0 / Call Wall 阻力 $600.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $333.06 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
@@ -1131,10 +1131,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 24.08,
-        "implied_move_pct": 6.67,
+        "atm_iv_pct": 21.44,
+        "implied_move_pct": 5.94,
         "pcr_oi": 0.23,
-        "iv_skew_pct": -1.84,
+        "iv_skew_pct": 0.31,
         "put_wall": 195.0,
         "max_pain": 170.0,
         "call_wall": 210.0,
@@ -1142,47 +1142,8 @@
         "signal_zh": "看涨期权主导 (PCR 0.23) · 多头动能/Gamma助推 · Put Wall 支撑 $195 / Max Pain $170 / Call Wall 阻力 $210"
       },
       "bull_thesis_zh": "63日相对标普超额 +21.8%（20日 -2.5%，距200日线 +19.6%），60日年化波动 24.4%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.67%（ATM IV 24.08%，PCR 0.23）；筹码墙参考：Put Wall 支撑 $195.0 / Max Pain $170.0 / Call Wall 阻力 $210.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.94%（ATM IV 21.44%，PCR 0.23）；筹码墙参考：Put Wall 支撑 $195.0 / Max Pain $170.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $175.35 或有效击穿 Put Wall $195.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    "VLTO": {
-      "ticker": "VLTO",
-      "sector": "Industrials",
-      "sector_etf": "XLI",
-      "close": 115.14,
-      "ret_20d_pct": -0.81,
-      "ret_63d_pct": 20.97,
-      "rel_spy_63d_pct": 28.0,
-      "vol60_pct": 23.6,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 96.19,
-      "composite_score": 75.3,
-      "rating": "OVERWEIGHT",
-      "rating_zh": "超配 Overweight",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 93.7,
-        "sector_tailwind": 50.0,
-        "options": 72.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 23.78,
-        "implied_move_pct": 6.59,
-        "pcr_oi": 0.48,
-        "iv_skew_pct": -8.31,
-        "put_wall": 110.0,
-        "max_pain": 105.0,
-        "call_wall": 125.0,
-        "options_regime": "CALL_SQUEEZE_BULLISH",
-        "signal_zh": "看涨期权主导 (PCR 0.48) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $125"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +28.0%（20日 -0.8%，距200日线 +19.2%），60日年化波动 23.6%；所属 工业 (XLI) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.59%（ATM IV 23.78%，PCR 0.48）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $125.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $96.19 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "DLTR": {
       "ticker": "DLTR",
@@ -1212,7 +1173,7 @@
         "atm_iv_pct": 33.51,
         "implied_move_pct": 9.28,
         "pcr_oi": 0.33,
-        "iv_skew_pct": -13.06,
+        "iv_skew_pct": -10.11,
         "put_wall": 135.0,
         "max_pain": 115.0,
         "call_wall": 160.0,
@@ -1222,6 +1183,45 @@
       "bull_thesis_zh": "63日相对标普超额 +38.3%（20日 +5.2%，距200日线 +23.1%），60日年化波动 47.7%；所属 必选消费 (XLP) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±9.28%（ATM IV 33.51%，PCR 0.33）；筹码墙参考：Put Wall 支撑 $135.0 / Max Pain $115.0 / Call Wall 阻力 $160.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $114.44 或有效击穿 Put Wall $135.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    "VLTO": {
+      "ticker": "VLTO",
+      "sector": "Industrials",
+      "sector_etf": "XLI",
+      "close": 115.14,
+      "ret_20d_pct": -0.81,
+      "ret_63d_pct": 20.97,
+      "rel_spy_63d_pct": 28.0,
+      "vol60_pct": 23.6,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 96.19,
+      "composite_score": 74.0,
+      "rating": "OVERWEIGHT",
+      "rating_zh": "超配 Overweight",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 93.7,
+        "sector_tailwind": 48.8,
+        "options": 66.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 24.47,
+        "implied_move_pct": 6.78,
+        "pcr_oi": 0.48,
+        "iv_skew_pct": 1.42,
+        "put_wall": 110.0,
+        "max_pain": 105.0,
+        "call_wall": 125.0,
+        "options_regime": "CALL_SQUEEZE_BULLISH",
+        "signal_zh": "看涨期权主导 (PCR 0.48) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $125"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +28.0%（20日 -0.8%，距200日线 +19.2%），60日年化波动 23.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±6.78%（ATM IV 24.47%，PCR 0.48）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $125.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $96.19 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "CBOE": {
       "ticker": "CBOE",
@@ -1248,10 +1248,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 36.11,
-        "implied_move_pct": 10.0,
+        "atm_iv_pct": 33.61,
+        "implied_move_pct": 9.31,
         "pcr_oi": 0.54,
-        "iv_skew_pct": -17.16,
+        "iv_skew_pct": -7.73,
         "put_wall": 290.0,
         "max_pain": 300.0,
         "call_wall": 400.0,
@@ -1259,7 +1259,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.54) · 多头动能/Gamma助推 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
       "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 49 (低配 Underweight)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±10.0%（ATM IV 36.11%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.31%（ATM IV 33.61%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "HAS": {
@@ -1314,10 +1314,10 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 32.87,
-        "implied_move_pct": 9.1,
+        "atm_iv_pct": 31.67,
+        "implied_move_pct": 8.77,
         "pcr_oi": 0.34,
-        "iv_skew_pct": -10.73,
+        "iv_skew_pct": -6.53,
         "put_wall": 230.0,
         "max_pain": 210.0,
         "call_wall": 280.0,
@@ -1325,7 +1325,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.34) · 多头动能/Gamma助推 · Put Wall 支撑 $230 / Max Pain $210 / Call Wall 阻力 $280"
       },
       "bull_thesis_zh": "63日相对标普超额 +8.6%（20日 +0.9%，距200日线 +18.3%），60日年化波动 31.0%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±9.1%（ATM IV 32.87%，PCR 0.34）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $210.0 / Call Wall 阻力 $280.0",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±8.77%（ATM IV 31.67%，PCR 0.34）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $210.0 / Call Wall 阻力 $280.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $207.88 或有效击穿 Put Wall $230.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "ALLE": {
@@ -1340,31 +1340,31 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 142.63,
-      "composite_score": 68.0,
+      "composite_score": 69.3,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 92.7,
-        "sector_tailwind": 50.0,
-        "options": 29.0,
+        "sector_tailwind": 48.8,
+        "options": 38.0,
         "event_safety": 69.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 23.35,
-        "implied_move_pct": 6.47,
+        "atm_iv_pct": 23.66,
+        "implied_move_pct": 6.55,
         "pcr_oi": 6.26,
-        "iv_skew_pct": 4.65,
+        "iv_skew_pct": 3.42,
         "put_wall": 180.0,
         "max_pain": 180.0,
         "call_wall": 190.0,
         "options_regime": "INSTITUTIONAL_HEDGING",
         "signal_zh": "看跌未平仓偏高 (PCR 6.26) · 机构偏防御对冲 · Put Wall 支撑 $180 / Max Pain $180 / Call Wall 阻力 $190"
       },
-      "bull_thesis_zh": "63日相对标普超额 +26.0%（20日 -3.2%，距200日线 +16.8%），60日年化波动 32.6%；所属 工业 (XLI) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；🟢 SEC Form 4 高管真金白银增持 $26,908；期权市场定价至 2027-01-15 预期波动 ±6.47%（ATM IV 23.35%，PCR 6.26）；筹码墙参考：Put Wall 支撑 $180.0 / Max Pain $180.0 / Call Wall 阻力 $190.0",
+      "bull_thesis_zh": "63日相对标普超额 +26.0%（20日 -3.2%，距200日线 +16.8%），60日年化波动 32.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；🟢 SEC Form 4 高管真金白银增持 $26,908；期权市场定价至 2027-01-15 预期波动 ±6.55%（ATM IV 23.66%，PCR 6.26）；筹码墙参考：Put Wall 支撑 $180.0 / Max Pain $180.0 / Call Wall 阻力 $190.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $142.63 或有效击穿 Put Wall $180.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "PTC": {
@@ -1379,23 +1379,23 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 63.2,
+      "composite_score": 64.3,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
         "sector_tailwind": 33.5,
-        "options": 66.0,
+        "options": 72.0,
         "event_safety": 65.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 5.21,
-        "implied_move_pct": 1.44,
+        "atm_iv_pct": 4.86,
+        "implied_move_pct": 1.35,
         "pcr_oi": 0.14,
-        "iv_skew_pct": 1.24,
+        "iv_skew_pct": 0.79,
         "put_wall": 190.0,
         "max_pain": 190.0,
         "call_wall": 210.0,
@@ -1403,47 +1403,8 @@
         "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
       "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.44%（ATM IV 5.21%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.35%（ATM IV 4.86%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    "CCL": {
-      "ticker": "CCL",
-      "sector": "Consumer Discretionary",
-      "sector_etf": "XLY",
-      "close": 29.34,
-      "ret_20d_pct": 6.42,
-      "ret_63d_pct": 31.51,
-      "rel_spy_63d_pct": 38.54,
-      "vol60_pct": 49.5,
-      "passes_x16_filter": false,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 22.11,
-      "composite_score": 58.8,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "逆势抗跌观察池",
-      "pillars": {
-        "momentum": 69.1,
-        "sector_tailwind": 49.7,
-        "options": 38.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 49.77,
-        "implied_move_pct": 13.78,
-        "pcr_oi": 1.38,
-        "iv_skew_pct": null,
-        "put_wall": 25.0,
-        "max_pain": 28.0,
-        "call_wall": 30.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 1.38) · 机构偏防御对冲 · Put Wall 支撑 $25 / Max Pain $28 / Call Wall 阻力 $30"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +38.5%（20日 +6.4%，距200日线 +9.5%），60日年化波动 49.5%；所属 可选消费 (XLY) 综合评分为 50 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±13.78%（ATM IV 49.77%，PCR 1.38）；筹码墙参考：Put Wall 支撑 $25.0 / Max Pain $28.0 / Call Wall 阻力 $30.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $22.11 或有效击穿 Put Wall $25.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "CHTR": {
       "ticker": "CHTR",
@@ -1470,18 +1431,18 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 56.91,
-        "implied_move_pct": 15.76,
+        "atm_iv_pct": 56.26,
+        "implied_move_pct": 15.58,
         "pcr_oi": 0.97,
         "iv_skew_pct": null,
         "put_wall": 120.0,
         "max_pain": 150.0,
         "call_wall": 200.0,
         "options_regime": "HIGH_IV_EVENT",
-        "signal_zh": "隐含波动率高企 (IV 56.9%) · 警惕事件大幅跳空 · Put Wall 支撑 $120 / Max Pain $150 / Call Wall 阻力 $200"
+        "signal_zh": "隐含波动率高企 (IV 56.3%) · 警惕事件大幅跳空 · Put Wall 支撑 $120 / Max Pain $150 / Call Wall 阻力 $200"
       },
       "bull_thesis_zh": "63日相对标普超额 +47.4%（20日 +30.0%，距200日线 +14.0%），60日年化波动 58.9%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.76%（ATM IV 56.91%，PCR 0.97）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.58%（ATM IV 56.26%，PCR 0.97）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $134.73 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "ACN": {
@@ -1511,6 +1472,45 @@
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
+    "CCL": {
+      "ticker": "CCL",
+      "sector": "Consumer Discretionary",
+      "sector_etf": "XLY",
+      "close": 29.34,
+      "ret_20d_pct": 6.42,
+      "ret_63d_pct": 31.51,
+      "rel_spy_63d_pct": 38.54,
+      "vol60_pct": 49.5,
+      "passes_x16_filter": false,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 22.11,
+      "composite_score": 57.4,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "逆势抗跌观察池",
+      "pillars": {
+        "momentum": 69.1,
+        "sector_tailwind": 49.7,
+        "options": 30.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 51.07,
+        "implied_move_pct": 14.14,
+        "pcr_oi": 1.38,
+        "iv_skew_pct": null,
+        "put_wall": 25.0,
+        "max_pain": 28.0,
+        "call_wall": 30.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 1.38) · 机构偏防御对冲 · Put Wall 支撑 $25 / Max Pain $28 / Call Wall 阻力 $30"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +38.5%（20日 +6.4%，距200日线 +9.5%），60日年化波动 49.5%；所属 可选消费 (XLY) 综合评分为 50 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±14.14%（ATM IV 51.07%，PCR 1.38）；筹码墙参考：Put Wall 支撑 $25.0 / Max Pain $28.0 / Call Wall 阻力 $30.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $22.11 或有效击穿 Put Wall $25.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
     "MRNA": {
       "ticker": "MRNA",
       "sector": "Health Care",
@@ -1523,31 +1523,31 @@
       "passes_x16_filter": false,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 191.21,
-      "composite_score": 58.1,
+      "composite_score": 54.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "逆势抗跌观察池",
       "pillars": {
         "momentum": 52.8,
         "sector_tailwind": 65.2,
-        "options": 55.0,
+        "options": 33.0,
         "event_safety": 65.0
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 87.08,
-        "implied_move_pct": 24.12,
+        "atm_iv_pct": 84.95,
+        "implied_move_pct": 23.53,
         "pcr_oi": 0.69,
-        "iv_skew_pct": -5.28,
+        "iv_skew_pct": 6.02,
         "put_wall": 200.0,
         "max_pain": 210.0,
         "call_wall": 240.0,
-        "options_regime": "HIGH_IV_EVENT",
-        "signal_zh": "隐含波动率高企 (IV 87.1%) · 警惕事件大幅跳空 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
+        "options_regime": "ELEVATED_SKEW_WARN",
+        "signal_zh": "看跌偏斜陡峭 (+6.0%) · 机构抢购尾部保险 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
       },
       "bull_thesis_zh": "63日相对标普超额 +47.0%（20日 +21.4%，距200日线 +103.8%），60日年化波动 87.0%；所属 医疗健康 (XLV) 综合评分为 65 (标配 Neutral)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±24.12%（ATM IV 87.08%，PCR 0.69）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $210.0 / Call Wall 阻力 $240.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±23.53%（ATM IV 84.95%，PCR 0.69）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $210.0 / Call Wall 阻力 $240.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $191.21 或有效击穿 Put Wall $200.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "APP": {
@@ -1575,8 +1575,8 @@
       "options_snapshot": {
         "expiry": "2027-01-15",
         "dte": 28,
-        "atm_iv_pct": 64.64,
-        "implied_move_pct": 17.9,
+        "atm_iv_pct": 69.08,
+        "implied_move_pct": 19.13,
         "pcr_oi": 0.51,
         "iv_skew_pct": null,
         "put_wall": 360.0,
@@ -1586,7 +1586,7 @@
         "signal_zh": "看涨期权主导 (PCR 0.51) · 多头动能/Gamma助推 · Put Wall 支撑 $360 / Max Pain $380 / Call Wall 阻力 $600"
       },
       "bull_thesis_zh": "63日相对标普超额 +43.4%（20日 +18.8%，距200日线 +11.9%），60日年化波动 91.6%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±17.9%（ATM IV 64.64%，PCR 0.51）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $380.0 / Call Wall 阻力 $600.0",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±19.13%（ATM IV 69.08%，PCR 0.51）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $380.0 / Call Wall 阻力 $600.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $333.06 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "NCPL": {
