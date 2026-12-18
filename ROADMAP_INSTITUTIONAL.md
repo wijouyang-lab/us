@@ -280,6 +280,17 @@
 - [x] **27.3 全仓编译、JSON 完整性与 4 页实站可视化巡检**：
   - 全仓 `58/58` JSON 解析 `0` 错误、`397/397` Python 文件编译 `0` 错误、`ops_master.py --check` `4/4 PASS`、`tests/test_phase27_chase_and_guard.py` + `test_broker_executor.py` + `test_ai_pm_phase78.py` 全部通过。
 
+---
+
+## 阶段 28：永恒超级主线雷达（零硬编码跨时代发现紧缺/景气周期）（已完成 ✅）
+
+- [x] **28.1 零硬编码 10 年单次留出集实测（`scripts/research_phase28_evergreen_supertheme.py` → `docs/PHASE28_EVERGREEN_SUPERTHEME_REPORT.md`）**：
+  - 不写死任何题材或股票，跨全标普 500 靠 4 条通用经济指纹（行业广度领涨 + SEC PIT 财报加速 + 放量新高突破 + 宽止损），自动精准抓出历年主线：**2017 存储 `MU/LRCX` → 2022 能源紧缺 `DVN/COP/OXY` → 2023 AI 算力 `SMCI/NVDA/PLTR` → 2024 AI 电力/液冷 `VRT/NRG/APP` → 2025 存储紧缺 `STX/WDC` → 2026 能源/铜锂 `VLO/MPC/ALB/FCX`**；
+  - 诚实量化结论：机械追高+集中 6 股宽止损单兵留出集年化仅 `+6.0%` / 回撤 `-34.2%`，拼装稀释 `X16_THERM` 夏普（`0.762` vs `1.051`），按铁律**不晋级自动交易/赛马榜**，但作为主观研究发现工具价值极高。
+- [x] **28.2 落地「🔥 永恒超级主线雷达」上线首页 Tab 3（`dashboard/build_supertheme_radar.py` + `dashboard/ui_tabs.js` + `dashboard-data.yml`）**：
+  - 每天自动识别当下领涨 Top 3 主线行业 + Top 12 经 SEC 财报印证的超级龙头，并逐只标注 `🟢 均线附近蓄势 / 🔵 主升浪健康 / 🟠 短期偏高防追高`，一键点击弹窗看个股 X-Ray 深度研报，绝不干扰冻结主策略 `X16_THERM`。
+
+
 
 
 

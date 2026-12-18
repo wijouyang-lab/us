@@ -92,7 +92,12 @@ secRotCard.className='card sec';
 secRotCard.id='sectorRotationCard';
 secRotCard.innerHTML='<div class="sec-h"><h2>📊 美股 10 大行业轮动热力图 &amp; Kritzman 吸收率</h2><span class="sec-sub" id="sectorRotSub">加载中…</span></div><div id="sectorRotBody" style="font-size:12.5px;color:#64748b">加载行业轮动数据…</div><div id="kritzmanArBox" style="margin-top:12px"></div>';
 
-// Mount S&P 500 Leaders + SEC Smart Money inside dedicated 🔎 强股与聪明钱 tab
+// Mount Evergreen Super-Theme Radar + S&P 500 Leaders + SEC Smart Money inside dedicated 🔎 强股与聪明钱 tab
+const stCard=document.createElement('section');
+stCard.className='card sec';
+stCard.id='superthemeRadarCard';
+stCard.innerHTML='<div class="sec-h"><h2>🔥 永恒超级主线雷达（零硬编码·自动发现各时代紧缺/景气周期 · 只读研究）</h2><span class="sec-sub" id="superthemeSub">加载中…</span></div><div id="superthemeBody" style="font-size:12.5px;color:#64748b">正在扫描全标普 500 行业集群广度 × 官方 SEC 财报加速…</div>';
+
 const ldrCard=document.createElement('section');
 ldrCard.className='card sec';
 ldrCard.id='sp500LeadersCard';
@@ -104,9 +109,43 @@ smCard.id='secSmartMoneyCard';
 smCard.innerHTML='<div class="sec-h"><h2>🕵️ SEC 聪明钱雷达（顶级机构 13F 季报 &amp; 高管 Form 4 增减持）</h2><span class="sec-sub" id="secSmSub">加载中…</span></div><div id="secSmBody" style="font-size:12.5px;color:#64748b">加载 SEC EDGAR 官方公告…</div>';
 
 if(panels.stocks){
+  panels.stocks.insertBefore(stCard,panels.stocks.firstChild);
   panels.stocks.appendChild(ldrCard);
   panels.stocks.appendChild(smCard);
 }
+
+fetch('./dashboard/data/supertheme_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  const sub=document.getElementById('superthemeSub'), body=document.getElementById('superthemeBody');
+  if(!d||!body){ if(body) body.textContent='暂无超级主线雷达数据。'; return; }
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=v=>(v===null||v===undefined||!isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(1)+'%');
+  const spy=d.spy_context||{};
+  if(sub) sub.textContent=`截至 ${d.asof_date||'—'} · 零硬编码自动轮动 · SPY 63日 ${fPct(spy.r63_pct)} · 绝不干扰 X16_THERM 冻结实盘`;
+  const secs=(d.leading_sectors||[]).slice(0,3).map((s,i)=>
+    `<div style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid rgba(15,23,42,.10);background:#f8fafc">`
+    +`<div style="font-size:11px;color:#64748b;font-weight:700">当前领涨主线 #${i+1}</div>`
+    +`<div style="font-size:14px;font-weight:800;color:#0f172a;margin:3px 0">${esc(s.sector_zh)}</div>`
+    +`<div style="font-size:12px;color:#334155">站上50日线广度 <strong>${s.breadth_sma50_pct}%</strong> · 63日跑赢SPY <strong style="color:${(s.median_rs63_vs_spy_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(s.median_rs63_vs_spy_pct)}</strong></div>`
+    +`</div>`
+  ).join('');
+  const rows=(d.supertheme_leaders||[]).map(x=>
+    `<tr>`
+    +`<td><button type="button" class="xray-tk-btn" data-ticker="${esc(x.ticker)}" style="padding:2px 8px;border-radius:6px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:800;cursor:pointer" title="点击打开个股 X-Ray 研报">${esc(x.ticker)}</button></td>`
+    +`<td>${esc(x.sector_zh)}</td>`
+    +`<td style="text-align:right;font-weight:700">$${Number(x.price||0).toFixed(2)}</td>`
+    +`<td style="text-align:right;font-weight:700;color:${(x.r63_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(x.r63_pct)}</td>`
+    +`<td style="text-align:right;font-weight:700;color:${(x.rs63_vs_spy_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(x.rs63_vs_spy_pct)}</td>`
+    +`<td style="text-align:right;font-weight:700;color:${(x.sec_sue_yoy_pct||0)>=0?'#15803d':'#64748b'}">${x.sec_sue_yoy_pct!==null&&x.sec_sue_yoy_pct!==undefined?fPct(x.sec_sue_yoy_pct):'GPA '+fPct(x.sec_gpa_pct)}</td>`
+    +`<td style="text-align:right">${Number(x.vol_ratio_20_60||1).toFixed(2)}x</td>`
+    +`<td><strong>${esc(x.stage_zh)}</strong> <span style="font-size:11px;color:#64748b">(距50线 ${fPct(x.dist_sma50_pct)})</span></td>`
+    +`</tr>`
+  ).join('');
+  body.innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">${secs}</div>`
+    +`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr><th>代码(点开X-Ray)</th><th>自动识别主线行业</th><th style="text-align:right">现价</th><th style="text-align:right">63日涨幅</th><th style="text-align:right">相对SPY超额</th><th style="text-align:right">官方SEC财报增速</th><th style="text-align:right">量能比</th><th>当前位置提示（防追高）</th></tr></thead><tbody>`
+    +(rows||'<tr><td colspan="8" style="padding:12px;color:#64748b">当前大盘防守期，暂无同时通过「领涨行业+SEC财报加速+站上50日线」的超级主线龙头。</td></tr>')
+    +`</tbody></table></div>`
+    +`<div style="margin-top:8px;font-size:11.5px;color:#64748b">💡 历史回溯实证（零硬编码）：该雷达 2017 自动捕获 MU/LRCX，2022 自动捕获能源紧缺 DVN/COP/OXY，2023 捕获 NVDA/SMCI/PLTR，2024 捕获 VRT/NRG，2025 捕获存储紧缺 STX/WDC。<strong>注意：纯机械追高回测回撤达 -34%，因此定位为「主观研究雷达」，建议只关注「🟢 均线附近蓄势」并结合产业供需逻辑，切勿盲目追高！</strong></div>`;
+}).catch(()=>{});
 if(panels.macro){
   panels.macro.insertBefore(secRotCard,panels.macro.firstChild);
   panels.macro.insertBefore(riskRadarCard,panels.macro.firstChild);

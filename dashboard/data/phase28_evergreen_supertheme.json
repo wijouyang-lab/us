@@ -1,0 +1,398 @@
+{
+  "schema": "phase28_evergreen_supertheme.v1",
+  "generated_at": "2026-12-18T08:25:09Z",
+  "zero_hardcoded_themes": true,
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略",
+      "is_benchmark": true,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 95.39,
+        "cagr_pct": 14.52,
+        "sharpe": 1.051,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.57,
+        "calmar": 1.78
+      },
+      "full_2017_2026": {
+        "return_pct": 261.55,
+        "cagr_pct": 13.81,
+        "sharpe": 1.178,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.566
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "【现役赛马冠军】1.0x 纯多头 + 20% 谱熵腿",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.985,
+      "stress_2022_pct": -1.39,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.569
+      },
+      "oos_2022_2026": {
+        "return_pct": 83.78,
+        "cagr_pct": 13.11,
+        "sharpe": 1.023,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.52,
+        "calmar": 1.574
+      },
+      "full_2017_2026": {
+        "return_pct": 241.47,
+        "cagr_pct": 13.16,
+        "sharpe": 1.237,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.25,
+        "calmar": 1.564
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "SUPERTHEME_SOLO",
+      "name_zh": "【100% 永恒超级主线单兵】零硬编码·Top3行业×SEC加速×6只集中宽止损",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.499,
+      "stress_2022_pct": -6.97,
+      "is_2017_2021": {
+        "return_pct": 65.07,
+        "cagr_pct": 10.55,
+        "sharpe": 0.544,
+        "mdd_pct": -28.03,
+        "vol_pct": 20.29,
+        "calmar": 0.376
+      },
+      "oos_2022_2026": {
+        "return_pct": 33.18,
+        "cagr_pct": 5.97,
+        "sharpe": 0.197,
+        "mdd_pct": -34.21,
+        "vol_pct": 24.15,
+        "calmar": 0.175
+      },
+      "full_2017_2026": {
+        "return_pct": 119.84,
+        "cagr_pct": 8.25,
+        "sharpe": 0.355,
+        "mdd_pct": -34.21,
+        "vol_pct": 22.29,
+        "calmar": 0.241
+      },
+      "diagnostics": {
+        "avg_equity_invested_pct": 83.6,
+        "wide_stops_fired": 155
+      }
+    },
+    {
+      "id": "X16_SUPERTHEME25",
+      "name_zh": "【核心-卫星 75/25】75% X16_THERM + 25% 永恒超级主线卫星 (1.0x)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.89,
+      "stress_2022_pct": -1.39,
+      "is_2017_2021": {
+        "return_pct": 82.03,
+        "cagr_pct": 12.74,
+        "sharpe": 1.081,
+        "mdd_pct": -11.28,
+        "vol_pct": 10.65,
+        "calmar": 1.129
+      },
+      "oos_2022_2026": {
+        "return_pct": 81.23,
+        "cagr_pct": 12.79,
+        "sharpe": 0.762,
+        "mdd_pct": -12.62,
+        "vol_pct": 11.46,
+        "calmar": 1.013
+      },
+      "full_2017_2026": {
+        "return_pct": 229.9,
+        "cagr_pct": 12.76,
+        "sharpe": 0.916,
+        "mdd_pct": -12.62,
+        "vol_pct": 11.06,
+        "calmar": 1.011
+      },
+      "diagnostics": {
+        "split": "75/25"
+      }
+    },
+    {
+      "id": "ENTROPY_SUPERTHEME25",
+      "name_zh": "【数学核心-卫星 75/25】75% X16_ENTROPY20 + 25% 永恒超级主线卫星 (1.0x)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.858,
+      "stress_2022_pct": -2.41,
+      "is_2017_2021": {
+        "return_pct": 82.63,
+        "cagr_pct": 12.81,
+        "sharpe": 1.144,
+        "mdd_pct": -10.29,
+        "vol_pct": 10.07,
+        "calmar": 1.245
+      },
+      "oos_2022_2026": {
+        "return_pct": 73.06,
+        "cagr_pct": 11.74,
+        "sharpe": 0.713,
+        "mdd_pct": -11.96,
+        "vol_pct": 10.85,
+        "calmar": 0.981
+      },
+      "full_2017_2026": {
+        "return_pct": 216.06,
+        "cagr_pct": 12.28,
+        "sharpe": 0.921,
+        "mdd_pct": -11.96,
+        "vol_pct": 10.46,
+        "calmar": 1.026
+      },
+      "diagnostics": {
+        "split": "75/25"
+      }
+    },
+    {
+      "id": "X16_SUPERTHEME40",
+      "name_zh": "【15%回撤进攻版 60/40】60% X16_THERM + 40% 永恒超级主线卫星 (1.0x)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.784,
+      "stress_2022_pct": -2.32,
+      "is_2017_2021": {
+        "return_pct": 79.55,
+        "cagr_pct": 12.43,
+        "sharpe": 0.933,
+        "mdd_pct": -13.56,
+        "vol_pct": 12.24,
+        "calmar": 0.917
+      },
+      "oos_2022_2026": {
+        "return_pct": 72.1,
+        "cagr_pct": 11.61,
+        "sharpe": 0.589,
+        "mdd_pct": -17.36,
+        "vol_pct": 13.48,
+        "calmar": 0.669
+      },
+      "full_2017_2026": {
+        "return_pct": 209.0,
+        "cagr_pct": 12.02,
+        "sharpe": 0.753,
+        "mdd_pct": -17.36,
+        "vol_pct": 12.87,
+        "calmar": 0.693
+      },
+      "diagnostics": {
+        "split": "60/40"
+      }
+    },
+    {
+      "id": "SPY_BuyHold",
+      "name_zh": "【标普500基准】SPY Buy & Hold",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.272,
+      "stress_2022_pct": -19.48,
+      "is_2017_2021": {
+        "return_pct": 132.16,
+        "cagr_pct": 18.36,
+        "sharpe": 0.934,
+        "mdd_pct": -33.72,
+        "vol_pct": 18.86,
+        "calmar": 0.545
+      },
+      "oos_2022_2026": {
+        "return_pct": 51.41,
+        "cagr_pct": 8.76,
+        "sharpe": 0.339,
+        "mdd_pct": -25.36,
+        "vol_pct": 17.66,
+        "calmar": 0.345
+      },
+      "full_2017_2026": {
+        "return_pct": 251.52,
+        "cagr_pct": 13.49,
+        "sharpe": 0.647,
+        "mdd_pct": -33.72,
+        "vol_pct": 18.27,
+        "calmar": 0.4
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    }
+  ],
+  "yearly_auto_discovered_themes": {
+    "2017": {
+      "top_sectors": [
+        "Information Technology (306d)",
+        "Health Care (190d)",
+        "Financials (180d)"
+      ],
+      "top_stocks": [
+        "MU (93d)",
+        "LRCX (82d)",
+        "VRTX (60d)",
+        "XYZ (60d)",
+        "ALGN (40d)",
+        "CAT (31d)"
+      ]
+    },
+    "2018": {
+      "top_sectors": [
+        "Health Care (220d)",
+        "Real Estate (177d)",
+        "Information Technology (174d)"
+      ],
+      "top_stocks": [
+        "CSGP (70d)",
+        "DXCM (63d)",
+        "COP (40d)",
+        "VLO (40d)",
+        "DOC (40d)",
+        "FTNT (39d)"
+      ]
+    },
+    "2019": {
+      "top_sectors": [
+        "Financials (240d)",
+        "Real Estate (223d)",
+        "Information Technology (208d)"
+      ],
+      "top_stocks": [
+        "SO (80d)",
+        "CINF (70d)",
+        "EQIX (60d)",
+        "CSGP (57d)",
+        "GNRC (50d)",
+        "VMRK (48d)"
+      ]
+    },
+    "2020": {
+      "top_sectors": [
+        "Information Technology (395d)",
+        "Industrials (243d)",
+        "Consumer Discretionary (217d)"
+      ],
+      "top_stocks": [
+        "PWR (80d)",
+        "AMD (56d)",
+        "COHR (47d)",
+        "ADSK (46d)",
+        "QCOM (46d)",
+        "DDOG (40d)"
+      ]
+    },
+    "2021": {
+      "top_sectors": [
+        "Information Technology (359d)",
+        "Energy (339d)",
+        "Financials (170d)"
+      ],
+      "top_stocks": [
+        "TRGP (73d)",
+        "DVN (70d)",
+        "ON (62d)",
+        "IT (60d)",
+        "AMD (60d)",
+        "FANG (50d)"
+      ]
+    },
+    "2022": {
+      "top_sectors": [
+        "Energy (453d)",
+        "Industrials (211d)",
+        "Utilities (140d)"
+      ],
+      "top_stocks": [
+        "DVN (90d)",
+        "COP (90d)",
+        "OXY (43d)",
+        "EXC (40d)",
+        "SLB (40d)",
+        "VLO (35d)"
+      ]
+    },
+    "2023": {
+      "top_sectors": [
+        "Information Technology (352d)",
+        "Consumer Discretionary (168d)",
+        "Industrials (130d)"
+      ],
+      "top_stocks": [
+        "SMCI (69d)",
+        "NVDA (59d)",
+        "PLTR (46d)",
+        "APP (40d)",
+        "UBER (40d)",
+        "PANW (40d)"
+      ]
+    },
+    "2024": {
+      "top_sectors": [
+        "Financials (280d)",
+        "Information Technology (245d)",
+        "Industrials (245d)"
+      ],
+      "top_stocks": [
+        "HOOD (70d)",
+        "NRG (64d)",
+        "AXON (60d)",
+        "APP (52d)",
+        "VRT (50d)",
+        "COIN (50d)"
+      ]
+    },
+    "2025": {
+      "top_sectors": [
+        "Information Technology (250d)",
+        "Industrials (190d)",
+        "Health Care (172d)"
+      ],
+      "top_stocks": [
+        "STX (60d)",
+        "WDC (60d)",
+        "INCY (51d)",
+        "HOOD (40d)",
+        "DASH (40d)",
+        "JCI (40d)"
+      ]
+    },
+    "2026": {
+      "top_sectors": [
+        "Energy (318d)",
+        "Health Care (279d)",
+        "Information Technology (206d)"
+      ],
+      "top_stocks": [
+        "VLO (100d)",
+        "MPC (67d)",
+        "APA (56d)",
+        "MRNA (50d)",
+        "ALB (40d)",
+        "FCX (40d)"
+      ]
+    }
+  }
+}
