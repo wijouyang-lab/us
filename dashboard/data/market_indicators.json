@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-18T12:51:54Z",
+  "generated_at": "2026-12-18T13:06:49Z",
   "fear_greed": {
-    "score": 35,
+    "score": 33.94,
     "rating": "fear",
-    "timestamp": "2026-12-18T12:35:22+00:00",
+    "timestamp": "2026-12-18T12:50:20+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 10,
@@ -19,7 +19,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 43.4,
+        "score": 36,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -38,12 +38,12 @@
     "history_30d": [
       {
         "date": "2026-12-18",
-        "score": 35,
+        "score": 33.94,
         "rating": "fear"
       },
       {
         "date": "2026-12-17",
-        "score": 34.97,
+        "score": 34.03,
         "rating": "fear"
       },
       {
@@ -152,37 +152,37 @@
     "next_meeting": "2027-01-27",
     "current_target": "4.00%-4.25%",
     "effr": 4.14,
-    "trade_date": "2026-12-16",
+    "trade_date": "2026-12-17",
     "probabilities": {
-      "hold": 19.6,
-      "hike_25bp": 80.4
+      "hold": 15.0,
+      "hike_25bp": 85.0
     },
     "meetings": [
       {
         "date": "2027-01-27",
         "contract": "ZQF7",
         "probabilities": {
-          "hold": 19.6,
-          "hike_25bp": 80.4
+          "hold": 15.0,
+          "hike_25bp": 85.0
         }
       },
       {
         "date": "2027-03-17",
         "contract": "ZQH7",
         "probabilities": {
-          "hold": 6.3,
-          "hike_25bp": 39.0,
-          "hike_50bp": 54.8
+          "hold": 4.2,
+          "hike_25bp": 34.6,
+          "hike_50bp": 61.2
         }
       },
       {
         "date": "2027-04-28",
         "contract": "ZQJ7",
         "probabilities": {
-          "hold": 4.5,
-          "hike_25bp": 29.9,
-          "hike_50bp": 50.4,
-          "hike_75bp": 15.3
+          "hold": 2.9,
+          "hike_25bp": 25.5,
+          "hike_50bp": 53.2,
+          "hike_75bp": 18.4
         }
       }
     ],
