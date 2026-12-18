@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T13:21:08Z",
+  "generated_at": "2026-12-18T13:36:22Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,36 +12,35 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
     "白宫财政": 9,
     "金融监管": 10,
-    "货币政策": 15,
-    "央行讲话": 12
+    "货币政策": 16,
+    "央行讲话": 12,
+    "关税贸易": 8
   },
-  "high_impact_count": 24,
-  "zh_translated_count": 48,
+  "high_impact_count": 23,
+  "zh_translated_count": 46,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Penn Wharton Budget Model",
-      "title": "Effective Tariff Rates and Revenues (Updated December 17, 2026) - Penn Wharton Budget Model",
-      "summary": "Effective Tariff Rates and Revenues (Updated December 17, 2026) Penn Wharton Budget Model",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPanRVek5WSFVNSHhMNXo0dlJTYXdNQzVrYzY2VmVjU3gwOGRpdm5Sb1VMSUNfNk1HOUw4aVRqWGphcFdyZGdzVnNaOUg3aDc2blJLbHNLMGlFN3hmTVJ1dC0zZHlkVm9CN1p4OUVYbll4OFhUV2VheGdRZmdxanlEWkVWS09zZHVWR0xEbXdNdlVWVkRQVlRscWtUVmpwRzVydWFBZzdVYlNMdV9TSnU5WFZB?oc=5",
-      "published_at": "2026-12-17T13:00:00Z",
+      "publisher": "Axios",
+      "title": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren - Axios",
+      "summary": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren Axios",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZFRGdmVIeW02UXdmcmNCVmkyUE54RGVRSnRwU1dBVmZkYmNYSnN4ZUQ4SWRfOHppMFMzaVd3WVRpNlM3SlJtWDlKZVpHa3RMUUkwNnFYcXhoYkp6UkpBbUd6cUlScENQd2h0TVpERE50bDk4Y0lEdzBWdDdBN3c0c0JxZ2I0ZnQ1c0E?oc=5",
+      "published_at": "2026-12-17T21:13:41Z",
       "date": "2026-12-17",
       "tags": [
-        "关税贸易",
         "白宫财政"
       ],
-      "impact": "high",
-      "title_zh": "有效关税率和收入（2026 年 12 月 17 日更新）- 宾大沃顿商学院预算模型"
+      "impact": "normal",
+      "title_zh": ""
     },
     {
       "category": "whitehouse_tariff",
@@ -441,18 +440,18 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Fortune",
-      "title": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost - Fortune",
-      "summary": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost Fortune",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONWk2VWwwTFY2dXE2VGZZTkhCeFA5RG9FN00ya2ZiXzN0TzFXc0gydHhZWUlXSUhCVTBtUDJpMzY1eXFyb2s2eVJydE1OUmxZNzAwSk1wekx4T0tMNFRqY29OY0g4dGNGaE1IWWlPLUZacXVqMzg5aW5lV0JVemZLYUFDbk4tM05tcUdUVzlwTGdzbW53dmc?oc=5",
+      "publisher": "PBS",
+      "title": "Why the Fed raised interest rates despite White House pressure - PBS",
+      "summary": "Why the Fed raised interest rates despite White House pressure PBS",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMlRleTE3bFlYZGpYYzBKdEF0UnY2NUZfbTV3ZXFLalAtaVpfUnNyZHdLN2hSN0lDLWV5Vi1Ba1BGQ2ZRSHV1bTZ1Ri1XWmFMeW85QmIyeW1rNUl5UlJMSEhUSnRzajZ1Wm15VENLUGlWNFQyTnV5cnJCeUg3WUVOeGc2QWZERmtyekhESkRvMkpPM2tGakticE9WbU8?oc=5",
       "published_at": "2026-12-09T08:00:00Z",
       "date": "2026-12-09",
       "tags": [
-        "关税贸易",
+        "货币政策",
         "白宫财政"
       ],
       "impact": "high",
-      "title_zh": "美国每天花费 35 亿美元用于国债利息，而特朗普关税收入的宏伟计划甚至无法覆盖 20% 的成本 - 《财富》杂志"
+      "title_zh": ""
     },
     {
       "category": "sec_regulatory",
