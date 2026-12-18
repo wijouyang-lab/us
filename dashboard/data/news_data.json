@@ -1,16 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T17:36:58Z",
+  "generated_at": "2026-12-18T17:51:44Z",
   "market_news": [
     {
       "headline": "Stocks making the biggest moves Friday: Nike, Micron, Progress Software & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1797615401,
+      "datetime": 1797616240,
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "周五涨幅最大的股票：耐克、美光、Progress Software 等"
+    },
+    {
+      "headline": "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
+      "datetime": 1797616223,
+      "summary": "Disney's and Marvel's \"Avengers: Doomsday\" has been panned by critics, but that won't impact a record-breaking opening weekend, box office analysts say.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "评论家严厉批评《复仇者联盟：世界末日》。真正的考验在上映周末后到来"
+    },
+    {
+      "headline": "Lawsuit seeks to undo Trump name change of Lake Ontario to 'Lake America'",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/trump-lawsuit-lake-ontario-america-canada.html",
+      "datetime": 1797615438,
+      "summary": "The order changing the name of Lake Ontario came amid a flare-up in tensions with Canada, with which Trump has waged a trade war throughout his second term.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定"
     },
     {
       "headline": "Wall St rises as megacaps, financials offset Micron warning impact",
@@ -20,20 +40,7 @@
       "summary": "Wall St rises as megacaps, financials offset Micron warning impact Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "华尔街随着大型股上涨，财务抵消了美光警告的影响"
     },
     {
       "headline": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
@@ -43,15 +50,7 @@
       "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap Bloomberg",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结"
     },
     {
       "headline": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
@@ -61,8 +60,7 @@
       "summary": "The central bank's famous \"dot plot\" faces an uncertain future.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美联储正在重新考虑如何发出利率信号。什么可以替代“点图”？",
-      "sector_impacts": []
+      "headline_cn": "美联储正在重新考虑如何发出利率信号。什么可以替代“点图”？"
     },
     {
       "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
@@ -72,26 +70,7 @@
       "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降"
     },
     {
       "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
@@ -101,8 +80,7 @@
       "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在",
-      "sector_impacts": []
+      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在"
     },
     {
       "headline": "U.S. Stocks Mixed as Major Indexes Slide for the Week",
@@ -110,9 +88,9 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLVlld21lQ2g1NjNrRXgwRDY2dGFfazVDQ1huVll4S2VPY3hTUzFlN0VqWkwxcm1MSm5LTEtiRTBHdXFJYTFvTzdyMWRYNUItMFVXSUNjTHNCQmJYcVNOTmFQenZ3eGpTV013SDJwQ0VESExTd3NoN2wyX1Uyc0xiSG1Ba0NvdlRwRWxyOVJOV2NmWE1lck1nYW9hazU?oc=5",
       "datetime": 1797611974,
       "summary": "U.S. Stocks Mixed as Major Indexes Slide for the Week WSJ",
-      "sentiment": "neutral",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国股市涨跌互现，主要股指本周下跌"
     },
     {
       "headline": "Google launches Gemini Helium AI model that can cut coding costs",
@@ -122,8 +100,7 @@
       "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "谷歌推出 Gemini Helium AI 模型，可降低编码成本",
-      "sector_impacts": []
+      "headline_cn": "谷歌推出 Gemini Helium AI 模型，可降低编码成本"
     },
     {
       "headline": "Bank stocks get another upgrade after record losing streak makes them cheap",
@@ -133,15 +110,7 @@
       "summary": "Oppenheimer upgraded Wells Fargo & Company and Citigroup to outperform, a new note from one of its analysts shows.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "银行股在创纪录的连续下跌后再次升级，使其变得便宜",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "银行股在创纪录的连续下跌后再次升级，使其变得便宜"
     },
     {
       "headline": "Constellation Energy is more than an AI power play. Why I'm buying the stock",
@@ -151,21 +120,7 @@
       "summary": "Constellation Energy's strong earnings, nuclear power expansion and growing electricity demand present a buying opportunity as data center concerns weigh on shares.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Constellation Energy 不仅仅是人工智能的力量游戏。我为什么要买股票",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "公用事业/电力利好催化"
-        }
-      ]
+      "headline_cn": "Constellation Energy 不仅仅是人工智能的力量游戏。我为什么要买股票"
     },
     {
       "headline": "Luigi Mangione due for sentencing in health insurance CEO killing case",
@@ -175,8 +130,7 @@
       "summary": "Prosecutors have recommended a life sentence, and Mangione's lawyers have asked for no more than 25 years in prison.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "路易吉·曼吉奥尼 (Luigi Mangione) 因健康保险首席执行官被杀案将被判刑",
-      "sector_impacts": []
+      "headline_cn": "路易吉·曼吉奥尼 (Luigi Mangione) 因健康保险首席执行官被杀案将被判刑"
     },
     {
       "headline": "The Fed Just Defied President Trump With Its 2nd Rate Hike of 2026. History Says This Is What Comes Next for Stocks.",
@@ -186,38 +140,7 @@
       "summary": "The Fed Just Defied President Trump With Its 2nd Rate Hike of 2026. History Says This Is What Comes Next for Stocks. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
-      "headline": "Senate passes farm bill, sending bipartisan legislation to Trump's desk",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html",
-      "datetime": 1797610274,
-      "summary": "The 88-9 vote ends years of partisan divide among lawmakers who had failed to negotiate a new farm bill since the prior one expired in 2023.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "参议院通过农业法案，将两党立法送到特朗普的办公桌上",
-      "sector_impacts": []
+      "headline_cn": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。"
     },
     {
       "headline": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18",
@@ -227,15 +150,7 @@
       "summary": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18 LinkedIn",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：道琼斯指数、标准普尔 500 指数、纳斯达克综合指数连续第三天上涨 - CNBC TV18",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "今日美国股市：道琼斯指数、标准普尔 500 指数、纳斯达克综合指数连续第三天上涨 - CNBC TV18"
     },
     {
       "headline": "Airlines bet on the rich like never before to fuel profits for years to come",
@@ -245,27 +160,7 @@
       "summary": "Airlines including United and Delta say premium travel is the key to steady profits in the future.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
+      "headline_cn": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润"
     },
     {
       "headline": "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
@@ -275,8 +170,7 @@
       "summary": "",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着市场走向创纪录的期权到期，与 1929 年的惊人相似出现了",
-      "sector_impacts": []
+      "headline_cn": "随着市场走向创纪录的期权到期，与 1929 年的惊人相似出现了"
     },
     {
       "headline": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
@@ -286,8 +180,7 @@
       "summary": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日标普 500 指数：投资者在股市开盘时需要了解什么",
-      "sector_impacts": []
+      "headline_cn": "今日标普 500 指数：投资者在股市开盘时需要了解什么"
     },
     {
       "headline": "Congress passes bill to fix retirement rules, enhance taxpayer protections. Here's what to know",
@@ -297,8 +190,7 @@
       "summary": "Congress passed a legislative package that includes updates to Secure 2.0 retirement rules as well as changes to IRS refund tracking and tax preparer oversight.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "国会通过法案修正退休规则，加强纳税人保护。这是你需要知道的",
-      "sector_impacts": []
+      "headline_cn": "国会通过法案修正退休规则，加强纳税人保护。这是你需要知道的"
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
@@ -308,8 +200,7 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
+      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数"
     },
     {
       "headline": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
@@ -319,8 +210,7 @@
       "summary": "Shares could pop despite expiring lock-ups and hedge fund dumping.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Anthropic 即将加入纳斯达克 100 指数。股票应该有需求",
-      "sector_impacts": []
+      "headline_cn": "Anthropic 即将加入纳斯达克 100 指数。股票应该有需求"
     },
     {
       "headline": "Stock Market Predictions Are Pointless. Here’s What I’m Focused on Instead Heading Into 2027",
@@ -330,8 +220,7 @@
       "summary": "Stock Market Predictions Are Pointless. Here’s What I’m Focused on Instead Heading Into 2027 Substack",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "股市预测毫无意义。进入 2027 年，我将重点关注以下内容",
-      "sector_impacts": []
+      "headline_cn": "股市预测毫无意义。进入 2027 年，我将重点关注以下内容"
     },
     {
       "headline": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
@@ -341,15 +230,7 @@
       "summary": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "纽约联储主席威廉姆斯表示，人工智能驱动的通胀可能需要更高的利率",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "纽约联储主席威廉姆斯表示，人工智能驱动的通胀可能需要更高的利率"
     },
     {
       "headline": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
@@ -359,27 +240,7 @@
       "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户"
     },
     {
       "headline": "This used car stock is heading for even more gains after outperforming in 2026, two analysts say",
@@ -389,8 +250,7 @@
       "summary": "CarMax has more room to run as it starts to implement a turnaround strategy and positions itself to benefit from industry tailwinds, two analyst notes say.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "两位分析师表示，这支二手车股票在 2026 年表现出色后，将进一步上涨",
-      "sector_impacts": []
+      "headline_cn": "两位分析师表示，这支二手车股票在 2026 年表现出色后，将进一步上涨"
     },
     {
       "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
@@ -400,8 +260,7 @@
       "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了",
-      "sector_impacts": []
+      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了"
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
@@ -411,8 +270,7 @@
       "summary": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：收益率上升考验风险偏好，标普 500 指数期货走低",
-      "sector_impacts": []
+      "headline_cn": "今日美国股市：收益率上升考验风险偏好，标普 500 指数期货走低"
     },
     {
       "headline": "Here are Friday's biggest analyst calls: Anthropic, Nvidia, Tesla, Meta, SpaceX, American, Wayfair & more",
@@ -422,26 +280,7 @@
       "summary": "Here are the biggest calls on Wall Street on Friday.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "以下是周五最大的分析师电话会议：Anthropic、Nvidia、Tesla、Meta、SpaceX、American、Wayfair 等",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5",
-      "datetime": 1797592313,
-      "summary": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "以下是周五最大的分析师电话会议：Anthropic、Nvidia、Tesla、Meta、SpaceX、American、Wayfair 等"
     }
   ],
   "ticker_news": {
@@ -881,309 +720,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 7,
-    "top_bullish": [
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Constellation Energy 不仅仅是人工智能的力量游戏。我为什么要买股票",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall St rises as megacaps, financials offset Micron warning impact",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall St rises as megacaps, financials offset Micron warning impact",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "银行股在创纪录的连续下跌后再次升级，使其变得便宜",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall St rises as megacaps, financials offset Micron warning impact",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall St rises as megacaps, financials offset Micron warning impact",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "银行股在创纪录的连续下跌后再次升级，使其变得便宜",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate h",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Constellation Energy 不仅仅是人工智能的力量游戏。我为什么要买股票",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美联储刚刚以 2026 年第二次加息的方式挑战特朗普总统。历史表明，这就是股市的下一步。",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
