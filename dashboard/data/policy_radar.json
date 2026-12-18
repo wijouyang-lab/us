@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T22:51:13Z",
+  "generated_at": "2026-12-18T23:06:01Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "金融监管": 10,
     "央行讲话": 12,
     "关税贸易": 10,
     "白宫财政": 9,
-    "金融监管": 10,
     "货币政策": 15
   },
   "high_impact_count": 23,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "sec_regulatory",
+      "source_label": "SEC 金融监管公告",
+      "publisher": "SEC 金融监管公告",
+      "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+      "summary": "The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611 of Regulation NMS restricted trade-throughs for all national market system stocks. Rule 610(e) contains restrictions on locking and…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+      "published_at": "2026-12-18T21:12:39Z",
+      "date": "2026-12-18",
+      "tags": [
+        "金融监管"
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 废除 NMS 规则 611 和 610(e)"
+    },
     {
       "category": "fed_speeches",
       "source_label": "美联储官员讲话",
@@ -483,21 +498,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
-    },
-    {
-      "category": "sec_regulatory",
-      "source_label": "SEC 金融监管公告",
-      "publisher": "SEC 金融监管公告",
-      "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
-      "summary": "The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to provide a comprehensive framework for the application of the broker-dealer financial responsibility requirements to tokenized securities and non…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
-      "published_at": "2026-12-08T14:06:33Z",
-      "date": "2026-12-08",
-      "tags": [
-        "金融监管"
-      ],
-      "impact": "medium",
-      "title_zh": "美国证券交易委员会提议修订加密资产经纪交易商财务责任要求"
     },
     {
       "category": "whitehouse_tariff",
