@@ -139,6 +139,17 @@
   <div style="padding:14px 16px 0"><strong style="font-size:13.5px">🏆 该策略 10 年收益贡献最大个股 &amp; ETF 排行榜（精确 Carino 对数链接归因）</strong></div>
   <div class="attr-grid" id="histAttrGrid"><div class="muted">Loading…</div></div>
 </section>
+<section class="card" id="mathLabCard">
+  <div class="card-h">
+    <div>
+      <h2>🧮 纯非价量高级数学研究实验室（Phase 19 · 0% 价量动量 · 20 年 IS + 5 年留出集单次终考）</h2>
+      <div class="muted small" id="mathLabMeta">卡尔曼滤波 + 马氏距离 · Marchenko-Pastur 随机矩阵 + HRP · 3 状态高斯 HMM · 香农谱熵 + 下尾 Copula（严格只读，绝不改动冻结主策略 X16_THERM）</div>
+    </div>
+  </div>
+  <div class="table-wrap" id="mathLabModelsWrap"><div style="padding:14px" class="muted">Loading pure-math research…</div></div>
+  <div style="padding:12px 16px 6px"><strong style="font-size:13px">🧩 留出集（2022–2026）正交拼装实测：80% 冻结 X16_THERM + 20% 纯非价量数学腿</strong></div>
+  <div class="table-wrap" id="mathLabBlendWrap"></div>
+</section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
@@ -466,6 +477,34 @@ function initCurveChart(race){
       });
       renderMatrix();
       renderDetail();
+    }).catch(()=>{});
+})();
+
+/* ==================== PHASE 19 PURE NON-PV ADVANCED MATH RESEARCH LAB ==================== */
+(function initMathLab(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  fetch('./dashboard/data/math_lab_research.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{
+      const mw=document.getElementById('mathLabModelsWrap');
+      const bw=document.getElementById('mathLabBlendWrap');
+      if(!d||!Array.isArray(d.models)){ if(mw) mw.innerHTML='<div style="padding:14px" class="muted">暂无纯数学研究数据。</div>'; return; }
+      const meta=document.getElementById('mathLabMeta');
+      if(meta) meta.textContent=`样本内 IS ${d.is_window} · 锁死留出集 Holdout ${d.holdout_window}（单次终考）· 20 bps 滑点 · 1.0x 零杠杆 · 0% 股票价量动量`;
+      const vBadge=v=>v==='PASS_ORTHOGONAL_SLEEVE'?'active':(v==='DEFENSIVE_OBSERVE_ONLY'?'challenger':(v==='BENCHMARK'?'baseline':'archived'));
+      mw.innerHTML=`<table><thead><tr><th>模型 ID</th><th>高级数学公式核心（0 价量）</th><th style="text-align:right">IS 夏普 / 回撤</th><th style="text-align:right">留出集年化</th><th style="text-align:right">留出集夏普</th><th style="text-align:right">留出集回撤</th><th style="text-align:right">2008 雷曼</th><th style="text-align:right">2022 熊市</th><th>终考结论</th></tr></thead><tbody>`
+        + d.models.map(m=>{
+            const i=m.is_2007_2021||{}, o=m.oos_2022_2026||{};
+            return `<tr><td><strong>${esc(m.id)}</strong></td><td style="white-space:normal;min-width:250px">${esc(m.name_zh)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right;color:#b91c1c;font-weight:700">${fPct(o.mdd_pct,1)}</td><td style="text-align:right;font-weight:700;color:${(m.stress_2008_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(m.stress_2008_pct,1)}</td><td style="text-align:right;font-weight:700;color:${(m.stress_2022_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(m.stress_2022_pct,1)}</td><td><span class="badge ${vBadge(m.verdict)}">${esc(m.verdict)}</span></td></tr>`;
+          }).join('') + `</tbody></table>`;
+      if(bw && Array.isArray(d.holdout_blends_with_x16_therm) && d.holdout_blends_with_x16_therm.length){
+        bw.innerHTML=`<table><thead><tr><th>留出集正交拼装方案（2022–2026）</th><th style="text-align:right">与 X16 月相关性</th><th style="text-align:right">留出集年化 CAGR</th><th style="text-align:right">留出集夏普</th><th style="text-align:right">夏普增量</th><th style="text-align:right">留出集最大回撤</th><th style="text-align:right">Calmar</th></tr></thead><tbody>`
+          + d.holdout_blends_with_x16_therm.map((b,idx)=>{
+              const sd=idx===0?'基准':((b.sharpe_delta>=0?'+':'')+Number(b.sharpe_delta).toFixed(3));
+              return `<tr class="${idx===0?'active':''}"><td><strong>${esc(b.combo)}</strong></td><td style="text-align:right;font-weight:700">${Number(b.corr_with_x16).toFixed(3)}</td><td style="text-align:right">${fPct(b.cagr_pct,2)}</td><td style="text-align:right;font-weight:800">${Number(b.sharpe).toFixed(3)}</td><td style="text-align:right;font-weight:700;color:${idx===0?'#64748b':((b.sharpe_delta||0)>=0?'#15803d':'#b91c1c')}">${sd}</td><td style="text-align:right;color:#b91c1c;font-weight:700">${fPct(b.mdd_pct,2)}</td><td style="text-align:right;font-weight:700">${Number(b.calmar).toFixed(3)}</td></tr>`;
+            }).join('') + `</tbody></table>`;
+      }
     }).catch(()=>{});
 })();
 </script></body></html>

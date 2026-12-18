@@ -636,3 +636,28 @@ def test_phase18_strategy_history_tearsheets_and_attribution():
     sl_html = (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
     for tok in ("histMatrixCard", "histDetailCard", "strategy_history_tearsheets.json", "histAttrGrid"):
         assert tok in sl_html
+
+
+def test_phase19_pure_non_pv_math_research_artifact():
+    import numpy as np
+    from scripts.research_phase19_non_pv_math import kalman_local_linear_trend, _rmt_denoise_cov, _hrp_weights_from_cov
+
+    # 1. Pure math unit sanity: Kalman filter tracks linear ramp & RMT-HRP sums to 1.0 with positive semi-definite cov
+    ramp = np.linspace(0.0, 10.0, 80)
+    lvl, vel = kalman_local_linear_trend(ramp)
+    assert np.isfinite(lvl[-1]) and vel[-1] > 0.05
+
+    rng = np.random.default_rng(42)
+    sim_r = rng.normal(0.0, 0.01, size=(180, 8))
+    cov_c = _rmt_denoise_cov(sim_r)
+    assert cov_c.shape == (8, 8) and np.all(np.linalg.eigvalsh(cov_c) > 0)
+    w_hrp = _hrp_weights_from_cov(cov_c)
+    assert abs(float(np.sum(w_hrp)) - 1.0) < 1e-6 and np.all(w_hrp > 0)
+
+    # 2. Published research JSON & report integrity
+    mp = ROOT / "dashboard" / "data" / "math_lab_research.json"
+    assert mp.exists() and (ROOT / "docs" / "PHASE19_NON_PV_ADVANCED_MATH_REPORT.md").exists()
+    md = json.loads(mp.read_text(encoding="utf-8"))
+    assert md["strict_zero_price_volume"] is True
+    assert len(md["models"]) == 6 and len(md["holdout_blends_with_x16_therm"]) == 5
+    assert "mathLabCard" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")

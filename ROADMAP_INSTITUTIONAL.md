@@ -193,3 +193,10 @@
 
 - [x] **18.1 10 年全历史回测与精确 Carino 归因引擎（`scripts/build_strategy_history_tearsheets.py` → `dashboard/data/strategy_history_tearsheets.json`）**：8 核并行完成全部 20 套策略 + `SPY_BuyHold` 跨 2017–2026（10 个自然年、120 个月、T+1 开盘、20 bps 滑点、真实 `^IRX` 无风险利率）完整回测，精确输出逐年/逐月收益率、夏普、最大回撤、波动率、Calmar 与精确 Carino 对数链接的个股/ETF/拖累贡献 Top 榜。
 - [x] **18.2 `strategy_lab.html` 交互式历年对比矩阵与归因透视台**：支持 21 策略 × 10 年一键切换「年度收益率 / 年度夏普 / 年度回撤」，点击任意策略即时透视 10 年 × 12 月热力图（支持切换月收益 / 月夏普 / 月回撤）、分年度全指标明细表与最大贡献个股 Top 12 / ETF Top 10 / 拖累 Top 6 归因榜（同步适配赛博暗黑高对比主题）。
+
+---
+
+## 阶段 19：纯非价量高级数学策略研究（卡尔曼滤波 / 随机矩阵 HRP / 高斯 HMM / 香农谱熵 Copula）（已完成 ✅）
+
+- [x] **19.1 4 大纯非价量高级数学模型（`scripts/research_phase19_non_pv_math.py`）**：严格 0% 股票价量动量/均线/成交量、0% `sklearn`，基于 20 年真实债券/信用利差/利率曲线/波动率期限结构观测量实现状态空间卡尔曼滤波 + 马氏湍流距离（`M1`）、Marchenko-Pastur 随机矩阵去噪 + HRP（`M2`）、3 状态高斯 HMM 贝叶斯前向滤波（`M3`）与香农谱熵 + 下尾 Copula（`M4`）。
+- [x] **19.2 15 年样本内 + 5 年锁死留出集单次终考 & 正交拼装报告**：产出 `docs/PHASE19_NON_PV_ADVANCED_MATH_REPORT.md` 与 `dashboard/data/math_lab_research.json` 并上墙至 `strategy_lab.html` 只读研究区；验证 80% 冻结 `X16_THERM` + 20% `M1_KALMAN_MAHAL`（月相关性 `0.323`）将留出集回撤由 `-6.21%` 压降至 `-5.12%`、Calmar 由 `2.301` 提升至 `2.488`，`M3/M4` 将留出集夏普推至 `1.004–1.006`（绝不改动冻结主策略）。
