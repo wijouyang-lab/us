@@ -103,19 +103,22 @@ def print_status_dashboard(repo: Path = ROOT) -> int:
 def run_full_check(repo: Path = ROOT) -> Dict[str, Any]:
     from scripts.ci_health_doctor import run_ci_health_doctor
     from scripts.preflight_live_check import run_preflight_checks
+    from scripts.quant_guard_auditor import run_quant_guard_audit
     from scripts.security_audit import run_security_audit
 
     sec = run_security_audit(repo=repo)
     doc = run_ci_health_doctor(repo=repo)
     pre = run_preflight_checks(root=repo)
+    qg = run_quant_guard_audit(repo=repo, write_json=False)
 
-    all_ok = bool(sec["passed"]) and bool(doc["passed"]) and int(pre["fail_count"]) == 0
+    all_ok = bool(sec["passed"]) and bool(doc["passed"]) and int(pre["fail_count"]) == 0 and bool(qg["passed"])
     return {
         "schema": "ops_master_check.v1",
         "passed": all_ok,
         "security_audit": sec,
         "ci_health_doctor": doc,
         "preflight_live_check": pre,
+        "quant_guard_audit": qg,
     }
 
 
@@ -150,18 +153,23 @@ def main(argv: Optional[List[str]] = None) -> int:
         sec = res["security_audit"]
         doc = res["ci_health_doctor"]
         pre = res["preflight_live_check"]
+        qg = res["quant_guard_audit"]
         print("=" * 74)
         print(f"🩺 OPS MASTER FULL CHECK: {'ALL PASS ✅' if res['passed'] else 'ATTENTION REQUIRED ❌'}")
         print("=" * 74)
-        print(f"  [1/3] Security Audit   : {'PASS' if sec['passed'] else 'FAIL'} (scanned={sec['files_scanned']} files, findings={sec['findings_count']})")
-        print(f"  [2/3] CI Health Doctor : {'PASS' if doc['passed'] else 'FAIL'} ({doc['passed_count']}/{doc['total_count']} PASS)")
+        print(f"  [1/4] Security Audit   : {'PASS' if sec['passed'] else 'FAIL'} (scanned={sec['files_scanned']} files, findings={sec['findings_count']})")
+        print(f"  [2/4] CI Health Doctor : {'PASS' if doc['passed'] else 'FAIL'} ({doc['passed_count']}/{doc['total_count']} PASS)")
         for c in doc["checks"]:
             if not c["passed"]:
                 print(f"        [FAIL] {c['title']} — {c['detail']}")
-        print(f"  [3/3] Preflight Gate   : {pre['overall_status']} (fail_count={pre['fail_count']})")
+        print(f"  [3/4] Preflight Gate   : {pre['overall_status']} (fail_count={pre['fail_count']})")
         for c in pre["checks"]:
             if c["status"] == "FAIL":
                 print(f"        [FAIL] {c['check']} — {c['detail']}")
+        ic_cnt = len((qg.get("factor_ic_decay") or {}).get("factors") or [])
+        print(f"  [4/4] Quant Guard AST  : {'PASS' if qg['passed'] else 'FAIL'} (files={qg['ast_scanned_files']}, critical={qg['critical_findings']}, ic_factors={ic_cnt})")
+        for f in qg.get("findings") or []:
+            print(f"        [FAIL] {f['file']}:{f['line']} {f['rule']} — {f['detail']}")
         print("=" * 74)
         return 0 if res["passed"] else 1
 

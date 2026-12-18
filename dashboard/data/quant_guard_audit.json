@@ -1,0 +1,56 @@
+{
+  "schema": "quant_guard_audit.v1",
+  "generated_at": "2026-12-18T07:51:15Z",
+  "passed": true,
+  "ast_scanned_files": 9,
+  "ast_files": [
+    "x15_engine.py",
+    "x14_engine.py",
+    "x12_engine.py",
+    "x11_apex_engine.py",
+    "math_sleeves.py",
+    "shadow_race.py",
+    "mom_stop12_5.py",
+    "broker_executor.py",
+    "ai_pm/risk_envelope.py"
+  ],
+  "critical_findings": 0,
+  "findings": [],
+  "factor_ic_decay": {
+    "available": true,
+    "asof_date": "2026-12-17",
+    "stocks_scanned": 562,
+    "factors": [
+      {
+        "factor": "RISK_ADJ_MOMENTUM",
+        "months_evaluated": 5,
+        "mean_ic_full": -0.0526,
+        "ic_ir_full": -0.452,
+        "mean_ic_12m": -0.0526,
+        "positive_ic_months_pct": 40.0,
+        "status": "WATCH_DECAY",
+        "latest_month": "2026-11-16"
+      },
+      {
+        "factor": "LOW_VOLATILITY",
+        "months_evaluated": 11,
+        "mean_ic_full": 0.0366,
+        "ic_ir_full": 0.163,
+        "mean_ic_12m": 0.0366,
+        "positive_ic_months_pct": 45.5,
+        "status": "HEALTHY",
+        "latest_month": "2026-11-16"
+      },
+      {
+        "factor": "SEC_PIT_SUE",
+        "months_evaluated": 11,
+        "mean_ic_full": -0.0132,
+        "ic_ir_full": -0.138,
+        "mean_ic_12m": -0.0132,
+        "positive_ic_months_pct": 36.4,
+        "status": "NEUTRAL_CHOP",
+        "latest_month": "2026-11-16"
+      }
+    ]
+  }
+}

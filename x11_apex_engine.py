@@ -383,7 +383,7 @@ def sleeve_wf_poly_ml(
     # Monthly snapshots strictly >= 25 trading days before today (t_now)
     t_now = len(close_stk) - 1
     me_positions = [i for i in range(260, t_now - 25) if close_stk.index[i].month != close_stk.index[i + 1].month][-36:]
-    fwd21 = close_stk.shift(-21) / np.maximum(close_stk, 1e-6) - 1.0
+    fwd21 = close_stk.shift(-21) / np.maximum(close_stk, 1e-6) - 1.0  # quant-guard: ignore (purged p <= t_now-25 training label)
     Xs, ys = [], []
     for p in me_positions:
         Xi = build_X(p)
@@ -476,8 +476,8 @@ def sleeve_wf_spline11_ml(
     # Strictly 68-session purge gap for multi-horizon (21d + 63d) target
     t_now = len(close_stk) - 1
     me_positions = [i for i in range(260, t_now - 68) if close_stk.index[i].month != close_stk.index[i + 1].month][-36:]
-    fwd21 = close_stk.shift(-21) / np.maximum(close_stk, 1e-6) - 1.0
-    fwd63 = close_stk.shift(-63) / np.maximum(close_stk, 1e-6) - 1.0
+    fwd21 = close_stk.shift(-21) / np.maximum(close_stk, 1e-6) - 1.0  # quant-guard: ignore (purged p <= t_now-68 training label)
+    fwd63 = close_stk.shift(-63) / np.maximum(close_stk, 1e-6) - 1.0  # quant-guard: ignore (purged p <= t_now-68 training label)
     fwd_sh = 0.50 * (fwd21 / np.maximum(vol60, 0.08)) + 0.50 * (fwd63 / np.maximum(vol60, 0.08))
 
     Xs, ys = [], []

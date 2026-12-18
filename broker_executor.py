@@ -63,6 +63,8 @@ INTRADAY_STOP_REPLACE_TOL = 0.015  # Auto cancel-old / replace-new if open stop 
 OPEN_AVOID_FIRST_MINUTES = 5       # Avoid 09:30-09:35 ET opening-bell spread/slippage chop
 DEFAULT_TWAP_THRESHOLD_USD = 15000.0
 DEFAULT_TWAP_WAIT_SEC = 180.0
+DEFAULT_CHASE_MAX_ROUNDS = 2       # In-job partial-fill / unfilled limit chase rounds (works inside cron-triggered CI!)
+DEFAULT_CHASE_POLL_SEC = 15.0      # Poll Alpaca every 15s before cancelling & re-pricing unfilled remainder
 VALID_EXECUTION_MODES = ("limit", "twap2", "moc")
 REBALANCE_DEADBAND = 0.02          # 2% weight deadband matching X16_THERM / X15_APEX
 MAX_TOTAL_EXPOSURE = 0.98          # 1.0x zero-leverage cap (keep >= 2% cash buffer)
@@ -302,6 +304,102 @@ def _submit_side_order(
     return [adapter.submit_limit_order(symbol, side, qty, limit_price, coid, time_in_force="day")]
 
 
+def chase_unfilled_limit_orders(
+    adapter: BrokerAdapter,
+    tracked_order_ids: List[str],
+    side: str,
+    today_ny: str,
+    ref_prices: Dict[str, float],
+    todays_coids: set,
+    max_rounds: int = DEFAULT_CHASE_MAX_ROUNDS,
+    poll_sec: float = DEFAULT_CHASE_POLL_SEC,
+) -> List[Dict[str, object]]:
+    """$0 in-job Partial-Fill & Unfilled Limit Order Chase State Machine (zero VPS needed!).
+
+    Polls working LIMIT orders submitted in the current external-triggered run; if any order
+    remains NEW / ACCEPTED / PARTIALLY_FILLED after `poll_sec`, cancels the unfilled remainder
+    and re-submits an integer-share marketable limit order strictly within BUY/SELL guardrails.
+    """
+    if max_rounds <= 0 or not tracked_order_ids:
+        return []
+    chase_actions: List[Dict[str, object]] = []
+    active_ids = {str(oid) for oid in tracked_order_ids if oid}
+    side_u = side.strip().upper()
+    working_statuses = {"NEW", "ACCEPTED", "PARTIALLY_FILLED", "PENDING_NEW", "REPLACED"}
+
+    for rnd in range(1, max_rounds + 1):
+        if not active_ids:
+            break
+        if poll_sec > 0:
+            time.sleep(poll_sec)
+        open_orders = adapter.get_open_orders()
+        matching = [
+            o for o in open_orders
+            if str(o.get("order_id") or "") in active_ids
+            and str(o.get("side") or "").upper() == side_u
+            and "LIMIT" in str(o.get("order_type") or "").upper()
+            and str(o.get("status") or "").upper() in working_statuses
+        ]
+        if not matching:
+            break
+
+        next_active_ids: set = set()
+        for o in matching:
+            oid = str(o.get("order_id") or "")
+            sym = str(o.get("symbol") or "").upper()
+            orig_qty = int(round(float(o.get("qty") or 0)))
+            filled_qty = int(round(float(o.get("filled_qty") or 0)))
+            rem_qty = max(0, orig_qty - filled_qty)
+            if rem_qty < 1:
+                continue
+
+            status_u = str(o.get("status") or "").upper()
+            old_lim = float(o.get("limit_price") or 0.0)
+            q = adapter.get_quote(sym)
+            if side_u == "BUY":
+                allowed, new_lim, reason = evaluate_buy_price_guardrails(q, ref_prices.get(sym))
+                if not allowed or new_lim is None:
+                    chase_actions.append({
+                        "symbol": sym,
+                        "side": "BUY_CHASE",
+                        "qty": rem_qty,
+                        "filled_qty_before": filled_qty,
+                        "status": "CHASE_BLOCKED_GUARDRAIL",
+                        "order_id": oid,
+                        "detail": f"round {rnd}: kept working order ({reason})",
+                    })
+                    next_active_ids.add(oid)
+                    continue
+            else:
+                new_lim = round(q.price * (1.0 - SELL_LIMIT_SLIP_BUFFER), 2)
+                reason = f"fresh quote ${q.price:.2f}"
+
+            # Cancel stale order and replace exact unfilled integer remainder
+            adapter.cancel_order(oid)
+            coid = _make_client_order_id("X15", today_ny, side_u, sym, rem_qty, suffix=f"CH{rnd}")
+            if coid in todays_coids:
+                coid = _make_client_order_id("X15", today_ny, side_u, sym, rem_qty, suffix=f"CH{rnd}X")
+            res = adapter.submit_limit_order(sym, side_u, rem_qty, new_lim, coid, time_in_force="day")
+            todays_coids.add(res.client_order_id)
+            if res.order_id:
+                next_active_ids.add(str(res.order_id))
+            tag = "PARTIAL_FILL_CHASED" if (status_u == "PARTIALLY_FILLED" or filled_qty > 0) else "UNFILLED_LIMIT_CHASED"
+            chase_actions.append({
+                "symbol": sym,
+                "side": f"{side_u}_CHASE",
+                "qty": rem_qty,
+                "filled_qty_before": filled_qty,
+                "old_limit_price": old_lim,
+                "limit_price": res.limit_price or new_lim,
+                "status": tag,
+                "order_id": res.order_id,
+                "replaced_order_id": oid,
+                "detail": f"round {rnd}: filled {filled_qty}/{orig_qty}, repriced rem {rem_qty}sh @ ${new_lim:.2f} ({reason})",
+            })
+        active_ids = next_active_ids
+    return chase_actions
+
+
 def run_broker_cycle(
     adapter: BrokerAdapter,
     pending_csv: Path = ROOT / "mom_stop12_5_pending_orders.csv",
@@ -317,6 +415,8 @@ def run_broker_cycle(
     intraday_stop_pct: float = INTRADAY_HARD_STOP_PCT,
     etf_catastrophic_stop_pct: float = ETF_CATASTROPHIC_STOP_PCT,
     open_avoid_minutes: int = OPEN_AVOID_FIRST_MINUTES,
+    chase_max_rounds: int = DEFAULT_CHASE_MAX_ROUNDS,
+    chase_poll_sec: float = DEFAULT_CHASE_POLL_SEC,
     price_history_csv: Optional[Path] = None,
     meta_json: Optional[Path] = None,
     kill_switch_config: Optional[KillSwitchConfig] = None,
@@ -456,6 +556,7 @@ def run_broker_cycle(
 
         # Execute SELLs first (cancel any blocking protective stop orders on those tickers first)
         sells_submitted = 0
+        sell_order_ids: List[str] = []
         for sym, qty, reason in sell_intents:
             coid = _make_client_order_id("X15", today_ny, "SELL", sym, qty)
             if coid in todays_coids:
@@ -481,6 +582,8 @@ def run_broker_cycle(
             )
             sells_submitted += len(res_list)
             for res in res_list:
+                if res.order_id:
+                    sell_order_ids.append(str(res.order_id))
                 todays_coids.add(res.client_order_id)
                 actions.append({
                     "symbol": sym,
@@ -492,6 +595,20 @@ def run_broker_cycle(
                     "order_id": res.order_id,
                     "detail": f"{reason} ({exec_mode})",
                 })
+
+        if sells_submitted > 0 and exec_mode != "moc" and chase_max_rounds > 0 and (settle_wait_sec > 0 or chase_poll_sec == 0):
+            actions.extend(
+                chase_unfilled_limit_orders(
+                    adapter=adapter,
+                    tracked_order_ids=sell_order_ids,
+                    side="SELL",
+                    today_ny=today_ny,
+                    ref_prices=ref_prices,
+                    todays_coids=todays_coids,
+                    max_rounds=chase_max_rounds,
+                    poll_sec=chase_poll_sec if settle_wait_sec > 0 else 0.0,
+                )
+            )
 
         if sells_submitted > 0 and settle_wait_sec > 0:
             time.sleep(settle_wait_sec)
@@ -510,6 +627,7 @@ def run_broker_cycle(
             if delta_dollars > 10.0:
                 buy_intents.append((sym, delta_dollars, tgt_w))
 
+        buy_order_ids: List[str] = []
         for sym, delta_dollars, tgt_w in buy_intents:
             if macro["macro_shock_active"]:
                 actions.append({
@@ -554,6 +672,8 @@ def run_broker_cycle(
                 ref_close=ref_prices.get(sym),
             )
             for res in res_list:
+                if res.order_id:
+                    buy_order_ids.append(str(res.order_id))
                 avail_cash = max(0.0, avail_cash - res.qty * (res.limit_price or lim_px))
                 todays_coids.add(res.client_order_id)
                 actions.append({
@@ -566,6 +686,20 @@ def run_broker_cycle(
                     "order_id": res.order_id,
                     "detail": f"target {tgt_w * 100:.1f}% · {reason} ({exec_mode})",
                 })
+
+        if buy_order_ids and exec_mode != "moc" and chase_max_rounds > 0 and (settle_wait_sec > 0 or chase_poll_sec == 0):
+            actions.extend(
+                chase_unfilled_limit_orders(
+                    adapter=adapter,
+                    tracked_order_ids=buy_order_ids,
+                    side="BUY",
+                    today_ny=today_ny,
+                    ref_prices=ref_prices,
+                    todays_coids=todays_coids,
+                    max_rounds=chase_max_rounds,
+                    poll_sec=chase_poll_sec if settle_wait_sec > 0 else 0.0,
+                )
+            )
 
         # Refresh broker state briefly before synchronizing protective -12%..-15% stops on individual stocks
         if actions and settle_wait_sec > 0:
@@ -702,6 +836,9 @@ def run_broker_cycle(
             "buy_collar_pct": round(BUY_LIMIT_SLIP_BUFFER * 100.0, 2),
             "sell_collar_pct": round(-SELL_LIMIT_SLIP_BUFFER * 100.0, 2),
             "twap_threshold_usd": round(float(twap_threshold_usd), 2),
+            "order_chase_enabled": bool(chase_max_rounds > 0 and exec_mode != "moc"),
+            "order_chase_max_rounds": int(chase_max_rounds),
+            "order_chase_poll_sec": float(chase_poll_sec),
             "intraday_stop_enabled": bool(enable_intraday_stop),
             "intraday_stop_pct": round(-stop_pct * 100.0, 1),
             "etf_catastrophic_stop_pct": round(-etf_stop_pct * 100.0, 1),

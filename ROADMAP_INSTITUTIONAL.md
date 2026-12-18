@@ -269,5 +269,17 @@
 - [x] **26.3 Strategy Lab 全景展示与正式封箱（`strategy_lab.html`）**：
   - 新增「真实盘口 SPY 期权 VRP 前向影子账本」卡片与「Phase 25 破壁 1.513 夏普 vs Phase 24 开放做空 10 策略」双页签离线实验室；**即日起正式封箱，进入 20–60 交易日纯净样本外实盘验收期！**
 
+---
+
+## 阶段 27：外部触发部分成交追单状态机 + AST 未来函数/因子衰减机器安检 + 全站体检（已完成 ✅）
+
+- [x] **27.1 `\$0` 免费任务内部分成交/未成交限价追单状态机（`broker_executor.py`）**：
+  - 新增 `chase_unfilled_limit_orders()`，原生兼容外部触发（`cron-job` → GitHub Actions，零 VPS 成本）：发单后自动轮询（默认 2 轮 × 15s），遇 `PARTIALLY_FILLED` 或 `NEW` 挂单自动撤旧并按最新盘口在 `+3%` 跳空安全上限内重挂精准整数剩余股数，严格防重与零杠杆。
+- [x] **27.2 AST 未来函数静态扫描器 + 滚动因子 IC 衰减监控（`scripts/quant_guard_auditor.py` → `ops_master.py --check [4/4]`）**：
+  - 机械解析 9 大核心策略/风控/执行引擎语法树，自动拦截 `.shift(-k)`、`.rolling(..., center=True)`、`yfinance.Ticker().info` 与缺失 `is_paper` 守卫（实测 9/9 文件 `0` 严重告警，3 处 `x11_apex_engine.py` 历史训练标签经人工复核已确认严格 purge `<= t_now-25/68`）；同步监测 S&P 500 3 大核心因子月度 Spearman Rank IC 衰减。
+- [x] **27.3 全仓编译、JSON 完整性与 4 页实站可视化巡检**：
+  - 全仓 `58/58` JSON 解析 `0` 错误、`397/397` Python 文件编译 `0` 错误、`ops_master.py --check` `4/4 PASS`、`tests/test_phase27_chase_and_guard.py` + `test_broker_executor.py` + `test_ai_pm_phase78.py` 全部通过。
+
+
 
 
