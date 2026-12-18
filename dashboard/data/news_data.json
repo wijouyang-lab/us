@@ -1,7 +1,46 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T13:45:20Z",
+  "generated_at": "2026-12-18T13:52:20Z",
   "market_news": [
+    {
+      "headline": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+      "datetime": 1797601753,
+      "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Stocks making the biggest moves premarket: Nike, Micron, Progress Software & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1797601699,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
       "source": "CNBC Top News",
@@ -33,50 +72,11 @@
       "sector_impacts": []
     },
     {
-      "headline": "Nvidia is making AI cloud providers police their customers’ customer, documents show",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
-      "datetime": 1797600101,
-      "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
       "headline": "Luigi Mangione due for sentencing in health insurance CEO killing case",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/mangione-due-for-sentencing-in-health-insurance-ceo-killing-case.html",
       "datetime": 1797600013,
       "summary": "Prosecutors have recommended a life sentence, and Mangione's lawyers have asked for no more than 25 years in prison.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks making the biggest moves premarket: Nike, Micron, Progress Software & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1797599858,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -103,10 +103,10 @@
     },
     {
       "headline": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUjNILVVMTGVRQkRYaV9pcHRlMndjMlEtUEduRlpNMUJwdDd3TlUwQVBkZGhsSEdCcGxhMjZLZjJLUVZEdXItRlRiNHJEY2dZV05hRkhpZ1l2bnZMb0x4a1JVZzBsUnQ0YmxOME5BSHdrRlE2N2R2bmRKQVl6RDQtaTVsZVlrb19RRHc0eU9URGpSOVBGNVRZd3NVUWN1bGxJN05WS3J4ek5Cc3BfSXBkdS13?oc=5",
       "datetime": 1797599383,
-      "summary": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor Bloomberg",
+      "summary": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -932,7 +932,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers,",
             "reason": "出口管制/供应链摩擦承压"
           },
           {
@@ -972,7 +972,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers,",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1017,7 +1017,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers,",
             "reason": "出口管制/供应链摩擦承压"
           },
           {
@@ -1101,7 +1101,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers,",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1125,7 +1125,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers,",
             "reason": "进口商品关税推高零售成本"
           },
           {
