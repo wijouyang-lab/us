@@ -1,0 +1,331 @@
+{
+  "schema": "phase22_exotic_math_daily.v1",
+  "generated_at": "2026-12-18T06:52:02Z",
+  "is_window": "2017-01-03..2021-12-31",
+  "holdout_window": "2022-01-03..2026-12-17",
+  "promoted_winners": [],
+  "standalone_tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "冻结实盘主策略基准",
+      "is_benchmark": true,
+      "daily_corr_x16_oos": 1.0,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 95.39,
+        "cagr_pct": 14.52,
+        "sharpe": 1.051,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.57,
+        "calmar": 1.78
+      },
+      "full_2017_2026": {
+        "return_pct": 261.55,
+        "cagr_pct": 13.81,
+        "sharpe": 1.178,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.566
+      },
+      "verdict": "BENCHMARK"
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "阶段20 10年夏普冠军 (80% X16 + 20% 谱熵)",
+      "is_benchmark": true,
+      "daily_corr_x16_oos": 0.985,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.57
+      },
+      "oos_2022_2026": {
+        "return_pct": 83.78,
+        "cagr_pct": 13.11,
+        "sharpe": 1.023,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.52,
+        "calmar": 1.574
+      },
+      "full_2017_2026": {
+        "return_pct": 241.46,
+        "cagr_pct": 13.16,
+        "sharpe": 1.237,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.25,
+        "calmar": 1.564
+      },
+      "verdict": "BENCHMARK"
+    },
+    {
+      "id": "E1_HURST_DFA",
+      "name_zh": "分形维数 & DFA 广义赫斯特指数 H（长记忆持久趋势）",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.739,
+      "is_2017_2021": {
+        "return_pct": 91.85,
+        "cagr_pct": 13.93,
+        "sharpe": 1.206,
+        "mdd_pct": -9.45,
+        "vol_pct": 10.39,
+        "calmar": 1.474
+      },
+      "oos_2022_2026": {
+        "return_pct": 62.43,
+        "cagr_pct": 10.32,
+        "sharpe": 0.554,
+        "mdd_pct": -12.95,
+        "vol_pct": 11.83,
+        "calmar": 0.796
+      },
+      "full_2017_2026": {
+        "return_pct": 211.63,
+        "cagr_pct": 12.12,
+        "sharpe": 0.859,
+        "mdd_pct": -12.95,
+        "vol_pct": 11.13,
+        "calmar": 0.935
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "E2_PERM_ENTROPY",
+      "name_zh": "Bandt-Pompe 4阶序数排列熵（低熵有序机构轨迹）",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.765,
+      "is_2017_2021": {
+        "return_pct": 94.69,
+        "cagr_pct": 14.27,
+        "sharpe": 1.222,
+        "mdd_pct": -11.11,
+        "vol_pct": 10.5,
+        "calmar": 1.284
+      },
+      "oos_2022_2026": {
+        "return_pct": 102.35,
+        "cagr_pct": 15.33,
+        "sharpe": 0.853,
+        "mdd_pct": -15.25,
+        "vol_pct": 13.08,
+        "calmar": 1.005
+      },
+      "full_2017_2026": {
+        "return_pct": 293.95,
+        "cagr_pct": 14.8,
+        "sharpe": 1.013,
+        "mdd_pct": -15.25,
+        "vol_pct": 11.85,
+        "calmar": 0.97
+      },
+      "verdict": "SOLID_RUNNER_UP"
+    },
+    {
+      "id": "E3_KYLE_ABSORB",
+      "name_zh": "非对称 Kyle Lambda / Amihud 订单流吸收护城河",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.717,
+      "is_2017_2021": {
+        "return_pct": 142.45,
+        "cagr_pct": 19.39,
+        "sharpe": 1.646,
+        "mdd_pct": -9.63,
+        "vol_pct": 10.47,
+        "calmar": 2.015
+      },
+      "oos_2022_2026": {
+        "return_pct": 38.08,
+        "cagr_pct": 6.75,
+        "sharpe": 0.266,
+        "mdd_pct": -13.91,
+        "vol_pct": 12.71,
+        "calmar": 0.485
+      },
+      "full_2017_2026": {
+        "return_pct": 234.77,
+        "cagr_pct": 12.93,
+        "sharpe": 0.888,
+        "mdd_pct": -13.91,
+        "vol_pct": 11.64,
+        "calmar": 0.929
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "E4_FFT_SNR",
+      "name_zh": "快速傅里叶变换 FFT 低频信号功率信噪比（滤除高频噪音）",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.78,
+      "is_2017_2021": {
+        "return_pct": 172.53,
+        "cagr_pct": 22.22,
+        "sharpe": 1.541,
+        "mdd_pct": -11.16,
+        "vol_pct": 12.89,
+        "calmar": 1.991
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.04,
+        "cagr_pct": 14.12,
+        "sharpe": 0.668,
+        "mdd_pct": -19.73,
+        "vol_pct": 15.7,
+        "calmar": 0.716
+      },
+      "full_2017_2026": {
+        "return_pct": 423.35,
+        "cagr_pct": 18.12,
+        "sharpe": 1.059,
+        "mdd_pct": -19.73,
+        "vol_pct": 14.35,
+        "calmar": 0.919
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "E5_LEVY_OMEGA",
+      "name_zh": "非参数 Omega 损益比 × Lévy 右/左尾分位数凸性",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.784,
+      "is_2017_2021": {
+        "return_pct": 126.77,
+        "cagr_pct": 17.81,
+        "sharpe": 1.474,
+        "mdd_pct": -8.94,
+        "vol_pct": 10.81,
+        "calmar": 1.992
+      },
+      "oos_2022_2026": {
+        "return_pct": 79.42,
+        "cagr_pct": 12.56,
+        "sharpe": 0.7,
+        "mdd_pct": -16.37,
+        "vol_pct": 12.34,
+        "calmar": 0.767
+      },
+      "full_2017_2026": {
+        "return_pct": 306.86,
+        "cagr_pct": 15.17,
+        "sharpe": 1.061,
+        "mdd_pct": -16.37,
+        "vol_pct": 11.59,
+        "calmar": 0.927
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "E6_SVD_IDIO_RES",
+      "name_zh": "SVD 剥离前 3 大特征模态 → 纯特质残差信息比率",
+      "is_benchmark": false,
+      "daily_corr_x16_oos": 0.788,
+      "is_2017_2021": {
+        "return_pct": 112.82,
+        "cagr_pct": 16.32,
+        "sharpe": 1.271,
+        "mdd_pct": -8.92,
+        "vol_pct": 11.61,
+        "calmar": 1.83
+      },
+      "oos_2022_2026": {
+        "return_pct": 70.28,
+        "cagr_pct": 11.38,
+        "sharpe": 0.603,
+        "mdd_pct": -16.68,
+        "vol_pct": 12.61,
+        "calmar": 0.682
+      },
+      "full_2017_2026": {
+        "return_pct": 262.39,
+        "cagr_pct": 13.83,
+        "sharpe": 0.924,
+        "mdd_pct": -16.68,
+        "vol_pct": 12.11,
+        "calmar": 0.829
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    }
+  ],
+  "blends_with_x16": [
+    {
+      "combo": "75% X16_THERM + 25% E1_HURST_DFA",
+      "exotic_id": "E1_HURST_DFA",
+      "is_sharpe": 1.328,
+      "oos_cagr_pct": 13.52,
+      "oos_sharpe": 0.959,
+      "oos_mdd_pct": -9.28,
+      "oos_calmar": 1.457,
+      "full_10y_sharpe": 1.138,
+      "full_10y_mdd_pct": -9.3,
+      "promoted": false
+    },
+    {
+      "combo": "75% X16_THERM + 25% E2_PERM_ENTROPY",
+      "exotic_id": "E2_PERM_ENTROPY",
+      "is_sharpe": 1.333,
+      "oos_cagr_pct": 14.8,
+      "oos_sharpe": 1.043,
+      "oos_mdd_pct": -9.77,
+      "oos_calmar": 1.515,
+      "full_10y_sharpe": 1.18,
+      "full_10y_mdd_pct": -9.77,
+      "promoted": false
+    },
+    {
+      "combo": "75% X16_THERM + 25% E3_KYLE_ABSORB",
+      "exotic_id": "E3_KYLE_ABSORB",
+      "is_sharpe": 1.465,
+      "oos_cagr_pct": 12.61,
+      "oos_sharpe": 0.863,
+      "oos_mdd_pct": -9.3,
+      "oos_calmar": 1.355,
+      "full_10y_sharpe": 1.152,
+      "full_10y_mdd_pct": -9.3,
+      "promoted": false
+    },
+    {
+      "combo": "75% X16_THERM + 25% E4_FFT_SNR",
+      "exotic_id": "E4_FFT_SNR",
+      "is_sharpe": 1.431,
+      "oos_cagr_pct": 14.53,
+      "oos_sharpe": 0.965,
+      "oos_mdd_pct": -10.84,
+      "oos_calmar": 1.341,
+      "full_10y_sharpe": 1.187,
+      "full_10y_mdd_pct": -10.84,
+      "promoted": false
+    },
+    {
+      "combo": "75% X16_THERM + 25% E5_LEVY_OMEGA",
+      "exotic_id": "E5_LEVY_OMEGA",
+      "is_sharpe": 1.393,
+      "oos_cagr_pct": 14.09,
+      "oos_sharpe": 0.991,
+      "oos_mdd_pct": -10.09,
+      "oos_calmar": 1.396,
+      "full_10y_sharpe": 1.186,
+      "full_10y_mdd_pct": -10.09,
+      "promoted": false
+    },
+    {
+      "combo": "75% X16_THERM + 25% E6_SVD_IDIO_RES",
+      "exotic_id": "E6_SVD_IDIO_RES",
+      "is_sharpe": 1.333,
+      "oos_cagr_pct": 13.79,
+      "oos_sharpe": 0.958,
+      "oos_mdd_pct": -10.26,
+      "oos_calmar": 1.343,
+      "full_10y_sharpe": 1.141,
+      "full_10y_mdd_pct": -10.26,
+      "promoted": false
+    }
+  ]
+}
