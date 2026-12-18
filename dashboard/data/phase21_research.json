@@ -1,0 +1,277 @@
+{
+  "schema": "phase21_pit_ou_combo_research.v1",
+  "generated_at": "2026-12-18T06:46:04Z",
+  "sec_pit_coverage": {
+    "tickers_with_sec_pit": 494,
+    "total_universe_tickers": 503,
+    "total_pit_filing_rows": 27001,
+    "mean_daily_coverage_2017_2026_pct": 93.2,
+    "mean_daily_coverage_2022_2026_pct": 96.0
+  },
+  "ou_diagnostics": {
+    "total_round_trips": 1439,
+    "active_equity_days": 1877,
+    "total_days": 2504
+  },
+  "is_window": "2017-01-03..2021-12-31",
+  "holdout_window": "2022-01-03..2026-12-17",
+  "promoted_winners": [],
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "冻结实盘主策略基准 (100% X16_THERM)",
+      "is_benchmark": true,
+      "daily_corr_x16_full": 1.0,
+      "daily_corr_x16_oos": 1.0,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 95.39,
+        "cagr_pct": 14.52,
+        "sharpe": 1.051,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.57,
+        "calmar": 1.78
+      },
+      "full_2017_2026": {
+        "return_pct": 261.55,
+        "cagr_pct": 13.81,
+        "sharpe": 1.178,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.566
+      },
+      "verdict": "BENCHMARK"
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "阶段20 冠军基准 (80% X16 + 20% 谱熵下尾Copula)",
+      "is_benchmark": true,
+      "daily_corr_x16_full": 0.985,
+      "daily_corr_x16_oos": 0.985,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.569
+      },
+      "oos_2022_2026": {
+        "return_pct": 83.78,
+        "cagr_pct": 13.11,
+        "sharpe": 1.023,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.52,
+        "calmar": 1.574
+      },
+      "full_2017_2026": {
+        "return_pct": 241.47,
+        "cagr_pct": 13.16,
+        "sharpe": 1.237,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.25,
+        "calmar": 1.564
+      },
+      "verdict": "BENCHMARK"
+    },
+    {
+      "id": "PIT_QUAL_PURE",
+      "name_zh": "纯 SEC EDGAR PIT 财报质量选股（0% 价量动量）",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.487,
+      "daily_corr_x16_oos": 0.328,
+      "is_2017_2021": {
+        "return_pct": 67.74,
+        "cagr_pct": 10.91,
+        "sharpe": 0.95,
+        "mdd_pct": -11.08,
+        "vol_pct": 10.37,
+        "calmar": 0.985
+      },
+      "oos_2022_2026": {
+        "return_pct": 23.66,
+        "cagr_pct": 4.39,
+        "sharpe": 0.084,
+        "mdd_pct": -14.37,
+        "vol_pct": 10.03,
+        "calmar": 0.306
+      },
+      "full_2017_2026": {
+        "return_pct": 107.41,
+        "cagr_pct": 7.62,
+        "sharpe": 0.526,
+        "mdd_pct": -14.95,
+        "vol_pct": 10.2,
+        "calmar": 0.509
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "MATH_OU_MEANREV",
+      "name_zh": "纯 Ornstein-Uhlenbeck SDE 3-5日超跌均值回归腿",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.433,
+      "daily_corr_x16_oos": 0.338,
+      "is_2017_2021": {
+        "return_pct": 2.49,
+        "cagr_pct": 0.49,
+        "sharpe": -0.012,
+        "mdd_pct": -13.06,
+        "vol_pct": 9.38,
+        "calmar": 0.038
+      },
+      "oos_2022_2026": {
+        "return_pct": 0.87,
+        "cagr_pct": 0.18,
+        "sharpe": -0.309,
+        "mdd_pct": -13.1,
+        "vol_pct": 10.47,
+        "calmar": 0.013
+      },
+      "full_2017_2026": {
+        "return_pct": 3.39,
+        "cagr_pct": 0.34,
+        "sharpe": -0.168,
+        "mdd_pct": -13.1,
+        "vol_pct": 9.94,
+        "calmar": 0.026
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "COMBO_X16_OU15",
+      "name_zh": "85% X16_THERM + 15% OU 随机过程均值回归",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.988,
+      "daily_corr_x16_oos": 0.986,
+      "is_2017_2021": {
+        "return_pct": 69.76,
+        "cagr_pct": 11.17,
+        "sharpe": 1.179,
+        "mdd_pct": -7.79,
+        "vol_pct": 8.4,
+        "calmar": 1.434
+      },
+      "oos_2022_2026": {
+        "return_pct": 77.69,
+        "cagr_pct": 12.34,
+        "sharpe": 0.917,
+        "mdd_pct": -8.01,
+        "vol_pct": 8.79,
+        "calmar": 1.541
+      },
+      "full_2017_2026": {
+        "return_pct": 201.65,
+        "cagr_pct": 11.75,
+        "sharpe": 1.045,
+        "mdd_pct": -8.95,
+        "vol_pct": 8.59,
+        "calmar": 1.313
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "COMBO_X16_PIT20",
+      "name_zh": "80% X16_THERM + 20% SEC PIT 财报质量",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.978,
+      "daily_corr_x16_oos": 0.975,
+      "is_2017_2021": {
+        "return_pct": 81.93,
+        "cagr_pct": 12.73,
+        "sharpe": 1.314,
+        "mdd_pct": -8.14,
+        "vol_pct": 8.6,
+        "calmar": 1.563
+      },
+      "oos_2022_2026": {
+        "return_pct": 79.22,
+        "cagr_pct": 12.53,
+        "sharpe": 0.963,
+        "mdd_pct": -7.84,
+        "vol_pct": 8.53,
+        "calmar": 1.599
+      },
+      "full_2017_2026": {
+        "return_pct": 226.05,
+        "cagr_pct": 12.63,
+        "sharpe": 1.141,
+        "mdd_pct": -8.91,
+        "vol_pct": 8.56,
+        "calmar": 1.417
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "COMBO_TRI_ENT_OU",
+      "name_zh": "70% X16_THERM + 15% 谱熵Copula + 15% OU均值回归",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.971,
+      "daily_corr_x16_oos": 0.967,
+      "is_2017_2021": {
+        "return_pct": 70.26,
+        "cagr_pct": 11.24,
+        "sharpe": 1.28,
+        "mdd_pct": -8.24,
+        "vol_pct": 7.74,
+        "calmar": 1.364
+      },
+      "oos_2022_2026": {
+        "return_pct": 69.63,
+        "cagr_pct": 11.29,
+        "sharpe": 0.877,
+        "mdd_pct": -7.9,
+        "vol_pct": 8.05,
+        "calmar": 1.43
+      },
+      "full_2017_2026": {
+        "return_pct": 188.81,
+        "cagr_pct": 11.26,
+        "sharpe": 1.075,
+        "mdd_pct": -8.24,
+        "vol_pct": 7.89,
+        "calmar": 1.367
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    },
+    {
+      "id": "COMBO_QUAD_FORTRESS",
+      "name_zh": "四擎超级组合 (60% X16 + 15% 谱熵 + 15% OU + 10% SEC财报)",
+      "is_benchmark": false,
+      "daily_corr_x16_full": 0.951,
+      "daily_corr_x16_oos": 0.943,
+      "is_2017_2021": {
+        "return_pct": 68.78,
+        "cagr_pct": 11.05,
+        "sharpe": 1.274,
+        "mdd_pct": -8.3,
+        "vol_pct": 7.63,
+        "calmar": 1.33
+      },
+      "oos_2022_2026": {
+        "return_pct": 62.38,
+        "cagr_pct": 10.31,
+        "sharpe": 0.809,
+        "mdd_pct": -7.28,
+        "vol_pct": 7.58,
+        "calmar": 1.417
+      },
+      "full_2017_2026": {
+        "return_pct": 174.07,
+        "cagr_pct": 10.68,
+        "sharpe": 1.044,
+        "mdd_pct": -8.3,
+        "vol_pct": 7.61,
+        "calmar": 1.286
+      },
+      "verdict": "REJECTED_HOLDOUT"
+    }
+  ]
+}

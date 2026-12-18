@@ -207,3 +207,14 @@
 
 - [x] **20.1 新增 4 套深层纯非价量数学模型（`scripts/research_phase20_deep_math.py` → `docs/PHASE20_DEEP_MATH_RESEARCH_REPORT.md`）**：最优传输 1D Wasserstein-1 分布漂移 + Cornish-Fisher 偏度风险平价（`M5`）、Mantegna 最小生成树网络拓扑压缩（`M6`）、Black-Litterman 贝叶斯后验（`M7`，2008 雷曼年 `+16.0%`）与五合一纯数学集成（`M8`，IS 夏普 `1.071` / MDD `-7.6%`）。
 - [x] **20.2 全自动每日影子赛马晋级机制（`math_sleeves.py` + `shadow_race.py`）**：严格按留出集单次终考表现，将全部 3 套真正跑赢 `X16_THERM` 留出集风险收益比的正交组合 **`X16_KALMAN20`**、**`X16_ENTROPY20`**、**`X16_HMM20`** 正式写入 `shadow_race.py`（每日赛马榜扩容至 **23 套策略**）与 10 年历史逐月/Carino 归因库，每日收盘随 `review.yml` 自动实盘跟踪，绝不干扰冻结的 `X16_THERM`。
+
+---
+
+## 阶段 21：真 SEC EDGAR PIT 历史财报质量 + OU 随机过程均值回归 + 四擎组合单次留出集终考（已严格验收 · 诚实淘汰未晋级 ✅）
+
+- [x] **21.1 `$0` 官方 SEC EDGAR PIT 历史财报库（`data_providers/sec_pit_fundamentals.py`）**：覆盖 `494/500` 只标普 500 成分股（`98.8%` 覆盖率、`27,001` 条真实 `10-Q/10-K` XBRL 记录，严格按 `filed` 公告日 T+1 生效，10 年日均覆盖 `93.2%`，无未来函数）。
+- [x] **21.2 单次锁死留出集终考（`scripts/research_phase21_pit_earnings_ou_combo.py` → `docs/PHASE21_PIT_EARNINGS_OU_COMBO_REPORT.md`）**：
+  - `PIT_QUAL_PURE`（纯财报质量 0 动量）：样本内夏普 `0.950`，但留出集（2022–2026 高利率期）夏普跌至 `0.084`（年化 `+4.4%` 跑输无风险现金）；
+  - `MATH_OU_MEANREV`（OU 随机过程 3–5 日均值回归）：10 年 1,439 笔高换手在真实 20 bps 滑点下被摩擦吞噬，留出集夏普 `-0.309`；
+  - 四擎组合留出集夏普 `0.809–0.963` 均未超越现役冻结主策略 **`X16_THERM`（留出集夏普 `1.051` / Calmar `1.78`）** 与阶段 20 冠军 **`X16_ENTROPY20`（10 年夏普 `1.237` / 留出集夏普 `1.023`）**。
+  - **严格遵守全局铁律 #2**：**不通过直接废弃（`promoted = []`），绝不回头调参**，不向 `shadow_race.py` 注入任何未跑赢留出集的劣质策略！
