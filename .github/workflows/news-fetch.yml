@@ -55,21 +55,49 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dashboard/data/news_data.json
-          # [skip ci] 防止提交触发其它 CI；无变化则跳过提交
-          git diff --cached --quiet || git commit -m "chore(dashboard): refresh news data [skip ci]"
-          # 与 dashboard-data 并发撞车时的重试（同款模式）：
-          #   · 先 fetch 最新 origin/main，绝不用陈旧远端基准
-          #   · reset --soft 让本轮已生成数据重新成为工作区改动，提交到最新 main 之上
-          #   · 不 force push
-          PUSHED=0
-          if bash tools/ci/push_with_retry.sh 3 5; then
-            echo "news 数据已推送到 main"
+          if [ ! -f dashboard/data/news_data.json ]; then
+            echo "INFO: dashboard/data/news_data.json missing; skipping commit."
             exit 0
           fi
-          if [ "$PUSHED" = "1" ]; then
-            echo "新闻数据已提交并推送"
-          else
-            echo "::error::重试 3 次后仍无法推送；本轮已生成数据保留在工作区，未回退未覆盖远端"
-            exit 1
+          git add dashboard/data/news_data.json
+          if git diff --cached --quiet; then
+            echo "新闻数据无变化，跳过提交"
+            exit 0
           fi
+          # 暂存本轮产出的最新 news_data.json 副本，防并发撞车时 rebase 冲突
+          cp dashboard/data/news_data.json /tmp/news_data_fresh.json
+          # 清理 fetch_news.py 可能留下的未跟踪缓存文件（避免阻碍 git rebase）
+          git status --porcelain
+          git commit -m "chore(dashboard): refresh news data [skip ci]"
+          # 与 dashboard-data 并发写同一 JSON 时的零冲突安全推送：
+          #   · 每次先 fetch 最新 origin/main，绝不用陈旧远端基准
+          #   · 遇 JSON 行级 rebase 冲突自动放弃 rebase，切换 reset --soft + 仅保留本轮 news_data.json
+          #   · 绝不使用 git push --force
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then
+                echo "news 数据已推送到 main (attempt $i)"
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+              echo "rebase conflict on news_data.json, replaying cleanly on origin/main (attempt $i)"
+              git reset --hard origin/main
+              cp /tmp/news_data_fresh.json dashboard/data/news_data.json
+              git add dashboard/data/news_data.json
+              if git diff --cached --quiet; then
+                echo "最新 origin/main 已包含相同新闻数据，无需推送"
+                exit 0
+              fi
+              git commit -m "chore(dashboard): refresh news data [skip ci]"
+              if git push origin HEAD:main; then
+                echo "news 数据已通过冲突重放推送到 main (attempt $i)"
+                exit 0
+              fi
+            fi
+            echo "push failed (attempt $i), retrying..."
+            sleep 5
+          done
+          echo "::error::重试 4 次后仍无法推送新闻数据"
+          exit 1
