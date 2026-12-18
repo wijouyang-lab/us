@@ -1,0 +1,459 @@
+{
+  "schema": "phase24_hypothetical_long_short.v1",
+  "generated_at": "2026-12-18T07:09:45Z",
+  "strictly_hypothetical_research": true,
+  "friction_assumptions": {
+    "slippage_bps": 20.0,
+    "stock_borrow_ann_pct": 0.75,
+    "margin_spread_ann_pct": 1.5,
+    "cash_rebate_spread_pct": 0.5,
+    "short_squeeze_stop_pct": 15.0
+  },
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头实盘主策略",
+      "is_benchmark": true,
+      "hypothetical_short_only": false,
+      "beta_vs_spy_oos": 0.148,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.04,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 95.39,
+        "cagr_pct": 14.52,
+        "sharpe": 1.051,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.57,
+        "calmar": 1.78
+      },
+      "full_2017_2026": {
+        "return_pct": 261.55,
+        "cagr_pct": 13.81,
+        "sharpe": 1.178,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.566
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 0.98,
+        "avg_net_exposure": 0.98
+      }
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "【现役赛马冠军】1.0x 纯多头 + 20% 谱熵腿",
+      "is_benchmark": true,
+      "hypothetical_short_only": false,
+      "beta_vs_spy_oos": 0.185,
+      "corr_x16_oos": 0.985,
+      "stress_2022_pct": -1.39,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.569
+      },
+      "oos_2022_2026": {
+        "return_pct": 83.78,
+        "cagr_pct": 13.11,
+        "sharpe": 1.023,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.52,
+        "calmar": 1.574
+      },
+      "full_2017_2026": {
+        "return_pct": 241.46,
+        "cagr_pct": 13.16,
+        "sharpe": 1.237,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.25,
+        "calmar": 1.564
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 0.98,
+        "avg_net_exposure": 0.98
+      }
+    },
+    {
+      "id": "LS1_SECTOR_NEUTRAL_MN",
+      "name_zh": "【个股空头】行业中性 Market-Neutral (+80%L/-80%S)",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.349,
+      "corr_x16_oos": 0.234,
+      "stress_2022_pct": 4.41,
+      "is_2017_2021": {
+        "return_pct": 7.23,
+        "cagr_pct": 1.41,
+        "sharpe": 0.102,
+        "mdd_pct": -26.18,
+        "vol_pct": 15.82,
+        "calmar": 0.054
+      },
+      "oos_2022_2026": {
+        "return_pct": -18.36,
+        "cagr_pct": -4.02,
+        "sharpe": -0.387,
+        "mdd_pct": -28.58,
+        "vol_pct": 17.08,
+        "calmar": -0.141
+      },
+      "full_2017_2026": {
+        "return_pct": -12.45,
+        "cagr_pct": -1.33,
+        "sharpe": -0.15,
+        "mdd_pct": -38.05,
+        "vol_pct": 16.46,
+        "calmar": -0.035
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.51,
+        "avg_net_exposure": 0.05,
+        "short_squeeze_stops_fired": 298
+      }
+    },
+    {
+      "id": "LS2_X16_BEAR_SHORT",
+      "name_zh": "【个股空头】双向 X16（熊市叠加 -45% 做空最弱破位股）",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.193,
+      "corr_x16_oos": 0.715,
+      "stress_2022_pct": -6.81,
+      "is_2017_2021": {
+        "return_pct": 73.09,
+        "cagr_pct": 11.61,
+        "sharpe": 0.831,
+        "mdd_pct": -15.54,
+        "vol_pct": 12.96,
+        "calmar": 0.747
+      },
+      "oos_2022_2026": {
+        "return_pct": 44.02,
+        "cagr_pct": 7.66,
+        "sharpe": 0.308,
+        "mdd_pct": -19.41,
+        "vol_pct": 14.56,
+        "calmar": 0.395
+      },
+      "full_2017_2026": {
+        "return_pct": 149.29,
+        "cagr_pct": 9.63,
+        "sharpe": 0.555,
+        "mdd_pct": -19.41,
+        "vol_pct": 13.77,
+        "calmar": 0.496
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.05,
+        "short_squeeze_stops": 65
+      }
+    },
+    {
+      "id": "LS3_SECTOR_PAIR_OU",
+      "name_zh": "【个股空头】同行业配对 OU 均值回归周频统计套利",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": 0.237,
+      "corr_x16_oos": -0.088,
+      "stress_2022_pct": -20.82,
+      "is_2017_2021": {
+        "return_pct": -37.55,
+        "cagr_pct": -8.99,
+        "sharpe": -0.717,
+        "mdd_pct": -47.56,
+        "vol_pct": 13.38,
+        "calmar": -0.189
+      },
+      "oos_2022_2026": {
+        "return_pct": -48.43,
+        "cagr_pct": -12.55,
+        "sharpe": -1.127,
+        "mdd_pct": -57.82,
+        "vol_pct": 14.47,
+        "calmar": -0.217
+      },
+      "full_2017_2026": {
+        "return_pct": -67.8,
+        "cagr_pct": -10.78,
+        "sharpe": -0.928,
+        "mdd_pct": -74.06,
+        "vol_pct": 13.93,
+        "calmar": -0.146
+      },
+      "diagnostics": {
+        "total_weekly_pairs": 5060
+      }
+    },
+    {
+      "id": "LS4_130_30_EXTENSION",
+      "name_zh": "【个股空头】华尔街 130/30 主动延伸 (+130% X16 / -30% 空弱股)",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.188,
+      "corr_x16_oos": 0.785,
+      "stress_2022_pct": 5.97,
+      "is_2017_2021": {
+        "return_pct": 44.84,
+        "cagr_pct": 7.7,
+        "sharpe": 0.539,
+        "mdd_pct": -17.94,
+        "vol_pct": 13.51,
+        "calmar": 0.429
+      },
+      "oos_2022_2026": {
+        "return_pct": 57.8,
+        "cagr_pct": 9.67,
+        "sharpe": 0.414,
+        "mdd_pct": -16.35,
+        "vol_pct": 15.7,
+        "calmar": 0.592
+      },
+      "full_2017_2026": {
+        "return_pct": 128.56,
+        "cagr_pct": 8.67,
+        "sharpe": 0.471,
+        "mdd_pct": -17.94,
+        "vol_pct": 14.64,
+        "calmar": 0.483
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.6,
+        "avg_net_exposure": 1.0
+      }
+    },
+    {
+      "id": "LS5_POD_X16_MN",
+      "name_zh": "【个股多空Pod】70% X16 + 50% 行业中性多空叠加",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.071,
+      "corr_x16_oos": 0.723,
+      "stress_2022_pct": 1.64,
+      "is_2017_2021": {
+        "return_pct": 57.22,
+        "cagr_pct": 9.48,
+        "sharpe": 0.762,
+        "mdd_pct": -13.97,
+        "vol_pct": 11.36,
+        "calmar": 0.678
+      },
+      "oos_2022_2026": {
+        "return_pct": 33.09,
+        "cagr_pct": 5.96,
+        "sharpe": 0.212,
+        "mdd_pct": -13.66,
+        "vol_pct": 12.03,
+        "calmar": 0.436
+      },
+      "full_2017_2026": {
+        "return_pct": 109.24,
+        "cagr_pct": 7.71,
+        "sharpe": 0.48,
+        "mdd_pct": -13.97,
+        "vol_pct": 11.69,
+        "calmar": 0.552
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.5,
+        "avg_net_exposure": 0.7
+      }
+    },
+    {
+      "id": "LS6_POD_ENTROPY_MN",
+      "name_zh": "【个股多空Pod】75% X16_ENTROPY20 + 50% 行业中性多空",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.036,
+      "corr_x16_oos": 0.72,
+      "stress_2022_pct": 0.69,
+      "is_2017_2021": {
+        "return_pct": 62.59,
+        "cagr_pct": 10.22,
+        "sharpe": 0.84,
+        "mdd_pct": -13.9,
+        "vol_pct": 11.07,
+        "calmar": 0.735
+      },
+      "oos_2022_2026": {
+        "return_pct": 31.52,
+        "cagr_pct": 5.7,
+        "sharpe": 0.195,
+        "mdd_pct": -13.04,
+        "vol_pct": 11.52,
+        "calmar": 0.437
+      },
+      "full_2017_2026": {
+        "return_pct": 113.84,
+        "cagr_pct": 7.95,
+        "sharpe": 0.513,
+        "mdd_pct": -13.9,
+        "vol_pct": 11.29,
+        "calmar": 0.572
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.55,
+        "avg_net_exposure": 0.75
+      }
+    },
+    {
+      "id": "LS7_CTA_MACRO_TSMOM",
+      "name_zh": "【宏观CTA多空】12大类资产 ETF 跨资产趋势做多/做空 (10%目标波)",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": 0.011,
+      "corr_x16_oos": 0.551,
+      "stress_2022_pct": 8.0,
+      "is_2017_2021": {
+        "return_pct": 15.63,
+        "cagr_pct": 2.95,
+        "sharpe": 0.222,
+        "mdd_pct": -24.17,
+        "vol_pct": 11.16,
+        "calmar": 0.122
+      },
+      "oos_2022_2026": {
+        "return_pct": 21.32,
+        "cagr_pct": 3.99,
+        "sharpe": 0.065,
+        "mdd_pct": -25.52,
+        "vol_pct": 13.61,
+        "calmar": 0.156
+      },
+      "full_2017_2026": {
+        "return_pct": 40.28,
+        "cagr_pct": 3.47,
+        "sharpe": 0.135,
+        "mdd_pct": -25.52,
+        "vol_pct": 12.43,
+        "calmar": 0.136
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.5,
+        "avg_net_exposure": 0.5,
+        "short_squeeze_stops_fired": 7
+      }
+    },
+    {
+      "id": "LS8_POD_X16_CTA_LS",
+      "name_zh": "【多策略CTA Pod】75% X16_THERM + 50% 宏观CTA多空叠加",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": 0.116,
+      "corr_x16_oos": 0.887,
+      "stress_2022_pct": 3.58,
+      "is_2017_2021": {
+        "return_pct": 68.27,
+        "cagr_pct": 10.98,
+        "sharpe": 0.898,
+        "mdd_pct": -14.26,
+        "vol_pct": 11.13,
+        "calmar": 0.77
+      },
+      "oos_2022_2026": {
+        "return_pct": 73.75,
+        "cagr_pct": 11.83,
+        "sharpe": 0.648,
+        "mdd_pct": -11.68,
+        "vol_pct": 12.31,
+        "calmar": 1.013
+      },
+      "full_2017_2026": {
+        "return_pct": 192.37,
+        "cagr_pct": 11.4,
+        "sharpe": 0.767,
+        "mdd_pct": -14.26,
+        "vol_pct": 11.73,
+        "calmar": 0.8
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.5,
+        "cta_squeeze_stops": 7
+      }
+    },
+    {
+      "id": "LS9_POD_ENTROPY_CTA_LS",
+      "name_zh": "【旗舰CTA Pod】75% X16_ENTROPY20 + 50% 宏观CTA多空叠加",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": 0.144,
+      "corr_x16_oos": 0.87,
+      "stress_2022_pct": 2.66,
+      "is_2017_2021": {
+        "return_pct": 68.83,
+        "cagr_pct": 11.05,
+        "sharpe": 0.946,
+        "mdd_pct": -13.03,
+        "vol_pct": 10.57,
+        "calmar": 0.848
+      },
+      "oos_2022_2026": {
+        "return_pct": 66.13,
+        "cagr_pct": 10.82,
+        "sharpe": 0.605,
+        "mdd_pct": -10.5,
+        "vol_pct": 11.53,
+        "calmar": 1.03
+      },
+      "full_2017_2026": {
+        "return_pct": 180.46,
+        "cagr_pct": 10.94,
+        "sharpe": 0.768,
+        "mdd_pct": -13.03,
+        "vol_pct": 11.06,
+        "calmar": 0.839
+      },
+      "diagnostics": {
+        "avg_gross_leverage": 1.5,
+        "cta_squeeze_stops": 7
+      }
+    },
+    {
+      "id": "LS10_X16_PORTABLE_ALPHA",
+      "name_zh": "【纯Beta对冲】X16_THERM + 动态 -beta*SPY 指数空头剥离大盘",
+      "is_benchmark": false,
+      "hypothetical_short_only": true,
+      "beta_vs_spy_oos": -0.123,
+      "corr_x16_oos": 0.76,
+      "stress_2022_pct": 3.38,
+      "is_2017_2021": {
+        "return_pct": 45.42,
+        "cagr_pct": 7.78,
+        "sharpe": 0.882,
+        "mdd_pct": -6.96,
+        "vol_pct": 7.64,
+        "calmar": 1.118
+      },
+      "oos_2022_2026": {
+        "return_pct": 74.27,
+        "cagr_pct": 11.9,
+        "sharpe": 0.835,
+        "mdd_pct": -7.65,
+        "vol_pct": 9.23,
+        "calmar": 1.555
+      },
+      "full_2017_2026": {
+        "return_pct": 153.42,
+        "cagr_pct": 9.81,
+        "sharpe": 0.853,
+        "mdd_pct": -8.08,
+        "vol_pct": 8.47,
+        "calmar": 1.215
+      },
+      "diagnostics": {
+        "avg_spy_hedge": 0.35,
+        "squeeze_stops": 6
+      }
+    }
+  ]
+}
