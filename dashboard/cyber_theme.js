@@ -700,11 +700,11 @@
   /* === Cyber Toggle Pill === */
   #cyberToggleBtn {
     display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
-    border: 1px solid rgba(0,229,255,.45); background: #050814; color: #67e8f9;
+    border: 1px solid rgba(0,229,255,.55) !important; background: #0f172a !important; color: #67e8f9 !important;
     font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
-    box-shadow: 0 0 12px rgba(0,229,255,.22); transition: all .2s ease;
+    box-shadow: 0 2px 10px rgba(15,23,42,.22); transition: all .2s ease;
   }
-  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed); color: #ffffff; border-color: transparent; box-shadow: 0 0 18px rgba(0,229,255,.48); }`;
+  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed) !important; color: #ffffff !important; border-color: transparent !important; box-shadow: 0 0 18px rgba(0,229,255,.48) !important; }`;
 
   const st = document.createElement('style');
   st.id = 'cyberThemeCss';

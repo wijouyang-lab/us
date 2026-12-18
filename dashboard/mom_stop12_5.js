@@ -10,11 +10,11 @@ function sideBadge(side){
   var fg=s==='BUY'?'#166534':(s==='SELL'?'#b91c1c':'#475569');
   return '<span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:'+bg+';color:'+fg+'">'+esc(s||'-')+'</span>';
 }
-function tblShell(title,sub,headers,rowsHtml){
+function tblShell(title,sub,headers,rowsHtml,subIsHtml){
   return '<div style="border:1px solid rgba(15,23,42,.08);border-radius:12px;overflow:hidden;background:#fff">'
     +'<div style="padding:10px 14px;border-bottom:1px solid #eef1f6;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
     +'<strong style="font-size:13px;color:#0f172a">'+esc(title)+'</strong>'
-    +'<span style="font-size:12px;color:#64748b">'+esc(sub)+'</span></div>'
+    +'<span style="font-size:12px;color:#64748b">'+(subIsHtml?sub:esc(sub))+'</span></div>'
     +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px">'
     +'<thead><tr>'+headers.map(function(h){return '<th style="text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f6;color:#64748b;font-weight:650;white-space:nowrap">'+esc(h)+'</th>';}).join('')+'</tr></thead>'
     +'<tbody>'+rowsHtml+'</tbody></table></div></div>';
@@ -280,7 +280,8 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
         '当前持仓明细 ('+openPos.length+' 只)',
         'US-50000-001 · '+esc(s.name||'X15_APEX')+' <button type="button" id="momExportCsvBtn" style="margin-left:8px;padding:3px 9px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">📥 导出对账 CSV</button>',
         ['代码','股数','均价','现价','市值','占比','浮盈亏','移动止损线'],
-        posRows
+        posRows,
+        true
       );
       var expBtn=document.getElementById('momExportCsvBtn');
       if(expBtn){
