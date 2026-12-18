@@ -1,7 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T05:51:32Z",
+  "generated_at": "2026-12-18T06:21:41Z",
   "market_news": [
+    {
+      "headline": "Why South Korea’s central bank is staring at a potential strike for the first time in 76 years",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/bok-south-korea-central-bank-strike.html",
+      "datetime": 1797574768,
+      "summary": "The threat of a first-ever strike looms over South Korea’s central bank amid opposition to its potential relocation outside Seoul.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "为什么韩国央行 76 年来首次担心潜在的罢工"
+    },
+    {
+      "headline": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+      "datetime": 1797573720,
+      "summary": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束"
+    },
+    {
+      "headline": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html",
+      "datetime": 1797573602,
+      "summary": "\"Gen Z have a greater mistrust of the streaming services,\" Flashback Records owner Mark Burgess told CNBC regarding the rise of physical music sales.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "CD 销量激增——这就是 Z 世代推动实体音乐复兴的原因"
+    },
     {
       "headline": "How managers can coach their teams as AI changes the job",
       "source": "CNBC Top News",
@@ -10,38 +40,7 @@
       "summary": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure productivity, according to experts.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着人工智能改变工作，管理者如何指导他们的团队",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "datetime": 1797568620,
-      "summary": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "随着人工智能改变工作，管理者如何指导他们的团队"
     },
     {
       "headline": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising",
@@ -51,27 +50,7 @@
       "summary": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升"
     },
     {
       "headline": "Is VOO Still the Best S&P 500 ETF? A Breakdown of the Top ETFs Heading Into 2027",
@@ -81,8 +60,7 @@
       "summary": "Is VOO Still the Best S&P 500 ETF? A Breakdown of the Top ETFs Heading Into 2027 The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "VOO 仍然是最好的 S&P 500 ETF 吗？进入 2027 年的顶级 ETF 细分",
-      "sector_impacts": []
+      "headline_cn": "VOO 仍然是最好的 S&P 500 ETF 吗？进入 2027 年的顶级 ETF 细分"
     },
     {
       "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
@@ -92,27 +70,7 @@
       "summary": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "日本加息至31年来新高，核心通胀飙升至一年来最高水平"
     },
     {
       "headline": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today",
@@ -122,8 +80,17 @@
       "summary": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today Nasdaq",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "如果您 10 年前投资 1,000 美元购买 S&P 500 ETF，今天您就会拥有这么多",
-      "sector_impacts": []
+      "headline_cn": "如果您 10 年前投资 1,000 美元购买 S&P 500 ETF，今天您就会拥有这么多"
+    },
+    {
+      "headline": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
+      "datetime": 1797560698,
+      "summary": "Papua New Guinea aims to nearly double LNG output as ExxonMobil and its partners move ahead with a project geared toward Asian markets.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "埃克森美孚在巴布亚新几内亚投资145亿美元，放眼亚洲能源市场"
     },
     {
       "headline": "Micron's beat-and-raise wasn't enough. What's hitting the stock and how we feel about it",
@@ -133,15 +100,7 @@
       "summary": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美光的击败和加注还不够。是什么影响了股票以及我们对此有何看法",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "美光的击败和加注还不够。是什么影响了股票以及我们对此有何看法"
     },
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
@@ -151,15 +110,7 @@
       "summary": "Major indices were up big with the Nasdaq Composite gaining more than 4% on Thursday.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "纳斯达克 100 指数期货下滑，受美光财报后暴跌拖累：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "纳斯达克 100 指数期货下滑，受美光财报后暴跌拖累：实时更新"
     },
     {
       "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
@@ -169,15 +120,7 @@
       "summary": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%"
     },
     {
       "headline": "Friday's big stock stories: What’s likely to move the market in the next trading session",
@@ -187,33 +130,7 @@
       "summary": "The Dow Industrials rose more than 1,000 points and the Nasdaq Composite leapt 4% as a tech-driven rally lifted the major averages on Thursday.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "周五的重大股票故事：下一个交易日可能会影响市场的因素",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/musk-spacexsi-gambling-suicide-lawsuit.html",
-      "datetime": 1797550416,
-      "summary": "Elon Musk and xAI co-founder Jimmy Ba are each named as parties in the lawsuit along with SpaceX.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "埃隆·马斯克 (Elon Musk) 与 SpaceXSI 就马里兰州男子赌博成瘾和自杀提起诉讼",
-      "sector_impacts": [
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "工业/军工/航空利空承压"
-        }
-      ]
+      "headline_cn": "周五的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
@@ -223,21 +140,7 @@
       "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        }
-      ]
+      "headline_cn": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌"
     },
     {
       "headline": "FDA approves Novo's next-generation obesity injection, Glemway",
@@ -247,15 +150,7 @@
       "summary": "It's the first approval of a product that combines GLP-1 – the active ingredient in Novo's Wegovy – with another compound that targets the amylin pathway.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "FDA 批准 Novo 的下一代肥胖注射剂 Glemway",
-      "sector_impacts": [
-        {
-          "ticker": "XLV",
-          "name_zh": "医疗健康",
-          "dir": "bullish",
-          "reason": "医疗/医药利好催化"
-        }
-      ]
+      "headline_cn": "FDA 批准 Novo 的下一代肥胖注射剂 Glemway"
     },
     {
       "headline": "Executive summary: Global Insight 2027 Outlook",
@@ -265,8 +160,7 @@
       "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "执行摘要：全球洞察 2027 年展望",
-      "sector_impacts": []
+      "headline_cn": "执行摘要：全球洞察 2027 年展望"
     },
     {
       "headline": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
@@ -276,15 +170,7 @@
       "summary": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying AP News",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "人工智能股持续上涨，标普500指数大涨3.2%，道指涨逾千点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "人工智能股持续上涨，标普500指数大涨3.2%，道指涨逾千点"
     },
     {
       "headline": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap",
@@ -294,15 +180,7 @@
       "summary": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美国股市因人工智能贸易的繁荣而飙升：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "美国股市因人工智能贸易的繁荣而飙升：市场总结"
     },
     {
       "headline": "NYC Council passes delivery bill that targets Amazon’s package network",
@@ -312,8 +190,7 @@
       "summary": "Amazon has fiercely opposed the bill, threatening to levy a $5 surcharge and move operations out of the city, causing 5,000 employees to \"lose their jobs.\"",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "纽约市议会通过针对亚马逊包裹网络的送货法案",
-      "sector_impacts": []
+      "headline_cn": "纽约市议会通过针对亚马逊包裹网络的送货法案"
     },
     {
       "headline": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
@@ -323,27 +200,7 @@
       "summary": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "工业/军工/航空利空承压"
-        }
-      ]
+      "headline_cn": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获"
     },
     {
       "headline": "Bonds could have a ‘sneakily good year’ in 2027. Where to invest now.",
@@ -353,8 +210,7 @@
       "summary": "Higher bond yields are setting the stage for a solid year in 2027. Where to find value and how to invest.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。",
-      "sector_impacts": []
+      "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。"
     },
     {
       "headline": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
@@ -364,19 +220,7 @@
       "summary": "Daniela Amodei, the co-founder and president of Anthropic, is now the richest self-made woman in America, worth roughly $32 billion.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Anthropic 的 Daniela Amodei 成为美国最富有的白手起家的女性",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Congress passes bill to fix retirement rules, enhance taxpayer protections. Here's what to know",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/secure-2-0-retirement-irs-taxpayer-service-bill.html",
-      "datetime": 1797540859,
-      "summary": "Congress passed a legislative package that includes updates to Secure 2.0 retirement rules as well as changes to IRS refund tracking and tax preparer oversight.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "国会通过法案修正退休规则，加强纳税人保护。这是你需要知道的",
-      "sector_impacts": []
+      "headline_cn": "Anthropic 的 Daniela Amodei 成为美国最富有的白手起家的女性"
     },
     {
       "headline": "S&P 500 Market Movers: Top Gainers and Losers in Today's US Session",
@@ -386,8 +230,7 @@
       "summary": "S&P 500 Market Movers: Top Gainers and Losers in Today's US Session ChartMill",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数市场推动者：今日美国时段涨幅最大和跌幅最大的股票",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数市场推动者：今日美国时段涨幅最大和跌幅最大的股票"
     },
     {
       "headline": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
@@ -397,8 +240,7 @@
       "summary": "The bipartisan bill, known as the Connected Vehicle Security Act of 2026, marks a significant protectionist step for the country's automotive industry.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "国会通过禁止中国汽车进入美国的法案并发送给特朗普",
-      "sector_impacts": []
+      "headline_cn": "国会通过禁止中国汽车进入美国的法案并发送给特朗普"
     },
     {
       "headline": "Citi upgrades this dollar store on low-income spending improvement as wealthy take hit from stagnant market",
@@ -408,8 +250,7 @@
       "summary": "Dollar General is poised to see some upside as low-income consumers seem likely to spend more, per Citi.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着富人受到市场停滞的打击，花旗因低收入支出改善而升级了这家一元店",
-      "sector_impacts": []
+      "headline_cn": "随着富人受到市场停滞的打击，花旗因低收入支出改善而升级了这家一元店"
     },
     {
       "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
@@ -419,27 +260,17 @@
       "summary": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
+    },
+    {
+      "headline": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability",
+      "source": "Legal 500",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQb3J5NjB6U1EwbEpJQU5Wckl3ckV4VUJ2cDFNM1VOUWoxVmk4SElsT1dwTDVYMlZKcVljMnRwTW9Ka2YtckhMX2pka1NXZFRrVnFJblR1M0NKWEdhNzFRQ3dLbjMwd3pXTWpXd1pyR3lNdktlXzRjUGhNQnBFcE41Mm90RGFCQkxJd1pBS1JHaGNJY29tZXVxNy1ZaXJlTTBrN09OYkY2M1VReEJJdFRsZE9oMFE2azhGS21IclZFbUI1TklyQ0luSzlmaDl1bjJteWZIeTRVNXdxZkFPTEhfYm1ib1hWZklRTEZ5NDgyLUpoYzRvWHFnTUsyVVVId0I2RDJWRg?oc=5",
+      "datetime": 1797535771,
+      "summary": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability Legal 500",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美联储监管副主席讨论促进全球金融稳定"
     },
     {
       "headline": "Nvidia options did something interesting during Lutnick's testimony",
@@ -449,30 +280,7 @@
       "summary": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress could not be more different than during Nvidia CEO Jensen Huang's two weeks ago, judging by options flows around Nvidia",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "在卢特尼克的证词中，英伟达期权做了一些有趣的事情",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html",
-      "datetime": 1797534904,
-      "summary": "Trump vetoed a bill that would let Epstein survivors sue over withheld records.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "国会推翻特朗普对爱泼斯坦文件法案的否决；布兰奇表示司法部计划提出法律挑战",
-      "sector_impacts": []
-    },
-    {
-      "headline": "My S&P 500 Price Target For 2027",
-      "source": "A Wealth of Common Sense",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1zT2RZT2E4VkN6VEdkWUttdER2dXhnY05pSExOc1VQV0JyOWdELVZJVnhDa29iZ3lZbU5uWHQ3MkFOTkZ5OHBOUUFFRmxjZ2lLaEZhbVZTVEdQNWlQRkQ3UGh6Rk1HOXVKb2VsUk5fZzVUVm05MDhSSURUMV96QQ?oc=5",
-      "datetime": 1797533778,
-      "summary": "My S&P 500 Price Target For 2027 A Wealth of Common Sense",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "我的 2027 年标普 500 指数价格目标",
-      "sector_impacts": []
+      "headline_cn": "在卢特尼克的证词中，英伟达期权做了一些有趣的事情"
     }
   ],
   "ticker_news": {
@@ -912,299 +720,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 7,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "FDA 批准 Novo 的下一代肥胖注射剂 Glemway",
-            "reason": "医疗/医药利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "埃隆·马斯克 (Elon Musk) 与 SpaceXSI 就马里兰州男子赌博成瘾和自杀提起诉讼",
-            "reason": "工业/军工/航空利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
-            "reason": "工业/军工/航空利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 6,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "高利率压制高估值科技久期"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "FDA 批准 Novo 的下一代肥胖注射剂 Glemway",
-            "reason": "医疗/医药利好催化"
-          }
-        ]
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "埃隆·马斯克 (Elon Musk) 与 SpaceXSI 就马里兰州男子赌博成瘾和自杀提起诉讼",
-            "reason": "工业/军工/航空利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
-            "reason": "工业/军工/航空利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "亚洲股市上涨，日本央行加息后日元保持上涨：市场结束",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
