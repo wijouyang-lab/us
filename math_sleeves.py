@@ -291,3 +291,77 @@ def blend_with_x16(base_tgt: Dict[str, float], sleeve_tgt: Dict[str, float], sle
         if v > 1e-5:
             merged[k] = merged.get(k, 0.0) + sleeve_weight * v
     return {k: v for k, v in merged.items() if v >= 0.005}
+
+
+_SEC_PIT_CACHE: pd.DataFrame | None = None
+
+
+def _load_sec_pit_cached() -> pd.DataFrame:
+    global _SEC_PIT_CACHE
+    if _SEC_PIT_CACHE is not None:
+        return _SEC_PIT_CACHE
+    from pathlib import Path
+
+    csv_path = Path(__file__).resolve().parent / "dashboard" / "data" / "sec_pit_fundamentals.csv"
+    if not csv_path.exists():
+        _SEC_PIT_CACHE = pd.DataFrame(columns=["Ticker", "FiledDate", "SUE_YOY"])
+        return _SEC_PIT_CACHE
+    try:
+        df = pd.read_csv(csv_path)
+        df["FiledDate"] = pd.to_datetime(df["FiledDate"], errors="coerce")
+        df["SUE_YOY"] = pd.to_numeric(df["SUE_YOY"], errors="coerce")
+        df = df.dropna(subset=["Ticker", "FiledDate", "SUE_YOY"])
+        _SEC_PIT_CACHE = df[df["SUE_YOY"] >= 0.10].copy()
+    except Exception:
+        _SEC_PIT_CACHE = pd.DataFrame(columns=["Ticker", "FiledDate", "SUE_YOY"])
+    return _SEC_PIT_CACHE
+
+
+def compute_sec_pead_sleeve(
+    close_stk: pd.DataFrame,
+    lookback_cal_days: int = 24,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal SEC EDGAR PIT Post-Earnings Announcement Drift sleeve (100% real stocks + SHY idle cash).
+
+    Selects S&P 500 stocks whose official SEC 10-Q/10-K `FiledDate` fell within the trailing
+    ~15 trading days (`lookback_cal_days` calendar days) with SUE_YOY >= +10%, confirmed 5d
+    post-filing momentum >= +2%, and Close > SMA50. Caps each name at 10% and parks idle capital in SHY.
+    """
+    if close_stk is None or len(close_stk) < 60:
+        return {SAFE: MAX_TOTAL}, {"pead_active_count": 0}
+    asof = pd.Timestamp(close_stk.index[-1])
+    sec = _load_sec_pit_cached()
+    if sec.empty:
+        return {SAFE: MAX_TOTAL}, {"pead_active_count": 0}
+
+    lo_dt = asof - pd.Timedelta(days=lookback_cal_days)
+    recent = sec[(sec["FiledDate"] <= asof) & (sec["FiledDate"] >= lo_dt)]
+    if recent.empty:
+        return {SAFE: MAX_TOTAL}, {"pead_active_count": 0}
+
+    picks = []
+    seen = set()
+    for row in recent.sort_values("SUE_YOY", ascending=False).itertuples(index=False):
+        tk = str(row.Ticker)
+        if tk in seen or tk not in close_stk.columns:
+            continue
+        seen.add(tk)
+        ser = close_stk[tk].dropna()
+        if len(ser) < 55:
+            continue
+        c_now = float(ser.iloc[-1])
+        c_5 = float(ser.iloc[-6])
+        sma50 = float(ser.iloc[-50:].mean())
+        if c_now > 10.0 and c_5 > 0 and (c_now / c_5 - 1.0) >= 0.02 and c_now > sma50:
+            picks.append(tk)
+        if len(picks) >= 10:
+            break
+
+    if not picks:
+        return {SAFE: MAX_TOTAL}, {"pead_active_count": 0}
+    per_w = min(0.10, MAX_TOTAL / len(picks))
+    w = {tk: per_w for tk in picks}
+    rem = max(0.0, MAX_TOTAL - sum(w.values()))
+    if rem >= 0.005:
+        w[SAFE] = rem
+    return w, {"pead_active_count": len(picks), "pead_picks": picks[:5]}

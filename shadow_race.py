@@ -28,6 +28,7 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("X16_CRYPTO_PEAD", "X16_CRYPTO_PEAD", "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)"),
     ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
     ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
     ("X16_HMM20", "X16_HMM20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 3态高斯HMM贝叶斯 · 留出集SR 1.006)"),
@@ -88,6 +89,23 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag = dict(diag)
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
+        return tgt, diag
+    if mode == "X16_CRYPTO_PEAD":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+        core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
+        pead_w, pead_diag = ms.compute_sec_pead_sleeve(close_stk)
+        # 65% X16_ENTROPY20 + 20% SEC PEAD + 15% IBIT Trend Satellite (strictly 1.0x zero leverage!)
+        core_plus_pead = ms.blend_with_x16(core_ent, pead_w, sleeve_weight=0.20 / 0.85)
+        tgt, ib_diag = x15.apply_ibit_trend_satellite(core_plus_pead, ibit_series, weight=0.15)
+        diag = dict(diag)
+        diag.update(ent_diag)
+        diag.update(pead_diag)
+        diag.update(ib_diag)
+        diag["mode"] = "X16_CRYPTO_PEAD"
         return tgt, diag
     if mode in ("X16_KALMAN20", "X16_ENTROPY20", "X16_HMM20"):
         base_tgt, diag = x15.compute_x15_targets(
@@ -218,11 +236,11 @@ def _simulate_shadow_ytd(
         return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
 
     all_close = pd.concat([close_stk, etf_close], axis=1)
-    if mode == "X16_THERM_IBIT5" and ibit_series is not None and len(ibit_series.dropna()):
+    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
     all_open = pd.concat([open_stk, etf_close], axis=1)
-    if mode == "X16_THERM_IBIT5" and ibit_series is not None and len(ibit_series.dropna()):
+    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") and ibit_series is not None and len(ibit_series.dropna()):
         all_open["IBIT"] = ibit_series.reindex(dates)
     all_open = all_open.loc[:, ~all_open.columns.duplicated()]
 
@@ -233,7 +251,7 @@ def _simulate_shadow_ytd(
             rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
-    etf_set = set(etf_close.columns) | ({"IBIT"} if mode == "X16_THERM_IBIT5" else set())
+    etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else set())
 
     nav = 50000.0
     weights: Dict[str, float] = {}
@@ -428,7 +446,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
 
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
-        use_ibit = ibit_series if mode == "X16_THERM_IBIT5" else None
+        use_ibit = ibit_series if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else None
         tgt, diag = _compute_targets(
             close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode, ibit_series=use_ibit
         )
@@ -439,7 +457,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             {"ticker": k, "weight_pct": round(v * 100.0, 2)}
             for k, v in sorted(tgt.items(), key=lambda x: -x[1])[:8]
         ]
-        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode == "X16_THERM_IBIT5" else set())
+        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else set())
         stk_pct = round(sum(v for k, v in tgt.items() if k not in etf_display_set) * 100.0, 2)
         etf_pct = round(sum(v for k, v in tgt.items() if k in etf_display_set) * 100.0, 2)
         gross_pct = round(stk_pct + etf_pct, 2)

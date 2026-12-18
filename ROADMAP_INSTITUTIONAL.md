@@ -258,4 +258,16 @@
   - **诚实证伪两大迷思**：`E1B_VRP_REAL_ETF`（`SVXY` 留出集夏普 `-1.527`）与 `E4_OVERNIGHT`（`4 bps` 隔夜漂移 10 年夏普 `-0.352`）在真实摩擦下彻底证伪；
   - **实盘红线**：保持 `X16_THERM` 绝对冻结，将 Phase 25 作为未来多资产 IBKR（支持股票+现货 BTC ETF `IBIT`+现金担保期权）升级的终极实证蓝图归档。
 
+---
+
+## 阶段 26：选项 A 收官落地与正式封箱（每日多资产赛马 + 真实盘口 SPY 期权 VRP 前向影子账本 + Strategy Lab 展示）（已完成 · 正式封箱 ✅）
+
+- [x] **26.1 纯真实证券多资产冠军入驻每日影子赛马榜（`math_sleeves.py` + `shadow_race.py`）**：
+  - 新增 `compute_sec_pead_sleeve()`（读取本地 27,001 条官方 SEC EDGAR PIT 财报跳空，零外网调用、严格因果）与 **`X16_CRYPTO_PEAD`**（`65% X16_ENTROPY20 + 15% IBIT 趋势卫星 + 20% SEC 财报 PEAD`，`1.0x` 零杠杆、100% 真实证券），每日影子赛马扩容至 **24 只策略**，绝不触碰冻结实盘 `X16_THERM`。
+- [x] **26.2 100% 真实期权链 Bid/Ask 前向影子账本（`dashboard/update_options_vrp_shadow.py` → `dashboard/data/options_vrp_shadow_ledger.json`）**：
+  - 专为 `\$50,000` 资金设计定义风险 **SPY Put Credit Spread（30–45 DTE、\$10 宽、单笔最大风险封顶 \$2,000 / 4%）**，严格执行 `VIX/VIX3M < 0.96 & VIX < 26 & SPY > SMA50` 开仓门控（当前 `SPY 719.14 < SMA50 742.93` 自动关门 100% 现金吃息 `^IRX 4.28%`）、`50%` 止盈、`DTE <= 7` 强平防指派与倒挂止损；已安全接入 `.github/workflows/dashboard-data.yml` 每日自动刷新。
+- [x] **26.3 Strategy Lab 全景展示与正式封箱（`strategy_lab.html`）**：
+  - 新增「真实盘口 SPY 期权 VRP 前向影子账本」卡片与「Phase 25 破壁 1.513 夏普 vs Phase 24 开放做空 10 策略」双页签离线实验室；**即日起正式封箱，进入 20–60 交易日纯净样本外实盘验收期！**
+
+
 

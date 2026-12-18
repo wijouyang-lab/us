@@ -258,6 +258,7 @@ jobs:
                   need_opt = True
           if need_opt:
               subprocess.run([sys.executable, "dashboard/build_options_intel.py"], check=False)
+              subprocess.run([sys.executable, "dashboard/update_options_vrp_shadow.py"], check=False)
           else:
               print("INFO: options_intel.json is fresh (<4h); skipping live options chain fetch.")
           EOF
@@ -408,6 +409,7 @@ jobs:
           if [ -f dashboard/data/news_translations.json ]; then git add dashboard/data/news_translations.json; fi
           if [ -f dashboard/data/news_zh_cache.json ]; then git add dashboard/data/news_zh_cache.json; fi
           if [ -f dashboard/data/options_intel.json ]; then git add dashboard/data/options_intel.json; fi
+          if [ -f dashboard/data/options_vrp_shadow_ledger.json ]; then git add dashboard/data/options_vrp_shadow_ledger.json; fi
           if [ -f dashboard/data/ai_sector_stock_research.json ]; then git add dashboard/data/ai_sector_stock_research.json; fi
           # Verified CAT/BAC targeted sample: exporter preserves old snapshot when
           # the research sources are absent, so this path only changes on valid data.
@@ -420,7 +422,7 @@ jobs:
           STAGED="$(git diff --cached --name-only)"
           echo "待提交文件："
           echo "$STAGED"
-          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|news_zh_cache\.json|options_intel\.json|ai_sector_stock_research\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
+          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|news_zh_cache\.json|options_intel\.json|options_vrp_shadow_ledger\.json|ai_sector_stock_research\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
             echo "::error::检测到非预期文件进入提交范围，已中止提交"
             exit 1
           fi

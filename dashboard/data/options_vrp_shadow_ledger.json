@@ -1,0 +1,57 @@
+{
+  "schema": "options_vrp_shadow.v1",
+  "account_id": "SHADOW-OPT-VRP-50000",
+  "strictly_forward_shadow": true,
+  "initial_capital": 50000.0,
+  "cash_balance": 50000.0,
+  "realized_pnl": 0.0,
+  "tbill_interest_earned": 0.0,
+  "open_spreads": [],
+  "closed_trades": [],
+  "equity_curve": [
+    {
+      "date": "2026-12-17",
+      "nav": 50000.0,
+      "return_pct": 0.0,
+      "open_spreads": 0,
+      "vix": 20.38,
+      "vix_ratio": 0.9259
+    }
+  ],
+  "rules": {
+    "structure": "SPY Put Credit Spread (30-45 DTE, ~5% OTM short put, $10 wide defined-risk)",
+    "max_risk_per_entry_usd": 2000.0,
+    "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
+    "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
+  },
+  "updated_at": "2026-12-18T07:34:59Z",
+  "asof_date": "2026-12-17",
+  "last_action": "GATE_CLOSED_CASH_TBILLS",
+  "regime": {
+    "asof_date": "2026-12-17",
+    "spy_price": 719.14,
+    "spy_sma50": 742.93,
+    "spy_above_sma50": false,
+    "vix": 20.38,
+    "vix3m": 22.01,
+    "vix_ratio": 0.9259,
+    "irx_pct": 4.28,
+    "source": "yfinance_live",
+    "entry_gate_open": false,
+    "panic_stop_triggered": false
+  },
+  "summary": {
+    "nav": 50000.0,
+    "total_return_pct": 0.0,
+    "realized_pnl_usd": 0.0,
+    "unrealized_pnl_usd": 0,
+    "tbill_interest_usd": 0.0,
+    "collateral_locked_usd": 0,
+    "max_portfolio_risk_usd": 0,
+    "max_portfolio_risk_pct": 0.0,
+    "open_spreads_count": 0,
+    "closed_trades_count": 0,
+    "win_rate_pct": null,
+    "tracked_sessions": 1
+  }
+}

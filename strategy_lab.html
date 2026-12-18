@@ -150,6 +150,30 @@
   <div style="padding:12px 16px 6px"><strong style="font-size:13px">🧩 留出集（2022–2026）正交拼装实测：80% 冻结 X16_THERM + 20% 纯非价量数学腿</strong></div>
   <div class="table-wrap" id="mathLabBlendWrap"></div>
 </section>
+<section class="card" id="optionsVrpShadowCard">
+  <div class="card-h">
+    <div>
+      <h2>🎯 真实盘口 SPY 期权 VRP 前向影子账本（$50K 现金担保信用价差 · 严控隔离 X16_THERM）</h2>
+      <div class="muted small" id="optVrpMeta">100% 每日真实 yfinance 期权链 Bid/Ask 记账 · 单笔最大封顶风险 $2,000 (4%) · 仅 VIX/VIX3M &lt; 0.96 且 SPY &gt; SMA50 开仓 · 到期前 7 天强平防指派</div>
+    </div>
+    <span class="badge challenger" id="optVrpGateBadge">LOADING…</span>
+  </div>
+  <div class="hist-kpis" id="optVrpKpis"></div>
+  <div class="table-wrap" id="optVrpPositionsWrap"><div style="padding:14px" class="muted">Loading live SPY option-chain shadow ledger…</div></div>
+</section>
+<section class="card" id="fullPermLabCard">
+  <div class="card-h">
+    <div>
+      <h2>🚀 全权限离线实验室：Phase 25 零杠杆破壁 1.513 夏普 vs Phase 24 开放做空实证（单次留出集）</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 对比 1.0x 多引擎破壁（X16_ENTROPY20 + 卖Put + BTC/ETH + SEC PEAD）与 10 套做空策略真实摩擦表现</div>
+    </div>
+    <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="ctrl-btn on" data-fp="p25">Phase 25 · 1.0x 破壁 1.513</button>
+      <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
+    </div>
+  </div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24/25 lab…</div></div>
+</section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
@@ -203,8 +227,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
 }).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
 
 function initCurveChart(race){
-  const palette={X16_THERM:'#0284c7',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#9333ea',X16_HMM20:'#16a34a',X16_THERM_AR:'#7c3aed',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreDefaults=new Set(['X16_THERM','X16_KALMAN20','X16_ENTROPY20','X16_HMM20','X16_THERM_AR','X16_DEF_CTA20','X15_APEX','X15_GROWTH','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#9333ea',X16_HMM20:'#16a34a',X16_THERM_AR:'#7c3aed',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreDefaults=new Set(['X16_THERM','X16_CRYPTO_PEAD','X16_KALMAN20','X16_ENTROPY20','X16_HMM20','X16_THERM_AR','X16_DEF_CTA20','X15_APEX','X15_GROWTH','X7_TRIN_ME','SPY']);
   const series=[];
   (race.strategies||[]).forEach(s=>{
     if(s.nav_points&&s.nav_points.length>1){
@@ -507,5 +531,68 @@ function initCurveChart(race){
             }).join('') + `</tbody></table>`;
       }
     }).catch(()=>{});
+})();
+
+/* ==================== PHASE 26 LIVE REAL-QUOTE SPY OPTIONS VRP SHADOW LEDGER ==================== */
+(function initOptionsVrpShadow(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{
+      const kw=document.getElementById('optVrpKpis'), pw=document.getElementById('optVrpPositionsWrap'), bd=document.getElementById('optVrpGateBadge'), mt=document.getElementById('optVrpMeta');
+      if(!d||!d.summary){ if(pw) pw.innerHTML='<div style="padding:14px" class="muted">暂无真实盘口期权影子账本数据。</div>'; return; }
+      const s=d.summary||{}, r=d.regime||{};
+      if(bd){
+        bd.className='badge '+(r.entry_gate_open?'active':'challenger');
+        bd.textContent=r.entry_gate_open?'🟢 开仓门控开启 (CONTANGO)':'🛡️ 门控关闭 · 100% 现金吃息';
+      }
+      if(mt) mt.textContent=`账本 ${d.account_id} · 截至 ${d.asof_date} · 最近动作：${d.last_action||'—'} · 已跟踪 ${s.tracked_sessions||1} 个交易日 · 绝不触碰 X16_THERM`;
+      if(kw) kw.innerHTML=[
+        {k:'影子期权账本净值 ($50K)',v:`$${Number(s.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(s.total_return_pct,2)})`,sub:`已实现 $${Number(s.realized_pnl_usd||0).toFixed(2)} · 浮盈 $${Number(s.unrealized_pnl_usd||0).toFixed(2)}`},
+        {k:'SPY 趋势门控 (需 > SMA50)',v:`$${r.spy_price??'—'} vs SMA50 $${r.spy_sma50??'—'}`,sub:r.spy_above_sma50?'✅ 站上 50 日均线（允许卖 Put 价差）':'🛑 跌破 50 日均线（空仓避险）'},
+        {k:'VIX 期限结构 (需 < 0.96)',v:`VIX ${r.vix??'—'} / VIX3M ${r.vix3m??'—'} (${r.vix_ratio??'—'})`,sub:r.panic_stop_triggered?'🚨 恐慌倒挂触发强平':'✅ 期限结构正基差健康'},
+        {k:'在仓价差 / 封顶最大风险',v:`${s.open_spreads_count||0} 组 · 风险 $${Number(s.max_portfolio_risk_usd||0).toLocaleString()} (${s.max_portfolio_risk_pct||0}%)`,sub:`锁定担保金 $${Number(s.collateral_locked_usd||0).toLocaleString()} · 国债利息 +$${Number(s.tbill_interest_usd||0).toFixed(2)}`},
+      ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:16px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+      const opens=d.open_spreads||[], closed=d.closed_trades||[];
+      if(!opens.length && !closed.length){
+        pw.innerHTML=`<div style="padding:14px 16px" class="muted small">当前无在仓 SPY 期权价差（原因：<code>${esc(d.last_action||'GATE_CLOSED')}</code> — 当 SPY 重新站上 50 日均线且 VIX/VIX3M &lt; 0.96 时，系统将自动读取真实 yfinance SPY 30–45 DTE 期权链 Bid/Ask 开出定义风险 $10 宽 Put Credit Spread）。</div>`;
+      } else {
+        const allRows=opens.map(sp=>`<tr><td><span class="badge active">在仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)}</td><td>${sp.dte??'—'} 天</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)}</td><td>$${Number(sp.current_debit).toFixed(2)}</td><td style="font-weight:800;color:${(sp.unrealized_pnl_usd||0)>=0?'#15803d':'#b91c1c'}">$${Number(sp.unrealized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td>${esc(sp.quote_source||'live')}</td></tr>`)
+          .concat(closed.slice(-10).reverse().map(sp=>`<tr><td><span class="badge archived">已平仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)} → ${esc(sp.exit_date||'')}</td><td>—</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)}</td><td>$${Number(sp.exit_debit||0).toFixed(2)}</td><td style="font-weight:800;color:${(sp.realized_pnl_usd||0)>=0?'#15803d':'#b91c1c'}">$${Number(sp.realized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td>${esc(sp.exit_reason||'CLOSED')}</td></tr>`));
+        pw.innerHTML=`<table><thead><tr><th>状态</th><th>合约价差</th><th>开仓日期</th><th>剩余 DTE</th><th>张数</th><th>开仓净权利金</th><th>当前平仓价</th><th>盈亏 (USD)</th><th>最大封顶风险</th><th>报价源 / 平仓原因</th></tr></thead><tbody>${allRows.join('')}</tbody></table>`;
+      }
+    }).catch(()=>{});
+})();
+
+/* ==================== PHASE 24 & 25 FULL-PERMISSION OFFLINE LAB ==================== */
+(function initFullPermLab(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  let p25=null, p24=null, cur='p25';
+  const render=()=>{
+    const w=document.getElementById('fullPermWrap');
+    if(!w) return;
+    const d=cur==='p25'?p25:p24;
+    if(!d||!Array.isArray(d.tracks)){ w.innerHTML='<div style="padding:14px" class="muted">暂无数据。</div>'; return; }
+    w.innerHTML=`<table><thead><tr><th>属性</th><th>策略 ID</th><th>架构说明</th><th style="text-align:right">与 X16 相关性</th><th style="text-align:right">IS 夏普 / 回撤</th><th style="text-align:right">留出集年化</th><th style="text-align:right">留出集夏普</th><th style="text-align:right">留出集回撤 / Calmar</th><th style="text-align:right">2022 熊市</th><th style="text-align:right">10 年夏普</th></tr></thead><tbody>`
+      + d.tracks.map(t=>{
+          const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
+          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">真实价格</span>':'<span class="badge challenger">BS模型</span>'));
+          const hi=(cur==='p25' && Number(f.sharpe||0)>=1.50)?'active':'';
+          return `<tr class="${hi}"><td>${tag}</td><td><strong>${esc(t.id)}</strong></td><td style="white-space:normal;min-width:230px">${esc(t.name_zh)}</td><td style="text-align:right">${Number(t.corr_x16_oos??0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right"><span style="color:#b91c1c;font-weight:700">${fPct(o.mdd_pct,1)}</span> / ${Number(o.calmar||0).toFixed(2)}</td><td style="text-align:right;font-weight:700;color:${(t.stress_2022_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.5?'#15803d':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td></tr>`;
+        }).join('') + `</tbody></table>`;
+  };
+  document.querySelectorAll('#fullPermTabs button').forEach(b=>{
+    b.onclick=()=>{
+      cur=b.getAttribute('data-fp')||'p25';
+      document.querySelectorAll('#fullPermTabs button').forEach(x=>x.classList.toggle('on',x===b));
+      render();
+    };
+  });
+  Promise.all([
+    fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,b])=>{ p25=a; p24=b; render(); });
 })();
 </script></body></html>
