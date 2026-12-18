@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T02:21:32Z",
+  "generated_at": "2026-12-18T02:36:42Z",
   "market_news": [
+    {
+      "headline": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+      "datetime": 1797560871,
+      "summary": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "日本核心通胀飙升至一年来最高水平，市场等待日本央行决定"
+    },
     {
       "headline": "Asian Stocks Set to Rise on AI Revival, Bonds Drop: Markets Wrap",
       "source": "Bloomberg",
@@ -19,7 +29,8 @@
       "datetime": 1797558532,
       "summary": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading.",
       "sentiment": "bullish",
-      "market_relevant": true
+      "market_relevant": true,
+      "headline_cn": "美光的击败和加注还不够。是什么影响了股票以及我们对此有何看法"
     },
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
@@ -40,16 +51,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%"
-    },
-    {
-      "headline": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-      "datetime": 1797552010,
-      "summary": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "日本核心通胀飙升至一年来最高水平，市场等待日本央行决定"
     },
     {
       "headline": "Friday's big stock stories: What’s likely to move the market in the next trading session",
@@ -112,16 +113,6 @@
       "headline_cn": "国际足联确认 2030 年和 2034 年男子世界杯将在美国 Netflix 上播出"
     },
     {
-      "headline": "Executive summary: Global Insight 2027 Outlook",
-      "source": "RBC Wealth Management",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbVUtM3E0Z2VOaldnOUExWFdCeWNFaHNqdGJjVDNqc2JRSkhoRG9RMDEwNGxwU2kwcnIxN0lXS2MwbDVZcm5HNUtyTUhDSjlNb3d2cHhCXzlLcldUWm4yNmg5eHhoMGRyWjJ5Q29fVWtsU3JPeDdjdm1VeTZTOVRNWUhnb2RPY2dBV3N2V2FuVjlicWpzdXR0Wm1sQzY?oc=5",
-      "datetime": 1797545781,
-      "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "执行摘要：全球洞察 2027 年展望"
-    },
-    {
       "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
@@ -130,6 +121,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期"
+    },
+    {
+      "headline": "Executive summary: Global Insight 2027 Outlook",
+      "source": "RBC Wealth Management",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQS1RvXzcxV3oycGwyazFfYXZiZ09TbVlBMzBiNEhWODZ4MXNYWkFKcU82cldyT1laQXd0TTVvLWNzdnpjVjI0RFBDWE1QZEhYNmZEWUZyZlB2MFRMdE1sTTc2eHZXSklKUHNUZkFoRmllazlfWEJydEd4ampCNnVDbUR4dkc0NXhqVnh3VFhvN1E0bXZ2cTY2eUtxTGJ1V28?oc=5",
+      "datetime": 1797544911,
+      "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "执行摘要：全球洞察 2027 年展望"
     },
     {
       "headline": "2027 Outlook: Tech Rebound To Power S&P 500 Past 8,500 (SP500)",
@@ -252,16 +253,6 @@
       "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
     },
     {
-      "headline": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary",
-      "source": "Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSUhTZHFGX0hvazkxc2tEbVJWUUxLdTJjNlFPWmF2M3lTdjM1WWMyRXF6NldUREZUTy1vSVNKTDRhOGRjMnhWRW1zd1JLU2phcXBRWjJoUkY1N1N4MXNxVzhDLV8tdDZKNmdJX0pZRDBhd1R6ZFRvQ0hJQ2wtSmVhUjlPVW1aXzV2QTdSd1R5MWRwSVdCUmt6aFlwZFlOT29hdWxnVExpdWMxTjBTaXZxdVUwQURmZGNYbHY5aVkwa1JERmFqRTB3c3VaLWJIQmVub1hMS2ZqVTJqdFRpb2lfakc3WmZseDBxeTE3WGR5ZE9rbnZMYmZ4clVHSEVKY2ZnRnNPcnZHaE9zRkZv?oc=5",
-      "datetime": 1797536009,
-      "summary": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary Legal 500",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国联邦储备委员会授予韩国公司及其子公司金融控股公司地位"
-    },
-    {
       "headline": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html",
@@ -280,6 +271,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "我的 2027 年标普 500 指数价格目标"
+    },
+    {
+      "headline": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end",
+      "source": "Chase Bank",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOHFxMVN5eVZ0bDJVbGdiUlBlOTRTYnFoRExzTmZSdDcxUl80NEVXc05WZUpydkxndUJ6RXNocTNKMl9NNnlqWDZoTDJkcEY4S3BrQkEwOThhX1NyTGJqS0hoUW1vTVVVbEFGX0RCaHdFclExTzBCYl9tQnBpRUhONFF1eVhzMTUyZ284U25UZmVXMUVfaDlnRG1zbVd0eUlFT0dhQTlnc01nX3RDa0piWjFlZXpQT0lDV2pabkhkaw?oc=5",
+      "datetime": 1797531083,
+      "summary": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end Chase Bank",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "2027 年股市预测：为何标普 500 指数年底可能上涨约 25%"
     }
   ],
   "ticker_news": {
