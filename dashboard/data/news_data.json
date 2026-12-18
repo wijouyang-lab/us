@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T08:06:33Z",
+  "generated_at": "2026-12-18T08:21:37Z",
   "market_news": [
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
@@ -106,17 +106,6 @@
           "reason": "利率偏高支撑银行净息差"
         }
       ]
-    },
-    {
-      "headline": "Is VOO Still the Best S&P 500 ETF? A Breakdown of the Top ETFs Heading Into 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa3FMVDVITlFYM3VnZFdZZk41OUR3Q2xZbGl5aW14Nm5lcFZocXZiVFRpTnN2blIwc3JwYXdSMDRwR2pKbkxuWU9GLXd4NU04YXNVMHY4dmg1blFXVF9TakZobDcxa3BMenc0blRkM2QtejV4bzBVSW1ZU2hjaFA0dlpsLVJBdFVnTW42N2I0R19JLVQtX0Zac0xIRlo0SGRsdWNvSVFObHIyczVy?oc=5",
-      "datetime": 1797566400,
-      "summary": "Is VOO Still the Best S&P 500 ETF? A Breakdown of the Top ETFs Heading Into 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "VOO 仍然是最好的 S&P 500 ETF 吗？进入 2027 年的顶级 ETF 细分",
-      "sector_impacts": []
     },
     {
       "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
@@ -460,6 +449,24 @@
       "market_relevant": true,
       "headline_cn": "我的 2027 年标普 500 指数价格目标",
       "sector_impacts": []
+    },
+    {
+      "headline": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end",
+      "source": "Chase Bank",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOHFxMVN5eVZ0bDJVbGdiUlBlOTRTYnFoRExzTmZSdDcxUl80NEVXc05WZUpydkxndUJ6RXNocTNKMl9NNnlqWDZoTDJkcEY4S3BrQkEwOThhX1NyTGJqS0hoUW1vTVVVbEFGX0RCaHdFclExTzBCYl9tQnBpRUhONFF1eVhzMTUyZ284U25UZmVXMUVfaDlnRG1zbVd0eUlFT0dhQTlnc01nX3RDa0piWjFlZXpQT0lDV2pabkhkaw?oc=5",
+      "datetime": 1797531083,
+      "summary": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end Chase Bank",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "2027 年股市预测：为何标普 500 指数年底可能上涨约 25%",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -907,9 +914,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1067,9 +1074,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
