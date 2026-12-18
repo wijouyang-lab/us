@@ -1,15 +1,33 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T21:36:48Z",
+  "generated_at": "2026-12-18T21:51:43Z",
   "market_news": [
     {
-      "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+      "headline": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797629789,
-      "summary": "The major averages benefited massively from a three-day recovery in the stock market late in the week.",
+      "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+      "datetime": 1797630261,
+      "summary": "",
       "sentiment": "bullish",
       "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
+      "datetime": 1797629885,
+      "summary": "The Commerce Department has faced criticism over diversion of advanced Nvidia chips to China.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -211,24 +229,6 @@
       "market_relevant": true,
       "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。",
       "sector_impacts": []
-    },
-    {
-      "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
-      "datetime": 1797619112,
-      "summary": "The Commerce Department has faced criticism over diversion of Nvidia advance chips to China.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "Five market surprises JPMorgan Asset Management says could happen in 2027",
@@ -923,17 +923,17 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+            "title": "Anthropic soars 12% to close above $2 trillion market cap for the firs",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
             "title": "Stocks rise for third day but Micron stalls chip rally",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1040,17 +1040,17 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+            "title": "Anthropic soars 12% to close above $2 trillion market cap for the firs",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
             "title": "Stocks rise for third day but Micron stalls chip rally",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
           }
         ]
