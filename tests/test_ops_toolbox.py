@@ -31,7 +31,7 @@ def test_build_attribution_and_performance_html_contracts():
     assert "attribution.json" in perf_html and "underwaterWrap" in perf_html
     assert "performance.html" in (ROOT / "index.html").read_text(encoding="utf-8")
     assert "performance.html" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
-    assert "20 策略赛马" in (ROOT / "dashboard" / "ui_tabs.js").read_text(encoding="utf-8")
+    assert "24 策略赛马" in (ROOT / "dashboard" / "ui_tabs.js").read_text(encoding="utf-8")
     assert (ROOT / "scripts" / "morning_check.ps1").exists()
 
 
