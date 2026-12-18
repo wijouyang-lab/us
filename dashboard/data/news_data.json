@@ -1,13 +1,33 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T13:06:39Z",
+  "generated_at": "2026-12-18T13:21:46Z",
   "market_news": [
+    {
+      "headline": "Luigi Mangione due for sentencing in health insurance CEO killing case",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/mangione-due-for-sentencing-in-health-insurance-ceo-killing-case.html",
+      "datetime": 1797600013,
+      "summary": "Prosecutors have recommended a life sentence, and Mangione's lawyers have asked for no more than 25 years in prison.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stocks making the biggest moves premarket: Nike, Micron, Progress Software & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1797598655,
+      "datetime": 1797599858,
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Here are Friday's biggest analyst calls: Anthropic, Nvidia, Tesla, Meta, SpaceX, American, Wayfair & more",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/18/fridays-biggest-wall-street-calls-like-anthropic.html",
+      "datetime": 1797599357,
+      "summary": "Here are the biggest calls on Wall Street on Friday.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -130,69 +150,6 @@
       ]
     },
     {
-      "headline": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "datetime": 1797593875,
-      "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap Bloomberg",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "US stock futures dip as chip rally pauses; Micron, Nike slide after results",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
-      "datetime": 1797592599,
-      "summary": "US stock futures dip as chip rally pauses; Micron, Nike slide after results Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Mapping the Market: Ray of hope for S&P 500 recovery",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05cFZpUXRZMGVTcXZFcWJhQWY0dzFuTGIwRjBHal9QR2dHY2c2TDNnZ2tKNEJPRGZlczRrTnZxTXNSX1FOX2lxQ0RXRlg3T2FEb0hvdXpvaFhJTGsycWQtd1JieHhrWDJQSkV1VmlmVXlwM0JBcWctZw?oc=5",
-      "datetime": 1797592032,
-      "summary": "Mapping the Market: Ray of hope for S&P 500 recovery Reuters",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "绘制市场图：标准普尔 500 指数复苏的希望之光",
-      "sector_impacts": []
-    },
-    {
-      "headline": "If I Could Tell Every Investor 1 Thing About Stock Market Corrections, It's This",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOW9MZVBIeXFPVXp4RmlCU1lINWN2SFF4V0R6MVU4ajliQ293X1BpYUp6Q3gtd0pTMTEyVnJ2aFE2NHZFcGJUcThEcVgxX0RFRFBYaHFnekgwaEJmaFVIZV91QnN0YTJHVE1ZZGpuUi1pa08wU21hRVZ2VTBmWUJCLWpjRGdXWmV6cWo4YkpRV1JuTXVlb2otb251dndBTWhnbHVWUXA4NFN1TDUtT2w5SFQ1dUtNSTUyQmVhX29R?oc=5",
-      "datetime": 1797591961,
-      "summary": "If I Could Tell Every Investor 1 Thing About Stock Market Corrections, It's This The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "如果我可以告诉每位投资者关于股市调整的一件事，那就是这个",
-      "sector_impacts": []
-    },
-    {
       "headline": "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/elizabeth-holmes-theranos-fraud-conviction.html",
@@ -201,80 +158,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "伊丽莎白·霍姆斯 (Elizabeth Holmes) 要求出狱，对希拉洛斯 (Theranos) 定罪提出新挑战",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
-      "datetime": 1797588429,
-      "summary": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally Reuters",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "华尔街未来一周通胀数据成为假期缩短一周的头条新闻，因为投资者希望圣诞老人集会",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow, S&P 500 Futures Mixed After Howard Lutnick Faces Scrutiny at Nvidia Hearing — MU",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNQnpfYWtsRkRXNjVncmFBWHNEZGFwYVBjc05KZjd0NXJyNGpBSE04ZGVDQmdiM01qdWdKdkVyalBrNV95ME5CMTVtWW5JRlE5T0w1MS1LYVRlaGFrRUhjamVxdERqYVBMbkFsYzVWVGp6Vk5XRVF1dFN1UVhWS1FjUkt0c3piMzRUSVN2Z2pydF8zMkI3bVZ3VVhWZ0VadzdhWWVmMWhoajlHOUs1d29raDhXYVZ2OTZsb0lEbC14RUNwRHNkYzVDaHctNjdXcmM2bTdZOFRfM0RJemVFQkowSE53YWNlRDJUYW9kMENDNXRZTWhjV3NuVVBxXzkzdzk3NDhPWg?oc=5",
-      "datetime": 1797588134,
-      "summary": "Stock Market Today: Dow, S&P 500 Futures Mixed After Howard Lutnick Faces Scrutiny at Nvidia Hearing — MU Benzinga",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日股市：霍华德·卢特尼克 (Howard Lutnick) 在 Nvidia 听证会上面临审查后，道琼斯指数、标准普尔 500 指数期货涨跌互现 — MU",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Stock Futures Decline as Micron Revenue Guidance Falls Short of Some Estimates and Bank of Japan Raises Rates: Dow Jones, S&P, Nasdaq, Wall Street",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWEZyMm9kaHNocXg2Ym9vT1BxeFRSUVRnRHU1VDlZUS1GVHpRSEpTWl9QMUJsUmZCNGlNOFpSMzViRlFHU1ZnUEpzX01kLXNfR2JPeEpnWmM1bFpObkRDQ1hqUkNfenhJc1RHMXVJaWtlZjlKV2t0RHlvQUpXUnYwU2ZQZTB3MmVndzJKYkZtQW5MVUpOZWo4UkFxWC0?oc=5",
-      "datetime": 1797587979,
-      "summary": "US Stock Futures Decline as Micron Revenue Guidance Falls Short of Some Estimates and Bank of Japan Raises Rates: Dow Jones, S&P, Nasdaq, Wall Street Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于美光营收指引低于部分预期且日本央行加息，美国股指期货下跌：道琼斯、标准普尔、纳斯达克、华尔街",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
-      "headline": "Stock Market Investors Just Got Bad News About President Trump's Economy Ahead of 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNS0FRQWo0RUhGVWc1SmgyRjlMVzAtUHZrSnJpTXN6Qkg3NUJuWEVkYXBCTXdPTVNfYXJuOXFaU3QtcFpIcVJPU2xsM0djUVdQN2d1d1loN1NuaTRkRWtJeXBDQVQ3OHlmZjhoWnM5WkhDM0FXSE9UVXdLNXJZekhGOE04WHI2amE4dmdSbGlCZlJuSWUxcDM5RWtWRXpiNjNa?oc=5",
-      "datetime": 1797587161,
-      "summary": "Stock Market Investors Just Got Bad News About President Trump's Economy Ahead of 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "股市投资者刚刚收到有关 2027 年特朗普总统经济的坏消息",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Your S&P 500 ETF Might Be Hiding a Sneaky Risk. What Investors Need to Know Right Now.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcTVaTmZ2TG1KVFNHY2ZUeDhzcldTSXJLVU5pR2owaXpubFo4c2F4UmdJNVJ0eTBIMW9pVVlEc3pKWHVMODYxanQ0QjQxSmNWak9aWVdZMm40Q1RXcVJNUE1vemc2YVVIVGRQYWE1cnhOYXowMnRYTzYzQlZMZjBKcmNBYU1IRThHLUptNTV3dktCZTVscDRDRWxPOGNjNE1ZYUx4V1VUOA?oc=5",
-      "datetime": 1797584581,
-      "summary": "Your S&P 500 ETF Might Be Hiding a Sneaky Risk. What Investors Need to Know Right Now. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "您的 S&P 500 ETF 可能隐藏着隐秘的风险。投资者现在需要了解什么。",
       "sector_impacts": []
     },
     {
@@ -304,24 +187,6 @@
           "name_zh": "金融",
           "dir": "bullish",
           "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
-      "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5",
-      "datetime": 1797553051,
-      "summary": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -362,28 +227,6 @@
       ]
     },
     {
-      "headline": "What stock market pessimists may be missing",
-      "source": "Invesco",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX3dBbGdfc0gzVDM2eTI0ZjZFR1VJM09oV0FUV3FKaEdaMllsX3o2dGs3UHVuRjM1RFN4Ym83QjBSQ0RRVURhTzF1RmhKLXd5ZHlNVlFTdEN2bXV4ejhTVG54R1RXOUMweXZMWlpfMXlCS2lmQ3AyTWdDaEF3dUwxYnZMRm5jWGt6ZHlBcWVBV3RwN09IcVZaNXdzbE92Smtya1pJaWZR?oc=5",
-      "datetime": 1797549334,
-      "summary": "What stock market pessimists may be missing Invesco",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "股市悲观主义者可能忽略了什么",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Executive summary: Global Insight 2027 Outlook",
-      "source": "RBC Wealth Management",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbVUtM3E0Z2VOaldnOUExWFdCeWNFaHNqdGJjVDNqc2JRSkhoRG9RMDEwNGxwU2kwcnIxN0lXS2MwbDVZcm5HNUtyTUhDSjlNb3d2cHhCXzlLcldUWm4yNmg5eHhoMGRyWjJ5Q29fVWtsU3JPeDdjdm1VeTZTOVRNWUhnb2RPY2dBV3N2V2FuVjlicWpzdXR0Wm1sQzY?oc=5",
-      "datetime": 1797545781,
-      "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "执行摘要：全球洞察 2027 年展望",
-      "sector_impacts": []
-    },
-    {
       "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
@@ -418,17 +261,6 @@
           "reason": "工业/军工/航空利好催化"
         }
       ]
-    },
-    {
-      "headline": "NYC Council passes delivery bill that targets Amazon’s package network",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
-      "datetime": 1797543201,
-      "summary": "Amazon has fiercely opposed the bill, threatening to levy a $5 surcharge and move operations out of the city, causing 5,000 employees to \"lose their jobs.\"",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "纽约市议会通过针对亚马逊包裹网络的送货法案",
-      "sector_impacts": []
     },
     {
       "headline": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
@@ -470,6 +302,204 @@
       "market_relevant": true,
       "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。",
       "sector_impacts": []
+    },
+    {
+      "headline": "Congress passes bill to fix retirement rules, enhance taxpayer protections. Here's what to know",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/17/secure-2-0-retirement-irs-taxpayer-service-bill.html",
+      "datetime": 1797540859,
+      "summary": "Congress passed a legislative package that includes updates to Secure 2.0 retirement rules as well as changes to IRS refund tracking and tax preparer oversight.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "国会通过法案修正退休规则，加强纳税人保护。这是你需要知道的",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Citi upgrades this dollar store on low-income spending improvement as wealthy take hit from stagnant market",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/dollar-general-is-bound-for-a-boost-in-2027-citi-says.html",
+      "datetime": 1797537013,
+      "summary": "Dollar General is poised to see some upside as low-income consumers seem likely to spend more, per Citi.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "随着富人受到市场停滞的打击，花旗因低收入支出改善而升级了这家一元店",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+      "datetime": 1797536459,
+      "summary": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Sezzle's skeptics see a subprime lender. This holiday season could prove them wrong",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/sezzle-stock-subscriptions-credit-risk.html",
+      "datetime": 1797530523,
+      "summary": "Holiday repayments will test whether Sezzle's subscriber growth can cushion the lender if credit losses rise.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "塞泽尔的怀疑者看到了一家次级贷款机构。这个假期可能会证明他们错了",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Only two Mag-7 stocks made JPMorgan’s top picks list. Nvidia wasn't one of them",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/jpmorgan-2027-stock-picks-nvidia-broadcom.html",
+      "datetime": 1797527366,
+      "summary": "Microsoft and Meta Platforms were recommended by the bank, while chipmaker Broadcom also made a list of top picks.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "只有两只 Mag-7 股票进入摩根大通的首选名单。英伟达不是其中之一",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Josh Brown says this Best Stock is the perfect combination of secular growth and defensiveness",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/josh-brown-says-this-best-stock-is-the-perfect-combination-of-secular-growth-and-defensiveness.html",
+      "datetime": 1797525532,
+      "summary": "Josh and Sean break down Welltower, which owns and develops senior housing communities.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "乔什·布朗表示，这只最佳股票是长期增长和防御性的完美结合",
+      "sector_impacts": []
+    },
+    {
+      "headline": "European Central Bank follows Fed with rate hike after surprise UK hold",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "datetime": 1797520191,
+      "summary": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "欧洲央行在英国意外维持利率不变后跟随美联储加息",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
+      "headline": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
+      "datetime": 1797517801,
+      "summary": "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "摩根大通的超级富豪银行家正在组建一支人工智能代理小军",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
+      "datetime": 1797515483,
+      "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "JPMorgan says Wells Fargo is the best bank to buy at a tough time for the sector",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/jpmorgan-says-wells-fargo-is-best-bank-to-buy-as-sector-struggles.html",
+      "datetime": 1797512234,
+      "summary": "Wells Fargo is likely to gain ground, even as a combination of macroeconomic and AI-linked concerns continue to weigh on bank stocks, according to JPMorgan.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "摩根大通表示富国银行是该行业困难时期最值得购买的银行",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "This solar stock has struggled in 2026, but is on the verge of a comeback, Morgan Stanley says",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/17/array-has-struggled-in-2026-it-may-bounce-back-morgan-stanley-says.html",
+      "datetime": 1797508905,
+      "summary": "Array Technologies is poised to rally as it positions itself to benefit from several tailwinds for the solar industry in 2027, according to Morgan Stanley.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "摩根士丹利表示，该太阳能股在 2026 年表现不佳，但即将卷土重来",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        },
+        {
+          "ticker": "XLU",
+          "name_zh": "公用事业",
+          "dir": "bullish",
+          "reason": "公用事业/电力利好催化"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -912,29 +942,29 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 7,
+    "sectors_covered": 8,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 4,
+        "bearish_count": 1,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "卢特尼克在国会受到质询后，英伟达的下一步是什么",
-            "reason": "科技/半导体利好催化"
+            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bearish",
+            "title": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
+            "reason": "金融/券商利空承压"
           },
           {
             "dir": "bullish",
-            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "US stock futures dip as chip rally pauses; Micron, Nike slide after re",
-            "reason": "科技/半导体利好催化"
+            "title": "欧洲央行在英国意外维持利率不变后跟随美联储加息",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -958,30 +988,6 @@
         ]
       },
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于美光营收指引低于部分预期且日本央行加息，美国股指期货下跌：道琼斯、标准普尔、纳斯达克、华尔街",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bearish",
-            "title": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -994,9 +1000,47 @@
             "reason": "通信/互联网利好催化"
           }
         ]
+      },
+      {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "摩根士丹利表示，该太阳能股在 2026 年表现不佳，但即将卷土重来",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
       }
     ],
     "top_bearish": [
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
+            "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "可选消费/汽车利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期",
+            "reason": "可选消费/汽车利空承压"
+          }
+        ]
+      },
       {
         "ticker": "XLRE",
         "name_zh": "房地产",
@@ -1006,12 +1050,12 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "由于美光营收指引低于部分预期且日本央行加息，美国股指期货下跌：道琼斯、标准普尔、纳斯达克、华尔街",
+            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
+            "title": "欧洲央行在英国意外维持利率不变后跟随美联储加息",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
@@ -1019,8 +1063,8 @@
       {
         "ticker": "XLI",
         "name_zh": "工业",
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "bullish_count": 3,
+        "bearish_count": 4,
         "net_score": -1,
         "sample_headlines": [
           {
@@ -1045,9 +1089,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "bullish_count": 4,
+        "bearish_count": 4,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1055,13 +1099,13 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
+            "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bullish",
-            "title": "US stock futures dip as chip rally pauses; Micron, Nike slide after re",
+            "title": "周五的重大股票故事：下一个交易日可能会影响市场的因素",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1083,15 +1127,10 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于美光营收指引低于部分预期且日本央行加息，美国股指期货下跌：道琼斯、标准普尔、纳斯达克、华尔街",
-            "reason": "利率偏高支撑银行净息差"
-          },
           {
             "dir": "bullish",
             "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
@@ -1101,6 +1140,11 @@
             "dir": "bearish",
             "title": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "欧洲央行在英国意外维持利率不变后跟随美联储加息",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1134,8 +1178,8 @@
       "XLI": {
         "ticker": "XLI",
         "name_zh": "工业",
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "bullish_count": 3,
+        "bearish_count": 4,
         "net_score": -1,
         "sample_headlines": [
           {
@@ -1158,9 +1202,9 @@
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1173,9 +1217,9 @@
             "reason": "可选消费/汽车利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "US stock futures dip as chip rally pauses; Micron, Nike slide after re",
-            "reason": "可选消费/汽车利好催化"
+            "dir": "bearish",
+            "title": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期",
+            "reason": "可选消费/汽车利空承压"
           }
         ]
       },
@@ -1190,10 +1234,16 @@
       "XLU": {
         "ticker": "XLU",
         "name_zh": "公用事业",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "摩根士丹利表示，该太阳能股在 2026 年表现不佳，但即将卷土重来",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
       },
       "XLB": {
         "ticker": "XLB",
@@ -1212,12 +1262,12 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "由于美光营收指引低于部分预期且日本央行加息，美国股指期货下跌：道琼斯、标准普尔、纳斯达克、华尔街",
+            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
+            "title": "欧洲央行在英国意外维持利率不变后跟随美联储加息",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
