@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T15:21:36Z",
+  "generated_at": "2026-12-18T15:36:38Z",
   "read_only": true,
   "overall": {
     "level": "warn",
     "label_zh": "🟡 宏观警戒状态（需关注信用/波动变化）"
   },
   "danger_count": 0,
-  "warn_count": 3,
+  "warn_count": 2,
   "hy_oas": {
     "status": "ok",
     "asof_date": "2026-12-14",
@@ -753,8 +753,8 @@
   "vix_term_structure": {
     "status": "ok",
     "asof_date": "2026-12-18",
-    "latest": 0.902,
-    "chg_20d": -0.15,
+    "latest": 0.895,
+    "chg_20d": -0.158,
     "series": [
       {
         "date": "2026-08-13",
@@ -1114,12 +1114,12 @@
       },
       {
         "date": "2026-12-18",
-        "value": 0.902
+        "value": 0.895
       }
     ],
-    "vix": 19.48,
-    "vix3m": 21.6,
-    "level": "warn",
-    "label_zh": "🟡 近月波动抬升 (0.90–1.00)"
+    "vix": 19.09,
+    "vix3m": 21.34,
+    "level": "ok",
+    "label_zh": "🟢 正常升水结构 (<0.90)"
   }
 }

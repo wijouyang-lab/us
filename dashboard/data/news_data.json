@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T15:21:45Z",
+  "generated_at": "2026-12-18T15:36:46Z",
   "market_news": [
     {
       "headline": "Airlines bet on the rich like never before to fuel profits for years to come",
@@ -33,16 +33,6 @@
       ]
     },
     {
-      "headline": "Dow rises for a third day as stocks head for winning week: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797607135,
-      "summary": "The major averages benefitted massively from a two-day recovery in the stock market late in the week.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/an-eerie-similarity-to-1929-emerges-as-markets-head-toward-record-breaking-options-expiry.html",
@@ -71,6 +61,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "国会通过法案修正退休规则，加强纳税人保护。这是你需要知道的",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMXRDQlczbnplbXQxU1A1azJGNDVCRlNMNnQ5aDJ0azBPaGFPLXBmZm9QNWEtS2ZoVU83SVlEYzk2UGVVS25hMVlySXZQUmxlV1JOUFBxODVjTkVJR3pyMHlWWVhlajliMzRrbWVMMnQxcll6dF8tWk5rbmVibkhtWkVzYnRNb0JNUWpsYnpGcTJMemRCejVpMC1iN2pJVHFrSjNxQ0V1Vm1yYjd2aFd6M25jeUYwYmM?oc=5",
+      "datetime": 1797606480,
+      "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell 24/7 Wall St.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
       "sector_impacts": []
     },
     {
@@ -168,30 +169,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html",
-      "datetime": 1797604366,
-      "summary": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027年铜价预测：金属市场日渐衰落的人工智能交易能否反弹？",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bullish",
-          "reason": "原材料/金属利好催化"
-        }
-      ]
-    },
-    {
       "headline": "S&P 500 Outlook 2027: Macros And Market Multiples Support, But Risks Can't Be Overlooked",
       "source": "Seeking Alpha",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVHZJV1drYk1UMC1BbmpZUy1KZGFqeFE1X0ZYeEk1UU45eGVZMzFmRWN0QVl3TFdsdDZqajNWdXNMM1dsdGtqbEtCRnZESmpJb190U25kLW9hQlhRNzBiaDNvMTJLMHFURGpKbExXZHQ5WkE3LTZvYVhYbzZHcW10UnZQUUJ4Y1dkYXlHMzFTbUpfZ25tV0VlSV9xLXlfa1FaQTRVOEp6NFphX0liZEttZE5NSQ?oc=5",
@@ -244,6 +221,36 @@
       ]
     },
     {
+      "headline": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+      "datetime": 1797601753,
+      "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
       "headline": "This used car stock is heading for even more gains after outperforming in 2026, two analysts say",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/18/a-used-car-stock-is-heading-for-even-more-gains-two-analysts-say.html",
@@ -255,21 +262,14 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdkVYMkZMcHhUVnBTV0lfTmVlRGJtc1FaY2pUQk5FaVNKcUVIZ19EbkM1a1hFbjNKN1EyRGFLaDFGNXpWSXNxc1QtU2pzOXowYjBuTzY2WXV3eks1RmRPNlZINDlEUHJIcUZobVZQTzNDWENMQm9VU0dINU1CZk9UakxWa3ptX2wyTUNwTndxbjV4ZDlMVC1pX3J6NUd4NEh3alF4UUlmZHJ0dWxz?oc=5",
-      "datetime": 1797600972,
-      "summary": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally Forex.com",
-      "sentiment": "bullish",
+      "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+      "datetime": 1797600803,
+      "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "sector_impacts": []
     },
     {
       "headline": "Luigi Mangione due for sentencing in health insurance CEO killing case",
@@ -319,6 +319,24 @@
           "name_zh": "通信服务",
           "dir": "bullish",
           "reason": "通信/互联网利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5",
+      "datetime": 1797592313,
+      "summary": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "科技股上涨，纳斯达克指数上涨逾 4%",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -395,17 +413,6 @@
           "reason": "利率偏高支撑银行净息差"
         }
       ]
-    },
-    {
-      "headline": "Stock Market Investors Just Got Bad News About President Trump's Economy Ahead of 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNS0FRQWo0RUhGVWc1SmgyRjlMVzAtUHZrSnJpTXN6Qkg3NUJuWEVkYXBCTXdPTVNfYXJuOXFaU3QtcFpIcVJPU2xsM0djUVdQN2d1d1loN1NuaTRkRWtJeXBDQVQ3OHlmZjhoWnM5WkhDM0FXSE9UVXdLNXJZekhGOE04WHI2amE4dmdSbGlCZlJuSWUxcDM5RWtWRXpiNjNa?oc=5",
-      "datetime": 1797587161,
-      "summary": "Stock Market Investors Just Got Bad News About President Trump's Economy Ahead of 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "股市投资者刚刚收到有关 2027 年特朗普总统经济的坏消息",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -848,7 +855,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
+    "sectors_covered": 7,
     "top_bullish": [
       {
         "ticker": "XLE",
@@ -889,11 +896,27 @@
         ]
       },
       {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "CD 销量激增——这就是 Z 世代推动实体音乐复兴的原因",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -906,28 +929,60 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "2027年铜价预测：金属市场日渐衰落的人工智能交易能否反弹？",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
       {
-        "ticker": "XLB",
-        "name_zh": "原材料",
+        "ticker": "XLI",
+        "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
+        "bearish_count": 2,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "2027年铜价预测：金属市场日渐衰落的人工智能交易能否反弹？",
-            "reason": "原材料/金属利好催化"
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          },
+          {
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
-      }
-    ],
-    "top_bearish": [
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "可选消费/汽车利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
+            "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
       {
         "ticker": "XLRE",
         "name_zh": "房地产",
@@ -947,9 +1002,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -962,9 +1017,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "2027年铜价预测：金属市场日渐衰落的人工智能交易能否反弹？",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1032,8 +1087,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
+        "bearish_count": 2,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1044,6 +1099,11 @@
             "dir": "bearish",
             "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
             "reason": "燃油成本上涨挤压航空/物流利润"
+          },
+          {
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
@@ -1051,8 +1111,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
+        "bearish_count": 2,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1063,6 +1123,11 @@
             "dir": "bearish",
             "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "文件显示，英伟达正在让人工智能云提供商监管其客户的客户",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -1085,16 +1150,10 @@
       "XLB": {
         "ticker": "XLB",
         "name_zh": "原材料",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "2027年铜价预测：金属市场日渐衰落的人工智能交易能否反弹？",
-            "reason": "原材料/金属利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLRE": {
         "ticker": "XLRE",
