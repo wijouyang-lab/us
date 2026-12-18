@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T15:51:15Z",
+  "generated_at": "2026-12-18T16:06:10Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "央行讲话": 12,
     "金融监管": 10,
-    "关税贸易": 9,
     "白宫财政": 9,
     "货币政策": 16,
-    "央行讲话": 12
+    "关税贸易": 9
   },
   "high_impact_count": 24,
-  "zh_translated_count": 47,
-  "zh_newly_translated": 0,
+  "zh_translated_count": 48,
+  "zh_newly_translated": 2,
   "count": 48,
   "items": [
+    {
+      "category": "fed_speeches",
+      "source_label": "美联储官员讲话",
+      "publisher": "美联储官员讲话",
+      "title": "Bowman, Opening Remarks",
+      "summary": "Speech At the Policy Roundtable: A Discussion with Federal and State Financial Regulators and Industry Leaders, Little Rock, Arkansas",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
+      "published_at": "2026-12-18T16:00:00Z",
+      "date": "2026-12-18",
+      "tags": [
+        "央行讲话"
+      ],
+      "impact": "medium",
+      "title_zh": "鲍曼，开幕致辞"
+    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -40,23 +55,7 @@
         "金融监管"
       ],
       "impact": "medium",
-      "title_zh": ""
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Penn Wharton Budget Model",
-      "title": "Effective Tariff Rates and Revenues (Updated December 17, 2026) - Penn Wharton Budget Model",
-      "summary": "Effective Tariff Rates and Revenues (Updated December 17, 2026) Penn Wharton Budget Model",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPanRVek5WSFVNSHhMNXo0dlJTYXdNQzVrYzY2VmVjU3gwOGRpdm5Sb1VMSUNfNk1HOUw4aVRqWGphcFdyZGdzVnNaOUg3aDc2blJLbHNLMGlFN3hmTVJ1dC0zZHlkVm9CN1p4OUVYbll4OFhUV2VheGdRZmdxanlEWkVWS09zZHVWR0xEbXdNdlVWVkRQVlRscWtUVmpwRzVydWFBZzdVYlNMdV9TSnU5WFZB?oc=5",
-      "published_at": "2026-12-17T13:00:00Z",
-      "date": "2026-12-17",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "有效关税率和收入（2026 年 12 月 17 日更新）- 宾大沃顿商学院预算模型"
+      "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
     },
     {
       "category": "whitehouse_tariff",
@@ -456,6 +455,22 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Fortune",
+      "title": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost - Fortune",
+      "summary": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost Fortune",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONWk2VWwwTFY2dXE2VGZZTkhCeFA5RG9FN00ya2ZiXzN0TzFXc0gydHhZWUlXSUhCVTBtUDJpMzY1eXFyb2s2eVJydE1OUmxZNzAwSk1wekx4T0tMNFRqY29OY0g4dGNGaE1IWWlPLUZacXVqMzg5aW5lV0JVemZLYUFDbk4tM05tcUdUVzlwTGdzbW53dmc?oc=5",
+      "published_at": "2026-12-09T08:00:00Z",
+      "date": "2026-12-09",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国每天花费 35 亿美元用于国债利息，而特朗普关税收入的宏伟计划甚至无法覆盖 20% 的成本 - 《财富》杂志"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "PBS",
       "title": "Why the Fed raised interest rates despite White House pressure - PBS",
       "summary": "Why the Fed raised interest rates despite White House pressure PBS",
@@ -649,21 +664,6 @@
       ],
       "impact": "medium",
       "title_zh": "巴尔，人工智能对金融稳定的一些潜在影响"
-    },
-    {
-      "category": "fed_speeches",
-      "source_label": "美联储官员讲话",
-      "publisher": "美联储官员讲话",
-      "title": "Jefferson, New Technology, Old Questions: Productivity Puzzles and the Macroeconomy",
-      "summary": "Speech At the University of California, San Diego Economic Roundtable, San Diego, California",
-      "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm",
-      "published_at": "2026-11-14T00:00:00Z",
-      "date": "2026-11-14",
-      "tags": [
-        "央行讲话"
-      ],
-      "impact": "medium",
-      "title_zh": "杰斐逊，新技术，老问题：生产力难题和宏观经济"
     },
     {
       "category": "fed_monetary",
