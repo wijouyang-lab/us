@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-18T08:51:40Z",
+  "generated_at": "2026-12-18T09:06:34Z",
   "asof_date": "2026-12-17",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "1508117b4324b2d0",
+  "llm_input_hash": "983f8bc70877c50f",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -81,14 +81,14 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
+    "sectors_covered": 7,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -118,20 +118,6 @@
             "dir": "bullish",
             "title": "CD 销量激增——这就是 Z 世代推动实体音乐复兴的原因",
             "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-            "reason": "数据中心用电拉动电力公用事业"
           }
         ]
       },
@@ -190,6 +176,30 @@
         ]
       },
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 5,
+        "bearish_count": 6,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "纳斯达克 100 指数期货下滑，受美光财报后暴跌拖累：实时更新",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升",
+            "reason": "高利率压制高估值科技久期"
+          }
+        ]
+      },
+      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
@@ -208,9 +218,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 6,
+        "bullish_count": 5,
         "bearish_count": 6,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -246,9 +256,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -333,16 +343,10 @@
       "XLU": {
         "ticker": "XLU",
         "name_zh": "公用事业",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLB": {
         "ticker": "XLB",
@@ -373,7 +377,7 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.89%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 17.12%、PCR(OI) 1.8、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 68分)、房地产 (REITs)(VNQ 63分)、必选消费(XLP 59分)，承压板块为 信息技术 (科技)(XLK 32分)、能源(XLE 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.89%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 17.12%、PCR(OI) 1.8、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 68分)、房地产 (REITs)(VNQ 63分)、必选消费(XLP 59分)，承压板块为 信息技术 (科技)(XLK 30分)、能源(XLE 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "sectors": [
     {
       "ticker": "XLV",
@@ -532,20 +536,20 @@
       "ret_63d_pct": -2.88,
       "rel_spy_63d_pct": 2.71,
       "above_sma200": false,
-      "composite_score": 50.7,
-      "rating": "UNDERWEIGHT",
-      "rating_zh": "低配 Underweight",
+      "composite_score": 52.5,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
       "resonance_tag": "消息催化但趋势未反转",
       "pillars": {
         "trend": 36.8,
         "macro": 76.0,
-        "news": 61.0,
+        "news": 72.0,
         "options": 44.0
       },
       "news_catalyst": {
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "samples": [
           {
             "dir": "bullish",
@@ -578,7 +582,7 @@
         "signal_zh": "看跌未平仓偏高 (PCR 2.38) · 机构偏防御对冲 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "短期5日动能 -0.8%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 -0.8%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 3 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-0.1%)，趋势资金尚未全面回流；近24h新闻出现 1 条行业利空线索；至 2027-01-15 期权隐含双向波动 ±5.94% (IV 21.46%)。",
       "key_levels": {
         "close": 54.25,
@@ -643,63 +647,6 @@
         "max_pain": 114.0,
         "call_wall": 112.5,
         "vs_sma200_pct": -0.05
-      },
-      "ai_analyst_note": null
-    },
-    {
-      "ticker": "XLU",
-      "name_zh": "公用事业",
-      "group": "defensive",
-      "close": 42.72,
-      "ret_5d_pct": -0.37,
-      "ret_20d_pct": -1.91,
-      "ret_63d_pct": 3.94,
-      "rel_spy_63d_pct": 9.53,
-      "above_sma200": false,
-      "composite_score": 47.8,
-      "rating": "UNDERWEIGHT",
-      "rating_zh": "低配 Underweight",
-      "resonance_tag": "结构分化 · 区间震荡",
-      "pillars": {
-        "trend": 52.8,
-        "macro": 32.0,
-        "news": 61.0,
-        "options": 44.0
-      },
-      "news_catalyst": {
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 28,
-        "atm_iv_pct": 15.63,
-        "implied_move_pct": 4.33,
-        "pcr_oi": 2.01,
-        "iv_skew_pct": 0.16,
-        "put_wall": 40.0,
-        "max_pain": 43.0,
-        "call_wall": 45.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 2.01) · 机构偏防御对冲 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
-      },
-      "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 公用事业 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 -0.4%，若收复年线有望触发均值回归；近24h新闻录得 1 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-3.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±4.33% (IV 15.63%)。",
-      "key_levels": {
-        "close": 42.72,
-        "put_wall": 40.0,
-        "max_pain": 43.0,
-        "call_wall": 45.0,
-        "vs_sma200_pct": -3.11
       },
       "ai_analyst_note": null
     },
@@ -817,6 +764,57 @@
       "ai_analyst_note": null
     },
     {
+      "ticker": "XLU",
+      "name_zh": "公用事业",
+      "group": "defensive",
+      "close": 42.72,
+      "ret_5d_pct": -0.37,
+      "ret_20d_pct": -1.91,
+      "ret_63d_pct": 3.94,
+      "rel_spy_63d_pct": 9.53,
+      "above_sma200": false,
+      "composite_score": 46.0,
+      "rating": "UNDERWEIGHT",
+      "rating_zh": "低配 Underweight",
+      "resonance_tag": "结构分化 · 区间震荡",
+      "pillars": {
+        "trend": 52.8,
+        "macro": 32.0,
+        "news": 50.0,
+        "options": 44.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 28,
+        "atm_iv_pct": 15.63,
+        "implied_move_pct": 4.33,
+        "pcr_oi": 2.01,
+        "iv_skew_pct": 0.16,
+        "put_wall": 40.0,
+        "max_pain": 43.0,
+        "call_wall": 45.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 2.01) · 机构偏防御对冲 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
+      },
+      "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 公用事业 估值或利润率",
+      "bull_thesis_zh": "短期5日动能 -0.4%，若收复年线有望触发均值回归。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-3.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±4.33% (IV 15.63%)。",
+      "key_levels": {
+        "close": 42.72,
+        "put_wall": 40.0,
+        "max_pain": 43.0,
+        "call_wall": 45.0,
+        "vs_sma200_pct": -3.11
+      },
+      "ai_analyst_note": null
+    },
+    {
       "ticker": "XLE",
       "name_zh": "能源",
       "group": "cyclical",
@@ -877,20 +875,20 @@
       "ret_63d_pct": -12.72,
       "rel_spy_63d_pct": -7.13,
       "above_sma200": false,
-      "composite_score": 32.3,
+      "composite_score": 30.5,
       "rating": "AVOID",
       "rating_zh": "回避 Avoid",
       "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 23.0,
         "macro": 32.0,
-        "news": 50.0,
+        "news": 39.0,
         "options": 38.0
       },
       "news_catalyst": {
-        "bullish_count": 6,
+        "bullish_count": 5,
         "bearish_count": 6,
-        "net_score": 0,
+        "net_score": -1,
         "samples": [
           {
             "dir": "bearish",
@@ -923,7 +921,7 @@
         "signal_zh": "看跌未平仓偏高 (PCR 1.86) · 机构偏防御对冲 · Put Wall 支撑 $150 / Max Pain $165 / Call Wall 阻力 $165"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +7.3%，若收复年线有望触发均值回归；近24h新闻录得 6 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +7.3%，若收复年线有望触发均值回归；近24h新闻录得 5 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-4.3%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 6 条行业利空线索；至 2027-01-15 期权隐含双向波动 ±11.29% (IV 40.75%)。",
       "key_levels": {
         "close": 165.48,
@@ -987,13 +985,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 72.8,
+      "composite_score": 73.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 92.2,
-        "sector_tailwind": 50.7,
+        "sector_tailwind": 52.5,
         "options": 72.0,
         "event_safety": 55.0
       },
@@ -1010,7 +1008,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.54) · 多头动能/Gamma助推 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 51 (低配 Underweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 52 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.36%（ATM IV 33.81%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1209,13 +1207,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.1,
+      "composite_score": 63.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 32.3,
+        "sector_tailwind": 30.5,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1232,7 +1230,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.47%（ATM IV 5.31%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1303,33 +1301,6 @@
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $134.73 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
-      "ticker": "ACN",
-      "sector": "Information Technology",
-      "sector_etf": "XLK",
-      "close": 213.98,
-      "ret_20d_pct": -2.1,
-      "ret_63d_pct": 14.98,
-      "rel_spy_63d_pct": 22.01,
-      "vol60_pct": 57.6,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 189.91,
-      "composite_score": 57.9,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 74.9,
-        "sector_tailwind": 32.3,
-        "options": 50.0,
-        "event_safety": 55.0
-      },
-      "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +22.0%（20日 -2.1%，距200日线 +11.7%），60日年化波动 57.6%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    {
       "ticker": "MRNA",
       "sector": "Health Care",
       "sector_etf": "XLV",
@@ -1367,6 +1338,33 @@
       "bull_thesis_zh": "63日相对标普超额 +47.0%（20日 +21.4%，距200日线 +103.8%），60日年化波动 87.0%；所属 医疗健康 (XLV) 综合评分为 68 (超配 Overweight)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±31.22%（ATM IV 112.73%，PCR 0.87）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $200.0 / Call Wall 阻力 $240.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $191.21 或有效击穿 Put Wall $200.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "sector_etf": "XLK",
+      "close": 213.98,
+      "ret_20d_pct": -2.1,
+      "ret_63d_pct": 14.98,
+      "rel_spy_63d_pct": 22.01,
+      "vol60_pct": 57.6,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 189.91,
+      "composite_score": 57.6,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 74.9,
+        "sector_tailwind": 30.5,
+        "options": 50.0,
+        "event_safety": 55.0
+      },
+      "options_snapshot": null,
+      "bull_thesis_zh": "63日相对标普超额 +22.0%（20日 -2.1%，距200日线 +11.7%），60日年化波动 57.6%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "APP",
@@ -1487,13 +1485,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 72.8,
+      "composite_score": 73.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 92.2,
-        "sector_tailwind": 50.7,
+        "sector_tailwind": 52.5,
         "options": 72.0,
         "event_safety": 55.0
       },
@@ -1510,7 +1508,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.54) · 多头动能/Gamma助推 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 51 (低配 Underweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.2%（20日 +1.8%，距200日线 +18.6%），60日年化波动 37.0%；所属 金融 (XLF) 综合评分为 52 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.36%（ATM IV 33.81%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1709,13 +1707,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.1,
+      "composite_score": 63.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 32.3,
+        "sector_tailwind": 30.5,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1732,7 +1730,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +52.4%（20日 +0.5%，距200日线 +28.3%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.47%（ATM IV 5.31%，PCR 0.14）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1802,33 +1800,6 @@
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.43%（ATM IV 55.72%，PCR 0.98）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $134.73 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
-    "ACN": {
-      "ticker": "ACN",
-      "sector": "Information Technology",
-      "sector_etf": "XLK",
-      "close": 213.98,
-      "ret_20d_pct": -2.1,
-      "ret_63d_pct": 14.98,
-      "rel_spy_63d_pct": 22.01,
-      "vol60_pct": 57.6,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 189.91,
-      "composite_score": 57.9,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 74.9,
-        "sector_tailwind": 32.3,
-        "options": 50.0,
-        "event_safety": 55.0
-      },
-      "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +22.0%（20日 -2.1%，距200日线 +11.7%），60日年化波动 57.6%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
     "MRNA": {
       "ticker": "MRNA",
       "sector": "Health Care",
@@ -1867,6 +1838,33 @@
       "bull_thesis_zh": "63日相对标普超额 +47.0%（20日 +21.4%，距200日线 +103.8%），60日年化波动 87.0%；所属 医疗健康 (XLV) 综合评分为 68 (超配 Overweight)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±31.22%（ATM IV 112.73%，PCR 0.87）；筹码墙参考：Put Wall 支撑 $200.0 / Max Pain $200.0 / Call Wall 阻力 $240.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $191.21 或有效击穿 Put Wall $200.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    "ACN": {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "sector_etf": "XLK",
+      "close": 213.98,
+      "ret_20d_pct": -2.1,
+      "ret_63d_pct": 14.98,
+      "rel_spy_63d_pct": 22.01,
+      "vol60_pct": 57.6,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 189.91,
+      "composite_score": 57.6,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 74.9,
+        "sector_tailwind": 30.5,
+        "options": 50.0,
+        "event_safety": 55.0
+      },
+      "options_snapshot": null,
+      "bull_thesis_zh": "63日相对标普超额 +22.0%（20日 -2.1%，距200日线 +11.7%），60日年化波动 57.6%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "APP": {
       "ticker": "APP",
