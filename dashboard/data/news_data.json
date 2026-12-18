@@ -1,16 +1,43 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T09:06:31Z",
+  "generated_at": "2026-12-18T09:21:25Z",
   "market_news": [
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797584265,
+      "datetime": 1797585239,
       "summary": "Major indices were up big with the Nasdaq Composite gaining more than 4% on Thursday.",
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "纳斯达克 100 指数期货下滑，受美光财报后暴跌拖累：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Your S&P 500 ETF Might Be Hiding a Sneaky Risk. What Investors Need to Know Right Now.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcTVaTmZ2TG1KVFNHY2ZUeDhzcldTSXJLVU5pR2owaXpubFo4c2F4UmdJNVJ0eTBIMW9pVVlEc3pKWHVMODYxanQ0QjQxSmNWak9aWVdZMm40Q1RXcVJNUE1vemc2YVVIVGRQYWE1cnhOYXowMnRYTzYzQlZMZjBKcmNBYU1IRThHLUptNTV3dktCZTVscDRDRWxPOGNjNE1ZYUx4V1VUOA?oc=5",
+      "datetime": 1797584581,
+      "summary": "Your S&P 500 ETF Might Be Hiding a Sneaky Risk. What Investors Need to Know Right Now. The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+      "datetime": 1797582999,
+      "summary": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap Bloomberg",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -35,23 +62,6 @@
           "name_zh": "通信服务",
           "dir": "bullish",
           "reason": "通信/互联网利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "datetime": 1797576900,
-      "summary": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap Bloomberg",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -394,14 +404,14 @@
       ]
     },
     {
-      "headline": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary",
+      "headline": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability",
       "source": "Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSUhTZHFGX0hvazkxc2tEbVJWUUxLdTJjNlFPWmF2M3lTdjM1WWMyRXF6NldUREZUTy1vSVNKTDRhOGRjMnhWRW1zd1JLU2phcXBRWjJoUkY1N1N4MXNxVzhDLV8tdDZKNmdJX0pZRDBhd1R6ZFRvQ0hJQ2wtSmVhUjlPVW1aXzV2QTdSd1R5MWRwSVdCUmt6aFlwZFlOT29hdWxnVExpdWMxTjBTaXZxdVUwQURmZGNYbHY5aVkwa1JERmFqRTB3c3VaLWJIQmVub1hMS2ZqVTJqdFRpb2lfakc3WmZseDBxeTE3WGR5ZE9rbnZMYmZ4clVHSEVKY2ZnRnNPcnZHaE9zRkZv?oc=5",
-      "datetime": 1797536009,
-      "summary": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary Legal 500",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQb3J5NjB6U1EwbEpJQU5Wckl3ckV4VUJ2cDFNM1VOUWoxVmk4SElsT1dwTDVYMlZKcVljMnRwTW9Ka2YtckhMX2pka1NXZFRrVnFJblR1M0NKWEdhNzFRQ3dLbjMwd3pXTWpXd1pyR3lNdktlXzRjUGhNQnBFcE41Mm90RGFCQkxJd1pBS1JHaGNJY29tZXVxNy1ZaXJlTTBrN09OYkY2M1VReEJJdFRsZE9oMFE2azhGS21IclZFbUI1TklyQ0luSzlmaDl1bjJteWZIeTRVNXdxZkFPTEhfYm1ib1hWZklRTEZ5NDgyLUpoYzRvWHFnTUsyVVVId0I2RDJWRg?oc=5",
+      "datetime": 1797535771,
+      "summary": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability Legal 500",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国联邦储备委员会授予韩国公司及其子公司金融控股公司地位",
+      "headline_cn": "美联储监管副主席讨论促进全球金融稳定",
       "sector_impacts": []
     },
     {
@@ -436,24 +446,6 @@
       "market_relevant": true,
       "headline_cn": "我的 2027 年标普 500 指数价格目标",
       "sector_impacts": []
-    },
-    {
-      "headline": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOHFxMVN5eVZ0bDJVbGdiUlBlOTRTYnFoRExzTmZSdDcxUl80NEVXc05WZUpydkxndUJ6RXNocTNKMl9NNnlqWDZoTDJkcEY4S3BrQkEwOThhX1NyTGJqS0hoUW1vTVVVbEFGX0RCaHdFclExTzBCYl9tQnBpRUhONFF1eVhzMTUyZ284U25UZmVXMUVfaDlnRG1zbVd0eUlFT0dhQTlnc01nX3RDa0piWjFlZXpQT0lDV2pabkhkaw?oc=5",
-      "datetime": 1797531083,
-      "summary": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年股市预测：为何标普 500 指数年底可能上涨约 25%",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -901,9 +893,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1071,9 +1063,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
