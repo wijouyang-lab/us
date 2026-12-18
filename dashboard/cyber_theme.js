@@ -408,6 +408,29 @@
   html.dark-theme .w .badge.baseline,
   html.dark-theme .w .badge.archived { background: rgba(148,163,184,.22) !important; color: #cbd5e1 !important; }
   html.dark-theme .w .badge.margin { background: rgba(249,115,22,.22) !important; color: #fdba74 !important; border-color: rgba(251,146,60,.45) !important; }
+  html.dark-theme .w .hist-select {
+    background: rgba(10, 18, 38, 0.94) !important;
+    border-color: rgba(56, 189, 248, 0.40) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme .w .attr-box {
+    background: rgba(11, 19, 38, 0.92) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+  }
+  html.dark-theme .w .attr-box h3 {
+    background: rgba(15, 25, 50, 0.94) !important;
+    border-bottom-color: rgba(56, 189, 248, 0.24) !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme .w .hm-hi { background: rgba(16,185,129,.34) !important; color: #6ee7b7 !important; }
+  html.dark-theme .w .hm-pos { background: rgba(16,185,129,.18) !important; color: #a7f3d0 !important; }
+  html.dark-theme .w .hm-flat { background: rgba(148,163,184,.10) !important; color: #cbd5e1 !important; }
+  html.dark-theme .w .hm-neg { background: rgba(244,63,94,.20) !important; color: #fda4af !important; }
+  html.dark-theme .w .hm-lo { background: rgba(244,63,94,.36) !important; color: #fecdd3 !important; }
+  html.dark-theme #histDetailCard [style*="color:#15803d"],
+  html.dark-theme #histMatrixCard [style*="color:#15803d"] { color: #6ee7b7 !important; }
+  html.dark-theme #histDetailCard [style*="color:#b91c1c"],
+  html.dark-theme #histMatrixCard [style*="color:#b91c1c"] { color: #fda4af !important; }
 
   /* === AI Control Tower (ai_desk.html) High-Contrast Cyber Dark Polish === */
   html.dark-theme #aiDeskMain .card,

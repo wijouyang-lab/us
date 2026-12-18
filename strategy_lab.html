@@ -8,6 +8,16 @@
 .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2f6;color:#475569}.badge.active{background:#e5f7ed;color:#087443}.badge.baseline{background:#e8edf7;color:#334155}.badge.challenger{background:#fff5dc;color:#8b5a00}.badge.margin{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}.badge.archived{background:#f1f5f9;color:#64748b}
 .note{margin-top:12px;padding:12px 14px 12px 34px;border:1px solid #e4e7ee;border-radius:10px;background:#f8fafc;color:#687386;font-size:12px;position:relative}.note:before{content:"i";position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:#e2e8f0;color:#475569;font:700 11px/16px sans-serif;text-align:center}
 .chart-body{padding:14px 16px 16px}.chart-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pill-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid #dfe5ef;background:#fff;color:#475569;font-size:12px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s}.pill:hover{border-color:#94a3b8}.pill.on{background:#f0f7ff;border-color:#2563eb;color:#171b24}.pill .dot{width:8px;height:8px;border-radius:50%;flex:none}.ctrl-btn{border:1px solid #dfe5ef;background:#f8fafc;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}.ctrl-btn:hover{background:#eef2f6}.ctrl-btn.on{background:#2563eb;border-color:#2563eb;color:#fff}.chart-stage{position:relative;width:100%;height:320px}.chart-stage svg{width:100%;height:100%;display:block}.chart-tip{position:absolute;pointer-events:none;display:none;background:rgba(15,23,42,.94);color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;min-width:190px;box-shadow:0 8px 24px rgba(15,23,42,.22);z-index:5}.chart-tip .t-date{font-weight:700;color:#cbd5e1;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:3px}.chart-tip .t-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.hm-hi{background:#bbf7d0;color:#14532d;font-weight:800}.hm-pos{background:#dcfce7;color:#166534;font-weight:700}.hm-flat{background:#f8fafc;color:#475569}.hm-neg{background:#fee2e2;color:#991b1b;font-weight:700}.hm-lo{background:#fecaca;color:#7f1d1d;font-weight:800}
+.hist-select{padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer}
+.attr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px}
+.attr-box{border:1px solid #e4e7ee;border-radius:12px;overflow:hidden;background:#fff}
+.attr-box h3{margin:0;padding:10px 12px;font-size:13.5px;background:#f8fafc;border-bottom:1px solid #eef1f6}
+.attr-box table{width:100%;min-width:0!important;border-collapse:collapse}
+.attr-box th,.attr-box td{padding:7px 9px;font-size:12px}
+.hist-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
+.hist-row-click{cursor:pointer}
+@media(max-width:1020px){.attr-grid{grid-template-columns:1fr}.hist-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.chart-stage{height:250px}}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.w{padding:14px 10px 30px}.kpis{grid-template-columns:1fr 1fr}.hero{padding:16px}.brand h1{font-size:18px}}
@@ -92,12 +102,49 @@
     </table>
   </div>
 </section>
+<section class="card" id="histMatrixCard">
+  <div class="card-h">
+    <div>
+      <h2>📅 全部 20 策略 · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
+      <div class="muted small" id="histMatrixMeta">同口径 T+1 开盘成交 · 扣 20 bps 滑点 · 真实 ^IRX 无风险利率 · 点击任意策略行即可在下方查看逐月热力图与最大贡献个股/ETF</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="histMatrixTabs">
+      <button type="button" class="ctrl-btn on" data-hm="return_pct">📈 年度收益率 %</button>
+      <button type="button" class="ctrl-btn" data-hm="sharpe">⚖️ 年度夏普 Sharpe</button>
+      <button type="button" class="ctrl-btn" data-hm="mdd_pct">🛡️ 年度最大回撤 MDD %</button>
+    </div>
+  </div>
+  <div class="table-wrap" id="histMatrixWrap"><div style="padding:14px" class="muted">正在加载 10 年历年回测矩阵…</div></div>
+</section>
+<section class="card" id="histDetailCard">
+  <div class="card-h">
+    <div>
+      <h2>🔬 单策略逐年 / 逐月明细 &amp; 最大贡献个股 / ETF 归因透视（Exact Carino Attribution）</h2>
+      <div class="muted small" id="histDetailMeta">选择任意策略查看 2017–2026 每年、每月（收益 / 夏普 / 回撤）与股票/ETF 收益贡献排行</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <select id="histStratSelect" class="hist-select"></select>
+      <div id="histMonthModeBar" style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="ctrl-btn on" data-mm="return_pct">月收益 %</button>
+        <button type="button" class="ctrl-btn" data-mm="sharpe">月夏普</button>
+        <button type="button" class="ctrl-btn" data-mm="mdd_pct">月最大回撤 %</button>
+      </div>
+    </div>
+  </div>
+  <div class="hist-kpis" id="histDetailKpis"></div>
+  <div style="padding:10px 16px 6px"><strong style="font-size:13.5px">🗓️ 历年逐月热力矩阵（悬停任意月份查看收益 / 夏普 / 回撤三项全明细）</strong></div>
+  <div class="table-wrap" id="histMonthlyWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  <div style="padding:14px 16px 6px"><strong style="font-size:13.5px">📊 分年度完整绩效明细表（收益率 / 相对 SPY 超额 / 夏普 / 最大回撤 / 波动率 / Calmar / 盈利月占比）</strong></div>
+  <div class="table-wrap" id="histYearlyWrap"><div style="padding:14px" class="muted">Loading…</div></div>
+  <div style="padding:14px 16px 0"><strong style="font-size:13.5px">🏆 该策略 10 年收益贡献最大个股 &amp; ETF 排行榜（精确 Carino 对数链接归因）</strong></div>
+  <div class="attr-grid" id="histAttrGrid"><div class="muted">Loading…</div></div>
+</section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
 <script src="dashboard/ops_health_and_theme.js?v=20261217k"></script>
-<script src="dashboard/cyber_theme.js?v=20261217v"></script>
+<script src="dashboard/cyber_theme.js?v=20261217y"></script>
 <script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
 const pct=(v,d=2)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+(Number(v)*100).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+'%');
@@ -274,4 +321,151 @@ function initCurveChart(race){
   document.getElementById('btnAll').onclick=()=>{visible=new Set(series.map(s=>s.id));renderPills();renderChart();};
   renderPills(); renderChart();
 }
+
+/* ==================== 10-YEAR YEARLY/MONTHLY & STOCK/ETF ATTRIBUTION EXPLORER ==================== */
+(function initHistoricalTearsheets(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  const fNum=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':Number(v).toFixed(d);
+  const heatRet=v=>{
+    if(v===null||v===undefined||!Number.isFinite(Number(v)))return 'hm-flat';
+    const n=Number(v);
+    if(n>=15)return 'hm-hi'; if(n>0.5)return 'hm-pos'; if(n<=-10)return 'hm-lo'; if(n<-0.5)return 'hm-neg'; return 'hm-flat';
+  };
+  const heatMon=(v,mode)=>{
+    if(v===null||v===undefined||!Number.isFinite(Number(v)))return 'hm-flat';
+    const n=Number(v);
+    if(mode==='mdd_pct'){ return n<=-8?'hm-lo':(n<=-4?'hm-neg':(n>=-1.5?'hm-pos':'hm-flat')); }
+    if(mode==='sharpe'){ return n>=2?'hm-hi':(n>=0.5?'hm-pos':(n<=-1?'hm-lo':(n<0?'hm-neg':'hm-flat'))); }
+    return n>=5?'hm-hi':(n>0.2?'hm-pos':(n<=-5?'hm-lo':(n<-0.2?'hm-neg':'hm-flat')));
+  };
+  const heatYr=(v,mode)=>{
+    if(v===null||v===undefined||!Number.isFinite(Number(v)))return 'hm-flat';
+    const n=Number(v);
+    if(mode==='mdd_pct'){ return n<=-15?'hm-lo':(n<=-8?'hm-neg':(n>=-5?'hm-pos':'hm-flat')); }
+    if(mode==='sharpe'){ return n>=1.5?'hm-hi':(n>=0.6?'hm-pos':(n<0?'hm-lo':'hm-flat')); }
+    return heatRet(n);
+  };
+
+  fetch('./dashboard/data/strategy_history_tearsheets.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      const mWrap=document.getElementById('histMatrixWrap');
+      if(!data||!Array.isArray(data.strategies)||!data.strategies.length){
+        if(mWrap) mWrap.innerHTML='<div style="padding:14px" class="muted">暂无历年回测数据（请运行 python scripts/build_strategy_history_tearsheets.py 生成）。</div>';
+        return;
+      }
+      const years=data.years||[];
+      const strats=data.strategies;
+      let matrixMetric='return_pct';
+      let monthMetric='return_pct';
+      let selectedId=(strats.find(s=>s.id==='X16_THERM')||strats[0]).id;
+
+      document.getElementById('histMatrixMeta').textContent=`回测区间 ${data.window_start} → ${data.window_end}（${years.length} 个自然年）· T+1 开盘 · 扣 ${data.slippage_bps} bps 滑点 · 点击任意策略行下方联动查看逐月与个股/ETF贡献`;
+
+      const sel=document.getElementById('histStratSelect');
+      sel.innerHTML=strats.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} · ${esc((s.role||'').slice(0,36))}</option>`).join('');
+      sel.value=selectedId;
+      sel.onchange=()=>{ selectedId=sel.value; renderMatrix(); renderDetail(); };
+
+      function renderMatrix(){
+        const fmtCell=(yObj,mode)=>{
+          if(!yObj) return '<td class="hm-flat">—</td>';
+          const val=yObj[mode];
+          const txt=mode==='sharpe'?fNum(val,2):fPct(val,1);
+          const tip=`${yObj.year}年 | 收益 ${fPct(yObj.return_pct,2)} | 夏普 ${fNum(yObj.sharpe,2)} | 最大回撤 ${fPct(yObj.mdd_pct,2)} | 相对SPY ${fPct(yObj.alpha_vs_spy_pct,2)}`;
+          return `<td class="${heatYr(val,mode)}" title="${esc(tip)}">${txt}</td>`;
+        };
+        const headYrs=years.map(y=>`<th style="text-align:right">${y}</th>`).join('');
+        const bodyRows=strats.map(s=>{
+          const byY={}; (s.yearly||[]).forEach(y=>{byY[y.year]=y;});
+          const ov=s.overall||{};
+          const isSel=s.id===selectedId;
+          const cells=years.map(y=>fmtCell(byY[y],matrixMetric)).join('');
+          return `<tr class="hist-row-click ${isSel?'active':''}" data-sid="${esc(s.id)}">`
+            + `<td><strong>${esc(s.id)}</strong>${s.id===activeStrategyId?' <span class="badge active">实盘</span>':''}</td>`
+            + `<td style="text-align:right;font-weight:800">${fPct(ov.return_pct,1)}</td>`
+            + `<td style="text-align:right;font-weight:700">${fPct(ov.cagr_pct,1)}</td>`
+            + `<td style="text-align:right;font-weight:700">${fNum(ov.sharpe,2)}</td>`
+            + `<td style="text-align:right;font-weight:700;color:#b91c1c">${fPct(ov.mdd_pct,1)}</td>`
+            + cells + `</tr>`;
+        }).join('');
+        mWrap.innerHTML=`<table><thead><tr><th>策略 (点击切换下方明细)</th><th style="text-align:right">累计净收益</th><th style="text-align:right">年化CAGR</th><th style="text-align:right">全期Sharpe</th><th style="text-align:right">全期MDD</th>${headYrs}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+        mWrap.querySelectorAll('tr[data-sid]').forEach(tr=>{
+          tr.onclick=()=>{
+            selectedId=tr.getAttribute('data-sid');
+            sel.value=selectedId;
+            renderMatrix();
+            renderDetail();
+            document.getElementById('histDetailCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+          };
+        });
+      }
+
+      function renderDetail(){
+        const s=strats.find(x=>x.id===selectedId)||strats[0];
+        const ov=s.overall||{};
+        const at=s.attribution||{};
+        document.getElementById('histDetailMeta').textContent=`当前透视：${s.id}（${s.role||''}） · 区间 ${s.start_date} → ${s.end_date} · 精准 Carino 归因`;
+
+        document.getElementById('histDetailKpis').innerHTML=[
+          {k:'10年累计净收益 ($50K)',v:`${fPct(ov.return_pct,1)} ($${Math.round(ov.end_nav_50k||50000).toLocaleString()})`,sub:`年化 CAGR ${fPct(ov.cagr_pct,2)}`},
+          {k:'全期超额夏普 / Calmar',v:`${fNum(ov.sharpe,2)} / ${fNum(ov.calmar,2)}`,sub:`全期年化波动 ${fPct(ov.vol_pct,1)}`},
+          {k:'全期最大回撤 (MDD)',v:fPct(ov.mdd_pct,2),sub:`共回测 ${ov.sessions||0} 个交易日`},
+          {k:'个股贡献 vs ETF 贡献',v:`股 ${fPct(at.stock_total_contrib_pct,1)} / ETF ${fPct(at.etf_total_contrib_pct,1)}`,sub:`摩擦与融资成本拖累 ${fPct(at.friction_and_margin_drag_pct,1)}`},
+          {k:'累计交易覆盖标的',v:`${at.unique_stocks_held||0} 只个股 · ${at.unique_etfs_held||0} 只ETF`,sub:`按 Carino 精确分解累计总收益`},
+        ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:17px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+
+        // Monthly heatmap (years desc x 12 months)
+        const mIdx={}; (s.monthly_detail||[]).forEach(m=>{mIdx[`${m.year}-${m.month}`]=m;});
+        const yRowsDesc=(s.yearly||[]).slice().sort((a,b)=>b.year-a.year);
+        const mHead='<tr><th>年份</th>'+Array.from({length:12},(_,i)=>`<th style="text-align:right">${i+1}月</th>`).join('')+'<th style="text-align:right">全年收益</th><th style="text-align:right">年Sharpe</th><th style="text-align:right">年MDD</th></tr>';
+        const mBody=yRowsDesc.map(y=>{
+          const mCells=Array.from({length:12},(_,i)=>{
+            const mo=i+1, obj=mIdx[`${y.year}-${mo}`];
+            if(!obj) return '<td class="hm-flat">—</td>';
+            const val=obj[monthMetric];
+            const txt=monthMetric==='sharpe'?fNum(val,2):fPct(val,1);
+            const tip=`${obj.ym} (${obj.sessions}交易日) | 收益 ${fPct(obj.return_pct,2)} | 夏普 ${fNum(obj.sharpe,2)} | 回撤 ${fPct(obj.mdd_pct,2)}`;
+            return `<td class="${heatMon(val,monthMetric)}" title="${esc(tip)}">${txt}</td>`;
+          }).join('');
+          return `<tr><td><strong>${y.year}</strong></td>${mCells}<td class="${heatRet(y.return_pct)}" style="font-weight:800">${fPct(y.return_pct,1)}</td><td style="text-align:right;font-weight:700">${fNum(y.sharpe,2)}</td><td style="text-align:right;color:#b91c1c;font-weight:700">${fPct(y.mdd_pct,1)}</td></tr>`;
+        }).join('');
+        document.getElementById('histMonthlyWrap').innerHTML=`<table><thead>${mHead}</thead><tbody>${mBody}</tbody></table>`;
+
+        // Detailed Yearly Table
+        const yHead='<tr><th>年份</th><th style="text-align:right">年度收益率</th><th style="text-align:right">相对SPY超额</th><th style="text-align:right">年度夏普</th><th style="text-align:right">年度最大回撤</th><th style="text-align:right">年化波动率</th><th style="text-align:right">Calmar</th><th style="text-align:right">盈利月份</th><th style="text-align:right">调仓次数</th></tr>';
+        const yBody=yRowsDesc.map(y=>`<tr><td><strong>${y.year}</strong></td><td class="${heatRet(y.return_pct)}">${fPct(y.return_pct,2)}</td><td style="text-align:right;font-weight:700;color:${(y.alpha_vs_spy_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(y.alpha_vs_spy_pct,2)}</td><td style="text-align:right;font-weight:700">${fNum(y.sharpe,2)}</td><td style="text-align:right;font-weight:700;color:#b91c1c">${fPct(y.mdd_pct,2)}</td><td style="text-align:right">${fPct(y.vol_pct,1)}</td><td style="text-align:right">${fNum(y.calmar,2)}</td><td style="text-align:right">${esc(y.win_months||'—')}</td><td style="text-align:right">${y.rebalances??0}</td></tr>`).join('');
+        document.getElementById('histYearlyWrap').innerHTML=`<table><thead>${yHead}</thead><tbody>${yBody}</tbody></table>`;
+
+        // Top Stock, Top ETF, and Top Detractor Attribution Tables
+        const renderAttrTbl=(title,list,emptyMsg,isNeg)=>{
+          if(!list||!list.length) return `<div class="attr-box"><h3>${title}</h3><div style="padding:12px" class="muted small">${emptyMsg}</div></div>`;
+          const rows=list.map((x,i)=>`<tr><td><strong>#${i+1} ${esc(x.ticker)}</strong><div class="muted" style="font-size:10.5px">${esc(x.sector||x.asset_type)}</div></td><td style="text-align:right;font-weight:800;color:${isNeg?'#b91c1c':'#15803d'}">${fPct(x.contrib_pct,2)}</td><td style="text-align:right">${x.days_held}天</td><td style="text-align:right">${x.avg_weight_pct}%</td></tr>`).join('');
+          return `<div class="attr-box"><h3>${title}</h3><table><thead><tr><th>标的 / 行业</th><th style="text-align:right">累计贡献</th><th style="text-align:right">持仓天数</th><th style="text-align:right">均仓位</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        };
+        document.getElementById('histAttrGrid').innerHTML=
+          renderAttrTbl(`🏆 最大正贡献个股 Top ${(at.top_stocks||[]).length}`,at.top_stocks,'该策略无个股持仓（纯 ETF/基准）。',false)
+          + renderAttrTbl(`🛡️ 最大正贡献 ETF Top ${(at.top_etfs||[]).length}`,at.top_etfs,'无 ETF 贡献数据。',false)
+          + renderAttrTbl(`⚠️ 最大负贡献（拖累）Top ${(at.top_detractors||[]).length}`,at.top_detractors,'全期无显著负贡献标的。',true);
+      }
+
+      document.querySelectorAll('#histMatrixTabs button').forEach(b=>{
+        b.onclick=()=>{
+          matrixMetric=b.getAttribute('data-hm')||'return_pct';
+          document.querySelectorAll('#histMatrixTabs button').forEach(x=>x.classList.toggle('on',x===b));
+          renderMatrix();
+        };
+      });
+      document.querySelectorAll('#histMonthModeBar button').forEach(b=>{
+        b.onclick=()=>{
+          monthMetric=b.getAttribute('data-mm')||'return_pct';
+          document.querySelectorAll('#histMonthModeBar button').forEach(x=>x.classList.toggle('on',x===b));
+          renderDetail();
+        };
+      });
+      renderMatrix();
+      renderDetail();
+    }).catch(()=>{});
+})();
 </script></body></html>

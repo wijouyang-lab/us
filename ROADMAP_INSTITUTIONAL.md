@@ -186,3 +186,10 @@
 - [x] **17.1 新闻→11 大行业利好/利空智能映射器（`dashboard/news_sector_mapper.py` + `fetch_news.py` + `translate_news.py` + `app.js`）**：结合宏观传导规则（加息/油价/关税/衰退/AI 算力）与直接行业关键词 + `deepseek-flash` 翻译同步标注，每条新闻旁渲染彩色行业利好/利空徽章，并在顶部聚合展示「今日新闻行业催化 Top 板块」。
 - [x] **17.2 `$0` 实时期权结构与筹码墙雷达（`dashboard/build_options_intel.py` → `dashboard/data/options_intel.json`）**：拉取 `SPY/QQQ`、11 大行业 ETF、实盘持仓与标普强势股实时期权链，精确计算 `ATM IV`、`±1σ` 预期波动、`PCR(OI/Vol)`、`25D IV Skew`、`Put Wall` 支撑、`Max Pain`、`Call Wall` 阻力与月度 OpEx 交割周预警（严格只读，绝不直接交易期权）。
 - [x] **17.3 AI 行业 ETF & 个股四维深度研报引擎（`dashboard/build_ai_sector_stock_research.py`）+ 前端上墙 + MCP 工具 #16**：融合趋势动量 × 桥水四象限 × 新闻催化 × 期权结构 × SEC 8-K/Form 4，升级首页行业板块研报卡片、个股 X-Ray 透视弹窗、MCP 工具 #16（`get_options_and_sector_research`）与 `dashboard-data.yml` 自动刷新链路（哈希缓存 1 次 `deepseek-flash` 增润）。
+
+---
+
+## 阶段 18：全部 20 策略 10 年逐年/逐月绩效（收益/夏普/回撤）与个股/ETF 贡献归因浏览器（已完成 ✅）
+
+- [x] **18.1 10 年全历史回测与精确 Carino 归因引擎（`scripts/build_strategy_history_tearsheets.py` → `dashboard/data/strategy_history_tearsheets.json`）**：8 核并行完成全部 20 套策略 + `SPY_BuyHold` 跨 2017–2026（10 个自然年、120 个月、T+1 开盘、20 bps 滑点、真实 `^IRX` 无风险利率）完整回测，精确输出逐年/逐月收益率、夏普、最大回撤、波动率、Calmar 与精确 Carino 对数链接的个股/ETF/拖累贡献 Top 榜。
+- [x] **18.2 `strategy_lab.html` 交互式历年对比矩阵与归因透视台**：支持 21 策略 × 10 年一键切换「年度收益率 / 年度夏普 / 年度回撤」，点击任意策略即时透视 10 年 × 12 月热力图（支持切换月收益 / 月夏普 / 月回撤）、分年度全指标明细表与最大贡献个股 Top 12 / ETF Top 10 / 拖累 Top 6 归因榜（同步适配赛博暗黑高对比主题）。

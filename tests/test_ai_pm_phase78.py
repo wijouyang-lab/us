@@ -614,3 +614,25 @@ def test_phase17_news_sectors_options_intel_and_ai_research(tmp_path):
     # MCP Tool #16 discoverable & callable
     r16 = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 16, "method": "tools/call", "params": {"name": "get_options_and_sector_research", "arguments": {"ticker": "SPY"}}})
     assert "options" in r16["result"]["structuredContent"]
+
+
+def test_phase18_strategy_history_tearsheets_and_attribution():
+    p = ROOT / "dashboard" / "data" / "strategy_history_tearsheets.json"
+    assert p.exists(), "strategy_history_tearsheets.json must exist"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    assert d["schema"] == "strategy_history_tearsheets.v1"
+    assert d["strategy_count"] >= 20
+    assert len(d["years"]) >= 9
+    by_id = {s["id"]: s for s in d["strategies"]}
+    assert "X16_THERM" in by_id and "SPY_BuyHold" in by_id and "X7_TRIN_ME" in by_id
+    x16 = by_id["X16_THERM"]
+    assert len(x16["yearly"]) >= 9 and len(x16["monthly_detail"]) >= 100
+    assert len(x16["attribution"]["top_stocks"]) >= 5
+    assert len(x16["attribution"]["top_etfs"]) >= 3
+    # Verify exact Carino reconciliation: stock + etf + friction ~ cumulative net return
+    at = x16["attribution"]
+    recon = at["stock_total_contrib_pct"] + at["etf_total_contrib_pct"] + at["friction_and_margin_drag_pct"]
+    assert abs(recon - x16["overall"]["return_pct"]) < 1.5
+    sl_html = (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
+    for tok in ("histMatrixCard", "histDetailCard", "strategy_history_tearsheets.json", "histAttrGrid"):
+        assert tok in sl_html
