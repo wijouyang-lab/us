@@ -1,34 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T13:36:58Z",
+  "generated_at": "2026-12-18T13:45:20Z",
   "market_news": [
     {
-      "headline": "Anthropic is set to join the Nasdaq-100. The shares should be in demand next week",
+      "headline": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html",
+      "datetime": 1797601293,
+      "summary": "Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
-      "datetime": 1797600341,
+      "datetime": 1797601163,
       "summary": "Shares could pop despite expiring lock-ups and hedge fund dumping.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
     {
-      "headline": "What’s next for Nvidia after Lutnick’s grilling in Congress",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html",
-      "datetime": 1797600272,
-      "summary": "Nvidia shares rose nearly 12% on Thursday, their biggest daily gain since Jensen Huang’s return as chief executive was announced in November.",
+      "headline": "This used car stock is heading for even more gains after outperforming in 2026, two analysts say",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/18/a-used-car-stock-is-heading-for-even-more-gains-two-analysts-say.html",
+      "datetime": 1797600974,
+      "summary": "CarMax has more room to run as it starts to implement a turnaround strategy and positions itself to benefit from industry tailwinds, two analyst notes say.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "卢特尼克在国会受到质询后，英伟达的下一步是什么",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "sector_impacts": []
     },
     {
       "headline": "Nvidia is making AI cloud providers police their customers’ customer, documents show",
@@ -80,6 +82,26 @@
       "sector_impacts": []
     },
     {
+      "headline": "Private equity has eyed 401(k)s for years. A new Labor Department rule may help ease access",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/private-equity-401k-labor-department-alts-rule.html",
+      "datetime": 1797599702,
+      "summary": "Alternative asset managers have long wanted to edge into 401(k)-type plans. A new Labor Department rule aims to grant more access.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMXpMMVpaRlIxLXJpUDJjTjZNa2JFSXdBYy0zUzJ3U21HT2dCazJhX0V6SktUQUZQUnFUWkFqNGs3eUpnRVVvX0xZX011dkd3WmRWbktYaEVWVllMUzZxR1pOV0laSFAxUGRreC1vd0wtVmo5aEVEYlZVay1rYUpHMDdiZ3lsNV9kV1V4NkYtYzI1Zw?oc=5",
+      "datetime": 1797599448,
+      "summary": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite Yahoo Finance",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "US Stock Futures Slip as Micron’s Outlook Cools AI Fervor",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUjNILVVMTGVRQkRYaV9pcHRlMndjMlEtUEduRlpNMUJwdDd3TlUwQVBkZGhsSEdCcGxhMjZLZjJLUVZEdXItRlRiNHJEY2dZV05hRkhpZ1l2bnZMb0x4a1JVZzBsUnQ0YmxOME5BSHdrRlE2N2R2bmRKQVl6RDQtaTVsZVlrb19RRHc0eU9URGpSOVBGNVRZd3NVUWN1bGxJN05WS3J4ek5Cc3BfSXBkdS13?oc=5",
@@ -98,6 +120,24 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+      "datetime": 1797598787,
+      "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
@@ -128,16 +168,6 @@
           "reason": "高油价挤压居民可选消费预算"
         }
       ]
-    },
-    {
-      "headline": "Darden Restaurants’ sales rise 6% as Olive Garden bounces back",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html",
-      "datetime": 1797598510,
-      "summary": "Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
@@ -199,24 +229,6 @@
       ]
     },
     {
-      "headline": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "datetime": 1797593875,
-      "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap Bloomberg",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "US stock futures dip as chip rally pauses; Micron, Nike slide after results",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
@@ -248,17 +260,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "绘制市场图：标准普尔 500 指数复苏的希望之光",
-      "sector_impacts": []
-    },
-    {
-      "headline": "If I Could Tell Every Investor 1 Thing About Stock Market Corrections, It's This",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOW9MZVBIeXFPVXp4RmlCU1lINWN2SFF4V0R6MVU4ajliQ293X1BpYUp6Q3gtd0pTMTEyVnJ2aFE2NHZFcGJUcThEcVgxX0RFRFBYaHFnekgwaEJmaFVIZV91QnN0YTJHVE1ZZGpuUi1pa08wU21hRVZ2VTBmWUJCLWpjRGdXWmV6cWo4YkpRV1JuTXVlb2otb251dndBTWhnbHVWUXA4NFN1TDUtT2w5SFQ1dUtNSTUyQmVhX29R?oc=5",
-      "datetime": 1797591961,
-      "summary": "If I Could Tell Every Investor 1 Thing About Stock Market Corrections, It's This The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "如果我可以告诉每位投资者关于股市调整的一件事，那就是这个",
       "sector_impacts": []
     },
     {
@@ -440,24 +441,6 @@
       "market_relevant": true,
       "headline_cn": "股市悲观主义者可能忽略了什么",
       "sector_impacts": []
-    },
-    {
-      "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
-      "datetime": 1797545731,
-      "summary": "Nike's second-quarter earnings and revenue misses come as the company carries out a turnaround under CEO Elliott Hill.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期",
-      "sector_impacts": [
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "可选消费/汽车利空承压"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -903,30 +886,6 @@
     "sectors_covered": 7,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "卢特尼克在国会受到质询后，英伟达的下一步是什么",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 2,
@@ -961,6 +920,30 @@
             "dir": "bullish",
             "title": "日本加息至31年来新高，核心通胀飙升至一年来最高水平",
             "reason": "利率偏高支撑银行净息差"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "US stock futures dip as chip rally pauses; Micron, Nike slide after re",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1022,45 +1005,16 @@
             "reason": "利率上行抬升地产融资成本"
           }
         ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "由于伊朗油轮袭击蔓延到霍尔木兹海峡以外，布伦特原油价格维持在90美元附近",
-            "reason": "高油价挤压居民可选消费预算"
-          },
-          {
-            "dir": "bullish",
-            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
       }
     ],
     "by_sector": {
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 4,
         "bearish_count": 3,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "卢特尼克在国会受到质询后，英伟达的下一步是什么",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "Nvidia is making AI cloud providers police their customers’ customer, ",
@@ -1069,6 +1023,11 @@
           {
             "dir": "bullish",
             "title": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "US stock futures dip as chip rally pauses; Micron, Nike slide after re",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1161,8 +1120,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
