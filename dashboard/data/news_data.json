@@ -1,7 +1,35 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T20:21:33Z",
+  "generated_at": "2026-12-18T20:36:55Z",
   "market_news": [
+    {
+      "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+      "datetime": 1797625648,
+      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Equities climb in broad rally but Micron warning weighs on semis",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
+      "datetime": 1797624769,
+      "summary": "Equities climb in broad rally but Micron warning weighs on semis Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
     {
       "headline": "S&P 500 And Banking Stocks: An Unusual 2026 Divergence And Our 2027 Outlook (SP500)",
       "source": "Seeking Alpha",
@@ -72,23 +100,6 @@
           "name_zh": "房地产",
           "dir": "bearish",
           "reason": "房地产利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Equities climb in broad rally but Micron warning weighs on semis",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
-      "datetime": 1797623870,
-      "summary": "Equities climb in broad rally but Micron warning weighs on semis Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -353,17 +364,6 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
-    },
-    {
-      "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-      "datetime": 1797613365,
-      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在",
-      "sector_impacts": []
     },
     {
       "headline": "U.S. Stocks Mixed as Major Indexes Slide for the Week",
@@ -941,6 +941,11 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "Equities climb in broad rally but Micron warning weighs on semis",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
             "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
           },
@@ -948,11 +953,6 @@
             "dir": "bearish",
             "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 afte",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Equities climb in broad rally but Micron warning weighs on semis",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1083,6 +1083,11 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "Equities climb in broad rally but Micron warning weighs on semis",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
             "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
           },
@@ -1090,11 +1095,6 @@
             "dir": "bearish",
             "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 afte",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Equities climb in broad rally but Micron warning weighs on semis",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
