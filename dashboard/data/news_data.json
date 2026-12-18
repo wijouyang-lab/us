@@ -1,12 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T08:21:37Z",
+  "generated_at": "2026-12-18T08:34:08Z",
   "market_news": [
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797581162,
+      "datetime": 1797582519,
       "summary": "Major indices were up big with the Nasdaq Composite gaining more than 4% on Thursday.",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -418,6 +418,17 @@
       ]
     },
     {
+      "headline": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability",
+      "source": "Legal 500",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQb3J5NjB6U1EwbEpJQU5Wckl3ckV4VUJ2cDFNM1VOUWoxVmk4SElsT1dwTDVYMlZKcVljMnRwTW9Ka2YtckhMX2pka1NXZFRrVnFJblR1M0NKWEdhNzFRQ3dLbjMwd3pXTWpXd1pyR3lNdktlXzRjUGhNQnBFcE41Mm90RGFCQkxJd1pBS1JHaGNJY29tZXVxNy1ZaXJlTTBrN09OYkY2M1VReEJJdFRsZE9oMFE2azhGS21IclZFbUI1TklyQ0luSzlmaDl1bjJteWZIeTRVNXdxZkFPTEhfYm1ib1hWZklRTEZ5NDgyLUpoYzRvWHFnTUsyVVVId0I2RDJWRg?oc=5",
+      "datetime": 1797535771,
+      "summary": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability Legal 500",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美联储监管副主席讨论促进全球金融稳定",
+      "sector_impacts": []
+    },
+    {
       "headline": "Nvidia options did something interesting during Lutnick's testimony",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html",
@@ -449,24 +460,6 @@
       "market_relevant": true,
       "headline_cn": "我的 2027 年标普 500 指数价格目标",
       "sector_impacts": []
-    },
-    {
-      "headline": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOHFxMVN5eVZ0bDJVbGdiUlBlOTRTYnFoRExzTmZSdDcxUl80NEVXc05WZUpydkxndUJ6RXNocTNKMl9NNnlqWDZoTDJkcEY4S3BrQkEwOThhX1NyTGJqS0hoUW1vTVVVbEFGX0RCaHdFclExTzBCYl9tQnBpRUhONFF1eVhzMTUyZ284U25UZmVXMUVfaDlnRG1zbVd0eUlFT0dhQTlnc01nX3RDa0piWjFlZXpQT0lDV2pabkhkaw?oc=5",
-      "datetime": 1797531083,
-      "summary": "Stock market forecast 2027: Why the S&P 500 could rise about 25% by year-end Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年股市预测：为何标普 500 指数年底可能上涨约 25%",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -914,9 +907,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1074,9 +1067,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
