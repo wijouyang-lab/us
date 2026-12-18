@@ -174,6 +174,17 @@
   </div>
   <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24/25 lab…</div></div>
 </section>
+<section class="card" id="quantGuardCard">
+  <div class="card-h">
+    <div>
+      <h2>🛡️ Quant Guard 机器安检看板（AST 未来函数静态扫描 + 核心因子滚动 IC 衰减监控）</h2>
+      <div class="muted small" id="qgMeta">机械解析全部核心策略/风控/执行引擎语法树（零人工盲信），自动拦截 .shift(-k) / center=True / yfinance.info 未来函数，并监测 S&amp;P 500 核心因子月度 Rank IC</div>
+    </div>
+    <span class="badge active" id="qgBadge">CHECKING…</span>
+  </div>
+  <div class="hist-kpis" id="qgKpis"></div>
+  <div class="table-wrap" id="qgWrap"><div style="padding:14px" class="muted">Loading Quant Guard audit…</div></div>
+</section>
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
@@ -594,5 +605,34 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   ]).then(([a,b])=>{ p25=a; p24=b; render(); });
+})();
+
+/* ==================== PHASE 27 QUANT GUARD AST LOOKAHEAD & FACTOR IC DECAY ==================== */
+(function initQuantGuard(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  fetch('./dashboard/data/quant_guard_audit.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{
+      const kw=document.getElementById('qgKpis'), ww=document.getElementById('qgWrap'), bd=document.getElementById('qgBadge'), mt=document.getElementById('qgMeta');
+      if(!d){ if(ww) ww.innerHTML='<div style="padding:14px" class="muted">暂无 Quant Guard 体检数据。</div>'; return; }
+      const ic=d.factor_ic_decay||{}, facs=ic.factors||[];
+      if(bd){
+        bd.className='badge '+(d.passed?'active':'margin');
+        bd.textContent=d.passed?'✅ AST 未来函数 0 告警':'🚨 检测到未来函数告警';
+      }
+      if(mt) mt.textContent=`扫描 ${d.ast_scanned_files||0} 个核心引擎文件 · 严重违规 ${d.critical_findings||0} 项 · 覆盖 ${ic.stocks_scanned||0} 只美股（截至 ${ic.asof_date||'—'}）`;
+      if(kw) kw.innerHTML=[
+        {k:'AST 未来函数扫描',v:`${d.ast_scanned_files||0} 核心引擎 · ${d.critical_findings||0} 违规`,sub:'拦截 .shift(-k) / center=True / yf.info'},
+        {k:'纸盘红线代码守卫',v:d.passed?'✅ 100% 完整锁定':'🚨 异常',sub:'强制校验 broker_executor is_paper 拦截'},
+        {k:'核心因子 IC 监控',v:`${facs.length} 大因子月度跟踪`,sub:`覆盖 ${ic.stocks_scanned||0} 只美股成分股`},
+      ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:16px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+      if(ww && facs.length){
+        const stCls=s=>s==='HEALTHY'?'active':(s==='NEUTRAL_CHOP'?'challenger':'margin');
+        const stZh=s=>s==='HEALTHY'?'🟢 健康有效':(s==='NEUTRAL_CHOP'?'🟡 震荡中性':'🟠 衰减观察');
+        ww.innerHTML=`<table><thead><tr><th>核心因子</th><th style="text-align:right">评估月数</th><th style="text-align:right">全期均值 Rank IC</th><th style="text-align:right">IC IR</th><th style="text-align:right">近 12 月 Rank IC</th><th style="text-align:right">正 IC 月占比</th><th>状态</th></tr></thead><tbody>`
+          + facs.map(f=>`<tr><td><strong>${esc(f.factor)}</strong></td><td style="text-align:right">${f.months_evaluated} 月</td><td style="text-align:right;font-weight:700">${Number(f.mean_ic_full||0).toFixed(4)}</td><td style="text-align:right">${Number(f.ic_ir_full||0).toFixed(3)}</td><td style="text-align:right;font-weight:800;color:${(f.mean_ic_12m||0)>=0?'#15803d':'#b91c1c'}">${Number(f.mean_ic_12m||0).toFixed(4)}</td><td style="text-align:right">${f.positive_ic_months_pct}%</td><td><span class="badge ${stCls(f.status)}">${stZh(f.status)}</span></td></tr>`).join('')
+          + `</tbody></table>`;
+      }
+    }).catch(()=>{});
 })();
 </script></body></html>
