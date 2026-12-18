@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T00:36:44Z",
+  "generated_at": "2026-12-18T00:51:53Z",
   "market_news": [
     {
       "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
@@ -19,7 +19,8 @@
       "datetime": 1797552010,
       "summary": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
       "sentiment": "bearish",
-      "market_relevant": true
+      "market_relevant": true,
+      "headline_cn": "日本核心通胀飙升至一年来最高水平，市场等待日本央行决定"
     },
     {
       "headline": "Friday's big stock stories: What’s likely to move the market in the next trading session",
@@ -28,7 +29,8 @@
       "datetime": 1797551612,
       "summary": "The Dow Industrials rose more than 1,000 points and the Nasdaq Composite leapt 4% as a tech-driven rally lifted the major averages on Thursday.",
       "sentiment": "bullish",
-      "market_relevant": true
+      "market_relevant": true,
+      "headline_cn": "周五的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
@@ -51,6 +53,16 @@
       "headline_cn": "美光科技的盈利表现出色，收入增长了四倍多。库存仍下跌"
     },
     {
+      "headline": "JPMorgan revamps S&P 500 target for 2027 in a rare flip",
+      "source": "TheStreet",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOa25WX1lxeExfVFU3d1JmMzVIcjJ2cUVOYjFrNFg3cXpMZ29MUGZZUE9IeC1Nd1pTaFR0QVc1WVdsQnVGemNnTUo1SFlyTU5uWk1SeEptVFJVUzNZTDg0VWVFRlp0amhUMWNCOC1KalVxN2o5MVFaWjJOc1Q4UER1ZEpCcnNnVlQyN2lR?oc=5",
+      "datetime": 1797549420,
+      "summary": "JPMorgan revamps S&P 500 target for 2027 in a rare flip TheStreet",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "摩根大通罕见地调整了 2027 年标准普尔 500 指数目标"
+    },
+    {
       "headline": "FDA approves Novo's next-generation obesity injection, Glemway",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/fda-approves-novos-next-generation-obesity-injection-glemway.html",
@@ -67,7 +79,8 @@
       "datetime": 1797548686,
       "summary": "Asian Stocks Set to Rise on AI Revival, Bonds Drop: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
-      "market_relevant": true
+      "market_relevant": true,
+      "headline_cn": "亚洲股市将因人工智能复兴而上涨，债券下跌：市场结束"
     },
     {
       "headline": "FIFA confirms 2030 and 2034 men's World Cups will air on Netflix in the U.S.",
@@ -80,16 +93,6 @@
       "headline_cn": "国际足联确认 2030 年和 2034 年男子世界杯将在美国 Netflix 上播出"
     },
     {
-      "headline": "Executive summary: Global Insight 2027 Outlook",
-      "source": "RBC Wealth Management",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbVUtM3E0Z2VOaldnOUExWFdCeWNFaHNqdGJjVDNqc2JRSkhoRG9RMDEwNGxwU2kwcnIxN0lXS2MwbDVZcm5HNUtyTUhDSjlNb3d2cHhCXzlLcldUWm4yNmg5eHhoMGRyWjJ5Q29fVWtsU3JPeDdjdm1VeTZTOVRNWUhnb2RPY2dBV3N2V2FuVjlicWpzdXR0Wm1sQzY?oc=5",
-      "datetime": 1797545781,
-      "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "执行摘要：全球洞察 2027 年展望"
-    },
-    {
       "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
@@ -98,6 +101,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "由于所有主要市场的销售额下降，耐克未达到盈利和收入预期"
+    },
+    {
+      "headline": "Executive summary: Global Insight 2027 Outlook",
+      "source": "RBC Wealth Management",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQS1RvXzcxV3oycGwyazFfYXZiZ09TbVlBMzBiNEhWODZ4MXNYWkFKcU82cldyT1laQXd0TTVvLWNzdnpjVjI0RFBDWE1QZEhYNmZEWUZyZlB2MFRMdE1sTTc2eHZXSklKUHNUZkFoRmllazlfWEJydEd4ampCNnVDbUR4dkc0NXhqVnh3VFhvN1E0bXZ2cTY2eUtxTGJ1V28?oc=5",
+      "datetime": 1797544911,
+      "summary": "Executive summary: Global Insight 2027 Outlook RBC Wealth Management",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "执行摘要：全球洞察 2027 年展望"
     },
     {
       "headline": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
@@ -206,7 +219,8 @@
       "datetime": 1797537988,
       "summary": "S&P 500 Market Movers: Top Gainers and Losers in Today's US Session ChartMill",
       "sentiment": "bullish",
-      "market_relevant": true
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数市场推动者：今日美国时段涨幅最大和跌幅最大的股票"
     },
     {
       "headline": "Citi upgrades this dollar store on low-income spending improvement as wealthy take hit from stagnant market",
@@ -229,14 +243,14 @@
       "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
     },
     {
-      "headline": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary",
-      "source": "Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSUhTZHFGX0hvazkxc2tEbVJWUUxLdTJjNlFPWmF2M3lTdjM1WWMyRXF6NldUREZUTy1vSVNKTDRhOGRjMnhWRW1zd1JLU2phcXBRWjJoUkY1N1N4MXNxVzhDLV8tdDZKNmdJX0pZRDBhd1R6ZFRvQ0hJQ2wtSmVhUjlPVW1aXzV2QTdSd1R5MWRwSVdCUmt6aFlwZFlOT29hdWxnVExpdWMxTjBTaXZxdVUwQURmZGNYbHY5aVkwa1JERmFqRTB3c3VaLWJIQmVub1hMS2ZqVTJqdFRpb2lfakc3WmZseDBxeTE3WGR5ZE9rbnZMYmZ4clVHSEVKY2ZnRnNPcnZHaE9zRkZv?oc=5",
-      "datetime": 1797536009,
-      "summary": "US Federal Reserve Board Grants Financial Holding Company Status To South Korea-Based Company And Subsidiary Legal 500",
-      "sentiment": "neutral",
+      "headline": "The S&P 500 Could Do Something in December It Hasn't Done in 85 Years. Here’s What That Means for Investors",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWDRYQmhuRHhxbE16SUlWRFY0SENrRWl6TFA3dE5PTTBTXzhhTVIzd0twQkR0RnpNMjFOc0hRb0FYc3ZVS25nRkttaHNuUF9tNGpUNDVLaHA2SWUtZDRDMU9YQ2N3VGQtWGxNa2xQSmVBNFFGQVJNV0dKRnA4Mms0eXNIUHU2T29tNWhIUnlCdHB4aC1HbjdLZnh1LXBneU01V1lSUnBibHJPT1hoOURWR1ppRWZUNFJNdVpGTDFPTk1Jd05iNi16U0d1dXo5b1U4RU45eTlnczlnQXpaVTloSFp2c1pJdHk3?oc=5",
+      "datetime": 1797535142,
+      "summary": "The S&P 500 Could Do Something in December It Hasn't Done in 85 Years. Here’s What That Means for Investors The Motley Fool",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国联邦储备委员会授予韩国公司及其子公司金融控股公司地位"
+      "headline_cn": "标准普尔 500 指数可能会在 12 月做出 85 年来从未做过的事情。这对投资者意味着什么"
     },
     {
       "headline": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
@@ -267,16 +281,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "2027 年股市预测：为何标普 500 指数年底可能上涨约 25%"
-    },
-    {
-      "headline": "Investors Have Bought $2 Trillion of U.S. Stocks With This Type of Fund in 2026",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkFhQnk2TEVpV1JLOGFhT2dLV1dYbEpWX21fZXl0ZlBiUnBDaHJYcGE4WmQ5Qnh3LWpFVTFNVnl2Vzdia1ZtRzIwaFZYVm92NUZoR2FORFVRZkNFanV3MXgxVnR6d3U2VkFuR09rVUQwYUFqSXh6TkVrRnZUTHJkNWppRTU2X09hSUdldTJyNjhZSkU?oc=5",
-      "datetime": 1797530580,
-      "summary": "Investors Have Bought $2 Trillion of U.S. Stocks With This Type of Fund in 2026 Nasdaq",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2026年投资者已通过此类基金购买了2万亿美元的美国股票"
     }
   ],
   "ticker_news": {
