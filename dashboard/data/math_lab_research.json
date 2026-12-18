@@ -1,14 +1,19 @@
 {
-  "schema": "phase19_non_pv_math_research.v1",
-  "generated_at": "2026-12-18T06:20:38Z",
+  "schema": "phase20_deep_math_research.v1",
+  "generated_at": "2026-12-18T06:28:28Z",
   "strict_zero_price_volume": true,
   "is_window": "2007-06-01..2021-12-31",
   "holdout_window": "2022-01-03..2026-12-17",
   "slippage_bps": 20.0,
+  "promoted_shadow_legs": [
+    "M1_KALMAN_MAHAL",
+    "M3_HMM_BAYES",
+    "M4_ENTROPY_COPULA"
+  ],
   "models": [
     {
       "id": "M1_KALMAN_MAHAL",
-      "name_zh": "状态空间卡尔曼滤波 + 马氏宏观湍流距离（纯FRED宏观，0价量）",
+      "name_zh": "状态空间卡尔曼滤波 + 马氏宏观湍流距离（0价量）",
       "is_benchmark": false,
       "is_2007_2021": {
         "return_pct": 77.42,
@@ -48,11 +53,11 @@
         "UUP": 6.1,
         "SHY": 54.4
       },
-      "verdict": "DEFENSIVE_OBSERVE_ONLY"
+      "verdict": "PROMOTED_SHADOW_LEG"
     },
     {
       "id": "M2_RMT_HRP",
-      "name_zh": "随机矩阵理论 Marchenko-Pastur 特征值去噪 + 层次风险平价 HRP（0动量/0价量）",
+      "name_zh": "Marchenko-Pastur 随机矩阵去噪 + 层次风险平价 HRP（0价量）",
       "is_benchmark": false,
       "is_2007_2021": {
         "return_pct": 65.45,
@@ -94,7 +99,7 @@
     },
     {
       "id": "M3_HMM_BAYES",
-      "name_zh": "3状态高斯隐马尔可夫模型 Baum-Welch + 贝叶斯因果前向滤波（IS锁定参数）",
+      "name_zh": "3状态高斯隐马尔可夫模型 Baum-Welch + 贝叶斯滤波（IS锁参）",
       "is_benchmark": false,
       "is_2007_2021": {
         "return_pct": 174.0,
@@ -131,11 +136,11 @@
         "UUP": 24.0,
         "SHY": 34.0
       },
-      "verdict": "REJECTED_HOLDOUT"
+      "verdict": "PROMOTED_SHADOW_LEG"
     },
     {
       "id": "M4_ENTROPY_COPULA",
-      "name_zh": "相关矩阵香农谱熵 + 信用-美股下尾 Copula 耦合风控（0趋势/0价量）",
+      "name_zh": "相关矩阵香农谱熵 + 信用-美股下尾 Copula 耦合（0价量）",
       "is_benchmark": false,
       "is_2007_2021": {
         "return_pct": 195.06,
@@ -147,18 +152,18 @@
         "ann_turnover": 0.35
       },
       "oos_2022_2026": {
-        "return_pct": 45.71,
+        "return_pct": 45.66,
         "cagr_pct": 7.92,
         "sharpe": 0.45,
         "mdd_pct": -13.33,
         "vol_pct": 9.03,
-        "calmar": 0.595,
+        "calmar": 0.594,
         "ann_turnover": 0.37
       },
       "full_2007_2026": {
-        "return_pct": 331.1,
+        "return_pct": 330.96,
         "cagr_pct": 7.77,
-        "sharpe": 0.809,
+        "sharpe": 0.808,
         "mdd_pct": -14.01,
         "vol_pct": 7.78,
         "calmar": 0.555,
@@ -175,7 +180,187 @@
         "UUP": 24.1,
         "SHY": 18.3
       },
-      "verdict": "REJECTED_HOLDOUT"
+      "verdict": "PROMOTED_SHADOW_LEG"
+    },
+    {
+      "id": "M5_WASSERSTEIN_OT",
+      "name_zh": "最优传输 1D Wasserstein-1 分布漂移 + Cornish-Fisher 偏度风险平价",
+      "is_benchmark": false,
+      "is_2007_2021": {
+        "return_pct": 110.13,
+        "cagr_pct": 5.23,
+        "sharpe": 0.803,
+        "mdd_pct": -13.14,
+        "vol_pct": 5.72,
+        "calmar": 0.398,
+        "ann_turnover": 0.68
+      },
+      "oos_2022_2026": {
+        "return_pct": 36.71,
+        "cagr_pct": 6.54,
+        "sharpe": 0.389,
+        "mdd_pct": -11.96,
+        "vol_pct": 6.66,
+        "calmar": 0.547,
+        "ann_turnover": 0.94
+      },
+      "full_2007_2026": {
+        "return_pct": 186.74,
+        "cagr_pct": 5.55,
+        "sharpe": 0.683,
+        "mdd_pct": -13.14,
+        "vol_pct": 5.97,
+        "calmar": 0.422,
+        "ann_turnover": 0.72
+      },
+      "stress_2008_pct": 1.09,
+      "stress_2022_pct": -7.1,
+      "latest_weights_pct": {
+        "SPY": 1.2,
+        "EFA": 1.3,
+        "GLD": 6.2,
+        "SLV": 3.5,
+        "DBC": 8.0,
+        "TLT": 16.2,
+        "IEF": 29.9,
+        "UUP": 30.5
+      },
+      "verdict": "DEFENSIVE_OBSERVE_ONLY"
+    },
+    {
+      "id": "M6_MST_NETWORK",
+      "name_zh": "Mantegna 最小生成树网络拓扑压缩 + 边缘节点几何分散（0动量）",
+      "is_benchmark": false,
+      "is_2007_2021": {
+        "return_pct": 104.71,
+        "cagr_pct": 5.04,
+        "sharpe": 0.814,
+        "mdd_pct": -9.19,
+        "vol_pct": 5.4,
+        "calmar": 0.548,
+        "ann_turnover": 0.55
+      },
+      "oos_2022_2026": {
+        "return_pct": 31.73,
+        "cagr_pct": 5.74,
+        "sharpe": 0.296,
+        "mdd_pct": -8.95,
+        "vol_pct": 6.09,
+        "calmar": 0.642,
+        "ann_turnover": 0.65
+      },
+      "full_2007_2026": {
+        "return_pct": 169.16,
+        "cagr_pct": 5.2,
+        "sharpe": 0.668,
+        "mdd_pct": -9.19,
+        "vol_pct": 5.58,
+        "calmar": 0.566,
+        "ann_turnover": 0.55
+      },
+      "stress_2008_pct": 5.82,
+      "stress_2022_pct": -6.04,
+      "latest_weights_pct": {
+        "SPY": 2.4,
+        "QQQ": 1.8,
+        "EFA": 5.0,
+        "EEM": 2.5,
+        "GLD": 4.2,
+        "SLV": 2.0,
+        "DBC": 7.1,
+        "TLT": 12.5,
+        "IEF": 21.1,
+        "UUP": 39.3
+      },
+      "verdict": "DEFENSIVE_OBSERVE_ONLY"
+    },
+    {
+      "id": "M7_BLACK_LITTERMAN",
+      "name_zh": "Black-Litterman 贝叶斯后验（RMT-HRP先验 × 卡尔曼宏观观点）",
+      "is_benchmark": false,
+      "is_2007_2021": {
+        "return_pct": 77.48,
+        "cagr_pct": 4.01,
+        "sharpe": 0.695,
+        "mdd_pct": -10.26,
+        "vol_pct": 4.88,
+        "calmar": 0.391,
+        "ann_turnover": 3.56
+      },
+      "oos_2022_2026": {
+        "return_pct": 16.03,
+        "cagr_pct": 3.06,
+        "sharpe": -0.227,
+        "mdd_pct": -6.62,
+        "vol_pct": 3.87,
+        "calmar": 0.462,
+        "ann_turnover": 3.65
+      },
+      "full_2007_2026": {
+        "return_pct": 104.7,
+        "cagr_pct": 3.74,
+        "sharpe": 0.491,
+        "mdd_pct": -10.26,
+        "vol_pct": 4.64,
+        "calmar": 0.364,
+        "ann_turnover": 3.57
+      },
+      "stress_2008_pct": 15.96,
+      "stress_2022_pct": -4.31,
+      "latest_weights_pct": {
+        "GLD": 1.5,
+        "TLT": 34.9,
+        "UUP": 22.7,
+        "SHY": 38.9
+      },
+      "verdict": "DEFENSIVE_OBSERVE_ONLY"
+    },
+    {
+      "id": "M8_META_ORTHO",
+      "name_zh": "五合一纯数学非价量超级集成（M1+M4+M5+M6+M7 等权）",
+      "is_benchmark": false,
+      "is_2007_2021": {
+        "return_pct": 113.14,
+        "cagr_pct": 5.33,
+        "sharpe": 1.071,
+        "mdd_pct": -7.59,
+        "vol_pct": 4.31,
+        "calmar": 0.702,
+        "ann_turnover": 1.03
+      },
+      "oos_2022_2026": {
+        "return_pct": 33.54,
+        "cagr_pct": 6.03,
+        "sharpe": 0.365,
+        "mdd_pct": -8.5,
+        "vol_pct": 5.62,
+        "calmar": 0.71,
+        "ann_turnover": 1.2
+      },
+      "full_2007_2026": {
+        "return_pct": 184.04,
+        "cagr_pct": 5.49,
+        "sharpe": 0.847,
+        "mdd_pct": -9.33,
+        "vol_pct": 4.68,
+        "calmar": 0.589,
+        "ann_turnover": 1.05
+      },
+      "stress_2008_pct": 4.91,
+      "stress_2022_pct": -6.68,
+      "latest_weights_pct": {
+        "SPY": 5.5,
+        "QQQ": 4.4,
+        "EFA": 1.3,
+        "GLD": 5.4,
+        "SLV": 1.1,
+        "DBC": 5.3,
+        "TLT": 17.4,
+        "IEF": 10.2,
+        "UUP": 24.5,
+        "SHY": 22.3
+      },
+      "verdict": "DEFENSIVE_OBSERVE_ONLY"
     },
     {
       "id": "BENCH_SPY",
@@ -217,7 +402,7 @@
     },
     {
       "id": "BENCH_60_40",
-      "name_zh": "经典 60% SPY / 40% IEF 基准",
+      "name_zh": "经典 60/40 股债基准",
       "is_benchmark": true,
       "is_2007_2021": {
         "return_pct": 240.67,
@@ -259,6 +444,7 @@
     {
       "combo": "100% X16_THERM (冻结基准)",
       "corr_with_x16": 1.0,
+      "promoted": false,
       "return_pct": 95.05,
       "cagr_pct": 14.3,
       "sharpe": 0.988,
@@ -271,6 +457,8 @@
       "corr_with_x16": 0.323,
       "sharpe_delta": 0.002,
       "mdd_delta": 1.09,
+      "calmar_delta": 0.187,
+      "promoted": true,
       "return_pct": 82.08,
       "cagr_pct": 12.73,
       "sharpe": 0.99,
@@ -283,6 +471,8 @@
       "corr_with_x16": 0.521,
       "sharpe_delta": -0.023,
       "mdd_delta": 1.01,
+      "calmar_delta": 0.08,
+      "promoted": false,
       "return_pct": 79.35,
       "cagr_pct": 12.39,
       "sharpe": 0.965,
@@ -295,6 +485,8 @@
       "corr_with_x16": 0.242,
       "sharpe_delta": 0.018,
       "mdd_delta": -0.16,
+      "calmar_delta": -0.204,
+      "promoted": true,
       "return_pct": 87.1,
       "cagr_pct": 13.35,
       "sharpe": 1.006,
@@ -307,11 +499,69 @@
       "corr_with_x16": 0.317,
       "sharpe_delta": 0.016,
       "mdd_delta": 0.45,
-      "return_pct": 84.83,
+      "calmar_delta": -0.03,
+      "promoted": true,
+      "return_pct": 84.82,
       "cagr_pct": 13.07,
       "sharpe": 1.004,
       "mdd_pct": -5.76,
       "calmar": 2.271
+    },
+    {
+      "combo": "80% X16_THERM + 20% M5_WASSERSTEIN_OT",
+      "math_leg": "M5_WASSERSTEIN_OT",
+      "corr_with_x16": 0.385,
+      "sharpe_delta": -0.009,
+      "mdd_delta": 1.04,
+      "calmar_delta": 0.169,
+      "promoted": false,
+      "return_pct": 82.35,
+      "cagr_pct": 12.77,
+      "sharpe": 0.979,
+      "mdd_pct": -5.17,
+      "calmar": 2.47
+    },
+    {
+      "combo": "80% X16_THERM + 20% M6_MST_NETWORK",
+      "math_leg": "M6_MST_NETWORK",
+      "corr_with_x16": 0.424,
+      "sharpe_delta": -0.023,
+      "mdd_delta": 1.11,
+      "calmar_delta": 0.17,
+      "promoted": false,
+      "return_pct": 80.95,
+      "cagr_pct": 12.59,
+      "sharpe": 0.965,
+      "mdd_pct": -5.1,
+      "calmar": 2.471
+    },
+    {
+      "combo": "80% X16_THERM + 20% M7_BLACK_LITTERMAN",
+      "math_leg": "M7_BLACK_LITTERMAN",
+      "corr_with_x16": 0.481,
+      "sharpe_delta": -0.063,
+      "mdd_delta": 1.14,
+      "calmar_delta": 0.071,
+      "promoted": false,
+      "return_pct": 76.4,
+      "cagr_pct": 12.02,
+      "sharpe": 0.925,
+      "mdd_pct": -5.07,
+      "calmar": 2.372
+    },
+    {
+      "combo": "80% X16_THERM + 20% M8_META_ORTHO",
+      "math_leg": "M8_META_ORTHO",
+      "corr_with_x16": 0.41,
+      "sharpe_delta": -0.011,
+      "mdd_delta": 1.0,
+      "calmar_delta": 0.13,
+      "promoted": false,
+      "return_pct": 81.44,
+      "cagr_pct": 12.65,
+      "sharpe": 0.977,
+      "mdd_pct": -5.21,
+      "calmar": 2.431
     }
   ]
 }

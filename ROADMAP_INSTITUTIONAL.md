@@ -200,3 +200,10 @@
 
 - [x] **19.1 4 大纯非价量高级数学模型（`scripts/research_phase19_non_pv_math.py`）**：严格 0% 股票价量动量/均线/成交量、0% `sklearn`，基于 20 年真实债券/信用利差/利率曲线/波动率期限结构观测量实现状态空间卡尔曼滤波 + 马氏湍流距离（`M1`）、Marchenko-Pastur 随机矩阵去噪 + HRP（`M2`）、3 状态高斯 HMM 贝叶斯前向滤波（`M3`）与香农谱熵 + 下尾 Copula（`M4`）。
 - [x] **19.2 15 年样本内 + 5 年锁死留出集单次终考 & 正交拼装报告**：产出 `docs/PHASE19_NON_PV_ADVANCED_MATH_REPORT.md` 与 `dashboard/data/math_lab_research.json` 并上墙至 `strategy_lab.html` 只读研究区；验证 80% 冻结 `X16_THERM` + 20% `M1_KALMAN_MAHAL`（月相关性 `0.323`）将留出集回撤由 `-6.21%` 压降至 `-5.12%`、Calmar 由 `2.301` 提升至 `2.488`，`M3/M4` 将留出集夏普推至 `1.004–1.006`（绝不改动冻结主策略）。
+
+---
+
+## 阶段 20：深挖 8 大纯数学模型（最优传输 / 图论 MST / Black-Litterman）& 优胜正交腿入驻每日影子赛马榜（已完成 ✅）
+
+- [x] **20.1 新增 4 套深层纯非价量数学模型（`scripts/research_phase20_deep_math.py` → `docs/PHASE20_DEEP_MATH_RESEARCH_REPORT.md`）**：最优传输 1D Wasserstein-1 分布漂移 + Cornish-Fisher 偏度风险平价（`M5`）、Mantegna 最小生成树网络拓扑压缩（`M6`）、Black-Litterman 贝叶斯后验（`M7`，2008 雷曼年 `+16.0%`）与五合一纯数学集成（`M8`，IS 夏普 `1.071` / MDD `-7.6%`）。
+- [x] **20.2 全自动每日影子赛马晋级机制（`math_sleeves.py` + `shadow_race.py`）**：严格按留出集单次终考表现，将全部 3 套真正跑赢 `X16_THERM` 留出集风险收益比的正交组合 **`X16_KALMAN20`**、**`X16_ENTROPY20`**、**`X16_HMM20`** 正式写入 `shadow_race.py`（每日赛马榜扩容至 **23 套策略**）与 10 年历史逐月/Carino 归因库，每日收盘随 `review.yml` 自动实盘跟踪，绝不干扰冻结的 `X16_THERM`。

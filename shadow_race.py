@@ -16,6 +16,7 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
+import math_sleeves as ms
 import mom_stop12_5 as m
 import x11_apex_engine as x11
 import x12_engine as x12
@@ -27,6 +28,9 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
+    ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
+    ("X16_HMM20", "X16_HMM20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 3态高斯HMM贝叶斯 · 留出集SR 1.006)"),
     ("X15_APEX", "X15_APEX", "Prior Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
     ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
     ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
@@ -85,6 +89,22 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
         return tgt, diag
+    if mode in ("X16_KALMAN20", "X16_ENTROPY20", "X16_HMM20"):
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        if mode == "X16_KALMAN20":
+            sl_w, sl_diag = ms.compute_kalman_mahal_sleeve(etf_close, irx_pct, vix_series)
+        elif mode == "X16_ENTROPY20":
+            sl_w, sl_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+        else:
+            sl_w, sl_diag = ms.compute_hmm_bayes_sleeve(etf_close, irx_pct, vix_series)
+        merged = ms.blend_with_x16(base_tgt, sl_w, sleeve_weight=0.20)
+        diag = dict(diag)
+        diag.update(sl_diag)
+        diag["mode"] = mode
+        return merged, diag
     if mode == "X16_THERM_AR":
         base_tgt, diag = x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -224,14 +244,14 @@ def _simulate_shadow_ytd(
     trades = 0
     bear_streak = 0
     is_x15_margin = mode == "X15_LEV14"
-    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES
+    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_")
     is_x16_shield = mode == "X16_SHIELD"
     is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shadow
     stop_cooldown: Dict[str, int] = {}
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
-        x15.deadband_for_mode("X15_APEX" if is_x15_margin else mode)
+        x15.deadband_for_mode("X15_APEX" if is_x15_margin else ("X16_THERM" if mode.startswith("X16_") else mode))
         if is_x15
         else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
     )

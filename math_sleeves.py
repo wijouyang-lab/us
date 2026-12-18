@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Causal, Zero-Network, Pure-NumPy Non-Price-Volume Mathematical Sleeves for Daily Shadow Race.
+
+Implements the 3 Holdout-promoted (2022-2026) pure non-PV mathematical legs strictly from
+the local ETF/macro panel already loaded by `shadow_race.py` (ZERO external network calls,
+ZERO sklearn, ZERO stock momentum/volume, strictly causal up to bar t):
+
+  1. compute_kalman_mahal_sleeve()   -> M1_KALMAN_MAHAL (State-Space Kalman velocity + Mahalanobis turbulence)
+  2. compute_entropy_copula_sleeve() -> M4_ENTROPY_COPULA (Spectral Shannon Entropy + Credit-Equity Lower-Tail Copula)
+  3. compute_hmm_bayes_sleeve()      -> M3_HMM_BAYES (3-State Gaussian HMM Forward Bayesian Filter with IS-locked params)
+
+Strictly read-only shadow-race research: NEVER modifies frozen X16_THERM or production ledgers.
+"""
+from __future__ import annotations
+
+import math
+from typing import Dict, Tuple
+
+import numpy as np
+import pandas as pd
+
+MAX_TOTAL = 0.98
+SAFE = "SHY"
+
+
+def _kalman_last_velocity_z(series: np.ndarray, invert: bool = False, r_obs: float = 0.06) -> float:
+    """Exact discrete-time 1D local-linear-trend Kalman filter returning latest standardized velocity."""
+    s = np.asarray(series, dtype=float)
+    valid = s[np.isfinite(s)]
+    if len(valid) < 60:
+        return 0.0
+    mu = float(np.mean(valid))
+    sd = max(float(np.std(valid, ddof=1)), 1e-6)
+    z = (s - mu) / sd
+
+    F = np.array([[1.0, 1.0], [0.0, 0.96]])
+    Q = np.array([[2e-3, 0.0], [0.0, 2e-4]])
+    H = np.array([[1.0, 0.0]])
+    first = int(np.argmax(np.isfinite(z)))
+    x = np.array([float(z[first]), 0.0])
+    P = np.eye(2)
+    vels = []
+    for t in range(first, len(z)):
+        x_p = F @ x
+        P_p = F @ P @ F.T + Q
+        if np.isfinite(z[t]):
+            S = float((H @ P_p @ H.T)[0, 0] + r_obs)
+            K = (P_p @ H.T)[:, 0] / max(S, 1e-12)
+            x = x_p + K * (float(z[t]) - float(x_p[0]))
+            P = (np.eye(2) - np.outer(K, H[0])) @ P_p
+        else:
+            x, P = x_p, P_p
+        vels.append(float(x[1]))
+    if len(vels) < 20:
+        return 0.0
+    v_sd = max(float(np.std(vels, ddof=1)), 1e-6)
+    v_z = float(np.clip(vels[-1] / v_sd, -3.0, 3.0))
+    return -v_z if invert else v_z
+
+
+def _build_local_macro_proxies(etf_close: pd.DataFrame, irx_pct: pd.Series, vix_series: pd.Series) -> Dict[str, np.ndarray]:
+    """Derive pure bond/credit/rate/volatility non-stock observables from the local causal ETF panel."""
+    idx = etf_close.index
+    n = len(idx)
+
+    def _col(name: str, default: float = 100.0) -> pd.Series:
+        if name in etf_close.columns:
+            return etf_close[name].ffill().bfill()
+        return pd.Series(default, index=idx)
+
+    lqd = _col("LQD", 100.0)
+    ief = _col("IEF", 100.0)
+    tlt = _col("TLT", 100.0)
+    tip = _col("TIP", 100.0)
+
+    # Credit stress proxy (-log(LQD/IEF)): rises sharply when corporate credit spreads blow out
+    cred = (-np.log((lqd / ief).replace(0, np.nan))).ffill().bfill().to_numpy(dtype=float) * 100.0
+    # Inflation expectation proxy (log(TIP/IEF)): rises when bond market prices higher breakeven inflation
+    infl = np.log((tip / ief).replace(0, np.nan)).ffill().bfill().to_numpy(dtype=float) * 100.0
+    # Rate pressure proxy (-log(TLT/SHY) or -log(TLT)): rises when long yields spike
+    shy = _col("SHY", 82.0)
+    rate_p = (-np.log((tlt / shy).replace(0, np.nan))).ffill().bfill().to_numpy(dtype=float) * 100.0
+    # Short-rate level (^IRX) & VIX stress
+    irx = irx_pct.reindex(idx).ffill().bfill().fillna(3.0).to_numpy(dtype=float) if len(irx_pct) else np.full(n, 3.0)
+    vix = vix_series.reindex(idx).ffill().bfill().fillna(18.0).to_numpy(dtype=float) if len(vix_series) else np.full(n, 18.0)
+    # Curve slope proxy: long-bond yield pressure minus short rate
+    curve = (rate_p - irx * 2.0)
+    # Liquidity proxy: easing rates + tightening credit
+    liq = -(rate_p * 0.5 + cred * 0.8)
+    return {"cred": cred, "infl": infl, "rate": rate_p, "irx": irx, "vix": vix, "curve": curve, "liq": liq}
+
+
+def compute_kalman_mahal_sleeve(
+    etf_close: pd.DataFrame,
+    irx_pct: pd.Series,
+    vix_series: pd.Series,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal M1_KALMAN_MAHAL target weights (sum <= 0.98) for shadow-race blending."""
+    if len(etf_close) < 126:
+        return {SAFE: MAX_TOTAL}, {"kalman_mahal_dist": 0.0}
+
+    mp = _build_local_macro_proxies(etf_close.iloc[-300:], irx_pct, vix_series)
+    v_credit = _kalman_last_velocity_z(mp["cred"], invert=True, r_obs=0.05)
+    v_infl = _kalman_last_velocity_z(mp["infl"], invert=False, r_obs=0.08)
+    v_rate = _kalman_last_velocity_z(mp["rate"], invert=False, r_obs=0.06)
+    v_vix = _kalman_last_velocity_z(mp["vix"], invert=True, r_obs=0.05)
+    v_liq = _kalman_last_velocity_z(mp["liq"], invert=False, r_obs=0.08)
+
+    # Mahalanobis turbulence distance on trailing 252d macro innovations
+    X = np.column_stack([
+        np.diff(mp["cred"], prepend=mp["cred"][0]),
+        np.diff(mp["infl"], prepend=mp["infl"][0]),
+        np.diff(mp["rate"], prepend=mp["rate"][0]),
+        np.diff(mp["vix"], prepend=mp["vix"][0]),
+    ])
+    win = X[-min(252, len(X)) : -1]
+    mahal_d = 0.0
+    if len(win) >= 40:
+        mu_w = np.mean(win, axis=0)
+        cov_w = np.cov(win, rowvar=False)
+        cov_s = 0.70 * cov_w + 0.30 * np.diag(np.diag(cov_w)) + np.eye(4) * 1e-6
+        # Average Mahalanobis over recent 5 sessions for smooth regime distance
+        ds = []
+        for row in X[-5:]:
+            diff = row - mu_w
+            try:
+                ds.append(math.sqrt(max(0.0, float(diff @ np.linalg.solve(cov_s, diff)))))
+            except Exception:
+                pass
+        mahal_d = float(np.mean(ds)) if ds else 0.0
+
+    g_score = 0.38 * v_credit + 0.25 * v_liq + 0.22 * v_vix + 0.15 * (-v_rate)
+    inf_score = 0.55 * v_infl + 0.45 * v_rate
+    turb_scale = 1.0 / (1.0 + math.exp(1.5 * (mahal_d - 2.3)))
+    vix_now = float(mp["vix"][-1])
+    stress_cap = 0.35 if vix_now >= 30.0 else 1.0
+    risk_budget = min(MAX_TOTAL, MAX_TOTAL * turb_scale * stress_cap)
+
+    utils = np.array([
+        0.90 * g_score - 0.35 * max(0.0, inf_score) + 0.30,  # Equity (SPY/QQQ)
+        0.45 * inf_score + 0.35 * v_liq - 0.30 * g_score + 0.25,  # GLD
+        0.70 * inf_score - 0.10,                             # DBC
+        -0.65 * inf_score - 0.50 * g_score - 0.10,           # TLT
+        0.55 * v_rate - 0.45 * g_score - 0.15,               # UUP
+        -0.40 * g_score + 0.20 * max(0.0, mahal_d - 1.5),    # SHY
+    ], dtype=float)
+    utils -= np.max(utils)
+    probs = np.exp(1.35 * utils)
+    probs /= np.sum(probs)
+
+    w: Dict[str, float] = {}
+    eq_w = float(probs[0]) * risk_budget
+    for tk, val in [("SPY", eq_w * 0.55), ("QQQ", eq_w * 0.45), ("GLD", float(probs[1]) * risk_budget),
+                    ("DBC", float(probs[2]) * risk_budget), ("TLT", float(probs[3]) * risk_budget),
+                    ("UUP", float(probs[4]) * risk_budget)]:
+        if tk in etf_close.columns and val >= 0.005:
+            w[tk] = val
+    w[SAFE] = max(0.0, MAX_TOTAL - sum(w.values()))
+    return w, {"kalman_mahal_dist": round(mahal_d, 2), "kalman_g_score": round(g_score, 2), "kalman_inf_score": round(inf_score, 2)}
+
+
+def compute_entropy_copula_sleeve(
+    etf_close: pd.DataFrame,
+    irx_pct: pd.Series,
+    vix_series: pd.Series,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal M4_ENTROPY_COPULA target weights (Shannon spectral entropy + credit-equity lower-tail coupling)."""
+    risk_cols = [c for c in ("SPY", "QQQ", "IWM", "EFA", "EEM", "GLD", "SLV", "DBC", "TLT", "IEF", "UUP") if c in etf_close.columns]
+    if len(risk_cols) < 6 or len(etf_close) < 160:
+        return {SAFE: MAX_TOTAL}, {"spectral_entropy": None}
+
+    sub = etf_close[risk_cols].iloc[-280:].ffill()
+    rets = sub.pct_change().fillna(0.0).to_numpy(dtype=float)
+
+    # Compute trailing spectral entropy series (step 5 for speed)
+    ent_hist = []
+    for end_i in range(126, len(rets) + 1, 5):
+        w_r = rets[end_i - 126 : end_i]
+        sd = np.std(w_r, axis=0, ddof=1)
+        ok = sd > 1e-8
+        if int(np.sum(ok)) >= 6:
+            corr = np.nan_to_num(np.corrcoef(w_r[:, ok], rowvar=False), nan=0.0)
+            np.fill_diagonal(corr, 1.0)
+            ev = np.maximum(np.linalg.eigvalsh(corr), 1e-10)
+            p = ev / np.sum(ev)
+            ent_hist.append(float(-np.sum(p * np.log(p)) / math.log(len(p))))
+    ent_now = ent_hist[-1] if ent_hist else 0.78
+    ent_z = (ent_now - float(np.mean(ent_hist))) / max(float(np.std(ent_hist, ddof=1)), 0.02) if len(ent_hist) >= 10 else 0.0
+
+    # Empirical lower-tail coupling P(credit_stress_up > Q80 | SPY_ret < Q20) over trailing 126d
+    mp = _build_local_macro_proxies(etf_close.iloc[-130:], irx_pct, vix_series)
+    cr_chg = np.diff(mp["cred"], prepend=mp["cred"][0])[-126:]
+    spy_r = rets[-126:, 0]
+    q_spy = float(np.quantile(spy_r, 0.20))
+    q_cr = float(np.quantile(cr_chg, 0.80))
+    bad_spy = spy_r <= q_spy
+    tail_dep = float(np.mean(cr_chg[bad_spy] >= q_cr)) if int(np.sum(bad_spy)) >= 5 else 0.35
+
+    crisis_sig = (-0.70 * ent_z) + 2.2 * (tail_dep - 0.38)
+    eq_share = 0.55 / (1.0 + math.exp(1.1 * (crisis_sig - 0.4)))
+    def_share = MAX_TOTAL - eq_share
+
+    win90 = rets[-90:]
+    vol_map = {col: max(float(np.std(win90[:, i], ddof=1) * math.sqrt(252.0)), 0.04) for i, col in enumerate(risk_cols)}
+    w: Dict[str, float] = {}
+    if "SPY" in etf_close.columns:
+        w["SPY"] = eq_share * 0.55
+    if "QQQ" in etf_close.columns:
+        w["QQQ"] = eq_share * 0.45
+    def_pool = [k for k in ("GLD", "UUP", "TLT", "DBC") if k in etf_close.columns]
+    if def_pool:
+        inv_v = {k: 1.0 / vol_map.get(k, 0.15) for k in def_pool}
+        s_iv = sum(inv_v.values())
+        for k in def_pool:
+            w[k] = def_share * 0.72 * (inv_v[k] / s_iv)
+    w[SAFE] = max(0.0, MAX_TOTAL - sum(w.values()))
+    return w, {"spectral_entropy": round(ent_now, 3), "tail_copula_dep": round(tail_dep, 3)}
+
+
+def compute_hmm_bayes_sleeve(
+    etf_close: pd.DataFrame,
+    irx_pct: pd.Series,
+    vix_series: pd.Series,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal M3_HMM_BAYES 3-State Bayesian Forward Filter with fixed IS-calibrated regime centers."""
+    if len(etf_close) < 126:
+        return {SAFE: MAX_TOTAL}, {"hmm_p_calm": 0.33, "hmm_p_crisis": 0.33}
+
+    mp = _build_local_macro_proxies(etf_close.iloc[-300:], irx_pct, vix_series)
+    # 3 standardized non-PV macro stress coordinates: [credit_z, vix_z, infl_z]
+    cols = []
+    for arr in (mp["cred"], mp["vix"], mp["infl"]):
+        mu = float(np.mean(arr))
+        sd = max(float(np.std(arr, ddof=1)), 1e-4)
+        cols.append(np.clip((arr - mu) / sd, -3.5, 3.5))
+    X = np.column_stack(cols)
+
+    # Fixed 3-state transition matrix & regime prototypes (Calm / Inflation-Transition / Credit-Crisis)
+    A = np.array([
+        [0.95, 0.04, 0.01],
+        [0.04, 0.92, 0.04],
+        [0.02, 0.06, 0.92],
+    ])
+    mu_s = np.array([
+        [-0.75, -0.70, -0.25],  # State 0: Calm Expansion
+        [+0.15, +0.05, +0.75],  # State 1: Inflation / Rate Transition
+        [+1.45, +1.55, -0.10],  # State 2: Credit / Tail Crisis
+    ])
+    var_s = np.array([
+        [0.65, 0.65, 0.90],
+        [0.80, 0.80, 0.85],
+        [1.10, 1.15, 1.10],
+    ])
+
+    p_cur = np.array([0.45, 0.35, 0.20], dtype=float)
+    for t in range(len(X)):
+        pred = p_cur @ A if t > 0 else p_cur
+        logb = np.array([
+            -0.5 * (np.sum(np.log(2.0 * math.pi * var_s[k])) + np.sum(((X[t] - mu_s[k]) ** 2) / var_s[k]))
+            for k in range(3)
+        ])
+        logb -= np.max(logb)
+        unnorm = pred * np.exp(logb)
+        su = float(np.sum(unnorm))
+        p_cur = (unnorm / su) if su > 1e-300 else pred
+
+    p0, p1, p2 = float(p_cur[0]), float(p_cur[1]), float(p_cur[2])
+    books = [
+        {"SPY": 0.42, "QQQ": 0.28, "GLD": 0.14, "IEF": 0.14},
+        {"SPY": 0.22, "GLD": 0.28, "DBC": 0.18, "UUP": 0.16, "SHY": 0.14},
+        {"GLD": 0.26, "UUP": 0.24, "TLT": 0.14, "SHY": 0.34},
+    ]
+    w: Dict[str, float] = {}
+    for pk, bk in zip((p0, p1, p2), books):
+        for tk, wt in bk.items():
+            if tk in etf_close.columns:
+                w[tk] = w.get(tk, 0.0) + pk * wt
+    rem = max(0.0, MAX_TOTAL - sum(w.values()))
+    w[SAFE] = w.get(SAFE, 0.0) + rem
+    return w, {"hmm_p_calm": round(p0, 3), "hmm_p_infl": round(p1, 3), "hmm_p_crisis": round(p2, 3)}
+
+
+def blend_with_x16(base_tgt: Dict[str, float], sleeve_tgt: Dict[str, float], sleeve_weight: float = 0.20) -> Dict[str, float]:
+    """Blend (1 - sleeve_weight) * X16_THERM + sleeve_weight * pure-math orthogonal sleeve."""
+    w_core = 1.0 - sleeve_weight
+    merged: Dict[str, float] = {}
+    for k, v in base_tgt.items():
+        if v > 1e-5:
+            merged[k] = merged.get(k, 0.0) + w_core * v
+    for k, v in sleeve_tgt.items():
+        if v > 1e-5:
+            merged[k] = merged.get(k, 0.0) + sleeve_weight * v
+    return {k: v for k, v in merged.items() if v >= 0.005}

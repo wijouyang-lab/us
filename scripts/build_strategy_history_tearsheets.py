@@ -256,13 +256,13 @@ def simulate_strategy_full_tearsheet(
     irx_arr = irx_pct.reindex(dates).ffill().fillna(3.0).to_numpy(dtype=float)
 
     is_x15_margin = mode == "X15_LEV14"
-    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES
+    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_")
     is_x16_shield = mode == "X16_SHIELD"
     is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shadow
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
-        x15.deadband_for_mode("X15_APEX" if is_x15_margin else mode)
+        x15.deadband_for_mode("X15_APEX" if is_x15_margin else ("X16_THERM" if mode.startswith("X16_") else mode))
         if is_x15
         else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
     )
