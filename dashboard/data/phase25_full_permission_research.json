@@ -1,0 +1,624 @@
+{
+  "schema": "phase25_full_permission_150.v1",
+  "generated_at": "2026-12-18T07:18:27Z",
+  "strictly_offline_research": true,
+  "zero_leverage_enforced": true,
+  "oos_engine_correlation_matrix": {
+    "X16_ENT20": {
+      "X16_ENT20": 1.0,
+      "E1A_VRP_BS": 0.218,
+      "E1B_VRP_ETF": 0.235,
+      "E2_CRYPTO": 0.11,
+      "E3_PEAD": 0.339,
+      "E4_OVN": 0.286
+    },
+    "E1A_VRP_BS": {
+      "X16_ENT20": 0.218,
+      "E1A_VRP_BS": 1.0,
+      "E1B_VRP_ETF": 0.224,
+      "E2_CRYPTO": 0.109,
+      "E3_PEAD": 0.453,
+      "E4_OVN": 0.28
+    },
+    "E1B_VRP_ETF": {
+      "X16_ENT20": 0.235,
+      "E1A_VRP_BS": 0.224,
+      "E1B_VRP_ETF": 1.0,
+      "E2_CRYPTO": 0.142,
+      "E3_PEAD": 0.223,
+      "E4_OVN": 0.301
+    },
+    "E2_CRYPTO": {
+      "X16_ENT20": 0.11,
+      "E1A_VRP_BS": 0.109,
+      "E1B_VRP_ETF": 0.142,
+      "E2_CRYPTO": 1.0,
+      "E3_PEAD": 0.156,
+      "E4_OVN": 0.108
+    },
+    "E3_PEAD": {
+      "X16_ENT20": 0.339,
+      "E1A_VRP_BS": 0.453,
+      "E1B_VRP_ETF": 0.223,
+      "E2_CRYPTO": 0.156,
+      "E3_PEAD": 1.0,
+      "E4_OVN": 0.278
+    },
+    "E4_OVN": {
+      "X16_ENT20": 0.286,
+      "E1A_VRP_BS": 0.28,
+      "E1B_VRP_ETF": 0.301,
+      "E2_CRYPTO": 0.108,
+      "E3_PEAD": 0.278,
+      "E4_OVN": 1.0
+    }
+  },
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.148,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 95.39,
+        "cagr_pct": 14.52,
+        "sharpe": 1.051,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.57,
+        "calmar": 1.78
+      },
+      "full_2017_2026": {
+        "return_pct": 261.55,
+        "cagr_pct": 13.81,
+        "sharpe": 1.178,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.566
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "【现役赛马冠军】1.0x 纯多头 + 20% 谱熵腿",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.185,
+      "corr_x16_oos": 0.985,
+      "stress_2022_pct": -1.39,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.569
+      },
+      "oos_2022_2026": {
+        "return_pct": 83.78,
+        "cagr_pct": 13.11,
+        "sharpe": 1.023,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.52,
+        "calmar": 1.574
+      },
+      "full_2017_2026": {
+        "return_pct": 241.46,
+        "cagr_pct": 13.16,
+        "sharpe": 1.237,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.25,
+        "calmar": 1.564
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "E1A_VRP_BS_PUTWRITE",
+      "name_zh": "【单引擎·期权模型】现金担保 5% OTM SPY 卖Put (VIX正基差)",
+      "is_benchmark": false,
+      "all_real_market_prices": false,
+      "beta_vs_spy_oos": 0.112,
+      "corr_x16_oos": 0.16,
+      "stress_2022_pct": -6.21,
+      "is_2017_2021": {
+        "return_pct": 15.33,
+        "cagr_pct": 2.9,
+        "sharpe": 0.477,
+        "mdd_pct": -4.3,
+        "vol_pct": 3.95,
+        "calmar": 0.674
+      },
+      "oos_2022_2026": {
+        "return_pct": 25.02,
+        "cagr_pct": 4.62,
+        "sharpe": 0.166,
+        "mdd_pct": -11.02,
+        "vol_pct": 3.79,
+        "calmar": 0.419
+      },
+      "full_2017_2026": {
+        "return_pct": 44.18,
+        "cagr_pct": 3.75,
+        "sharpe": 0.326,
+        "mdd_pct": -11.02,
+        "vol_pct": 3.87,
+        "calmar": 0.34
+      },
+      "diagnostics": {
+        "pricing_mode": "Black-Scholes VIX-calibrated 5% OTM Put-Write (150bps opt spread, 1.08x skew)",
+        "total_cycles": 102,
+        "tail_stops_fired": 12,
+        "pct_days_invested": 81.3
+      }
+    },
+    {
+      "id": "E1B_VRP_REAL_ETF",
+      "name_zh": "【单引擎·100%真实ETF】SVXY/VIXM/SHY 波动率期限结构",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.064,
+      "corr_x16_oos": 0.221,
+      "stress_2022_pct": -9.8,
+      "is_2017_2021": {
+        "return_pct": 38.1,
+        "cagr_pct": 6.67,
+        "sharpe": 0.67,
+        "mdd_pct": -10.66,
+        "vol_pct": 8.63,
+        "calmar": 0.626
+      },
+      "oos_2022_2026": {
+        "return_pct": -21.51,
+        "cagr_pct": -4.78,
+        "sharpe": -1.527,
+        "mdd_pct": -22.28,
+        "vol_pct": 5.7,
+        "calmar": -0.215
+      },
+      "full_2017_2026": {
+        "return_pct": 8.4,
+        "cagr_pct": 0.81,
+        "sharpe": -0.193,
+        "mdd_pct": -28.76,
+        "vol_pct": 7.33,
+        "calmar": 0.028
+      },
+      "diagnostics": {
+        "pricing_mode": "100% Real ETF Closes (SVXY / VIXM / SHY, 20bps slip)",
+        "svxy_days_pct": 56.8,
+        "vixm_days_pct": 3.2
+      }
+    },
+    {
+      "id": "E2_CRYPTO_TREND",
+      "name_zh": "【单引擎·100%真实加密】BTC+ETH 趋势轻仓 (35bps滑点)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.206,
+      "corr_x16_oos": 0.107,
+      "stress_2022_pct": -20.52,
+      "is_2017_2021": {
+        "return_pct": 962.5,
+        "cagr_pct": 60.48,
+        "sharpe": 1.844,
+        "mdd_pct": -22.84,
+        "vol_pct": 27.07,
+        "calmar": 2.648
+      },
+      "oos_2022_2026": {
+        "return_pct": 148.73,
+        "cagr_pct": 20.25,
+        "sharpe": 0.727,
+        "mdd_pct": -23.72,
+        "vol_pct": 23.78,
+        "calmar": 0.854
+      },
+      "full_2017_2026": {
+        "return_pct": 2542.73,
+        "cagr_pct": 39.03,
+        "sharpe": 1.321,
+        "mdd_pct": -27.1,
+        "vol_pct": 25.5,
+        "calmar": 1.44
+      },
+      "diagnostics": {
+        "pricing_mode": "100% Real BTC-USD + ETH-USD daily closes (35bps slip)",
+        "avg_crypto_weight_pct": 28.3
+      }
+    },
+    {
+      "id": "E3_SEC_PEAD_EVENT",
+      "name_zh": "【单引擎·100%真实财报】官方 SEC PIT 财报跳空 15日漂移",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.457,
+      "corr_x16_oos": 0.28,
+      "stress_2022_pct": -0.26,
+      "is_2017_2021": {
+        "return_pct": 24.05,
+        "cagr_pct": 4.41,
+        "sharpe": 0.342,
+        "mdd_pct": -15.79,
+        "vol_pct": 11.48,
+        "calmar": 0.279
+      },
+      "oos_2022_2026": {
+        "return_pct": 53.61,
+        "cagr_pct": 9.08,
+        "sharpe": 0.423,
+        "mdd_pct": -13.84,
+        "vol_pct": 13.25,
+        "calmar": 0.656
+      },
+      "full_2017_2026": {
+        "return_pct": 90.55,
+        "cagr_pct": 6.7,
+        "sharpe": 0.384,
+        "mdd_pct": -15.79,
+        "vol_pct": 12.39,
+        "calmar": 0.425
+      },
+      "diagnostics": {
+        "pricing_mode": "100% Official SEC EDGAR PIT FiledDate SUE >= +10% + 5d Breakout (15d hold, 20bps slip)",
+        "total_pead_entries": 2919,
+        "avg_equity_invested_pct": 62.9
+      }
+    },
+    {
+      "id": "E4_OVERNIGHT_4BPS",
+      "name_zh": "【单引擎·100%真实隔夜】SPY+QQQ 盘后隔夜漂移 (4bps集合竞价)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.178,
+      "corr_x16_oos": 0.251,
+      "stress_2022_pct": -12.57,
+      "is_2017_2021": {
+        "return_pct": -6.52,
+        "cagr_pct": -1.34,
+        "sharpe": -0.355,
+        "mdd_pct": -15.71,
+        "vol_pct": 6.21,
+        "calmar": -0.085
+      },
+      "oos_2022_2026": {
+        "return_pct": 3.13,
+        "cagr_pct": 0.63,
+        "sharpe": -0.357,
+        "mdd_pct": -19.96,
+        "vol_pct": 8.37,
+        "calmar": 0.031
+      },
+      "full_2017_2026": {
+        "return_pct": -3.59,
+        "cagr_pct": -0.37,
+        "sharpe": -0.352,
+        "mdd_pct": -31.55,
+        "vol_pct": 7.36,
+        "calmar": -0.012
+      },
+      "diagnostics": {
+        "pricing_mode": "100% Real SPY+QQQ Close->Next Open (4bps MOC/MOO round-trip)",
+        "active_nights_pct": 72.8
+      }
+    },
+    {
+      "id": "E4_OVERNIGHT_10BPS",
+      "name_zh": "【敏感性压测】SPY+QQQ 隔夜漂移 (10bps高滑点压测)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.178,
+      "corr_x16_oos": 0.249,
+      "stress_2022_pct": -15.77,
+      "is_2017_2021": {
+        "return_pct": -46.47,
+        "cagr_pct": -11.76,
+        "sharpe": -2.146,
+        "mdd_pct": -47.08,
+        "vol_pct": 6.23,
+        "calmar": -0.25
+      },
+      "oos_2022_2026": {
+        "return_pct": -39.69,
+        "cagr_pct": -9.73,
+        "sharpe": -1.651,
+        "mdd_pct": -40.13,
+        "vol_pct": 8.39,
+        "calmar": -0.242
+      },
+      "full_2017_2026": {
+        "return_pct": -67.72,
+        "cagr_pct": -10.76,
+        "sharpe": -1.844,
+        "mdd_pct": -68.04,
+        "vol_pct": 7.38,
+        "calmar": -0.158
+      },
+      "diagnostics": {
+        "rt_cost_bps": 10.0
+      }
+    },
+    {
+      "id": "P25_REAL_3E_FIXED",
+      "name_zh": "【1.0x真实资产合体A】55% ENT20 + 18% 真实VRP + 12% BTC + 15% PEAD",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.206,
+      "corr_x16_oos": 0.806,
+      "stress_2022_pct": -4.92,
+      "is_2017_2021": {
+        "return_pct": 109.72,
+        "cagr_pct": 15.98,
+        "sharpe": 1.948,
+        "mdd_pct": -6.06,
+        "vol_pct": 7.21,
+        "calmar": 2.637
+      },
+      "oos_2022_2026": {
+        "return_pct": 62.74,
+        "cagr_pct": 10.36,
+        "sharpe": 0.868,
+        "mdd_pct": -5.65,
+        "vol_pct": 7.08,
+        "calmar": 1.832
+      },
+      "full_2017_2026": {
+        "return_pct": 241.29,
+        "cagr_pct": 13.15,
+        "sharpe": 1.415,
+        "mdd_pct": -7.02,
+        "vol_pct": 7.15,
+        "calmar": 1.873
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "P25_REAL_4E_FIXED",
+      "name_zh": "【1.0x真实资产合体B】48% ENT20 + 14% VRP + 12% BTC + 12% PEAD + 14% 隔夜",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.202,
+      "corr_x16_oos": 0.777,
+      "stress_2022_pct": -6.21,
+      "is_2017_2021": {
+        "return_pct": 95.15,
+        "cagr_pct": 14.32,
+        "sharpe": 1.868,
+        "mdd_pct": -5.95,
+        "vol_pct": 6.73,
+        "calmar": 2.408
+      },
+      "oos_2022_2026": {
+        "return_pct": 56.23,
+        "cagr_pct": 9.45,
+        "sharpe": 0.784,
+        "mdd_pct": -6.72,
+        "vol_pct": 6.75,
+        "calmar": 1.407
+      },
+      "full_2017_2026": {
+        "return_pct": 204.89,
+        "cagr_pct": 11.87,
+        "sharpe": 1.328,
+        "mdd_pct": -8.42,
+        "vol_pct": 6.74,
+        "calmar": 1.411
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "P25_REAL_INVVOL_4E",
+      "name_zh": "【1.0x真实资产风险平价】因果126日反波动率(ENT20+真实VRP+BTC+PEAD)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.181,
+      "corr_x16_oos": 0.603,
+      "stress_2022_pct": -7.88,
+      "is_2017_2021": {
+        "return_pct": 86.09,
+        "cagr_pct": 13.24,
+        "sharpe": 1.66,
+        "mdd_pct": -5.83,
+        "vol_pct": 7.0,
+        "calmar": 2.272
+      },
+      "oos_2022_2026": {
+        "return_pct": 35.95,
+        "cagr_pct": 6.41,
+        "sharpe": 0.384,
+        "mdd_pct": -8.19,
+        "vol_pct": 6.41,
+        "calmar": 0.783
+      },
+      "full_2017_2026": {
+        "return_pct": 152.99,
+        "cagr_pct": 9.79,
+        "sharpe": 1.052,
+        "mdd_pct": -10.7,
+        "vol_pct": 6.72,
+        "calmar": 0.915
+      },
+      "diagnostics": {
+        "avg_weights_pct": {
+          "X16_ENT20": 29.8,
+          "E1B_VRP_ETF": 37.6,
+          "E2_CRYPTO": 12.4,
+          "E3_PEAD": 20.2
+        }
+      }
+    },
+    {
+      "id": "P25_REAL_INVVOL_5E",
+      "name_zh": "【1.0x真实全权限风险平价】因果126日反波动率(ENT20+真实VRP+BTC+PEAD+隔夜)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.179,
+      "corr_x16_oos": 0.581,
+      "stress_2022_pct": -9.1,
+      "is_2017_2021": {
+        "return_pct": 60.38,
+        "cagr_pct": 9.92,
+        "sharpe": 1.46,
+        "mdd_pct": -5.89,
+        "vol_pct": 5.88,
+        "calmar": 1.684
+      },
+      "oos_2022_2026": {
+        "return_pct": 28.31,
+        "cagr_pct": 5.17,
+        "sharpe": 0.211,
+        "mdd_pct": -9.94,
+        "vol_pct": 5.97,
+        "calmar": 0.52
+      },
+      "full_2017_2026": {
+        "return_pct": 105.78,
+        "cagr_pct": 7.53,
+        "sharpe": 0.834,
+        "mdd_pct": -12.49,
+        "vol_pct": 5.92,
+        "calmar": 0.603
+      },
+      "diagnostics": {
+        "avg_weights_pct": {
+          "X16_ENT20": 22.1,
+          "E1B_VRP_ETF": 28.1,
+          "E2_CRYPTO": 10.0,
+          "E3_PEAD": 15.0,
+          "E4_OVERNIGHT": 24.8
+        }
+      }
+    },
+    {
+      "id": "P25_BS_4E_FIXED",
+      "name_zh": "【1.0x机构台合体A】50% ENT20 + 22% BS卖Put + 13% BTC + 15% PEAD",
+      "is_benchmark": false,
+      "all_real_market_prices": false,
+      "beta_vs_spy_oos": 0.212,
+      "corr_x16_oos": 0.765,
+      "stress_2022_pct": -4.62,
+      "is_2017_2021": {
+        "return_pct": 102.53,
+        "cagr_pct": 15.17,
+        "sharpe": 1.897,
+        "mdd_pct": -8.06,
+        "vol_pct": 7.02,
+        "calmar": 1.883
+      },
+      "oos_2022_2026": {
+        "return_pct": 74.9,
+        "cagr_pct": 11.98,
+        "sharpe": 1.112,
+        "mdd_pct": -5.56,
+        "vol_pct": 6.82,
+        "calmar": 2.156
+      },
+      "full_2017_2026": {
+        "return_pct": 254.23,
+        "cagr_pct": 13.57,
+        "sharpe": 1.513,
+        "mdd_pct": -8.06,
+        "vol_pct": 6.92,
+        "calmar": 1.685
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "P25_BS_5E_ALL_PERMS",
+      "name_zh": "【1.0x机构台合体B】42% ENT20 + 20% BS卖Put + 12% BTC + 12% PEAD + 14% 隔夜",
+      "is_benchmark": false,
+      "all_real_market_prices": false,
+      "beta_vs_spy_oos": 0.204,
+      "corr_x16_oos": 0.738,
+      "stress_2022_pct": -5.97,
+      "is_2017_2021": {
+        "return_pct": 84.63,
+        "cagr_pct": 13.06,
+        "sharpe": 1.791,
+        "mdd_pct": -7.47,
+        "vol_pct": 6.38,
+        "calmar": 1.748
+      },
+      "oos_2022_2026": {
+        "return_pct": 62.91,
+        "cagr_pct": 10.38,
+        "sharpe": 0.963,
+        "mdd_pct": -6.66,
+        "vol_pct": 6.35,
+        "calmar": 1.558
+      },
+      "full_2017_2026": {
+        "return_pct": 200.76,
+        "cagr_pct": 11.72,
+        "sharpe": 1.381,
+        "mdd_pct": -7.88,
+        "vol_pct": 6.37,
+        "calmar": 1.488
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "P25_BS_INVVOL_5E",
+      "name_zh": "【1.0x机构全权限风险平价】因果126日反波动率(ENT20+BS卖Put+BTC+PEAD+隔夜)",
+      "is_benchmark": false,
+      "all_real_market_prices": false,
+      "beta_vs_spy_oos": 0.179,
+      "corr_x16_oos": 0.559,
+      "stress_2022_pct": -7.57,
+      "is_2017_2021": {
+        "return_pct": 51.97,
+        "cagr_pct": 8.74,
+        "sharpe": 1.404,
+        "mdd_pct": -6.11,
+        "vol_pct": 5.32,
+        "calmar": 1.43
+      },
+      "oos_2022_2026": {
+        "return_pct": 44.19,
+        "cagr_pct": 7.69,
+        "sharpe": 0.687,
+        "mdd_pct": -8.26,
+        "vol_pct": 5.21,
+        "calmar": 0.931
+      },
+      "full_2017_2026": {
+        "return_pct": 119.12,
+        "cagr_pct": 8.21,
+        "sharpe": 1.051,
+        "mdd_pct": -9.31,
+        "vol_pct": 5.27,
+        "calmar": 0.882
+      },
+      "diagnostics": {
+        "avg_weights_pct": {
+          "X16_ENT20": 19.4,
+          "E1A_VRP_BS": 36.2,
+          "E2_CRYPTO": 9.5,
+          "E3_PEAD": 12.9,
+          "E4_OVERNIGHT": 22.0
+        }
+      }
+    }
+  ]
+}
