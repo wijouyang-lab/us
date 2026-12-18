@@ -1,13 +1,13 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T21:21:37Z",
+  "generated_at": "2026-12-18T21:36:48Z",
   "market_news": [
     {
-      "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates",
+      "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797628875,
-      "summary": "The major averages benefited massively from a two-day recovery in the stock market late in the week.",
+      "datetime": 1797629789,
+      "summary": "The major averages benefited massively from a three-day recovery in the stock market late in the week.",
       "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": [
@@ -18,6 +18,48 @@
           "reason": "科技/半导体利好催化"
         }
       ]
+    },
+    {
+      "headline": "Luigi Mangione sentenced to more than 35 years in prison for killing health insurance CEO",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/mangione-due-for-sentencing-in-health-insurance-ceo-killing-case.html",
+      "datetime": 1797629328,
+      "summary": "Prosecutors recommended a life sentence, and Mangione's lawyers asked for no more than 25 years in prison.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+      "datetime": 1797629254,
+      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 Snapshot: Best 3-Day Stretch Since April 2025",
+      "source": "Advisor Perspectives",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUTJ3X2psbW9PR05aWk8tSWFnOG4tZXkzQ2hPUEVDSzl0Q2FTYXE1aTltVGFJeFVNUFBaOVduRkxkb1pXM2wyYWVWaWQyMVFnSVI0Ql9xS0piNmEzeWJ6azJpQkFPYnVEWUJScEVPZjlWdzBrVm1YZTRVNXlzNjhHZWx0V25sMkZGSTBwYW9uZTNpaGZZMzY5aDlGMjhkZXpWbHpfclNlaEkxbTJqMXJ6WkRqc3Y?oc=5",
+      "datetime": 1797629199,
+      "summary": "S&P 500 Snapshot: Best 3-Day Stretch Since April 2025 Advisor Perspectives",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+      "datetime": 1797629166,
+      "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
@@ -31,22 +73,11 @@
       "sector_impacts": []
     },
     {
-      "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-      "datetime": 1797625648,
-      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美光为人工智能建设提供年终保证。但怀疑依然存在",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Equities climb in broad rally but Micron warning weighs on semis",
+      "headline": "Stocks rise for third day but Micron stalls chip rally",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
-      "datetime": 1797624769,
-      "summary": "Equities climb in broad rally but Micron warning weighs on semis Reuters",
+      "datetime": 1797627812,
+      "summary": "Stocks rise for third day but Micron stalls chip rally Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": [
@@ -171,17 +202,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Google launches Gemini Helium AI model that can cut coding costs",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
-      "datetime": 1797621657,
-      "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "谷歌推出 Gemini Helium AI 模型，可降低编码成本",
-      "sector_impacts": []
-    },
-    {
       "headline": "Bonds could have a ‘sneakily good year’ in 2027. Where to invest now.",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/17/credit-market-outlook-2027.html",
@@ -191,36 +211,6 @@
       "market_relevant": true,
       "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。",
       "sector_impacts": []
-    },
-    {
-      "headline": "Lawsuit seeks to undo Trump name change of Lake Ontario to 'Lake America'",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/trump-lawsuit-lake-ontario-america-canada.html",
-      "datetime": 1797620505,
-      "summary": "The order changing the name of Lake Ontario came amid a flare-up in tensions with Canada, with which Trump has waged a trade war throughout his second term.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     },
     {
       "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
@@ -263,17 +253,6 @@
           "reason": "能源/原油利好催化"
         }
       ]
-    },
-    {
-      "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
-      "datetime": 1797618300,
-      "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了",
-      "sector_impacts": []
     },
     {
       "headline": "Apple is showing early signs of a longer-term comeback. What the charts say",
@@ -939,17 +918,17 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 7,
-        "bearish_count": 6,
-        "net_score": 1,
+        "bearish_count": 5,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound:",
+            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "Equities climb in broad rally but Micron warning weighs on semis",
+            "title": "Stocks rise for third day but Micron stalls chip rally",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -990,25 +969,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
@@ -1028,25 +988,6 @@
         ]
       },
       {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 0,
@@ -1059,6 +1000,34 @@
             "reason": "通信/互联网利空承压"
           }
         ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1066,17 +1035,17 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 7,
-        "bearish_count": 6,
-        "net_score": 1,
+        "bearish_count": 5,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound:",
+            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "Equities climb in broad rally but Micron warning weighs on semis",
+            "title": "Stocks rise for third day but Micron stalls chip rally",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -1150,14 +1119,9 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
           {
             "dir": "bearish",
             "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
@@ -1169,14 +1133,9 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "诉讼试图撤销特朗普将安大略湖更名为“美国湖”的决定",
-            "reason": "进口商品关税推高零售成本"
-          },
           {
             "dir": "bearish",
             "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
