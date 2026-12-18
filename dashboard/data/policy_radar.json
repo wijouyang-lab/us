@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T07:55:41Z",
+  "generated_at": "2026-12-18T08:06:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,33 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "关税贸易": 9,
     "白宫财政": 8,
     "金融监管": 10,
     "货币政策": 16,
-    "央行讲话": 12,
-    "关税贸易": 8
+    "央行讲话": 12
   },
-  "high_impact_count": 23,
-  "zh_translated_count": 48,
+  "high_impact_count": 24,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Penn Wharton Budget Model",
+      "title": "Effective Tariff Rates and Revenues (Updated December 17, 2026) - Penn Wharton Budget Model",
+      "summary": "Effective Tariff Rates and Revenues (Updated December 17, 2026) Penn Wharton Budget Model",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPanRVek5WSFVNSHhMNXo0dlJTYXdNQzVrYzY2VmVjU3gwOGRpdm5Sb1VMSUNfNk1HOUw4aVRqWGphcFdyZGdzVnNaOUg3aDc2blJLbHNLMGlFN3hmTVJ1dC0zZHlkVm9CN1p4OUVYbll4OFhUV2VheGdRZmdxanlEWkVWS09zZHVWR0xEbXdNdlVWVkRQVlRscWtUVmpwRzVydWFBZzdVYlNMdV9TSnU5WFZB?oc=5",
+      "published_at": "2026-12-17T13:00:00Z",
+      "date": "2026-12-17",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": ""
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -88,21 +104,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump Hosts a Press Conference - The White House (.gov)",
-      "summary": "President Trump Hosts a Press Conference The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNU1IyNXZ1R1BHeVFLQVpvYlFOQ19kdk4ydlA0RmhaYjRxYld1eFludmx0bS14WjVKMzV6c0w4VFpwQy1XOE1BTUh6bGZRVnFuNEI1TFFJeDRleGxSbUNrRHRJQUZGSlJLaGgzS3RLMW94M1IwNFZfNWpJTHJ2dFRSdw?oc=5",
-      "published_at": "2026-12-15T23:06:16Z",
-      "date": "2026-12-15",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统主持新闻发布会 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
