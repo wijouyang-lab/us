@@ -239,6 +239,33 @@ def tool_check_wash_sale_risk(args: Dict[str, Any]) -> Dict[str, Any]:
     return check_wash_sale_risk(candidate_tickers=cands, asof_date=str(asof) if asof else None)
 
 
+def tool_get_options_and_sector_research(args: Dict[str, Any]) -> Dict[str, Any]:
+    """Read live options structure (IV/PCR/Skew/Call-Put Wall/Max Pain) & institutional AI sector/stock research."""
+    tk = str(args.get("ticker") or "").strip().upper()
+    opt = _read_json("options_intel.json")
+    res = _read_json("ai_sector_stock_research.json")
+    if tk:
+        sec_hit = next((s for s in (res.get("sectors") or []) if str(s.get("ticker") or "").upper() == tk), None)
+        st_hit = (res.get("stocks_by_ticker") or {}).get(tk)
+        return {
+            "ticker": tk,
+            "opex": opt.get("opex") or {},
+            "options": (opt.get("tickers") or {}).get(tk),
+            "sector_research": sec_hit,
+            "stock_research": st_hit,
+        }
+    return {
+        "asof_date": res.get("asof_date") or opt.get("asof_date"),
+        "analyst_engine": res.get("analyst_engine"),
+        "opex": opt.get("opex") or {},
+        "market_options_pulse": opt.get("summary") or {},
+        "news_sector_catalysts": res.get("news_sector_catalysts") or {},
+        "executive_brief_zh": res.get("executive_brief_zh"),
+        "top_sectors": (res.get("sectors") or [])[:5],
+        "top_stocks": (res.get("stocks") or [])[:5],
+    }
+
+
 TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_portfolio_snapshot", "description": "Read current X16_THERM & Alpaca Paper equity, holdings, stop cushions & reconcile status.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_macro_crisis_radar", "description": "Read Fed Net Liquidity, HY OAS, 10Y-2Y curve, VIX/VIX3M, Kritzman AR & news sentiment.", "inputSchema": {"type": "object", "properties": {}}},
@@ -255,6 +282,7 @@ TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "check_market_calendar_and_blackout", "description": "Check NYSE full holidays, 13:00 ET early-close half-days (MOC cutoff 12:45 ET) & FOMC/CPI/NFP high-volatility blackout windows.", "inputSchema": {"type": "object", "properties": {"target_date": {"type": "string"}}}},
     {"name": "audit_ai_calibration_and_bias", "description": "Compute AI Brier confidence calibration, overconfidence gap, bear/bull tilt & turnover drag from decision journal.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "check_wash_sale_risk", "description": "Scan realized losing sales within the past 30 calendar days to warn of IRS Section 1091 wash-sale conflicts before buying.", "inputSchema": {"type": "object", "properties": {"candidate_tickers": {"type": "array", "items": {"type": "string"}}, "asof_date": {"type": "string"}}}},
+    {"name": "get_options_and_sector_research", "description": "Read live options positioning (ATM IV, PCR, IV Skew, Put/Call Wall, Max Pain, OpEx) and multi-factor AI institutional research for 11 GICS sector ETFs & S&P 500 leaders.", "inputSchema": {"type": "object", "properties": {"ticker": {"type": "string"}}}},
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
@@ -273,6 +301,7 @@ TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
     "check_market_calendar_and_blackout": tool_check_market_calendar_and_blackout,
     "audit_ai_calibration_and_bias": tool_audit_ai_calibration_and_bias,
     "check_wash_sale_risk": tool_check_wash_sale_risk,
+    "get_options_and_sector_research": tool_get_options_and_sector_research,
 }
 
 

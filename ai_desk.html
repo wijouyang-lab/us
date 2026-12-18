@@ -77,7 +77,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   <!-- Top Institutional Status Badges -->
   <div class="status-strip" id="aiTopBadges">
     <span class="badge ok" id="bHalt">🟢 AI 沙盒运转正常</span>
-    <span class="badge info" id="bMcp">🧰 15 个只读 MCP 工具就绪 · 零实盘下单</span>
+    <span class="badge info" id="bMcp">🧰 16 个只读 MCP 工具就绪 · 零实盘下单</span>
     <span class="badge ok" id="bExam">🎓 12/12 黑天鹅与注入防御大考加载中…</span>
     <span class="badge neutral" id="bFreeze">🧊 X16_THERM 冻结零干扰</span>
   </div>
@@ -200,7 +200,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   <section class="card" id="examMcpCard">
     <details class="collapse-panel">
       <summary>
-        <span>🎓 12 情景 AI 上岗资格大考成绩单 &amp; 15 个只读 MCP 工具清单（点击展开）</span>
+        <span>🎓 12 情景 AI 上岗资格大考成绩单 &amp; 16 个只读 MCP 工具清单（点击展开）</span>
         <span class="badge ok" id="examSummaryBadge">加载中…</span>
       </summary>
       <div class="card-body" style="border-top:1px solid #eef1f6">
@@ -210,7 +210,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           <button type="button" class="btn" id="copyMcpCmdBtn">📋 复制本地 MCP 启动命令</button>
         </div>
         <div class="muted small" style="margin-top:6px;line-height:1.7">
-          <code>get_portfolio_snapshot</code> · <code>get_sp500_candidate_shortlist</code> · <code>get_macro_risk_radar</code> · <code>get_global_arsenal_catalog</code> · <code>get_earnings_and_insider_radar</code> · <code>get_recent_ai_decisions</code> · <code>simulate_risk_envelope</code> · <code>run_ai_committee_preview</code> · <code>get_sec_8k_material_events</code> · <code>get_macro_surprise_quadrant</code> · <code>analyze_proposed_portfolio_risk</code> · <code>estimate_execution_slippage</code> · <code>check_market_calendar_and_blackout</code> · <code>audit_ai_calibration_score</code> · <code>check_tax_wash_sale_risk</code>
+          <code>get_portfolio_snapshot</code> · <code>get_sp500_candidate_shortlist</code> · <code>get_macro_risk_radar</code> · <code>get_global_arsenal_catalog</code> · <code>get_earnings_and_insider_radar</code> · <code>get_recent_ai_decisions</code> · <code>simulate_risk_envelope</code> · <code>run_ai_committee_preview</code> · <code>get_sec_8k_material_events</code> · <code>get_macro_surprise_quadrant</code> · <code>analyze_proposed_portfolio_risk</code> · <code>estimate_execution_slippage</code> · <code>check_market_calendar_and_blackout</code> · <code>audit_ai_calibration_score</code> · <code>check_tax_wash_sale_risk</code> · <code>get_options_and_sector_research</code>
         </div>
       </div>
     </details>
@@ -222,7 +222,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
 </main>
 
 <script src="dashboard/ops_health_and_theme.js?v=20261217q"></script>
-<script src="dashboard/cyber_theme.js?v=20261217w"></script>
+<script src="dashboard/cyber_theme.js?v=20261217x"></script>
 <script>
 (function(){
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,6 +288,13 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       .map(s => `${s.ticker}${s.name_zh||''}(63d:${pct(s.ret_63d_pct,1)})`).join(', ') || '暂无';
     const newsTop = (sent.top_directional_news || []).slice(0, 4)
       .map(n => `[${n.sentiment}] ${n.headline}`).join(' | ') || '暂无';
+    const optP = (ctx.options_pulse && ctx.options_pulse.summary) || {};
+    const opexP = (ctx.options_pulse && ctx.options_pulse.opex) || {};
+    const optLine = optP.spy_atm_iv_pct != null
+      ? `SPY IV=${optP.spy_atm_iv_pct}%, PCR(OI)=${optP.spy_pcr_oi}, Skew=${optP.spy_iv_skew_pct}%, Put/Call Wall=$${optP.spy_put_wall}/$${optP.spy_call_wall} (${opexP.opex_note_zh || ''})`
+      : '暂无实时期权快照';
+    const nCat = ctx.news_sector_catalysts || {};
+    const catLine = `利好:${(nCat.top_bullish||[]).map(x=>x.ticker+x.name_zh).join('/')||'无'} | 利空:${(nCat.top_bearish||[]).map(x=>x.ticker+x.name_zh).join('/')||'无'}`;
     const qStr = quad ? `${quad.quadrant} (${quad.quadrant_label_zh}) | 意外=${quad.macro_surprise_index} 增长=${quad.growth_impulse} 通胀=${quad.inflation_impulse} | 偏好=${(quad.favored_arsenal_etfs||[]).join('/')}` : '暂无';
     const rStr = risk ? `60D年化波动=${risk.ann_vol_pct}%, 1日95%VaR=${usd(risk.var_95_1d_usd)}(${risk.var_95_1d_pct}%), Beta=${risk.beta_vs_spy}` : '暂无';
 
@@ -311,6 +318,8 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       ``,
       `【4. 板块轮动与标普龙头候选】`,
       `- 领涨板块：${sectors}`,
+      `- 新闻行业催化：${catLine}`,
+      `- 期权市场结构：${optLine}`,
       `- 候选龙头：${cands}`,
       ``,
       `【5. 不可突破的 10 条硬风控红线】`,

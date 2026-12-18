@@ -294,6 +294,36 @@
   html.dark-theme .news-h { color: #f1f5f9 !important; }
   html.dark-theme .news-h:hover { color: #67e8f9 !important; }
   html.dark-theme .news-t, html.dark-theme .news-src { color: #cbd5e1 !important; }
+  /* News sector impact pills & AI Sector/Options Deep Research box in light + dark */
+  .news-sec-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .news-sec-pill.nsp-bull { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .news-sec-pill.nsp-bear { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  html.dark-theme .news-sec-pill.nsp-bull { background: rgba(16,185,129,.22) !important; color: #6ee7b7 !important; border-color: rgba(52,211,153,.48) !important; }
+  html.dark-theme .news-sec-pill.nsp-bear { background: rgba(244,63,94,.24) !important; color: #fda4af !important; border-color: rgba(251,113,133,.48) !important; }
+  html.dark-theme .news-sec-bar,
+  html.dark-theme #aiSectorResearchBox,
+  html.dark-theme #aiSectorResearchBox .ai-sec-card {
+    background: rgba(11, 19, 38, 0.90) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #e2ecff !important;
+  }
+  html.dark-theme #aiSectorResearchBox .ai-opt-pulse {
+    background: rgba(14, 34, 70, 0.92) !important;
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    color: #e0f2fe !important;
+  }
+  html.dark-theme #aiSectorResearchBox [style*="background:#ffffff"] {
+    background: rgba(15, 25, 50, 0.90) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #aiSectorResearchBox [style*="color:#0f172a"],
+  html.dark-theme .news-sec-bar strong { color: #f8fafc !important; }
+  html.dark-theme #aiSectorResearchBox [style*="color:#166534"] { color: #6ee7b7 !important; }
+  html.dark-theme #aiSectorResearchBox [style*="color:#991b1b"] { color: #fda4af !important; }
+  html.dark-theme #aiSectorResearchBox [style*="color:#0369a1"] { color: #7dd3fc !important; }
+  html.dark-theme #aiSectorResearchBox [style*="color:#4338ca"] { color: #c4b5fd !important; }
+  html.dark-theme #aiSectorResearchBox [style*="color:#475569"],
+  html.dark-theme #aiSectorResearchBox [style*="color:#64748b"] { color: #cbd5e1 !important; }
 
   /* === Phase 5-9 Performance.html & AI-PM Cards High-Contrast Cyber Dark Polish === */
   html.dark-theme #whatIfStressCard,

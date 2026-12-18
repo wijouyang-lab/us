@@ -760,6 +760,11 @@ def run(api_key: str, tickers: list[str], include_market: bool,
             zh_cp.write_text(json.dumps(zh_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     payload = build_output(market_news, ticker_news, error)
+    try:
+        from dashboard.news_sector_mapper import enrich_news_payload_with_sectors
+        enrich_news_payload_with_sectors(payload)
+    except Exception as exc:
+        print(f"⚠️ 新闻行业利好/利空映射跳过：{exc}", file=sys.stderr)
 
     # R1：成功抓取但零内容（无市场 + 无个股，且非错误态）→ 不落文件
     has_data = bool(market_news) or any(ticker_news.values())

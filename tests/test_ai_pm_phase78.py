@@ -62,7 +62,7 @@ def test_mcp_jsonrpc_server_exposes_8_isolated_tools():
 
     r_list = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = {t["name"] for t in r_list["result"]["tools"]}
-    assert len(TOOL_SPECS) == 15
+    assert len(TOOL_SPECS) == 16
     assert {
         "get_portfolio_snapshot", "get_macro_crisis_radar", "xray_stock",
         "dry_run_risk_envelope", "simulate_whatif_crash", "fetch_sec_8k_alerts",
@@ -537,3 +537,80 @@ def test_phase16_external_web_verdict_importer_and_arena_enroll(tmp_path):
     assert res_bad["verdict"]["fallback_triggered"] is True
     assert "TQQQ" not in res_bad["verdict"]["final_weights"]
     assert "verdictImporterCard" in (ROOT / "ai_desk.html").read_text(encoding="utf-8")
+
+
+def test_phase17_news_sectors_options_intel_and_ai_research(tmp_path):
+    from dashboard.build_ai_sector_stock_research import build_ai_sector_stock_research
+    from dashboard.build_options_intel import build_options_intel, compute_chain_metrics
+    from dashboard.news_sector_mapper import enrich_news_payload_with_sectors, infer_news_sector_impacts
+
+    # 1. News-to-Sector Impact Mapper (macro transmission + direct company/sector matching)
+    imp_oil = infer_news_sector_impacts("Crude oil surges 6% after OPEC cuts supply", sentiment="bearish")
+    by_tk = {x["ticker"]: x["dir"] for x in imp_oil}
+    assert by_tk.get("XLE") == "bullish" and by_tk.get("XLI") == "bearish"
+
+    imp_fed = infer_news_sector_impacts("Hot CPI triggers hawkish Fed rate hike fears", sentiment="bearish")
+    by_fed = {x["ticker"]: x["dir"] for x in imp_fed}
+    assert by_fed.get("XLK") == "bearish" and by_fed.get("XLRE") == "bearish"
+
+    imp_nvda = infer_news_sector_impacts("Nvidia AI GPU sales beat expectations", sentiment="bullish")
+    assert any(x["ticker"] == "XLK" and x["dir"] == "bullish" for x in imp_nvda)
+
+    news_doc = {"market_news": [
+        {"headline": "Nvidia AI chip demand surges", "sentiment": "bullish"},
+        {"headline": "Crude oil surges on OPEC supply cut", "sentiment": "bearish"},
+    ], "ticker_news": {}}
+    enrich_news_payload_with_sectors(news_doc)
+    assert news_doc["sector_impact_summary"]["by_sector"]["XLK"]["bullish_count"] >= 1
+    assert news_doc["sector_impact_summary"]["by_sector"]["XLE"]["bullish_count"] >= 1
+
+    # 2. Pure deterministic Options Chain Metrics (ATM IV, Implied Move, PCR, Skew, Call/Put Wall, Max Pain)
+    calls = pd.DataFrame([
+        {"strike": 95.0, "openInterest": 500, "volume": 100, "impliedVolatility": 0.24},
+        {"strike": 100.0, "openInterest": 1200, "volume": 400, "impliedVolatility": 0.22},
+        {"strike": 105.0, "openInterest": 4500, "volume": 800, "impliedVolatility": 0.20},
+        {"strike": 110.0, "openInterest": 900, "volume": 200, "impliedVolatility": 0.19},
+    ])
+    puts = pd.DataFrame([
+        {"strike": 90.0, "openInterest": 1000, "volume": 200, "impliedVolatility": 0.30},
+        {"strike": 95.0, "openInterest": 6000, "volume": 900, "impliedVolatility": 0.27},
+        {"strike": 100.0, "openInterest": 1500, "volume": 500, "impliedVolatility": 0.23},
+        {"strike": 105.0, "openInterest": 300, "volume": 100, "impliedVolatility": 0.21},
+    ])
+    cm = compute_chain_metrics("SPY", spot=100.0, expiry="2027-01-15", dte=28, calls_df=calls, puts_df=puts)
+    assert cm is not None
+    assert cm["call_wall"] == 105.0 and cm["put_wall"] == 95.0
+    assert cm["max_pain"] in (95.0, 100.0, 105.0)
+    assert cm["iv_skew_pct"] == 7.0  # 27% OTM Put IV - 20% OTM Call IV -> ELEVATED_SKEW_WARN
+    assert cm["options_regime"] == "ELEVATED_SKEW_WARN"
+
+    # 3. End-to-End Options Intel + AI Sector & Stock Deep Research + MCP Tool #16
+    (tmp_path / "news_data.json").write_text(json.dumps(news_doc), encoding="utf-8")
+    (tmp_path / "sector_rotation.json").write_text(json.dumps({
+        "asof_date": "2026-12-17",
+        "sectors": [
+            {"ticker": "XLE", "name_zh": "能源", "group": "cyclical", "close": 92.0, "ret_5d_pct": 2.5, "ret_20d_pct": 4.0, "ret_63d_pct": 9.0, "rel_spy_63d_pct": 6.5, "vs_sma200_pct": 5.0, "above_sma200": True},
+            {"ticker": "XLK", "name_zh": "科技", "group": "cyclical", "close": 230.0, "ret_5d_pct": -1.2, "ret_20d_pct": -2.0, "ret_63d_pct": 1.0, "rel_spy_63d_pct": -1.5, "vs_sma200_pct": -1.0, "above_sma200": False},
+        ],
+    }), encoding="utf-8")
+    (tmp_path / "sp500_leaders.json").write_text(json.dumps({
+        "asof_date": "2026-12-17",
+        "bear_resilient": [{"ticker": "XOM", "sector": "Energy", "close": 118.0, "ret_20d_pct": 3.5, "ret_63d_pct": 11.0, "rel_spy_63d_pct": 8.5, "vs_sma200_pct": 7.0, "vol60_pct": 22.0, "passes_x16_filter": True, "theoretical_stop_price": 109.0}],
+        "x16_candidates": [],
+    }), encoding="utf-8")
+    (tmp_path / "macro_surprise_quadrant.json").write_text(json.dumps({"quadrant": "REFLATION", "quadrant_label_zh": "再通胀扩张"}), encoding="utf-8")
+
+    build_options_intel(
+        data_dir=tmp_path, out_path=tmp_path / "options_intel.json",
+        tickers=["SPY", "XLE", "XLK", "XOM"],
+        chain_fetcher=lambda tk, sp, d: compute_chain_metrics(tk, sp or 100.0, "2027-01-15", 28, calls, puts),
+        sleep_sec=0.0,
+    )
+    res = build_ai_sector_stock_research(data_dir=tmp_path, out_path=tmp_path / "ai_sector_stock_research.json", with_llm=False)
+    assert len(res["sectors"]) == 2 and res["sectors"][0]["ticker"] == "XLE"
+    assert len(res["stocks"]) == 1 and res["stocks"][0]["ticker"] == "XOM"
+    assert res["stocks"][0]["options_snapshot"]["call_wall"] == 105.0
+
+    # MCP Tool #16 discoverable & callable
+    r16 = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 16, "method": "tools/call", "params": {"name": "get_options_and_sector_research", "arguments": {"ticker": "SPY"}}})
+    assert "options" in r16["result"]["structuredContent"]

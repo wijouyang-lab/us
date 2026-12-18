@@ -21,11 +21,15 @@
   }
 
   // =========================================================================
-  // 1. US 10-Sector Rotation Heatmap + Kritzman Absorption Ratio
+  // 1. US 10/11-Sector Rotation Heatmap + AI Sector & Options Deep Research + Kritzman AR
   // =========================================================================
-  fetch('./dashboard/data/sector_rotation.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(d => {
+  Promise.all([
+    fetch('./dashboard/data/sector_rotation.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./dashboard/data/ai_sector_stock_research.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./dashboard/data/options_intel.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([d, aiRes, optIntel]) => {
+      if (aiRes) window.__AI_RESEARCH_DATA = aiRes;
+      if (optIntel) window.__OPTIONS_INTEL_DATA = optIntel;
       const body = document.getElementById('sectorRotBody');
       const sub = document.getElementById('sectorRotSub');
       if (!body || !d || !Array.isArray(d.sectors) || !d.sectors.length) return;
@@ -136,7 +140,8 @@
           + `<summary style="cursor:pointer;padding:8px 12px;background:#f8fafc;font-size:12px;font-weight:700;color:#0f172a;list-style:none">📋 展开 10 大行业多周期强弱明细表（vs 标普 SPY 相对收益）▾</summary>`
           + `<div style="overflow-x:auto;padding:8px 10px"><table class="mom-tbl" style="width:100%;font-size:12px"><thead><tr>`
           + `<th>行业 ETF</th><th>风格</th><th style="text-align:right">收盘价</th><th style="text-align:right">1日</th><th style="text-align:right">5日</th><th style="text-align:right">20日</th><th style="text-align:right">63日</th><th style="text-align:right">相对SPY(63日)</th><th style="text-align:right">YTD</th><th style="text-align:right">距200日年线</th>`
-          + `</tr></thead><tbody>${rowsHtml}</tbody></table></div></details>`;
+          + `</tr></thead><tbody>${rowsHtml}</tbody></table></div></details>`
+          + renderAiSectorOptionsResearch(aiRes, optIntel);
 
         body.querySelectorAll('#secHorizonBar button').forEach(btn => {
           btn.onclick = () => { activeHorizon = btn.getAttribute('data-h') || 'ret_63d_pct'; renderSector(); };
@@ -144,6 +149,62 @@
         body.querySelectorAll('#secViewBar button').forEach(btn => {
           btn.onclick = () => { viewMode = btn.getAttribute('data-vm') || 'cards'; renderSector(); };
         });
+      }
+
+      function renderAiSectorOptionsResearch(res, opt) {
+        if (!res || !Array.isArray(res.sectors) || !res.sectors.length) return '';
+        const pulse = res.market_options_pulse || (opt && opt.summary) || {};
+        const opex = res.opex || (opt && opt.opex) || {};
+        const ratingBadge = (code, zh) => {
+          const map = {
+            OVERWEIGHT: 'background:#dcfce7;color:#166534;border:1px solid #86efac',
+            NEUTRAL: 'background:#e0f2fe;color:#075985;border:1px solid #7dd3fc',
+            UNDERWEIGHT: 'background:#fef3c7;color:#92400e;border:1px solid #fcd34d',
+            AVOID: 'background:#fee2e2;color:#991b1b;border:1px solid #fca5a5',
+          };
+          return `<span class="ai-res-badge" style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;${map[code] || map.NEUTRAL}">${esc(zh)}</span>`;
+        };
+        const spyPulseHtml = pulse.spy_atm_iv_pct != null
+          ? `<div class="ai-opt-pulse" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 11px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;margin-bottom:10px;color:#0f172a">`
+            + `<strong>🎯 期权结构脉冲（只读）：</strong>`
+            + `<span>SPY IV <strong>${pulse.spy_atm_iv_pct}%</strong> · PCR(OI) <strong>${pulse.spy_pcr_oi ?? '—'}</strong> · Skew <strong>${pulse.spy_iv_skew_pct != null ? (pulse.spy_iv_skew_pct >= 0 ? '+' : '') + pulse.spy_iv_skew_pct + '%' : '—'}</strong></span>`
+            + `<span>Put Wall <strong>$${pulse.spy_put_wall ?? '—'}</strong> / Max Pain <strong>$${pulse.spy_max_pain ?? '—'}</strong> / Call Wall <strong>$${pulse.spy_call_wall ?? '—'}</strong></span>`
+            + (opex.opex_note_zh ? `<span style="color:${opex.is_opex_week ? '#b91c1c' : '#475569'};font-weight:700">${esc(opex.opex_note_zh)}</span>` : '')
+            + `</div>`
+          : '';
+        const secCards = res.sectors.map(s => {
+          const nc = s.news_catalyst || {};
+          const os = s.options_snapshot || null;
+          const newsPill = (nc.bullish_count || nc.bearish_count)
+            ? `<span style="font-size:11px;font-weight:700;color:${nc.net_score > 0 ? '#15803d' : (nc.net_score < 0 ? '#b91c1c' : '#64748b')}">📰 新闻 🟢${nc.bullish_count || 0} / 🔴${nc.bearish_count || 0}</span>`
+            : '<span style="font-size:11px;color:#64748b">📰 新闻中性</span>';
+          const optLine = os
+            ? `IV ${os.atm_iv_pct ?? '—'}% (±${os.implied_move_pct ?? '—'}%) · PCR ${os.pcr_oi ?? '—'} · Skew ${os.iv_skew_pct != null ? (os.iv_skew_pct >= 0 ? '+' : '') + os.iv_skew_pct + '%' : '—'} · Wall $${os.put_wall ?? '—'}/$${os.call_wall ?? '—'}`
+            : '期权数据待刷新';
+          const pl = s.pillars || {};
+          return `<div class="ai-sec-card" style="padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#ffffff">`
+            + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">`
+            + `<div><strong style="font-size:13.5px">${esc(s.ticker)} · ${esc(s.name_zh)}</strong> <span style="font-size:11px;color:#64748b">综合 ${s.composite_score}分</span></div>`
+            + `<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">${ratingBadge(s.rating, s.rating_zh)}<span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#334155;font-weight:700">${esc(s.resonance_tag)}</span></div>`
+            + `</div>`
+            + `<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#475569;margin-bottom:5px">`
+            + `<span>趋势 ${pl.trend} · 宏观 ${pl.macro} · 期权 ${pl.options} · 新闻 ${pl.news}</span>${newsPill}</div>`
+            + `<div style="font-size:11.5px;color:#0369a1;font-weight:600;margin-bottom:4px">🎯 期权结构：${esc(optLine)}</div>`
+            + `<div style="font-size:11.5px;color:#166534;margin-bottom:3px">🟢 <strong>多头逻辑：</strong>${esc(s.bull_thesis_zh)}</div>`
+            + `<div style="font-size:11.5px;color:#991b1b">🔴 <strong>空头与期权风险：</strong>${esc(s.bear_risk_zh)}</div>`
+            + (s.ai_analyst_note ? `<div style="font-size:11.5px;color:#4338ca;margin-top:4px;font-weight:600">🤖 首席策略师点评：${esc(s.ai_analyst_note)}</div>` : '')
+            + `</div>`;
+        }).join('');
+        return `<div id="aiSectorResearchBox" style="margin-top:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;padding:12px 14px">`
+          + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">`
+          + `<strong style="font-size:13.5px;color:#0f172a">🤖 AI 行业 ETF &amp; 期权结构深度研报（量价 × 桥水四象限 × 新闻催化 × 期权 Gamma/Skew）</strong>`
+          + `<span style="font-size:11px;color:#64748b">引擎：${esc(res.analyst_engine || 'quant')} · 象限：${esc(res.macro_quadrant || '—')}</span>`
+          + `</div>`
+          + `<div style="font-size:12.5px;line-height:1.6;color:#1e293b;margin-bottom:10px;padding:9px 11px;border-radius:9px;background:#ffffff;border-left:3px solid #2563eb">${esc(res.executive_brief_zh || '')}</div>`
+          + spyPulseHtml
+          + `<details open><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:8px">📊 展开 / 收起全部 ${res.sectors.length} 个行业 ETF 四维深度研报卡片（点击上方标普个股可查个股期权+AI研报）▾</summary>`
+          + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px">${secCards}</div>`
+          + `</details></div>`;
       }
 
       renderSector();

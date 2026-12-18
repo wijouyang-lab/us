@@ -1682,12 +1682,27 @@
       return;
     }
 
-    /* 市场流：top 10（过滤无市场影响的条目 + 砍掉中性情绪） */
+    /* 市场流：top 10（过滤无市场影响的条目 + 砍掉中性情绪）+ 顶部行业催化汇总条 */
+    var secSum = news.sector_impact_summary || null;
+    var secBarHtml = '';
+    if (secSum && ((secSum.top_bullish && secSum.top_bullish.length) || (secSum.top_bearish && secSum.top_bearish.length))) {
+      var bullPills = (secSum.top_bullish || []).slice(0, 3).map(function (s) {
+        return '<span class="news-sec-pill nsp-bull" title="利好 ' + s.bullish_count + ' 条 / 利空 ' + s.bearish_count + ' 条">🟢 利好 ' + esc(s.name_zh) + ' ' + esc(s.ticker) + ' (+' + s.net_score + ')</span>';
+      }).join('');
+      var bearPills = (secSum.top_bearish || []).slice(0, 3).map(function (s) {
+        return '<span class="news-sec-pill nsp-bear" title="利好 ' + s.bullish_count + ' 条 / 利空 ' + s.bearish_count + ' 条">🔴 利空 ' + esc(s.name_zh) + ' ' + esc(s.ticker) + ' (' + s.net_score + ')</span>';
+      }).join('');
+      secBarHtml = '<div class="news-sec-bar" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;margin-bottom:8px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px">' +
+        '<strong style="color:#0f172a">🎯 今日新闻行业催化：</strong>' +
+        (bullPills || '<span style="color:#64748b">暂无明显净利好板块</span>') +
+        (bearPills ? '<span style="opacity:.35">|</span>' + bearPills : '') +
+        '</div>';
+    }
     var m = (news.market_news || []).filter(isNewsVisible);
     if (!m.length) {
-      mEl.innerHTML = emptyState('na', '暂无相关市场新闻');
+      mEl.innerHTML = secBarHtml + emptyState('na', '暂无相关市场新闻');
     } else {
-      mEl.innerHTML = '<div class="news-sub">📡 市场动态</div>' +
+      mEl.innerHTML = secBarHtml + '<div class="news-sub">📡 市场动态</div>' +
         m.slice(0, 10).map(newsRow).join('');
     }
 
@@ -2511,11 +2526,23 @@
       : 'neutral';
     var sent = rawSent !== 'neutral' ? rawSent : newsSentiment(x);
     var badge = '<span class="sent-badge s-' + sent + '">' + sentLabel(sent) + '</span>';
+    /* 行业利好/利空映射标签（GICS 11 大行业 ETF） */
+    var secTags = '';
+    if (Array.isArray(x.sector_impacts) && x.sector_impacts.length) {
+      secTags = '<span class="news-sec-tags" style="display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle">' +
+        x.sector_impacts.slice(0, 3).map(function (si) {
+          var isB = si.dir === 'bullish';
+          var cls = isB ? 'nsp-bull' : 'nsp-bear';
+          var icon = isB ? '▲利好' : '▼利空';
+          return '<span class="news-sec-pill ' + cls + '" title="' + esc(si.reason || '') + '">' +
+            icon + ' ' + esc(si.name_zh || si.ticker) + ' ' + esc(si.ticker) + '</span>';
+        }).join('') + '</span>';
+    }
     /* rationale：1 句中文简评（≤30字）；为空则不渲染该行 */
     var rationale = x.rationale
       ? '<div class="news-rationale">' + esc(x.rationale) + '</div>' : '';
     return '<div class="news-item sent-' + sent + '">' + badge +
-      '<span class="news-t">' + esc(t) + '</span>' + head +
+      '<span class="news-t">' + esc(t) + '</span>' + head + secTags +
       '<span class="news-src">' + src + '</span>' + rationale + '</div>';
   }
 

@@ -262,6 +262,16 @@ def build_ai_context_packet(
         mkt_cal = check_market_calendar_and_blackout(data_dir=data_dir)
     except Exception:
         mkt_cal = {}
+    opt_intel = _read_json(data_dir / "options_intel.json")
+    opt_pulse = {
+        "opex": opt_intel.get("opex") or {},
+        "summary": opt_intel.get("summary") or {},
+    } if opt_intel else {}
+    sec_cat = news.get("sector_impact_summary") or {}
+    news_sec_brief = {
+        "top_bullish": [{"ticker": x.get("ticker"), "name_zh": x.get("name_zh"), "net": x.get("net_score")} for x in (sec_cat.get("top_bullish") or [])[:3]],
+        "top_bearish": [{"ticker": x.get("ticker"), "name_zh": x.get("name_zh"), "net": x.get("net_score")} for x in (sec_cat.get("top_bearish") or [])[:3]],
+    } if sec_cat else {}
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -302,6 +312,8 @@ def build_ai_context_packet(
         "smart_money_form4": insider_net_by_tk,
         "sec_8k_material_events": sec_8k_events,
         "sector_rotation": sector_ranks,
+        "options_pulse": opt_pulse,
+        "news_sector_catalysts": news_sec_brief,
         "candidate_shortlist": shortlist,
         "episodic_memory": ep_mem,
         "telemetry_freshness": {

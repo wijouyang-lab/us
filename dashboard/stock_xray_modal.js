@@ -80,6 +80,10 @@
     const ldrMap = window.__SP500_LEADERS_MAP || {};
     const smData = window.__SEC_SM_DATA || {};
     const catMap = window.__CATALYST_EARNINGS_MAP || {};
+    const aiResData = window.__AI_RESEARCH_DATA || {};
+    const optIntelData = window.__OPTIONS_INTEL_DATA || {};
+    const stRes = (aiResData.stocks_by_ticker || {})[tk] || null;
+    const optObj = (stRes && stRes.options_snapshot) || (optIntelData.tickers || {})[tk] || null;
     const info = ldrMap[tk] || {};
     const f4List = (smData.form4_insiders || []).filter(x => String(x.ticker || '').toUpperCase() === tk);
     const inst13f = [];
@@ -116,6 +120,28 @@
       ? inst13f.map(x => `<span style="display:inline-block;margin:2px 6px 2px 0;padding:3px 8px;border-radius:8px;background:rgba(37,99,235,0.14);font-size:11.5px;font-weight:700">🐋 ${esc(x.fund)} · ${Number(x.weight_pct || 0).toFixed(1)}%</span>`).join('')
       : '<span style="font-size:12px;opacity:.7">未进入 5 家追踪机构 13F 前 6 重仓。</span>';
 
+    const optHtml = optObj
+      ? `<div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08)">`
+        + `<div style="font-size:12px;font-weight:800;margin-bottom:6px">🎯 实时期权结构与筹码墙（到期 ${esc(optObj.expiry || '—')} · T-${esc(optObj.dte ?? '—')}天）</div>`
+        + `<div class="xray-kpis" style="margin:6px 0 6px">`
+        + `<div class="xray-kpi"><div class="xl">ATM 隐含波动率</div><div class="xv">${optObj.atm_iv_pct != null ? optObj.atm_iv_pct + '%' : '—'}</div><div class="xs">预期双向波动 ±${optObj.implied_move_pct ?? '—'}%</div></div>`
+        + `<div class="xray-kpi"><div class="xl">Put/Call (OI)</div><div class="xv">${optObj.pcr_oi ?? '—'}</div><div class="xs">25D Skew ${optObj.iv_skew_pct != null ? (optObj.iv_skew_pct >= 0 ? '+' : '') + optObj.iv_skew_pct + '%' : '—'}</div></div>`
+        + `<div class="xray-kpi"><div class="xl">Put Wall / Max Pain</div><div class="xv">${optObj.put_wall ? '$' + optObj.put_wall : '—'} / ${optObj.max_pain ? '$' + optObj.max_pain : '—'}</div><div class="xs">Call Wall 阻力 ${optObj.call_wall ? '$' + optObj.call_wall : '—'}</div></div>`
+        + `</div><div style="font-size:11.5px;opacity:.9">📌 ${esc(optObj.signal_zh || '')}</div></div>`
+      : '';
+
+    const aiStockHtml = stRes
+      ? `<div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.08)">`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">`
+        + `<span style="font-size:12px;font-weight:800">🤖 AI 机构深度个股研报（综合 ${stRes.composite_score} 分 · ${esc(stRes.rating_zh)}）</span>`
+        + `<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(37,99,235,0.18)">${esc(stRes.resonance_tag)}</span>`
+        + `</div>`
+        + `<div style="font-size:11.5px;margin-bottom:4px">🟢 <strong>多头与行业逻辑：</strong>${esc(stRes.bull_thesis_zh)}</div>`
+        + `<div style="font-size:11.5px;margin-bottom:4px">🔴 <strong>期权与事件风险：</strong>${esc(stRes.bear_options_risk_zh)}</div>`
+        + `<div style="font-size:11.5px;opacity:.85">🛡️ <strong>防守与证伪底线：</strong>${esc(stRes.trigger_and_invalidation_zh)}</div>`
+        + `</div>`
+      : '';
+
     const overlay = document.createElement('div');
     overlay.id = 'stockXrayOverlay';
     overlay.className = 'xray-backdrop';
@@ -141,6 +167,8 @@
       + `<div class="xray-kpi"><div class="xl">券商 -15% 硬止损参考</div><div class="xv" style="color:#ef4444">${fmtUsd(hardStop15)}</div><div class="xs">GTC 盘中防爆雷底线</div></div>`
       + `</div>`
       + `<div style="margin:10px 0 14px"><div style="font-size:12px;font-weight:800;margin-bottom:6px">📈 近 30 交易日走势与理论止损线</div><div id="xrayChartHost" style="border:1px solid rgba(148,163,184,0.22);border-radius:10px;padding:8px">${buildMiniSvg(spark, tStop)}</div></div>`
+      + optHtml
+      + aiStockHtml
       + `<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;margin-bottom:5px">👔 SEC Form 4 高管公开市场增减持</div>${f4Html}</div>`
       + `<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:800;margin-bottom:5px">🐋 顶级机构 13F 重仓交叉验证</div><div>${f13Html}</div></div>`
       + `<div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2)">`

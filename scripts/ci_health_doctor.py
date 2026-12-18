@@ -121,12 +121,12 @@ def run_ci_health_doctor(repo: Path = ROOT) -> Dict[str, Any]:
             lock_ok = True
     _add("paper_locks", "7. Alpaca AK & IBKR U live credentials hard-blocked", lock_ok, "Triple paper locks armed")
 
-    # 8. All 15 MCP Tools discoverable & zero live-order tool exposed
+    # 8. All 16 MCP Tools discoverable & zero live-order tool exposed
     from ai_pm.mcp_server import TOOL_SPECS, handle_jsonrpc_request
     r_tools = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     t_names = [t["name"] for t in r_tools["result"]["tools"]]
-    mcp_ok = len(TOOL_SPECS) == 15 and len(t_names) == 15 and not any("alpaca" in n or "live_order" in n for n in t_names)
-    _add("mcp_15_tools", "8. All 15 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
+    mcp_ok = len(TOOL_SPECS) == 16 and len(t_names) == 16 and not any("alpaca" in n or "live_order" in n for n in t_names)
+    _add("mcp_16_tools", "8. All 16 MCP tools active & execution-isolated", mcp_ok, f"{len(t_names)} tools registered")
 
     # 9. 20-Case Reasoning LLM Fuzz & Token Budget Benchmark
     from ai_pm.prompt_eval_bench import run_prompt_and_fuzz_benchmark

@@ -232,6 +232,37 @@ jobs:
           fi
           python dashboard/translate_news.py
 
+      - name: Build live options positioning intel & AI sector/stock deep research
+        # $0 免费 yfinance 期权链（4h 冷却门控）+ 多维行业/个股深度研报（有密钥时每日哈希缓存 1 次 deepseek-flash 增润）。
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
+          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
+          GPT_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: |
+          python - << 'EOF'
+          import json, subprocess, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          p = Path("dashboard/data/options_intel.json")
+          need_opt = True
+          if p.exists():
+              try:
+                  d = json.loads(p.read_text(encoding="utf-8"))
+                  ts = datetime.fromisoformat(str(d.get("generated_at", "")).replace("Z", "+00:00"))
+                  age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
+                  need_opt = age_h >= 4.0 or (d.get("summary") or {}).get("tickers_available", 0) < 5
+              except Exception:
+                  need_opt = True
+          if need_opt:
+              subprocess.run([sys.executable, "dashboard/build_options_intel.py"], check=False)
+          else:
+              print("INFO: options_intel.json is fresh (<4h); skipping live options chain fetch.")
+          EOF
+          python dashboard/build_ai_sector_stock_research.py --with-llm || true
+
       - name: Verify serenity research priorities (online)
         # SEC EDGAR + yfinance + news_data：只补证据，不改 skill 的排名。
         run: python scripts/serenity_verify.py
@@ -376,6 +407,8 @@ jobs:
           if [ -f dashboard/data/news_data.json ]; then git add dashboard/data/news_data.json; fi
           if [ -f dashboard/data/news_translations.json ]; then git add dashboard/data/news_translations.json; fi
           if [ -f dashboard/data/news_zh_cache.json ]; then git add dashboard/data/news_zh_cache.json; fi
+          if [ -f dashboard/data/options_intel.json ]; then git add dashboard/data/options_intel.json; fi
+          if [ -f dashboard/data/ai_sector_stock_research.json ]; then git add dashboard/data/ai_sector_stock_research.json; fi
           # Verified CAT/BAC targeted sample: exporter preserves old snapshot when
           # the research sources are absent, so this path only changes on valid data.
           if [ -f dashboard/data/dividend_quality.json ]; then git add dashboard/data/dividend_quality.json; fi
@@ -387,7 +420,7 @@ jobs:
           STAGED="$(git diff --cached --name-only)"
           echo "待提交文件："
           echo "$STAGED"
-          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|news_zh_cache\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
+          if echo "$STAGED" | grep -vE '^(dashboard/data/(dashboard_data\.json|last_run\.json|last_run\.log|market_indicators\.json|oversold_candidates\.json|macro_forecast\.json|macro_indicators\.json|policy_radar\.json|policy_zh_cache\.json|sector_rotation\.json|sp500_leaders\.json|sec_smart_money\.json|macro_risk_radar\.json|catalyst_timeline\.json|us_macro_calendar\.ics|macro_cpi_ai\.json|news_data\.json|news_translations\.json|news_zh_cache\.json|options_intel\.json|ai_sector_stock_research\.json|serenity_verified\.json|decision_inputs\.json|intraday\.json|ohlcv\.json|dividend_quality\.json)|portfolio_50000_positions\.csv|portfolio_50000_transactions\.csv|portfolio_50000_txn_time\.csv|portfolio_50000_history\.csv)$'; then
             echo "::error::检测到非预期文件进入提交范围，已中止提交"
             exit 1
           fi

@@ -178,3 +178,11 @@
 
 - [x] **16.1 外部大模型网页版决议审计与赛马记账器（`ai_pm/import_external_verdict.py`）**：支持直接输入 Gemini / Claude / DeepSeek / ChatGPT 网页版原始回复（自动剥离 `<think>` 与 Markdown 代码块），按 10 条硬风控笼校验、输出相对 `X16_THERM` 的仓位 Diff，并可通过 `--enroll-arena` 零 API 费正式记入 `$50,000` 多模型影子赛马榜。
 - [x] **16.2 `ai_desk.html` 网页端即时 JSON 决议预检台（`#verdictImporterCard`）**：浏览器本地零后端实时预检外部大模型 JSON 回复、展示相对 `X16_THERM` 调仓 Diff 并一键生成赛马记账 CLI 命令，同步完成明/暗双模式真机视觉验收。
+
+---
+
+## 阶段 17：新闻行业利好/利空映射 + $0 实时期权结构雷达 + AI 行业/个股深度研报（已完成 ✅）
+
+- [x] **17.1 新闻→11 大行业利好/利空智能映射器（`dashboard/news_sector_mapper.py` + `fetch_news.py` + `translate_news.py` + `app.js`）**：结合宏观传导规则（加息/油价/关税/衰退/AI 算力）与直接行业关键词 + `deepseek-flash` 翻译同步标注，每条新闻旁渲染彩色行业利好/利空徽章，并在顶部聚合展示「今日新闻行业催化 Top 板块」。
+- [x] **17.2 `$0` 实时期权结构与筹码墙雷达（`dashboard/build_options_intel.py` → `dashboard/data/options_intel.json`）**：拉取 `SPY/QQQ`、11 大行业 ETF、实盘持仓与标普强势股实时期权链，精确计算 `ATM IV`、`±1σ` 预期波动、`PCR(OI/Vol)`、`25D IV Skew`、`Put Wall` 支撑、`Max Pain`、`Call Wall` 阻力与月度 OpEx 交割周预警（严格只读，绝不直接交易期权）。
+- [x] **17.3 AI 行业 ETF & 个股四维深度研报引擎（`dashboard/build_ai_sector_stock_research.py`）+ 前端上墙 + MCP 工具 #16**：融合趋势动量 × 桥水四象限 × 新闻催化 × 期权结构 × SEC 8-K/Form 4，升级首页行业板块研报卡片、个股 X-Ray 透视弹窗、MCP 工具 #16（`get_options_and_sector_research`）与 `dashboard-data.yml` 自动刷新链路（哈希缓存 1 次 `deepseek-flash` 增润）。

@@ -30,8 +30,10 @@ CACHE = REPO / "dashboard" / "data" / "news_translations.json"
 BATCH = 50
 
 SYSTEM = (
-    "你是财经新闻翻译。把用户给的英文标题逐条翻成简洁中文（不超过 40 字），"
-    "保留公司名/代码/数字。只输出 JSON 字符串数组，顺序与输入一致，不要解释。"
+    "你是资深美股财经翻译与行业研究分析师。把用户给的英文新闻标题逐条翻译为简洁中文（不超过 40 字，保留公司名/代码/数字），"
+    "并判断对美股大盘的情绪（bullish/bearish/neutral）以及直接受影响的 GICS 行业 ETF（仅限 XLK/XLC/XLF/XLE/XLV/XLI/XLY/XLP/XLU/XLB/XLRE，最多 2 个）。"
+    "严格只输出 JSON 数组，顺序与输入一致，每项格式："
+    '{"cn":"中文标题","sentiment":"bullish|bearish|neutral","sector_impacts":[{"ticker":"XLK","dir":"bullish|bearish","reason":"10字内理由"}]}。不要解释。'
 )
 
 
@@ -77,7 +79,17 @@ def translate_batch(titles):
         )
         m = re.search(r"\[.*\]", text or "", re.S)
         arr = json.loads(m.group(0)) if m else []
-        return [str(x).strip() for x in arr]
+        out = []
+        for x in arr:
+            if isinstance(x, dict):
+                out.append({
+                    "cn": str(x.get("cn") or x.get("headline_cn") or "").strip(),
+                    "sentiment": str(x.get("sentiment") or "").lower().strip(),
+                    "sector_impacts": x.get("sector_impacts") if isinstance(x.get("sector_impacts"), list) else [],
+                })
+            else:
+                out.append({"cn": str(x).strip(), "sentiment": "", "sector_impacts": []})
+        return out
     except Exception as exc:
         print(f"[WARN] 翻译失败：{exc}", file=sys.stderr)
         return []
@@ -112,21 +124,36 @@ def main(argv=None) -> int:
             pending.append(h)
 
     todo = pending[:BATCH]
+    meta_by_src = {}
     if todo:
         arr = translate_batch(todo)
-        for src, cn in zip(todo, arr):
+        for src, entry in zip(todo, arr):
+            cn = entry.get("cn") if isinstance(entry, dict) else str(entry)
             if cn:
                 cache[src] = cn
+                meta_by_src[src] = entry if isinstance(entry, dict) else {"cn": cn}
         for it in items:
             h = (it.get("headline") or "").strip()
             if h and not it.get("headline_cn") and cache.get(h):
                 it["headline_cn"] = cache[h]
+            if h in meta_by_src:
+                ent = meta_by_src[h]
+                if ent.get("sentiment") in ("bullish", "bearish", "neutral"):
+                    it["sentiment"] = ent["sentiment"]
+                if ent.get("sector_impacts"):
+                    it["sector_impacts"] = ent["sector_impacts"]
+
+    try:
+        from dashboard.news_sector_mapper import enrich_news_payload_with_sectors
+        enrich_news_payload_with_sectors(news)
+        _atomic_write(NEWS, news)
+    except Exception as exc:
+        print(f"[WARN] 行业影响汇总回写跳过：{exc}", file=sys.stderr)
 
     if not pending and not any(it.get("headline_cn") for it in items):
         print("[SKIP] 没有可翻译的标题", file=sys.stderr)
         return 0
 
-    # 只写翻译缓存，绝不回写 news_data.json（避免与新闻刷新工作流互相覆盖）。
     _atomic_write(CACHE, cache)
     done = sum(1 for it in items if it.get("headline_cn") or cache.get((it.get("headline") or "").strip()))
     print(f"[OK] 标题中文 {done}/{len(items)}（本次新增 {len(todo)}）", file=sys.stderr)
