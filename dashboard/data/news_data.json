@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T04:51:40Z",
+  "generated_at": "2026-12-18T05:21:44Z",
   "market_news": [
+    {
+      "headline": "How managers can coach their teams as AI changes the job",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html",
+      "datetime": 1797570061,
+      "summary": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure productivity, according to experts.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "随着人工智能改变工作，管理者如何指导他们的团队"
+    },
     {
       "headline": "Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap",
       "source": "Bloomberg.com",
@@ -133,11 +143,21 @@
       "headline_cn": "执行摘要：全球洞察 2027 年展望"
     },
     {
+      "headline": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
+      "source": "AP News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
+      "datetime": 1797543960,
+      "summary": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying AP News",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "人工智能股持续上涨，标普500指数大涨3.2%，道指涨逾千点"
+    },
+    {
       "headline": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5",
       "datetime": 1797543351,
-      "summary": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap Bloomberg",
+      "summary": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "美国股市因人工智能贸易的繁荣而飙升：市场总结"
@@ -161,26 +181,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "“这不太好”：霍华德·卢特尼克在参议院小组面前进行辩护时的六点收获"
-    },
-    {
-      "headline": "Cyberattacks disrupt unemployment claims and payments. Here’s where workers face delays",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/cyberattacks-unemployment-benefits.html",
-      "datetime": 1797542082,
-      "summary": "Some states are still working to restore full service for unemployment benefits. Here's where payments may be affected.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "网络攻击扰乱了失业救济申请和付款。这是工人面临延误的地方"
-    },
-    {
-      "headline": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaGJUelctd2dTbWJJMzVtME9wUVZQSmwwVkptV2UyQlJueGdCMUhSREpjaTlvdVpSVGIxVFM2c1RleFpoNTFtWkE2a0JpRllPNngxRDM5WEFPeUhVOXJwYV9iS3dmVUM2QlRpNkhOeE0yMW9aRENMd3FNX3BSMDVQV1I4NmQ?oc=5",
-      "datetime": 1797541524,
-      "summary": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying Yahoo! Finance Canada",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "人工智能股持续上涨，标普500指数大涨3.2%，道指涨逾千点"
     },
     {
       "headline": "Bonds could have a ‘sneakily good year’ in 2027. Where to invest now.",
@@ -253,16 +253,6 @@
       "headline_cn": "芝加哥联储古尔斯比警告人工智能正在构成“危险”的通胀威胁"
     },
     {
-      "headline": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability",
-      "source": "Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQb3J5NjB6U1EwbEpJQU5Wckl3ckV4VUJ2cDFNM1VOUWoxVmk4SElsT1dwTDVYMlZKcVljMnRwTW9Ka2YtckhMX2pka1NXZFRrVnFJblR1M0NKWEdhNzFRQ3dLbjMwd3pXTWpXd1pyR3lNdktlXzRjUGhNQnBFcE41Mm90RGFCQkxJd1pBS1JHaGNJY29tZXVxNy1ZaXJlTTBrN09OYkY2M1VReEJJdFRsZE9oMFE2azhGS21IclZFbUI1TklyQ0luSzlmaDl1bjJteWZIeTRVNXdxZkFPTEhfYm1ib1hWZklRTEZ5NDgyLUpoYzRvWHFnTUsyVVVId0I2RDJWRg?oc=5",
-      "datetime": 1797535771,
-      "summary": "US Federal Reserve Vice Chairman For Supervision Discusses The Promotion Of Global Financial Stability Legal 500",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美联储监管副主席讨论促进全球金融稳定"
-    },
-    {
       "headline": "Nvidia options did something interesting during Lutnick's testimony",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html",
@@ -281,6 +271,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "国会推翻特朗普对爱泼斯坦文件法案的否决；布兰奇表示司法部计划提出法律挑战"
+    },
+    {
+      "headline": "My S&P 500 Price Target For 2027",
+      "source": "A Wealth of Common Sense",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1zT2RZT2E4VkN6VEdkWUttdER2dXhnY05pSExOc1VQV0JyOWdELVZJVnhDa29iZ3lZbU5uWHQ3MkFOTkZ5OHBOUUFFRmxjZ2lLaEZhbVZTVEdQNWlQRkQ3UGh6Rk1HOXVKb2VsUk5fZzVUVm05MDhSSURUMV96QQ?oc=5",
+      "datetime": 1797533778,
+      "summary": "My S&P 500 Price Target For 2027 A Wealth of Common Sense",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "我的 2027 年标普 500 指数价格目标"
     }
   ],
   "ticker_news": {
