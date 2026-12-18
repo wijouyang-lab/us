@@ -1,7 +1,35 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T20:51:47Z",
+  "generated_at": "2026-12-18T21:06:58Z",
   "market_news": [
+    {
+      "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html",
+      "datetime": 1797627883,
+      "summary": "The one guarantee for investors in the final trading weeks of 2026 is that things could get very dicey.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "股市大幅反弹引发对未来一周圣诞老人反弹的谨慎希望",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+      "datetime": 1797627791,
+      "summary": "The major averages benefited massively from a two-day recovery in the stock market late in the week.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
     {
       "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
       "source": "CNBC Top News",
@@ -122,17 +150,6 @@
       ]
     },
     {
-      "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html",
-      "datetime": 1797623079,
-      "summary": "The one guarantee for investors in the final trading weeks of 2026 is that things could get very dicey.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "股市大幅反弹引发对未来一周圣诞老人反弹的谨慎希望",
-      "sector_impacts": []
-    },
-    {
       "headline": "Wall St Week Ahead: Inflation data headlines holiday-shortened week as investors hope for Santa rally",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
@@ -163,24 +180,6 @@
       "market_relevant": true,
       "headline_cn": "2027 年债券可能会迎来“偷偷摸摸的好年”。现在投资哪里。",
       "sector_impacts": []
-    },
-    {
-      "headline": "Nasdaq jumps 1% as market comeback continues for a third day: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-      "datetime": 1797620216,
-      "summary": "The major averages benefitted massively from a two-day recovery in the stock market late in the week.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "纳斯达克指数上涨 1%，市场连续第三天复苏：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
@@ -940,6 +939,11 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound:",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
             "title": "Equities climb in broad rally but Micron warning weighs on semis",
             "reason": "科技/半导体利好催化"
           },
@@ -947,11 +951,6 @@
             "dir": "bullish",
             "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 afte",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1082,6 +1081,11 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound:",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
             "title": "Equities climb in broad rally but Micron warning weighs on semis",
             "reason": "科技/半导体利好催化"
           },
@@ -1089,11 +1093,6 @@
             "dir": "bullish",
             "title": "Anthropic gains ground in corporate America as AI giant prepares to jo",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 afte",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
