@@ -1,12 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-18T12:06:38Z",
+  "generated_at": "2026-12-18T12:13:39Z",
   "market_news": [
     {
       "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-      "datetime": 1797595201,
+      "datetime": 1797595824,
       "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -20,7 +20,7 @@
       "summary": "Airlines including United and Delta say premium travel is the key to steady profits in the future.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润"
+      "headline_cn": "航空公司以前所未有的方式押注于富人，以推动未来几年的利润"
     },
     {
       "headline": "What’s next for Nvidia after Lutnick’s grilling in Congress",
@@ -41,6 +41,16 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "CD 销量激增——这就是 Z 世代推动实体音乐复兴的原因"
+    },
+    {
+      "headline": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+      "datetime": 1797593875,
+      "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap Bloomberg",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "随着美光科技缓和人工智能乐观情绪，美国股市涨势消退：市场总结"
     },
     {
       "headline": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
@@ -71,16 +81,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "如果我可以告诉每位投资者关于股市调整的一件事，那就是这个"
-    },
-    {
-      "headline": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "datetime": 1797591223,
-      "summary": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap Bloomberg",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美光科技期货下跌，比特币继续下滑：市场总结"
     },
     {
       "headline": "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction",
@@ -143,16 +143,6 @@
       "headline_cn": "您的 S&P 500 ETF 可能隐藏着隐秘的风险。投资者现在需要了解什么。"
     },
     {
-      "headline": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUUo2TFgtVGNyNUNjZzRqVkRIQU5PSWJYcjRHT1FtT28ySUptWGhDMnlVSWJkX3lLc0tmX1U5OHlPZzVBcG9MbENoMV9SRGw0YmZlTUIxWmVkaXUtdXRVVm9tRjF6SzUwakYwRHBIRHoydmVFZ3NuWGFiNzVDd3ZPZS04cVhZaHk2dGhBbkE2c3pramRLZVB4S2VRNmRac253cmhmeXpOd3ZNOXN1aThscHhRZXNUSHFEWXFsSDZHak9vSjFsclhRUldsVjRwQVdPUWdTMlROUGMyUQ?oc=5",
-      "datetime": 1797568200,
-      "summary": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "战争、美联储加息和三份负面就业报告无法阻止标普 500 指数盈利预期上升"
-    },
-    {
       "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
       "source": "CNBC Economy",
       "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
@@ -193,14 +183,24 @@
       "headline_cn": "埃隆·马斯克 (Elon Musk) 与 SpaceXSI 就马里兰州男子赌博成瘾和自杀提起诉讼"
     },
     {
-      "headline": "Jim Cramer says now is the time to scoop up shares of Amazon. Here's why",
+      "headline": "What stock market pessimists may be missing",
+      "source": "Invesco",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX3dBbGdfc0gzVDM2eTI0ZjZFR1VJM09oV0FUV3FKaEdaMllsX3o2dGs3UHVuRjM1RFN4Ym83QjBSQ0RRVURhTzF1RmhKLXd5ZHlNVlFTdEN2bXV4ejhTVG54R1RXOUMweXZMWlpfMXlCS2lmQ3AyTWdDaEF3dUwxYnZMRm5jWGt6ZHlBcWVBV3RwN09IcVZaNXdzbE92Smtya1pJaWZR?oc=5",
+      "datetime": 1797549334,
+      "summary": "What stock market pessimists may be missing Invesco",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "股市悲观主义者可能忽略了什么"
+    },
+    {
+      "headline": "FDA approves Novo's next-generation obesity injection, Glemway",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/17/jim-cramer-says-now-is-the-time-to-scoop-up-shares-of-amazon.html",
-      "datetime": 1797550046,
-      "summary": "CNBC’s Jim Cramer said Amazon’s stock is poised for a breakout.",
+      "url": "https://www.cnbc.com/2026/12/17/fda-approves-novos-next-generation-obesity-injection-glemway.html",
+      "datetime": 1797549312,
+      "summary": "It's the first approval of a product that combines GLP-1 – the active ingredient in Novo's Wegovy – with another compound that targets the amylin pathway.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "吉姆·克莱默表示，现在是买入亚马逊股票的时候了。这就是为什么"
+      "headline_cn": "FDA 批准 Novo 的下一代肥胖注射剂 Glemway"
     },
     {
       "headline": "Executive summary: Global Insight 2027 Outlook",
