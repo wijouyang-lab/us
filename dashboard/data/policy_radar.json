@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T15:36:09Z",
+  "generated_at": "2026-12-18T15:51:15Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,48 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 9,
     "金融监管": 10,
+    "关税贸易": 9,
+    "白宫财政": 9,
     "货币政策": 16,
-    "央行讲话": 12,
-    "关税贸易": 9
+    "央行讲话": 12
   },
   "high_impact_count": 24,
-  "zh_translated_count": 48,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "sec_regulatory",
+      "source_label": "SEC 金融监管公告",
+      "publisher": "SEC 金融监管公告",
+      "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+      "summary": "The Securities and Exchange Commission’s Division of Economic and Risk Analysis (DERA) published updated statistics and data visualizations covering key segments of the U.S. capital markets, including a notable increase in the proceeds raised through…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+      "published_at": "2026-12-18T13:50:00Z",
+      "date": "2026-12-18",
+      "tags": [
+        "金融监管"
+      ],
+      "impact": "medium",
+      "title_zh": ""
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Penn Wharton Budget Model",
+      "title": "Effective Tariff Rates and Revenues (Updated December 17, 2026) - Penn Wharton Budget Model",
+      "summary": "Effective Tariff Rates and Revenues (Updated December 17, 2026) Penn Wharton Budget Model",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPanRVek5WSFVNSHhMNXo0dlJTYXdNQzVrYzY2VmVjU3gwOGRpdm5Sb1VMSUNfNk1HOUw4aVRqWGphcFdyZGdzVnNaOUg3aDc2blJLbHNLMGlFN3hmTVJ1dC0zZHlkVm9CN1p4OUVYbll4OFhUV2VheGdRZmdxanlEWkVWS09zZHVWR0xEbXdNdlVWVkRQVlRscWtUVmpwRzVydWFBZzdVYlNMdV9TSnU5WFZB?oc=5",
+      "published_at": "2026-12-17T13:00:00Z",
+      "date": "2026-12-17",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "有效关税率和收入（2026 年 12 月 17 日更新）- 宾大沃顿商学院预算模型"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -425,22 +456,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Fortune",
-      "title": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost - Fortune",
-      "summary": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost Fortune",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONWk2VWwwTFY2dXE2VGZZTkhCeFA5RG9FN00ya2ZiXzN0TzFXc0gydHhZWUlXSUhCVTBtUDJpMzY1eXFyb2s2eVJydE1OUmxZNzAwSk1wekx4T0tMNFRqY29OY0g4dGNGaE1IWWlPLUZacXVqMzg5aW5lV0JVemZLYUFDbk4tM05tcUdUVzlwTGdzbW53dmc?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国每天花费 35 亿美元用于国债利息，而特朗普关税收入的宏伟计划甚至无法覆盖 20% 的成本 - 《财富》杂志"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "PBS",
       "title": "Why the Fed raised interest rates despite White House pressure - PBS",
       "summary": "Why the Fed raised interest rates despite White House pressure PBS",
@@ -468,21 +483,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会提议修订加密资产经纪交易商财务责任要求"
-    },
-    {
-      "category": "sec_regulatory",
-      "source_label": "SEC 金融监管公告",
-      "publisher": "SEC 金融监管公告",
-      "title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets",
-      "summary": "The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cross-border fraud and other misconduct affecting U.S. investors and markets and leading to…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
-      "published_at": "2026-12-08T12:10:05Z",
-      "date": "2026-12-08",
-      "tags": [
-        "金融监管"
-      ],
-      "impact": "medium",
-      "title_zh": "SEC 指控 26 名个人和 8 家外国和美国实体持续跨境努力保护美国投资者和市场"
     },
     {
       "category": "whitehouse_tariff",
