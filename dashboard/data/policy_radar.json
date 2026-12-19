@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T15:36:06Z",
+  "generated_at": "2026-12-19T15:51:02Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,32 +16,17 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 9,
+    "关税贸易": 10,
+    "白宫财政": 7,
     "货币政策": 16
   },
-  "high_impact_count": 24,
+  "high_impact_count": 25,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "House.gov",
-      "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
-      "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xMVVOa3RNRk9sMzBJdVlmLUtBMnlxNXNrZ3ZEYzlDdTF0OW1RTF8zNDNsLUUyd3ZOcTlVY0ZNdDc4QUptVjc0ZlNWWjhXSHdjTm03aERqY0owOGx0cEl0eDR3Zy0wdk9SNk5IWkE1Zm5xVW1kWk9ka1Nfd2ctUDQ?oc=5",
-      "published_at": "2026-12-19T04:04:02Z",
-      "date": "2026-12-19",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
-    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -285,6 +270,21 @@
       ],
       "impact": "high",
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure - Reuters",
+      "summary": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDdyRnJWYk9NM3h5ZFpJRmlydVBHdUg2SWhJQWpoU3VWN1djYWp4R3pYT0lNR3YxN1ZoZk5jSTlzcWUyZGNZNnV1eVUzcmwyYW42dDlIcjI5b3p4ZDFnalFNSTNKaDd3anZZQ0RORHB0ZUhYNUt6OFhFeDJyTHR3MWpyRlhJTE1nbXphTFFid0ZMQ20tbGdQU0V5OU5aZGxQYlZXMUg3cFZQWWN2amtFODdlQ1FGcXZKWUxMMlRVVk5LUzN5YVRUV1hVM2k2c2gtRWNXUVZ3VmZDdw?oc=5",
+      "published_at": "2026-12-13T00:25:17Z",
+      "date": "2026-12-13",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
     },
     {
       "category": "fed_speeches",
