@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T12:51:06Z",
+  "generated_at": "2026-12-19T13:07:15Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
     "关税贸易": 10,
-    "白宫财政": 7,
-    "货币政策": 16
+    "货币政策": 15
   },
-  "high_impact_count": 25,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "House.gov",
+      "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
+      "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xMVVOa3RNRk9sMzBJdVlmLUtBMnlxNXNrZ3ZEYzlDdTF0OW1RTF8zNDNsLUUyd3ZOcTlVY0ZNdDc4QUptVjc0ZlNWWjhXSHdjTm03aERqY0owOGx0cEl0eDR3Zy0wdk9SNk5IWkE1Zm5xVW1kWk9ka1Nfd2ctUDQ?oc=5",
+      "published_at": "2026-12-19T04:04:02Z",
+      "date": "2026-12-19",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
+    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -497,21 +512,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "MUFG Research",
-      "title": "December 2026 FOMC Recap - MUFG Research",
-      "summary": "December 2026 FOMC Recap MUFG Research",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZZlZaWEJfT0VBVDBjTzBqREVMNm1lSnhxWDBtMWszX2ktc2lnSENPenJDRE1abF9vRmVkdGhBdjV2RXFaZjdHcWRKbHBILVF4REQ1XzAzSDhiNHU2Q25sY3ZhUmVTOUxxTTI4OQ?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "货币政策"
-      ],
-      "impact": "high",
-      "title_zh": "2026 年 12 月 FOMC 回顾 - 三菱日联金融集团研究"
     },
     {
       "category": "fed_speeches",
