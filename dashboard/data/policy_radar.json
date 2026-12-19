@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T11:21:08Z",
+  "generated_at": "2026-12-19T11:36:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,15 +12,15 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 12,
-    "白宫财政": 8,
-    "货币政策": 14
+    "关税贸易": 11,
+    "白宫财政": 7,
+    "货币政策": 15
   },
   "high_impact_count": 25,
   "zh_translated_count": 48,
@@ -244,6 +244,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Bank of St. Louis",
+      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Bank of St. Louis",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcVFsb2FrZ2JDYU02amR5YjltbjM2dFo4NVlKbkYtd3d1dEdQVThzY0ZFM3NMWG8yMjdCS2xnay10TkltWjJGSnVNRmFGN19veFVmRXk3TW0wU1VZVS10YVVRTjlPZExucWpoRDVOM1FYSlRLd0FaREZaYmN0Zy1ZQ3M5UlNpMEtvY2p1VVk0RnIwSVg1WFE?oc=5",
+      "published_at": "2026-12-14T08:00:00Z",
+      "date": "2026-12-14",
+      "tags": [
+        "货币政策"
+      ],
+      "impact": "high",
+      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Reuters",
       "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure - Reuters",
       "summary": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure Reuters",
@@ -255,21 +270,6 @@
       ],
       "impact": "high",
       "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US opens tariff probes into imported batteries, storage systems - Reuters",
-      "summary": "US opens tariff probes into imported batteries, storage systems Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUJWRE5kYThhdzY2YmpwY09pTVZrdzAxejN3V20xVHl3NkdvdW5NcjE5Z09uUVR1UkJCaUMxUkZQMlNVTU5Va2N4QldEYWI4bzhGVHBrbnNuWnQzQjJ0ZHJPMXJOdHF2d2h0cDIyZXdRamxWblpyNkotUW5RZF9wNXNLNndUMUpGUFZrbGFmNndYV3hrRmc0NTBqaU92ZjFTM0pDZW96UGpYZlE?oc=5",
-      "published_at": "2026-12-11T23:09:09Z",
-      "date": "2026-12-11",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
     },
     {
       "category": "fed_speeches",
@@ -361,6 +361,21 @@
       ],
       "impact": "high",
       "title_zh": "押注特朗普关税大转变将大幅削减美国买家的铝成本 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "US opens tariff probes into imported batteries, storage systems - Reuters",
+      "summary": "US opens tariff probes into imported batteries, storage systems Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUJWRE5kYThhdzY2YmpwY09pTVZrdzAxejN3V20xVHl3NkdvdW5NcjE5Z09uUVR1UkJCaUMxUkZQMlNVTU5Va2N4QldEYWI4bzhGVHBrbnNuWnQzQjJ0ZHJPMXJOdHF2d2h0cDIyZXdRamxWblpyNkotUW5RZF9wNXNLNndUMUpGUFZrbGFmNndYV3hrRmc0NTBqaU92ZjFTM0pDZW96UGpYZlE?oc=5",
+      "published_at": "2026-12-11T08:00:00Z",
+      "date": "2026-12-11",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
@@ -467,22 +482,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Fortune",
-      "title": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost - Fortune",
-      "summary": "America is spending $3.5 billion a day in interest on the national debt—and Trump’s grand plan for tariff revenues doesn’t even cover 20% of the cost Fortune",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONWk2VWwwTFY2dXE2VGZZTkhCeFA5RG9FN00ya2ZiXzN0TzFXc0gydHhZWUlXSUhCVTBtUDJpMzY1eXFyb2s2eVJydE1OUmxZNzAwSk1wekx4T0tMNFRqY29OY0g4dGNGaE1IWWlPLUZacXVqMzg5aW5lV0JVemZLYUFDbk4tM05tcUdUVzlwTGdzbW53dmc?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国每天花费 35 亿美元用于国债利息，而特朗普关税收入的宏伟计划甚至无法覆盖 20% 的成本 - 《财富》杂志"
     },
     {
       "category": "whitehouse_tariff",
