@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T12:21:06Z",
+  "generated_at": "2026-12-19T12:35:59Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -18,9 +18,9 @@
   "tag_counts": {
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 10,
+    "关税贸易": 9,
     "白宫财政": 8,
-    "货币政策": 15
+    "货币政策": 16
   },
   "high_impact_count": 24,
   "zh_translated_count": 48,
@@ -224,21 +224,6 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-15T05:18:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
@@ -497,6 +482,21 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "MUFG Research",
+      "title": "December 2026 FOMC Recap - MUFG Research",
+      "summary": "December 2026 FOMC Recap MUFG Research",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZZlZaWEJfT0VBVDBjTzBqREVMNm1lSnhxWDBtMWszX2ktc2lnSENPenJDRE1abF9vRmVkdGhBdjV2RXFaZjdHcWRKbHBILVF4REQ1XzAzSDhiNHU2Q25sY3ZhUmVTOUxxTTI4OQ?oc=5",
+      "published_at": "2026-12-09T08:00:00Z",
+      "date": "2026-12-09",
+      "tags": [
+        "货币政策"
+      ],
+      "impact": "high",
+      "title_zh": "2026 年 12 月 FOMC 回顾 - 三菱日联金融集团研究"
     },
     {
       "category": "whitehouse_tariff",
