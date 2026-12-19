@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T20:36:13Z",
+  "generated_at": "2026-12-19T20:51:04Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,10 +16,10 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
     "关税贸易": 9,
+    "白宫财政": 8,
     "货币政策": 16
   },
   "high_impact_count": 24,
@@ -27,21 +27,6 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "House.gov",
-      "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
-      "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xMVVOa3RNRk9sMzBJdVlmLUtBMnlxNXNrZ3ZEYzlDdTF0OW1RTF8zNDNsLUUyd3ZOcTlVY0ZNdDc4QUptVjc0ZlNWWjhXSHdjTm03aERqY0owOGx0cEl0eDR3Zy0wdk9SNk5IWkE1Zm5xVW1kWk9ka1Nfd2ctUDQ?oc=5",
-      "published_at": "2026-12-19T04:04:02Z",
-      "date": "2026-12-19",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
-    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -512,6 +497,21 @@
       ],
       "impact": "high",
       "title_zh": "2026 年 12 月 FOMC 回顾 - 三菱日联金融集团研究"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Donald J. Trump signs the Bipartisan American Affordability and Jobs Act on permitting reform - The White House (.gov)",
+      "summary": "President Donald J. Trump signs the Bipartisan American Affordability and Jobs Act on permitting reform The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdzR4M1NYaW9RenRhVUFnTEVWOWltWnBaQXdSb05ka0pCRmFBOVZqbzc4M2RpbWJicDVLb2lyaHpfY1R1OUN0NEU3b0hIUG9IVERWVkdQdXlZczQtSmdPVDQ0WFF1LUF5VnVQMl95cUFEcy1TOEdOWTlxQVdRdVpyc3dEN0QtVEdhcXBpZ2ZNS1hFZEdPeV9iQnNaQndpcjZhMFNfakdhNnpEUV9QeEJJWTlMWGlnZkxjR3NxOGUyY0JJTHRBSDVSODdKajFMVmJEUW9SQg?oc=5",
+      "published_at": "2026-12-08T20:03:50Z",
+      "date": "2026-12-08",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "唐纳德·J·特朗普总统签署了允许改革的两党美国负担能力和就业法案 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
