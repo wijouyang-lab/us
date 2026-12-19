@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T10:21:06Z",
+  "generated_at": "2026-12-19T10:36:05Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -18,11 +18,11 @@
   "tag_counts": {
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 11,
-    "白宫财政": 7,
+    "关税贸易": 10,
+    "白宫财政": 8,
     "货币政策": 15
   },
-  "high_impact_count": 25,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -87,6 +87,21 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "HHS.gov",
+      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
+      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
+      "published_at": "2026-12-16T17:00:00Z",
+      "date": "2026-12-16",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
     },
     {
       "category": "sec_regulatory",
@@ -482,21 +497,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US details proposed tariff relief for new Audi plant, Republican senator says - Reuters",
-      "summary": "US details proposed tariff relief for new Audi plant, Republican senator says Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZmZ0NFNlZUxNMzNMTjJpbmJkTWdfTnJEel85a1l6OUxqYmdTUXBEdU95MnFFYnJsLXM1akxOMGJPblFPMk9HeHJIZlBtbWJrcXAzSGRxYms5aDFMSUlvWWdZY01pMjF5OVctZS04dzg4VmYwSzZBM0ExSWtPTnBGTm1JMmc5cllubHlCTTVOZExqYzZJcDROaE85ZlJ4WWZ2MjNXR1VSQlJ4dkJIUlB4N0kxTTZrSF8xWlp6VDlkV2RsTDFjdTF4b0pzT1V3ZUNUY0FwVw?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "共和党参议员表示，美国详细介绍了奥迪新工厂关税减免的提议 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
