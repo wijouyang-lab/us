@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-19T14:06:42Z",
+  "generated_at": "2026-12-19T14:21:40Z",
   "market_news": [
+    {
+      "headline": "The resilient S&P 500 is about to pull off a feat this year that it's never done before",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/19/sp-500-2026-eight-down-months.html",
+      "datetime": 1797689834,
+      "summary": "\"Stabilization in an a abnormal and resilient market\" is the takeaway from the market this week, said Joe Terranova.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "坚韧的标普 500 指数今年即将完成一项前所未有的壮举"
+    },
+    {
+      "headline": "S&P 500 prediction: 1941 ghost haunts US Stock Market benchmark index as Wall Street investors hope for Ch",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOd0s5aHA5N1VhcXR4UGhtUlVWX2NYcEFScF83SnEzd29GejJQc0JPN25sWE1idklEUW5mNk9JeUg1a3BjVnhIdGpNZG1JOURjRG9sQUF4aW9BeHVucnVfTHJwVnpTbWJRWkxyQ1ZOUUY1cU5xZzhNTnJIS0xzNzRVTDROZ2p4X3ZRY0YyRWkyUlVzMWZCV3JVT0ZiQjRSbE5EeTZSMDBPQ21XMi1YVEtTVmF1REtYdW1TcHhGWEwzOWpxTHVjNlc0THVPTWdtR2ZPZVNZR25STFFSZ3FUeDBkalQ4VzA2djVVcTdWQjZXLWRadlZ0dlZGQVZFMXpINzV4azZFcG1iaHBCMUpoV2dkQXVlZHM5WTlZX2t2eHVzSDR0d3VOZmprd2ZMOHNqdHI10gG2AkFVX3lxTFBoTHdWeUpDUklWQ2JtbXp4S1dUdXg2a0VIZmVKelpiNDhvWVhCVFYyTFVCUEx0T21qNTl5WS01SUtiZEthRHpzeEJ2cjQ0X0tzMzF3TFhOeEw0SXozQ0h0cmVUb0EzVFFzZmgtR3RnSWFhVTRLWWNpNk5TcnNxQjRUVmFkbEdvaHFmX3hvb2Q3WjhNU2xZMGhXVnpkOExoLTFYSnQ2V3lGZXF4WVFhYUpyVHpVZEpBSzA3SHZiY25SRTkxeGVSLUJWVzZlTjRzMmRsVWlIUUpZNnlTM2hTWTFjUEQ0YnY1V2dmU3JhT0pBdVV6TFZLaEhrU3ZsVzFKYUlNTThqN1RDOUFTcFpNRDNrUE1Udm1oelgtNFhQYXZPbHU2aHlpQnR3YWxBU1NhVGwxWkUtdFE?oc=5",
+      "datetime": 1797689595,
+      "summary": "S&P 500 prediction: 1941 ghost haunts US Stock Market benchmark index as Wall Street investors hope for Ch The Economic Times",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数预测：1941 年的幽灵困扰着美国股市基准指数，华尔街投资者希望看到这一点"
+    },
     {
       "headline": "2027 Outlook: American Pie In The Face, S&P 500 Is Headed Toward 5,000",
       "source": "Seeking Alpha",
@@ -10,7 +30,7 @@
       "summary": "2027 Outlook: American Pie In The Face, S&P 500 Is Headed Toward 5,000 Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "2027 年展望：美国的馅饼在脸上，标准普尔 500 指数将迈向 5,000 点"
     },
     {
       "headline": "Buy these stocks that have more room to run in 2027 and beyond, Bank of America says",
@@ -20,7 +40,17 @@
       "summary": "Bank of America named several stocks that are positioned well for 2027 and beyond.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国银行表示，购买这些在 2027 年及以后有更大运行空间的股票"
+    },
+    {
+      "headline": "Gen Zers nearing 30 feel ready to grow up. Will the world let them?",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/2026/12/19/oldest-gen-zers-turning-30.html",
+      "datetime": 1797685802,
+      "summary": "CNBC Make It asked over 500 Gen Zers on the verge of turning 30 about whether “adulthood” looks anything like they thought it would.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "年近 30 的 Z 世代感觉自己已经做好了成长的准备。世界会允许他们吗？"
     },
     {
       "headline": "Democrats disagree on how urgently to pursue key issues like Medicare for All, CNBC survey finds",
@@ -30,32 +60,7 @@
       "summary": "A recent CNBC survey shows policy gaps between voters who identify with the Democratic Socialists of America and other Democrats.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        },
-        {
-          "ticker": "XLV",
-          "name_zh": "医疗健康",
-          "dir": "bearish",
-          "reason": "医疗/医药利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "The mail carrier earning $44K a year who wants to be a TikTok star: 'If I have a shot at creating a fulfilling life, then I want to give it my all'",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
-      "datetime": 1797685201,
-      "summary": "Katrina Richardson works as a USPS mail carrier and makes money creating content on the side.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "年收入 4.4 万美元的邮递员想成为 TikTok 明星：“如果我有机会创造充实的生活，那么我想全力以赴”",
-      "sector_impacts": []
+      "headline_cn": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧"
     },
     {
       "headline": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
@@ -65,15 +70,7 @@
       "summary": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "9家华尔街银行预测：2027年标普500指数将上涨19.2%",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "9家华尔街银行预测：2027年标普500指数将上涨19.2%"
     },
     {
       "headline": "Goldman Sachs: How the S&P 500 Lost Six Months in Three Trading Days",
@@ -83,15 +80,7 @@
       "summary": "Goldman Sachs: How the S&P 500 Lost Six Months in Three Trading Days The Dark Side Of The Boom",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "高盛：标准普尔 500 指数如何在三个交易日内损失六个月",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "高盛：标准普尔 500 指数如何在三个交易日内损失六个月"
     },
     {
       "headline": "Anthropic-Nvidia deal rescues chip stocks, easing market worries",
@@ -101,15 +90,7 @@
       "summary": "Anthropic-Nvidia deal rescues chip stocks, easing market worries Detroit Free Press",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Anthrotic-Nvidia 交易拯救了芯片股，缓解了市场担忧",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "Anthrotic-Nvidia 交易拯救了芯片股，缓解了市场担忧"
     },
     {
       "headline": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
@@ -119,8 +100,7 @@
       "summary": "Wall Street analysts say the Disney flywheel and increased engagement will fuel revenue tied to popular franchises, but ultimately content remains the engine.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "《复仇者联盟：世界末日》将首席执行官乔什·达马罗的“同一个迪士尼”战略作为重点",
-      "sector_impacts": []
+      "headline_cn": "《复仇者联盟：世界末日》将首席执行官乔什·达马罗的“同一个迪士尼”战略作为重点"
     },
     {
       "headline": "Ten Wall Street Banks Weigh In on 2027 U.S. Stocks, With the Most Bullish Calling for the S&P 500 to Hit 9,000",
@@ -130,8 +110,7 @@
       "summary": "Ten Wall Street Banks Weigh In on 2027 U.S. Stocks, With the Most Bullish Calling for the S&P 500 to Hit 9,000 BigGo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "十家华尔街银行关注2027年美股，最看涨标普500指数将触及9000点",
-      "sector_impacts": []
+      "headline_cn": "十家华尔街银行关注2027年美股，最看涨标普500指数将触及9000点"
     },
     {
       "headline": "Trump presses South Korea on trade gap, troop costs at summit",
@@ -141,8 +120,7 @@
       "summary": "President Trump threatened to withdraw U.S. troops from South Korea unless Seoul pays more for their presence and eliminates its trade surplus with the U.S.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普在峰会上就贸易逆差和部队费用问题向韩国施压",
-      "sector_impacts": []
+      "headline_cn": "特朗普在峰会上就贸易逆差和部队费用问题向韩国施压"
     },
     {
       "headline": "5 Wall Street Banks See the S&P 500 at 8,700+ in 2027 — and History Backs Them Up",
@@ -152,8 +130,7 @@
       "summary": "5 Wall Street Banks See the S&P 500 at 8,700+ in 2027 — and History Backs Them Up Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "5 家华尔街银行预计 2027 年标准普尔 500 指数将达到 8,700 点以上——历史也证实了这一点",
-      "sector_impacts": []
+      "headline_cn": "5 家华尔街银行预计 2027 年标准普尔 500 指数将达到 8,700 点以上——历史也证实了这一点"
     },
     {
       "headline": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next.",
@@ -163,8 +140,7 @@
       "summary": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "股市正在经历 155 年来仅出现过两次的事情。历史表明这可能是下一个。",
-      "sector_impacts": []
+      "headline_cn": "股市正在经历 155 年来仅出现过两次的事情。历史表明这可能是下一个。"
     },
     {
       "headline": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here's What Happens Next",
@@ -174,8 +150,7 @@
       "summary": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here's What Happens Next 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数即将迎来 1941 年最后一次出现的严峻里程碑。98 年的市场历史表明接下来会发生什么",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数即将迎来 1941 年最后一次出现的严峻里程碑。98 年的市场历史表明接下来会发生什么"
     },
     {
       "headline": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
@@ -185,8 +160,7 @@
       "summary": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "盗版的 GTA VI 控制台版本如何在 PC 上运行，部分归功于 AI",
-      "sector_impacts": []
+      "headline_cn": "盗版的 GTA VI 控制台版本如何在 PC 上运行，部分归功于 AI"
     },
     {
       "headline": "Countries are racing to build small nuclear reactors. They disagree on who should pay",
@@ -196,8 +170,7 @@
       "summary": "Nuclear is back in fashion — and governments are turning to cheaper, quicker small modular reactors.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "各国竞相建造小型核反应堆。他们对于谁应该付钱存在分歧",
-      "sector_impacts": []
+      "headline_cn": "各国竞相建造小型核反应堆。他们对于谁应该付钱存在分歧"
     },
     {
       "headline": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
@@ -207,8 +180,7 @@
       "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国士兵因马杜罗袭击案在Polymarket投注案中犯有电汇欺诈罪",
-      "sector_impacts": []
+      "headline_cn": "美国士兵因马杜罗袭击案在Polymarket投注案中犯有电汇欺诈罪"
     },
     {
       "headline": "Wall St Week: Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
@@ -218,8 +190,7 @@
       "summary": "Wall St Week: Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "华尔街一周：未来通胀数据成为假期缩短的一周的头条新闻，因为投资者希望圣诞老人反弹",
-      "sector_impacts": []
+      "headline_cn": "华尔街一周：未来通胀数据成为假期缩短的一周的头条新闻，因为投资者希望圣诞老人反弹"
     },
     {
       "headline": "Stocks close higher for third day but Micron weighs on chip rally",
@@ -229,15 +200,7 @@
       "summary": "Stocks close higher for third day but Micron weighs on chip rally Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "股市连续第三天收高，但美光科技拖累芯片反弹",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "股市连续第三天收高，但美光科技拖累芯片反弹"
     },
     {
       "headline": "Trump says he wants Fed's Cook out, as Hassett prepares report",
@@ -247,8 +210,7 @@
       "summary": "The president will \"sometime soon\" will receive a report with a recommendation on whether to remove the Federal Reserve Governor Lisa Cook.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普表示他希望美联储库克下台，哈塞特正在准备报告",
-      "sector_impacts": []
+      "headline_cn": "特朗普表示他希望美联储库克下台，哈塞特正在准备报告"
     },
     {
       "headline": "Luigi Mangione sentenced to more than 35 years in prison for killing health insurance CEO",
@@ -258,19 +220,7 @@
       "summary": "Prosecutors recommended a life sentence, and Mangione's lawyers asked for no more than 25 years in prison.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Luigi Mangione 因杀害健康保险首席执行官而被判处 35 年以上监禁",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US stocks surge over 1% as S&P 500 closes above 7,300",
-      "source": "Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNU3pwV05OU1dwaUQ0dldac3FxOEd2ejNURWhwd2dsSFlVcm5TMHVyY1E1TE50ZGFobmlOY1lPS2pTNFNGYjQ0WTRCa1M3elB4QlFoUVdmZmpNMl9Lcl91YXpOa09PenFQY2RtZGFGTmVtdFJkQ0ZoZUItNWdKZVVyci1vS0liSFVrbnNic25PN3MzZw?oc=5",
-      "datetime": 1797637341,
-      "summary": "US stocks surge over 1% as S&P 500 closes above 7,300 Anadolu Ajansı",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数收于 7,300 点上方，美股飙升逾 1%",
-      "sector_impacts": []
+      "headline_cn": "Luigi Mangione 因杀害健康保险首席执行官而被判处 35 年以上监禁"
     },
     {
       "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
@@ -280,27 +230,7 @@
       "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降"
     },
     {
       "headline": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
@@ -310,8 +240,7 @@
       "summary": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue? Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日股市，12 月 18 日：随着标准普尔 500 指数重回 7,300 点，股市再次飙升。涨势能否继续？",
-      "sector_impacts": []
+      "headline_cn": "今日股市，12 月 18 日：随着标准普尔 500 指数重回 7,300 点，股市再次飙升。涨势能否继续？"
     },
     {
       "headline": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
@@ -321,15 +250,7 @@
       "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Anthropic 飙升 12%，市值首次突破 2 万亿美元",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "Anthropic 飙升 12%，市值首次突破 2 万亿美元"
     },
     {
       "headline": "Tech Volatility, Broader Resilience",
@@ -339,8 +260,7 @@
       "summary": "Tech Volatility, Broader Resilience BNY",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "技术波动，更广泛的弹性",
-      "sector_impacts": []
+      "headline_cn": "技术波动，更广泛的弹性"
     },
     {
       "headline": "The stock market is not the economy. Or is it?",
@@ -350,8 +270,7 @@
       "summary": "The stock market is not the economy. Or is it? Marketplace.org",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "股市不是经济。或者是吗？",
-      "sector_impacts": []
+      "headline_cn": "股市不是经济。或者是吗？"
     },
     {
       "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
@@ -361,19 +280,7 @@
       "summary": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html",
-      "datetime": 1797627883,
-      "summary": "The one guarantee for investors in the final trading weeks of 2026 is that things could get very dicey.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "股市大幅反弹引发对未来一周圣诞老人反弹的谨慎希望",
-      "sector_impacts": []
+      "headline_cn": "巧克力、啤酒和汽车零部件曾经为铁锈地带的这个角落提供了燃料。美光 1000 亿美元的 AI 芯片赌注来了"
     }
   ],
   "ticker_news": {
@@ -813,243 +720,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
-    "top_bullish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Anthrotic-Nvidia 交易拯救了芯片股，缓解了市场担忧",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "股市连续第三天收高，但美光科技拖累芯片反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "9家华尔街银行预测：2027年标普500指数将上涨19.2%",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "高盛：标准普尔 500 指数如何在三个交易日内损失六个月",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧",
-            "reason": "医疗/医药利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Anthrotic-Nvidia 交易拯救了芯片股，缓解了市场担忧",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "股市连续第三天收高，但美光科技拖累芯片反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "9家华尔街银行预测：2027年标普500指数将上涨19.2%",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "高盛：标准普尔 500 指数如何在三个交易日内损失六个月",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "CNBC 调查发现，民主党人对于解决全民医疗保险等关键问题的紧迫程度存在分歧",
-            "reason": "医疗/医药利空承压"
-          }
-        ]
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }
