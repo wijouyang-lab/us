@@ -1,13 +1,13 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-19T15:51:37Z",
+  "generated_at": "2026-12-19T16:06:40Z",
   "market_news": [
     {
-      "headline": "You're not a bad person if you feel weird about a friend's big work win, says expert—here's how to handle it",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/make-it/2026/12/19/what-to-do-when-you-feel-weird-about-a-friends-big-work-win.html",
-      "datetime": 1797694201,
-      "summary": "Friendship expert Anna Goldfarb shares her best advice for how to navigate complicated feelings about your friend's successes.",
+      "headline": "The S&P 500 Is Sitting On A Powder Keg: My Market Outlook Prediction For 2027 (SPY)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVHEwY2RrNGdPcUE4ZU1UOEZjVzJmNTIwWDRCSHRsaHRGUWpCbldmWWRKek53Y2d0MFNMVmVqZmpXeVR3VWRBM2QxSllHcENvN1FRV3ptZ0VfcWstRFJ3dHNOSTEwRzA0ODdBSFllQUFGTWdUd0wyaTNZOHhNUzNPMldhU1Y5MkRFZG1fRWVoZUxieGIwOU9HOWxvd0w4SEk2UU9aT0lHcWJjWmFiV0U3MDVCeUlNYmJ0WHJ6OTdB?oc=5",
+      "datetime": 1797695686,
+      "summary": "The S&P 500 Is Sitting On A Powder Keg: My Market Outlook Prediction For 2027 (SPY) Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -285,16 +285,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 Quarterly Dividend Index",
-      "source": "CME Group",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdWs0UFFZcDVsalBOSWplYnR2OXJDdHo4MWhvQXdYZDhlR0N3dkFhcjFlV1RBUmxaaGdOXzgzZEtuV2IzNUVULWFGQzFpUHV1MFpwMkFCU2kzVkx1NUZNenVUbFRBXzFaMXRPNURrWlFvZGFxdzdWaFZwenp2TkVieEtEWTVJRVBBZFFYdHd3?oc=5",
-      "datetime": 1797638400,
-      "summary": "S&P 500 Quarterly Dividend Index CME Group",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "Luigi Mangione sentenced to more than 35 years in prison for killing health insurance CEO",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/18/mangione-due-for-sentencing-in-health-insurance-ceo-killing-case.html",
@@ -363,6 +353,23 @@
       "market_relevant": true,
       "headline_cn": "技术波动，更广泛的弹性",
       "sector_impacts": []
+    },
+    {
+      "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+      "datetime": 1797629988,
+      "summary": "The major averages benefited massively from a three-day recovery in the stock market late in the week.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -810,9 +817,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -880,9 +887,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",

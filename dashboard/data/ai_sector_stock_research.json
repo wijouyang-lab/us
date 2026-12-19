@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-19T15:51:40Z",
+  "generated_at": "2026-12-19T16:06:43Z",
   "asof_date": "2026-12-18",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -92,9 +92,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -162,9 +162,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -782,20 +782,20 @@
       "ret_63d_pct": -13.64,
       "rel_spy_63d_pct": -7.68,
       "above_sma200": false,
-      "composite_score": 35.4,
+      "composite_score": 37.2,
       "rating": "AVOID",
       "rating_zh": "回避 Avoid",
       "resonance_tag": "消息催化但趋势未反转",
       "pillars": {
         "trend": 26.3,
         "macro": 32.0,
-        "news": 72.0,
+        "news": 83.0,
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "samples": [
           {
             "dir": "bullish",
@@ -828,7 +828,7 @@
         "signal_zh": "看跌偏斜陡峭 (+6.2%) · 机构抢购尾部保险 · Put Wall 支撑 $142.5 / Max Pain $165 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +7.8%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +7.8%，若收复年线有望触发均值回归；近24h新闻录得 4 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-2.8%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+6.21%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.35% (IV 27.03%)。",
       "key_levels": {
         "close": 168.27,
@@ -1087,13 +1087,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.7,
+      "composite_score": 65.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 35.4,
+        "sector_tailwind": 37.2,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1110,7 +1110,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 37 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.72%（ATM IV 6.33%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1193,6 +1193,33 @@
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $136.09 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "sector_etf": "XLK",
+      "close": 222.15,
+      "ret_20d_pct": 0.44,
+      "ret_63d_pct": 20.92,
+      "rel_spy_63d_pct": 26.87,
+      "vol60_pct": 58.0,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 189.91,
+      "composite_score": 60.5,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 78.6,
+        "sector_tailwind": 37.2,
+        "options": 50.0,
+        "event_safety": 55.0
+      },
+      "options_snapshot": null,
+      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 37 (回避 Avoid)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    {
       "ticker": "APP",
       "sector": "Communication Services",
       "sector_etf": "XLC",
@@ -1230,33 +1257,6 @@
       "bull_thesis_zh": "63日相对标普超额 +55.5%（20日 +41.2%，距200日线 +22.2%），60日年化波动 93.2%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.58%（ATM IV 57.27%，PCR 0.44）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $400.0 / Call Wall 阻力 $600.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $363.87 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    {
-      "ticker": "ACN",
-      "sector": "Information Technology",
-      "sector_etf": "XLK",
-      "close": 222.15,
-      "ret_20d_pct": 0.44,
-      "ret_63d_pct": 20.92,
-      "rel_spy_63d_pct": 26.87,
-      "vol60_pct": 58.0,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 189.91,
-      "composite_score": 60.1,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 78.6,
-        "sector_tailwind": 35.4,
-        "options": 50.0,
-        "event_safety": 55.0
-      },
-      "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "NCLH",
@@ -1572,13 +1572,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.7,
+      "composite_score": 65.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 35.4,
+        "sector_tailwind": 37.2,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1595,7 +1595,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 37 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.72%（ATM IV 6.33%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1677,6 +1677,33 @@
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±13.48%（ATM IV 49.57%，PCR 0.79）；筹码墙参考：Put Wall 支撑 $120.0 / Max Pain $150.0 / Call Wall 阻力 $200.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $136.09 或有效击穿 Put Wall $120.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
+    "ACN": {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "sector_etf": "XLK",
+      "close": 222.15,
+      "ret_20d_pct": 0.44,
+      "ret_63d_pct": 20.92,
+      "rel_spy_63d_pct": 26.87,
+      "vol60_pct": 58.0,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 189.91,
+      "composite_score": 60.5,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 78.6,
+        "sector_tailwind": 37.2,
+        "options": 50.0,
+        "event_safety": 55.0
+      },
+      "options_snapshot": null,
+      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 37 (回避 Avoid)。",
+      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
     "APP": {
       "ticker": "APP",
       "sector": "Communication Services",
@@ -1715,33 +1742,6 @@
       "bull_thesis_zh": "63日相对标普超额 +55.5%（20日 +41.2%，距200日线 +22.2%），60日年化波动 93.2%；所属 Communication Services (XLC) 综合评分为 52 (中性)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±15.58%（ATM IV 57.27%，PCR 0.44）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $400.0 / Call Wall 阻力 $600.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $363.87 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    "ACN": {
-      "ticker": "ACN",
-      "sector": "Information Technology",
-      "sector_etf": "XLK",
-      "close": 222.15,
-      "ret_20d_pct": 0.44,
-      "ret_63d_pct": 20.92,
-      "rel_spy_63d_pct": 26.87,
-      "vol60_pct": 58.0,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 189.91,
-      "composite_score": 60.1,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 78.6,
-        "sector_tailwind": 35.4,
-        "options": 50.0,
-        "event_safety": 55.0
-      },
-      "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
-      "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "NCLH": {
       "ticker": "NCLH",
