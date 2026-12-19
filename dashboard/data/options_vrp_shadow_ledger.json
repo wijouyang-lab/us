@@ -18,7 +18,7 @@
       "vix_ratio": 0.9432
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-17",
       "nav": 50008.51,
       "return_pct": 0.017,
       "open_spreads": 0,
@@ -32,13 +32,13 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-18T22:21:49Z",
-  "asof_date": "2026-12-18",
+  "updated_at": "2026-12-19T02:22:02Z",
+  "asof_date": "2026-12-17",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
-    "asof_date": "2026-12-18",
-    "spy_price": 727.39,
-    "spy_sma50": 742.0,
+    "asof_date": "2026-12-17",
+    "spy_price": 719.14,
+    "spy_sma50": 742.93,
     "spy_above_sma50": false,
     "vix": 17.39,
     "vix3m": 20.29,
