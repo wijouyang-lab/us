@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T11:36:06Z",
+  "generated_at": "2026-12-19T11:51:01Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 11,
-    "白宫财政": 7,
+    "关税贸易": 10,
     "货币政策": 15
   },
-  "high_impact_count": 25,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "House.gov",
+      "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
+      "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xMVVOa3RNRk9sMzBJdVlmLUtBMnlxNXNrZ3ZEYzlDdTF0OW1RTF8zNDNsLUUyd3ZOcTlVY0ZNdDc4QUptVjc0ZlNWWjhXSHdjTm03aERqY0owOGx0cEl0eDR3Zy0wdk9SNk5IWkE1Zm5xVW1kWk9ka1Nfd2ctUDQ?oc=5",
+      "published_at": "2026-12-19T04:04:02Z",
+      "date": "2026-12-19",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
+    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -87,6 +102,21 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "HHS.gov",
+      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
+      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
+      "published_at": "2026-12-16T17:00:00Z",
+      "date": "2026-12-16",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
     },
     {
       "category": "sec_regulatory",
@@ -272,6 +302,21 @@
       "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "US opens tariff probes into imported batteries, storage systems - Reuters",
+      "summary": "US opens tariff probes into imported batteries, storage systems Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUJWRE5kYThhdzY2YmpwY09pTVZrdzAxejN3V20xVHl3NkdvdW5NcjE5Z09uUVR1UkJCaUMxUkZQMlNVTU5Va2N4QldEYWI4bzhGVHBrbnNuWnQzQjJ0ZHJPMXJOdHF2d2h0cDIyZXdRamxWblpyNkotUW5RZF9wNXNLNndUMUpGUFZrbGFmNndYV3hrRmc0NTBqaU92ZjFTM0pDZW96UGpYZlE?oc=5",
+      "published_at": "2026-12-11T23:09:09Z",
+      "date": "2026-12-11",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
+    },
+    {
       "category": "fed_speeches",
       "source_label": "美联储官员讲话",
       "publisher": "美联储官员讲话",
@@ -361,21 +406,6 @@
       ],
       "impact": "high",
       "title_zh": "押注特朗普关税大转变将大幅削减美国买家的铝成本 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US opens tariff probes into imported batteries, storage systems - Reuters",
-      "summary": "US opens tariff probes into imported batteries, storage systems Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUJWRE5kYThhdzY2YmpwY09pTVZrdzAxejN3V20xVHl3NkdvdW5NcjE5Z09uUVR1UkJCaUMxUkZQMlNVTU5Va2N4QldEYWI4bzhGVHBrbnNuWnQzQjJ0ZHJPMXJOdHF2d2h0cDIyZXdRamxWblpyNkotUW5RZF9wNXNLNndUMUpGUFZrbGFmNndYV3hrRmc0NTBqaU92ZjFTM0pDZW96UGpYZlE?oc=5",
-      "published_at": "2026-12-11T08:00:00Z",
-      "date": "2026-12-11",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
@@ -482,36 +512,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US details proposed tariff relief for new Audi plant, Republican senator says - Reuters",
-      "summary": "US details proposed tariff relief for new Audi plant, Republican senator says Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZmZ0NFNlZUxNMzNMTjJpbmJkTWdfTnJEel85a1l6OUxqYmdTUXBEdU95MnFFYnJsLXM1akxOMGJPblFPMk9HeHJIZlBtbWJrcXAzSGRxYms5aDFMSUlvWWdZY01pMjF5OVctZS04dzg4VmYwSzZBM0ExSWtPTnBGTm1JMmc5cllubHlCTTVOZExqYzZJcDROaE85ZlJ4WWZ2MjNXR1VSQlJ4dkJIUlB4N0kxTTZrSF8xWlp6VDlkV2RsTDFjdTF4b0pzT1V3ZUNUY0FwVw?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "共和党参议员表示，美国详细介绍了奥迪新工厂关税减免的提议 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Donald J. Trump signs the Bipartisan American Affordability and Jobs Act on permitting reform - The White House (.gov)",
-      "summary": "President Donald J. Trump signs the Bipartisan American Affordability and Jobs Act on permitting reform The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdzR4M1NYaW9RenRhVUFnTEVWOWltWnBaQXdSb05ka0pCRmFBOVZqbzc4M2RpbWJicDVLb2lyaHpfY1R1OUN0NEU3b0hIUG9IVERWVkdQdXlZczQtSmdPVDQ0WFF1LUF5VnVQMl95cUFEcy1TOEdOWTlxQVdRdVpyc3dEN0QtVEdhcXBpZ2ZNS1hFZEdPeV9iQnNaQndpcjZhMFNfakdhNnpEUV9QeEJJWTlMWGlnZkxjR3NxOGUyY0JJTHRBSDVSODdKajFMVmJEUW9SQg?oc=5",
-      "published_at": "2026-12-08T20:03:50Z",
-      "date": "2026-12-08",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "唐纳德·J·特朗普总统签署了允许改革的两党美国负担能力和就业法案 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
