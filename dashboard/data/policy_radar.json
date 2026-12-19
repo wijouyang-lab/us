@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T18:36:00Z",
+  "generated_at": "2026-12-19T18:51:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 10,
-    "白宫财政": 7,
+    "关税贸易": 9,
     "货币政策": 16
   },
-  "high_impact_count": 25,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "House.gov",
+      "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
+      "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xMVVOa3RNRk9sMzBJdVlmLUtBMnlxNXNrZ3ZEYzlDdTF0OW1RTF8zNDNsLUUyd3ZOcTlVY0ZNdDc4QUptVjc0ZlNWWjhXSHdjTm03aERqY0owOGx0cEl0eDR3Zy0wdk9SNk5IWkE1Zm5xVW1kWk9ka1Nfd2ctUDQ?oc=5",
+      "published_at": "2026-12-19T04:04:02Z",
+      "date": "2026-12-19",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
+    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -133,21 +148,6 @@
       ],
       "impact": "high",
       "title_zh": "鲍曼，美国经济的逆流和货币政策前景"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "PeopleForBikes",
-      "title": "2026 Bike Industry Trade and Tariff Updates - PeopleForBikes",
-      "summary": "2026 Bike Industry Trade and Tariff Updates PeopleForBikes",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1LZmh6bW1WUy12S2RJTVhUSE9aMDdQRkYtZmhhUFJSaklEaDBrdDl1eFJuand6RExvc242S3BteUFMcVlkMFRIMElzZm1WRFFEZFg1Zmx6S0NkemVWWWJSRDRmYTVZWmlKdHVTTWlvUTVPR3hhTkduOQ?oc=5",
-      "published_at": "2026-12-16T08:00:00Z",
-      "date": "2026-12-16",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "2026 年自行车行业贸易和关税更新 - PeopleForBikes"
     },
     {
       "category": "whitehouse_tariff",
