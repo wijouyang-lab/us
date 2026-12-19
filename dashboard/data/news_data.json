@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-19T10:06:34Z",
+  "generated_at": "2026-12-19T10:21:40Z",
   "market_news": [
+    {
+      "headline": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNzhSZkx4Y1BtR1UxZmVvR2FLYnA5TmVZV1MtbEhZRHlVLW1xekRGM1RoTG5sSzJtWG5wZHBWSmJCaGJDZjhCeV9LRUtDOV94Z2poajFqTDczeTJmeFZfaTZKQTF3ZHZXT1lkY3ZpVVpUV3QybjE1cUJDOE5ud2l6QXlxdXV2ZWV2NWRFZjktS1lFNDlsTjliLUJveC1MMXRZQlBtelBHcGF5U3F1Vi00RE5Qd2tjUERFMTNfaEstaXhQdUpJTk5IamlBOF9iYV9yeGM0cTlFVmdvYWRPV3ZIZWNUeGtxZG8?oc=5",
+      "datetime": 1797673802,
+      "summary": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here's What Happens Next",
       "source": "24/7 Wall St.",
@@ -20,6 +30,17 @@
       "summary": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
       "sentiment": "neutral",
       "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5",
+      "datetime": 1797670499,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE",
       "sector_impacts": []
     },
     {
@@ -112,24 +133,6 @@
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数收于 7,300 点上方，美股飙升逾 1%",
       "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 and Nasdaq Composite recorded strongest three-day gains since April 2025",
-      "source": "Beinsure",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVWVHYTdrRkhnX1k3bk5ic3hiQ3pEMzdBTVl6enhfMGZxQWVQdzhpOU9ENzBZVDQzbTBiUnNQVXE0NUN3V0U0RUFZZXc2SmpnTHBtMjY4ZXVHVVF2Y0ZYal84cDBMZTRwd1QzaVpoaHY3Tmt2M2RxdzVVb21iUml3bHI1ZE9HeVpiZW13NVh4eEJnbXJOWmk0b1BVeU1SZFA1c1dNVjVFWTF5Zw?oc=5",
-      "datetime": 1797635078,
-      "summary": "S&P 500 and Nasdaq Composite recorded strongest three-day gains since April 2025 Beinsure",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数和纳斯达克综合指数创下 2025 年 4 月以来最强劲的三日涨幅",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
@@ -397,17 +400,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Friday: Fortinet, Carnival, Darden Restaurants, Nike, Micron & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1797617270,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周五涨幅最大的股票：Fortinet、嘉年华、达顿餐厅、耐克、美光等",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -855,9 +847,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 7,
+        "bullish_count": 6,
         "bearish_count": 3,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -870,9 +862,9 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数和纳斯达克综合指数创下 2025 年 4 月以来最强劲的三日涨幅",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -944,9 +936,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 7,
+        "bullish_count": 6,
         "bearish_count": 3,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -959,9 +951,9 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数和纳斯达克综合指数创下 2025 年 4 月以来最强劲的三日涨幅",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
