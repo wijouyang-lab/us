@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-20T12:21:41Z",
+  "generated_at": "2026-12-20T12:36:39Z",
   "asof_date": "2026-12-18",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -87,8 +87,32 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 2,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "AI股票遭抛售，标普500指数蒸发逾4.5万亿美元，英伟达占比近60%",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
       {
         "ticker": "XLF",
         "name_zh": "金融",
@@ -114,26 +138,16 @@
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 3,
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 1,
+        "bearish_count": 0,
         "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "AI股票遭抛售，标普500指数蒸发逾4.5万亿美元，英伟达占比近60%",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高",
-            "reason": "科技/半导体利好催化"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "油价上行直接增厚油企盈利"
           }
         ]
       }
@@ -148,8 +162,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "燃油成本上涨挤压航空/物流利润"
           }
         ]
       },
@@ -176,8 +190,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "高油价挤压居民可选消费预算"
           }
         ]
       }
@@ -187,8 +201,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 3,
-        "net_score": 1,
+        "bearish_count": 2,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -242,10 +256,16 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "油价上行直接增厚油企盈利"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
@@ -270,8 +290,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "燃油成本上涨挤压航空/物流利润"
           }
         ]
       },
@@ -284,8 +304,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "高油价挤压居民可选消费预算"
           }
         ]
       },
@@ -566,8 +586,8 @@
         "samples": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "进口商品关税推高零售成本"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "高油价挤压居民可选消费预算"
           }
         ]
       },
@@ -593,6 +613,63 @@
         "max_pain": 114.0,
         "call_wall": 120.0,
         "vs_sma200_pct": 1.94
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLE",
+      "name_zh": "能源",
+      "group": "cyclical",
+      "close": 60.05,
+      "ret_5d_pct": 2.09,
+      "ret_20d_pct": -1.38,
+      "ret_63d_pct": -3.86,
+      "rel_spy_63d_pct": 2.1,
+      "above_sma200": false,
+      "composite_score": 51.2,
+      "rating": "UNDERWEIGHT",
+      "rating_zh": "低配 Underweight",
+      "resonance_tag": "消息催化但趋势未反转",
+      "pillars": {
+        "trend": 38.5,
+        "macro": 76.0,
+        "news": 61.0,
+        "options": 43.0
+      },
+      "news_catalyst": {
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "samples": [
+          {
+            "dir": "bullish",
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "油价上行直接增厚油企盈利"
+          }
+        ]
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 26,
+        "atm_iv_pct": 22.4,
+        "implied_move_pct": 5.98,
+        "pcr_oi": 1.07,
+        "iv_skew_pct": 5.19,
+        "put_wall": 50.0,
+        "max_pain": 56.0,
+        "call_wall": 65.0,
+        "options_regime": "ELEVATED_SKEW_WARN",
+        "signal_zh": "看跌偏斜陡峭 (+5.2%) · 机构抢购尾部保险 · Put Wall 支撑 $50 / Max Pain $56 / Call Wall 阻力 $65"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
+      "bull_thesis_zh": "短期5日动能 +2.1%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-0.4%)，趋势资金尚未全面回流；期权看跌偏斜偏陡 (+5.19%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±5.98% (IV 22.4%)。",
+      "key_levels": {
+        "close": 60.05,
+        "put_wall": 50.0,
+        "max_pain": 56.0,
+        "call_wall": 65.0,
+        "vs_sma200_pct": -0.41
       },
       "ai_analyst_note": null
     },
@@ -648,57 +725,6 @@
       "ai_analyst_note": null
     },
     {
-      "ticker": "XLE",
-      "name_zh": "能源",
-      "group": "cyclical",
-      "close": 60.05,
-      "ret_5d_pct": 2.09,
-      "ret_20d_pct": -1.38,
-      "ret_63d_pct": -3.86,
-      "rel_spy_63d_pct": 2.1,
-      "above_sma200": false,
-      "composite_score": 49.5,
-      "rating": "UNDERWEIGHT",
-      "rating_zh": "低配 Underweight",
-      "resonance_tag": "结构分化 · 区间震荡",
-      "pillars": {
-        "trend": 38.5,
-        "macro": 76.0,
-        "news": 50.0,
-        "options": 43.0
-      },
-      "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 26,
-        "atm_iv_pct": 22.4,
-        "implied_move_pct": 5.98,
-        "pcr_oi": 1.07,
-        "iv_skew_pct": 5.19,
-        "put_wall": 50.0,
-        "max_pain": 56.0,
-        "call_wall": 65.0,
-        "options_regime": "ELEVATED_SKEW_WARN",
-        "signal_zh": "看跌偏斜陡峭 (+5.2%) · 机构抢购尾部保险 · Put Wall 支撑 $50 / Max Pain $56 / Call Wall 阻力 $65"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
-      "bull_thesis_zh": "短期5日动能 +2.1%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-0.4%)，趋势资金尚未全面回流；期权看跌偏斜偏陡 (+5.19%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±5.98% (IV 22.4%)。",
-      "key_levels": {
-        "close": 60.05,
-        "put_wall": 50.0,
-        "max_pain": 56.0,
-        "call_wall": 65.0,
-        "vs_sma200_pct": -0.41
-      },
-      "ai_analyst_note": null
-    },
-    {
       "ticker": "XLI",
       "name_zh": "工业",
       "group": "cyclical",
@@ -725,8 +751,8 @@
         "samples": [
           {
             "dir": "bearish",
-            "title": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降",
-            "reason": "跨境制造与全球贸易成本上升"
+            "title": "Middle East oil pipeline expansions will reduce dependence on Strait o",
+            "reason": "燃油成本上涨挤压航空/物流利润"
           }
         ]
       },
@@ -816,20 +842,20 @@
       "ret_63d_pct": -13.64,
       "rel_spy_63d_pct": -7.68,
       "above_sma200": false,
-      "composite_score": 33.6,
+      "composite_score": 35.4,
       "rating": "AVOID",
       "rating_zh": "回避 Avoid",
       "resonance_tag": "消息催化但趋势未反转",
       "pillars": {
         "trend": 26.3,
         "macro": 32.0,
-        "news": 61.0,
+        "news": 72.0,
         "options": 29.0
       },
       "news_catalyst": {
         "bullish_count": 4,
-        "bearish_count": 3,
-        "net_score": 1,
+        "bearish_count": 2,
+        "net_score": 2,
         "samples": [
           {
             "dir": "bullish",
@@ -863,7 +889,7 @@
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
       "bull_thesis_zh": "短期5日动能 +7.8%，若收复年线有望触发均值回归；近24h新闻录得 4 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.8%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 3 条行业利空线索；期权看跌偏斜偏陡 (+6.26%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.35% (IV 27.54%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.8%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+6.26%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.35% (IV 27.54%)。",
       "key_levels": {
         "close": 168.27,
         "put_wall": 142.5,
@@ -1121,13 +1147,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.3,
+      "composite_score": 64.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 33.6,
+        "sector_tailwind": 35.4,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1144,7 +1170,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.73%（ATM IV 6.47%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1238,18 +1264,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 189.91,
-      "composite_score": 59.7,
+      "composite_score": 60.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 78.6,
-        "sector_tailwind": 33.6,
+        "sector_tailwind": 35.4,
         "options": 50.0,
         "event_safety": 55.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1606,13 +1632,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 64.3,
+      "composite_score": 64.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 33.6,
+        "sector_tailwind": 35.4,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1629,7 +1655,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +0.4%，距200日线 +27.6%），60日年化波动 69.4%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.73%（ATM IV 6.47%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1723,18 +1749,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 189.91,
-      "composite_score": 59.7,
+      "composite_score": 60.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 78.6,
-        "sector_tailwind": 33.6,
+        "sector_tailwind": 35.4,
         "options": 50.0,
         "event_safety": 55.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 34 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +26.9%（20日 +0.4%，距200日线 +15.9%），60日年化波动 58.0%；所属 信息技术 (科技) (XLK) 综合评分为 35 (回避 Avoid)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $189.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
