@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T17:06:50Z",
-  "asof": "2026-12-20T17:06:09Z",
+  "generated_at": "2026-12-20T17:21:46Z",
+  "asof": "2026-12-20T17:21:10Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -71,9 +71,9 @@
       "key": "fed_hold",
       "label": "最近会议按兵不动概率",
       "group": "情绪",
-      "value": 15.0,
+      "value": null,
       "unit": "%",
-      "status": "ok",
+      "status": "missing",
       "source": "market_indicators"
     },
     {
