@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-20T07:36:38Z",
+  "generated_at": "2026-12-20T07:51:50Z",
   "asof_date": "2026-12-18",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -30,7 +30,7 @@
       {
         "ticker": "XLY",
         "iv_skew_pct": 16.83,
-        "pcr_oi": 2.24,
+        "pcr_oi": 2.25,
         "signal_zh": "看跌偏斜陡峭 (+16.8%) · 机构抢购尾部保险 · Put Wall 支撑 $100 / Max Pain $114 / Call Wall 阻力 $120"
       },
       {
@@ -260,7 +260,7 @@
         "dte": 26,
         "atm_iv_pct": 22.34,
         "implied_move_pct": 5.96,
-        "pcr_oi": 2.24,
+        "pcr_oi": 2.25,
         "iv_skew_pct": 16.83,
         "put_wall": 100.0,
         "max_pain": 114.0,
