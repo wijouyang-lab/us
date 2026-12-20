@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T20:51:08Z",
+  "generated_at": "2026-12-20T21:06:08Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
+    "白宫财政": 9,
     "金融监管": 10,
     "央行讲话": 12,
-    "关税贸易": 9,
+    "关税贸易": 8,
     "货币政策": 16
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -102,6 +102,21 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Axios",
+      "title": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren - Axios",
+      "summary": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren Axios",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZFRGdmVIeW02UXdmcmNCVmkyUE54RGVRSnRwU1dBVmZkYmNYSnN4ZUQ4SWRfOHppMFMzaVd3WVRpNlM3SlJtWDlKZVpHa3RMUUkwNnFYcXhoYkp6UkpBbUd6cUlScENQd2h0TVpERE50bDk4Y0lEdzBWdDdBN3c0c0JxZ2I0ZnQ1c0E?oc=5",
+      "published_at": "2026-12-17T20:57:01Z",
+      "date": "2026-12-17",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "normal",
+      "title_zh": "独家新闻：特朗普聘请了“真正的 MAGA 战士”卡罗琳·雷恩 - Axios"
     },
     {
       "category": "whitehouse_tariff",
@@ -270,21 +285,6 @@
       ],
       "impact": "high",
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure - Reuters",
-      "summary": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDdyRnJWYk9NM3h5ZFpJRmlydVBHdUg2SWhJQWpoU3VWN1djYWp4R3pYT0lNR3YxN1ZoZk5jSTlzcWUyZGNZNnV1eVUzcmwyYW42dDlIcjI5b3p4ZDFnalFNSTNKaDd3anZZQ0RORHB0ZUhYNUt6OFhFeDJyTHR3MWpyRlhJTE1nbXphTFFid0ZMQ20tbGdQU0V5OU5aZGxQYlZXMUg3cFZQWWN2amtFODdlQ1FGcXZKWUxMMlRVVk5LUzN5YVRUV1hVM2k2c2gtRWNXUVZ3VmZDdw?oc=5",
-      "published_at": "2026-12-13T00:25:17Z",
-      "date": "2026-12-13",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
     },
     {
       "category": "fed_speeches",
