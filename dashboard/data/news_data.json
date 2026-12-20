@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-20T15:51:39Z",
+  "generated_at": "2026-12-20T16:21:41Z",
   "market_news": [
+    {
+      "headline": "The Week Ahead: PCE Inflation Test Follows Stock Market Rebound",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbkg2QmdSdkxOR3N3Tm5FLTRsT1FpdUd2dlgtQU85U3BQSXdLMXpLOVlPSUdvTVdsWGF2aFBFRUg4T19jWmtEZ3g3SXllYk5hNGhIREVaY2VGb1phdlU2Qm9hU3l3MnNKdi1seVVzSnQ0Y1psWDdsTW4xRlpKTk5sVUVwNkl5d1hwSHBDYVBpcVFnanJRQkxsSzBCOE9SWmVkbVluMlFnV3JZZks3Q3NCSGpVSQ?oc=5",
+      "datetime": 1797783381,
+      "summary": "The Week Ahead: PCE Inflation Test Follows Stock Market Rebound FXEmpire",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Record household stock exposure raises questions about buying power in 2027: Citadel Securities",
       "source": "Seeking Alpha",
@@ -10,7 +20,8 @@
       "summary": "Record household stock exposure raises questions about buying power in 2027: Citadel Securities Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "创纪录的家庭股票敞口引发了人们对 2027 年购买力的质疑：Citadel 证券"
+      "headline_cn": "创纪录的家庭股票敞口引发了人们对 2027 年购买力的质疑：Citadel 证券",
+      "sector_impacts": []
     },
     {
       "headline": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says",
@@ -20,7 +31,8 @@
       "summary": "Kyiv said a multi-stage operation resulted in more than 20 strikes on the railway portion, which damaged an arch, support pillar, structural joint and tracks.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "基辅称，乌克兰新罢工完全停止了克里米亚大桥的交通"
+      "headline_cn": "基辅称，乌克兰新罢工完全停止了克里米亚大桥的交通",
+      "sector_impacts": []
     },
     {
       "headline": "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade",
@@ -30,7 +42,8 @@
       "summary": "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "预测：这只 Vanguard ETF 在未来十年将跑赢标准普尔 500 指数"
+      "headline_cn": "预测：这只 Vanguard ETF 在未来十年将跑赢标准普尔 500 指数",
+      "sector_impacts": []
     },
     {
       "headline": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
@@ -40,7 +53,8 @@
       "summary": "Federal student loan borrowers have until Dec. 31 to sign up for autopay and benefit from a temporary 1 percentage point discount on their interest rate.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "12 月 31 日是申请更大的联邦学生贷款自动转账折扣的截止日期。以下是如何获取它"
+      "headline_cn": "12 月 31 日是申请更大的联邦学生贷款自动转账折扣的截止日期。以下是如何获取它",
+      "sector_impacts": []
     },
     {
       "headline": "7 lessons from an interesting 2026 🗓️",
@@ -50,7 +64,8 @@
       "summary": "7 lessons from an interesting 2026 🗓️ TKer by Sam Ro",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "有趣的 2026 年的 7 个教训🗓️"
+      "headline_cn": "有趣的 2026 年的 7 个教训🗓️",
+      "sector_impacts": []
     },
     {
       "headline": "This December Rally Has One Major Problem (NASDAQ:SOXX)",
@@ -60,17 +75,25 @@
       "summary": "This December Rally Has One Major Problem (NASDAQ:SOXX) Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今年 12 月的集会有一个主要问题（纳斯达克股票代码：SOXX）"
+      "headline_cn": "今年 12 月的集会有一个主要问题（纳斯达克股票代码：SOXX）",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
-      "headline": "Is Wall Street too bullish for 2027?",
-      "source": "Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNejAxMm42Z3J2blVpMDA1bVA2dDF3VGpKenJfbl9Ba0dXenczRXBIUW1lTnlVWHRqcE5PR2hzZ3M5enl4QmtpZ3hENEZDUGl4N0RGa2xhYS1fZzlaU0Z0TzJsQmlaU3dJa3JqOTlMOThDYWcyamtCdDRBNU9TSUhtUF96UG4zZ3BZaXJWLTFUMk55Vk95M1Fv?oc=5",
-      "datetime": 1797775685,
-      "summary": "Is Wall Street too bullish for 2027? Investing.com",
-      "sentiment": "neutral",
+      "headline": "Chastened Stock Watchers Sees Rocky Path to Eventual Gains in 2027",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZjRGNWxOUDNIOXoyUTEtazZoajlUajBlekp4dGNUYndiUlVsWmhIU09jTDdfS2JlTi1DQ1hYVjV5Ynpoa2FnWEUySXJROFM3U2dVREw3UjRZeWM2OEstUW05NG04aXBOVG9CTTRwczJiZ1hqWkZPUTN4cGtraUdWbE1icHRVZnRMOWUtUGtWVTczcTVBRnFOeE43em03RUdSeUtfSjVORjRVbmMySk03Z0NfUTJxWHRF?oc=5",
+      "datetime": 1797775201,
+      "summary": "Chastened Stock Watchers Sees Rocky Path to Eventual Gains in 2027 Bloomberg",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "华尔街对 2027 年是否过于乐观？"
+      "sector_impacts": []
     },
     {
       "headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
@@ -80,7 +103,8 @@
       "summary": "The coalition said the drone struck liquefied petroleum gas company Khazeen in the western Saudi Arabian port city of Jeddah.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "沙特领导的联军表示，伊朗支持的胡塞武装袭击了吉达天然气公司"
+      "headline_cn": "沙特领导的联军表示，伊朗支持的胡塞武装袭击了吉达天然气公司",
+      "sector_impacts": []
     },
     {
       "headline": "Airlines bet on the rich like never before to fuel profits for years to come",
@@ -90,7 +114,27 @@
       "summary": "Airlines including United and Delta say premium travel is the key to steady profits in the future.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润"
+      "headline_cn": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bullish",
+          "reason": "可选消费/汽车利好催化"
+        }
+      ]
     },
     {
       "headline": "Bank of America's Michael Hartnett Named the \"Magnificent Seven\" as a Warning. Here's How That Went.",
@@ -100,7 +144,15 @@
       "summary": "Bank of America's Michael Hartnett Named the \"Magnificent Seven\" as a Warning. Here's How That Went. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国银行的迈克尔·哈特尼特将“七大奇迹”命名为“七大奇迹”以示警告。事情是这样的。"
+      "headline_cn": "美国银行的迈克尔·哈特尼特将“七大奇迹”命名为“七大奇迹”以示警告。事情是这样的。",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
     },
     {
       "headline": "Running shoes are booming. Wall Street isn't sold",
@@ -110,7 +162,15 @@
       "summary": "Running has been a bright spot in the footwear industry, but the stocks of some companies seeing growth in the category have lagged this year.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "跑鞋正在蓬勃发展。华尔街不卖"
+      "headline_cn": "跑鞋正在蓬勃发展。华尔街不卖",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Beware AI toys this holiday season: They could make raising successful kids harder, childhood development experts say",
@@ -120,7 +180,8 @@
       "summary": "As AI toys face bans over privacy and safety issues, childhood development experts raise another red flag: how the products could replace human interaction.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "这个假期要当心人工智能玩具：儿童发展专家表示，它们可能会让抚养成功的孩子变得更加困难"
+      "headline_cn": "这个假期要当心人工智能玩具：儿童发展专家表示，它们可能会让抚养成功的孩子变得更加困难",
+      "sector_impacts": []
     },
     {
       "headline": "2027 S&P 500 Outlook: The Bears Have A Point - I'm Still Buying (SP500)",
@@ -130,7 +191,8 @@
       "summary": "2027 S&P 500 Outlook: The Bears Have A Point - I'm Still Buying (SP500) Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年标准普尔 500 指数展望：空头有道理 - 我仍在买入 (SP500)"
+      "headline_cn": "2027 年标准普尔 500 指数展望：空头有道理 - 我仍在买入 (SP500)",
+      "sector_impacts": []
     },
     {
       "headline": "What If the S&P 500 Delivers a 0% or 1% Return in 2026? That's Not Normal. But I'm Not Worried.",
@@ -140,7 +202,8 @@
       "summary": "What If the S&P 500 Delivers a 0% or 1% Return in 2026? That's Not Normal. But I'm Not Worried. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "如果标准普尔 500 指数在 2026 年实现 0% 或 1% 的回报率会怎样？这不正常。但我不担心。"
+      "headline_cn": "如果标准普尔 500 指数在 2026 年实现 0% 或 1% 的回报率会怎样？这不正常。但我不担心。",
+      "sector_impacts": []
     },
     {
       "headline": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
@@ -150,7 +213,8 @@
       "summary": "Dividend-paying stocks can offer robust returns and solid portfolio income to cushion market bumps.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今年的股息投资击败了标准普尔 500 指数。这是您 2027 年的收入购物清单"
+      "headline_cn": "今年的股息投资击败了标准普尔 500 指数。这是您 2027 年的收入购物清单",
+      "sector_impacts": []
     },
     {
       "headline": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
@@ -160,7 +224,27 @@
       "summary": "The Iran war has shattered confidence in the Strait of Hormuz. Gulf states are making major investments to reduce their dependence on the east-west passageway.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖"
+      "headline_cn": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "油价上行直接增厚油企盈利"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "燃油成本上涨挤压航空/物流利润"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "高油价挤压居民可选消费预算"
+        }
+      ]
     },
     {
       "headline": "New Berkshire buys push its Delta stake above 10%",
@@ -170,7 +254,8 @@
       "summary": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "新伯克希尔收购将其达美航空股份推至10%以上"
+      "headline_cn": "新伯克希尔收购将其达美航空股份推至10%以上",
+      "sector_impacts": []
     },
     {
       "headline": "Should You Really Invest in the S&P 500 Right Now? History Offers a Clear Answer.",
@@ -180,7 +265,8 @@
       "summary": "Should You Really Invest in the S&P 500 Right Now? History Offers a Clear Answer. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "您现在真的应该投资标准普尔 500 指数吗？历史给出了明确的答案。"
+      "headline_cn": "您现在真的应该投资标准普尔 500 指数吗？历史给出了明确的答案。",
+      "sector_impacts": []
     },
     {
       "headline": "Congress approves sweeping overhaul of college sports, sending it to Trump",
@@ -190,7 +276,8 @@
       "summary": "The legislation leaves unresolved whether athletes should be classified as employees of their schools, one of the most contentious issues facing college sports.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "国会批准对大学体育进行全面改革，并将其发送给特朗普"
+      "headline_cn": "国会批准对大学体育进行全面改革，并将其发送给特朗普",
+      "sector_impacts": []
     },
     {
       "headline": "Senate blocks defense policy bill; approves FISA renewal",
@@ -200,7 +287,8 @@
       "summary": "",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "参议院否决国防政策法案；批准 FISA 更新"
+      "headline_cn": "参议院否决国防政策法案；批准 FISA 更新",
+      "sector_impacts": []
     },
     {
       "headline": "The Stock Market Will Make a Big Move in 2027 if History Repeats (Hint: It's Good News)",
@@ -210,7 +298,8 @@
       "summary": "The Stock Market Will Make a Big Move in 2027 if History Repeats (Hint: It's Good News) Nasdaq",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "如果历史重演，股市将在 2027 年出现大动作（提示：这是个好消息）"
+      "headline_cn": "如果历史重演，股市将在 2027 年出现大动作（提示：这是个好消息）",
+      "sector_impacts": []
     },
     {
       "headline": "S&P 500, Nasdaq, Dow Forecast: Wall Street Rebound Falters—Critical Support Tests Ahead",
@@ -220,17 +309,21 @@
       "summary": "S&P 500, Nasdaq, Dow Forecast: Wall Street Rebound Falters—Critical Support Tests Ahead www.stonex.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试"
-    },
-    {
-      "headline": "S&P 500 Forecast: Is Market Weakness Taking Over Again?",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPME9SLXpBQW4zbUNJWkUzelRJemFUclROaURROE80Smk3cWlzUVYzMHBkZUxIT1BCZTlZSjV0b3o2UE1SMVJOUTlwUTlham1aV0IxZnY0ZjhIU1NacUhCd0xEZ3ZZUWRkcTJJMEp2dU1jZVllWkVmYlJqNTljY0NpNEVWWXBDQWhYVjVPdk9QMkdtQTRmdTY0aFBOLVQteEl5T3hTMQ?oc=5",
-      "datetime": 1797757812,
-      "summary": "S&P 500 Forecast: Is Market Weakness Taking Over Again? Forex.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？"
+      "headline_cn": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Stop Expecting an Average Year From the S&P 500",
@@ -240,7 +333,8 @@
       "summary": "Stop Expecting an Average Year From the S&P 500 The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "不要再期待标准普尔 500 指数的平均水平"
+      "headline_cn": "不要再期待标准普尔 500 指数的平均水平",
+      "sector_impacts": []
     },
     {
       "headline": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent",
@@ -250,7 +344,8 @@
       "summary": "Israeli police said protesters hurled stones, lit fireworks, and started a fire on the road, injuring six police officers.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "特拉维夫抗议活动再次演变为暴力，内塔尼亚胡呼吁推翻艾森科特政府"
+      "headline_cn": "特拉维夫抗议活动再次演变为暴力，内塔尼亚胡呼吁推翻艾森科特政府",
+      "sector_impacts": []
     },
     {
       "headline": "[2026 Stock Market Chronicle] April, International Edition | Nasdaq Rises for 13th Straight Session… Wall Street Shrugs Off War Shock to Hit Record Highs",
@@ -260,7 +355,21 @@
       "summary": "[2026 Stock Market Chronicle] April, International Edition | Nasdaq Rises for 13th Straight Session… Wall Street Shrugs Off War Shock to Hit Record Highs www.theconnectmoney.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高"
+      "headline_cn": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
@@ -270,7 +379,8 @@
       "summary": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "盗版的 GTA VI 控制台版本如何在 PC 上运行，部分归功于 AI"
+      "headline_cn": "盗版的 GTA VI 控制台版本如何在 PC 上运行，部分归功于 AI",
+      "sector_impacts": []
     },
     {
       "headline": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
@@ -280,7 +390,8 @@
       "summary": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "国会可以通过“安全 3.0”再次尝试改善美国退休储蓄体系。以下是可能摆在桌面上的内容"
+      "headline_cn": "国会可以通过“安全 3.0”再次尝试改善美国退休储蓄体系。以下是可能摆在桌面上的内容",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -720,5 +831,234 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 5,
+    "top_bullish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 0,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "今年 12 月的集会有一个主要问题（纳斯达克股票代码：SOXX）",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 3,
+        "bearish_count": 1,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "美国银行的迈克尔·哈特尼特将“七大奇迹”命名为“七大奇迹”以示警告。事情是这样的。",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "跑鞋正在蓬勃发展。华尔街不卖",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
+            "reason": "油价上行直接增厚油企盈利"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 0,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "今年 12 月的集会有一个主要问题（纳斯达克股票代码：SOXX）",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "【2026股市纪事】四月国际版 |纳斯达克连续第 13 个交易日上涨……华尔街摆脱战争冲击创下历史新高",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 3,
+        "bearish_count": 1,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "美国银行的迈克尔·哈特尼特将“七大奇迹”命名为“七大奇迹”以示警告。事情是这样的。",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "跑鞋正在蓬勃发展。华尔街不卖",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克指数、道琼斯指数预测：华尔街反弹乏力——即将面临关键支撑测试",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
+            "reason": "油价上行直接增厚油企盈利"
+          }
+        ]
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "航空公司以前所未有的方式押注于富人，以在未来几年增加利润",
+            "reason": "可选消费/汽车利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      }
+    }
+  }
 }
