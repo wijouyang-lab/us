@@ -1,6 +1,6 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-20T03:06:35Z",
+  "generated_at": "2026-12-20T03:21:41Z",
   "fear_greed": {
     "score": 40.43,
     "rating": "fear",
@@ -138,46 +138,8 @@
       }
     ]
   },
-  "fedwatch": {
-    "next_meeting": "2027-01-27",
-    "current_target": "4.00%-4.25%",
-    "effr": 4.14,
-    "trade_date": "2026-12-18",
-    "probabilities": {
-      "hold": 15.0,
-      "hike_25bp": 85.0
-    },
-    "meetings": [
-      {
-        "date": "2027-01-27",
-        "contract": "ZQF7",
-        "probabilities": {
-          "hold": 15.0,
-          "hike_25bp": 85.0
-        }
-      },
-      {
-        "date": "2027-03-17",
-        "contract": "ZQH7",
-        "probabilities": {
-          "hold": 4.2,
-          "hike_25bp": 34.7,
-          "hike_50bp": 61.1
-        }
-      },
-      {
-        "date": "2027-04-28",
-        "contract": "ZQJ7",
-        "probabilities": {
-          "hold": 2.9,
-          "hike_25bp": 24.9,
-          "hike_50bp": 52.6,
-          "hike_75bp": 19.6
-        }
-      }
-    ],
-    "max_meetings": 3,
-    "source": "cme"
-  },
-  "error": null
+  "fedwatch": null,
+  "error": {
+    "fedwatch": "FedWatch 抓取失败：HTTP Error 403: "
+  }
 }
