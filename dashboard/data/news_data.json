@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T21:51:34Z",
+  "generated_at": "2026-12-21T22:06:45Z",
   "market_news": [
     {
       "headline": "Christmas tree indicator points to cautious consumer spending",
@@ -39,23 +39,6 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
-      "headline": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
-      "source": "TV News Check",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc3g0TWY3ejJPQVlTM0RiVzhIckhMcXRDNnZvWnNxbDFsZWE3d1lkOVZzNEVXTGw5ZWh1aEg0QVdwNjVkNFFoSjBlUGZ0Y1E3WmVzc1JucGlOaDQ0U2EtUkVUZkI2MWpDXzJDZDk2QVVYVWl3eFdvcXh2TThPNVVNc3FqeTBEUzV2bV9TM0FBOVRrZw?oc=5",
-      "datetime": 1797888485,
-      "summary": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48 TV News Check",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -100,6 +83,35 @@
           "name_zh": "金融",
           "dir": "bullish",
           "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate Expectations",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORk9DMjZFZlNlbDhBbzl3bVVSTGl1Nm9abDU5WlhCdlJXQmpGSkRRVHhHNXpabW1wS0Zqdlc2cjd5MnV5VmRSQWxEQ2JzdkVPVFVwX3VlcE1VTDJudllPZkJZelR5MEhySzkyVEpaYWNONU14UzJ6WGVUVXozdXVNWVI5Skk5YnYyOFlUMFJPZVV4MnBNNElidGNSWVBfdTQ?oc=5",
+      "datetime": 1797887408,
+      "summary": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate Expectations Yahoo Finance",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -295,6 +307,29 @@
       "sector_impacts": []
     },
     {
+      "headline": "Wall Street higher as investors eye AI, inflation risks",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+      "datetime": 1797879116,
+      "summary": "Wall Street higher as investors eye AI, inflation risks Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
       "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
@@ -349,17 +384,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News",
-      "source": "Moomoo",
-      "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPTFg0LTlzMjMyRHh2dnhaYWYxMmlGbUxVQ2ZjS1dVbmxnSXhfdC1nSDZuZlFTRmFJc0RoQ2kzNWNOUXZaTnYxRzJUUjRlLTkzQUhLWG1iVGJySUYyZWU2d1lOdTB5c2U2WGUtV2xFU2lRcHRVMGtBMllNN3d1MjhSeE84bTVUMnB0dnE2N2NzTHBwLXNGM2k3WTNvT1JYRTQ4d0hNRVVjVjY3aXJwSE1wdVdWUGNyNmNMUExmNGg1VVBSelRFand1OWZtanF0b0ltR25HSWNhUk8xOHJOVnc3OU5YT2N4NzYxdFJUOFdiZnpLWURzc2JoTFZ1X3ZRSUNQTWNoc1lDcWpybjhGaFotTV91Z1ZUM3hFV3Ffa3BtLXN2QjBIdlU4Y25UUlE0ZWkxN1lDU3dGWlNPVllLNTFlN184ampXNkpFRnh5ZmpXSW02cVAwSzRSOEZDZUFPeTdWVGh6Q2p1WWZidnE5?oc=5",
-      "datetime": 1797874641,
-      "summary": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News Moomoo",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日标准普尔 500 指数 (.SPX) 股价 |行情与新闻",
       "sector_impacts": []
     },
     {
@@ -901,37 +925,13 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 7,
     "top_bullish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 2,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
+        "bullish_count": 4,
+        "bearish_count": 2,
         "net_score": 2,
         "sample_headlines": [
           {
@@ -940,14 +940,14 @@
             "reason": "金融/券商利好催化"
           },
           {
+            "dir": "bullish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
             "dir": "bearish",
             "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -982,6 +982,30 @@
     ],
     "top_bearish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 4,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "高利率压制高估值科技久期"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -994,15 +1018,29 @@
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     ],
     "by_sector": {
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 2,
-        "net_score": 2,
+        "bullish_count": 3,
+        "bearish_count": 4,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1011,13 +1049,13 @@
           },
           {
             "dir": "bullish",
-            "title": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
+            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "高利率压制高估值科技久期"
           }
         ]
       },
@@ -1032,8 +1070,8 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
+        "bullish_count": 4,
+        "bearish_count": 2,
         "net_score": 2,
         "sample_headlines": [
           {
@@ -1042,14 +1080,14 @@
             "reason": "金融/券商利好催化"
           },
           {
+            "dir": "bullish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
             "dir": "bearish",
             "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1142,9 +1180,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Australian Stock Market Today: ASX Futures Edge Up On Hawkish Fed Rate",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }
