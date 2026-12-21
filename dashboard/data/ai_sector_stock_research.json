@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-21T16:36:52Z",
+  "generated_at": "2026-12-21T16:52:02Z",
   "asof_date": "2026-12-18",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "47014cc1fb993991",
+  "llm_input_hash": "0ecaa93ab4795d25",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -114,6 +114,25 @@
         ]
       },
       {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLU",
         "name_zh": "公用事业",
         "bullish_count": 2,
@@ -129,30 +148,6 @@
             "dir": "bullish",
             "title": "超越噪音：美联储的担忧、人工智能需求和估值",
             "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -234,8 +229,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bearish_count": 0,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -246,11 +241,6 @@
             "dir": "bullish",
             "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -535,6 +525,68 @@
       "ai_analyst_note": null
     },
     {
+      "ticker": "XLF",
+      "name_zh": "金融",
+      "group": "cyclical",
+      "close": 54.91,
+      "ret_5d_pct": 1.1,
+      "ret_20d_pct": -1.21,
+      "ret_63d_pct": -1.77,
+      "rel_spy_63d_pct": 4.19,
+      "above_sma200": true,
+      "composite_score": 61.6,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "价强期权警惕（防回调）",
+      "pillars": {
+        "trend": 68.9,
+        "macro": 76.0,
+        "news": 72.0,
+        "options": 22.0
+      },
+      "news_catalyst": {
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "samples": [
+          {
+            "dir": "bullish",
+            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 25,
+        "atm_iv_pct": 23.87,
+        "implied_move_pct": 6.25,
+        "pcr_oi": 2.47,
+        "iv_skew_pct": 22.37,
+        "put_wall": 50.0,
+        "max_pain": 55.0,
+        "call_wall": 55.0,
+        "options_regime": "ELEVATED_SKEW_WARN",
+        "signal_zh": "看跌偏斜陡峭 (+22.4%) · 机构抢购尾部保险 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.0%)，63日相对SPY超额 +4.2%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
+      "bear_risk_zh": "期权看跌偏斜偏陡 (+22.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.25% (IV 23.87%)。",
+      "key_levels": {
+        "close": 54.91,
+        "put_wall": 50.0,
+        "max_pain": 55.0,
+        "call_wall": 55.0,
+        "vs_sma200_pct": 1.04
+      },
+      "ai_analyst_note": null
+    },
+    {
       "ticker": "XLP",
       "name_zh": "必选消费",
       "group": "defensive",
@@ -582,73 +634,6 @@
         "max_pain": 90.0,
         "call_wall": 94.0,
         "vs_sma200_pct": 4.56
-      },
-      "ai_analyst_note": null
-    },
-    {
-      "ticker": "XLF",
-      "name_zh": "金融",
-      "group": "cyclical",
-      "close": 54.91,
-      "ret_5d_pct": 1.1,
-      "ret_20d_pct": -1.21,
-      "ret_63d_pct": -1.77,
-      "rel_spy_63d_pct": 4.19,
-      "above_sma200": true,
-      "composite_score": 59.8,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "价强期权警惕（防回调）",
-      "pillars": {
-        "trend": 68.9,
-        "macro": 76.0,
-        "news": 61.0,
-        "options": 22.0
-      },
-      "news_catalyst": {
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 25,
-        "atm_iv_pct": 23.87,
-        "implied_move_pct": 6.25,
-        "pcr_oi": 2.47,
-        "iv_skew_pct": 22.37,
-        "put_wall": 50.0,
-        "max_pain": 55.0,
-        "call_wall": 55.0,
-        "options_regime": "ELEVATED_SKEW_WARN",
-        "signal_zh": "看跌偏斜陡峭 (+22.4%) · 机构抢购尾部保险 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.0%)，63日相对SPY超额 +4.2%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
-      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+22.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.25% (IV 23.87%)。",
-      "key_levels": {
-        "close": 54.91,
-        "put_wall": 50.0,
-        "max_pain": 55.0,
-        "call_wall": 55.0,
-        "vs_sma200_pct": 1.04
       },
       "ai_analyst_note": null
     },
@@ -999,13 +984,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 71.3,
+      "composite_score": 71.6,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 93.6,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 50.0,
         "event_safety": 55.0
       },
@@ -1022,7 +1007,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+9.5%) · 机构抢购尾部保险 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +44.9%（20日 +3.6%，距200日线 +20.5%），60日年化波动 36.1%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +44.9%（20日 +3.6%，距200日线 +20.5%），60日年化波动 36.1%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.41%（ATM IV 35.95%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1484,13 +1469,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 71.3,
+      "composite_score": 71.6,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 93.6,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 50.0,
         "event_safety": 55.0
       },
@@ -1507,7 +1492,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+9.5%) · 机构抢购尾部保险 · Put Wall 支撑 $290 / Max Pain $300 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +44.9%（20日 +3.6%，距200日线 +20.5%），60日年化波动 36.1%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +44.9%（20日 +3.6%，距200日线 +20.5%），60日年化波动 36.1%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-15 预期波动 ±9.41%（ATM IV 35.95%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $290.0 / Max Pain $300.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $290.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },

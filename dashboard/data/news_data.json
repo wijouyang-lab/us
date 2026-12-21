@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T16:36:50Z",
+  "generated_at": "2026-12-21T16:51:59Z",
   "market_news": [
+    {
+      "headline": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+      "datetime": 1797871606,
+      "summary": "U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves Monday: CoreWeave, Anthropic, Nike, Oracle & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
+      "datetime": 1797871341,
+      "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Capital One to buy Cars.com for about $993 million",
       "source": "CNBC Finance",
@@ -18,16 +38,6 @@
       "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
       "datetime": 1797870850,
       "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks making the biggest moves Monday: CoreWeave, Anthropic, Nike, Oracle & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
-      "datetime": 1797870732,
-      "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -153,6 +163,16 @@
       "datetime": 1797865203,
       "summary": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027 The Motley Fool",
       "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5",
+      "datetime": 1797864905,
+      "summary": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes Bloomberg.com",
+      "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -398,35 +418,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "随着科技股在圣诞节和关键通胀数据之前复苏，美国股指期货上涨",
-      "sector_impacts": []
-    },
-    {
-      "headline": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZDAxREt2RGZSM2ctc0RjSWVYMlZjS0dobzJFcmJUMjRidVRNUzFKM2lTV0hHQWs2YjU5Mlc5MktfUUxtZ1FSQWYxRlFPelY1Z193MFpyeEMxQzA5SmY4dWprbGxMSkQwVHFRMkRzMDFYcXI4dDZxMFZNaVJ2cnV3NlNHSzhmMXlvWTlYaTB4eHRnRDBhd3gtaDhTZlhTZXNUT195R3ZTVndOQ3pjYVZEUVlJTlROUjdLV2ZJaUdVRUlWWGJfeWFxZFo4UFd3dw?oc=5",
-      "datetime": 1797852060,
-      "summary": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns MarketWatch",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip",
-      "source": "Fortune",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPME8xSmtPd1NsZEFCTGJ6VjNKZTg0RTlYV0ZhV1JFZUtVME9Od2N5eXpKZndmU2JrbVp6OUdkbFd0Y2VsX2VzbUVYUzNvbWhvTFktam9rRldhTzJqemhHN01Ybjh1bDVjWGpYWlAxTjN2SjhQVmwxWUdGS25JcVBTWllON0p6TjUtMjRwbzFzaVY2MEMwTDVZ?oc=5",
-      "datetime": 1797849540,
-      "summary": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip Fortune",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "在股票方面，平均水平是新的奇迹：标普 500 指数期货因逢低买入而上涨",
       "sector_impacts": []
     }
   ],
@@ -951,6 +942,25 @@
         ]
       },
       {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLU",
         "name_zh": "公用事业",
         "bullish_count": 2,
@@ -966,30 +976,6 @@
             "dir": "bullish",
             "title": "超越噪音：美联储的担忧、人工智能需求和估值",
             "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -1071,8 +1057,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bearish_count": 0,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1083,11 +1069,6 @@
             "dir": "bullish",
             "title": "摩根大通因估值低廉和股息收益率高而升级这只草坪股",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
