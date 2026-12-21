@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T05:51:40Z",
+  "generated_at": "2026-12-21T06:06:41Z",
   "market_news": [
+    {
+      "headline": "Investors are betting on a bond bounce in 2027. Here's why",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+      "datetime": 1797832801,
+      "summary": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "S&P 500 To 8,600, NKE Back In Favor? Wall Street Strategist Makes His 2027 Calls",
       "source": "Stocktwits",
@@ -339,24 +349,6 @@
       "market_relevant": true,
       "headline_cn": "有趣的 2026 年的 7 个教训🗓️",
       "sector_impacts": []
-    },
-    {
-      "headline": "Running shoes are booming. Wall Street isn't sold",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html",
-      "datetime": 1797771601,
-      "summary": "Running has been a bright spot in the footwear industry, but the stocks of some companies seeing growth in the category have lagged this year.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "跑鞋正在蓬勃发展。华尔街不卖",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
     },
     {
       "headline": "What If the S&P 500 Delivers a 0% or 1% Return in 2026? That's Not Normal. But I'm Not Worried.",
@@ -878,9 +870,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1040,9 +1032,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
