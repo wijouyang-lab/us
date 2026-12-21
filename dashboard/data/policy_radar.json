@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T19:06:03Z",
+  "generated_at": "2026-12-21T19:21:05Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,17 +12,17 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
+    "关税贸易": 9,
     "金融监管": 10,
-    "白宫财政": 7,
+    "白宫财政": 8,
     "央行讲话": 12,
     "货币政策": 16
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -42,21 +42,6 @@
       ],
       "impact": "medium",
       "title_zh": "SEC 指控 Broad Street Capital Markets 及其首席执行官、首席交易员以及 SRN Advisors 及其联合创始人参与 6800 万美元的欺诈计划"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Game File | Stephen Totilo",
-      "title": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation - Game File | Stephen Totilo",
-      "summary": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation Game File | Stephen Totilo",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE56anFxRXdjMTlSc3BXMmdCeGdmVEFPTzBJMUExZnZwRVBSQ3FOZ3FISmpNVjIyYVExLWF1bWdFamJzejhUYXE2WlFRY1BWY3lHZjVVYUJ6Z2YtNks5cWVvRVhDeFZNNVQzVG9GT2hWeTAtT2dTYi1jbUFxWQ?oc=5",
-      "published_at": "2026-12-20T22:54:28Z",
-      "date": "2026-12-20",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "法官裁定索尼不欠客户关税退款，站在 PlayStation 一边斯蒂芬·托蒂洛"
     },
     {
       "category": "whitehouse_tariff",
@@ -148,6 +133,21 @@
       ],
       "impact": "normal",
       "title_zh": "独家新闻：特朗普聘请了“真正的 MAGA 战士”卡罗琳·雷恩 - Axios"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "HHS.gov",
+      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
+      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
+      "published_at": "2026-12-16T17:00:00Z",
+      "date": "2026-12-16",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
     },
     {
       "category": "sec_regulatory",
