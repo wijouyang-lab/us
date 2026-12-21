@@ -1,12 +1,12 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-18T22:29:12Z",
-  "asof_date": "2026-12-18",
+  "generated_at": "2026-12-21T22:27:50Z",
+  "asof_date": "2026-12-21",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
   "portfolio": {
     "csv_equity": null,
-    "broker_equity": 50254.67,
+    "broker_equity": 49703.33,
     "broker_cash": 1171.33,
     "reconcile_health": "HEALTHY_ALIGNED",
     "kill_switch_triggered": false,
@@ -16,17 +16,17 @@
       {
         "symbol": "UUP",
         "qty": 1052,
-        "weight_pct": 63.78,
-        "unrealized_plpc": 0.96,
+        "weight_pct": 63.4,
+        "unrealized_plpc": -0.75,
         "stop_policy": "ETF_BLACKSWAN_-10%",
         "open_stop_price": 27.16,
-        "stop_cushion_pct": 10.86
+        "stop_cushion_pct": 9.33
       },
       {
         "symbol": "SHY",
         "qty": 210,
-        "weight_pct": 33.89,
-        "unrealized_plpc": -0.29,
+        "weight_pct": 34.24,
+        "unrealized_plpc": -0.34,
         "stop_policy": "CASH_EXEMPT",
         "open_stop_price": null,
         "stop_cushion_pct": null
@@ -36,30 +36,30 @@
   "macro_and_crisis": {
     "regime": "BEAR_DEFENSIVE",
     "thermometer": {
-      "score_100": 47.0,
+      "score_100": 45.3,
       "gear": "BEAR_DEFENSIVE",
-      "risk_5f": 0.4705,
+      "risk_5f": 0.4528,
       "breadth50": 0.414,
-      "nh_nl_ema10": -0.0391,
-      "cred_r63": -0.0158,
-      "vix_rel60": 0.8614,
-      "def_rot63": 0.1087,
-      "dbc_gld63": 0.0679,
-      "implied_corr_10d": 0.4023,
+      "nh_nl_ema10": -0.0269,
+      "cred_r63": -0.0154,
+      "vix_rel60": 0.8406,
+      "def_rot63": 0.0971,
+      "dbc_gld63": 0.0595,
+      "implied_corr_10d": 0.402,
       "corr_gate_active": false
     },
     "crisis_overall_level": "warn",
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.857,
-    "kritzman_ar_pct": 77.89,
+    "vix_vix3m_ratio": 0.855,
+    "kritzman_ar_pct": 78.05,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
     "fed_net_liq_13w_chg_b": 18.46,
-    "spy_ret_20d_pct": 0.46,
-    "spy_ret_63d_pct": -7.03,
-    "sp500_above_sma200_pct": 40.8,
+    "spy_ret_20d_pct": 5.45,
+    "spy_ret_63d_pct": -5.95,
+    "sp500_above_sma200_pct": 43.3,
     "bridgewater_quadrant": "REFLATION",
     "bridgewater_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
     "macro_surprise_index": -9.1,
@@ -67,60 +67,85 @@
     "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 10,
-    "news_bearish_count": 7,
-    "news_net_tilt": 0.176,
+    "news_bullish_count": 11,
+    "news_bearish_count": 3,
+    "news_net_tilt": 0.571,
     "top_directional_news": [
       {
         "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
-        "headline_cn": "Anthropic 飙升 12%，市值首次突破 2 万亿美元"
+        "headline": "S&P 500 rises for a fourth session as tech stocks extend rally",
+        "headline_cn": null
       },
       {
         "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
-        "headline_cn": "Lutnick 参议院听证会后，商务部将 Megaspeed Indonesia 等数十家实体列入黑名单"
+        "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
+        "headline_cn": null
+      },
+      {
+        "sentiment": "bullish",
+        "source": "WHEC.com",
+        "headline": "US stocks roll to another gain and Wall Street’s longest winning streak since October",
+        "headline_cn": null
       },
       {
         "sentiment": "bullish",
         "source": "CNBC Top News",
-        "headline": "Stocks’ big rebound fuels cautious hopes for Santa Claus rally in the week ahead",
-        "headline_cn": "股市大幅反弹引发对未来一周圣诞老人反弹的谨慎希望"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "Reuters",
-        "headline": "Stocks rise for third day but Micron stalls chip rally",
-        "headline_cn": "股市连续第三天上涨，但美光科技阻碍芯片涨势"
+        "headline": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+        "headline_cn": "10年期国债收益率重回5%。这就是节假日前上涨的原因"
       },
       {
         "sentiment": "bearish",
-        "source": "WSJ",
-        "headline": "U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears",
-        "headline_cn": "美国股市因通胀、英伟达、人工智能融资担忧而下滑"
+        "source": "Nasdaq",
+        "headline": "3 Market Risks That Could Define 2027, and an ETF for Each",
+        "headline_cn": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF"
       },
       {
         "sentiment": "bullish",
-        "source": "CNBC Investing",
-        "headline": "Anthropic gains ground in corporate America as AI giant prepares to join Nasdaq-100",
-        "headline_cn": "随着人工智能巨头准备加入纳斯达克 100 指数，Anthropic 在美国企业界取得进展"
-      },
-      {
-        "sentiment": "bearish",
         "source": "CNBC Top News",
-        "headline": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
-        "headline_cn": "在 NSA 发出警告后，微软将后量子密码学准备工作加快至 2027 年"
+        "headline": "Shares of this medical device maker are cheap while earnings are improving. How to trade it",
+        "headline_cn": "这家医疗设备制造商的股价很便宜，而盈利却在改善。如何交易"
       },
       {
-        "sentiment": "bearish",
-        "source": "CNBC Finance",
-        "headline": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-        "headline_cn": "纽约联储主席威廉姆斯表示，人工智能驱动的通胀可能需要更高的利率"
+        "sentiment": "bullish",
+        "source": "qz.com",
+        "headline": "The S&P 500 fell nearly 12% from its October record, then rebounded",
+        "headline_cn": "标准普尔 500 指数较 10 月份高点下跌近 12%，然后反弹"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Bloomberg.com",
+        "headline": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
+        "headline_cn": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻"
       }
     ],
     "high_impact_policy": [
+      {
+        "date": "2026-12-21",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
+      },
+      {
+        "date": "2026-12-20",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "法官裁定索尼不欠客户关税退款，站在 PlayStation 一边斯蒂芬·托蒂洛"
+      },
+      {
+        "date": "2026-12-18",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易",
+          "白宫财政"
+        ],
+        "title": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
+      },
       {
         "date": "2026-12-18",
         "source": "白宫 / 财政 / 关税政策",
@@ -140,44 +165,20 @@
         "title": "鲍曼，美国经济的逆流和货币政策前景"
       },
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "source": "白宫 / 财政 / 关税政策",
         "tags": [
           "关税贸易"
         ],
-        "title": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
-      },
-      {
-        "date": "2026-12-15",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
-      },
-      {
-        "date": "2026-12-15",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "货币政策"
-        ],
-        "title": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+        "title": "2026 年自行车行业贸易和关税更新 - PeopleForBikes"
       }
     ]
   },
   "catalysts_14d": {
     "market_calendar": {
       "schema": "ai_market_calendar.v1",
-      "date_ny": "2026-12-18",
-      "weekday": "Friday",
+      "date_ny": "2026-12-21",
+      "weekday": "Monday",
       "is_open_session": true,
       "is_weekend": false,
       "is_nyse_holiday": false,
@@ -186,24 +187,17 @@
       "half_day_name": null,
       "market_close_et": "16:00 ET",
       "moc_cutoff_et": "15:45 ET",
-      "next_trading_session": "2026-12-21",
-      "macro_blackout_active": true,
-      "macro_blackout_events": [
-        {
-          "date": "2026-12-18",
-          "days_until": 0,
-          "category": "opex",
-          "title": "🧙 美股四巫日（股指/个股期货与期权同日到期）"
-        }
-      ],
-      "execution_advice": "HIGH_VOL_MACRO_EVENT_WINDOW -> keep strict limit collars (+0.3%/-0.5%), avoid aggressive chase"
+      "next_trading_session": "2026-12-22",
+      "macro_blackout_active": false,
+      "macro_blackout_events": [],
+      "execution_advice": "NORMAL_EXECUTION_ALLOWED"
     },
     "upcoming_macro_high_impact": [
       {
-        "date": "2026-12-18",
-        "days_until": 0,
-        "category": "opex",
-        "title": "🧙 美股四巫日（股指/个股期货与期权同日到期）"
+        "date": "2027-01-04",
+        "days_until": 14,
+        "category": "macro",
+        "title": "📊 ISM制造业PMI"
       }
     ],
     "earnings_minefield_14d": []
@@ -305,7 +299,7 @@
       "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
     },
     {
-      "ticker": "ACN",
+      "ticker": "CBOE",
       "filing_date": "2026-12-07",
       "severity": "high",
       "items": [
@@ -315,7 +309,7 @@
       "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动"
     },
     {
-      "ticker": "CBOE",
+      "ticker": "ACN",
       "filing_date": "2026-12-07",
       "severity": "high",
       "items": [
@@ -350,170 +344,200 @@
     {
       "ticker": "XLP",
       "name_zh": "必选消费",
-      "ret_20d_pct": -3.47,
-      "ret_63d_pct": 6.3,
-      "above_sma200": true
-    },
-    {
-      "ticker": "XLV",
-      "name_zh": "医疗健康",
-      "ret_20d_pct": -1.86,
-      "ret_63d_pct": 5.59,
+      "ret_20d_pct": -0.8,
+      "ret_63d_pct": 8.81,
       "above_sma200": true
     },
     {
       "ticker": "XLU",
       "name_zh": "公用事业",
-      "ret_20d_pct": -1.91,
-      "ret_63d_pct": 3.94,
+      "ret_20d_pct": -0.09,
+      "ret_63d_pct": 5.68,
       "above_sma200": false
+    },
+    {
+      "ticker": "XLV",
+      "name_zh": "医疗健康",
+      "ret_20d_pct": 0.33,
+      "ret_63d_pct": 5.34,
+      "above_sma200": true
     },
     {
       "ticker": "XLY",
       "name_zh": "可选消费",
-      "ret_20d_pct": -3.22,
-      "ret_63d_pct": 3.9,
-      "above_sma200": false
+      "ret_20d_pct": 1.54,
+      "ret_63d_pct": 4.85,
+      "above_sma200": true
     },
     {
       "ticker": "VNQ",
       "name_zh": "房地产 (REITs)",
-      "ret_20d_pct": 0.77,
-      "ret_63d_pct": 3.23,
+      "ret_20d_pct": 2.66,
+      "ret_63d_pct": 2.29,
       "above_sma200": true
-    },
-    {
-      "ticker": "XLF",
-      "name_zh": "金融",
-      "ret_20d_pct": -3.85,
-      "ret_63d_pct": -2.88,
-      "above_sma200": false
     },
     {
       "ticker": "XLB",
       "name_zh": "原材料",
-      "ret_20d_pct": -3.94,
-      "ret_63d_pct": -3.04,
+      "ret_20d_pct": -0.93,
+      "ret_63d_pct": -1.51,
       "above_sma200": false
+    },
+    {
+      "ticker": "XLF",
+      "name_zh": "金融",
+      "ret_20d_pct": -1.21,
+      "ret_63d_pct": -1.77,
+      "above_sma200": true
     },
     {
       "ticker": "XLI",
       "name_zh": "工业",
-      "ret_20d_pct": -0.62,
-      "ret_63d_pct": -3.6,
+      "ret_20d_pct": 2.86,
+      "ret_63d_pct": -2.35,
       "above_sma200": false
     },
     {
       "ticker": "XLE",
       "name_zh": "能源",
-      "ret_20d_pct": -4.24,
-      "ret_63d_pct": -8.74,
+      "ret_20d_pct": -1.38,
+      "ret_63d_pct": -3.86,
       "above_sma200": false
     },
     {
       "ticker": "XLK",
       "name_zh": "信息技术 (科技)",
-      "ret_20d_pct": 1.02,
-      "ret_63d_pct": -12.72,
+      "ret_20d_pct": 4.72,
+      "ret_63d_pct": -13.64,
       "above_sma200": false
     }
   ],
   "options_pulse": {
     "opex": {
-      "next_monthly_opex": "2026-12-18",
-      "days_to_monthly_opex": 0,
-      "is_opex_week": true,
-      "opex_note_zh": "⚠️ 处于月度期权交割周（2026-12-18，T-0天）：Gamma Pin 与 Call/Put Wall 牵引效应放大"
+      "next_monthly_opex": "2027-01-15",
+      "days_to_monthly_opex": 25,
+      "is_opex_week": false,
+      "opex_note_zh": "距离下次月度期权交割日（2027-01-15）还有 25 天"
     },
     "summary": {
       "tickers_requested": 27,
       "tickers_available": 26,
       "live_fetched": 26,
-      "spy_atm_iv_pct": 14.61,
-      "spy_pcr_oi": 1.79,
-      "spy_iv_skew_pct": 7.97,
-      "spy_put_wall": 605.0,
+      "spy_atm_iv_pct": 13.86,
+      "spy_pcr_oi": 1.86,
+      "spy_iv_skew_pct": 8.01,
+      "spy_put_wall": 705.0,
       "spy_call_wall": 800.0,
       "spy_max_pain": 725.0,
-      "qqq_atm_iv_pct": 20.06,
+      "qqq_atm_iv_pct": 19.07,
       "qqq_pcr_oi": 1.15,
-      "hedging_warning_count": 14,
+      "hedging_warning_count": 16,
       "top_hedging_alerts": [
         {
-          "ticker": "SPY",
-          "iv_skew_pct": 7.97,
-          "pcr_oi": 1.79,
-          "signal_zh": "看跌偏斜陡峭 (+8.0%) · 机构抢购尾部保险 · Put Wall 支撑 $605 / Max Pain $725 / Call Wall 阻力 $800"
+          "ticker": "RCL",
+          "iv_skew_pct": 18.98,
+          "pcr_oi": 0.76,
+          "signal_zh": "看跌偏斜陡峭 (+19.0%) · 机构抢购尾部保险 · Put Wall 支撑 $220 / Max Pain $290 / Call Wall 阻力 $330"
         },
         {
-          "ticker": "QQQ",
-          "iv_skew_pct": 7.76,
-          "pcr_oi": 1.15,
-          "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $600 / Max Pain $670 / Call Wall 阻力 $680"
+          "ticker": "XLY",
+          "iv_skew_pct": 16.59,
+          "pcr_oi": 2.24,
+          "signal_zh": "看跌偏斜陡峭 (+16.6%) · 机构抢购尾部保险 · Put Wall 支撑 $100 / Max Pain $114 / Call Wall 阻力 $120"
         },
         {
-          "ticker": "XLU",
-          "iv_skew_pct": 7.03,
-          "pcr_oi": 1.98,
-          "signal_zh": "看跌偏斜陡峭 (+7.0%) · 机构抢购尾部保险 · Put Wall 支撑 $40 / Max Pain $43 / Call Wall 阻力 $45"
+          "ticker": "SHY",
+          "iv_skew_pct": 10.85,
+          "pcr_oi": 6.67,
+          "signal_zh": "看跌偏斜陡峭 (+10.8%) · 机构抢购尾部保险 · Put Wall 支撑 $81 / Max Pain $82 / Call Wall 阻力 $84"
         },
         {
-          "ticker": "XLC",
-          "iv_skew_pct": 6.21,
-          "pcr_oi": 1.42,
-          "signal_zh": "看跌偏斜陡峭 (+6.2%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $110 / Call Wall 阻力 $120"
+          "ticker": "NCLH",
+          "iv_skew_pct": 10.34,
+          "pcr_oi": 1.48,
+          "signal_zh": "看跌偏斜陡峭 (+10.3%) · 机构抢购尾部保险 · Put Wall 支撑 $15 / Max Pain $20 / Call Wall 阻力 $25"
         },
         {
-          "ticker": "MRNA",
-          "iv_skew_pct": 6.02,
-          "pcr_oi": 0.69,
-          "signal_zh": "看跌偏斜陡峭 (+6.0%) · 机构抢购尾部保险 · Put Wall 支撑 $200 / Max Pain $210 / Call Wall 阻力 $240"
+          "ticker": "XLB",
+          "iv_skew_pct": 9.19,
+          "pcr_oi": 1.37,
+          "signal_zh": "看跌偏斜陡峭 (+9.2%) · 机构抢购尾部保险 · Put Wall 支撑 $49 / Max Pain $50 / Call Wall 阻力 $60"
         }
       ],
       "top_call_squeeze": [
         {
           "ticker": "PTC",
-          "pcr_oi": 0.14,
-          "atm_iv_pct": 4.86,
+          "pcr_oi": 0.15,
+          "atm_iv_pct": 6.98,
           "call_wall": 210.0
         },
         {
           "ticker": "BDX",
-          "pcr_oi": 0.23,
-          "atm_iv_pct": 21.44,
+          "pcr_oi": 0.24,
+          "atm_iv_pct": 22.04,
           "call_wall": 210.0
-        },
-        {
-          "ticker": "DLTR",
-          "pcr_oi": 0.33,
-          "atm_iv_pct": 33.51,
-          "call_wall": 160.0
         },
         {
           "ticker": "VEEV",
           "pcr_oi": 0.34,
-          "atm_iv_pct": 31.67,
-          "call_wall": 280.0
+          "atm_iv_pct": 33.59,
+          "call_wall": 270.0
+        },
+        {
+          "ticker": "APP",
+          "pcr_oi": 0.44,
+          "atm_iv_pct": 54.31,
+          "call_wall": 600.0
         },
         {
           "ticker": "VLTO",
-          "pcr_oi": 0.48,
-          "atm_iv_pct": 24.47,
+          "pcr_oi": 0.44,
+          "atm_iv_pct": 24.11,
           "call_wall": 125.0
         }
       ]
     }
   },
-  "news_sector_catalysts": {},
+  "news_sector_catalysts": {
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "net": 1
+      },
+      {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "net": 1
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "net": 1
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "net": -1
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "net": -1
+      }
+    ]
+  },
   "candidate_shortlist": [
     {
       "ticker": "VEEV",
       "sector": "Health Care",
-      "close": 265.42,
-      "ret_20d_pct": 0.95,
-      "ret_63d_pct": 1.57,
-      "vs_sma200_pct": 18.32,
-      "vol60_pct": 31.0,
+      "close": 270.53,
+      "ret_20d_pct": 1.62,
+      "ret_63d_pct": 3.69,
+      "vs_sma200_pct": 20.38,
+      "vol60_pct": 30.9,
       "x16_score": 0.974,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
@@ -522,12 +546,12 @@
     {
       "ticker": "VLTO",
       "sector": "Industrials",
-      "close": 115.14,
-      "ret_20d_pct": -0.81,
-      "ret_63d_pct": 20.97,
-      "vs_sma200_pct": 19.23,
+      "close": 115.45,
+      "ret_20d_pct": -1.01,
+      "ret_63d_pct": 20.52,
+      "vs_sma200_pct": 19.4,
       "vol60_pct": 23.6,
-      "x16_score": 0.973,
+      "x16_score": 0.97,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -537,10 +561,10 @@
       "sector": "Unknown",
       "close": 2.02,
       "ret_20d_pct": 0.0,
-      "ret_63d_pct": 100.0,
-      "vs_sma200_pct": 116.24,
-      "vol60_pct": 180.1,
-      "x16_score": 0.959,
+      "ret_63d_pct": 108.25,
+      "vs_sma200_pct": 114.48,
+      "vol60_pct": 179.7,
+      "x16_score": 0.963,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -548,25 +572,12 @@
     {
       "ticker": "BDX",
       "sector": "Health Care",
-      "close": 207.3,
-      "ret_20d_pct": -2.53,
-      "ret_63d_pct": 14.72,
-      "vs_sma200_pct": 19.57,
-      "vol60_pct": 24.4,
-      "x16_score": 0.957,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "earnings_days_until": null
-    },
-    {
-      "ticker": "ALLE",
-      "sector": "Industrials",
-      "close": 180.08,
-      "ret_20d_pct": -3.17,
-      "ret_63d_pct": 18.97,
-      "vs_sma200_pct": 16.77,
-      "vol60_pct": 32.6,
-      "x16_score": 0.956,
+      "close": 207.93,
+      "ret_20d_pct": -2.28,
+      "ret_63d_pct": 13.62,
+      "vs_sma200_pct": 19.78,
+      "vol60_pct": 23.9,
+      "x16_score": 0.952,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -574,10 +585,10 @@
     {
       "ticker": "PTC",
       "sector": "Information Technology",
-      "close": 196.69,
-      "ret_20d_pct": 0.54,
-      "ret_63d_pct": 45.39,
-      "vs_sma200_pct": 28.27,
+      "close": 195.9,
+      "ret_20d_pct": 0.41,
+      "ret_63d_pct": 39.93,
+      "vs_sma200_pct": 27.6,
       "vol60_pct": 69.4,
       "x16_score": 0.952,
       "passes_x16_filter": true,
@@ -585,40 +596,14 @@
       "earnings_days_until": null
     },
     {
-      "ticker": "HAS",
-      "sector": "Consumer Discretionary",
-      "close": 115.15,
-      "ret_20d_pct": 0.38,
-      "ret_63d_pct": 31.27,
-      "vs_sma200_pct": 20.01,
-      "vol60_pct": 34.6,
-      "x16_score": 0.94,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "earnings_days_until": null
-    },
-    {
-      "ticker": "ACN",
-      "sector": "Information Technology",
-      "close": 213.98,
-      "ret_20d_pct": -2.1,
-      "ret_63d_pct": 14.98,
-      "vs_sma200_pct": 11.72,
-      "vol60_pct": 57.6,
-      "x16_score": 0.939,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "earnings_days_until": null
-    },
-    {
-      "ticker": "NDAQ",
-      "sector": "Financials",
-      "close": 110.45,
-      "ret_20d_pct": 6.25,
-      "ret_63d_pct": 16.64,
-      "vs_sma200_pct": 17.48,
-      "vol60_pct": 26.7,
-      "x16_score": 0.929,
+      "ticker": "ALLE",
+      "sector": "Industrials",
+      "close": 181.35,
+      "ret_20d_pct": -1.23,
+      "ret_63d_pct": 17.8,
+      "vs_sma200_pct": 17.46,
+      "vol60_pct": 32.6,
+      "x16_score": 0.949,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -626,38 +611,77 @@
     {
       "ticker": "CBOE",
       "sector": "Financials",
-      "close": 364.22,
-      "ret_20d_pct": 1.83,
-      "ret_63d_pct": 34.19,
-      "vs_sma200_pct": 18.59,
-      "vol60_pct": 37.0,
-      "x16_score": 0.927,
+      "close": 370.69,
+      "ret_20d_pct": 3.63,
+      "ret_63d_pct": 38.92,
+      "vs_sma200_pct": 20.53,
+      "vol60_pct": 36.1,
+      "x16_score": 0.943,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
     },
     {
-      "ticker": "TRV",
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "close": 222.15,
+      "ret_20d_pct": 0.44,
+      "ret_63d_pct": 20.92,
+      "vs_sma200_pct": 15.92,
+      "vol60_pct": 58.0,
+      "x16_score": 0.94,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "NDAQ",
       "sector": "Financials",
-      "close": 377.51,
-      "ret_20d_pct": -3.35,
-      "ret_63d_pct": 1.72,
-      "vs_sma200_pct": 8.53,
-      "vol60_pct": 21.2,
-      "x16_score": 0.922,
+      "close": 112.26,
+      "ret_20d_pct": 9.08,
+      "ret_63d_pct": 18.79,
+      "vs_sma200_pct": 19.25,
+      "vol60_pct": 26.7,
+      "x16_score": 0.934,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
     },
     {
-      "ticker": "GGB",
-      "sector": "Unknown",
-      "close": 5.24,
-      "ret_20d_pct": 0.0,
-      "ret_63d_pct": 4.8,
-      "vs_sma200_pct": 12.08,
-      "vol60_pct": 19.2,
-      "x16_score": 0.917,
+      "ticker": "BRK-B",
+      "sector": "Financials",
+      "close": 576.17,
+      "ret_20d_pct": 1.08,
+      "ret_63d_pct": 14.44,
+      "vs_sma200_pct": 12.96,
+      "vol60_pct": 16.0,
+      "x16_score": 0.933,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "HAS",
+      "sector": "Consumer Discretionary",
+      "close": 112.37,
+      "ret_20d_pct": -0.04,
+      "ret_63d_pct": 29.29,
+      "vs_sma200_pct": 17.01,
+      "vol60_pct": 35.1,
+      "x16_score": 0.929,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "close": 330.67,
+      "ret_20d_pct": 7.76,
+      "ret_63d_pct": 10.44,
+      "vs_sma200_pct": 15.17,
+      "vol60_pct": 21.0,
+      "x16_score": 0.925,
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -665,25 +689,12 @@
     {
       "ticker": "CHTR",
       "sector": "Communication Services",
-      "close": 173.14,
-      "ret_20d_pct": 30.0,
-      "ret_63d_pct": 40.36,
-      "vs_sma200_pct": 14.04,
-      "vol60_pct": 58.9,
-      "x16_score": 0.591,
-      "passes_x16_filter": false,
-      "earnings_minefield_14d": false,
-      "earnings_days_until": null
-    },
-    {
-      "ticker": "MRNA",
-      "sector": "Health Care",
-      "close": 242.05,
-      "ret_20d_pct": 21.43,
-      "ret_63d_pct": 39.96,
-      "vs_sma200_pct": 103.84,
-      "vol60_pct": 87.0,
-      "x16_score": 0.954,
+      "close": 183.91,
+      "ret_20d_pct": 42.86,
+      "ret_63d_pct": 56.84,
+      "vs_sma200_pct": 21.28,
+      "vol60_pct": 59.2,
+      "x16_score": 0.624,
       "passes_x16_filter": false,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
@@ -691,52 +702,74 @@
     {
       "ticker": "APP",
       "sector": "Communication Services",
-      "close": 450.08,
-      "ret_20d_pct": 18.75,
-      "ret_63d_pct": 36.32,
-      "vs_sma200_pct": 11.88,
-      "vol60_pct": 91.6,
-      "x16_score": 0.62,
-      "passes_x16_filter": false,
+      "close": 491.71,
+      "ret_20d_pct": 41.18,
+      "ret_63d_pct": 49.58,
+      "vs_sma200_pct": 22.21,
+      "vol60_pct": 93.2,
+      "x16_score": 0.656,
+      "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
     },
     {
       "ticker": "CCL",
       "sector": "Consumer Discretionary",
-      "close": 29.34,
-      "ret_20d_pct": 6.42,
-      "ret_63d_pct": 31.51,
-      "vs_sma200_pct": 9.54,
-      "vol60_pct": 49.5,
-      "x16_score": 0.649,
+      "close": 31.25,
+      "ret_20d_pct": 17.53,
+      "ret_63d_pct": 40.26,
+      "vs_sma200_pct": 16.56,
+      "vol60_pct": 50.9,
+      "x16_score": 0.673,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "earnings_days_until": null
+    },
+    {
+      "ticker": "RCL",
+      "sector": "Consumer Discretionary",
+      "close": 325.23,
+      "ret_20d_pct": 9.7,
+      "ret_63d_pct": 38.46,
+      "vs_sma200_pct": 12.86,
+      "vol60_pct": 44.4,
+      "x16_score": 0.633,
       "passes_x16_filter": false,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
     },
     {
-      "ticker": "DLTR",
-      "sector": "Consumer Staples",
-      "close": 147.5,
-      "ret_20d_pct": 5.18,
-      "ret_63d_pct": 31.31,
-      "vs_sma200_pct": 23.15,
-      "vol60_pct": 47.7,
-      "x16_score": 0.842,
-      "passes_x16_filter": true,
+      "ticker": "NCLH",
+      "sector": "Consumer Discretionary",
+      "close": 19.51,
+      "ret_20d_pct": 22.01,
+      "ret_63d_pct": 37.2,
+      "vs_sma200_pct": 9.15,
+      "vol60_pct": 56.1,
+      "x16_score": 0.522,
+      "passes_x16_filter": false,
       "earnings_minefield_14d": false,
       "earnings_days_until": null
     }
   ],
   "episodic_memory": {
     "schema": "ai_episodic_memory.v1",
-    "total_journal_entries": 2,
+    "total_journal_entries": 3,
     "realized_entries": 0,
     "win_count": 0,
     "loss_count": 0,
     "win_rate_pct": null,
     "mean_realized_alpha_pct": null,
     "lessons": [
+      {
+        "asof_date": "2026-12-18",
+        "mode": "baseline_hold",
+        "deviation_pct": 0.0,
+        "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+        "horizon": "pending",
+        "alpha_pct": null,
+        "outcome_tag": "PENDING_OUTCOME"
+      },
       {
         "asof_date": "2026-12-17",
         "mode": "baseline_hold",
@@ -759,12 +792,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 0.07,
+      "mom_stop12_5": 0.06,
       "broker_paper": 0.0,
-      "macro_risk_radar": 0.13,
-      "news_data": 0.38,
-      "policy_radar": 0.13,
-      "sp500_leaders": 0.13
+      "macro_risk_radar": 0.1,
+      "news_data": 0.1,
+      "policy_radar": 0.11,
+      "sp500_leaders": 0.11
     },
     "stale_feeds": []
   },

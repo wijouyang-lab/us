@@ -1,10 +1,10 @@
 {
   "schema": "sec_8k_alerts.v1",
-  "generated_at": "2026-12-18T22:29:12Z",
+  "generated_at": "2026-12-21T22:27:50Z",
   "lookback_days": 30,
   "tickers_scanned": 12,
   "critical_count": 1,
-  "high_count": 8,
+  "high_count": 7,
   "events": [
     {
       "ticker": "NCPL",
@@ -54,18 +54,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1579241/000110465926135275/tm2631097d1_8k.htm"
     },
     {
-      "ticker": "ACN",
-      "form": "8-K",
-      "filing_date": "2026-12-07",
-      "severity": "high",
-      "items": [
-        "5.02",
-        "9.01"
-      ],
-      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
-      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm"
-    },
-    {
       "ticker": "CBOE",
       "form": "8-K",
       "filing_date": "2026-12-07",
@@ -76,6 +64,18 @@
       ],
       "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
       "url": "https://www.sec.gov/Archives/edgar/data/1374310/000110465926135249/tm2631253d1_8k.htm"
+    },
+    {
+      "ticker": "ACN",
+      "form": "8-K",
+      "filing_date": "2026-12-07",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm"
     },
     {
       "ticker": "VEEV",
@@ -101,17 +101,6 @@
       ],
       "summary_zh": "Item 1.01: 重大商业协议或并购",
       "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226054650/form8-k.htm"
-    },
-    {
-      "ticker": "NDAQ",
-      "form": "8-K",
-      "filing_date": "2026-11-18",
-      "severity": "high",
-      "items": [
-        "5.02"
-      ],
-      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
-      "url": "https://www.sec.gov/Archives/edgar/data/1120193/000119312526467087/d61921d8k.htm"
     },
     {
       "ticker": "PTC",
