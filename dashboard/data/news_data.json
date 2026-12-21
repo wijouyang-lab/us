@@ -1,12 +1,22 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T23:36:45Z",
+  "generated_at": "2026-12-21T23:51:45Z",
   "market_news": [
+    {
+      "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+      "datetime": 1797896231,
+      "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797896174,
+      "datetime": 1797896197,
       "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
       "sentiment": "bullish",
       "market_relevant": true,
@@ -125,6 +135,35 @@
       "sector_impacts": []
     },
     {
+      "headline": "Wall Street and oil gain as investors eye AI, inflation risks",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+      "datetime": 1797888963,
+      "summary": "Wall Street and oil gain as investors eye AI, inflation risks Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
+    {
       "headline": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5",
@@ -151,17 +190,6 @@
           "reason": "通信/互联网利好催化"
         }
       ]
-    },
-    {
-      "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-      "datetime": 1797887590,
-      "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "国会通过法案禁止有关恐怖主义、死亡、战争和军事行动的预测市场事件合同",
-      "sector_impacts": []
     },
     {
       "headline": "US stocks roll to another gain and Wall Street’s longest winning streak since October",
@@ -244,6 +272,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "3 Market Risks That Could Define 2027, and an ETF for Each",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYzNwR2pac2I5c21zbHQtZFMyOWNlRXNUcXB5NnplSlVqVXM1YXlQdU1YdDJDN0U3NVhmTERUdXZLZnktQ3d1SXpxMXVMeW8wS3dkaWxlVFdvQU4ySEtlM21hLUNhSm80dGVmZHExWmZJdFNHclhLcnJKdVdwVFJsRG1oVQ?oc=5",
+      "datetime": 1797883500,
+      "summary": "3 Market Risks That Could Define 2027, and an ETF for Each Nasdaq",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
       "headline": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQXRXMU1vMFZCNDNFLUtURk03b2sxZmNNVjMyMnI5elYzVkphVXEydUdjRzEzZjRJbmpFbmtNZWs1OWhpcG1wZVIxalRtOFJmR1NSUGtMalFNbEFOZTIydm1FLS1QTHNoRDlveHZYN2xMaDZYemZtbF85cXhtdGlMeTdBcjNWdG1uaDF0UENNT1FvNU82YTRrYjR5VU9XWThRc2h4c2lVLTVFMzFwWnpnTmQ4Zy1sQQ?oc=5",
@@ -308,30 +354,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Wall Street higher as investors eye AI, inflation risks",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "datetime": 1797879116,
-      "summary": "Wall Street higher as investors eye AI, inflation risks Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "投资者关注人工智能和通胀风险，华尔街走高",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
@@ -386,17 +408,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "一些快餐股正试图突破。约什·布朗谈如何交易他们",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
-      "datetime": 1797865740,
-      "summary": "A trader who made $300 million timing the stock-market low in March is now sizing up another monster trade for a potential billion-dollar payoff.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "在 3 月份低点获利 3 亿美元的交易员做出新的看涨标普 500 指数押注",
       "sector_impacts": []
     }
   ],
@@ -894,7 +905,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 7,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -904,6 +915,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "金融/券商利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
             "reason": "金融/券商利好催化"
@@ -912,11 +928,6 @@
             "dir": "bearish",
             "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -951,6 +962,44 @@
     ],
     "top_bearish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "能源/原油利空承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -970,8 +1019,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -984,9 +1033,9 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "这家电子商务软件股票正在成为不太可能的人工智能赢家",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1012,6 +1061,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "金融/券商利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
             "reason": "金融/券商利好催化"
@@ -1020,11 +1074,6 @@
             "dir": "bearish",
             "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1032,9 +1081,15 @@
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+            "reason": "能源/原油利空承压"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
