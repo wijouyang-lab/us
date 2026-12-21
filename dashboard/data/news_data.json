@@ -1,7 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T21:22:01Z",
+  "generated_at": "2026-12-21T21:36:37Z",
   "market_news": [
+    {
+      "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "datetime": 1797888876,
+      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
     {
       "headline": "S&P 500 rises for a fourth session as tech stocks extend rally",
       "source": "CNBC Top News",
@@ -18,6 +47,16 @@
           "reason": "科技/半导体利好催化"
         }
       ]
+    },
+    {
+      "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+      "datetime": 1797887590,
+      "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "US stocks roll to another gain and Wall Street’s longest winning streak since October",
@@ -99,17 +138,6 @@
       ]
     },
     {
-      "headline": "U.S. Olympian seeks $3.3 million, alleging wrongful prosecution in Reflecting Pool case",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/olympian-alleges-wrongful-prosecution-in-reflecting-pool-case.html",
-      "datetime": 1797884804,
-      "summary": "The pool's troubled refurbishment created political headaches for Trump, who repeatedly sought to blame vandals for issues with the Reflecting Pool.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国奥运选手指控 Reflecting Pool 案中受到错误起诉，索赔 330 万美元",
-      "sector_impacts": []
-    },
-    {
       "headline": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
@@ -168,36 +196,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "AI chip export control bills up for House vote in Nvidia scandal's wake",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-      "datetime": 1797882986,
-      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers have renewed a push to crack down on China's access to advanced AI chips.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "英伟达丑闻曝光后，人工智能芯片出口管制法案需众议院投票",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
       "headline": "Shares of this medical device maker are cheap while earnings are improving. How to trade it",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/shares-of-this-medical-device-maker-are-cheap-while-earnings-are-improving-how-to-trade-it.html",
@@ -216,14 +214,14 @@
       ]
     },
     {
-      "headline": "Indices Trading: S&P 500, Nasdaq, DAX and Weekend Trading",
-      "source": "ThinkMarkets",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hZXJXbHBPLXNUVkkweHdtekc5UENBc2dYT0VaOU5RWUJ2cHFtUHh2LWVjLVBJS0xQUkJRNnZVZWdKRGJmYzA1ZU1PdjhZMjZoWW1QTWlQNi03WVkzUHhtV3EtQ3BfVEk?oc=5",
-      "datetime": 1797882301,
-      "summary": "Indices Trading: S&P 500, Nasdaq, DAX and Weekend Trading ThinkMarkets",
-      "sentiment": "neutral",
+      "headline": "The S&P 500 fell nearly 12% from its October record, then rebounded",
+      "source": "qz.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOOExpOHVwNVROeVl4V3ViZ09uRE04UnhybWNsNUMwWkxUMThEMTdPVkFQSVBVV2ZmQktQLXNYalYwVmlMLTBJbWo0V3BVSnJfQUNMUG5haXBURHhQX1J4MzFMbUhURERpLW9UTTdkNm1Td0l0R2Exb3l0S20yTEhWbVJKdjU3UQ?oc=5",
+      "datetime": 1797881027,
+      "summary": "The S&P 500 fell nearly 12% from its October record, then rebounded qz.com",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "指数交易：S&P 500、Nasdaq、DAX 和周末交易",
+      "headline_cn": "标准普尔 500 指数较 10 月份高点下跌近 12%，然后反弹",
       "sector_impacts": []
     },
     {
@@ -975,7 +973,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "英伟达丑闻曝光后，人工智能芯片出口管制法案需众议院投票",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -990,6 +988,11 @@
         "net_score": 0,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
             "dir": "bullish",
             "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
             "reason": "科技/半导体利好催化"
@@ -998,11 +1001,6 @@
             "dir": "bullish",
             "title": "英伟达首席执行官黄仁勋誓言将“不懈地”努力以重新获得信任。这是他写给员工的节日信",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1069,7 +1067,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "英伟达丑闻曝光后，人工智能芯片出口管制法案需众议院投票",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1083,7 +1081,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "英伟达丑闻曝光后，人工智能芯片出口管制法案需众议院投票",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
             "reason": "进口商品关税推高零售成本"
           },
           {
