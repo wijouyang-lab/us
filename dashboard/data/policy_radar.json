@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T17:51:16Z",
+  "generated_at": "2026-12-21T18:06:20Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,21 +12,37 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "ok (16)",
+    "whitehouse_tariff": "cached (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
+    "关税贸易": 9,
     "金融监管": 10,
+    "白宫财政": 8,
     "央行讲话": 12,
-    "关税贸易": 8,
     "货币政策": 16
   },
   "high_impact_count": 23,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "sec_regulatory",
+      "source_label": "SEC 金融监管公告",
+      "publisher": "SEC 金融监管公告",
+      "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+      "summary": "The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and CEO Andrew Adderly, as well as registered Huntingdon Valley, Pennsylvania-based investment adviser SRN Advisors LLC and its…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+      "published_at": "2026-12-21T16:52:41Z",
+      "date": "2026-12-21",
+      "tags": [
+        "关税贸易",
+        "金融监管"
+      ],
+      "impact": "medium",
+      "title_zh": "SEC 指控 Broad Street Capital Markets 及其首席执行官、首席交易员以及 SRN Advisors 及其联合创始人参与 6800 万美元的欺诈计划"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -390,21 +406,6 @@
       ],
       "impact": "high",
       "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
-    },
-    {
-      "category": "sec_regulatory",
-      "source_label": "SEC 金融监管公告",
-      "publisher": "SEC 金融监管公告",
-      "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
-      "summary": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a…",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
-      "published_at": "2026-12-10T14:57:00Z",
-      "date": "2026-12-10",
-      "tags": [
-        "金融监管"
-      ],
-      "impact": "medium",
-      "title_zh": "SEC 提议修订投资顾问记录保存规则并解决投资顾问、经纪交易商和其他注册人的渠道外沟通问题"
     },
     {
       "category": "whitehouse_tariff",
