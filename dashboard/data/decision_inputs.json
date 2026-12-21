@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T07:51:31Z",
-  "asof": "2026-12-21T07:50:57Z",
+  "generated_at": "2026-12-21T08:06:39Z",
+  "asof": "2026-12-21T08:05:59Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
       "key": "macro_ok",
       "label": "宏观有值项",
       "group": "宏观",
-      "value": 0,
+      "value": 9,
       "unit": "/10",
       "status": "partial",
       "source": "macro_indicators"
@@ -17,7 +17,7 @@
       "key": "macro_missing",
       "label": "缺失项",
       "group": "宏观",
-      "value": 10,
+      "value": 1,
       "unit": "",
       "status": "partial",
       "source": "macro_indicators"
@@ -71,9 +71,9 @@
       "key": "fed_hold",
       "label": "最近会议按兵不动概率",
       "group": "情绪",
-      "value": null,
+      "value": 15.0,
       "unit": "%",
-      "status": "missing",
+      "status": "ok",
       "source": "market_indicators"
     },
     {
@@ -116,7 +116,7 @@
       "key": "news_bull",
       "label": "新闻利好",
       "group": "新闻",
-      "value": 5,
+      "value": 6,
       "unit": "/28",
       "status": "ok",
       "source": "news_data"
@@ -125,7 +125,7 @@
       "key": "news_bear",
       "label": "新闻利空",
       "group": "新闻",
-      "value": 1,
+      "value": 0,
       "unit": "/28",
       "status": "ok",
       "source": "news_data"
