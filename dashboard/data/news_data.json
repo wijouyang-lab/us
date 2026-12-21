@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T22:36:41Z",
+  "generated_at": "2026-12-21T22:51:47Z",
   "market_news": [
+    {
+      "headline": "Nike ends lifetime deal with Kevin Durant",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html",
+      "datetime": 1797892762,
+      "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "S&P 500 climbs 0.66% to 7,349.16, extends four-session winning streak",
       "source": "CEO Economy",
@@ -18,16 +28,6 @@
       "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html",
       "datetime": 1797891909,
       "summary": "SpaceX launched its giant Starship rocket, aiming to pull off an unprecedented feat by returning both stages of the spacecraft to their launch site.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nike ends lifetime deal with Kevin Durant",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html",
-      "datetime": 1797890914,
-      "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -58,6 +58,23 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
+      "datetime": 1797890816,
+      "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -250,14 +267,13 @@
       "sector_impacts": []
     },
     {
-      "headline": "BofA's Subramanian says the S&P 500's passive buying wave may fade",
-      "source": "qz.com",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE45Wm9TcnltRmNZT2ZTejR1N2cwV0pwbGphMjhEdDlKbklxTnREVUV2VUNQUmxkY2R2d0cyOXJkUFdDQWF5WlFMb3J0VzRjOVdQVmFSdnRBYThCX3BOQmdGbENUZWg3ckhzY2dTQm9KZUV4aFJoUzRhX1pR?oc=5",
-      "datetime": 1797879847,
-      "summary": "BofA's Subramanian says the S&P 500's passive buying wave may fade qz.com",
-      "sentiment": "neutral",
+      "headline": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak",
+      "source": "Yahoo Finance Singapore",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcFNNNUhQUHB1aURwNzRCTm52c0lySGdLTHhwQUJVQkZ4d3BwS25iQ1VOOUQ0cW1mQzFDUXdIZ3JSdFB3WWJjMU94NktKd2dGSmUxc2RyVTlWeWo5d2d0dDZ1TFI4a1doRFFXMlJsdkdPbVlrSmFQYWhLUkYyVlotSXFtR2c?oc=5",
+      "datetime": 1797880187,
+      "summary": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak Yahoo Finance Singapore",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美国银行的 Subramanian 表示，标普 500 指数的被动购买浪潮可能会消退",
       "sector_impacts": []
     },
     {
@@ -338,17 +354,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News",
-      "source": "Moomoo",
-      "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPTFg0LTlzMjMyRHh2dnhaYWYxMmlGbUxVQ2ZjS1dVbmxnSXhfdC1nSDZuZlFTRmFJc0RoQ2kzNWNOUXZaTnYxRzJUUjRlLTkzQUhLWG1iVGJySUYyZWU2d1lOdTB5c2U2WGUtV2xFU2lRcHRVMGtBMllNN3d1MjhSeE84bTVUMnB0dnE2N2NzTHBwLXNGM2k3WTNvT1JYRTQ4d0hNRVVjVjY3aXJwSE1wdVdWUGNyNmNMUExmNGg1VVBSelRFand1OWZtanF0b0ltR25HSWNhUk8xOHJOVnc3OU5YT2N4NzYxdFJUOFdiZnpLWURzc2JoTFZ1X3ZRSUNQTWNoc1lDcWpybjhGaFotTV91Z1ZUM3hFV3Ffa3BtLXN2QjBIdlU4Y25UUlE0ZWkxN1lDU3dGWlNPVllLNTFlN184ampXNkpFRnh5ZmpXSW02cVAwSzRSOEZDZUFPeTdWVGh6Q2p1WWZidnE5?oc=5",
-      "datetime": 1797874641,
-      "summary": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News Moomoo",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日标准普尔 500 指数 (.SPX) 股价 |行情与新闻",
       "sector_impacts": []
     },
     {
@@ -933,30 +938,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -975,9 +956,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 3,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -986,13 +967,13 @@
           },
           {
             "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
-            "reason": "科技/半导体利空承压"
+            "dir": "bullish",
+            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },

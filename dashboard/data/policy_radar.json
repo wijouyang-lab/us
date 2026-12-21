@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T22:36:04Z",
+  "generated_at": "2026-12-21T22:51:08Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,14 +16,14 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
+    "关税贸易": 11,
     "金融监管": 10,
-    "白宫财政": 7,
-    "央行讲话": 12,
+    "央行讲话": 13,
+    "白宫财政": 8,
     "货币政策": 15
   },
-  "high_impact_count": 25,
-  "zh_translated_count": 48,
+  "high_impact_count": 24,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -61,17 +61,18 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Game File | Stephen Totilo",
-      "title": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation - Game File | Stephen Totilo",
-      "summary": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation Game File | Stephen Totilo",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE56anFxRXdjMTlSc3BXMmdCeGdmVEFPTzBJMUExZnZwRVBSQ3FOZ3FISmpNVjIyYVExLWF1bWdFamJzejhUYXE2WlFRY1BWY3lHZjVVYUJ6Z2YtNks5cWVvRVhDeFZNNVQzVG9GT2hWeTAtT2dTYi1jbUFxWQ?oc=5",
-      "published_at": "2026-12-20T22:54:28Z",
-      "date": "2026-12-20",
+      "publisher": "The White House (.gov)",
+      "title": "Vice President JD Vance Delivers Remarks in Phoenix, AZ - The White House (.gov)",
+      "summary": "Vice President JD Vance Delivers Remarks in Phoenix, AZ The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY0lqelpfLThhdkZ3ZmtFZXpTQ1o1elRoT05NTTEzc0pBTXROM0U2ZHg3ekdlejNvT1FIaWtpUno5czgwLWZVU212Vlh6VVNJbzFzNVktR3REN05tSTlGeXptcURwNmFrVHlGV0ZvSVJ0VkhmMGZKd3dUZU5CMUF2Y0xSZzUyUnllZEplVDhmN0E5blk?oc=5",
+      "published_at": "2026-12-19T23:28:56Z",
+      "date": "2026-12-19",
       "tags": [
-        "关税贸易"
+        "央行讲话",
+        "白宫财政"
       ],
-      "impact": "high",
-      "title_zh": "法官裁定索尼不欠客户关税退款，站在 PlayStation 一边斯蒂芬·托蒂洛"
+      "impact": "medium",
+      "title_zh": ""
     },
     {
       "category": "whitehouse_tariff",
