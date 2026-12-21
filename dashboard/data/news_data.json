@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T22:51:47Z",
+  "generated_at": "2026-12-21T23:06:42Z",
   "market_news": [
     {
       "headline": "Nike ends lifetime deal with Kevin Durant",
@@ -10,6 +10,7 @@
       "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
       "sentiment": "neutral",
       "market_relevant": true,
+      "headline_cn": "耐克终止与凯文·杜兰特的终身合同",
       "sector_impacts": []
     },
     {
@@ -20,6 +21,7 @@
       "summary": "S&P 500 climbs 0.66% to 7,349.16, extends four-session winning streak CEO Economy",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数上涨 0.66% 至 7,349.16 点，延续四个交易日连涨势头",
       "sector_impacts": []
     },
     {
@@ -30,6 +32,7 @@
       "summary": "SpaceX launched its giant Starship rocket, aiming to pull off an unprecedented feat by returning both stages of the spacecraft to their launch site.",
       "sentiment": "neutral",
       "market_relevant": true,
+      "headline_cn": "SpaceX 发射 Starship 首次实现火箭完全回收",
       "sector_impacts": []
     },
     {
@@ -40,6 +43,7 @@
       "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
       "sentiment": "neutral",
       "market_relevant": true,
+      "headline_cn": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -69,6 +73,7 @@
       "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -90,6 +95,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5",
+      "datetime": 1797888770,
+      "summary": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨",
+      "sector_impacts": []
+    },
+    {
       "headline": "S&P 500 rises for a fourth session as tech stocks extend rally",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
@@ -97,6 +113,7 @@
       "summary": "The moves kicked off a holiday-shortened trading week after all the major averages rallied in the final three days of last week.",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -114,6 +131,7 @@
       "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "国会通过法案禁止有关恐怖主义、死亡、战争和军事行动的预测市场事件合同",
       "sector_impacts": []
     },
     {
@@ -124,6 +142,7 @@
       "summary": "US stocks roll to another gain and Wall Street’s longest winning streak since October WHEC.com",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "美股再创新高 华尔街创10月以来最长连涨纪录",
       "sector_impacts": [
         {
           "ticker": "XLF",
@@ -274,6 +293,7 @@
       "summary": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak Yahoo Finance Singapore",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数在圣诞节前反弹，但仍可能面临历史性的年终连跌",
       "sector_impacts": []
     },
     {
@@ -284,6 +304,7 @@
       "summary": "Wall Street higher as investors eye AI, inflation risks Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
+      "headline_cn": "投资者关注人工智能和通胀风险，华尔街走高",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -343,17 +364,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数自 10 月 6 日以来第二次进入调整区域。以下是我不担心的 3 个原因。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5",
-      "datetime": 1797875893,
-      "summary": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨",
       "sector_impacts": []
     },
     {
@@ -906,7 +916,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "US stocks roll to another gain and Wall Street’s longest winning strea",
+            "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
             "reason": "金融/券商利好催化"
           },
           {
@@ -946,7 +956,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -962,17 +972,17 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
             "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bullish",
-            "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
+            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "title": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -994,7 +1004,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "US stocks roll to another gain and Wall Street’s longest winning strea",
+            "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
             "reason": "金融/券商利好催化"
           },
           {
@@ -1034,7 +1044,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1048,7 +1058,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
             "reason": "进口商品关税推高零售成本"
           },
           {
