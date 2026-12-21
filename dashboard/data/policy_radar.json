@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T08:06:00Z",
+  "generated_at": "2026-12-21T08:21:09Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,7 +16,7 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 9,
+    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
     "关税贸易": 8,
@@ -287,6 +287,21 @@
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure - Reuters",
+      "summary": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDdyRnJWYk9NM3h5ZFpJRmlydVBHdUg2SWhJQWpoU3VWN1djYWp4R3pYT0lNR3YxN1ZoZk5jSTlzcWUyZGNZNnV1eVUzcmwyYW42dDlIcjI5b3p4ZDFnalFNSTNKaDd3anZZQ0RORHB0ZUhYNUt6OFhFeDJyTHR3MWpyRlhJTE1nbXphTFFid0ZMQ20tbGdQU0V5OU5aZGxQYlZXMUg3cFZQWWN2amtFODdlQ1FGcXZKWUxMMlRVVk5LUzN5YVRUV1hVM2k2c2gtRWNXUVZ3VmZDdw?oc=5",
+      "published_at": "2026-12-12T08:00:00Z",
+      "date": "2026-12-12",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
+    },
+    {
       "category": "fed_speeches",
       "source_label": "美联储官员讲话",
       "publisher": "美联储官员讲话",
@@ -360,22 +375,6 @@
       ],
       "impact": "medium",
       "title_zh": "SEC 发布有关融资动态的员工报告"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Bets on Trump tariff U-turn slash cost of aluminium for US buyers - Reuters",
-      "summary": "Bets on Trump tariff U-turn slash cost of aluminium for US buyers Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZDg2bGJFekhLbldzQmgxTHQtT3VIaElqSGxhSkFMMHlwbWpMMXpranpQeU84bW5vc2ZoMGVXWVNwOUtfV3dPNjFEQTZ4M1R5c0pxcWVYckFULXpkWUNmakVIMHBURWZOa1VkTTdSQ1pYbEpuT1g4ZERzQTUyNkEwMjllMHBIMHlNYlhUTEIwM3VjT3FuX1FJVlN6OVBhcHlmc1pEWUMxdTY1dw?oc=5",
-      "published_at": "2026-12-11T08:00:00Z",
-      "date": "2026-12-11",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "押注特朗普关税大转变将大幅削减美国买家的铝成本 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
