@@ -1,12 +1,23 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T21:36:37Z",
+  "generated_at": "2026-12-21T21:51:34Z",
   "market_news": [
+    {
+      "headline": "Christmas tree indicator points to cautious consumer spending",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
+      "datetime": 1797889650,
+      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "圣诞树指标表明消费者支出谨慎",
+      "sector_impacts": []
+    },
     {
       "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-      "datetime": 1797888876,
+      "datetime": 1797889041,
       "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -28,6 +39,23 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
+      "source": "TV News Check",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc3g0TWY3ejJPQVlTM0RiVzhIckhMcXRDNnZvWnNxbDFsZWE3d1lkOVZzNEVXTGw5ZWh1aEg0QVdwNjVkNFFoSjBlUGZ0Y1E3WmVzc1JucGlOaDQ0U2EtUkVUZkI2MWpDXzJDZDk2QVVYVWl3eFdvcXh2TThPNVVNc3FqeTBEUzV2bV9TM0FBOVRrZw?oc=5",
+      "datetime": 1797888485,
+      "summary": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48 TV News Check",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -109,17 +137,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Anthropic and OpenAI announce new models as safety debate intensifies",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
-      "datetime": 1797886641,
-      "summary": "The new models from the leading AI labs come as Anthropic is facing backlash for new safeguards that it announced last week.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "随着安全争论的加剧，Anthropic 和 OpenAI 宣布了新模型",
-      "sector_impacts": []
-    },
-    {
       "headline": "California sues DraftKings, accuses it of running illegal sports gambling platform",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/california-sues-draftkings-accuses-it-of-running-illegal-sports-gambling-platform.html",
@@ -183,17 +200,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Christmas tree indicator points to cautious consumer spending",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
-      "datetime": 1797883328,
-      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎",
-      "sector_impacts": []
     },
     {
       "headline": "Shares of this medical device maker are cheap while earnings are improving. How to trade it",
@@ -289,6 +295,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+      "datetime": 1797878708,
+      "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting 'SNL.' Democrats took the moment to speak out.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "蒂莫西·柴勒梅德 (Timothée Chalamet) 在《周六夜现场》中呼吁人工智能护栏后受到民主党人的赞扬",
+      "sector_impacts": []
+    },
+    {
       "headline": "Goldman and two other banks see a solar rebound in 2027. Here are their stock picks",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html",
@@ -366,30 +383,6 @@
       "market_relevant": true,
       "headline_cn": "一些快餐股正试图突破。约什·布朗谈如何交易他们",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street climbs as investors weigh AI, inflation risks",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "datetime": 1797866411,
-      "summary": "Wall Street climbs as investors weigh AI, inflation risks Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着投资者权衡人工智能和通胀风险，华尔街上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
     },
     {
       "headline": "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
@@ -911,11 +904,35 @@
     "sectors_covered": 6,
     "top_bullish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 2,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "House passes AI export control bills, sending them to Trump amid Nvidi",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
+        "bearish_count": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -983,9 +1000,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 3,
-        "net_score": 0,
+        "bullish_count": 4,
+        "bearish_count": 2,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -994,12 +1011,12 @@
           },
           {
             "dir": "bullish",
-            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+            "title": "Dow Adds 225, Nasdaq Climbs 129, S&P 500 Gains 48",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "英伟达首席执行官黄仁勋誓言将“不懈地”努力以重新获得信任。这是他写给员工的节日信",
+            "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1016,8 +1033,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
+        "bearish_count": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
