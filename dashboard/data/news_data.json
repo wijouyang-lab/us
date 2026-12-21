@@ -1,16 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T17:06:40Z",
+  "generated_at": "2026-12-21T17:37:03Z",
   "market_news": [
     {
-      "headline": "Stocks making the biggest moves Monday: CoreWeave, Anthropic, Nike, Oracle & more",
+      "headline": "Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
-      "datetime": 1797872732,
+      "datetime": 1797874475,
       "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周一涨幅最大的股票：CoreWeave、Anthropic、Nike、Oracle 等"
+      "headline_cn": "周一涨幅最大的股票：Anthropic、Viking Therapeutics、X-Energy、CoreWeave 等"
+    },
+    {
+      "headline": "S&P 500 rises slightly, Nasdaq turns negative as year-end comeback loses some steam: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
+      "datetime": 1797873833,
+      "summary": "The moves kicked off a holiday-shortened trading week after all the major averages rallied in the final three days of last week.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数小幅上涨，纳斯达克指数转为负值，因为年终复苏失去了一些动力：实时更新"
+    },
+    {
+      "headline": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
+      "datetime": 1797872986,
+      "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期"
     },
     {
       "headline": "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
@@ -23,26 +43,6 @@
       "headline_cn": "10年期国债回购利率为5%。这就是节假日前上涨的原因"
     },
     {
-      "headline": "Stocks rise to start holiday week as tech shares continue comeback: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
-      "datetime": 1797872620,
-      "summary": "The moves kicked off a holiday-shortened trading week after all the major averages rallied in the final three days of last week.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "随着科技股继续回升，股市在假期周开始上涨：实时更新"
-    },
-    {
-      "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
-      "datetime": 1797871271,
-      "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结"
-    },
-    {
       "headline": "Capital One to buy Cars.com for about $993 million",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
@@ -53,16 +53,6 @@
       "headline_cn": "第一资本斥资约 9.93 亿美元收购 Cars.com"
     },
     {
-      "headline": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
-      "datetime": 1797870850,
-      "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期"
-    },
-    {
       "headline": "Some fast food stocks are attempting to break out. Josh Brown on how to trade them",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/21/some-fast-food-stocks-are-attempting-to-break-out-josh-brown-on-how-to-trade-them.html",
@@ -71,16 +61,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "一些快餐股正试图突破。约什·布朗谈如何交易他们"
-    },
-    {
-      "headline": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5",
-      "datetime": 1797869124,
-      "summary": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨"
     },
     {
       "headline": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
@@ -133,26 +113,6 @@
       "headline_cn": "在 3 月份低点获利 3 亿美元的交易员做出新的看涨标普 500 指数押注"
     },
     {
-      "headline": "Forget the dot-com bubble. The AI boom looks eerily like 1969 — and a 35% S&P 500 drop could be next.",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaEdNQXlnR0txQlc4Y2hTVzQ1ZjBIbWdYMWNIT2I5emNIMTAzR2NMSUpPMTgxd0RLZnpZdlNhd0FSeWoxd0k5NXcwaTJ6a0RZT3RycHdFRFhVelpSYnBvdTFRNEkwRF9hM01nQjEzNGhaYkQtX244T3FQajBUUFRDVnlYeG13SnlrMk5sYWg2dnZhSE5VcktabnVEYUVtdFJ6OXFuc0JpU2hraEtqTFlIcjNvazFRb28tc3AwNmgySXBoTEhkRDJ3RkswdVM0a1ozSWY3eUZn?oc=5",
-      "datetime": 1797865500,
-      "summary": "Forget the dot-com bubble. The AI boom looks eerily like 1969 — and a 35% S&P 500 drop could be next. MarketWatch",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "忘记互联网泡沫吧。人工智能的繁荣看起来与 1969 年极其相似，接下来标准普尔 500 指数可能会下跌 35%。"
-    },
-    {
-      "headline": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNkJ0cHYwdXlDcG1uNzVFZzdPbGh4a25zTEp6Tm9NX1BLWFRYTmNRbHctVkJuNkw4azN6M0tzRWFQcTIwZ3p2YjRUTDI4cE0xTEVwa0JnQk9Pdk1jYUJ1OEtGQTFGOW95MTVuUElCNUxOeXVZT3BXT2d0RlE3SmZudDUzNVRPdGJhOWswRXEwcjFJSGgyaE5UaTZfYnhrX0dNb1hqU1plM0o2RldQSTY3NVBxcXFURmlYLWM1UEp4WTFDSWw5enl4NHUzVQ?oc=5",
-      "datetime": 1797865203,
-      "summary": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027 The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "SCHD 如何在 2020 年崩盘和 2022 年熊市中挺身而出，这对 2027 年意味着什么"
-    },
-    {
       "headline": "Kelly Evans: Cinemark showed money can be made in movies. Investor now sees potential in this stock",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/21/cinemark-netflix-stock-john-huber.html",
@@ -173,26 +133,6 @@
       "headline_cn": "OpenAI 推出 Voyager，为精选公司带来先进的模型和功能"
     },
     {
-      "headline": "Above the Noise: Fed fears, AI demand, and valuations",
-      "source": "Invesco",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN0ZaeDNrNDJoMjN3bkR3QW9QVEZfN3djSjJ4SWxFUFI5eHE3eHhNb3dTaFA0ZTNlN0VEeGgtbW1UWjZ3ZUFiWGRhVi1VLUg3T252MDZ2aWFfZlpQcGZHVnB0U0I1NGVuX2l4NF9feGswR2gwSWF2OHp1ZThSN0NueVlBRTF3cEE?oc=5",
-      "datetime": 1797863788,
-      "summary": "Above the Noise: Fed fears, AI demand, and valuations Invesco",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "超越噪音：美联储的担忧、人工智能需求和估值"
-    },
-    {
-      "headline": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOS3dKSFVFMEFUVFNfVmFLM2RmcHZEbkl6TUZtUEtPTFJQWmxhbEtkRjN1VFoweDA0QVJCbFZwZHY4aTlfQ1ZxOGloRndicG1QLUkwM2UxTXUtLWJrWDd2VFpoVG9DVVdRWHZ2US13MWFDeVkzSVZGdFhxRVFZbklyYVVPUzVyZjg3bDRCemo3NDkwbGk0azIyX0xvOGF4UmNVQ3lTUHVwUkN4U3hHUE44eg?oc=5",
-      "datetime": 1797862500,
-      "summary": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood 24/7 Wall St.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：特朗普要求降息，但美联储没有心情"
-    },
-    {
       "headline": "Duke signs jersey patch deal with AI startup Serval",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/duke-signs-jersey-patch-deal-with-ai-startup-serval-.html",
@@ -203,26 +143,6 @@
       "headline_cn": "杜克大学与人工智能初创公司 Serval 签署球衣补丁协议"
     },
     {
-      "headline": "The Best-Performing S&P 500 Stock Just Gained 10% in a Day. What's Going On?",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVXlfOWVBajIxc2JqZXZyQ2t3d2JmQXVSR3JVbnl2T3VRQTRLQmIzbzRHU09GNXpRYW1YX210OW94UFl0cG5wdUYxY0NFbFFSZVhneHF4TTgwdDZGcUhEOVVfTUs0VWVqQXplcFBEU1FRWXF3cERWanhObGdjOXMyUWpGSnVRbXFQcTZhVy1aYno4cVVhaHI2VWFlbW95QUxYemZ4VA?oc=5",
-      "datetime": 1797861602,
-      "summary": "The Best-Performing S&P 500 Stock Just Gained 10% in a Day. What's Going On? The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "表现最佳的标普 500 指数股票一天内上涨了 10%。这是怎么回事？"
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMXlKcDduVXBDT21wOXN1TjRHWGtyVy1OeHRyRUpOaDBiT0FmOXFOM1k1MmxiMTB4NElObE5WMWdhTHdFMGNTdlFGR014X2hvR3VZNlBSaXR2MmE0RTAyTWo5eVdpbVlXa1E5NmdaTXBuV2RYcnhaUjlXZUpCY0RfbHRPUGNfVXkxY0xid2NqeEl4RWRzUWs3V3IxWHRURFFZYTRQaHd1NkFaS3ZQZm8zMVdzQTFwdE0zUEJyeEtxRVJiS09hR2hIV3l2T1h0bHhGQVlLRHJpSUxYVDM0MTJWMy1hcW9WN3g2QnRObjBYWlZTb2lJNlkxcnFwRjE1N0xk?oc=5",
-      "datetime": 1797860820,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN Benzinga",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN"
-    },
-    {
       "headline": "Dollar store upgraded as wealthy consumers trade down with budgets tightening",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/21/dollar-store-upgraded-as-consumers-trade-down-with-budgets-tightening.html",
@@ -231,16 +151,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "随着预算紧缩，富裕消费者减少消费，一元店升级"
-    },
-    {
-      "headline": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5",
-      "datetime": 1797858476,
-      "summary": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨"
     },
     {
       "headline": "Senate passes Protect College Sports Act: Here's what to know",
@@ -273,14 +183,104 @@
       "headline_cn": "在特工创造人工智能“女儿”并组织婚礼后，OpenAI 关闭了实验模型"
     },
     {
-      "headline": "S&P 500 Rallies As AI Tech Stocks Rebound",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdVUzLTg0NEtQbjdSS0FxQ3FOazN6QnpiSWlwQVdsd2FwM0dJX2VMSzNfQ0xabG9OanR4bHA3LWpRM2YwYVFtbk5KTlZOV0VIbjBsLWdiY29mcjN5dDNnQzVRbkcxSjhaZ3hlUU5sSFlEUWVxNy1jN3FjWVFlbk44dWlPRQ?oc=5",
-      "datetime": 1797854640,
-      "summary": "S&P 500 Rallies As AI Tech Stocks Rebound Seeking Alpha",
+      "headline": "The resilient S&P 500 is about to pull off a feat this year that it's never done before",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/19/sp-500-2026-eight-down-months.html",
+      "datetime": 1797794911,
+      "summary": "\"Stabilization in an abnormal and resilient market\" is the takeaway from the market this week, said Joe Terranova.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "坚韧的标普 500 指数今年即将完成一项前所未有的壮举"
+    },
+    {
+      "headline": "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/20/dunesday-shatters-box-office-records-best-weekend-ever.html",
+      "datetime": 1797790709,
+      "summary": "Disney and Marvel's \"Avengers: Doomsday\" and Warner Bros.' \"Dune: Part Three\" boosted the weekend box office to an estimated record of $460.2 million.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "《黄昏》打破了国内票房纪录，但没有达到分析师的崇高期望"
+    },
+    {
+      "headline": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html",
+      "datetime": 1797770745,
+      "summary": "Dividend-paying stocks can offer robust returns and solid portfolio income to cushion market bumps.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "今年的股息投资击败了标准普尔 500 指数。这是您 2027 年的收入购物清单"
+    },
+    {
+      "headline": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html",
+      "datetime": 1797770027,
+      "summary": "The Iran war has shattered confidence in the Strait of Hormuz. Gulf states are making major investments to reduce their dependence on the east-west passageway.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖"
+    },
+    {
+      "headline": "New Berkshire buys push its Delta stake above 10%",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html",
+      "datetime": 1797769821,
+      "summary": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "新伯克希尔收购将其达美航空股份推至10%以上"
+    },
+    {
+      "headline": "Buy these stocks that have more room to run in 2027 and beyond, Bank of America says",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/19/stocks-to-buy-in-2027-according-to-bank-of-americas-recommendations.html",
+      "datetime": 1797687435,
+      "summary": "Bank of America named several stocks that are positioned well for 2027 and beyond.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美国银行表示，购买这些在 2027 年及以后有更大运行空间的股票"
+    },
+    {
+      "headline": "Gen Zers nearing 30 feel ready to grow up. Will the world let them?",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/oldest-gen-zers-are-turning-30/",
+      "datetime": 1797685865,
+      "summary": "CNBC Make It asked over 500 Gen Zers on the verge of turning 30 about whether “adulthood” looks anything like they thought it would.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "年近 30 的 Z 世代感觉自己已经做好了成长的准备。世界会允许他们吗？"
+    },
+    {
+      "headline": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+      "datetime": 1797654526,
+      "summary": "Gannon Ken Van Dyke was acquitted of four other charges related to trades he was accused of placing.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美国士兵因马杜罗袭击案在Polymarket投注案中犯有电汇欺诈罪"
+    },
+    {
+      "headline": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
+      "datetime": 1797633783,
+      "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降"
+    },
+    {
+      "headline": "Anthropic gains ground in corporate America as AI giant prepares to join Nasdaq-100",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/18/anthropic-enterprise-ai-nasdaq-100.html",
+      "datetime": 1797624112,
+      "summary": "Greater artificial intelligence integration at the enterprise level is catching Wall Street's eye.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着人工智能科技股反弹，标准普尔 500 指数上涨"
+      "headline_cn": "随着人工智能巨头准备加入纳斯达克 100 指数，Anthropic 在美国企业界取得进展"
     }
   ],
   "ticker_news": {
