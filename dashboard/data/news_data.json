@@ -1,7 +1,35 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T02:36:36Z",
+  "generated_at": "2026-12-21T03:06:43Z",
   "market_news": [
+    {
+      "headline": "Stock futures tick higher after Wall Street posts winning week: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
+      "datetime": 1797821406,
+      "summary": "The moves come ahead of a holiday-shortened trading week after the three major averages posted weekly gains.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "华尔街公布获胜一周后，股票期货走高：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Malaysia's Barisan Nasional coalition withdraws support for prime minister",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/malaysia-barisan-nasional-coalition-withdraws-support.html",
+      "datetime": 1797821134,
+      "summary": "Malaysia's Barisan Nasional coalition will withdraw all its ministers from the government after losing confidence in Prime Minister Anwar Ibrahim.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond",
       "source": "The Motley Fool",
@@ -13,21 +41,25 @@
       "sector_impacts": []
     },
     {
-      "headline": "AI Stock Buying Returns as S&P 500 Jumps 3.3% for the Week; Santa Rally Hinges on PCE Data",
-      "source": "BigGo Finance",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE03b0dzWUhSSDFBX3FLM0NDN3BiWm9BMjFJNk9obGFpNGlmajR2c09YWTNSNTVzZkZQZkVwM0dnQXZFLXJfMzRndERRQjh0dXpGV2JLR1ppT0ppMEJqZU5YeExwODI0V0tsd3c2YWxQOVJoLWZyRUE?oc=5",
-      "datetime": 1797818767,
-      "summary": "AI Stock Buying Returns as S&P 500 Jumps 3.3% for the Week; Santa Rally Hinges on PCE Data BigGo Finance",
-      "sentiment": "bullish",
+      "headline": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
+      "datetime": 1797819000,
+      "summary": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap Bloomberg.com",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "亚洲股市可能因美国芯片出口限制而下滑：市场总结",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 Enters Correction: What 99 Years of History Says About Buying Now",
+      "source": "BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wUnNTZTN6SnVsSGs4YUV0a2VCejBUa0o5bGhzOGZYVDRES2d5YjlaVEtMWDc1elFyOENPOTNBSm9LeDB5OTd5Um5rN0NOU29zTXMxQ1hxRkM1Y0JYT0RVN0RrY2g3b2JQcXZiRzBNNlozNGlZRnc?oc=5",
+      "datetime": 1797818774,
+      "summary": "S&P 500 Enters Correction: What 99 Years of History Says About Buying Now BigGo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Nvidia customer Megaspeed could face further action in Singapore",
@@ -47,20 +79,19 @@
       ]
     },
     {
-      "headline": "Stock futures tick higher after Wall Street posts winning week: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
-      "datetime": 1797817302,
-      "summary": "The moves come ahead of a holiday-shortened trading week after the three major averages posted weekly gains.",
+      "headline": "Dow Jones Futures Fall After Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
+      "datetime": 1797817860,
+      "summary": "Dow Jones Futures Fall After Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys Investor's Business Daily",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "华尔街公布获胜一周后，股票期货走高：实时更新",
       "sector_impacts": [
         {
-          "ticker": "XLF",
-          "name_zh": "金融",
+          "ticker": "XLY",
+          "name_zh": "可选消费",
           "dir": "bullish",
-          "reason": "金融/券商利好催化"
+          "reason": "可选消费/汽车利好催化"
         }
       ]
     },
@@ -72,17 +103,6 @@
       "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
-      "datetime": 1797815220,
-      "summary": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "亚洲股市可能因美国芯片出口限制而下滑：市场总结",
       "sector_impacts": []
     },
     {
@@ -172,17 +192,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWpQcEFyMnlsRHU0NWhpVzBiYVEwb1R5blM5dDlyT0p5Mjk4ODBjU0VzLV8tR0VPcl9nOVZlRUZTVHViZW43dmxPb1Jyc0NXeS1wSUZvV29PeTRkMzN3cTdsZE9xVlplVWZna05XeF9ILU9sY1VKMU1VbUFuOEd0eW9HdlFEajBFaDN2TkZZbFZrVi1qUDBnYXYyMG5TTzlv?oc=5",
-      "datetime": 1797800400,
-      "summary": "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis) Seeking Alpha",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数：美联储破市前的最后一次反弹（技术分析）",
       "sector_impacts": []
     },
     {
@@ -278,28 +287,6 @@
       ]
     },
     {
-      "headline": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/new-ukrainian-strikes-fully-halt-transport-across-crimean-bridge-kyiv.html",
-      "datetime": 1797780627,
-      "summary": "Kyiv said a multi-stage operation resulted in more than 20 strikes on the railway portion, which damaged an arch, support pillar, structural joint and tracks.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "基辅称，乌克兰新罢工完全停止了克里米亚大桥的交通",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html",
-      "datetime": 1797777001,
-      "summary": "Federal student loan borrowers have until Dec. 31 to sign up for autopay and benefit from a temporary 1 percentage point discount on their interest rate.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "12 月 31 日是申请更大的联邦学生贷款自动转账折扣的截止日期。以下是如何获取它",
-      "sector_impacts": []
-    },
-    {
       "headline": "7 lessons from an interesting 2026 🗓️",
       "source": "TKer by Sam Ro",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB0LTJrdXhsNDJ1ZWlnaHZ5eFJaY0xZSWI5Yk04UWNKWkRlT0U5QUNjdVJUOU5tZTl3d18wTjE4Q1Y4YmJOaEl2VTFSMDl1Vllya3Vr?oc=5",
@@ -390,6 +377,17 @@
           "reason": "高油价挤压居民可选消费预算"
         }
       ]
+    },
+    {
+      "headline": "New Berkshire buys push its Delta stake above 10%",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html",
+      "datetime": 1797769821,
+      "summary": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "新伯克希尔收购将其达美航空股份推至10%以上",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -894,12 +892,41 @@
         ]
       },
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Nvidia customer Megaspeed could face further action in Singapore",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "参议院在英伟达丑闻中批准人工智能芯片出口管制法案，并将其发送给众议院",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLY",
         "name_zh": "可选消费",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 2,
-        "net_score": -2,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Dow Jones Futures Fall After Big Market Rally; CrowdStrike, Tesla, Spa",
+            "reason": "可选消费/汽车利好催化"
+          },
           {
             "dir": "bearish",
             "title": "参议院在英伟达丑闻中批准人工智能芯片出口管制法案，并将其发送给众议院",
@@ -931,15 +958,10 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 2,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "AI Stock Buying Returns as S&P 500 Jumps 3.3% for the Week; Santa Rall",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "Nvidia customer Megaspeed could face further action in Singapore",
@@ -949,6 +971,11 @@
             "dir": "bullish",
             "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
             "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "参议院在英伟达丑闻中批准人工智能芯片出口管制法案，并将其发送给众议院",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1034,10 +1061,15 @@
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 2,
-        "net_score": -2,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Dow Jones Futures Fall After Big Market Rally; CrowdStrike, Tesla, Spa",
+            "reason": "可选消费/汽车利好催化"
+          },
           {
             "dir": "bearish",
             "title": "参议院在英伟达丑闻中批准人工智能芯片出口管制法案，并将其发送给众议院",
