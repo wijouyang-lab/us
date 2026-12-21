@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-21T13:06:45Z",
+  "generated_at": "2026-12-21T13:22:00Z",
   "fear_greed": {
-    "score": 44.86,
-    "rating": "fear",
-    "timestamp": "2026-12-21T12:46:41+00:00",
+    "score": 45.94,
+    "rating": "neutral",
+    "timestamp": "2026-12-21T13:01:34+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 14,
@@ -19,8 +19,8 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 72.4,
-        "rating": "greed"
+        "score": 80,
+        "rating": "extreme greed"
       },
       "market_volatility_vix": {
         "score": 50,
@@ -38,13 +38,13 @@
     "history_30d": [
       {
         "date": "2026-12-21",
-        "score": 44.86,
-        "rating": "fear"
+        "score": 45.94,
+        "rating": "neutral"
       },
       {
         "date": "2026-12-18",
-        "score": 44.8,
-        "rating": "fear"
+        "score": 45.91,
+        "rating": "neutral"
       },
       {
         "date": "2026-12-17",
@@ -143,8 +143,46 @@
       }
     ]
   },
-  "fedwatch": null,
-  "error": {
-    "fedwatch": "FedWatch 抓取失败：HTTP Error 403: "
-  }
+  "fedwatch": {
+    "next_meeting": "2027-01-27",
+    "current_target": "4.00%-4.25%",
+    "effr": 4.14,
+    "trade_date": "2026-12-18",
+    "probabilities": {
+      "hold": 15.0,
+      "hike_25bp": 85.0
+    },
+    "meetings": [
+      {
+        "date": "2027-01-27",
+        "contract": "ZQF7",
+        "probabilities": {
+          "hold": 15.0,
+          "hike_25bp": 85.0
+        }
+      },
+      {
+        "date": "2027-03-17",
+        "contract": "ZQH7",
+        "probabilities": {
+          "hold": 4.2,
+          "hike_25bp": 34.7,
+          "hike_50bp": 61.1
+        }
+      },
+      {
+        "date": "2027-04-28",
+        "contract": "ZQJ7",
+        "probabilities": {
+          "hold": 2.9,
+          "hike_25bp": 24.9,
+          "hike_50bp": 52.6,
+          "hike_75bp": 19.6
+        }
+      }
+    ],
+    "max_meetings": 3,
+    "source": "cme"
+  },
+  "error": null
 }
