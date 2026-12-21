@@ -1,7 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T13:36:48Z",
+  "generated_at": "2026-12-21T13:51:41Z",
   "market_news": [
+    {
+      "headline": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
+      "datetime": 1797860701,
+      "summary": "OpenAI is making a new model called GPT-Ada, which has been \"transformative\" internally, available through Voyager.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "OpenAI 推出 Voyager，为精选公司带来先进的模型和功能"
+    },
+    {
+      "headline": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
+      "datetime": 1797860117,
+      "summary": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "华尔街科技股上涨后亚洲股市上涨：市场结束"
+    },
+    {
+      "headline": "Stocks making the biggest moves premarket Monday: CoreWeave, Anthropic, Nike, Oracle & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
+      "datetime": 1797860101,
+      "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周一盘前涨幅最大的股票：CoreWeave、Anthropic、Nike、Oracle 等"
+    },
     {
       "headline": "Here are Monday's biggest analyst calls: Anthropic, Nvidia, SpaceX, Tesla, Apple, Dollar General & more",
       "source": "CNBC Top News",
@@ -10,7 +40,7 @@
       "summary": "Here are the biggest calls on Wall Street on Monday.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "以下是周一最重要的分析师电话会议：Anthropic、Nvidia、SpaceX、Tesla、Apple、Dollar General 等"
     },
     {
       "headline": "Dollar store upgraded as wealthy consumers trade down with budgets tightening",
@@ -20,7 +50,17 @@
       "summary": "Dollar General is likely to get a boost as tough economic conditions bring more affluent customers to its stores, per Stifel.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "随着预算紧缩，富裕消费者减少消费，一元店升级"
+    },
+    {
+      "headline": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html",
+      "datetime": 1797858901,
+      "summary": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "Anthropic 即将加入纳斯达克 100 指数。这对指数基金投资者意味着什么"
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Edge Higher On Fed Path And Inflation Test",
@@ -30,7 +70,17 @@
       "summary": "US Stock Market Today: S&P 500 Futures Edge Higher On Fed Path And Inflation Test Simply Wall St",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "今日美国股市：标准普尔 500 指数期货因美联储路径和通胀测试而走高"
+    },
+    {
+      "headline": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5",
+      "datetime": 1797858476,
+      "summary": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test Yahoo Finance",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨"
     },
     {
       "headline": "How wealthy investors use stock-market volatility to save on taxes",
@@ -40,24 +90,17 @@
       "summary": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bearish",
-          "reason": "原材料/金属利空承压"
-        }
-      ]
+      "headline_cn": "富有的投资者如何利用股市波动来节省税收"
     },
     {
       "headline": "What is the 'January Barometer' and can it predict the stock market in 2027?",
-      "source": "Yahoo Finance UK",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaHBldVRVRzRWRnZfWXMyUTVFU3NKZUtraXRyRmpHME11RGFFSnY4UGQ3LVlQNFFLamEyU1FhME5vSkMzam95WkozUHJySGVBV000S3FNU3d5TmFVNWZobW5rVGpXVExZYWVGUG1OeDV2bUU5cE9GYWkycVlGSzYxSDhYdmhiMGFNdWhRaWl5cEM?oc=5",
+      "source": "Yahoo Finance Australia",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSzBqeUpZRzF0QVlHUURyQzJsdU5DcUNuSElhNm9zY1R1c01zbDVBM3pGNXJJY1pZWVUybWloY3lNY3JUN1RXLXlhXy1BMERFVnlTMHpEQ3QxbWYyb0tBZGcta2Q2UHY0dks5OXUyMzNYTTR4d1ktWWtTb2hNZFdBdVNqUE5lZFY5QWpMc3kwbjc?oc=5",
       "datetime": 1797857423,
-      "summary": "What is the 'January Barometer' and can it predict the stock market in 2027? Yahoo Finance UK",
+      "summary": "What is the 'January Barometer' and can it predict the stock market in 2027? Yahoo Finance Australia",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "什么是“一月晴雨表”？它可以预测 2027 年股市吗？"
     },
     {
       "headline": "JPMorgan upgrades this lawn stock on cheap valuation and hefty dividend yield",
@@ -67,14 +110,7 @@
       "summary": "Scotts Miracle-Gro is likely to gain ground over the next year, according to JPMorgan.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "摩根大通因估值低廉和股息收益率高而升级这只草坪股"
     },
     {
       "headline": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
@@ -84,32 +120,7 @@
       "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "在特工创造人工智能“女儿”并组织婚礼后，OpenAI 关闭了实验模型",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
-      "datetime": 1797855584,
-      "summary": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "华尔街科技股上涨后亚洲股市上涨：市场结束",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "在特工创造人工智能“女儿”并组织婚礼后，OpenAI 关闭了实验模型"
     },
     {
       "headline": "Stock futures climb on Monday, extending last week's 3-day Wall Street rally: Live updates",
@@ -119,15 +130,7 @@
       "summary": "The advance comes ahead of a holiday-shortened trading week after the three major averages posted weekly gains.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "股票期货周一攀升，延续上周华尔街三天的涨势：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "股票期货周一攀升，延续上周华尔街三天的涨势：实时更新"
     },
     {
       "headline": "S&P 500 Rallies As AI Tech Stocks Rebound",
@@ -137,15 +140,7 @@
       "summary": "S&P 500 Rallies As AI Tech Stocks Rebound Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着人工智能科技股反弹，标准普尔 500 指数上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "随着人工智能科技股反弹，标准普尔 500 指数上涨"
     },
     {
       "headline": "US Stock Futures Advance as Technology Shares Recover Ahead of Christmas and Key Inflation Data",
@@ -155,8 +150,7 @@
       "summary": "US Stock Futures Advance as Technology Shares Recover Ahead of Christmas and Key Inflation Data Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着科技股在圣诞节和关键通胀数据之前复苏，美国股指期货上涨",
-      "sector_impacts": []
+      "headline_cn": "随着科技股在圣诞节和关键通胀数据之前复苏，美国股指期货上涨"
     },
     {
       "headline": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns",
@@ -166,15 +160,7 @@
       "summary": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns MarketWatch",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮"
     },
     {
       "headline": "Are bonds finally poised to steal the stock market’s thunder? Here’s what history tells us",
@@ -184,43 +170,7 @@
       "summary": "Are bonds finally poised to steal the stock market’s thunder? Here’s what history tells us New York Post",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "债券终于准备好抢走股市的风头了吗？这是历史告诉我们的",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Update: Nikkei Gains 1.5%, S&P 500 Futures Rise 0.2% as Investors Await US PCE Inflation Data",
-      "source": "CoinCodex",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQjkzM2ExM1E4UVVYVG5qY2tSZ2lNbEFQZjgzTmJEYXI5aS1ZLW9YNFpxRmt5Z2lqbThhczZ2dC1NbDYyY3liQzdzem8zNmtWVmdCaUVzV2d2VGZLT1pwLW11ajRZVllENUxzNEpOQ1RnS0JNNUtnUy1qR2R6WW5XUVRqRTJsSFRFaVZOcF83Wm5RQ3VzZFVGMGtmVzBDUXZ0ck9MMWc0T1FyTzRtZ1V0VTh0UktNME1KRTdjVm5PblZ4WEs5b1hDZkgyem43bHpkbWc?oc=5",
-      "datetime": 1797850800,
-      "summary": "Stock Market Update: Nikkei Gains 1.5%, S&P 500 Futures Rise 0.2% as Investors Await US PCE Inflation Data CoinCodex",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "股市更新：投资者等待美国 PCE 通胀数据，日经指数上涨 1.5%，标准普尔 500 指数期货上涨 0.2%",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-      "datetime": 1797850535,
-      "summary": "Microsoft CEO Satya Nadella warns AI could make cyberattacks faster and more frequent, giving firms less time to respond and raising the cost of staying secure.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLP",
-          "name_zh": "必选消费",
-          "dir": "bearish",
-          "reason": "必选消费利空承压"
-        }
-      ]
+      "headline_cn": "债券终于准备好抢走股市的风头了吗？这是历史告诉我们的"
     },
     {
       "headline": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip",
@@ -230,8 +180,7 @@
       "summary": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip Fortune",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "在股票方面，平均水平是新的奇迹：标普 500 指数期货因逢低买入而上涨",
-      "sector_impacts": []
+      "headline_cn": "在股票方面，平均水平是新的奇迹：标普 500 指数期货因逢低买入而上涨"
     },
     {
       "headline": "Higher yields are only half the story. Why bond pros see more upside in 2027",
@@ -241,8 +190,7 @@
       "summary": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "更高的收益率只是故事的一半。为什么债券专业人士认为 2027 年会有更大的上涨空间",
-      "sector_impacts": []
+      "headline_cn": "更高的收益率只是故事的一半。为什么债券专业人士认为 2027 年会有更大的上涨空间"
     },
     {
       "headline": "Nasdaq and S&P 500 Futures Advance as Markets Assess AI Export Restrictions, Data Centre Financing and Oil Supplies: Wall Street",
@@ -252,26 +200,7 @@
       "summary": "Nasdaq and S&P 500 Futures Advance as Markets Assess AI Export Restrictions, Data Centre Financing and Oil Supplies: Wall Street Yahoo Finance UK",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
+      "headline_cn": "随着市场评估人工智能出口限制、数据中心融资和石油供应，纳斯达克和标准普尔 500 指数期货上涨：华尔街"
     },
     {
       "headline": "The chief strategist at a $64 billion firm shares 4 trades to defend against looming rate hikes",
@@ -281,27 +210,7 @@
       "summary": "The chief strategist at a $64 billion firm shares 4 trades to defend against looming rate hikes Business Insider",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "一家价值 640 亿美元的公司的首席策略师进行了 4 次交易，以抵御迫在眉睫的加息",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "一家价值 640 亿美元的公司的首席策略师进行了 4 次交易，以抵御迫在眉睫的加息"
     },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN",
@@ -311,27 +220,7 @@
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN Benzinga",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "降息预期提振科技成长估值"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bullish",
-          "reason": "融资利率下行直接利好地产"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "利率回落缓解居民消费压力"
-        }
-      ]
+      "headline_cn": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN"
     },
     {
       "headline": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
@@ -341,15 +230,7 @@
       "summary": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克指数小幅上涨，拉开了缩短的圣诞节交易周的序幕",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克指数小幅上涨，拉开了缩短的圣诞节交易周的序幕"
     },
     {
       "headline": "Treasury yields hold steady as holiday-shortened week begins",
@@ -359,8 +240,7 @@
       "summary": "U.S. Treasury yields were nearly flat on Monday morning as investors looked ahead to a holiday-shortened trading week and a key inflation reading.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "随着假期缩短的一周开始，国债收益率保持稳定",
-      "sector_impacts": []
+      "headline_cn": "随着假期缩短的一周开始，国债收益率保持稳定"
     },
     {
       "headline": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
@@ -370,27 +250,7 @@
       "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "油价上行直接增厚油企盈利"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "燃油成本上涨挤压航空/物流利润"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "高油价挤压居民可选消费预算"
-        }
-      ]
+      "headline_cn": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争"
     },
     {
       "headline": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
@@ -400,38 +260,7 @@
       "summary": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股票成为焦点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bullish",
-          "reason": "通信/互联网利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "SpaceX aborts Starship test flight due to fuel leak",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
-      "datetime": 1797806370,
-      "summary": "SpaceX aborted the launch attempt after finding a leak in the rocket's ground-side propellant system, a company representative said.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SpaceX因燃料泄漏中止星际飞船试飞",
-      "sector_impacts": []
+      "headline_cn": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股票成为焦点"
     },
     {
       "headline": "Annual defense bill fails for first time in over six decades",
@@ -441,15 +270,7 @@
       "summary": "Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "年度国防法案六十多年来首次失败",
-      "sector_impacts": [
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "工业/军工/航空利空承压"
-        }
-      ]
+      "headline_cn": "年度国防法案六十多年来首次失败"
     },
     {
       "headline": "The resilient S&P 500 is about to pull off a feat this year that it's never done before",
@@ -459,26 +280,7 @@
       "summary": "\"Stabilization in an abnormal and resilient market\" is the takeaway from the market this week, said Joe Terranova.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "坚韧的标普 500 指数今年即将完成一项前所未有的壮举",
-      "sector_impacts": []
-    },
-    {
-      "headline": "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/dunesday-shatters-box-office-records-best-weekend-ever.html",
-      "datetime": 1797790709,
-      "summary": "Disney and Marvel's \"Avengers: Doomsday\" and Warner Bros.' \"Dune: Part Three\" boosted the weekend box office to an estimated record of $460.2 million.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "《黄昏》打破了国内票房纪录，但没有达到分析师的崇高期望",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bearish",
-          "reason": "通信/互联网利空承压"
-        }
-      ]
+      "headline_cn": "坚韧的标普 500 指数今年即将完成一项前所未有的壮举"
     }
   ],
   "ticker_news": {
@@ -918,316 +720,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 9,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 6,
-        "bearish_count": 1,
-        "net_score": 5,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "JPMorgan upgrades this lawn stock on cheap valuation and hefty dividen",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街科技股上涨后亚洲股市上涨：市场结束",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "股票期货周一攀升，延续上周华尔街三天的涨势：实时更新",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 2,
-        "net_score": 4,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "华尔街科技股上涨后亚洲股市上涨：市场结束",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着人工智能科技股反弹，标准普尔 500 指数上涨",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 2,
-        "bearish_count": 0,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Nasdaq and S&P 500 Futures Advance as Markets Assess AI Export Restric",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-            "reason": "油价上行直接增厚油企盈利"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          },
-          {
-            "dir": "bearish",
-            "title": "年度国防法案六十多年来首次失败",
-            "reason": "工业/军工/航空利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "How wealthy investors use stock-market volatility to save on taxes",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "必选消费利空承压"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 2,
-        "net_score": 4,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "华尔街科技股上涨后亚洲股市上涨：市场结束",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着人工智能科技股反弹，标准普尔 500 指数上涨",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股",
-            "reason": "通信/互联网利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "《黄昏》打破了国内票房纪录，但没有达到分析师的崇高期望",
-            "reason": "通信/互联网利空承压"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 6,
-        "bearish_count": 1,
-        "net_score": 5,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "JPMorgan upgrades this lawn stock on cheap valuation and hefty dividen",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街科技股上涨后亚洲股市上涨：市场结束",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "股票期货周一攀升，延续上周华尔街三天的涨势：实时更新",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 2,
-        "bearish_count": 0,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Nasdaq and S&P 500 Futures Advance as Markets Assess AI Export Restric",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-            "reason": "油价上行直接增厚油企盈利"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          },
-          {
-            "dir": "bearish",
-            "title": "年度国防法案六十多年来首次失败",
-            "reason": "工业/军工/航空利空承压"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN",
-            "reason": "利率回落缓解居民消费压力"
-          },
-          {
-            "dir": "bearish",
-            "title": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争",
-            "reason": "高油价挤压居民可选消费预算"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "必选消费利空承压"
-          }
-        ]
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "How wealthy investors use stock-market volatility to save on taxes",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "一家价值 640 亿美元的公司的首席策略师进行了 4 次交易，以抵御迫在眉睫的加息",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bullish",
-            "title": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN",
-            "reason": "融资利率下行直接利好地产"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
