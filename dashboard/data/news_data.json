@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T07:06:48Z",
+  "generated_at": "2026-12-21T07:21:49Z",
   "market_news": [
+    {
+      "headline": "Markets Brief: 2027 Outlook Highlights from Vanguard, Capital Group, and BlackRock",
+      "source": "Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdnpWa2IwTTU2bi1FY05VZXlQQWg0azA3WDZldUVXTVMzcDVUNkpsbndSUTZFMTczN0lOZXplV1FZUHMtQVJ0ZmJTZHVBMFlWY3h0YWZhT2pnc1o4UEFxOU41QV9ZdjZjOUo5cTEzZm9kYmthV3M0NWUwRWl6aEVWcWdnTU56Y2llZEEyd2FuR0V0VkRWSFNqNzRxQW9EYmFYcEtwUFA1SzBUZGJpelgwd1dRSlpmQjZBcWdHcQ?oc=5",
+      "datetime": 1797836400,
+      "summary": "Markets Brief: 2027 Outlook Highlights from Vanguard, Capital Group, and BlackRock Morningstar",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures tick higher after Wall Street posts winning week: Live updates",
       "source": "CNBC Top News",
@@ -170,24 +180,6 @@
       "market_relevant": true,
       "headline_cn": "华尔街恐惧指数的 7 个峰值对标普 500 指数投资者在 2027 年及以后的发展有何启示",
       "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdkVYMkZMcHhUVnBTV0lfTmVlRGJtc1FaY2pUQk5FaVNKcUVIZ19EbkM1a1hFbjNKN1EyRGFLaDFGNXpWSXNxc1QtU2pzOXowYjBuTzY2WXV3eks1RmRPNlZINDlEUHJIcUZobVZQTzNDWENMQm9VU0dINU1CZk9UakxWa3ptX2wyTUNwTndxbjV4ZDlMVC1pX3J6NUd4NEh3alF4UUlmZHJ0dWxz?oc=5",
-      "datetime": 1797819313,
-      "summary": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally Forex.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：低迷买家回归，但美光科技抑制人工智能涨势",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "AI Stock Buying Returns as S&P 500 Jumps 3.3% for the Week; Santa Rally Hinges on PCE Data",
@@ -904,30 +896,6 @@
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 2,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Nvidia 客户 Megaspeed 可能在新加坡面临进一步行动",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数预测：低迷买家回归，但美光科技抑制人工智能涨势",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 2,
@@ -943,6 +911,30 @@
             "dir": "bullish",
             "title": "2027年中东石油管道扩建将减少对霍尔木兹海峡的依赖",
             "reason": "油价上行直接增厚油企盈利"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 2,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Nvidia 客户 Megaspeed 可能在新加坡面临进一步行动",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "人工智能股票买入带来回报，标普 500 指数本周上涨 3.3%；圣诞老人集会取决于 PCE 数据",
+            "reason": "科技/半导体利好催化"
           }
         ]
       }
@@ -1001,9 +993,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1017,7 +1009,7 @@
           },
           {
             "dir": "bullish",
-            "title": "标准普尔 500 指数预测：低迷买家回归，但美光科技抑制人工智能涨势",
+            "title": "人工智能股票买入带来回报，标普 500 指数本周上涨 3.3%；圣诞老人集会取决于 PCE 数据",
             "reason": "科技/半导体利好催化"
           }
         ]
