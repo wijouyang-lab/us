@@ -1,16 +1,77 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T19:51:50Z",
+  "generated_at": "2026-12-21T20:06:47Z",
   "market_news": [
     {
-      "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
-      "datetime": 1797882325,
-      "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
+      "headline": "Gen Zers nearing 30 feel ready to grow up. Will the world let them?",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/2026/12/19/oldest-gen-zers-turning-30.html",
+      "datetime": 1797883581,
+      "summary": "CNBC Make It asked over 500 Gen Zers on the verge of turning 30 about whether “adulthood” looks anything like they thought it would.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "年近 30 的 Z 世代感觉自己已经做好了成长的准备。世界会允许他们吗？",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Christmas tree indicator points to cautious consumer spending",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
+      "datetime": 1797883328,
+      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "圣诞树指标表明消费者支出谨慎",
+      "sector_impacts": []
+    },
+    {
+      "headline": "AI chip export control bills up for House vote in Nvidia scandal's wake",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "datetime": 1797882986,
+      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers have renewed a push to crack down on China's access to advanced AI chips.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
+      "datetime": 1797882822,
+      "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Indices Trading: S&P 500, Nasdaq, DAX and Weekend Trading",
+      "source": "ThinkMarkets",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hZXJXbHBPLXNUVkkweHdtekc5UENBc2dYT0VaOU5RWUJ2cHFtUHh2LWVjLVBJS0xQUkJRNnZVZWdKRGJmYzA1ZU1PdjhZMjZoWW1QTWlQNi03WVkzUHhtV3EtQ3BfVEk?oc=5",
+      "datetime": 1797882301,
+      "summary": "Indices Trading: S&P 500, Nasdaq, DAX and Weekend Trading ThinkMarkets",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -39,17 +100,6 @@
       "summary": "The new models come as Anthropic is facing backlash for new safeguards that it announced last week.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Gen Zers nearing 30 feel ready to grow up. Will the world let them?",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/make-it/2026/12/19/oldest-gen-zers-turning-30.html",
-      "datetime": 1797881166,
-      "summary": "CNBC Make It asked over 500 Gen Zers on the verge of turning 30 about whether “adulthood” looks anything like they thought it would.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "年近 30 的 Z 世代感觉自己已经做好了成长的准备。世界会允许他们吗？",
       "sector_impacts": []
     },
     {
@@ -88,35 +138,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "AI chip export control bills up for House vote in Nvidia scandal's wake",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-      "datetime": 1797880523,
-      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers have renewed a push to crack down on China's access to advanced AI chips.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     },
     {
       "headline": "This e-commerce software stock is emerging as an unlikely AI winner",
@@ -164,17 +185,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Christmas tree indicator points to cautious consumer spending",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
-      "datetime": 1797879052,
-      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎",
-      "sector_impacts": []
-    },
-    {
       "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
@@ -182,17 +192,6 @@
       "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting 'SNL.' Democrats took the moment to speak out.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
-      "datetime": 1797878252,
-      "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期",
       "sector_impacts": []
     },
     {
@@ -274,22 +273,15 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks Extend Winning Streak, but AI Jitters Persist",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTBiZ3hwUTQzaE1uYW03NkVpc2hZT19zNzdKOVRBdGJTQ0xPVUl1NVNWWk4ydWxhSy03cE4xMkFuZ3A1eWVWcWlVOU1SM2phMHZFWWdaRk4xVGptd3JXQ2p1dml5VmFxQjVNM2pOS0gweVNKWTIwdTRMY18yWmtLX2x0WDJMTEphWUp2WWFLSjVnUWdRWk5qck9mRFlJeDJiSkZZ?oc=5",
-      "datetime": 1797873240,
-      "summary": "Stocks Extend Winning Streak, but AI Jitters Persist WSJ",
+      "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
+      "datetime": 1797874262,
+      "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "股市延续连涨势头，但对人工智能的担忧依然存在",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结",
+      "sector_impacts": []
     },
     {
       "headline": "Capital One to buy Cars.com for about $993 million",
@@ -888,19 +880,19 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着科技股继续回升，股市在假期周开始上涨：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "AI chip export control bills up for House vote in Nvidia scandal's wak",
             "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "随着科技股继续回升，股市在假期周开始上涨：实时更新",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
@@ -968,19 +960,19 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着科技股继续回升，股市在假期周开始上涨：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "AI chip export control bills up for House vote in Nvidia scandal's wak",
             "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "随着科技股继续回升，股市在假期周开始上涨：实时更新",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
