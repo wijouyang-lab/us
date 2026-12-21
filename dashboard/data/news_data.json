@@ -1,1092 +1,286 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T14:10:48Z",
+  "generated_at": "2026-12-21T14:51:41Z",
   "market_news": [
     {
-      "headline": "Jim Cramer's top 10 things to watch in the stock market Monday",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/investingclub/2026/12/21/jim-cramers-top-10-things-to-watch-in-the-stock-market-monday.html",
-      "datetime": 1797861183,
-      "summary": "Futures are in the green, looking to extend last week's three-day winning streak.",
-      "headline_cn": "吉姆·克莱默 (Jim Cramer) 周一股市最值得关注的 10 件事",
+      "headline": "Kelly Evans: Cinemark showed money can be made in movies. Investor now sees potential in this stock",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/21/cinemark-netflix-stock-john-huber.html",
+      "datetime": 1797864647,
+      "summary": "CNBC's Kelly Evans breaks down Cinemark's surprising run and talked to a hedge fund manager about what's next to run in media.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "凯利·埃文斯：喜满客表明电影可以赚钱。投资者现在看到了这只股票的潜力"
     },
     {
-      "headline": "How wealthy investors use stock-market volatility to save on taxes",
-      "source": "CNBC",
+      "headline": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+      "datetime": 1797864574,
+      "summary": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "亚马逊与 Instinct 达成人工智能购物协议，结束对外部代理的禁令"
+    },
+    {
+      "headline": "Stocks jump to start holiday week as tech shares continue comeback: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
+      "datetime": 1797864131,
+      "summary": "The advance comes ahead of a holiday-shortened trading week after the three major averages posted weekly gains.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "随着科技股继续回升，股市在假期周开始上涨：实时更新"
+    },
+    {
+      "headline": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
+      "datetime": 1797863869,
+      "summary": "OpenAI is making a new model called GPT-Ada, which has been \"transformative\" internally, available through Voyager.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "OpenAI 推出 Voyager，为精选公司带来先进的模型和功能"
+    },
+    {
+      "headline": "Above the Noise: Fed fears, AI demand, and valuations",
+      "source": "Invesco",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN0ZaeDNrNDJoMjN3bkR3QW9QVEZfN3djSjJ4SWxFUFI5eHE3eHhNb3dTaFA0ZTNlN0VEeGgtbW1UWjZ3ZUFiWGRhVi1VLUg3T252MDZ2aWFfZlpQcGZHVnB0U0I1NGVuX2l4NF9feGswR2gwSWF2OHp1ZThSN0NueVlBRTF3cEE?oc=5",
+      "datetime": 1797863788,
+      "summary": "Above the Noise: Fed fears, AI demand, and valuations Invesco",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "超越噪音：美联储的担忧、人工智能需求和估值"
+    },
+    {
+      "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
+      "datetime": 1797863708,
+      "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结"
+    },
+    {
+      "headline": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOS3dKSFVFMEFUVFNfVmFLM2RmcHZEbkl6TUZtUEtPTFJQWmxhbEtkRjN1VFoweDA0QVJCbFZwZHY4aTlfQ1ZxOGloRndicG1QLUkwM2UxTXUtLWJrWDd2VFpoVG9DVVdRWHZ2US13MWFDeVkzSVZGdFhxRVFZbklyYVVPUzVyZjg3bDRCemo3NDkwbGk0azIyX0xvOGF4UmNVQ3lTUHVwUkN4U3hHUE44eg?oc=5",
+      "datetime": 1797862500,
+      "summary": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood 24/7 Wall St.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "今日股市：特朗普要求降息，但美联储没有心情"
+    },
+    {
+      "headline": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+      "datetime": 1797862204,
+      "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "卢比奥证实，霍尔木兹袭击仍在继续，美国尚未接近解决伊朗战争"
+    },
+    {
+      "headline": "Inside Wealth: How wealthy investors use stock-market volatility to save on taxes",
+      "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
-      "datetime": 1797858001,
+      "datetime": 1797862003,
       "summary": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
-      "headline_cn": "富有的投资者如何利用股市波动来节省税收",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bearish",
-          "reason": "原材料/金属利空承压"
-        }
-      ]
+      "headline_cn": "财富内部：富有的投资者如何利用股市波动来节省税收"
     },
     {
-      "headline": "Stocks post gains as investors weigh AI, inflation risks - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "datetime": 1797856579,
-      "summary": "Stocks post gains as investors weigh AI, inflation risks  Reuters",
-      "headline_cn": "投资者权衡人工智能和通胀风险，股市上涨 - 路透中文网",
+      "headline": "Treasury yields rise as holiday-shortened week begins",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+      "datetime": 1797861911,
+      "summary": "U.S. Treasury yields were slightly higher on Monday morning as investors looked ahead to a holiday-shortened trading week and a key inflation reading.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "随着假期缩短的一周开始，国债收益率上升"
+    },
+    {
+      "headline": "Duke signs jersey patch deal with AI startup Serval",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/duke-signs-jersey-patch-deal-with-ai-startup-serval-.html",
+      "datetime": 1797861602,
+      "summary": "The Duke men's basketball team has signed its first jersey patch sponsorship deal with artificial intelligence company Serval.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "杜克大学与人工智能初创公司 Serval 签署球衣补丁协议"
+    },
+    {
+      "headline": "Here are Monday's biggest analyst calls: Anthropic, Nvidia, SpaceX, Tesla, Apple, Dollar General & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/monday-big-wall-street-calls-from-stocks-like-nvidia.html",
+      "datetime": 1797859955,
+      "summary": "Here are the biggest calls on Wall Street on Monday.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "以下是周一最重要的分析师电话会议：Anthropic、Nvidia、SpaceX、Tesla、Apple、Dollar General 等"
+    },
+    {
+      "headline": "Dollar store upgraded as wealthy consumers trade down with budgets tightening",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/21/dollar-store-upgraded-as-consumers-trade-down-with-budgets-tightening.html",
+      "datetime": 1797859742,
+      "summary": "Dollar General is likely to get a boost as tough economic conditions bring more affluent customers to its stores, per Stifel.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "随着预算紧缩，富裕消费者减少消费，一元店升级"
     },
     {
-      "headline": "Oil prices stable as caution remains over Middle East backdrop - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
-      "datetime": 1797855748,
-      "summary": "Oil prices stable as caution remains over Middle East backdrop  Reuters",
-      "headline_cn": "中东背景仍保持谨慎，油价稳定 - 路透中文网",
+      "headline": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5",
+      "datetime": 1797858476,
+      "summary": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        }
-      ]
+      "headline_cn": "今日美国股市：标普 500 指数期货因美联储加息几率和通胀测试而上涨"
     },
     {
-      "headline": "US Senate passes export-control legislation amid Nvidia concerns - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
-      "datetime": 1797852280,
-      "summary": "US Senate passes export-control legislation amid Nvidia concerns  Reuters",
-      "headline_cn": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
+      "headline": "Senate passes Protect College Sports Act: Here's what to know",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/video/2026/12/21/senate-passes-protect-college-sports-act-heres-what-to-know.html",
+      "datetime": 1797857858,
+      "summary": "A new chapter opening for the world of college sports after Congress approved a landmark piece of legislation. CNBC's Alex Sherman joins 'Squawk Box' with the details.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "参议院通过保护大学体育法案：以下是您需要了解的内容"
     },
     {
-      "headline": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUjZyX0xhaDlVaGpVVXJySktPcElnR3p4T09BMXluVEY0cUZsYm1QNkgzMDJlemFDUzFTMTdFVG5XenBGLXN5d1RHSVYyUG1WUDhJcV8tNXVrR1NwSU92dE5MMlFWNnZhNVkwUkRBMUdYSUltTV9uTFl2VnJuLVlaQlV2RjJWeXpEZ2ZfMjQ5RUtIME1KYWdITXZ6cV8tM0VWT0RGSFNB?oc=5",
-      "datetime": 1797851742,
-      "summary": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress  Reuters",
-      "headline_cn": "美国国防开支法案在参议院搁置，将其留给民主党控制的国会 - 路透中文网",
+      "headline": "What is the 'January Barometer' and can it predict the stock market in 2027?",
+      "source": "Yahoo Finance Australia",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSzBqeUpZRzF0QVlHUURyQzJsdU5DcUNuSElhNm9zY1R1c01zbDVBM3pGNXJJY1pZWVUybWloY3lNY3JUN1RXLXlhXy1BMERFVnlTMHpEQ3QxbWYyb0tBZGcta2Q2UHY0dks5OXUyMzNYTTR4d1ktWWtTb2hNZFdBdVNqUE5lZFY5QWpMc3kwbjc?oc=5",
+      "datetime": 1797857423,
+      "summary": "What is the 'January Barometer' and can it predict the stock market in 2027? Yahoo Finance Australia",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "什么是“一月晴雨表”？它可以预测 2027 年股市吗？"
     },
     {
-      "headline": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQU09mbktsZE56c25wUHBBQ0FwSmE3d1NYeGNrNlBWUnlwN0F0emlOQ3Q3cEVZd2U1aERzSG5XNU9rVEpZOUZ4UjNZcUV6dE1zdERRQUhRSzYzZHFLWkhVWUdvc2dHN29OMFhKX0w0NWNSVEJDbWNWdmF2eUF5eEtUeHpaX0hOVkF6ZWdwbkpfV0hObm53YTNjYlVVTzVlSkRsbk05QjdEWGVxaHo5OWlOWGlEX001X0FrV1hBeXN3?oc=5",
-      "datetime": 1797851014,
-      "summary": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out  Reuters",
-      "headline_cn": "评论：2026年OPEC产量下降，但世界不应该希望它退出 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-      "datetime": 1797850535,
-      "summary": "Microsoft CEO Satya Nadella warns AI could make cyberattacks faster and more frequent, giving firms less time to respond and raising the cost of staying secure.",
-      "headline_cn": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLP",
-          "name_zh": "必选消费",
-          "dir": "bearish",
-          "reason": "必选消费利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "France's Macron to visit French UN troops deployed in south Lebanon - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYkpUWW9OSTFvaWJnNHFGY3F3MGRMa0FfUFhmLUNxWEpwTlRrdEtPcm9takxqV2xjbWQ2LWVCTkNPMXVlM3pJTUN0ZEVGVHRRbmY4NTJFS1dBRjB2SHJkdW9Rc0JyRlBmMFJzMTVsTTRaRzZSNWxTS0JTVFcwbDRobGJHZTFmeGdnMjFQNWFVWkR6aGI2anVvR01QVW1EMUdoSFR3NzN6d2NzeFdUTDZuREFoQWw?oc=5",
-      "datetime": 1797849725,
-      "summary": "France's Macron to visit French UN troops deployed in south Lebanon  Reuters",
-      "headline_cn": "法国总统马克龙将视察部署在黎巴嫩南部的法国联合国部队 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Roche ends investment freeze in Germany - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLU1SSUJGbGF6UzlpNXliemFzbFBuRnluTlFxSS03R3R2dXJMelhycXRaNzV2TmZLUDNMSlVQV2FSaVVJeG1yYTdjRExtTHFwU1FYcEI4OUVQUHNMTTJFTzZ1Uy0tTmcyQ1J5a21xb2dOek81Y2p1bXRPaWhCTWgwbDQ0YmtLb0YxOF9xQ19LZEZOZ20yOG5Eemg4OHFubHJQTFpZ?oc=5",
-      "datetime": 1797848332,
-      "summary": "Roche ends investment freeze in Germany  Reuters",
-      "headline_cn": "罗氏终止在德国的投资冻结 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Rupee ends subdued trading session a tad lower as traders gauge oil, flows - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQTBWcmVxTjVyTHNYRVhhdFppTm9GZ2lPc0N1UTJiTXF2TTc3UUxUMUEyRTN4S1k5THdDeUFleEM5OWlnUnJEQllIZy1aaHFoRWU4MjNmMzQwVy0xZkpSR2YybE9LX1JOZUNzM1ZsQVhaTzBlMjZ0N2kyQjBLaWRlZEdkWFltREJmVGhfN3RCTzBsdFRyVkN6OWhkREgyaUUtalNNaGM0NFUtMXphcVpv?oc=5",
-      "datetime": 1797847411,
-      "summary": "Rupee ends subdued trading session a tad lower as traders gauge oil, flows  Reuters",
-      "headline_cn": "随着交易员评估石油和流量，卢比结束低迷的交易时段 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2N5ZkdybUE5R3QyN0tQM3Y1YmZwYnNqTG54LWhxUGVLUjZVWURSbVhuMVZiQzJLSXUzLVpvaWpCOUdQX3BiQkVFWUJCOXU4SXNxYzA3TkZQRzNwZ0JLUDBhOExXQjR5X19pTDVkSjYtR2gweW9KUUcwS3VxWmY4RnhTZHI3ZGlZV05FeWk1Nk5ZSjFIUWE1UGg4YTV2SFRnb3ZWNFl3MVc2SlV0RUE?oc=5",
-      "datetime": 1797847016,
-      "summary": "As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch  Reuters",
-      "headline_cn": "随着欧洲能源成本飙升，“希腊西伯利亚”感受到压力 - 路透中文网",
+      "headline": "JPMorgan upgrades this lawn stock on cheap valuation and hefty dividend yield",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/21/scotts-miracle-gro-underperformed-in-2026-jpmorgan-says-its-a-buy.html",
+      "datetime": 1797857336,
+      "summary": "Scotts Miracle-Gro is likely to gain ground over the next year, according to JPMorgan.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
+      "headline_cn": "摩根大通因估值低廉和股息收益率高而升级这只草坪股"
     },
     {
-      "headline": "Poland foils Russian-ordered arson plot in Gdansk - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcGt4MXlIMFJleDFyMndzajROd3AwWWYxNE5YaDFLNk4tRU83Ym9QTmsxa3NndzBMTXJSVzBGNks4MkM4dU1Ndm1YUVhDTUEtTktreEJ5bnVfWl9nd0UxbDFPMTVUNXgxY3Y3SFFYYm9KckhITFpxdlRxemRSdUJWNEVJdlRQWVVKYkhkZG4zZ0Vqdw?oc=5",
-      "datetime": 1797844955,
-      "summary": "Poland foils Russian-ordered arson plot in Gdansk  Reuters",
-      "headline_cn": "波兰挫败俄罗斯下令在格但斯克纵火的阴谋 - 路透中文网",
+      "headline": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "datetime": 1797855984,
+      "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "在特工创造人工智能“女儿”并组织婚礼后，OpenAI 关闭了实验模型"
     },
     {
-      "headline": "One killed after Hezbollah stages largest anti-government rally yet in Beirut - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcTR3SE9oZ3U3cHAyTTBNVkVydDdmdGFiVUFtN2dScnVENUFTNTBIZ21OMEFzcWIxRXJwd1BZY0NCNU5CRExmRFZxOHNQcXhkOE9QM29QSzlKcnJCRTRKWFJheEYzeFVkR3VUMlg3RFU3UGpSRklNR0RSdEIwOXNyQkJIbXR5LWU5bFZzUlFNa2dGVFhiYjZuRWdoSVRkc3lEdnVDSlQtR0N5Qms3YWk1SQ?oc=5",
-      "datetime": 1797834757,
-      "summary": "One killed after Hezbollah stages largest anti-government rally yet in Beirut  Reuters",
-      "headline_cn": "真主党在贝鲁特举行迄今为止最大规模的反政府集会，造成一人死亡 - 路透社",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Four Chinese tech firms seek up to $275 million in Hong Kong IPOs - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRTBVN3ZjMkhGQ2gzVWpjMm12VHJMbHRKajZOSEZfY1NvOFVRbHBqZGw5ei0xMHdDM3V5MllzMTl4a3oyaHR5eG1NM1JrRnZqdDBqbnYxNkxIekYwQkN2YXo0RGtnYldoQjZ3bkQ3b042cDN1OXpMM1ZtbGlJb1lMTE1WLURNVnJndkdsR2FWZVFSM0x3ZkNxQ0hDVDM0WHZhTkMzbjlFSjVjTWZFWlpyRXBiSUJ4SklGdmZkQQ?oc=5",
-      "datetime": 1797832024,
-      "summary": "Four Chinese tech firms seek up to $275 million in Hong Kong IPOs  Reuters",
-      "headline_cn": "四家中国科技公司在香港IPO寻求高达2.75亿美元的融资 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Another record wave of borrowing could shake global markets in 2027 - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGZuNURSOF9IbFVuU3Y0bmZEZ3U2eXRrazJsdDBLNWJXRTZRWWFQdHZYVU1UWEVXSHAza08wUEVudTBYMkVTVW5mU2N3MmM0cVBlNFp4Q1ItSnlGNTlwVWxERFJaaURsMDYyTkxieF9HSEpHTFl2UGJWd0xwNHZNWXV5MURZV1hvVnpzOWZLWXBxcmptUHpCZDhYcWxfdHh5Rk01alp2RjFZd3hZTnFSekhYekM?oc=5",
-      "datetime": 1797831255,
-      "summary": "Another record wave of borrowing could shake global markets in 2027  Reuters",
-      "headline_cn": "2027年另一波创纪录的借贷浪潮可能会震动全球市场 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Indian shares fall tracking higher crude; state banks, pharma drag - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcGdPV2xLeU9ZdzZ5Y25NNndheDViMzQ3dVRPU1NXRXZCdVJwWkhzbmJXRDBDWWs3Ri1BOGc3em81TjgxYXV6RXBTRl9HMlZQenJUZng0WEE0NGJIdkhELUY2bXJJbWFwOG95b3dpMEVCMGh5SlVaMmVITzR4WV9kdGduTnVsOEw1Q3o5bmF6RXBtWlBjVEs5d1ZuaTVOZVZkZmtZWWg1ZzYzdmZGR2tHRHlSTzU?oc=5",
-      "datetime": 1797828833,
-      "summary": "Indian shares fall tracking higher crude; state banks, pharma drag  Reuters",
-      "headline_cn": "印度股市跟随原油走高而下跌；国有银行、制药公司拖累 - 路透中文网",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        },
-        {
-          "ticker": "XLV",
-          "name_zh": "医疗健康",
-          "dir": "bearish",
-          "reason": "医疗/医药利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Two vessels struck by projectiles in Strait of Hormuz, UKMTO says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQnQxWFJGMHBCNjRrZm9Wc3pXMDZTaVRUX2tWMTdvSkZUVXdlSnpjRnZFU1pReHViamVweUh5RXdrbGpmWFZWMTNKejVVSjZwOTdqTE5zUENTamRxV2JTTE81Yy1UVFJJS2RrdVNkT1kwLU5OTk94NUJPOVNZbTV5RnhxYUIxTzhDZ3FDSDBYTzRmT0Q5QkI4M2xWOE1MdVdBZGdoZWx1RlFQdlMwYnV0a1RR?oc=5",
-      "datetime": 1797815163,
-      "summary": "Two vessels struck by projectiles in Strait of Hormuz, UKMTO says  Reuters",
-      "headline_cn": "UKMTO称两艘船只在霍尔木兹海峡被炮弹击中 - 路透",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "油价上行直接增厚油企盈利"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "燃油成本上涨挤压航空/物流利润"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "高油价挤压居民可选消费预算"
-        }
-      ]
-    },
-    {
-      "headline": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPYUlnRTQ5YXRuazZYOXZZbTJTMVlSTjBDc3Z3X1RsdE1GUEpLaGJfNWY5NlhmUkZ2VG5mbDF0d1JsSkszaXpRLXlSRVQxQnlVR0xUNFZ0c3FkY2FXbTFrVzBIUHY0d2k2Zm1jLXBoRzJ5RGpHVTFnLXpnaUxnYWlvTkZPUEM2aHhjMlhqbVU0SXM2bi1PMjhPd1FaXzM4ZjRONTd3N0hMSmlfMUdIVTFIR25QRkF3b1hJWDBKaE4zRWtjLXM?oc=5",
-      "datetime": 1797807674,
-      "summary": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port  Reuters",
-      "headline_cn": "沙特领导的联军称胡塞武装袭击了吉赞市工业港口的码头 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "3 big things we're watching in the holiday-shortened trading week ahead",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html",
-      "datetime": 1797790715,
-      "summary": "The Fed's preferred inflation gauge is due out. Plus, we'll get updates on the housing and labor markets.",
-      "headline_cn": "在未来因假期而缩短的交易周中，我们将关注三件大事",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Senate sends college sports overhaul to Trump - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcnRwVGZpd0YxZ3dJNm5Td2RtSE5KV3VwR3ZoTmRUT05fRW1YZW92d1lFZUJEZUdOODhaanl3NmhaME1lXzZmNm13NnJDUmEzNkpRQjRGQXQxVW1veS1Ja3Jjc0hsbWRuNWpWb0NlSElYbVNRQXAxRFhtcXVMUU1VeE55QTVOWUJQYzlCT2pvMFJxMFg0?oc=5",
-      "datetime": 1797788602,
-      "summary": "US Senate sends college sports overhaul to Trump  Reuters",
-      "headline_cn": "美国参议院向特朗普提交大学体育改革方案 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Senate approves chip export control bills amid Nvidia scandal, sends to House",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
-      "datetime": 1797788394,
-      "summary": "The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act",
-      "headline_cn": "参议院批准英伟达丑闻中的芯片出口管制法案，并将其发送给众议院",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
-      "headline": "Iraqi, Kurdish authorities strike international borders deal after tensions - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaUMzOXhEdVE3RE1jWERHZWNTRGFoM3VXZ0tYbkNPX3dKUmU2OXU4WjdfN0lTSUQtam1FNks3c1h4N1piU1FFQXpYNTJxMFZSQnBpNDk2eEhaUUtzWUJ1SkVOVDlEZ3lNZmRUZFh4aUVMdmFvOG0tTFQ4ODhhMmp5ZWVBR0xBTTUzUlJ6MmhfMVNpVHJtaGQzd0lRanVjRHZWbUNWQVItdktjSXJJdkNPdlhJVDBfNm84LTktbGpFb3VzNXFN?oc=5",
-      "datetime": 1797787812,
-      "summary": "Iraqi, Kurdish authorities strike international borders deal after tensions  Reuters",
-      "headline_cn": "伊拉克和库尔德当局在紧张局势后达成国际边界协议 - 路透中文网",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "French police detain teens over plot against Melenchon's far-left party, Le Monde reports - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaDdaQVdkc3NQNjdTcHNaWklKam1CalF6OTUzSmVJVUlQTVdXbG56VW1GN2kwajA4X3ByYzhxX04xam9ndi1hb05yQ0h3WkpYelNfN0JxNmFQVUxPbjVJNllQci1VZTF0YmlJSGdQdGp0N1RyclBJZ19HZmlmRVhiaXBnc0lMd1BYU1dpOTA3bkxYZlBLTXNWWDBsM29qZkdBdmt0NlVna05IOFdfSm5vWHNEZ05nZFh5RGxZcmJTZjJ6TVlBWlhFRWFhYlkteFQ3QnpOVQ?oc=5",
-      "datetime": 1797785771,
-      "summary": "French police detain teens over plot against Melenchon's far-left party, Le Monde reports  Reuters",
-      "headline_cn": "据《世界报》报道，法国警方因密谋反对梅朗雄极左政党而拘留青少年 - 路透",
+      "headline": "S&P 500 Rallies As AI Tech Stocks Rebound",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdVUzLTg0NEtQbjdSS0FxQ3FOazN6QnpiSWlwQVdsd2FwM0dJX2VMSzNfQ0xabG9OanR4bHA3LWpRM2YwYVFtbk5KTlZOV0VIbjBsLWdiY29mcjN5dDNnQzVRbkcxSjhaZ3hlUU5sSFlEUWVxNy1jN3FjWVFlbk44dWlPRQ?oc=5",
+      "datetime": 1797854640,
+      "summary": "S&P 500 Rallies As AI Tech Stocks Rebound Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "随着人工智能科技股反弹，标准普尔 500 指数上涨"
     },
     {
-      "headline": "Two killed in vehicle explosion near Iran's capital - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOemptMHBQTGRmbUQ2VUU0SE1Kb3lkbEtlTGJIUzlFRDNGVTJ5TWRXMTFYSlpKVTJtM0stb3RrUjFmV0RMRHBZaWJDSnNrV1Q5ejZyZ0l3UlVacTd1bjdmandBNU1tdUhGVlc4WW5vZjJvdFNnZ1B0bGhZeTNhdTQ2OWJ6QnlPU0JQXzAxUExkamE2bW9DWEEwalpOWVBPQ1RyTGFF?oc=5",
-      "datetime": 1797782883,
-      "summary": "Two killed in vehicle explosion near Iran's capital  Reuters",
-      "headline_cn": "伊朗首都附近汽车爆炸造成两人死亡 - 路透中文网",
+      "headline": "US Stock Futures Advance as Technology Shares Recover Ahead of Christmas and Key Inflation Data",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT21vRUs5M1BRU1ZSbUU1MldYeGpyb01vbmZ3emJ6YURqOFhpZGsydkZUTGduQ3RaS0g2MVZGQXE4aWQ0OVUwZ0hXeWtXb2M0ZXZuYkJhQnRGN1llM19FQzJkNUpNWGhnMjdXM2dOQ1F1a3FLNDZaMWt4TDVGWDlVY1AxMFZBM1I4dDduZ0JWRGVRRzBXOFljLW5CWDY2OXdpSlE?oc=5",
+      "datetime": 1797853537,
+      "summary": "US Stock Futures Advance as Technology Shares Recover Ahead of Christmas and Key Inflation Data Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "随着科技股在圣诞节和关键通胀数据之前复苏，美国股指期货上涨"
+    },
+    {
+      "headline": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns",
+      "source": "MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZDAxREt2RGZSM2ctc0RjSWVYMlZjS0dobzJFcmJUMjRidVRNUzFKM2lTV0hHQWs2YjU5Mlc5MktfUUxtZ1FSQWYxRlFPelY1Z193MFpyeEMxQzA5SmY4dWprbGxMSkQwVHFRMkRzMDFYcXI4dDZxMFZNaVJ2cnV3NlNHSzhmMXlvWTlYaTB4eHRnRDBhd3gtaDhTZlhTZXNUT195R3ZTVndOQ3pjYVZEUVlJTlROUjdLV2ZJaUdVRUlWWGJfeWFxZFo4UFd3dw?oc=5",
+      "datetime": 1797852060,
+      "summary": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns MarketWatch",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "可选消费/汽车利空承压"
-        }
-      ]
+      "headline_cn": "美国银行警告称，标准普尔 500 指数基金即将迎来 1.6 万亿美元的退休浪潮"
     },
     {
-      "headline": "Pakistan says four nationals killed in Iran - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOejJiM2ZJREVSaUJJN3FPZFlwVW5qLTREMWJTTTZqRlM1Si1kSXNFYmJLLUlkSVlFVG00c2NvQ0JHM19JNGZWTlA3Vk5BWVNLYzM2c0hTdnhHNVNUeVY4QjZGQWY2LTRRTnJrU1llUF9WMjRKclhHbEdMSlFjUjhqdkRaX25HQ2xTZlhiS3VDQUo1UHBEc0VyakRWZw?oc=5",
-      "datetime": 1797781650,
-      "summary": "Pakistan says four nationals killed in Iran  Reuters",
-      "headline_cn": "巴基斯坦称四名国民在伊朗遇难 - 路透中文网",
-      "sentiment": "neutral",
+      "headline": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip",
+      "source": "Fortune",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPME8xSmtPd1NsZEFCTGJ6VjNKZTg0RTlYV0ZhV1JFZUtVME9Od2N5eXpKZndmU2JrbVp6OUdkbFd0Y2VsX2VzbUVYUzNvbWhvTFktam9rRldhTzJqemhHN01Ybjh1bDVjWGpYWlAxTjN2SjhQVmwxWUdGS25JcVBTWllON0p6TjUtMjRwbzFzaVY2MEMwTDVZ?oc=5",
+      "datetime": 1797849540,
+      "summary": "In stocks, average is the new fantastic: S&P 500 futures rise thanks to buyers of the dip Fortune",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "在股票方面，平均水平是新的奇迹：标普 500 指数期货因逢低买入而上涨"
     },
     {
-      "headline": "Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5",
-      "datetime": 1797778972,
-      "summary": "Two oil tankers struck by drone at Iraq's Basra ports, say sources  Reuters",
-      "headline_cn": "消息人士称，伊拉克巴士拉港口两艘油轮遭无人机袭击 - 路透中文网",
-      "sentiment": "neutral",
+      "headline": "Higher yields are only half the story. Why bond pros see more upside in 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+      "datetime": 1797848981,
+      "summary": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "更高的收益率只是故事的一半。为什么债券专业人士认为 2027 年会有更大的上涨空间"
     },
     {
-      "headline": "One killed, three injured after Hezbollah rally in Beirut, security officials say - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNFEzVVV5QUZqTzBXRWpRMmlUSUNHY3dZX2MxZ0dybzloY05KcXJTMHM3czlpVHVnbk9WSF9yU0lmX0I4WE9laktwc2hBVDVqd09FVWhwNDJXaW5oenNPNWtGS1E3WGNzVGZVclZ2OGdYbDdqMHg2VHJKMW5rNU1BVER6RnhfUkpQQVdBTTlPVHBLT3B3X2JsLVR2Sm5ITmEyV25rY1VrV1k0dXdoVks2OUFmRF9CUE1kZXNyRjA5QnpwQWlUQmltWWxn?oc=5",
-      "datetime": 1797778303,
-      "summary": "One killed, three injured after Hezbollah rally in Beirut, security officials say  Reuters",
-      "headline_cn": "安全官员称真主党在贝鲁特集会后造成一人死亡、三人受伤 - 路透",
-      "sentiment": "neutral",
+      "headline": "The chief strategist at a $64 billion firm shares 4 trades to defend against looming rate hikes",
+      "source": "Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZjdoQ0tTcFlpZUw1SkJ3NnNlZnEzaHFtMVhBemJQdmFHazQ4Z3Z6MzRRYUUzeS1uNnpZVDNOMndJMGVsWlJsa0ZSTHVtTy1QV3duTVlsSkFJUDh4eVVtM0J0aThuTW1WaFp2UnB6Nmg5TDlXMnVrdWJGbnJ1bGtKS0p6RlRFcjg3N25Qcm1NcE80M2NkMDlZZ0x3UXc3empsZGdj?oc=5",
+      "datetime": 1797848100,
+      "summary": "The chief strategist at a $64 billion firm shares 4 trades to defend against looming rate hikes Business Insider",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "PODCAST: Israel protests, JD Vance heckled and tequila waste - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbUNocXdiNzVxdElOSnEwVlQ3cXpUWXJuWmxNYS1Fc2JWZC1rMV8tWVBRSW5hVjVNbGFubENSMzVLSlRBODcwdFJaeFN0aXlwbzUzbEdKWGpVeldNa05BaGM2Tnl1bmtNaXNxY0djZTNFU2Q2Q2lfUFlSTmZTaWxDT09HMzhmMnFnZEtCSE9STTB5TXRIVkE?oc=5",
-      "datetime": 1797777288,
-      "summary": "PODCAST: Israel protests, JD Vance heckled and tequila waste  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMEpXc3FrdVNqZUQ5aWV3STRGTDQ2TWZsRVBZVU5OdHlIZ0Q4R3prSkg0QmN3VUFKNUliZWtwQ0t2dGxxSHF2amNiZnNjc1c2cFFKcHFPNHJRZFJxdVhjLTR5VkFQQ1pnRnVsRlo2WlNoSWw3MjE3MFF4czhnSWJHaHJGT24taUQ4U2UyTG5TeVdldEw1TmtvWDEySUU2M0lCcUFSMUdQNUR3WHdHd1hFTEswbW8wOVJTX0xjZGxWQng?oc=5",
-      "datetime": 1797777011,
-      "summary": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nearly half of U.S. workers couldn’t cover 3 months of bills if they lost their job—but you may have to save less than you think, says expert",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html",
-      "datetime": 1797775201,
-      "summary": "Three to six months' worth of expenses sounds like a lot, but it may not be as much as you think. Focus on what you actually need.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
-      "datetime": 1797773194,
-      "summary": "The coalition said the drone struck liquefied petroleum gas company Khazeen in the western Saudi Arabian port city of Jeddah.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "I'm a psychologist who studies couples: People in the happiest relationships do 4 things during the holidays—that most neglect",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/2026/12/20/ways-couples-can-handle-holiday-stress.html",
-      "datetime": 1797771842,
-      "summary": "\"Couples who hold the line and protect their downtime are the ones still enjoying each other's company when the new year arrives,\" says psychologist Mark Travers.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Running shoes are booming. Wall Street isn't sold",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html",
-      "datetime": 1797771601,
-      "summary": "Running has been a bright spot in the footwear industry, but the stocks of some companies seeing growth in the category have lagged this year.",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Beware AI toys this holiday season: They could make raising successful kids harder, childhood development experts say",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/2026/12/20/ai-toys-kids-child-development.html",
-      "datetime": 1797771601,
-      "summary": "As AI toys face bans over privacy and safety issues, childhood development experts raise another red flag: how the products could replace human interaction.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Families prepare for worst as India coal mine rescue enters final phase - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2xEX2FtTmtwbUkyTDFPcDZYWnhXTHRGMWJJdDJaTC1Gd2laREVlY29jdXR5NGJ3Q3VaUGlndHh3MDJwZzRkeEZvbENRNVBuQ1F5VU9zQmt3X0tpenVaYmI1bmF3Z3ZVQlJaMldMT3lmZ1dYRlBUQWRJemRYSVU4TTI5MHFiaVE4QXg3S0otdjBJVnhScFAzU2kyc0RZQ01VdlBtQmlSMWgwM2huX1ZMSmhsRQ?oc=5",
-      "datetime": 1797770037,
-      "summary": "Families prepare for worst as India coal mine rescue enters final phase  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Cyberattack disrupts Libyan state websites - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbVJLX2hHUThzeWw5M19IRHpQWkNXTXpvYzg2ZEtXRTVkU1poME52WGFDVzNLUWhGMEdKNkxLOWQ4OXhtcHB5QWJSQ2tQbzA1UThxY0pmRUpIUVlnTkVQM3NNSkt2TFZoSnU3WnBXNXoxQWxfT0Jab2tWZ3drSldNbE1aSUgwc3NtbEloaWhvUk5TUUpqLXc?oc=5",
-      "datetime": 1797769127,
-      "summary": "Cyberattack disrupts Libyan state websites  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Pope welcomes Christmas ceasefires for Ukraine, urges 'just and lasting peace' - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRVAtWUw5VmJ4SlBhdmVMMFVZTmxwX1gzdTZ3U0pSRHhpMVB0ekw2cndYOWlKUVRjMmdTZXVQRWRJUWtnV3AtNlhtajl5MmdHSlVrZVBYTHRkZl8wOXQtTHk4czEza3liU0tWamVBbnBLZnpTT0xOUVlRX3pCdmhEM3RpRTd0eGxFRjNCNVVDbm4tMUswZW5qZWJuNlZZZGJheUl5NEhMbnRXVjIyMU1UQzhjZXdLc3loUnc?oc=5",
-      "datetime": 1797766784,
-      "summary": "Pope welcomes Christmas ceasefires for Ukraine, urges 'just and lasting peace'  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Police arrest hundreds as anti-government protests erupt across France amid Christmas rush - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZ01Rd05qV2Z0b2hmd2ZzMUdTX284STJVTzBGRmhkTFhSMmR1ekJELUozS1VhdC1pZzFvQmJxR2JNY2ZiWGczVTE5a2lpM0cxWlJaOTc2LUFrd0YzNnpZUmdydVlmY2Y5b0xHMkNHeHJUUEprSm52SE9WZ1ZYU180TlJjYnVlcEpDN0ZPemZ0U1dGOFBOTnpLOW01azBIVkhxLXhsRjN2R0N4Z0dkSE9rb2RXMEVRSWVSN1lLaGlHYw?oc=5",
-      "datetime": 1797765603,
-      "summary": "Police arrest hundreds as anti-government protests erupt across France amid Christmas rush  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Senate confirms Trump's CFPB choice Johnson and other nominees - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSWJoZkZBczNadVRMYVhiYmhYTzdsM0hZVlF2OFhYNnZhYjNWS3JnZk1pcXkzMGxHc1BvSXpxWTN5dTB3NWlkZUxwUEpheTBRUzJ5Z0ZxTkpjeFEyU0JaRzdjMGJobmJTV0hkMWRBd0VNQzZ4d1czaGVXc3RHYzhXSXRoTVFieEVEdE4wSTZhNkQ0OWU2Y2FoVFVvWEduU1RV?oc=5",
-      "datetime": 1797753674,
-      "summary": "Senate confirms Trump's CFPB choice Johnson and other nominees  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Yemen's Houthis hit Saudi gas company with drone - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
-      "datetime": 1797750000,
-      "summary": "Yemen's Houthis hit Saudi gas company with drone  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Three people survive strike on drug boat in Pacific, US military says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT1lETGFGQnNWRWFDTGF4dG9heFd6ckVFS3A4QWFCNzZsTndZM0pXV0NDM2FzXzNfOThoT3NhUHROSERoTW0tSkVMNy1VcS13NGFqNTR2NXVkRnBBdktiVXQxWDdsUF8xN2pHTTh1ak1iZ2U1dkExUFB1YkpEeVY4bHl5WmtPdHVRbmJlZ29oYlZwUEFlcE9LZkNuTHBhbTBrT09nNWpzSkpWNi14QS1KOHA4NGhvQmFVMWRR?oc=5",
-      "datetime": 1797743363,
-      "summary": "Three people survive strike on drug boat in Pacific, US military says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Jordan executes perpetrators of deadly church attack, state TV says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOaS1NNVhuV1BydDdYMjl3OHlwUHFoYy10RHA3YU9YSkNlNF9FMVZ2X2pVTzhhRDgyT3J5VGFYNEp3Y1dOcW52QkExc29oYm9NQVNHUkJiZmM4Q0V1RjVad1JYUHdjeE9jSFkzclZzaktNMHFFc1U2TUJoaGVRd1gyVWlIRW5ia0t2TURmYm5xSWJ6QllDbnZqRldScnIwbldNbXlKX2Y2bk5xSFZyTkN2ZExDdU4xaDdK?oc=5",
-      "datetime": 1797736011,
-      "summary": "Jordan executes perpetrators of deadly church attack, state TV says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Australia’s Home Affairs hit by cyber attack on online services - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVjZaSExtZXlnZ3RMaGZGX3ZpMTF3b1V4TGNveE90MG5VcjRGc2FCLUVOSVVwcDg4UWpySkhIemZmNXFhSW1SNm5KUFBSZFMzbXpObmpES281MTluMUtwNlpFcThhSnYwUmVqdm1Wa3FHQjJTeWlwT01FNEZJRTUwdExHMFBaVEpyODcyQ1ZkVnkzd0pJdk55WWZjeVBaWEY2M3Bv?oc=5",
-      "datetime": 1797730784,
-      "summary": "Australia’s Home Affairs hit by cyber attack on online services  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Melania Trump accuses Republican lawmaker of 'baseless lies' about Epstein files - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdkY1SWEyXzRLN2k4TXZjQ2k5R2laTVZ1SDR4cWFIdlZSV3N1a1lhelRxWXNURGszSDVCcjdYalpxSnRyYXhoN3NsWjgyUTJEZFlNRE9HSFplejNmRXUyaEp5a3VNWGtfdGN3Q3FkTGRyMDlfSzNmT1lhSUtGbXNkY1NzMXhUMjJuSUF0RmxIVG5wUGhpYTgtcFZiTkppWjVhMERELWdtQnpmSTg3SFBXOGV4d2JDYlBheW9BMA?oc=5",
-      "datetime": 1797719339,
-      "summary": "Melania Trump accuses Republican lawmaker of 'baseless lies' about Epstein files  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Yemen's Houthis threaten Saudi ports after Ras Isa operation - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZU1FZEtDTUFXOXFQR0JmN2d2aFpITTBtLTNrWTVQQ01ncld2WlhCSTF1NU91cGFGb3QyQnFlb0tIdzREY0lkSFVfNjlOdVFsOEtGQS13T1RJVEsxNEE1ekMyYl9uT2dmN1pwMFJiRlF0Q2k0V1prNHpVR0hhM1VGUUlRNnhwNG05Q2JiWWJtRXk5X2sxdzZGQVBPMXFDNS1hM1BoUl9BalM0ZkNQT29XOFJGZw?oc=5",
-      "datetime": 1797719288,
-      "summary": "Yemen's Houthis threaten Saudi ports after Ras Isa operation  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPV2R5Ymg4RVBQRHkzUkh6RHE1ZnBsVXRKMHg5X09VNFJoZ2lDOXhEcnpPSEJnMmxGWEg4NVR0aGJPS2JXR3Nvb2NQeFVqRkpvQm5lcGtHZl9aMXZnUnlhLTI0dENOU0plOFZnNTlwWTRrZ3o5ZHg2NUhPTjdub3ctX3dyR1JXQXlkRWd1d2NHRUMwTHJRU3pKYmRFWWY5bU5lSlpfdFRMYnVUWVNwMTBhZHRjcDJpdHBNakFwcUhsd2RQcTJONW8w?oc=5",
-      "datetime": 1797715980,
-      "summary": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "North Korean leader Kim makes 'important speech' at plenary meeting, KCNA reports - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQc0V1bktUa21sZGRmbzNwZ29kaHo2VnBYS1Jfb0xvOXZ5aVlJUUZLSGdGb3JycGdqeEg4TWtsYUItV1otNnVBbFZyNGUyeW1IX3NKTFFjQ1ZHMHFqdkxkZC0xZTg1YWxJdkdhaEVJeFJoU1lHSmt4UHdQMjhqRHhYNzAwUlJudEZhQlJhQmJEb1JiY19CbHVVVDN5dGd5YVBOZE5SN0xFWEtsZ0RFVHg4MkIxU3JGSTd4ejF2VjJpZ3Rib3NBVVU3N3ln?oc=5",
-      "datetime": 1797715916,
-      "summary": "North Korean leader Kim makes 'important speech' at plenary meeting, KCNA reports  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says he wants group probing alleged China interference to work longer - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWnRXX3FaV3RQN0R2VE5IOEtRSzFPQUpnenI4NWI1S253XzE1R3lMVWRxbTB6LU03NEkxYklBREJZRWtoY0xGUUoyMVJCXzJGdV9DRlIyMVR2SnF6NTZyd0pkazV3Mk9sY1NNbGtlaVI4M2tVM1J0RWlVQkxzdEJjYks5cHREMXl5c19GVzh5TWI0M3JMenhvaG8wYnZwM0hROHVUQkI3aC0xV3NPSEdDUXlYX1c?oc=5",
-      "datetime": 1797714786,
-      "summary": "Trump says he wants group probing alleged China interference to work longer  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US links Russia's GRU military intelligence to Serbia plant blasts, NYT reports - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd0xYMHVGTEthc0tFVVhPNkx5RURQNnNBNHBqT3plbDJ5cGdpWE8wQzJGbGF0TjVkeVIwNldsV3FESUNrVmhzM3dndVB4Q1RQY3o3bkYyYWZnQ3psaTBrZzVidFg2VW44MHRmYW1IUjdOdFM5M2dqWjJJV0d2QUxjZXlHaVJCRjlsbkFsT3hNV1I4OFczQlZfdGtWQ1ExMGNIcEZoWTZXYllPQWIzcWZMYVdIZlJmRHc?oc=5",
-      "datetime": 1797711666,
-      "summary": "US links Russia's GRU military intelligence to Serbia plant blasts, NYT reports  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Jordan executes three men over deadly church attack - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaEZBbmN3VFdnTkJVQkIxaktGRk9yX0tsWm0xN1VLUXAxcEdEcVdqbnc4dlVudTJvYTVSX1N3WkVtX1haZWtwRHdaVzR1cV9DakZxWVVWdEtsN3Btd1ZwSGdLejBUT1QwVWdDTENvRTkweXBMYU9pY1Y4dGtxSmRNQWIwRS15d1RqejhMODBhNjJfbGt2cmQ3M25sVk1lVWFFTEo5MmFrbW1xRnNiWXNnWXB6OTFPN21qaHV3T2xn?oc=5",
-      "datetime": 1797711480,
-      "summary": "Jordan executes three men over deadly church attack  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Costa Rica extradites suspected drug trafficking ringleader to US - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZVloYUlfRG5sT0xlOXhGdVR2b3E4NUdlaVl3SFZKbG5RLWlfWTlRVzBraTk3M1YyUS1WUUo2TGhnVGROWWhpVDREVDJGVVg1U214WEstbTlLMjZBZG5wcUNibTVlUVRkcGJ0ME1kTXBRNl9vZkl1TEZjTlZlcm9JenNRbnhORVc1dUNqb1YyQ21mNXEtcmswTkFJTU8xOEdaczR1bXExSWFzV3JBbXNWS1JuUQ?oc=5",
-      "datetime": 1797706307,
-      "summary": "Costa Rica extradites suspected drug trafficking ringleader to US  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html",
-      "datetime": 1797704398,
-      "summary": "Last week's volatility reinforced the value of maintaining ample cash and having the discipline to deploy it when others are selling.",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcllnbHEwcTUyUE1JMXE0aWRhSmR3cDFiYV9SZWJOMF9neTZvd0hyb3VnRHpITEtFZnZjeUpBYTJyazIxT3hyOHRlUmlEeV9YQ3NKcTVJNWZTcmRHejVwM2dhY01QdTJ6bllOeUxkdkZuLXV0bnBkT3haMEpEazdwVEFXTm5qS1BHOXFxUWgyc2pFUGduVzRQLThORVlhODBpYkdjM0owRXVPWFlBT2VJU2Z0VTFudTNxN2lqeGlfUW53b1NLQ2hXcHVNQ01oX0xh?oc=5",
-      "datetime": 1797704038,
-      "summary": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump administration moves to send Israel nearly $7 billion in arms, officials say - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcWRvRlhkeXZvWVA0aWNmRmpuMXZsQ1RoM08yQmhWZFBoQXE4UGZaTjlsWHk0NWJhMWEwNWFmVWpob0pYbFg1TEFYN2Jla2ZMeWpTNGlWR0tySnJwdy1mUWo3ZHBFbVdvcHk4MkpHUGlDcHhKWkoyY3FfMU1XVzdRMGZTUThLY1J1TTJrTVVsbno4NG41dlBiZFpseXVTc1I0WW51MFFLZmtMZk9HRFlGalhYNy1GYk9DRkxydzI3Z3I?oc=5",
-      "datetime": 1797695586,
-      "summary": "Trump administration moves to send Israel nearly $7 billion in arms, officials say  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Six killed in Bangladesh as supporters of former PM Hasina clash with security forces - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNLUNKdElEQjY3djFic25tOWhrblB1cVlGMFpYbDhFYmlyR043SXN0ZTN6VXdKUTcwelpDSnI0TGpHWlFYVGlObEhzTW5EUFVXc211WWxzX1NzdjRyWEpjLUJpVEpDSDVVTVA0ZW4tRUJyZk42cWJuRHJRWVFfM200OUIxZTJYRklESE1aTUNUZzQ4WUwtZmNTeHJ0cEpzd3pGb1hDekI5VnlIV0NZdGtoU1lidmJBdw?oc=5",
-      "datetime": 1797695460,
-      "summary": "Six killed in Bangladesh as supporters of former PM Hasina clash with security forces  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "You're not a bad person if you feel weird about a friend's big work win, says expert—here's how to handle it",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/2026/12/19/what-to-do-when-you-feel-weird-about-a-friends-big-work-win.html",
-      "datetime": 1797694201,
-      "summary": "Friendship expert Anna Goldfarb shares her best advice for how to navigate complicated feelings about your friend's successes.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "EXCLUSIVE: US Senate will probe how Trump took US to war in Iran, senior lawmaker says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSmVfZUJHRDhkLVhvMlVVRHo2NDJvQTdENFRTdUVQNHRHZFNqMWh4UEtWUWcxSTZFNkNMRlhoS0k4UXlqRmVVR3gzN2RON21VZHU2T2JZb0toa01BYldBamFoUEdHTWQwQVlHVXRkRkhnczNxWFpONkN3a0tEQjZ6NUc4N01tTWZ6VGFVWGJ3ZG1ldTNqdEdJRHd5a3E5VEFFdWJTMEhEdGtzNUNVcERyYnJtaw?oc=5",
-      "datetime": 1797693988,
-      "summary": "EXCLUSIVE: US Senate will probe how Trump took US to war in Iran, senior lawmaker says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQmdDTllhcWMwanVZY2xmUlF1OC1Nbm41WS05QTc3NVIzOTBXam5WbzNpanBwbElScHpySXZDNFB5R243QnduNTRXUzVBUm5DWUhLRjIwYTVwUXFZNy1TZS1POU43Y0Rfd1FoSjQzUmFUUjlZN3piU0dmY0JUYi1IWUZjdlVyWjV0d3NHWVQ2eUN6a3VfTHhxNUU4bTFNbFN2VTVqUjBJMk5aZkdCRENtVzdhdGRvUThfTFY4RE9saVh6VTFIZFBUSldtZ3o?oc=5",
-      "datetime": 1797689855,
-      "summary": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVFNPWTZzWEpmcjZHZXlRTlVDSmZXbDExVEc0MWh4bV9tcVM0UUN0MXlqTnNjTW1Dbmh0dmRuNWNVdnRyaHRYMXRmTHB4aXQ2bjREM2M3SkUxek1hS0tRZWRvMkJRNjZydkFFSTZvWDJiQjVJTHhtTnVrZ21hUkJ5MmhYUGliZTVfcjBvdVNobUM0NFRzMlg5YlNvOTBkb2ZEbE1UaGZxdUk2SlIwSFpGbmZB?oc=5",
-      "datetime": 1797689544,
-      "summary": "Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Taiwan to investigate companies named in new US tech blacklist - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWDgxY1NPLUlIWVZMcjFBQ1duVWNiSVFDYUdPN1poWFRjT1Nfbm1leDBkOVlVUHN6cEdNRm5QcmtGR0J2Z2dEOFE4TTVmTmlOWEFSdlB1OWNSWHlCbncwTUphWXdNN01Ibm5YN0VxVXVfaDBPNGFtcENMdzBiR3lmT244NVdEcnNUMXp0cFZ1QmtpYVQ0eEdKV2tQX3daZEZrSkItYjZQR3N1LTBMRzlqMQ?oc=5",
-      "datetime": 1797687009,
-      "summary": "Taiwan to investigate companies named in new US tech blacklist  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Cigarette-smuggling balloons strike parked Ryanair jet in Lithuania - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR1d1UDg1V2d4cDdvcTdFQUx6VmJfMHl4ZzlXN2Q1bndEMU1tTnRmampMbDJEamRUSjQyX2RVa09OZG12MGdpMXJGMm1uLVVENGFYV1M0UFJydG1MeC1paXVVWjU1RWQ2RzZoOG5VYzVNbFBXMy1taHo3cEpMeXVOSVZIS0dMdGF1aHhsUURiZmxrV05wQmdsQS1uamh0OTlBa3J1ci14QVdCdw?oc=5",
-      "datetime": 1797686780,
-      "summary": "Cigarette-smuggling balloons strike parked Ryanair jet in Lithuania  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Gen Zers nearing 30 feel ready to grow up. Will the world let them?",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/oldest-gen-zers-are-turning-30/",
-      "datetime": 1797685802,
-      "summary": "CNBC Make It asked over 500 Gen Zers on the verge of turning 30 about whether “adulthood” looks anything like they thought it would.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The mail carrier earning $44K a year who wants to be a TikTok star: 'If I have a shot at creating a fulfilling life, then I want to give it my all'",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
-      "datetime": 1797685201,
-      "summary": "Katrina Richardson works as a USPS mail carrier and makes money creating content on the side.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Bitcoin paper losses top $400 billion after painful rout",
-      "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-18/bitcoin-paper-losses-top-400-billion-after-painful-rout",
-      "datetime": 1797680622,
-      "summary": "Some market participants warn that growing pressure on these investors could trigger a wave of capitulation, pushing Bitcoin even lower after this year’s decline of almost 50%",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Vance calls out hecklers at key conservative event - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVXFtM0RaVkZNN0ROcDkwMEZFY2JsZnYyNDduQzBpbkpBTkdMOG5pQVBBSkV6VmVsNElhRnQwbGxKQzJ6WFIyaWJBUnRWbXZwTnNvWUR3ZC1ST05wTDR3VlhNS2FDY1gyOVJCTkVoT0FpaGpCLTdCdWo3V3VOOTdXZTVKNDItUDVxY2ZsSmpwUVljc2tKQ3VZZTUxSGJXdkNlanlNZG1uQmRzTkxnWmQtNHlzMHA3X1VVVUpN?oc=5",
-      "datetime": 1797678240,
-      "summary": "Vance calls out hecklers at key conservative event  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "India court tells police to register case over Sonia Gandhi voter registration allegations - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNM3p1a1BQSW9tSWR3T0drMXpHenEzN0tOQWNENEhZb21NZWtsS09Kb2x4ZE1HT2JBVzVZV0loc3V5NkcxdExoaWVPQzBrTjFVYmhQRDNFaFl4M05FMloxUG5xTnRnSURZT2RwYmZEOWpVSGZ1dEd2Y1dRbmxxR2pwYm41ejFMUjR4QkhIUTYwc1RjeVZuMGtmNlY2QXo4NEdXc1EzeFlFNWxJNTNmdkJHV3BiVWZETElhUkRPcEFLQnM?oc=5",
-      "datetime": 1797674169,
-      "summary": "India court tells police to register case over Sonia Gandhi voter registration allegations  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Treasury lifts sanctions on six companies and nine tankers - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZjN5eEhHWkxiOHB1aUtBbDJ6Z1hmTS1SdTY1T1FVRU0wTVd3Mjk3S2tJemN1X0l0SmI4b2Joalc1Nkw0MG1DVEktcGNUMG8xT0M4dDF4ckpQcmtjd3FVNFZ2aFd6dUNHTmFObXk3SnRmVHUzSFEwWVBNaG5xMUFrdXZYSlVPeUVTMnp5dnlOSEMwY3QtbDNwZnpkOEtYRUxsZnRwWjdpNzB3VDNoZ1E?oc=5",
-      "datetime": 1797671863,
-      "summary": "US Treasury lifts sanctions on six companies and nine tankers  Reuters",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
-      "headline": "Bessent spoke to Nvidia board on security, company tells Senator",
-      "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-18/bessent-spoke-to-nvidia-board-on-security-company-tells-senator",
-      "datetime": 1797669286,
-      "summary": "Treasury official and DNI aide pressed Nvidia board on national security stakes amid talks over CEO’s return and ongoing probes into chip transfers to China",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "India watchdog proposes social media curbs, not ban, for children - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOVhjdWJKaUJ1SEJhcmhtd3hya2xFU0NkZ2RCVTU2bnBKY1lkM1l0akVWejJyRGExdGtoekowWFVMbXFldGRqc0h4cEd0SkUtMV9OTGZoM2ZtVDEydUE3b1hEd2hETzBISUowcXdTRlJ6cUhSVlFFcWdxODlFMXZ6T3gzTE5Bc0ktd0Z1V1l6V3hqRjFlSTd1RWNPNldxR2RDbE1seGdxWkNSOEE?oc=5",
-      "datetime": 1797665239,
-      "summary": "India watchdog proposes social media curbs, not ban, for children  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Judge orders Trump tariff refunds in class action opposed by US",
-      "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-18/judge-orders-trump-tariff-refunds-in-class-action-opposed-by-us",
-      "datetime": 1797664336,
-      "summary": "US Judge orders Trump administration to speed up tariff refunds for importers, expanding class-action coverage despite ongoing legal debates.",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
-      "headline": "Trump’s cuts to global health endanger US, Senate Democrats say",
-      "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-18/trump-s-cuts-to-global-health-endanger-us-senate-democrats-say",
-      "datetime": 1797660030,
-      "summary": "The US and the rest of the world are also now more exposed and less capable of anticipating and tracking the next major health threat, the committee’s findings says",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Iran's economy is under siege, but resisting collapse - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5",
-      "datetime": 1797658561,
-      "summary": "Iran's economy is under siege, but resisting collapse  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "FAA imposes ground stop at Los Angeles airport over radar outage - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObnNoTTIwRVhPZjQyOHlRblFrejU1M2dQem92VGg4NkhlLWZlQk5HXzhtQ0JJMWFtdHRKS2U3V3BZemRNNWNpbU5YTC1sWFV2Z3A3aTNyemhOYVYwLTFtWGU0SUtoc1lab1BzUldMQ1U0eVhsNC15ZzlJWlZTdHE5cVZ4U21Udkh6eGRhazhOS3FiZGpNY1RRdDY3Q3VOejBQYXVucHoyZlREZw?oc=5",
-      "datetime": 1797647683,
-      "summary": "FAA imposes ground stop at Los Angeles airport over radar outage  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says Bessent, Lutnick 'straightened out' China chip export dispute - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT19zenVkeE9YMUZDWk1oXy1VVWphQTAwYmd4Q0tJblpFUm1JellkNE9mX3FjenNsZ1haajRCUDRFbENNWXptbVpPcHVVa0hISmxlN2dGZzdZM0NpQ3JhOTNVWGI1U3NfYkZmZDVZV09INWJiOWJlUUZpWVQ4bV9KNGx0RTFGUlo5a0VRaUEzanp5YVd4UTdaRVFWSHJlTlB4REg5UE9INk1JOHZuOHJaZWFJd0o?oc=5",
-      "datetime": 1797640260,
-      "summary": "Trump says Bessent, Lutnick 'straightened out' China chip export dispute  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Russia accuses Ukraine of Black Sea escalation - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcjN1OGlNQktwY3hxZGJDUnJMX18taDU1ZVRIcHBoTjFDMDFVM1BCMlJTQk55QXktdzAtNmJCaGlKQTNlczlFR3lfS3NONnRUOHRiMXJfV1VqNjZlcEQwQWNlX000UGFJTy1VclQ1YXRVVnlUWUNRMm5MM3pXV1hxdWd3Z094VER0WUZMZlJn?oc=5",
-      "datetime": 1797639660,
-      "summary": "Russia accuses Ukraine of Black Sea escalation  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "UN to pick caretaker chief after no deal on secretary-general, diplomat says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMjVrcG00a3FQYjhSckFVYWVSeXhGcWE3WUZqeEtESE51dE5WaDJSNHJVZUVBbmJ0V1pCRmxuNjRkUF9Rb0RrTm9LdzVjdm5ERHk1bFFrRVY5Z2lYazd1WWxyem1aUXFKMUdteV92SjRqdWctczFDSzZ1bW8tTndEUzI1aVdmWWhUR2tiOW1SUzdtZHVIc3g4djJwRWRQTUxKdjBIQUpBbkRHNldmUjl4UTBpYVppVkYw?oc=5",
-      "datetime": 1797637181,
-      "summary": "UN to pick caretaker chief after no deal on secretary-general, diplomat says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nvidia board consulted US national security officials before Huang's return - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ2J2X3lSUzFUUGRYT1d5U1ZuTGx1YjJEMWJvV3VqNThaYzloZ0pEbUVUV2dndDdodUVqQnlRZXJhTzB1TWZuTnU0bTg3ZWlKZVBmTzRlUzE5c1l4dXFLWHJ2cmh4ZDdDSktWR0dFMVFCeHpVN3NHMmM4TVluVzA4QnMtSC1MUjJhUVFJdEo3WWM3bnZGY1NGUDNrTUUwWll3WjF5WWJab0w2bWJDX2VRYzVWQXg5VU84VDdqUFJpNA?oc=5",
-      "datetime": 1797636300,
-      "summary": "Nvidia board consulted US national security officials before Huang's return  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Jim Cramer’s guide to investing: two lessons every investor should learn",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/18/jim-cramers-guide-to-investing-two-lessons-every-investor-should-learn.html",
-      "datetime": 1797635646,
-      "summary": "CNBC's Jim Cramer shared two lessons he's learned over his decades on Wall Street.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says he wants Fed's Cook out, as Hassett prepares report - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYnVrNmZCS2hUWkhvN2NvWWtRdWtkeFNMS3dXR0k2WW9OOEdYc3hWOWU2Q3NIaWJwZHllMWJ5QlY2bnl1RGtpZ3lwSXhldU9DWjBhTzJqaENEN2lWaFBTdEpsV0hwQnlTcC1ZT180NkFaVDlacEh2TTJsemFILUpnMFlNMXJISUl0czZEYVp6Z01FSjdtdzFZQ3VQSm9hZkUtelFDeUZ1QQ?oc=5",
-      "datetime": 1797634486,
-      "summary": "Trump says he wants Fed's Cook out, as Hassett prepares report  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says a meeting with North Korean leader will be arranged next year - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWjBjWGxkVmJ5ZS1mbVB1WW5CaGVpN29Fc284QkdEQWJ1dG0xOTYyRDI3UXJpOVF3Wlc4dTFER0MxdDBDV3BlREtXczgyN1pTdHh0eW1RaEVIRDR3T0ZFajlVeDRQWnBhczhkTUhib0ljM1N0RE9DZTFhWXgwOGdTcDJ6cGJJVnItaEFVWGRBQUI5TEJiYW5VaXpyZF96ekF4OWNpVmhIanFWalhvRGtKYlBicUxlSnVqY3o5aFR3RUQ0SVFQ?oc=5",
-      "datetime": 1797633624,
-      "summary": "Trump says a meeting with North Korean leader will be arranged next year  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5",
-      "datetime": 1797629607,
-      "summary": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Hundreds attend funeral for Chinese immigrant killed on New York subway - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNkE2ZEg1dVlXdGt0eGNaNmNZcjlPNDA3cHVhTmJ5ajV2Zk1lSTRuVU5HdGNDaGVQWWpMSFVoUVU4VnhSWWJxWE81MXJ6LWowX2NSY1J2cWtxZGtDeUJNeENsN1duSHJBeW9wZlBMVU9MaGREbFc1VFpWaUlWa1Q4QzhfX0FsZVZpMkV3amthdTBPZWZwelpwS1BIWi1neU0tZTdfQ08wbWFReWNDMDFyT1V3?oc=5",
-      "datetime": 1797628733,
-      "summary": "Hundreds attend funeral for Chinese immigrant killed on New York subway  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "France passes 2027 budget, Macron's last, ahead of presidential vote - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQV092Mm1kal9iTUgxV0tMV213ZERZd2FBZUhCR2ZVT2VkY3BNQ0laYkt2cnVIVFZmRWVDUW1CXzVUSkdQQWJPbW9WU2l3NjZYVTd2a2RkbFBMelFkWjBqUUxKTWpSQVNkdnRVSmtGekpjU2dITG5XMTFwSVR4eGRpQWFyZVV2QlFDOVpvNkRLMmU3bF9yY0FKTWRlREQyTlVCX3N1eU9DSUkxeWg2ckE2Z3psUklKamkxMTZxXw?oc=5",
-      "datetime": 1797628698,
-      "summary": "France passes 2027 budget, Macron's last, ahead of presidential vote  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "EU gives conditional clearance to Boston Scientific's takeover of Penumbra - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNTg1ZlZWTGdhYVhMNWYwSXhSZU9VY1JvUDRza0N2MkhHVTBXcVBTdGpLbGRMbWJzN2lSUkFrX2VkWHNmZnJKdmY4R3JLOE1kMWZ2MmpjUTk3VnR3eXB1Wk9TUF9oeEoxZ20xWjlUSHJKc3dlTjJ6YjBYa0U3RDdMU0o5S295WXAwTXR4TUdiUHdQQnp6LTl6cHFHcEN1dmdxSHZMYmJNcDZYb2FPTVE?oc=5",
-      "datetime": 1797626495,
-      "summary": "EU gives conditional clearance to Boston Scientific's takeover of Penumbra  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Bitcoin likely to remain subdued next year after a painful 2026 - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmVtd1pVZkR0RlkwNnItcXZZVTdhemJaVF92YUY4Y2FpMFdIVHQ5dTR6WUowQnVMcFBnNHEyUDBsa1ZRdnpBdDRBSUhlWUhCZF9EZlZUQmhpSDBoeWU2VlhPMWo1V2ZpbkxtRDdJTVhScDg3VXdNd3FSQV84QmlvX2p4b2ZqX0R0eTlIbjlfU2RtQmxNNHR5YllFNzlzbHE4a0tCNlZR?oc=5",
-      "datetime": 1797625573,
-      "summary": "Bitcoin likely to remain subdued next year after a painful 2026  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Iraq militia rejects weapons confiscations, defying prime minister - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQc0NPMmlhXzN1blpDMVBvQmtaN0k1RTRrX3VNQzBsazd6b045X0VzcGxNalB4UjcyeWJ6TzNSbS11cWJaRkI1cDNOZXJRcUwwNEsxY2VTUURieG1oVmZnX2tZODVPejVJNjdVOEZmM1lCM1FsNEJ0WjVPM01Yd3VUV1U5c0c4Sm9jM3kwblJTN2NvNGhpX3lWc3Z6emlMcG4xZU1XeVNmRFlPdmpnUFhaallLV1Mwc0ptTWNBS1dvQjRwYk92SHM0SA?oc=5",
-      "datetime": 1797624258,
-      "summary": "Iraq militia rejects weapons confiscations, defying prime minister  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US retailers must identify origins of some beef under farm bill - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN0hqRGQ2OTJtYVNxaXpKZGFDN0YwLTVSYy03ckd2NllHdWhMTUtDRjR1M0pPeGhUN0ZneUlMdUthX21rakJtTGlGZmQteWRWYlJ1VGJCTDIwMlJsT28tRmkxT3pIU3J5eTB3MWZqUHE5c3dDcVZEeWVJWGZuVGh0cTFZYkU0R0FCcFhLSXRIWHlPUjZVVXJYMVJPeEx2dGt0QTl0RC1SQUk?oc=5",
-      "datetime": 1797623143,
-      "summary": "US retailers must identify origins of some beef under farm bill  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html",
-      "datetime": 1797622291,
-      "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Power cuts hit Russian-annexed Crimea, Russian-held Kherson, Zaporizhzhia, officials say - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONDhrelhVM0UyUzZFbU9mcUNHazhqUDdJNzV5dXdRbThPTU1CclpqV3FxcHBwcjlJdE90OE9mQU9WZWV3ZUpXN1VobHRiWV92cDNrZkRNRndUdXdLbVRSWHp3U2dIUU1JTm4tZGpYaHdMVkh5anE5OXBxY3UtOGRkNnUxSTdSQnpnWkNBNUpOaDJPeE9IaU1kTE1iTHR3Q0VNWGtJMGxNZDVkaG1aMWhjdUEzYw?oc=5",
-      "datetime": 1797622106,
-      "summary": "Power cuts hit Russian-annexed Crimea, Russian-held Kherson, Zaporizhzhia, officials say  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "UN Security Council backs phased UNIFIL exit from Lebanon - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGhDZnQ5SnRfSEVWRVA4ekhtXy1RWmNpMGxSbGt1aWp5dzZ6NFBsSWJUX05pWTNMZEY3NjFKQXlWTkVSVVMtXzhMcUlsY2pBMFp2SGt3WE9NRzRCc0dQQTZzOEE5M2c1VzZVMzJQMTBfQU12al9pYV81eHVXRTlvZUFEaWt2Qm91c3hQamlIa0hWX1MyZjYzdkpTNXVGU282NDc0NGlCcU5xdw?oc=5",
-      "datetime": 1797620935,
-      "summary": "UN Security Council backs phased UNIFIL exit from Lebanon  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Takeover target Imperial should seek £52 a share or walk away, investor says - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSVpVdXRjOWZQZnJjYjlfYktlQldvRkJUdVZkYm1NNmZDSlNPa0pPVm1ReTFDNEJUZEpSMzk2RktFNDVxSzFnSVE2TDdEX21FckkzcjN5M3Z6RVFTd2ZYSXluenFlaDM2SnRaT0RKWXRxaF83QVRkTU5Oc0NhczAySjdqdjZ5MXhNWHNuWFBTTEl2QTNfNmdPUFBqTXRvSXJTZGtyMWFsMXFsR1NWeDQwRUsxaU4?oc=5",
-      "datetime": 1797620383,
-      "summary": "Takeover target Imperial should seek £52 a share or walk away, investor says  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Bank stocks show signs off life after a bruising sell-off. What happened — and what's next",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/investingclub/2026/12/18/bank-stocks-show-signs-of-life-after-a-bruising-sell-off-what-happened-and-whats-next.html",
-      "datetime": 1797620240,
-      "summary": "Is the bottom in for bank stocks? One can only hope.",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
-      "datetime": 1797617723,
-      "summary": "Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "信用风险与坏账担忧冲击金融"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "就业转弱拖累可选消费需求"
-        },
-        {
-          "ticker": "XLP",
-          "name_zh": "必选消费",
-          "dir": "bullish",
-          "reason": "衰退防御资金轮动至必选消费"
-        }
-      ]
-    },
-    {
-      "headline": "Drinks giants resist Indian demands to reveal Scotch secrets on labels - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcHhGRXE5ZVR6Wm9jSGY0eXNDSlppOUh3bzJyMXNxZTB1OTFMUEhISzhYanNTbW5NbG1QVzFQNS1iOXNrUG9VX0Zqd3hKTlRxTG1adml0SlI4NmI0NVAyTHIzejJUQmVpU0ZHTG5XZktyLXU2U2VqZ2dtUWxMaU5EbDVXTThIUDlhRzFSMXg2ck9MSzhpS2xuUzROS216UnZBMnpwRHRGdlR2SWlocVVXMjdB?oc=5",
-      "datetime": 1797617696,
-      "summary": "Drinks giants resist Indian demands to reveal Scotch secrets on labels  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbmJPTjIxWmU2dDI3VzJOV2JURGM1TzZmdWJJVnZPZ1NMWWwxaGYzZm9sb3dDbHNHdTZHTWhhbXpYZmpFVHRMN0lsMXZxTWNRYUQ5NTYwNjdnSlNlOVo0cHBFMjNrNkt5bnQxZDZIbl9JUzFwSjE5NU1lWkJaSWJ1VE9sdmZ1aGZYVUtJNUFHaElrenFITDE1Y0VaeWE3UlBWb0F4Uncta2FXSkQ3RlNDYjdSRTl2MV9ScEQ1WVg2eVJSQ1R3ZjMwUA?oc=5",
-      "datetime": 1797617509,
-      "summary": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Death toll in Serbia's explosives factory blast rises to 16 - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOC13a0NpNjAxcmtyZjFMeXNSNUpnakxCRHVCSHpjS21iaVZUbnpvUS1pQW04SWVDdjBTaUxycDl0ZTd4RG8zTHRGbmZ2SkZ6emtGWjZFMkNvaFpzb3lidl9BbWFiLTJHWG9YOFhqcXZ6eC1DVVh6dEU1QW9XVS1uc2FMcWw4bVFvSUNnMTlXS1M2SUhvRmN6Qk13?oc=5",
-      "datetime": 1797616543,
-      "summary": "Death toll in Serbia's explosives factory blast rises to 16  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Portugal fast-tracks entry of skilled migrants, investors as labour shortages bite - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSDNrNzlHcEtNczNLTklYNzl6SmRGZFNheEc1SnUyZHZmVDFSLTlMRksxYmI2UDVEUWM1clBBWlVvUzlMbWM5NF9CaFM0T1hwdmFRUXpfTUJ5UnV6d3FTTmEzOEdkVFhSYVVqVEFrVXR1SXlUcERHV0xUeUZrRDNwODhQdGplclRBdlN3dUtsaHBYVndaVFlfd3VwYnFMYTZIRUx3ZkR2Yl9GSnpCQ2lXY1ZYTmhkM2dy?oc=5",
-      "datetime": 1797616303,
-      "summary": "Portugal fast-tracks entry of skilled migrants, investors as labour shortages bite  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Oil set for weekly gain on Middle East tanker attacks - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRGFOOHpaOFAybGlaRUMyUzNCbk93Si1pY0NGajZCbVFMaG9rWFI2dlNPRHNORmxWVTZFUC1KaDRZT19OeGx5Qm1ZcE44YnZ2NXpRQ0ZlV01YcmZEbHZTdS1UMHJncGNTTUphckxkN0E1ZWxHb1ltTkFSS3BwSURlbkU2SkdQQVM4ZVdVYWw5OWFBM2p2a1hlWjltMGJRVVZ1bDJFV0tfYlV0akxx?oc=5",
-      "datetime": 1797616079,
-      "summary": "Oil set for weekly gain on Middle East tanker attacks  Reuters",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Iran investigates shooting that killed four at Friday prayers - Reuters",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZG5kUTg5VU5iNTE0X3pQd2ZVUHdHaExnTXNqREx2YkV0eTdtajRieWk2Y3E0YUZISWN4X2NVcFdHMmhkVUVsaVJCdzhfOVYtWmo5U2Rib1o3QWNCVzlDVE1RdjVnLUVLbHlfY1M3QWc1NHRFZDN5ZTJNU2I5cUY0ZHdCMXBveTl3ODBYZDFwaEFyLVlFdjJqQjA2aTNqQkZiU3YtbUxKSUltbmhtWTdMNW01VQ?oc=5",
-      "datetime": 1797615403,
-      "summary": "Iran investigates shooting that killed four at Friday prayers  Reuters",
-      "sector_impacts": []
+      "headline_cn": "一家价值 640 亿美元的公司的首席策略师进行了 4 次交易，以抵御迫在眉睫的加息"
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMXlKcDduVXBDT21wOXN1TjRHWGtyVy1OeHRyRUpOaDBiT0FmOXFOM1k1MmxiMTB4NElObE5WMWdhTHdFMGNTdlFGR014X2hvR3VZNlBSaXR2MmE0RTAyTWo5eVdpbVlXa1E5NmdaTXBuV2RYcnhaUjlXZUpCY0RfbHRPUGNfVXkxY0xid2NqeEl4RWRzUWs3V3IxWHRURFFZYTRQaHd1NkFaS3ZQZm8zMVdzQTFwdE0zUEJyeEtxRVJiS09hR2hIV3l2T1h0bHhGQVlLRHJpSUxYVDM0MTJWMy1hcW9WN3g2QnRObjBYWlZTb2lJNlkxcnFwRjE1N0xk?oc=5",
+      "datetime": 1797847374,
+      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Rise After Trump Calls for 3-Point Fed Rate Cut — NVDA, AN Benzinga",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "今日股市：特朗普呼吁美联储降息 3 个百分点后，道琼斯指数、标准普尔 500 指数期货上涨 — NVDA、AN"
+    },
+    {
+      "headline": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjI5WlZ3VTQ3S1BPd2dWdmhxU001RTNrcHJEblNHdTlWQlYzUmo1SHNkUUx0MjJGMVVsWWlnSThjVHNDMVMteWpTMGJkZDNmY2R1S0lha1plTEhfVVJRaVlvSjhNSG9kUjB6S2RxZm5YQVdzS2ZTSzlxNVRFRHdoVzdweGhrOWppNlIycDFONnVkM0w2Z3h1Vy1aN280MVBramdHRjJJQ0VKZmRmOE9Ncg?oc=5",
+      "datetime": 1797845810,
+      "summary": "S&P 500 forecast: dip-buyers return but Micron tempers AI rally Forex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数预测：低迷买家回归，但美光科技抑制人工智能涨势"
+    },
+    {
+      "headline": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNnlGWGt4RlFXellfZkNFcDJsTTRaMXFwaEJDaHhzU01vb29laWRGZDBicHprMnBVb2RGS1FZVWZxajZsbXpmMXByTllteXY3VmxhN1M1RXVpVHMyeUVseG5qM0RveDVqUS1PVFpGRHdTU1lOamYyaTRxbklmSnlTajBKQkpVRkEzYUpjbWlfUEl0OUVVaHd5Vy1fT0pMcmJVMVVCbXp4a1hBYjNUTTk4T210VURWNVRpNUQ4WEYzb2FnRV9JYVZRTmtleEh0U0JKRjNKek5wcTQwUHJZYThGalBNWVI?oc=5",
+      "datetime": 1797843600,
+      "summary": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week Yahoo Finance",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克指数小幅上涨，拉开了缩短的圣诞节交易周的序幕"
+    },
+    {
+      "headline": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVjBuV21FWHJzM3p6ZGJDZjlUQ3NFVllHRUJGT0R5emhtZURJTlVsRjViWmkyNkZzN2RsREdaLWEzRDJueWpYbEhLbm1LSl96ZS12YlBfY1Q3WDJuRkhoZGpURzBxQmxzbURfd0NUNmc1TE1OWDNNeDV0Ymp4TDljSEs5d2RqWExCT1RTa1hiZXk?oc=5",
+      "datetime": 1797825660,
+      "summary": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus Yahoo Finance",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "道琼斯指数期货下跌，标准普尔 500 指数和纳斯达克期货在华尔街连续一周上涨后一夜之间上涨 - 蚂蚁金服、META、GOOGL、AMZN 股票成为焦点"
     }
   ],
   "ticker_news": {
@@ -1580,291 +774,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
-    "top_bullish": [],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "投资者权衡人工智能和通胀风险，股市上涨 - 路透中文网",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "UKMTO称两艘船只在霍尔木兹海峡被炮弹击中 - 路透",
-            "reason": "高油价挤压居民可选消费预算"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院批准英伟达丑闻中的芯片出口管制法案，并将其发送给众议院",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "UKMTO称两艘船只在霍尔木兹海峡被炮弹击中 - 路透",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院批准英伟达丑闻中的芯片出口管制法案，并将其发送给众议院",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "富有的投资者如何利用股市波动来节省税收",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "投资者权衡人工智能和通胀风险，股市上涨 - 路透中文网",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "印度股市跟随原油走高而下跌；国有银行、制药公司拖累 - 路透中文网",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Running shoes are booming. Wall Street isn't sold",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "From market rout to rally: How we navigated Wall Street's wild week in",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "中东背景仍保持谨慎，油价稳定 - 路透中文网",
-            "reason": "能源/原油利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着欧洲能源成本飙升，“希腊西伯利亚”感受到压力 - 路透中文网",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "印度股市跟随原油走高而下跌；国有银行、制药公司拖累 - 路透中文网",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "印度股市跟随原油走高而下跌；国有银行、制药公司拖累 - 路透中文网",
-            "reason": "医疗/医药利空承压"
-          }
-        ]
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "UKMTO称两艘船只在霍尔木兹海峡被炮弹击中 - 路透",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院批准英伟达丑闻中的芯片出口管制法案，并将其发送给众议院",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美国参议院因英伟达担忧而通过出口管制立法 - 路透中文网",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "UKMTO称两艘船只在霍尔木兹海峡被炮弹击中 - 路透",
-            "reason": "高油价挤压居民可选消费预算"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院批准英伟达丑闻中的芯片出口管制法案，并将其发送给众议院",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "微软首席执行官警告人工智能可能会对防御网络攻击的企业征收“永久税”",
-            "reason": "必选消费利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Bank stocks appear to be pricing in a recession, setting up a potentia",
-            "reason": "衰退防御资金轮动至必选消费"
-          }
-        ]
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "富有的投资者如何利用股市波动来节省税收",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }

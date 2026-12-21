@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T14:36:26Z",
+  "generated_at": "2026-12-21T14:51:38Z",
   "read_only": true,
   "overall": {
     "level": "warn",
@@ -752,14 +752,10 @@
   },
   "vix_term_structure": {
     "status": "ok",
-    "asof_date": "2026-12-18",
-    "latest": 0.857,
-    "chg_20d": -0.195,
+    "asof_date": "2026-12-21",
+    "latest": 0.867,
+    "chg_20d": -0.293,
     "series": [
-      {
-        "date": "2026-08-13",
-        "value": 0.786
-      },
       {
         "date": "2026-08-14",
         "value": 0.772
@@ -1115,10 +1111,14 @@
       {
         "date": "2026-12-18",
         "value": 0.857
+      },
+      {
+        "date": "2026-12-21",
+        "value": 0.867
       }
     ],
-    "vix": 17.39,
-    "vix3m": 20.29,
+    "vix": 17.28,
+    "vix3m": 19.93,
     "level": "ok",
     "label_zh": "🟢 正常升水结构 (<0.90)"
   }
