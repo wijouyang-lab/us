@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T20:36:23Z",
+  "generated_at": "2026-12-21T20:51:09Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,15 +16,15 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 9,
+    "关税贸易": 11,
     "金融监管": 10,
     "白宫财政": 8,
     "央行讲话": 12,
-    "货币政策": 16
+    "货币政策": 15
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 2,
   "count": 48,
   "items": [
     {
@@ -46,6 +46,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "CEPR",
+      "title": "When a tariff is not a tariff: How refund expectations muted the 2025 US tariff shock - CEPR",
+      "summary": "When a tariff is not a tariff: How refund expectations muted the 2025 US tariff shock CEPR",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUW1JdWcyNkVidHFrUy1NQjdQazd5dlpmUUJEazJVaWhzcUdhSzhNd25Na1EzZU4wVkxOdkhRODd5WW0wNERHbi1icE9OdkJ0d3l5WTluOEpHUV9iLWh4MWdEVTBDaHR2dWlORHVJMzJUdkhxd2puTU9iSVBXdGJreEV4R2pxVjVIY29Xc2dnXzVuTWxjMVZIT0pHcVhFMl93bHdzSGF1MA?oc=5",
+      "published_at": "2026-12-21T00:33:18Z",
+      "date": "2026-12-21",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "House.gov",
       "title": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents - House.gov",
       "summary": "Committee Approves Subpoena After White House Fails to Turn Over Internal Solyndra Documents House.gov",
@@ -57,6 +72,22 @@
       ],
       "impact": "medium",
       "title_zh": "白宫未能移交 Solyndra 内部文件后委员会批准传票 - House.gov"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
+      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
+      "published_at": "2026-12-18T22:31:09Z",
+      "date": "2026-12-18",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
@@ -118,21 +149,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Axios",
-      "title": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren - Axios",
-      "summary": "Scoop: Trump hires \"true MAGA warrior\" Caroline Wren Axios",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZFRGdmVIeW02UXdmcmNCVmkyUE54RGVRSnRwU1dBVmZkYmNYSnN4ZUQ4SWRfOHppMFMzaVd3WVRpNlM3SlJtWDlKZVpHa3RMUUkwNnFYcXhoYkp6UkpBbUd6cUlScENQd2h0TVpERE50bDk4Y0lEdzBWdDdBN3c0c0JxZ2I0ZnQ1c0E?oc=5",
-      "published_at": "2026-12-17T20:57:01Z",
-      "date": "2026-12-17",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "normal",
-      "title_zh": "独家新闻：特朗普聘请了“真正的 MAGA 战士”卡罗琳·雷恩 - Axios"
     },
     {
       "category": "whitehouse_tariff",
@@ -482,21 +498,6 @@
       ],
       "impact": "high",
       "title_zh": "美联储 - 2026 年 12 月 8 日至 9 日 FOMC 会议 - 美联储 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Business Insider",
-      "title": "What the Fed's rate hike — and more likely hikes next year — mean for you - Business Insider",
-      "summary": "What the Fed's rate hike — and more likely hikes next year — mean for you Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObnZLM1NTbDAzLXV6azlRMUxrNEF6QURvNGdIY2pNXzliaXNYV29LNU1GbnI5UDZmSHpCUEIzeG91YmU2WS1aTnM2eUhLNWJzXzlEYWxtR195T3RNWS1lXzAxOVlnVlhfcU93Mnh2U1lvVUhuZ1lIdmVRODVkTGlpcXhKMWpLWmFWa0FwMThMUFhjdWc?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "货币政策"
-      ],
-      "impact": "high",
-      "title_zh": "美联储加息——以及明年更有可能加息——对你意味着什么 - Business Insider"
     },
     {
       "category": "whitehouse_tariff",
