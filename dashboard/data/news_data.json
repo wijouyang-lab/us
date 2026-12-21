@@ -1,12 +1,32 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T23:06:42Z",
+  "generated_at": "2026-12-21T23:36:45Z",
   "market_news": [
+    {
+      "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797896174,
+      "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/21/tuesdays-big-stock-stories-whats-likely-to-move-the-market.html",
+      "datetime": 1797895990,
+      "summary": "The S&P 500 closed higher for a fourth straight session on Monday as the tech sector extended its winning run.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Nike ends lifetime deal with Kevin Durant",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/nike-ends-lifetime-deal-with-kevin-durant-.html",
-      "datetime": 1797892762,
+      "datetime": 1797894838,
       "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -33,6 +53,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "SpaceX 发射 Starship 首次实现火箭完全回收",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaWZlVU9pd3pIdS1VMEIxUlg1QnpFVnFNREtlUEhDZGtqTWRGN2dfSk9nSlBrdWZkRVluczlJUXVNWDVWV2VIR2p6eHBxNEdXZ3hZbzNjWl9ZdUpaX1RqdE5JamtOR2FfU05ScE84dERGQjJoZ0VEekptajFnZ0RPbHlQT3VXNGdkMGtSQ0xQeGhhTFNDakxpLTByOXZ5akdJ?oc=5",
+      "datetime": 1797891440,
+      "summary": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’ Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -106,20 +136,19 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 rises for a fourth session as tech stocks extend rally",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html",
-      "datetime": 1797888045,
-      "summary": "The moves kicked off a holiday-shortened trading week after all the major averages rallied in the final three days of last week.",
+      "headline": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5",
+      "datetime": 1797888314,
+      "summary": "Wall St closes higher for fourth straight day as Alphabet, Meta climb Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
       "sector_impacts": [
         {
-          "ticker": "XLK",
-          "name_zh": "科技",
+          "ticker": "XLC",
+          "name_zh": "通信服务",
           "dir": "bullish",
-          "reason": "科技/半导体利好催化"
+          "reason": "通信/互联网利好催化"
         }
       ]
     },
@@ -213,24 +242,6 @@
       "market_relevant": true,
       "headline_cn": "年近 30 的 Z 世代感觉自己已经做好了成长的准备。世界会允许他们吗？",
       "sector_impacts": []
-    },
-    {
-      "headline": "3 Market Risks That Could Define 2027, and an ETF for Each",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYzNwR2pac2I5c21zbHQtZFMyOWNlRXNUcXB5NnplSlVqVXM1YXlQdU1YdDJDN0U3NVhmTERUdXZLZnktQ3d1SXpxMXVMeW8wS3dkaWxlVFdvQU4ySEtlM21hLUNhSm80dGVmZHExWmZJdFNHclhLcnJKdVdwVFJsRG1oVQ?oc=5",
-      "datetime": 1797883500,
-      "summary": "3 Market Risks That Could Define 2027, and an ETF for Each Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
@@ -356,17 +367,6 @@
       ]
     },
     {
-      "headline": "The S&P 500 Just Entered Correction Territory for the Second Time Since Oct. 6. Here Are 3 Reasons Why I'm Not Worried.",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPd2FTSkNwY2hxR1RTSGNfRkFRYWVDeld1Y2lOSFVHbm8weXZfZlpKcExRb0lJY1pIS0l5Z1AtWU9kNm95bjYtTnJxZmM0aDc2aVdJdGFSVXNJZEZvdElSc3FIbXdDSk9qVDUwQnhaWnRNRjJwRzhUWXdxQUVwVmliMDRRcjZ1ajhQWlZUWHV5NDJMSExVTElMMDEyS3dfOGFhOWRGZmRETDNNR0hsT29Sdll0Mi01eGlGZW1Obg?oc=5",
-      "datetime": 1797876300,
-      "summary": "The S&P 500 Just Entered Correction Territory for the Second Time Since Oct. 6. Here Are 3 Reasons Why I'm Not Worried. Nasdaq",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数自 10 月 6 日以来第二次进入调整区域。以下是我不担心的 3 个原因。",
-      "sector_impacts": []
-    },
-    {
       "headline": "Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
@@ -397,17 +397,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "在 3 月份低点获利 3 亿美元的交易员做出新的看涨标普 500 指数押注",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Kelly Evans: Cinemark showed money can be made in movies. Investor now sees potential in this stock",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/21/cinemark-netflix-stock-john-huber.html",
-      "datetime": 1797864744,
-      "summary": "CNBC's Kelly Evans breaks down Cinemark's surprising run and talked to a hedge fund manager about what's next to run in media.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "凯利·埃文斯：喜满客表明电影可以赚钱。投资者现在看到了这只股票的潜力",
       "sector_impacts": []
     }
   ],
@@ -905,7 +894,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -928,6 +917,20 @@
             "dir": "bullish",
             "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
             "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+            "reason": "通信/互联网利好催化"
           }
         ]
       },
@@ -966,8 +969,8 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 3,
+        "bullish_count": 2,
+        "bearish_count": 2,
         "net_score": 0,
         "sample_headlines": [
           {
@@ -982,7 +985,7 @@
           },
           {
             "dir": "bullish",
-            "title": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
+            "title": "这家电子商务软件股票正在成为不太可能的人工智能赢家",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -990,10 +993,16 @@
       "XLC": {
         "ticker": "XLC",
         "name_zh": "通信服务",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
       },
       "XLF": {
         "ticker": "XLF",

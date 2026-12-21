@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-21T23:21:26Z",
+  "generated_at": "2026-12-21T23:36:48Z",
   "asof_date": "2026-12-21",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -93,7 +93,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -116,6 +116,20 @@
             "dir": "bullish",
             "title": "摩根士丹利 (Morgan Stanley) 威尔逊表示，标准普尔 500 指数强劲反弹之路已畅通无阻",
             "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+            "reason": "通信/互联网利好催化"
           }
         ]
       },
@@ -154,8 +168,8 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 3,
+        "bullish_count": 2,
+        "bearish_count": 2,
         "net_score": 0,
         "sample_headlines": [
           {
@@ -170,7 +184,7 @@
           },
           {
             "dir": "bullish",
-            "title": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
+            "title": "这家电子商务软件股票正在成为不太可能的人工智能赢家",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -178,10 +192,16 @@
       "XLC": {
         "ticker": "XLC",
         "name_zh": "通信服务",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
       },
       "XLF": {
         "ticker": "XLF",
@@ -805,8 +825,8 @@
         "options": 36.0
       },
       "news_catalyst": {
-        "bullish_count": 3,
-        "bearish_count": 3,
+        "bullish_count": 2,
+        "bearish_count": 2,
         "net_score": 0,
         "samples": [
           {
@@ -821,7 +841,7 @@
           },
           {
             "dir": "bullish",
-            "title": "科技股延续涨势，标普 500 指数连续第四个交易日上涨",
+            "title": "这家电子商务软件股票正在成为不太可能的人工智能赢家",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -840,8 +860,8 @@
         "signal_zh": "看跌偏斜陡峭 (+5.1%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $165 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.7%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 3 条行业利空线索；期权看跌偏斜偏陡 (+5.11%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.66% (IV 25.45%)。",
+      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归；近24h新闻录得 2 条直接利好催化。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.7%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+5.11%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.66% (IV 25.45%)。",
       "key_levels": {
         "close": 168.59,
         "put_wall": 150.0,
