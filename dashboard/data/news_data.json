@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T15:21:41Z",
+  "generated_at": "2026-12-21T15:28:45Z",
   "market_news": [
     {
       "headline": "Stocks rise to start holiday week as tech shares continue comeback: Live updates",
@@ -31,6 +31,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "亚马逊与 Instinct 达成人工智能购物协议，结束对外部代理的禁令",
+      "sector_impacts": []
+    },
+    {
+      "headline": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNkJ0cHYwdXlDcG1uNzVFZzdPbGh4a25zTEp6Tm9NX1BLWFRYTmNRbHctVkJuNkw4azN6M0tzRWFQcTIwZ3p2YjRUTDI4cE0xTEVwa0JnQk9Pdk1jYUJ1OEtGQTFGOW95MTVuUElCNUxOeXVZT3BXT2d0RlE3SmZudDUzNVRPdGJhOWswRXEwcjFJSGgyaE5UaTZfYnhrX0dNb1hqU1plM0o2RldQSTY3NVBxcXFURmlYLWM1UEp4WTFDSWw5enl4NHUzVQ?oc=5",
+      "datetime": 1797865203,
+      "summary": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027 The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -433,24 +443,6 @@
           "name_zh": "可选消费",
           "dir": "bullish",
           "reason": "利率回落缓解居民消费压力"
-        }
-      ]
-    },
-    {
-      "headline": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNnlGWGt4RlFXellfZkNFcDJsTTRaMXFwaEJDaHhzU01vb29laWRGZDBicHprMnBVb2RGS1FZVWZxajZsbXpmMXByTllteXY3VmxhN1M1RXVpVHMyeUVseG5qM0RveDVqUS1PVFpGRHdTU1lOamYyaTRxbklmSnlTajBKQkpVRkEzYUpjbWlfUEl0OUVVaHd5Vy1fT0pMcmJVMVVCbXp4a1hBYjNUTTk4T210VURWNVRpNUQ4WEYzb2FnRV9JYVZRTmtleEh0U0JKRjNKek5wcTQwUHJZYThGalBNWVI?oc=5",
-      "datetime": 1797843600,
-      "summary": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克指数小幅上涨，拉开了缩短的圣诞节交易周的序幕",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     }
@@ -954,9 +946,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 6,
+        "bullish_count": 5,
         "bearish_count": 3,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1058,9 +1050,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 6,
+        "bullish_count": 5,
         "bearish_count": 3,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
