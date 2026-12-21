@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T22:21:54Z",
+  "generated_at": "2026-12-21T22:36:41Z",
   "market_news": [
+    {
+      "headline": "S&P 500 climbs 0.66% to 7,349.16, extends four-session winning streak",
+      "source": "CEO Economy",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqUGYtVENTMklPNTVtTm5tTnpQcHk1dEtPN21vNEFVLXVmWW0tdURJV3VhenRnOHVucjdvWjZ0ZV93U2tHNjFMYmdqM3hVb1ZYeGJoOXpkcGpHMi1ObmlJTXg0UEpLSWZqMTN3?oc=5",
+      "datetime": 1797891960,
+      "summary": "S&P 500 climbs 0.66% to 7,349.16, extends four-session winning streak CEO Economy",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "SpaceX launches Starship in bid for first full rocket recovery",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html",
+      "datetime": 1797891909,
+      "summary": "SpaceX launched its giant Starship rocket, aiming to pull off an unprecedented feat by returning both stages of the spacecraft to their launch site.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Nike ends lifetime deal with Kevin Durant",
       "source": "CNBC Top News",
@@ -175,35 +195,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Shares of this medical device maker are cheap while earnings are improving. How to trade it",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/shares-of-this-medical-device-maker-are-cheap-while-earnings-are-improving-how-to-trade-it.html",
-      "datetime": 1797882732,
-      "summary": "Abbott Laboratories traded twice its average daily call volume last Friday, signaling active upside positioning ahead of the company’s Jan. 22 earnings release.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "这家医疗设备制造商的股价很便宜，而盈利却在改善。如何交易",
-      "sector_impacts": [
-        {
-          "ticker": "XLV",
-          "name_zh": "医疗健康",
-          "dir": "bullish",
-          "reason": "医疗/医药利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "The S&P 500 fell nearly 12% from its October record, then rebounded",
-      "source": "qz.com",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOOExpOHVwNVROeVl4V3ViZ09uRE04UnhybWNsNUMwWkxUMThEMTdPVkFQSVBVV2ZmQktQLXNYalYwVmlMLTBJbWo0V3BVSnJfQUNMUG5haXBURHhQX1J4MzFMbUhURERpLW9UTTdkNm1Td0l0R2Exb3l0S20yTEhWbVJKdjU3UQ?oc=5",
-      "datetime": 1797881027,
-      "summary": "The S&P 500 fell nearly 12% from its October record, then rebounded qz.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数较 10 月份高点下跌近 12%，然后反弹",
-      "sector_impacts": []
     },
     {
       "headline": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
@@ -899,7 +890,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -936,20 +927,6 @@
             "dir": "bullish",
             "title": "高盛和另外两家银行预计太阳能将在 2027 年反弹。以下是他们的股票选择",
             "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "这家医疗设备制造商的股价很便宜，而盈利却在改善。如何交易",
-            "reason": "医疗/医药利好催化"
           }
         ]
       }
@@ -1062,16 +1039,10 @@
       "XLV": {
         "ticker": "XLV",
         "name_zh": "医疗健康",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "这家医疗设备制造商的股价很便宜，而盈利却在改善。如何交易",
-            "reason": "医疗/医药利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLI": {
         "ticker": "XLI",
