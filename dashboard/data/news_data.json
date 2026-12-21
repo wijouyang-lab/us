@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-21T01:21:35Z",
+  "generated_at": "2026-12-21T01:36:32Z",
   "market_news": [
+    {
+      "headline": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "datetime": 1797816958,
+      "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures tick higher after Wall Street posts winning week: Live updates",
       "source": "CNBC Top News",
@@ -42,30 +52,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "US Stock Market prediction: S&P 500, Dow Jones, Nasdaq set for positive trading on Monday as Wall Street i",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNc0FpNEw0WWFEUTBnNnM4MW1ubjZwaHlTT011RHA2YW50T2VvLUQyWXhVc0hqeDd6ZHNCT1F2b1R3OGNBQm80N3hFdy15d19pNzF0bmlkU0VweFNJbnc5RnhkaHdlUW84UVp3T1BVcEQ5cWFLU1VCQ1ZjVk81WXZVc29iUFBDRzhFUnJ0dE9GcThsM2s3bVRtOVp6dHRfVE5ZMzJpc2VUY29yZGF3ZzY0eGtQYUF2NGdUMnBmbzlNTXFNVkxkN20wRlh2TGJReXhBTzhSdlI3RXNWbEZDRERFcE9UVk9zbXlONmM3em9zaG4tanlUcnBkamJ6dHBTT0w0bHVWUVBMN01BeWtZX0FxVHI0djZQc19KLW56NmFDX1ZrSGR2eFHSAasCQVVfeXFMTUE3YlFiXzU3cUxCVzdtQ3dlLWhjdnhpQ010WF9vRkpBWXk5UmRNUndSWG1yUEpwbWlxcjBHLVNiaEs3MnBnUm5DQU5pWDVpMm9fTDBRS1ZKNnVHQnQta1NaU3R4YlZKVF9TZGFkVjVXTHl3WlRsMnBhZjU4TWpFS2xYUGQ0YzRVOE5NZXlWNVd0aXhnOVB0ZmZ5Q19GV3JKYjdUM1BreHJkTWMtZmw0dFFNTXNrTDlyMTRscDNxMThkVDh5Rmh3TEJBTjZlYlRTTnFrelJDeHg4NHFsLVFNem9hdUVvRUZBOFdLOG1nWTQ0Z2F4YVNvcUMyTFk1MTBpeURnV1FnT2JZNV8xQUdoUGFUTEZnc0VIQVozbTlCQ3hEbTE2LVluN3Y4Y3M?oc=5",
-      "datetime": 1797811319,
-      "summary": "US Stock Market prediction: S&P 500, Dow Jones, Nasdaq set for positive trading on Monday as Wall Street i The Economic Times",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
@@ -96,17 +82,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "SpaceX因燃料泄漏中止星际飞船试飞",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Week Ahead: PCE Inflation Test Follows Stock Market Rebound",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbkg2QmdSdkxOR3N3Tm5FLTRsT1FpdUd2dlgtQU85U3BQSXdLMXpLOVlPSUdvTVdsWGF2aFBFRUg4T19jWmtEZ3g3SXllYk5hNGhIREVaY2VGb1phdlU2Qm9hU3l3MnNKdi1seVVzSnQ0Y1psWDdsTW4xRlpKTk5sVUVwNkl5d1hwSHBDYVBpcVFnanJRQkxsSzBCOE9SWmVkbVluMlFnV3JZZks3Q3NCSGpVSQ?oc=5",
-      "datetime": 1797805469,
-      "summary": "The Week Ahead: PCE Inflation Test Follows Stock Market Rebound FXEmpire",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "未来一周：PCE 通胀测试跟随股市反弹",
       "sector_impacts": []
     },
     {
@@ -244,6 +219,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数预测：标准普尔指数 (SPX) 在 FOMC 利率决定和 Nvidia 提交截止日期之前下滑",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Ten Wall Street Banks Weigh In on 2027 U.S. Stocks, With the Most Bullish Calling for the S&P 500 to Hit 9,000",
+      "source": "BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE15dTF3dURLV003MVBoWGVvQ2RqOTB1UmpYeGhVZVROU2xrRXhtNTh2NFR0NHo2VVRqa1hXVUFnaUprcjM3TXV0NC1ZQzdZYUhHcUhaNEdNR1ZVSVVyQzU2T0NwTUJ0bU0tSVdib0R4NVphZjlTbkE?oc=5",
+      "datetime": 1797792152,
+      "summary": "Ten Wall Street Banks Weigh In on 2027 U.S. Stocks, With the Most Bullish Calling for the S&P 500 to Hit 9,000 BigGo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "十家华尔街银行关注2027年美股，最看涨标普500指数将触及9000点",
       "sector_impacts": []
     },
     {
@@ -846,9 +832,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -857,37 +843,13 @@
           },
           {
             "dir": "bullish",
-            "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
             "title": "人工智能繁荣掩盖了股市波动性上升，预计 2027 年底见顶：法国兴业银行 (VIX)",
             "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
-            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "人工智能繁荣掩盖了股市波动性上升，预计 2027 年底见顶：法国兴业银行 (VIX)",
-            "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bearish",
-            "title": "参议院在英伟达丑闻中批准人工智能芯片出口管制法案，并将其发送给众议院",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "跑鞋正在蓬勃发展。华尔街不卖",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -978,15 +940,10 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bullish",
             "title": "人工智能繁荣掩盖了股市波动性上升，预计 2027 年底见顶：法国兴业银行 (VIX)",
@@ -1016,9 +973,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1027,12 +984,12 @@
           },
           {
             "dir": "bullish",
-            "title": "美国股市预测：随着华尔街的关注，标普 500 指数、道琼斯指数、纳斯达克指数周一将上涨",
+            "title": "人工智能繁荣掩盖了股市波动性上升，预计 2027 年底见顶：法国兴业银行 (VIX)",
             "reason": "金融/券商利好催化"
           },
           {
             "dir": "bullish",
-            "title": "人工智能繁荣掩盖了股市波动性上升，预计 2027 年底见顶：法国兴业银行 (VIX)",
+            "title": "跑鞋正在蓬勃发展。华尔街不卖",
             "reason": "金融/券商利好催化"
           }
         ]
