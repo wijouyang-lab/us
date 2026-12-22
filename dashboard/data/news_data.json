@@ -1,7 +1,80 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T20:06:44Z",
+  "generated_at": "2026-12-22T20:21:43Z",
   "market_news": [
+    {
+      "headline": "The S&P 500's biggest winner this year isn't an AI name. How to trade it from here",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/the-sp-500s-biggest-winner-this-year-isnt-an-ai-name-how-to-trade-it-from-here.html",
+      "datetime": 1797970643,
+      "summary": "Moderna is up more than 730% this year, posting 13 daily gains of more than 10% along the way.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797970354,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
+      "datetime": 1797970107,
+      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
+      "datetime": 1797970097,
+      "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Where is the U.S. Stock Market Heading in 2027?",
+      "source": "Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZTNDZERsczZWREFhd1FHVjVnNlIzV3poMFpTcWlaNkJfSTlZb2FNX3RVcmVmd1N1NTRjTDNfT1lkaW5fdkVIa2w4OUFUdVEwOXBlZ3JqMmlZR3l4Z0steXNUNlBLZEM1WGllOXlVZlBtWmMyQjBLT3U3WnU4Smlmb3ZOVHpPZjBqZldkZzhoZGlaWDg?oc=5",
+      "datetime": 1797969603,
+      "summary": "Where is the U.S. Stock Market Heading in 2027? Barchart.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
       "source": "CNBC Top News",
@@ -48,24 +121,6 @@
       ]
     },
     {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797968956,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
@@ -74,35 +129,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
-      "datetime": 1797966867,
-      "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     },
     {
       "headline": "Trump says his library foundation is buying Red Cross HQ for $25 million in White House expansion project",
@@ -164,24 +190,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
-      "datetime": 1797962897,
-      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html",
@@ -199,19 +207,19 @@
       ]
     },
     {
-      "headline": "$500 billion wiped out from US stock market today: Why are Nasdaq, Dow and S&P 500 falling today? Nvidia,",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxOZHU4dEJVZF91X09iRWR3UkNVTE1Uc1JybWxpUGtoTFBnTmZsZlBnYVBmMzdKV3Q0R3gybm95M0E3TmxpS3JnZ09wWUxScjhTdlN0OUJpbVprNzJmWkVuVlhaTEZNb2dwaHhGbGhSbUFJcV93cFZYX2MzTlZmbnZxYWFkX084Uk1wLWhSTmNYenhSRW5LT3M2RWxiV2g1Y3FCRGUwVUFkdExHTDU3ZUhyT191UlhtS3BiYWZJNlE0aVI3eFVWSG5zUVlRZDlVSHAxV3l3a2xHZWNXUU84N1Rtd3VrMzk5bFZrdWdUelFHcU8tY1dZaGVucUVFYUxsbDhTdHRaSTcyVUt6RnBqYXNUUHB2WUJuSmVabFBCZU03XzU5MjNCQ2p5WnI3U25JUFpPVlN5T1dUOEJyMk5sUTdYX185ODZNbUZ6YURJR3hNT05aOEYwelY5ZU50djljeEVmQzVyUlZsSDlKeDktUjRCNmFwT2lmeFNLY25yNVN6TjdWb1ZLcFHSAYsDQVVfeXFMTXpCM1hsdUpialV1cElmTUdfSVRGTFpOYUNwTmtJOUZENjI2LWxpQzhtcXRRM3VwNnZRWHlwbi1FUmI2ODFoRFdBS3pCczUtZ1pTUFpkT1FwTGNVN182NFlLN1BCXzBZSUtaY1NZMXhNWVFkemVjdUMzOFIxQ3U5Q2x6OGZid3dmcDBCUXktVzVUY3hZSHRTWTVHWS0tUE1oM196bVJFZGsyUVA3OXo3YmEtdFFkUmtXdmgxcUVCZ2ttTXVhQ3NKeVIxczJtblRoRGd1bWF1aW15QTIwSEp6OFdhTTFrTlNiODZtMFdBdjh5ZWRsTV8xX0xqdTZrTUcxV0gzenNTdVdkVEF1RlBEaU55UTJ2N1Y3UE1aTzJic3V1ZUROaDV6d1p3aGVVTWNOc0lDdlZJY25MYnNtcktVbWZCcUNQbG4wWXdNTUMwT3FHZnVsSGo0NU5xZjhlX3RBSTI4RDNGRWhLaUNCaXRXLW9UNUgyWGR6U2l2ODRjRWpteUk0WF8tdFp6b2s?oc=5",
-      "datetime": 1797960174,
-      "summary": "$500 billion wiped out from US stock market today: Why are Nasdaq, Dow and S&P 500 falling today? Nvidia, The Economic Times",
-      "sentiment": "bearish",
+      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
+      "source": "Chase Bank",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
+      "datetime": 1797962089,
+      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
+      "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": [
         {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
         }
       ]
     },
@@ -336,17 +344,6 @@
       ]
     },
     {
-      "headline": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html",
-      "datetime": 1797951590,
-      "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”",
-      "sector_impacts": []
-    },
-    {
       "headline": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/piper-sandler-says-buy-reits-in-2027-to-ride-out-the-bumpy-economy.html",
@@ -383,36 +380,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOWTRwdzV6dG1uaDFhRTdZVG50VHNNZmFCVTN6anZVQjlPZnlSWktKQjhXYWdIcnNScEk2RXY5VFFma01MdnZndnlac0NWeE1FWWxYRkZ4a2lpclBTZWdzQzVMM1NhOWlwUzRheG11MUE5TUhGVHlUeXFWdXVlVk9oYVVoOXd6MW5XaE1KWXRoRXlRT3hyaEpfUzdZUm41QmVYd05TNVRENVhkV2Z4cnZKcVVDMWhyb2NZM3JNME5BVTNpZC15ajlRV3QyMXhxQ2hUSTZJX0JUT1JmQnc4THhaUmNIdEl1dlk4S040b2hpQ0w2M3FsWmQ5UTFVZWRzc2RsdFRhSEw2TUFuMzBpY3Y3U3JPeUl6MGM?oc=5",
-      "datetime": 1797947700,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal Benzinga",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
         }
       ]
     }
@@ -1226,7 +1193,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 3,
     "top_bullish": [
       {
         "ticker": "XLE",
@@ -1247,14 +1214,14 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bullish_count": 4,
+        "bearish_count": 5,
+        "net_score": -1,
         "sample_headlines": [
           {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
+            "dir": "bullish",
+            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
@@ -1262,61 +1229,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
+            "reason": "科技/半导体利好催化"
           }
         ]
       }
@@ -1325,14 +1240,14 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bullish_count": 4,
+        "bearish_count": 5,
+        "net_score": -1,
         "sample_headlines": [
           {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
+            "dir": "bullish",
+            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
@@ -1340,9 +1255,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "出口管制/供应链摩擦承压"
+            "dir": "bullish",
+            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1357,14 +1272,19 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "December is usually a strong month for stocks. This year, it may hinge",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1394,39 +1314,17 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLP": {
         "ticker": "XLP",
