@@ -1,7 +1,86 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T12:51:38Z",
+  "generated_at": "2026-12-22T13:21:45Z",
   "market_news": [
+    {
+      "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
+      "datetime": 1797945164,
+      "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/big-tuesday-analyst-calls-on-wall-street-like-anthropic.html",
+      "datetime": 1797945136,
+      "summary": "Here are the biggest calls on Wall Street on Tuesday.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "An S&P 500 drop of 12% usually triggers fund outflows. Here’s what kept investors from flinching this time.",
+      "source": "MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZnR2R0YwX3I1OGZ4Q18yaUc4QmJMOXZXZ2FnaURySVNib1BCZXQ3cVR1VFlSZER5WVZVMkNxSzVDLWhqUVk5THk5ODgtTjlIMDNUUUVLV0pzUWRiWU5IWWcwb3A0UzRxcW9SRU8wRUhsWm1yTEh1U0JMZmVEUF9BQmFtd20wdDBHeXlfV0V1d0FUYUtkb1JKZ2hYOVNFV25BTGJvdmxCUHBIZTFlR0xLTEtqYnFSZGNHWmNZQ3ZVNGlhUVcxYjR2WUJfUkcwLUtpNmhQdUVMeTJxTll0aDZR?oc=5",
+      "datetime": 1797944580,
+      "summary": "An S&P 500 drop of 12% usually triggers fund outflows. Here’s what kept investors from flinching this time. MarketWatch",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Christmas tree indicator points to cautious consumer spending",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
+      "datetime": 1797944542,
+      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "圣诞树指标表明消费者支出谨慎",
+      "sector_impacts": []
+    },
+    {
+      "headline": "2026 was a big year for Apple. Here's what's in store for next year",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/video/2026/12/22/2026-was-a-big-year-for-apple-heres-whats-in-store-for-next-year.html",
+      "datetime": 1797944401,
+      "summary": "Apple entered the final stretch of 2026 as the Magnificent Seven’s top-performing stock. CNBC’s Kif Leswing and MacKenzie Sigalos break down what drove Apple’s banner year, from strong iPhone demand and the debut of the foldable iPhone Duo ",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html",
+      "datetime": 1797944080,
+      "summary": "Following a barrage of cyber scares late in the year, the two leading AI model companies stepped up their pace of model releases.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "OpenAI 和 Anthropic 年底推出的模型数量令人眼花缭乱，为混乱的 2027 年奠定了基础",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Four investing themes emerging on Wall Street for 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/wall-street-investing-themes-2027.html",
+      "datetime": 1797943273,
+      "summary": "Mike Santoli breaks down 'Own the AI adopters' and the other major investing themes that appear to be the consensus views on Wall Street.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
       "source": "CNBC Top News",
@@ -10,7 +89,8 @@
       "summary": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "投资者期待关键通胀指标，10年期国债收益率仍保持在5%以上"
+      "headline_cn": "投资者期待关键通胀指标，10年期国债收益率仍保持在5%以上",
+      "sector_impacts": []
     },
     {
       "headline": "Chip stocks fall after House passes bill tightening AI export controls",
@@ -20,27 +100,51 @@
       "summary": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "众议院通过收紧人工智能出口管制的法案后芯片股下跌"
+      "headline_cn": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "2 Financial Stocks to Buy That Beat the S&P 500 in Every Bear Market Since 1980",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbThBTFRNYXZFaFVCZERubHJMTkpYM2F0OHBSUDhYbTNodm9uVWtrWG9temludlBlQ3h1T2hOb2VjYmFzb2Jhd0lidWJ6ajB3ZHpWMXdKX3VJQl9BREo5X0tvTWlhRDhxQU9rY1Q4WEk5V2FFNjlqeVQ2Z1NDc09qUW11b2c2OUwxQVJ2ZUdxR0IxdS0zUnpmT1hoTjJoNDQteHRDNDFRZE0yRjBiZUFKZ2dEOXppbTduZExLWi13?oc=5",
-      "datetime": 1797940802,
-      "summary": "2 Financial Stocks to Buy That Beat the S&P 500 in Every Bear Market Since 1980 The Motley Fool",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeUxudHphNkE5N1NUX3owdm92X01CVzVqMEFJbGhRMWpqLTlKc2hmaU9uclNtazBBZVRqSEZmdUFrcmlBWkVWS2tWUmRMOWtFbVZsUENMa3k4akU3cmdPX0k2V1M3VnZvRXl5c0hiT0lPYlIwSzhRQ2tCaEVkd29VazdKS0FRcm0wekFBdFVRcE9DdkE?oc=5",
+      "datetime": 1797942000,
+      "summary": "2 Financial Stocks to Buy That Beat the S&P 500 in Every Bear Market Since 1980 Nasdaq",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数"
-    },
-    {
-      "headline": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html",
-      "datetime": 1797940801,
-      "summary": "Following a barrage of cyber scares late in the year, the two leading AI model companies stepped up their pace of model releases.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "OpenAI 和 Anthropic 年底推出的模型数量令人眼花缭乱，为混乱的 2027 年奠定了基础"
+      "headline_cn": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap",
@@ -50,17 +154,33 @@
       "summary": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "芯片股抛售令年终涨势搁置：市场总结"
+      "headline_cn": "芯片股抛售令年终涨势搁置：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Gold Is ‘Trapped,’ Says Robin Brooks – Why An S&P 500 ‘Melt-Up’ Could Cap Upside In 2027",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbzlmRjkzWjRZWFlCZXFDS0UweENkLUNiOGpMVjdnWkQyeDBKelE2MndFN01tT1N2aUtvWDR5ZEdKT3V5VEdrblpoRTVsdFdFdHZlcFozZzBUMUdfZ21jdVU3cFhuel81eEh0LTFsMXRjanJPR2RoQjFIVUFGb0JiUFJxTExISktKeHhQLXAtUjdZaFNKdWc0WV82QlZ0THlSSkQyOFNmMDRVNmo4d1Z0NW50TkQ3SktiaU0xZjZTVG9qX3FoYTUyQnJfU3lEWFBVOG5mNXcxckduZw?oc=5",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOODhFQUhfQ3FialZ4dTdfX0ZuNXZCWWExVWxISEdULUZTRVpJdl93YWtESHM1cHdFbmhESlM3X0dWczV3LWFXUjF5WnN0Ml9idmlGdjVhSXp1dWRyWEswSzFVNHc0RDQzMk9QeHhaYVB3TDdlcHdRdmhnSVZGRHM4WnMtUENCSEJWcE4wSU1ZdWs4Z0M1SWxfS19iOEhOLTVWV3c?oc=5",
       "datetime": 1797938756,
-      "summary": "Gold Is ‘Trapped,’ Says Robin Brooks – Why An S&P 500 ‘Melt-Up’ Could Cap Upside In 2027 TradingView",
+      "summary": "Gold Is ‘Trapped,’ Says Robin Brooks – Why An S&P 500 ‘Melt-Up’ Could Cap Upside In 2027 Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "罗宾·布鲁克斯 (Robin Brooks) 表示，黄金“陷入困境”——为什么标普 500 指数“熔涨”可能会在 2027 年限制上涨空间"
+      "headline_cn": "罗宾·布鲁克斯 (Robin Brooks) 表示，黄金“陷入困境”——为什么标普 500 指数“熔涨”可能会在 2027 年限制上涨空间",
+      "sector_impacts": [
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bullish",
+          "reason": "原材料/金属利好催化"
+        }
+      ]
     },
     {
       "headline": "Santa's sweet spot: S&P 500 averages 1.5% into year-end (SP500)",
@@ -70,7 +190,8 @@
       "summary": "Santa's sweet spot: S&P 500 averages 1.5% into year-end (SP500) Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "圣诞老人的最佳点：标准普尔 500 指数到年底平均上涨 1.5% (SP500)"
+      "headline_cn": "圣诞老人的最佳点：标准普尔 500 指数到年底平均上涨 1.5% (SP500)",
+      "sector_impacts": []
     },
     {
       "headline": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
@@ -80,7 +201,8 @@
       "summary": "Successful completion of Starship's flight would mark the first time that the entire assembly of an orbital-class spacecraft was recovered in a single mission.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "SpaceX 旨在通过史无前例的火箭回收来完成星际飞船的飞行"
+      "headline_cn": "SpaceX 旨在通过史无前例的火箭回收来完成星际飞船的飞行",
+      "sector_impacts": []
     },
     {
       "headline": "Will the Stock Market Crash in 2027? Here's What the Data Suggests Will Happen.",
@@ -90,7 +212,8 @@
       "summary": "Will the Stock Market Crash in 2027? Here's What the Data Suggests Will Happen. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027年股市会崩盘吗？数据显示将会发生以下情况。"
+      "headline_cn": "2027年股市会崩盘吗？数据显示将会发生以下情况。",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Trump Announces 100% Tariff on Anthracit",
@@ -100,7 +223,27 @@
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Trump Announces 100% Tariff on Anthracit Benzinga",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现"
+      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
@@ -110,17 +253,8 @@
       "summary": "Cyberattacks and sabotage push NATO allies to study the Nordic “total defense” model, based on cooperation, resilience, and long-term preparation.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式"
-    },
-    {
-      "headline": "Uh-Oh! The New Fed Rate Hike Forecast for 2027 Has Arrived, and It's a Doozy for Wall Street's AI-Driven Stock Market.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQOFJTblJrU2Vwd0xCY2h1U3RoNkwzTlRBV3hkUlF3VnhMWU5udkoxckxNZER2T1ZiNms1RmhjUHphZllXMkZadjFVMDJqbnZtOTQzR0NwSDBRYmltc2FrVlhMdHY1ejA2UjUzcXNUVVFEZmROcVd2Qld1bUR6amhheXR2Q2luV0prcHA4eC1QS1ZUWFROdUxQTVVUeDM4bnJFR0Q5YTlDNEx2dExKX3ZmYVlvV0dEVzNfbG1ET3FubmVxcTFoMVFMVC00eDliX2ZvSWQtWmdqajJiZG9iLTBuTQ?oc=5",
-      "datetime": 1797930061,
-      "summary": "Uh-Oh! The New Fed Rate Hike Forecast for 2027 Has Arrived, and It's a Doozy for Wall Street's AI-Driven Stock Market. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "呃-哦！ 2027 年新的美联储加息预测已经到来，这对华尔街人工智能驱动的股市来说是一件大事。"
+      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式",
+      "sector_impacts": []
     },
     {
       "headline": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
@@ -130,17 +264,19 @@
       "summary": "After spending tens of billions of dollars to build up a cloud portfolio, SAP is now opening its wallet in an attempt to play a bigger role in AI.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SAP 希望通过 Pigment 交易在人工智能领域迎头赶上。消息人士称价格为 30 亿美元"
+      "headline_cn": "SAP 希望通过 Pigment 交易在人工智能领域迎头赶上。消息人士称价格为 30 亿美元",
+      "sector_impacts": []
     },
     {
       "headline": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVkZJa1Q0ZlNSTnlEaUlXT0ZIbjhjNkpCeXNkd05lMEFJSEp1Nm5sMHZoMXJJbi1CNWtQMzdHQUNsSUhxTkVoMXFma0dpeXBuTlpGNUJMTjloRHBneHl6OHI5cDFiUlFOcndPcUFHYkhLcW1UcEdaOEI5R0Vnd2d1UlRySHRWaUdNMXFsbXVoX1luNDlOVm90WmJleVZRVEl4Rzdz?oc=5",
-      "datetime": 1797923100,
-      "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. Nasdaq",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON0k3Sm1fZTVQQ2E1clFUbU9OaFo0QlI5NnRrQk1oTURvcV8tWkNqcW9fSjVIekFURFR5TGhjdW02b2RfZWh2U1hqN0ZDNkJpS1NEYXgwOE02eU5zZmQ4LWZfUUlBUWpfMEtVV1VCSFpDbVc1RjBKSEo1R25yckRGYjhDMjRpdGxSQ092cVFsQ1A2Mnk3Rk5Ja2pVaU13NTBiMnNJaFRzZUZQUQ?oc=5",
+      "datetime": 1797921902,
+      "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。"
+      "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。",
+      "sector_impacts": []
     },
     {
       "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
@@ -150,7 +286,15 @@
       "summary": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景"
+      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
     },
     {
       "headline": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
@@ -160,7 +304,8 @@
       "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”"
+      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”",
+      "sector_impacts": []
     },
     {
       "headline": "Morgan Stanley Calls End to US Stock Market Correction, Sees S&P 500 Hitting 8,700 in 2027",
@@ -170,7 +315,8 @@
       "summary": "Morgan Stanley Calls End to US Stock Market Correction, Sees S&P 500 Hitting 8,700 in 2027 kaohoon international",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "摩根士丹利呼吁美国股市调整结束，预计标普500指数将于2027年触及8,700点"
+      "headline_cn": "摩根士丹利呼吁美国股市调整结束，预计标普500指数将于2027年触及8,700点",
+      "sector_impacts": []
     },
     {
       "headline": "Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal",
@@ -180,17 +326,8 @@
       "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "耐克终止终身合同后，凯文·杜兰特感到“震惊和悲伤”"
-    },
-    {
-      "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-      "datetime": 1797908029,
-      "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "国会通过法案禁止有关恐怖主义、死亡、战争和军事行动的预测市场事件合同"
+      "headline_cn": "耐克终止终身合同后，凯文·杜兰特感到“震惊和悲伤”",
+      "sector_impacts": []
     },
     {
       "headline": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
@@ -200,7 +337,8 @@
       "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "中国创历史新低的债券收益率引发了对日本式经济停滞的担忧"
+      "headline_cn": "中国创历史新低的债券收益率引发了对日本式经济停滞的担忧",
+      "sector_impacts": []
     },
     {
       "headline": "Small businesses are betting against their own losses. Here’s how it could pay off",
@@ -210,17 +348,8 @@
       "summary": "Small businesses are increasingly using prediction markets to hedge operating risks, but low liquidity, wide spreads and basis risk can limit the upsides.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "小企业正在押注自己的损失。以下是它如何获得回报"
-    },
-    {
-      "headline": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
-      "datetime": 1797899525,
-      "summary": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "亚马逊与 Instinct 达成人工智能购物协议，结束对外部代理的禁令"
+      "headline_cn": "小企业正在押注自己的损失。以下是它如何获得回报",
+      "sector_impacts": []
     },
     {
       "headline": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
@@ -230,7 +359,15 @@
       "summary": "Wall St closes higher for fourth straight day as Alphabet, Meta climb Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Alphabet、Meta 攀升，华尔街连续第四天收高"
+      "headline_cn": "Alphabet、Meta 攀升，华尔街连续第四天收高",
+      "sector_impacts": [
+        {
+          "ticker": "XLC",
+          "name_zh": "通信服务",
+          "dir": "bullish",
+          "reason": "通信/互联网利好催化"
+        }
+      ]
     },
     {
       "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
@@ -240,7 +377,8 @@
       "summary": "The S&P 500 closed higher for a fourth straight session on Monday as the tech sector extended its winning run.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素"
+      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
+      "sector_impacts": []
     },
     {
       "headline": "Jim Cramer breaks down the catalysts behind Wall Street’s remarkable turnaround",
@@ -250,37 +388,15 @@
       "summary": "CNBC’s Jim Cramer said Wall Street’s recent rebound was driven by a combination of deeply oversold market conditions and encouraging fundamental developments.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "吉姆·克莱默 (Jim Cramer) 剖析华尔街显着转变背后的催化剂"
-    },
-    {
-      "headline": "Wall Street and oil gain as investors eye AI, inflation risks",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "datetime": 1797894997,
-      "summary": "Wall Street and oil gain as investors eye AI, inflation risks Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨"
-    },
-    {
-      "headline": "Christmas tree indicator points to cautious consumer spending",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
-      "datetime": 1797889650,
-      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎"
-    },
-    {
-      "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
-      "datetime": 1797887661,
-      "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结"
+      "headline_cn": "吉姆·克莱默 (Jim Cramer) 剖析华尔街显着转变背后的催化剂",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -774,5 +890,283 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 6,
+    "top_bullish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 2,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2026 was a big year for Apple. Here's what's in store for next year",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "吉姆·克莱默 (Jim Cramer) 剖析华尔街显着转变背后的催化剂",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "罗宾·布鲁克斯 (Robin Brooks) 表示，黄金“陷入困境”——为什么标普 500 指数“熔涨”可能会在 2027 年限制上涨空间",
+            "reason": "原材料/金属利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Alphabet、Meta 攀升，华尔街连续第四天收高",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 2,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2026 was a big year for Apple. Here's what's in store for next year",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Alphabet、Meta 攀升，华尔街连续第四天收高",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "吉姆·克莱默 (Jim Cramer) 剖析华尔街显着转变背后的催化剂",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "罗宾·布鲁克斯 (Robin Brooks) 表示，黄金“陷入困境”——为什么标普 500 指数“熔涨”可能会在 2027 年限制上涨空间",
+            "reason": "原材料/金属利好催化"
+          }
+        ]
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      }
+    }
+  }
 }
