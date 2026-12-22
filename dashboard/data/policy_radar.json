@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T12:06:14Z",
+  "generated_at": "2026-12-22T12:13:05Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 11,
-    "白宫财政": 9,
+    "关税贸易": 12,
+    "白宫财政": 7,
     "金融监管": 10,
     "央行讲话": 13,
     "货币政策": 15
   },
-  "high_impact_count": 25,
+  "high_impact_count": 26,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -77,6 +77,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Game File | Stephen Totilo",
+      "title": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation - Game File | Stephen Totilo",
+      "summary": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation Game File | Stephen Totilo",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE56anFxRXdjMTlSc3BXMmdCeGdmVEFPTzBJMUExZnZwRVBSQ3FOZ3FISmpNVjIyYVExLWF1bWdFamJzejhUYXE2WlFRY1BWY3lHZjVVYUJ6Z2YtNks5cWVvRVhDeFZNNVQzVG9GT2hWeTAtT2dTYi1jbUFxWQ?oc=5",
+      "published_at": "2026-12-20T22:54:28Z",
+      "date": "2026-12-20",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "法官裁定索尼不欠客户关税退款，站在 PlayStation 一边斯蒂芬·托蒂洛"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Reuters",
       "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
       "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
@@ -89,22 +104,6 @@
       ],
       "impact": "high",
       "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Al Jazeera",
-      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
-      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
-      "published_at": "2026-12-18T22:31:09Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
@@ -166,21 +165,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "HHS.gov",
-      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
-      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
-      "published_at": "2026-12-16T17:00:00Z",
-      "date": "2026-12-16",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
     },
     {
       "category": "sec_regulatory",
@@ -287,6 +271,21 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
+      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
+      "published_at": "2026-12-15T05:18:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "whitehouse_tariff",
