@@ -1,7 +1,47 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T21:06:45Z",
+  "generated_at": "2026-12-22T21:36:45Z",
   "market_news": [
+    {
+      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+      "datetime": 1797974629,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等"
+    },
+    {
+      "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
+      "datetime": 1797974568,
+      "summary": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "以色列的艾森科特抵达佛罗里达州与特朗普首次会面"
+    },
+    {
+      "headline": "Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797974516,
+      "summary": "The Nasdaq Composite fell on Tuesday and snapped a four-day winning streak as investors moved out of chip stocks amid concerns over export restrictions.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "出口限制措施导致芯片抛售，纳斯达克指数下跌 1%，结束四天涨势"
+    },
+    {
+      "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
+      "datetime": 1797974444,
+      "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器"
+    },
     {
       "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
       "source": "CNBC Top News",
@@ -13,14 +53,14 @@
       "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级"
     },
     {
-      "headline": "Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797973305,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bullish",
+      "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQ2hRWG1FWndSeHA1R0RFUVVOeTRmMF96YXgzSnFSZWJNTEt2ZE9KcGFsYjltcGRnSWhieXd1ajlib09xU1NhZGo4c1NBcFNSMnJ1ZXdOeWVUVFZxQWJuZEM5dFFGNXVHdEU2UWpqc1lZdmtsQ1Z1NktFY1RpVjRFT3NFNkVRMlJjeG1ibXhVTE81eFk?oc=5",
+      "datetime": 1797973253,
+      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Yahoo Finance",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "由于出口限制措施导致芯片抛售，纳斯达克指数下跌 1%，结束四天涨势：实时更新"
+      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级"
     },
     {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
@@ -31,16 +71,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思"
-    },
-    {
-      "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
-      "datetime": 1797972789,
-      "summary": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "以色列的艾森科特抵达佛罗里达州与特朗普首次会面"
     },
     {
       "headline": "Why AI Could Permanently Change How We Value The S&P 500 (NYSEARCA:SPY)",
@@ -63,26 +93,6 @@
       "headline_cn": "今年标普 500 指数的最大赢家并不是人工智能公司。如何从这里进行交易"
     },
     {
-      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
-      "datetime": 1797970107,
-      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨"
-    },
-    {
-      "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
-      "datetime": 1797970097,
-      "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器"
-    },
-    {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
@@ -91,16 +101,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市"
-    },
-    {
-      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
-      "datetime": 1797968070,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等"
     },
     {
       "headline": "Trump says his library foundation is buying Red Cross HQ for $25 million in White House expansion project",
