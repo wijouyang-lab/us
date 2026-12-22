@@ -1,7 +1,42 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T19:51:52Z",
+  "generated_at": "2026-12-22T19:58:51Z",
   "market_news": [
+    {
+      "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
+      "datetime": 1797969342,
+      "summary": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "datetime": 1797969209,
+      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
     {
       "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
       "source": "CNBC Top News",
@@ -101,30 +136,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-      "datetime": 1797963904,
-      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
@@ -153,6 +164,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
+      "datetime": 1797962897,
+      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html",
@@ -168,17 +197,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
-      "datetime": 1797960601,
-      "summary": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
-      "sector_impacts": []
     },
     {
       "headline": "$500 billion wiped out from US stock market today: Why are Nasdaq, Dow and S&P 500 falling today? Nvidia,",
@@ -217,16 +235,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Record $7.6 Trillion Options Expiry Hides a Big S&P 500 Test Right After Christmas",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBHMWF3cjNwOXh0aEk5eC02WGVMUndrUmNOblktTTdZaXRaMVZrTkEzOXAzaUZkakpEUnJiTTZ6bTVxRjBsYW1lNldBUngxVmZMdmpmU3ZwUnQ3WWdGU0RJUElGSloyV1g4RFMzX0hIRTY0Z1py?oc=5",
-      "datetime": 1797959227,
-      "summary": "Record $7.6 Trillion Options Expiry Hides a Big S&P 500 Test Right After Christmas BeInCrypto",
-      "sentiment": "neutral",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -1239,10 +1247,15 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
@@ -1252,11 +1265,6 @@
             "dir": "bearish",
             "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1317,10 +1325,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
@@ -1330,11 +1343,6 @@
             "dir": "bearish",
             "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },

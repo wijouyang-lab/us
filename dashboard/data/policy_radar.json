@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T19:51:14Z",
+  "generated_at": "2026-12-22T19:58:15Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,18 +12,18 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 7,
+    "白宫财政": 8,
     "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 15
   },
   "high_impact_count": 25,
-  "zh_translated_count": 47,
+  "zh_translated_count": 46,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -45,18 +45,18 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
-      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
-      "published_at": "2026-12-22T04:21:34Z",
+      "publisher": "The Hill",
+      "title": "Trump imposes 100 percent tariff on coal used in steelmaking - The Hill",
+      "summary": "Trump imposes 100 percent tariff on coal used in steelmaking The Hill",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT1FwS084MElOTzhpNW15dGVONEhOalMwWVhZRkdHdnRqMlRUUlczUXF3alozTWxJdS05UnRpZlgtME1tMDFJbW5FMzdxd280RkRMR3pXR3RJdUM3U0ZjT2ZfQ01PM3kwSE5IZ2JMQ2ozdEttd2lFYVlVZXB4OTYwWkN2WDdmQi1aeXJuSUhOOWVDNEJCSEVuM2hB0gGfAUFVX3lxTE02dm4tdWdHaEVHUXA4NktiMDUyRElXNnVlWFJBNnpWWkpWdHZuR3dGMGJwbmtkVXNVLVhEampXQWNZeU8xcXZqeWM0eWdrNjREVDdyT0wzeEJxdGVqUmRqdHpSa2NHQi13eEdOMmI4VzA1LUxVc3VOOFE1Tlg3WThCdkt6NjhpRkQ1WGNLckRmbW12ZjhudW96RnFYR0dEWQ?oc=5",
+      "published_at": "2026-12-22T14:55:00Z",
       "date": "2026-12-22",
       "tags": [
         "关税贸易",
         "白宫财政"
       ],
       "impact": "high",
-      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
+      "title_zh": ""
     },
     {
       "category": "whitehouse_tariff",
@@ -304,21 +304,6 @@
       "title_zh": "鲍曼，介绍性发言"
     },
     {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-15T05:18:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
-    },
-    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -438,6 +423,22 @@
       ],
       "impact": "high",
       "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow - Al Jazeera",
+      "summary": "Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWWNmZE1hVFFvM2dEMXkwMzJGNEttUzhyWmY0cUdYNHlDZ2lnTXRTNVVYVzFGZlB3WnNhZV9RTjZ3aUdGWFNGcWpQNF9weTdpdUk4T3o1NTU5U244U0UxczY3a2dHRWlFRHNQQ1o4LTlkdGd4aGcwSDhvNGtKZEZodmVOLWRQZmREYjZPWngxcEw2TUFCSGhCUTlGWmd4d1RFZWVkNl96Y0FSTWpoVVNnVk91QmI3WknSAbwBQVVfeXFMUHE4M0R6clFmeGh0dUN3TnRGdDRPS0ZpNmlFNVpkMlNMUzFDSGNJc2Q4QzZPUjJzYms4WC1qRE5sRG9ZYjdwc1FabWk4eDNvSjZwdkpQaVdkYlZjeFhlbFB0RHl1MHAxZUk1M2JXdWd0MWdWU2ppNE90dUd2Njl5MFd0S1pJSkFyX29jaEVmRXctZWlMTWV5SHFEV0VWRXBHVGt2cHl1QkduZE91dTlnVGhPbFRYM1ZvNENjblM?oc=5",
+      "published_at": "2026-12-10T08:00:00Z",
+      "date": "2026-12-10",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "在特朗普关税阴影下，莫迪前往欧洲和加拿大达成大型贸易协议 - 半岛电视台"
     },
     {
       "category": "whitehouse_tariff",

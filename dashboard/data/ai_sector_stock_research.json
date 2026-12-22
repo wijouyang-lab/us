@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-22T19:51:55Z",
+  "generated_at": "2026-12-22T19:58:54Z",
   "asof_date": "2026-12-21",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -114,10 +114,15 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
@@ -127,11 +132,6 @@
             "dir": "bearish",
             "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -192,10 +192,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
@@ -205,11 +210,6 @@
             "dir": "bearish",
             "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -833,10 +833,15 @@
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "samples": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
@@ -846,11 +851,6 @@
             "dir": "bearish",
             "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -868,7 +868,7 @@
         "signal_zh": "看跌偏斜陡峭 (+20.5%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $165 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归；近24h新闻录得 2 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-2.7%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 8 条行业利空线索；期权看跌偏斜偏陡 (+20.53%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.14% (IV 27.85%)。",
       "key_levels": {
         "close": 168.59,
