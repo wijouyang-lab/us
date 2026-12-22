@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T01:36:46Z",
+  "generated_at": "2026-12-22T01:51:53Z",
   "market_news": [
+    {
+      "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797903438,
+      "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
       "source": "CNBC Finance",
@@ -56,16 +66,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "耐克终止与凯文·杜兰特的终身合同",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797898726,
-      "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
-      "sentiment": "bullish",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -231,6 +231,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "US stocks roll to another gain and Wall Street’s longest winning streak since October",
+      "source": "WHEC.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYm1TZllEaGlBUE56YnFIVVBWQnNBRlVrTEhRWFp5YjZEWmxtbmVTc0hFR09HMXVlTTBYdTJwV3dxcUlVWVQtaGFzSDR1bG9PU2o2WUNzMzVUN18tTFloWGxMSmk2bjd2OXVlUzNCZEUwZE5QekZxTXVMWUoxZEpPMVFlRk9FSUgxVUdrOFNkUl9nLWNjVXV2QUZOZ0lzZklnLWFPV1V2NGxJOFlwWjB1eWUwdFFIWVFHRkE?oc=5",
+      "datetime": 1797887475,
+      "summary": "US stocks roll to another gain and Wall Street’s longest winning streak since October WHEC.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "美股再创新高 华尔街创10月以来最长连涨纪录",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
       "headline": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
@@ -390,17 +408,6 @@
           "reason": "公用事业/电力利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
-      "datetime": 1797874475,
-      "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周一涨幅最大的股票：Anthropic、Viking Therapeutics、X-Energy、CoreWeave 等",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -930,30 +937,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El ",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 0,
@@ -1024,9 +1007,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 3,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1039,9 +1022,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
