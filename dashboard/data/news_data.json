@@ -1,12 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T08:06:47Z",
+  "generated_at": "2026-12-22T08:21:41Z",
   "market_news": [
     {
-      "headline": "U.S. export curbs could exacerbate chip shortages, boost China’s push to build its own machines, ASML warns",
+      "headline": "ASML shares fall around 3% after House passes bill tightening AI export controls",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-      "datetime": 1797926236,
+      "datetime": 1797927390,
       "summary": "ASML says U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -15,9 +15,49 @@
           "ticker": "XLK",
           "name_zh": "科技",
           "dir": "bearish",
-          "reason": "科技/半导体利空承压"
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
         }
       ]
+    },
+    {
+      "headline": "Stock futures mixed as investors assess the tech rally's staying power: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797927306,
+      "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html",
+      "datetime": 1797926580,
+      "summary": "After spending tens of billions of dollars to build up a cloud portfolio, SAP is now opening its wallet in an attempt to play a bigger role in AI.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Morgan Stanley’s Mike Wilson Sees ‘Robust Rally’ Ahead for S&P 500, Sees 20% Upside — Urges Investors to",
@@ -37,28 +77,10 @@
       ]
     },
     {
-      "headline": "Stock futures mixed as investors assess the tech rally's staying power: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797925198,
-      "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
-      "datetime": 1797924596,
+      "datetime": 1797922560,
       "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
@@ -278,6 +300,36 @@
       "sector_impacts": []
     },
     {
+      "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "datetime": 1797890891,
+      "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
       "headline": "Christmas tree indicator points to cautious consumer spending",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
@@ -297,17 +349,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结",
-      "sector_impacts": []
-    },
-    {
-      "headline": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-      "datetime": 1797887237,
-      "summary": "U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "10年期国债收益率重回5%。这就是节假日前上涨的原因",
       "sector_impacts": []
     },
     {
@@ -358,24 +399,6 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
-      "datetime": 1797883754,
-      "summary": "Jensen Huang tells Nvidia employees 'I will work tirelessly to earn back your trust.' Here's the full letter.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "英伟达首席执行官黄仁勋誓言将“不懈地”努力以重新获得信任。这是他写给员工的节日信",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -892,32 +915,8 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 6,
     "top_bullish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 2,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "U.S. export curbs could exacerbate chip shortages, boost China’s push ",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
       {
         "ticker": "XLC",
         "name_zh": "通信服务",
@@ -934,6 +933,44 @@
       }
     ],
     "top_bearish": [
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
       {
         "ticker": "XLF",
         "name_zh": "金融",
@@ -977,14 +1014,14 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 2,
-        "net_score": 2,
+        "bullish_count": 3,
+        "bearish_count": 3,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "U.S. export curbs could exacerbate chip shortages, boost China’s push ",
-            "reason": "科技/半导体利空承压"
+            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bullish",
@@ -1062,17 +1099,39 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
       },
       "XLP": {
         "ticker": "XLP",
