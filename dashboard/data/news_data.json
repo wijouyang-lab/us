@@ -1,10 +1,10 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T01:21:35Z",
+  "generated_at": "2026-12-22T01:36:46Z",
   "market_news": [
     {
       "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
-      "source": "CNBC Top News",
+      "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
       "datetime": 1797902054,
       "summary": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
@@ -16,6 +16,24 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
+      "datetime": 1797901800,
+      "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -68,23 +86,6 @@
       ]
     },
     {
-      "headline": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaHpXcjlEbGhCV0szdjlUMTlqS0ZVdGpqVS1FQmhHZmpkV1psR1dPY1M5TWp6RDdKSmFySFpuakRlOEFNY3JUcFlqX2hnQ0VWeG1SbDdZeFlSSm5WNkhfYUVvYk13MVhlTld5TVhDcGZlTVQ3ZHlCa2I0ZU1sVjUtUER5ZTdSNXpQMHJmOWR5TE5rck9LX09Fdk4za3lJVEFxMWFDcl9IWFBiLWFIQ0phVGZVYmlHZ0RpTlJaSnVqRnEta1ZvM1lRRWpuRTFrSHh5WDV3a0M3NjdhVzdLbmNZdExxTTBfTmhCdi1kcVUxYWXSAfYBQVVfeXFMUEFmbGdCVHR6SGtaREFtMFFjMm9xRmpuUXhSWFZrdHZ0WnpRcXAzVXpCeUZEa2N2eHN3THhhUzRDNzhHNTgyb3pxd1JfYlpLemFPWTYxei1UTlZoVWJUalBxOHgzT0dfa2hMSVd2ZWpkbVpUd1IwU2dLVlE0S3FjNXdhSk0wdnJSaVpnZXBqU0ROaWRsZnVOdGRaMl9KaXJKNUN1QllHX2dKby1hOWc3VnUzTkJqZm1USi1RRlAtSml0RElfVlBSUmdKUmFHOFZHWUZOdUxfMjFHMDdnSm4wSnNSZE5zUDZYdzNJS2d5RE9qdkZndy1B?oc=5",
-      "datetime": 1797897822,
-      "summary": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week The Economic Times",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Cheniere Becomes First LNG-Focused Company to Join S&P 500",
       "source": "Hart Energy",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQUJ0TGV5T0p2d1Bxelp2bktyS3ZYWXpncndOdmpoUl9JbWRMUmNIT1dMbm44am00MXRZZVI1bzNnSElnajFNa0l2M0l6MV9kcmlMM2RhSlBkc2FySk1vaVFNMzJYQmg2NXRuczNNQ29xNjZGQTNjeHJydjJSU2l1aGQ2ZXIxV1dwMmNJ?oc=5",
@@ -114,24 +115,6 @@
       "market_relevant": true,
       "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
       "sector_impacts": []
-    },
-    {
-      "headline": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
-      "datetime": 1797894354,
-      "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "New York Stocks Rise Four Days Straight as S&P 500 Surges 6.6%",
@@ -407,6 +390,17 @@
           "reason": "公用事业/电力利好催化"
         }
       ]
+    },
+    {
+      "headline": "Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stocks-with-big-moves-premarket-monday-coreweave-anthropic-nike-more.html",
+      "datetime": 1797874475,
+      "summary": "Follow along as CNBC highlights some of the biggest stock moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周一涨幅最大的股票：Anthropic、Viking Therapeutics、X-Energy、CoreWeave 等",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -906,30 +900,6 @@
     "sectors_covered": 7,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' majo",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -1016,15 +986,10 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' majo",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bullish",
             "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
@@ -1034,6 +999,11 @@
             "dir": "bearish",
             "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
             "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
