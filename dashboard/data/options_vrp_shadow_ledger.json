@@ -3,9 +3,9 @@
   "account_id": "SHADOW-OPT-VRP-50000",
   "strictly_forward_shadow": true,
   "initial_capital": 50000.0,
-  "cash_balance": 50034.09,
+  "cash_balance": 50042.69,
   "realized_pnl": 0.0,
-  "tbill_interest_earned": 34.09,
+  "tbill_interest_earned": 42.69,
   "open_spreads": [],
   "closed_trades": [],
   "equity_curve": [
@@ -46,8 +46,16 @@
       "nav": 50034.09,
       "return_pct": 0.068,
       "open_spreads": 0,
-      "vix": 17.59,
-      "vix_ratio": 0.8844
+      "vix": 17.7,
+      "vix_ratio": 0.8899
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 50042.69,
+      "return_pct": 0.085,
+      "open_spreads": 0,
+      "vix": 17.55,
+      "vix_ratio": 0.8824
     }
   ],
   "rules": {
@@ -56,34 +64,34 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-22T14:29:05Z",
-  "asof_date": "2026-12-21",
+  "updated_at": "2026-12-22T14:37:31Z",
+  "asof_date": "2026-12-22",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
-    "asof_date": "2026-12-21",
-    "spy_price": 731.48,
-    "spy_sma50": 738.74,
+    "asof_date": "2026-12-22",
+    "spy_price": 727.83,
+    "spy_sma50": 737.79,
     "spy_above_sma50": false,
-    "vix": 17.59,
+    "vix": 17.55,
     "vix3m": 19.89,
-    "vix_ratio": 0.8844,
+    "vix_ratio": 0.8824,
     "irx_pct": 4.33,
     "source": "yfinance_live",
     "entry_gate_open": false,
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 50034.09,
-    "total_return_pct": 0.068,
+    "nav": 50042.69,
+    "total_return_pct": 0.085,
     "realized_pnl_usd": 0.0,
     "unrealized_pnl_usd": 0,
-    "tbill_interest_usd": 34.09,
+    "tbill_interest_usd": 42.69,
     "collateral_locked_usd": 0,
     "max_portfolio_risk_usd": 0,
     "max_portfolio_risk_pct": 0.0,
     "open_spreads_count": 0,
     "closed_trades_count": 0,
     "win_rate_pct": null,
-    "tracked_sessions": 5
+    "tracked_sessions": 6
   }
 }

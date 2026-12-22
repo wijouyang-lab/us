@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-22T14:29:06Z",
+  "generated_at": "2026-12-22T14:37:31Z",
   "asof_date": "2026-12-21",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "d97e4b480eb618a8",
+  "llm_input_hash": "e31eeb541693e03d",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -17,14 +17,14 @@
     "tickers_requested": 27,
     "tickers_available": 26,
     "live_fetched": 26,
-    "spy_atm_iv_pct": 14.11,
-    "spy_pcr_oi": 1.83,
-    "spy_iv_skew_pct": 9.93,
+    "spy_atm_iv_pct": 14.61,
+    "spy_pcr_oi": 1.84,
+    "spy_iv_skew_pct": 8.27,
     "spy_put_wall": 535.0,
     "spy_call_wall": 800.0,
     "spy_max_pain": 722.0,
-    "qqq_atm_iv_pct": 20.58,
-    "qqq_pcr_oi": 1.14,
+    "qqq_atm_iv_pct": 20.92,
+    "qqq_pcr_oi": 1.17,
     "hedging_warning_count": 16,
     "top_hedging_alerts": [
       {
@@ -34,28 +34,28 @@
         "signal_zh": "看跌偏斜陡峭 (+16.6%) · 机构抢购尾部保险 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
       },
       {
-        "ticker": "QQQ",
-        "iv_skew_pct": 13.82,
-        "pcr_oi": 1.14,
-        "signal_zh": "看跌偏斜陡峭 (+13.8%) · 机构抢购尾部保险 · Put Wall 支撑 $600 / Max Pain $670 / Call Wall 阻力 $680"
-      },
-      {
         "ticker": "XLB",
         "iv_skew_pct": 12.38,
         "pcr_oi": 1.35,
         "signal_zh": "看跌偏斜陡峭 (+12.4%) · 机构抢购尾部保险 · Put Wall 支撑 $49 / Max Pain $50 / Call Wall 阻力 $60"
       },
       {
-        "ticker": "SHY",
-        "iv_skew_pct": 11.18,
-        "pcr_oi": 6.67,
-        "signal_zh": "看跌偏斜陡峭 (+11.2%) · 机构抢购尾部保险 · Put Wall 支撑 $81 / Max Pain $82 / Call Wall 阻力 $84"
+        "ticker": "UUP",
+        "iv_skew_pct": 10.96,
+        "pcr_oi": 0.95,
+        "signal_zh": "看跌偏斜陡峭 (+11.0%) · 机构抢购尾部保险 · Put Wall 支撑 $27 / Max Pain $29 / Call Wall 阻力 $30"
       },
       {
-        "ticker": "UUP",
-        "iv_skew_pct": 11.17,
-        "pcr_oi": 0.97,
-        "signal_zh": "看跌偏斜陡峭 (+11.2%) · 机构抢购尾部保险 · Put Wall 支撑 $27 / Max Pain $29 / Call Wall 阻力 $30"
+        "ticker": "ALLE",
+        "iv_skew_pct": 10.51,
+        "pcr_oi": 2.91,
+        "signal_zh": "看跌偏斜陡峭 (+10.5%) · 机构抢购尾部保险 · Put Wall 支撑 $180 / Max Pain $190 / Call Wall 阻力 $195"
+      },
+      {
+        "ticker": "SPY",
+        "iv_skew_pct": 8.27,
+        "pcr_oi": 1.84,
+        "signal_zh": "看跌偏斜陡峭 (+8.3%) · 机构抢购尾部保险 · Put Wall 支撑 $535 / Max Pain $722 / Call Wall 阻力 $800"
       }
     ],
     "top_call_squeeze": [
@@ -92,7 +92,7 @@
     ]
   },
   "news_sector_catalysts": {},
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 78.16%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.11%、PCR(OI) 1.83、Put/Call Wall 位于 $535.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 64分)、能源(XLE 64分)、房地产 (REITs)(VNQ 63分)，承压板块为 信息技术 (科技)(XLK 34分)、公用事业(XLU 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 78.16%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.61%、PCR(OI) 1.84、Put/Call Wall 位于 $535.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 64分)、能源(XLE 64分)、房地产 (REITs)(VNQ 63分)，承压板块为 信息技术 (科技)(XLK 34分)、公用事业(XLU 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "sectors": [
     {
       "ticker": "XLV",
@@ -266,7 +266,7 @@
         "dte": 24,
         "atm_iv_pct": 18.7,
         "implied_move_pct": 4.8,
-        "pcr_oi": 2.23,
+        "pcr_oi": 2.24,
         "iv_skew_pct": 5.0,
         "put_wall": 100.0,
         "max_pain": 114.0,
