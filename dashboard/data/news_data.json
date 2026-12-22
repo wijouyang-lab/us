@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T20:21:43Z",
+  "generated_at": "2026-12-22T20:36:50Z",
   "market_news": [
     {
       "headline": "The S&P 500's biggest winner this year isn't an AI name. How to trade it from here",
@@ -61,16 +61,6 @@
       "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
       "datetime": 1797970097,
       "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Where is the U.S. Stock Market Heading in 2027?",
-      "source": "Barchart.com",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZTNDZERsczZWREFhd1FHVjVnNlIzV3poMFpTcWlaNkJfSTlZb2FNX3RVcmVmd1N1NTRjTDNfT1lkaW5fdkVIa2w4OUFUdVEwOXBlZ3JqMmlZR3l4Z0steXNUNlBLZEM1WGllOXlVZlBtWmMyQjBLT3U3WnU4Smlmb3ZOVHpPZjBqZldkZzhoZGlaWDg?oc=5",
-      "datetime": 1797969603,
-      "summary": "Where is the U.S. Stock Market Heading in 2027? Barchart.com",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -141,6 +131,16 @@
       "sector_impacts": []
     },
     {
+      "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
+      "datetime": 1797966286,
+      "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/josh-brown-buys-ibm-says-buyers-are-in-control-here.html",
@@ -188,6 +188,23 @@
       "market_relevant": true,
       "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
       "sector_impacts": []
+    },
+    {
+      "headline": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound, says Goldman Sachs",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQVWZrV2l6engwMGdFZTlTTXJ1akE0WlhHTmpNM2NjT3VKNFNhX3V6TG1LOHBSOXV4Y0FwX3BLaTA1aGtZNFZNWmVnSXhwMVVIQzJ5WFVJempNaHhXdEY4X21Cd1FxaE52SFdHOTB3U3docGhrR09xazFZQ2tTNWV0QVA4Zk00Z2Fpc2FmUjdjRWtOclNLRVRqZmJEb0lPZHlEcVh4SUlKd1V2VWd4eUZ0MDk2ZURHRWNxdDMwaWp2VkpSUmhwYksyX3NsYk1fSGtlQWV3WnlyRHV4clo5ZG4zdW5HNVc3ZU9Ub0JXaU1kMVBpaExwWVRfOHppck82SUhL0gGGAkFVX3lxTE1faFdjQ0tQLUlNNmdRRzNBZmdSNWIxUlRoZFJaS2tKTGYxRGZ1M3VqdzgzazlxS0c0MktfTlV5dVVIeXdvZldnVjB4T3hSclFjc0pzbFo5NEh6QUh5UnBjY0dMTEFTV2tmZWJCM2RQbkRMai1DQVkwX1QtQXdkM1dEQ0tTdkFaWHBLWTR5YVRSU2NRREM0TTlVSVFnOHRGRzdMVk1ueUxtaFl5a0ZYY3RLRzhUZFoyeVJFdWI1OWQyNTNDd1poX1FnZkliOUxvX2dNYWJhRmE0MF9CSXZqdE83ZzFFTU9ZRnhEbUFCcU5ETm9mNHlWbldjSi0tZUZHSElZd2l4Q3c?oc=5",
+      "datetime": 1797963163,
+      "summary": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound, says Goldman Sachs The Economic Times",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
@@ -286,35 +303,6 @@
       ]
     },
     {
-      "headline": "Here’s the S&P 500’s Bull Case for 2027",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY2pEU1ZVUFh1TWFjUHpYRVBrb0J6bUZIUDQycmxISmxXcEhhRVJZRm1WaURXQnBvazA4NDJVbFBVVmRrUDVmS000a3BxT3dyOEVvVFJmNmdKaXZtOEw3TlBVYnNYWHd4WHhJNVRvMGpjSTcxVG5MblZ2VkYwZENEUFQya0o5R09lbWFBQ0xSbHZYbVNlMjdjblFzWUpmcGxVQnd3?oc=5",
-      "datetime": 1797955261,
-      "summary": "Here’s the S&P 500’s Bull Case for 2027 Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "这是 2027 年标准普尔 500 指数的牛市情况",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRTdnYU5CWWduY1Y0SUozWXpkN19YTGdLZk8tMVlVcUY0c21rNFg3dGtjcDBKSkhuRXMwbnphajVnVVNrVWpHVDNOSTNFc1gxY0N0a0dPTUtUSWhvYkFEVXNuS3NybUwxWW9yWDJ4RThCd3puc0djS1FpVzhnQVZseUJOcHVmTFdpSE9v?oc=5",
-      "datetime": 1797953760,
-      "summary": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally Investor's Business Daily",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Christmas tree indicator points to cautious consumer spending",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
@@ -380,6 +368,36 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOWTRwdzV6dG1uaDFhRTdZVG50VHNNZmFCVTN6anZVQjlPZnlSWktKQjhXYWdIcnNScEk2RXY5VFFma01MdnZndnlac0NWeE1FWWxYRkZ4a2lpclBTZWdzQzVMM1NhOWlwUzRheG11MUE5TUhGVHlUeXFWdXVlVk9oYVVoOXd6MW5XaE1KWXRoRXlRT3hyaEpfUzdZUm41QmVYd05TNVRENVhkV2Z4cnZKcVVDMWhyb2NZM3JNME5BVTNpZC15ajlRV3QyMXhxQ2hUSTZJX0JUT1JmQnc4THhaUmNIdEl1dlk4S040b2hpQ0w2M3FsWmQ5UTFVZWRzc2RsdFRhSEw2TUFuMzBpY3Y3U3JPeUl6MGM?oc=5",
+      "datetime": 1797947700,
+      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal Benzinga",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
         }
       ]
     }
@@ -1193,19 +1211,29 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
+    "sectors_covered": 4,
     "top_bullish": [
       {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
+          },
+          {
             "dir": "bullish",
-            "title": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
-            "reason": "能源/原油利好催化"
+            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "December is usually a strong month for stocks. This year, it may hinge",
+            "reason": "金融/券商利好催化"
           }
         ]
       }
@@ -1215,8 +1243,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
+        "bearish_count": 6,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1234,6 +1262,34 @@
             "reason": "科技/半导体利好催化"
           }
         ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1241,8 +1297,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
+        "bearish_count": 6,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1272,14 +1328,19 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
+            "reason": "金融/券商利好催化"
           },
           {
             "dir": "bullish",
@@ -1291,16 +1352,10 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
-            "reason": "能源/原油利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLV": {
         "ticker": "XLV",
@@ -1314,17 +1369,29 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
       },
       "XLP": {
         "ticker": "XLP",
