@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T06:21:03Z",
+  "generated_at": "2026-12-22T06:36:10Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,19 +12,19 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
     "关税贸易": 10,
     "白宫财政": 9,
     "金融监管": 10,
-    "央行讲话": 14,
+    "央行讲话": 13,
     "货币政策": 15
   },
   "high_impact_count": 24,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
     {
@@ -74,22 +74,6 @@
       ],
       "impact": "medium",
       "title_zh": "SEC 指控 Broad Street Capital Markets 及其首席执行官、首席交易员以及 SRN Advisors 及其联合创始人参与 6800 万美元的欺诈计划"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "Vice President JD Vance Delivers Remarks in Phoenix, AZ - The White House (.gov)",
-      "summary": "Vice President JD Vance Delivers Remarks in Phoenix, AZ The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY0lqelpfLThhdkZ3ZmtFZXpTQ1o1elRoT05NTTEzc0pBTXROM0U2ZHg3ekdlejNvT1FIaWtpUno5czgwLWZVU212Vlh6VVNJbzFzNVktR3REN05tSTlGeXptcURwNmFrVHlGV0ZvSVJ0VkhmMGZKd3dUZU5CMUF2Y0xSZzUyUnllZEplVDhmN0E5blk?oc=5",
-      "published_at": "2026-12-19T23:28:56Z",
-      "date": "2026-12-19",
-      "tags": [
-        "央行讲话",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "副总统 JD 万斯在亚利桑那州凤凰城发表讲话 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
@@ -334,6 +318,21 @@
       ],
       "impact": "high",
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "Presidential Message on the Feast of Our Lady of Guadalupe - The White House (.gov)",
+      "summary": "Presidential Message on the Feast of Our Lady of Guadalupe The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTFd1TEF5bkloY19GZmZOV2tuZU5FZnVjSFcyOXVTdnBXWjMteVVnaS00SFZncVpYYzFrNGljLVZHOEFRR1ZrVDZST1Bobmw3bmZkVW5WWEFCWXAzYUhuTGhzaGFsbkFQSk1YT1RramFYdDNRWDNfYUpnWk43ZXBXemdCWV9CYVBPM1kyTGp6TEpqZ3Z0RXJKQlVqZzlPcEZqRkVCcXRZNTFlbGNKeXZQaUcxX1lfdw?oc=5",
+      "published_at": "2026-12-12T08:00:00Z",
+      "date": "2026-12-12",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "总统关于瓜达卢佩圣母节的致辞 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
