@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T00:51:04Z",
+  "generated_at": "2026-12-22T01:06:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,16 +17,32 @@
   },
   "tag_counts": {
     "关税贸易": 11,
+    "白宫财政": 9,
     "金融监管": 10,
     "央行讲话": 13,
-    "白宫财政": 8,
     "货币政策": 15
   },
   "high_impact_count": 24,
-  "zh_translated_count": 47,
+  "zh_translated_count": 46,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump imposes 100% tariff on US anthracite coal imports - Reuters",
+      "summary": "Trump imposes 100% tariff on US anthracite coal imports Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+      "published_at": "2026-12-21T22:04:54Z",
+      "date": "2026-12-21",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": ""
+    },
     {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
@@ -303,21 +319,6 @@
       ],
       "impact": "high",
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure - Reuters",
-      "summary": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDdyRnJWYk9NM3h5ZFpJRmlydVBHdUg2SWhJQWpoU3VWN1djYWp4R3pYT0lNR3YxN1ZoZk5jSTlzcWUyZGNZNnV1eVUzcmwyYW42dDlIcjI5b3p4ZDFnalFNSTNKaDd3anZZQ0RORHB0ZUhYNUt6OFhFeDJyTHR3MWpyRlhJTE1nbXphTFFid0ZMQ20tbGdQU0V5OU5aZGxQYlZXMUg3cFZQWWN2amtFODdlQ1FGcXZKWUxMMlRVVk5LUzN5YVRUV1hVM2k2c2gtRWNXUVZ3VmZDdw?oc=5",
-      "published_at": "2026-12-12T08:00:00Z",
-      "date": "2026-12-12",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "随着华盛顿加大关税压力，美墨在 G20 上不太可能达成贸易协议 - 路透中文网"
     },
     {
       "category": "fed_speeches",
