@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T20:51:15Z",
+  "generated_at": "2026-12-22T21:06:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,7 +12,7 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "ok (16)",
+    "whitehouse_tariff": "cached (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
@@ -23,8 +23,8 @@
     "货币政策": 15
   },
   "high_impact_count": 25,
-  "zh_translated_count": 46,
-  "zh_newly_translated": 0,
+  "zh_translated_count": 48,
+  "zh_newly_translated": 2,
   "count": 48,
   "items": [
     {
@@ -40,7 +40,7 @@
         "白宫财政"
       ],
       "impact": "medium",
-      "title_zh": ""
+      "title_zh": "独家：特朗普任命贾罗德·阿根为白宫通讯总监 - Axios"
     },
     {
       "category": "whitehouse_tariff",
@@ -56,7 +56,7 @@
         "白宫财政"
       ],
       "impact": "high",
-      "title_zh": ""
+      "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
     },
     {
       "category": "whitehouse_tariff",

@@ -1,24 +1,56 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T20:51:56Z",
+  "generated_at": "2026-12-22T21:06:45Z",
   "market_news": [
     {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797972228,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "datetime": 1797973570,
+      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级"
+    },
+    {
+      "headline": "Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797973305,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "由于出口限制措施导致芯片抛售，纳斯达克指数下跌 1%，结束四天涨势：实时更新"
+    },
+    {
+      "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
+      "datetime": 1797972986,
+      "summary": "Inverse ETFs that bet against the chip giant are surging in the fourth quarter, but they aren't the best funds for long-term investors.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思"
+    },
+    {
+      "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
+      "datetime": 1797972789,
+      "summary": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "以色列的艾森科特抵达佛罗里达州与特朗普首次会面"
+    },
+    {
+      "headline": "Why AI Could Permanently Change How We Value The S&P 500 (NYSEARCA:SPY)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZVJmVms2RXJCeXlfWWg3UkctSXQyVlZKRDhXSjBEbHhHOWM1eGx3dzNvTS02ZjM1aWV2LWFHeE5wNFlxcGJhSWgyRUd0Z1hZcFNOMnlJNng2OG9sRUpyU0ROcU02NWxqeXJRMDhYeXJLeHZwVVY4ZnllalpuNmZIWkNsQzZJeEoxdU5CRHlRbmM5OHVVWVE?oc=5",
+      "datetime": 1797972550,
+      "summary": "Why AI Could Permanently Change How We Value The S&P 500 (NYSEARCA:SPY) Seeking Alpha",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "为什么人工智能可以永久改变我们对标准普尔 500 指数的估值方式 (NYSEARCA:SPY)"
     },
     {
       "headline": "The S&P 500's biggest winner this year isn't an AI name. How to trade it from here",
@@ -28,14 +60,7 @@
       "summary": "Moderna is up more than 730% this year, posting 13 daily gains of more than 10% along the way.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "今年标普 500 指数的最大赢家并不是人工智能公司。如何从这里进行交易"
     },
     {
       "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
@@ -45,15 +70,7 @@
       "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨"
     },
     {
       "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
@@ -63,17 +80,7 @@
       "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
-      "datetime": 1797969573,
-      "summary": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器"
     },
     {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
@@ -83,32 +90,7 @@
       "summary": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-      "datetime": 1797969209,
-      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市"
     },
     {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
@@ -118,7 +100,7 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等"
     },
     {
       "headline": "Trump says his library foundation is buying Red Cross HQ for $25 million in White House expansion project",
@@ -128,7 +110,7 @@
       "summary": "Trump said that the \"main purpose\" of the purchase is to make the Red Cross building \"a part of\" the adjoining White House complex.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "特朗普表示，他的图书馆基金会将斥资 2500 万美元购买红十字会总部，用于白宫扩建项目"
     },
     {
       "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
@@ -136,9 +118,9 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
       "datetime": 1797966286,
       "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
-      "sentiment": "neutral",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选"
     },
     {
       "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
@@ -148,26 +130,7 @@
       "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)"
     },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
@@ -177,7 +140,7 @@
       "summary": "Big Blue has been rallying on growing optimism around its quantum business.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”"
     },
     {
       "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
@@ -187,8 +150,7 @@
       "summary": "Sen. Jack Reed, D-R.I., who will chair the Senate Armed Services Committee next Congress, has called Defense Secretary Pete Hegseth to testify in January.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
-      "sector_impacts": []
+      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证"
     },
     {
       "headline": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move",
@@ -198,14 +160,7 @@
       "summary": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "华尔街因芯片出口限制而下跌，英伟达因标准普尔举措而扩大损失"
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -215,25 +170,7 @@
       "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound, says Goldman Sachs",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQVWZrV2l6engwMGdFZTlTTXJ1akE0WlhHTmpNM2NjT3VKNFNhX3V6TG1LOHBSOXV4Y0FwX3BLaTA1aGtZNFZNWmVnSXhwMVVIQzJ5WFVJempNaHhXdEY4X21Cd1FxaE52SFdHOTB3U3docGhrR09xazFZQ2tTNWV0QVA4Zk00Z2Fpc2FmUjdjRWtOclNLRVRqZmJEb0lPZHlEcVh4SUlKd1V2VWd4eUZ0MDk2ZURHRWNxdDMwaWp2VkpSUmhwYksyX3NsYk1fSGtlQWV3WnlyRHV4clo5ZG4zdW5HNVc3ZU9Ub0JXaU1kMVBpaExwWVRfOHppck82SUhL0gGGAkFVX3lxTE1faFdjQ0tQLUlNNmdRRzNBZmdSNWIxUlRoZFJaS2tKTGYxRGZ1M3VqdzgzazlxS0c0MktfTlV5dVVIeXdvZldnVjB4T3hSclFjc0pzbFo5NEh6QUh5UnBjY0dMTEFTV2tmZWJCM2RQbkRMai1DQVkwX1QtQXdkM1dEQ0tTdkFaWHBLWTR5YVRSU2NRREM0TTlVSVFnOHRGRzdMVk1ueUxtaFl5a0ZYY3RLRzhUZFoyeVJFdWI1OWQyNTNDd1poX1FnZkliOUxvX2dNYWJhRmE0MF9CSXZqdE83ZzFFTU9ZRnhEbUFCcU5ETm9mNHlWbldjSi0tZUZHSElZd2l4Q3c?oc=5",
-      "datetime": 1797963163,
-      "summary": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound, says Goldman Sachs The Economic Times",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响"
     },
     {
       "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
@@ -243,14 +180,7 @@
       "summary": "Nvidia's steep valuation discount and strong earnings growth present a compelling buying opportunity despite political and leadership uncertainty.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "英伟达的交易价格大幅折扣。我不会放弃这个机会"
     },
     {
       "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
@@ -260,14 +190,7 @@
       "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会"
     },
     {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
@@ -277,8 +200,7 @@
       "summary": "Cyberattacks and sabotage push NATO allies to study the Nordic “total defense” model, based on cooperation, resilience and long-term preparation.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式",
-      "sector_impacts": []
+      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式"
     },
     {
       "headline": "Not Convinced by the S&P 500's Recent Rally? Here's a Timeless Warren Buffett Quote to Consider for Investing in 2027.",
@@ -288,8 +210,7 @@
       "summary": "Not Convinced by the S&P 500's Recent Rally? Here's a Timeless Warren Buffett Quote to Consider for Investing in 2027. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。",
-      "sector_impacts": []
+      "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。"
     },
     {
       "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
@@ -299,8 +220,7 @@
       "summary": "Nike did not give a reason for ending Kevin Durant's deal. Durant attributed the decision to his investment in the Futures Basketball League, a Nike competitor.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "凯文·杜兰特的律师表示，耐克“必须对终止 NBA 球星的终身合同做出回应”",
-      "sector_impacts": []
+      "headline_cn": "凯文·杜兰特的律师表示，耐克“必须对终止 NBA 球星的终身合同做出回应”"
     },
     {
       "headline": "Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts",
@@ -310,8 +230,7 @@
       "summary": "Here's how to compare Trump Accounts vs. 529 college savings plans vs. custodial accounts for year-end gifts.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普吹捧 SpaceX 股票礼物。特朗普账户与 529 账户和托管账户的比较",
-      "sector_impacts": []
+      "headline_cn": "特朗普吹捧 SpaceX 股票礼物。特朗普账户与 529 账户和托管账户的比较"
     },
     {
       "headline": "Baird’s favorite stocks for 2027 include chip and data center plays that could more than double",
@@ -321,15 +240,7 @@
       "summary": "Baird identifies stock opportunities for 2027 ranging rom tech and consumer, to industrials",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上"
     },
     {
       "headline": "Christmas tree indicator points to cautious consumer spending",
@@ -339,8 +250,7 @@
       "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎",
-      "sector_impacts": []
+      "headline_cn": "圣诞树指标表明消费者支出谨慎"
     },
     {
       "headline": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa",
@@ -350,15 +260,7 @@
       "summary": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa The Economic Times",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今天美国股市暴跌：为什么纳斯达克指数暴跌1.32%，道琼斯指数和标准普尔500指数也下跌；英伟达、英特尔和 Sa",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "今天美国股市暴跌：为什么纳斯达克指数暴跌1.32%，道琼斯指数和标准普尔500指数也下跌；英伟达、英特尔和 Sa"
     },
     {
       "headline": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
@@ -368,8 +270,7 @@
       "summary": "REITs including Curbline Properties and EastGroup Properties may help investors ride out any bumpy economic conditions in 2027, Piper Sandler says.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的",
-      "sector_impacts": []
+      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的"
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
@@ -379,26 +280,7 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
-    },
-    {
-      "headline": "KBW downgrades Coinbase, sees bitcoin under continued pressure from cybersecurity fear",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/kbw-downgrades-coinbase.html",
-      "datetime": 1797948492,
-      "summary": "Coinbase Global is likely to keep struggling as uncertainties around AI-linked cyberattacks and the risks they pose to bitcoin remain top of mind, per KBW.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "KBW 下调 Coinbase 评级，认为比特币面临网络安全担忧的持续压力",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数"
     }
   ],
   "ticker_news": {
@@ -1207,203 +1089,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
