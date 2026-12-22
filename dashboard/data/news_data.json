@@ -1,7 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T20:36:50Z",
+  "generated_at": "2026-12-22T20:51:56Z",
   "market_news": [
+    {
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797972228,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "The S&P 500's biggest winner this year isn't an AI name. How to trade it from here",
       "source": "CNBC Top News",
@@ -16,24 +34,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797970354,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -139,6 +139,35 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
+      "datetime": 1797966008,
+      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
     },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
@@ -368,36 +397,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOWTRwdzV6dG1uaDFhRTdZVG50VHNNZmFCVTN6anZVQjlPZnlSWktKQjhXYWdIcnNScEk2RXY5VFFma01MdnZndnlac0NWeE1FWWxYRkZ4a2lpclBTZWdzQzVMM1NhOWlwUzRheG11MUE5TUhGVHlUeXFWdXVlVk9oYVVoOXd6MW5XaE1KWXRoRXlRT3hyaEpfUzdZUm41QmVYd05TNVRENVhkV2Z4cnZKcVVDMWhyb2NZM3JNME5BVTNpZC15ajlRV3QyMXhxQ2hUSTZJX0JUT1JmQnc4THhaUmNIdEl1dlk4S040b2hpQ0w2M3FsWmQ5UTFVZWRzc2RsdFRhSEw2TUFuMzBpY3Y3U3JPeUl6MGM?oc=5",
-      "datetime": 1797947700,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal Benzinga",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
         }
       ]
     }
@@ -1211,14 +1210,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 3,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1227,12 +1226,12 @@
           },
           {
             "dir": "bullish",
-            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
-            "reason": "金融/券商利好催化"
+            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
+            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
-            "title": "December is usually a strong month for stocks. This year, it may hinge",
+            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
             "reason": "金融/券商利好催化"
           }
         ]
@@ -1247,14 +1246,14 @@
         "net_score": -2,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
@@ -1264,30 +1263,16 @@
         ]
       },
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
+        "ticker": "XLRE",
+        "name_zh": "房地产",
         "bullish_count": 0,
         "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "进口商品关税推高零售成本"
+            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
+            "reason": "利率上行抬升地产融资成本"
           }
         ]
       }
@@ -1301,14 +1286,14 @@
         "net_score": -2,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "The S&P 500's biggest winner this year isn't an AI name. How to trade ",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
@@ -1328,9 +1313,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1339,12 +1324,12 @@
           },
           {
             "dir": "bullish",
-            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
-            "reason": "金融/券商利好催化"
+            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
+            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
-            "title": "December is usually a strong month for stocks. This year, it may hinge",
+            "title": "Pension funds, CTAs to emerge as key buyers supporting S&P 500 rebound",
             "reason": "金融/券商利好催化"
           }
         ]
@@ -1369,29 +1354,17 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLP": {
         "ticker": "XLP",
@@ -1421,9 +1394,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps ",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }
