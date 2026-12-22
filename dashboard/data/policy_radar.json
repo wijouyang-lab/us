@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T05:36:07Z",
+  "generated_at": "2026-12-22T05:51:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,7 +17,7 @@
   },
   "tag_counts": {
     "关税贸易": 10,
-    "白宫财政": 8,
+    "白宫财政": 9,
     "金融监管": 10,
     "央行讲话": 14,
     "货币政策": 15
@@ -27,6 +27,22 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
+      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+      "published_at": "2026-12-22T04:21:34Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -499,21 +515,6 @@
       ],
       "impact": "high",
       "title_zh": "2026 年 12 月 FOMC 回顾 - 三菱日联金融集团研究"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US details proposed tariff relief for new Audi plant, Republican senator says - Reuters",
-      "summary": "US details proposed tariff relief for new Audi plant, Republican senator says Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZmZ0NFNlZUxNMzNMTjJpbmJkTWdfTnJEel85a1l6OUxqYmdTUXBEdU95MnFFYnJsLXM1akxOMGJPblFPMk9HeHJIZlBtbWJrcXAzSGRxYms5aDFMSUlvWWdZY01pMjF5OVctZS04dzg4VmYwSzZBM0ExSWtPTnBGTm1JMmc5cllubHlCTTVOZExqYzZJcDROaE85ZlJ4WWZ2MjNXR1VSQlJ4dkJIUlB4N0kxTTZrSF8xWlp6VDlkV2RsTDFjdTF4b0pzT1V3ZUNUY0FwVw?oc=5",
-      "published_at": "2026-12-09T08:00:00Z",
-      "date": "2026-12-09",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "共和党参议员表示，美国详细介绍了奥迪新工厂关税减免的提议 - 路透中文网"
     },
     {
       "category": "fed_speeches",
