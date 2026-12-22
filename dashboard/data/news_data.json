@@ -1,7 +1,18 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T13:21:45Z",
+  "generated_at": "2026-12-22T13:28:46Z",
   "market_news": [
+    {
+      "headline": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html",
+      "datetime": 1797945865,
+      "summary": "Successful completion of Starship's flight would mark the first time that the entire assembly of an orbital-class spacecraft was recovered in a single mission.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "SpaceX 旨在通过史无前例的火箭回收来完成星际飞船的飞行",
+      "sector_impacts": []
+    },
     {
       "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
       "source": "CNBC Top News",
@@ -194,17 +205,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html",
-      "datetime": 1797935965,
-      "summary": "Successful completion of Starship's flight would mark the first time that the entire assembly of an orbital-class spacecraft was recovered in a single mission.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "SpaceX 旨在通过史无前例的火箭回收来完成星际飞船的飞行",
-      "sector_impacts": []
-    },
-    {
       "headline": "Will the Stock Market Crash in 2027? Here's What the Data Suggests Will Happen.",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOV08yNC15SXJ2a0VheVlBeThKclJWWk1mR3ZfTTEzNWVHczdCYm5mTXV0Zi1HZWdfUDFOOWdvandEbk5MR293bU5mbFo4LVJqVzRRcDR3Z3VxSFg3UkFJNlpLb2F1U3JGT1N0TDVMdi0wN0JXQ3cwdUhKZEdLOVdYdl81Nms1QmlqcTJScUNvcGdXd0tpbUFUNXBPMkZjc1ZKVzhSSWxFalo5Z1hRbzFMNTVJRUpDemlxM2JvOA?oc=5",
@@ -269,14 +269,21 @@
     },
     {
       "headline": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON0k3Sm1fZTVQQ2E1clFUbU9OaFo0QlI5NnRrQk1oTURvcV8tWkNqcW9fSjVIekFURFR5TGhjdW02b2RfZWh2U1hqN0ZDNkJpS1NEYXgwOE02eU5zZmQ4LWZfUUlBUWpfMEtVV1VCSFpDbVc1RjBKSEo1R25yckRGYjhDMjRpdGxSQ092cVFsQ1A2Mnk3Rk5Ja2pVaU13NTBiMnNJaFRzZUZQUQ?oc=5",
-      "datetime": 1797921902,
-      "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. The Motley Fool",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVkZJa1Q0ZlNSTnlEaUlXT0ZIbjhjNkpCeXNkd05lMEFJSEp1Nm5sMHZoMXJJbi1CNWtQMzdHQUNsSUhxTkVoMXFma0dpeXBuTlpGNUJMTjloRHBneHl6OHI5cDFiUlFOcndPcUFHYkhLcW1UcEdaOEI5R0Vnd2d1UlRySHRWaUdNMXFsbXVoX1luNDlOVm90WmJleVZRVEl4Rzdz?oc=5",
+      "datetime": 1797923100,
+      "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. Nasdaq",
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。",
-      "sector_impacts": []
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
@@ -896,30 +903,6 @@
     "sectors_covered": 6,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "2026 was a big year for Apple. Here's what's in store for next year",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
@@ -1017,8 +1000,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
+        "bearish_count": 3,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
