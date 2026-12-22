@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T23:21:21Z",
+  "generated_at": "2026-12-22T23:36:12Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
-    "关税贸易": 12,
+    "白宫财政": 9,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 15
   },
-  "high_impact_count": 25,
-  "zh_translated_count": 48,
+  "high_impact_count": 24,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "CBS News",
+      "title": "Trump says government signed deal to sell Red Cross headquarters to his library foundation - CBS News",
+      "summary": "Trump says government signed deal to sell Red Cross headquarters to his library foundation CBS News",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbFJwZzhRUDJFdFkyWW9hMHFSVlFCN3pMWThwbGxxZFRkNVFRLV9maEc2bmtPMzY5N1lRZy05T1cwdTdFSXZ3RW5QRk9IcDVrNUxVQm4xT211RlBrX1NZZGNJLWx2eGJlWFFHb0NkUmhWSThJX2hSSUhiSGVHR3dMTA?oc=5",
+      "published_at": "2026-12-22T23:16:05Z",
+      "date": "2026-12-22",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "normal",
+      "title_zh": ""
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -34,7 +49,7 @@
       "title": "Exclusive: Trump names Jarrod Agen as White House communications director - Axios",
       "summary": "Exclusive: Trump names Jarrod Agen as White House communications director Axios",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaHRoQlVkN3BiQmp4aVdPaDJsOWYtVjlsaFR1Y253bXhHYjZkejl2Z3FJQ2lLYzE1dDkxbWotNE5NUko3TXBQOGhnZXFZLXRVOEROb1Atdl9JZWNvS200U2J2VjJBbnkxNVhqRFFQa05ncjZpY3NreldiUEdROEFZT21LYjZKMW5xYmphUnV3VQ?oc=5",
-      "published_at": "2026-12-22T18:20:34Z",
+      "published_at": "2026-12-22T18:34:09Z",
       "date": "2026-12-22",
       "tags": [
         "白宫财政"
@@ -120,21 +135,6 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Game File | Stephen Totilo",
-      "title": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation - Game File | Stephen Totilo",
-      "summary": "Judge rules that Sony doesn’t owe customers tariff refunds, siding with PlayStation Game File | Stephen Totilo",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE56anFxRXdjMTlSc3BXMmdCeGdmVEFPTzBJMUExZnZwRVBSQ3FOZ3FISmpNVjIyYVExLWF1bWdFamJzejhUYXE2WlFRY1BWY3lHZjVVYUJ6Z2YtNks5cWVvRVhDeFZNNVQzVG9GT2hWeTAtT2dTYi1jbUFxWQ?oc=5",
-      "published_at": "2026-12-20T22:54:28Z",
-      "date": "2026-12-20",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "法官裁定索尼不欠客户关税退款，站在 PlayStation 一边斯蒂芬·托蒂洛"
     },
     {
       "category": "sec_regulatory",
