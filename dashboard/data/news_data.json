@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T00:21:47Z",
+  "generated_at": "2026-12-22T00:36:40Z",
   "market_news": [
     {
       "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
@@ -284,24 +284,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "3 Market Risks That Could Define 2027, and an ETF for Each",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYzNwR2pac2I5c21zbHQtZFMyOWNlRXNUcXB5NnplSlVqVXM1YXlQdU1YdDJDN0U3NVhmTERUdXZLZnktQ3d1SXpxMXVMeW8wS3dkaWxlVFdvQU4ySEtlM21hLUNhSm80dGVmZHExWmZJdFNHclhLcnJKdVdwVFJsRG1oVQ?oc=5",
-      "datetime": 1797883500,
-      "summary": "3 Market Risks That Could Define 2027, and an ETF for Each Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "可能定义 2027 年的 3 种市场风险，以及每种风险的 ETF",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQXRXMU1vMFZCNDNFLUtURk03b2sxZmNNVjMyMnI5elYzVkphVXEydUdjRzEzZjRJbmpFbmtNZWs1OWhpcG1wZVIxalRtOFJmR1NSUGtMalFNbEFOZTIydm1FLS1QTHNoRDlveHZYN2xMaDZYemZtbF85cXhtdGlMeTdBcjNWdG1uaDF0UENNT1FvNU82YTRrYjR5VU9XWThRc2h4c2lVLTVFMzFwWnpnTmQ4Zy1sQQ?oc=5",
@@ -399,6 +381,17 @@
           "reason": "公用事业/电力利好催化"
         }
       ]
+    },
+    {
+      "headline": "The S&P 500 Just Entered Correction Territory for the Second Time Since Oct. 6. Here Are 3 Reasons Why I'm Not Worried.",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPd2FTSkNwY2hxR1RTSGNfRkFRYWVDeld1Y2lOSFVHbm8weXZfZlpKcExRb0lJY1pIS0l5Z1AtWU9kNm95bjYtTnJxZmM0aDc2aVdJdGFSVXNJZEZvdElSc3FIbXdDSk9qVDUwQnhaWnRNRjJwRzhUWXdxQUVwVmliMDRRcjZ1ajhQWlZUWHV5NDJMSExVTElMMDEyS3dfOGFhOWRGZmRETDNNR0hsT29Sdll0Mi01eGlGZW1Obg?oc=5",
+      "datetime": 1797876300,
+      "summary": "The S&P 500 Just Entered Correction Territory for the Second Time Since Oct. 6. Here Are 3 Reasons Why I'm Not Worried. Nasdaq",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数自 10 月 6 日以来第二次进入调整区域。以下是我不担心的 3 个原因。",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more",
@@ -963,30 +956,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 0,
@@ -1020,8 +989,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
