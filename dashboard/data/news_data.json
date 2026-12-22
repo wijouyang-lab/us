@@ -1,28 +1,44 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T22:21:33Z",
+  "generated_at": "2026-12-22T22:36:44Z",
   "market_news": [
     {
-      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-      "datetime": 1797977544,
-      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
+      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+      "datetime": 1797978206,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
+      "datetime": 1797977700,
+      "summary": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
       "sector_impacts": [
         {
           "ticker": "XLK",
           "name_zh": "科技",
           "dir": "bearish",
-          "reason": "科技/半导体利空承压"
+          "reason": "出口管制/供应链摩擦承压"
         },
         {
-          "ticker": "XLF",
-          "name_zh": "金融",
+          "ticker": "XLI",
+          "name_zh": "工业",
           "dir": "bearish",
-          "reason": "金融/券商利空承压"
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
         }
       ]
     },
@@ -42,6 +58,16 @@
           "reason": "科技/半导体利空承压"
         }
       ]
+    },
+    {
+      "headline": "How major US stock indexes fared Tuesday 12/22/2026",
+      "source": "kare11.com",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQOFpnSlJSeTk3WjdLRnJFYW4xWTBtczhLWXlVVDVMd1JjR0MwVGxoODRBSmRkQnNQRmgzbjZINHRYWnVTM3pXZWMwMzFXZGoyQmYxemJBRENMQVVPU283cmE3NFVNMHJoU2Z6RVYzYXBDMThCV0FOSDZyZWtoMWM1d1hCY3BnRVYxeEJPczNLSy1ySlpGRzZMWjRVNS15VGoyX0dYZFlKaDJuLW9LT09JcFJaS0N2OWNuMENpUjZwY0pnSXNaSF9RS3pRbjRiMXczWE1EMjZ4eFhOU0hVN3oxdVpfcw?oc=5",
+      "datetime": 1797976821,
+      "summary": "How major US stock indexes fared Tuesday 12/22/2026 kare11.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "US CDC sets out plan to regain measles elimination status",
@@ -88,17 +114,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
-      "datetime": 1797974629,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
-      "sector_impacts": []
     },
     {
       "headline": "Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure",
@@ -168,16 +183,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Where is the U.S. Stock Market Heading in 2027?",
-      "source": "Barchart.com",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZTNDZERsczZWREFhd1FHVjVnNlIzV3poMFpTcWlaNkJfSTlZb2FNX3RVcmVmd1N1NTRjTDNfT1lkaW5fdkVIa2w4OUFUdVEwOXBlZ3JqMmlZR3l4Z0steXNUNlBLZEM1WGllOXlVZlBtWmMyQjBLT3U3WnU4Smlmb3ZOVHpPZjBqZldkZzhoZGlaWDg?oc=5",
-      "datetime": 1797969603,
-      "summary": "Where is the U.S. Stock Market Heading in 2027? Barchart.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
@@ -394,7 +399,7 @@
     {
       "headline": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa",
       "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNQlZlY20yOWhyeU5QTFVyX2JLVUpMRkthRjd2OXJ0YlVqc29zc2FJN3ozWVVoc1pJYjRfZldHZHJjSExqblk1SUdzTUE2TC1PbG8zamNreEludVRPajRscndWVjdja0ZveFZhdVVzT0FISVh0a1hnTmFkZ0xkc1FaOC1oeU53RXk1RDF2NHc4eHFrNVZaRG1uRkpIYWdweFpORzZGSk8tVFZfcmxGMlNBbnJETFpQemExWElNYTRYM0lLdU9Od2tfRW9qUTcycm1JenBNRUFQeVN6bll2OXl1ZUljblhrNGdxYW5lXzlSRzB6V2IzUFlBU2dVaVk5MG5wUTFBSEdONm4yUFozb3hObm5aLWtnTG8teW1RUzRwdzB0YXR2ZTRF0gGsAkFVX3lxTE81WHRRYmkzZUFzU0hrTVlIY21WRHpWNDl4S3hsRDVwRmlZUV8xUHNtTDE1UzBLdWlseU95WWVSRTV1MkFuSGRrTlVoSkJsci1wVzIyZ290b3lYaU8zR0FKM0hVbXhKd2hwSERRWWxpaVNCeE54dFV5VklBQXFhd1RpTFdsYkl1bURXbzNjamtHdFpzQkF0Ul9WM0JnSzRxZUlLellKYWdlODJjMHpWNXJpLTRvclp0WU9VYW5IVzRDYTFfYUFNc1d5NVFYOW9rOUpaYjM4RERwbXduaEhZQjk3YlY4RFZ1LWlSakZ1UnhfNW4wZUVjRmFZZnhHcFpQV19CSlhTcHM4cjFaQWtDNzdUdVptR3N5WEd5Z1dhZFFZYnhwQjBqU1ZwcWRhZA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOX2VSNDF3amtZZHI3eVh5MU5ub0xZTGNtcmRCMF9pSTY4QUkycGs2NUwtN0I1U0lEdEp2ZFYxTlBVQjFMSzlLRlRRZnkwVGgxcTRDaVFUVzFiN0lpbE9rdUUwZTJKa3RlZU81SXF6N0RJeUtlRlByXzhwWVBCeVJwRzRvSG1nWjNiVm9sbXZpNVhWTnZXSjR5bzVTTElKcGU1a2p4MXZueGJRU1VjcEJlWDdqQ2FCclp0dGpkeWhGU25mZUktNDN6Qy1TRnhJNlZjdmtUWmFXMjMxMFQ2cmhsSGtxRjcxa0xQOFpiTXZ6X0NnUGVEd3ZCNk16TVFPdUVBemQ5SUQzQk5ON1hhTmV5UlRBSEdnaFR3bU4wODhxb9IBpAJBVV95cUxPNTczeWpKUG15c1lUTUJ3eDdMOC1PYzVWYTZsS0dHT0ZsRzZuRGlzcnA1Vk1FcHpyTnhKZ0tiZXZBMDJ3SWxpNnpFbTRmTEtrQjZKWnJ3YlNuZHozcGpUTkZQblZwQW1ZbExRcmQ1YmdUS0tyMGx6ZUY1STVRaHZmc2FRMDJ3VkNZSWdDTy1fMGpiZmdObi15TlJOTU1kLVUzZ19ZSTg0aTVTWWh6WTBXb0YxRVpyQkZpRDV0aFR4WUpySUxDZjlGOWNSMzFiQVhVRmlsSnByeENlbm9lQmYtMjFLWGlCaVlSLTNQTTJCc1lzMWlhaWEtdTRqYkg0UHRjQU56WFk5SEJNZWZ2Y3l1bGdzQllRZjhlY1FHTnRadE1OXzJB?oc=5",
       "datetime": 1797953119,
       "summary": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa The Economic Times",
       "sentiment": "bearish",
@@ -1219,9 +1224,48 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
-    "top_bullish": [],
+    "sectors_covered": 5,
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      }
+    ],
     "top_bearish": [
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
       {
         "ticker": "XLRE",
         "name_zh": "房地产",
@@ -1233,6 +1277,20 @@
             "dir": "bearish",
             "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
             "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       }
@@ -1247,8 +1305,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
+            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
@@ -1274,14 +1332,9 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
+        "bearish_count": 1,
+        "net_score": 1,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "金融/券商利空承压"
-          },
           {
             "dir": "bearish",
             "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
@@ -1291,6 +1344,11 @@
             "dir": "bullish",
             "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
             "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1314,17 +1372,29 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
       },
       "XLP": {
         "ticker": "XLP",
