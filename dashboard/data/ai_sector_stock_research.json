@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-22T21:51:44Z",
+  "generated_at": "2026-12-22T22:06:47Z",
   "asof_date": "2026-12-21",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -91,7 +91,155 @@
       }
     ]
   },
-  "news_sector_catalysts": {},
+  "news_sector_catalysts": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 3,
+    "top_bullish": [],
+    "top_bearish": [
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 5,
+        "bearish_count": 5,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 2,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率偏高支撑银行净息差"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      }
+    }
+  },
   "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 78.16%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.97%、PCR(OI) 1.84、Put/Call Wall 位于 $535.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 67分)、能源(XLE 64分)、房地产 (REITs)(VNQ 63分)，承压板块为 信息技术 (科技)(XLK 34分)、公用事业(XLU 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "sectors": [
     {
@@ -358,10 +506,26 @@
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
+        "bullish_count": 2,
+        "bearish_count": 2,
         "net_score": 0,
-        "samples": []
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率偏高支撑银行净息差"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
@@ -377,8 +541,8 @@
         "signal_zh": "看跌未平仓偏高 (PCR 2.46) · 机构偏防御对冲 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.1%)，63日相对SPY超额 +5.7%；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "期权看跌偏斜偏陡 (+4.84%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±4.08% (IV 15.92%)。",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.1%)，63日相对SPY超额 +5.7%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
+      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+4.84%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±4.08% (IV 15.92%)。",
       "key_levels": {
         "close": 54.95,
         "put_wall": 50.0,
@@ -562,10 +726,26 @@
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
+        "bullish_count": 5,
+        "bearish_count": 5,
         "net_score": 0,
-        "samples": []
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
@@ -581,8 +761,8 @@
         "signal_zh": "看跌偏斜陡峭 (+20.5%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $165 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.7%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；期权看跌偏斜偏陡 (+20.53%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.14% (IV 27.85%)。",
+      "bull_thesis_zh": "短期5日动能 +10.1%，若收复年线有望触发均值回归；近24h新闻录得 5 条直接利好催化。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.7%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 5 条行业利空线索；期权看跌偏斜偏陡 (+20.53%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±7.14% (IV 27.85%)。",
       "key_levels": {
         "close": 168.59,
         "put_wall": 150.0,
