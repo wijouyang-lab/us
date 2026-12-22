@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T22:27:50Z",
-  "asof_date": "2026-12-21",
+  "generated_at": "2026-12-22T22:29:14Z",
+  "asof_date": "2026-12-22",
   "isolated_shadow_only": true,
   "live_x16_therm_frozen": true,
   "latest_decision": {
     "schema": "ai_journal.v1",
-    "timestamp_utc": "2026-12-21T22:27:50Z",
-    "asof_date": "2026-12-21",
+    "timestamp_utc": "2026-12-22T22:29:14Z",
+    "asof_date": "2026-12-22",
     "model_id": "committee_4role_deterministic_v1",
     "mode": "baseline_hold",
     "confidence": 0.8,
@@ -16,7 +16,7 @@
     "vetoed_tickers": [],
     "cited_evidence": [
       "美联储净流动性近 4 周扩张 (+$31B)",
-      "美股方向性财经新闻偏利多 (净倾度 +0.57)",
+      "美股方向性财经新闻偏利多 (净倾度 +0.20)",
       "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)",
       "HY OAS 处于中性区间 (3.85%)",
       "美联储净流动性 13 周平稳 (+18B)"
@@ -46,7 +46,7 @@
     "outcomes": {}
   },
   "journal_stats": {
-    "sessions_logged": 4,
+    "sessions_logged": 5,
     "deviations_proposed": 0,
     "fallbacks_triggered": 0,
     "mean_alpha_5d_pct": null,
@@ -54,6 +54,47 @@
     "readiness_target_sessions": 60
   },
   "recent_decisions": [
+    {
+      "schema": "ai_journal.v1",
+      "timestamp_utc": "2026-12-22T22:29:14Z",
+      "asof_date": "2026-12-22",
+      "model_id": "committee_4role_deterministic_v1",
+      "mode": "baseline_hold",
+      "confidence": 0.8,
+      "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+      "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
+      "vetoed_tickers": [],
+      "cited_evidence": [
+        "美联储净流动性近 4 周扩张 (+$31B)",
+        "美股方向性财经新闻偏利多 (净倾度 +0.20)",
+        "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)",
+        "HY OAS 处于中性区间 (3.85%)",
+        "美联储净流动性 13 周平稳 (+18B)"
+      ],
+      "baseline_weights": {
+        "SHY": 0.98
+      },
+      "proposed_weights": {
+        "SHY": 0.98
+      },
+      "final_weights": {
+        "SHY": 0.98
+      },
+      "deviation_vs_x16_pct": 0.0,
+      "verdict": {
+        "approved": true,
+        "status": "APPROVED",
+        "fallback_triggered": false,
+        "final_weights": {
+          "SHY": 0.98
+        },
+        "violations": [],
+        "adjustments": [],
+        "checks_passed": 10,
+        "checks_total": 10
+      },
+      "outcomes": {}
+    },
     {
       "schema": "ai_journal.v1",
       "timestamp_utc": "2026-12-21T22:27:50Z",
