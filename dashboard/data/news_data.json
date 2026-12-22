@@ -1,7 +1,75 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T18:36:50Z",
+  "generated_at": "2026-12-22T18:51:44Z",
   "market_news": [
+    {
+      "headline": "Op-ed: AI chip export bill: Why, when, and how China may choose to retaliate",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
+      "datetime": 1797965476,
+      "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Israel's Eisenkot lands in Florida for first meeting with Trump",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
+      "datetime": 1797965343,
+      "summary": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
+      "datetime": 1797965090,
+      "summary": "Sen. Jack Reed, D-R.I., who will chair the Senate Armed Services Committee next Congress, has called Defense Secretary Pete Hegseth to testify in January.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797964768,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
       "source": "CNBC Investing",
@@ -65,35 +133,6 @@
       ]
     },
     {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797962338,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
-      "datetime": 1797962144,
-      "summary": "Sen. Jack Reed, D-R.I., who will chair the Senate Armed Services Committee next Congress, has called Defense Secretary Pete Hegseth to testify in January.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
-      "sector_impacts": []
-    },
-    {
       "headline": "Stocks making the biggest moves midday: Nvidia, Marvell, Cadence Design, ExxonMobil, FMC & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
@@ -103,36 +142,6 @@
       "market_relevant": true,
       "headline_cn": "中午涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、FMC 等",
       "sector_impacts": []
-    },
-    {
-      "headline": "Op-ed: The part of the U.S. chip export controls bill most likely to trigger Chinese retaliation",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
-      "datetime": 1797961545,
-      "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     },
     {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
@@ -157,20 +166,19 @@
       "sector_impacts": []
     },
     {
-      "headline": "Goldman Traders See Pension Funds, CTAs Supporting S&P Rebound",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObjlndFp3ZU9IeHhibl9UejY3c1BncUpZV0pjdEdNYUJ0TkZ0RWRqSDE1ejZCbV9BeFQ3NEJ4d0drV3lNUkllVlFSLTJYd29kYmFJOWgyR3RwTV81bnc1Nks5ZHE3dHJYLTc2dWJwdnk5NXFYVUh2TDJPMmhpaFp2cEpkR0dXU2tGNjAwenVfczVra21wUEJkOFhkazRpTkE2OWhZUmhPNVk0X0czSkdyaFV3?oc=5",
-      "datetime": 1797960233,
-      "summary": "Goldman Traders See Pension Funds, CTAs Supporting S&P Rebound Bloomberg.com",
-      "sentiment": "bullish",
+      "headline": "$500 billion wiped out from US stock market today: Why are Nasdaq, Dow and S&P 500 falling today? Nvidia,",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxOZHU4dEJVZF91X09iRWR3UkNVTE1Uc1JybWxpUGtoTFBnTmZsZlBnYVBmMzdKV3Q0R3gybm95M0E3TmxpS3JnZ09wWUxScjhTdlN0OUJpbVprNzJmWkVuVlhaTEZNb2dwaHhGbGhSbUFJcV93cFZYX2MzTlZmbnZxYWFkX084Uk1wLWhSTmNYenhSRW5LT3M2RWxiV2g1Y3FCRGUwVUFkdExHTDU3ZUhyT191UlhtS3BiYWZJNlE0aVI3eFVWSG5zUVlRZDlVSHAxV3l3a2xHZWNXUU84N1Rtd3VrMzk5bFZrdWdUelFHcU8tY1dZaGVucUVFYUxsbDhTdHRaSTcyVUt6RnBqYXNUUHB2WUJuSmVabFBCZU03XzU5MjNCQ2p5WnI3U25JUFpPVlN5T1dUOEJyMk5sUTdYX185ODZNbUZ6YURJR3hNT05aOEYwelY5ZU50djljeEVmQzVyUlZsSDlKeDktUjRCNmFwT2lmeFNLY25yNVN6TjdWb1ZLcFHSAYsDQVVfeXFMTXpCM1hsdUpialV1cElmTUdfSVRGTFpOYUNwTmtJOUZENjI2LWxpQzhtcXRRM3VwNnZRWHlwbi1FUmI2ODFoRFdBS3pCczUtZ1pTUFpkT1FwTGNVN182NFlLN1BCXzBZSUtaY1NZMXhNWVFkemVjdUMzOFIxQ3U5Q2x6OGZid3dmcDBCUXktVzVUY3hZSHRTWTVHWS0tUE1oM196bVJFZGsyUVA3OXo3YmEtdFFkUmtXdmgxcUVCZ2ttTXVhQ3NKeVIxczJtblRoRGd1bWF1aW15QTIwSEp6OFdhTTFrTlNiODZtMFdBdjh5ZWRsTV8xX0xqdTZrTUcxV0gzenNTdVdkVEF1RlBEaU55UTJ2N1Y3UE1aTzJic3V1ZUROaDV6d1p3aGVVTWNOc0lDdlZJY25MYnNtcktVbWZCcUNQbG4wWXdNTUMwT3FHZnVsSGo0NU5xZjhlX3RBSTI4RDNGRWhLaUNCaXRXLW9UNUgyWGR6U2l2ODRjRWpteUk0WF8tdFp6b2s?oc=5",
+      "datetime": 1797960174,
+      "summary": "$500 billion wiped out from US stock market today: Why are Nasdaq, Dow and S&P 500 falling today? Nvidia, The Economic Times",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "高盛交易员认为养老基金、CTA 支持标普反弹",
       "sector_impacts": [
         {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -215,6 +223,16 @@
       ]
     },
     {
+      "headline": "Record $7.6 Trillion Options Expiry Hides a Big S&P 500 Test Right After Christmas",
+      "source": "BeInCrypto",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBHMWF3cjNwOXh0aEk5eC02WGVMUndrUmNOblktTTdZaXRaMVZrTkEzOXAzaUZkakpEUnJiTTZ6bTVxRjBsYW1lNldBUngxVmZMdmpmU3ZwUnQ3WWdGU0RJUElGSloyV1g4RFMzX0hIRTY0Z1py?oc=5",
+      "datetime": 1797959227,
+      "summary": "Record $7.6 Trillion Options Expiry Hides a Big S&P 500 Test Right After Christmas BeInCrypto",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/kevin-durant-lawyer-lifetime-contract-terminated.html",
@@ -253,17 +271,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Here’s the S&P 500’s Bull Case for 2027",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY2pEU1ZVUFh1TWFjUHpYRVBrb0J6bUZIUDQycmxISmxXcEhhRVJZRm1WaURXQnBvazA4NDJVbFBVVmRrUDVmS000a3BxT3dyOEVvVFJmNmdKaXZtOEw3TlBVYnNYWHd4WHhJNVRvMGpjSTcxVG5MblZ2VkYwZENEUFQya0o5R09lbWFBQ0xSbHZYbVNlMjdjblFzWUpmcGxVQnd3?oc=5",
-      "datetime": 1797955261,
-      "summary": "Here’s the S&P 500’s Bull Case for 2027 Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "这是 2027 年标准普尔 500 指数的牛市情况",
-      "sector_impacts": []
     },
     {
       "headline": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally",
@@ -402,17 +409,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "交易标准普尔 500 指数",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/big-tuesday-analyst-calls-on-wall-street-like-anthropic.html",
-      "datetime": 1797946660,
-      "summary": "Here are the biggest calls on Wall Street on Tuesday.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "以下是周二最大的分析师电话会议：Anthropic、SpaceX、Nvidia、亚马逊、Netflix、Meta、迪士尼等",
       "sector_impacts": []
     }
   ],
@@ -1247,22 +1243,22 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 6,
-        "net_score": -3,
+        "bearish_count": 7,
+        "net_score": -4,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Nvidia is trading at a steep discount. I'm not passing up this opportu",
-            "reason": "科技/半导体利好催化"
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1276,7 +1272,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1295,13 +1291,27 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
             "reason": "进口商品关税推高零售成本"
           },
           {
             "dir": "bearish",
             "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
             "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
           }
         ]
       }
@@ -1311,22 +1321,22 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 6,
-        "net_score": -3,
+        "bearish_count": 7,
+        "net_score": -4,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Nvidia is trading at a steep discount. I'm not passing up this opportu",
-            "reason": "科技/半导体利好催化"
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1342,19 +1352,14 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "高盛交易员认为养老基金、CTA 支持标普反弹",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1389,7 +1394,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1408,7 +1413,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
             "reason": "进口商品关税推高零售成本"
           },
           {
