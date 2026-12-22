@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T10:53:25Z",
+  "generated_at": "2026-12-22T11:06:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,33 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
-    "白宫财政": 10,
+    "关税贸易": 11,
+    "白宫财政": 9,
     "金融监管": 10,
-    "央行讲话": 14,
+    "央行讲话": 13,
     "货币政策": 15
   },
-  "high_impact_count": 24,
+  "high_impact_count": 25,
   "zh_translated_count": 48,
-  "zh_newly_translated": 1,
+  "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
+      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+      "published_at": "2026-12-22T04:21:34Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -89,22 +105,6 @@
       ],
       "impact": "medium",
       "title_zh": "副总统 JD 万斯在亚利桑那州凤凰城发表讲话 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
-      "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
-      "published_at": "2026-12-18T23:15:03Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -245,6 +245,21 @@
       "title_zh": "2026 年自行车行业贸易和关税更新 - PeopleForBikes"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
+      "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNmh6ZG1UdHdWQm04WXRNakYwcGhaV3VIaXhxRTY0MnAxelByOW1HMXg0eWFiN25nMUtmckNWYnV3Wm1EbnRBRGFaNi1jOTVaa05nSXBMOUVTT1g2TDk5WUdMRnhQMmNlZGVFVjkxeWpUZDY2b0JZb3VhUzhGNzdqWjhpd19DVkVZaEhsSnVaUzNiSmxGeWhtTEkteURGRXRtZmROZXJpMVh6VFhWSGVzYTRCUHltbVNWUXVNSTZodVBKbXd0eWRLVkswU1Y4U3FVelB2aUN3?oc=5",
+      "published_at": "2026-12-15T22:06:56Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -288,22 +303,6 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 - The White House (.gov)",
-      "summary": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZnB6RTV3VktVZWdhYXRjbmd6bjg5eTFZSUJwVWJKVVZ0aktKeGs3MHZmaWZsVEtyblFkTnZOSUNMcGxLUDhYNTZkRzdjVnI2R1hnSy1wZnVnVTd5UlhjVkFpNDVqUWpxUzl6bExUWEwya21tVFJJVHp0cXBVSHpvMVRuZjFXeXJZeklqT003Sm5nZlVrTkRscGNKYkIyQU4zeHd5MlZRRkx2NFVfelJzYVVuTUx0T2VWTDdjaDMwZjgzdlBSSUstMEZ5bHBiU0xfZjhRYg?oc=5",
-      "published_at": "2026-12-14T17:06:17Z",
-      "date": "2026-12-14",
-      "tags": [
-        "央行讲话",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统以强有力的开场白拉开了二十国集团领导人峰会的序幕。 🇺🇸 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
