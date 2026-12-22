@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T01:51:53Z",
+  "generated_at": "2026-12-22T02:06:49Z",
   "market_news": [
     {
       "headline": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
@@ -82,6 +82,23 @@
           "name_zh": "通信服务",
           "dir": "bullish",
           "reason": "通信/互联网利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaHpXcjlEbGhCV0szdjlUMTlqS0ZVdGpqVS1FQmhHZmpkV1psR1dPY1M5TWp6RDdKSmFySFpuakRlOEFNY3JUcFlqX2hnQ0VWeG1SbDdZeFlSSm5WNkhfYUVvYk13MVhlTld5TVhDcGZlTVQ3ZHlCa2I0ZU1sVjUtUER5ZTdSNXpQMHJmOWR5TE5rck9LX09Fdk4za3lJVEFxMWFDcl9IWFBiLWFIQ0phVGZVYmlHZ0RpTlJaSnVqRnEta1ZvM1lRRWpuRTFrSHh5WDV3a0M3NjdhVzdLbmNZdExxTTBfTmhCdi1kcVUxYWXSAfYBQVVfeXFMUEFmbGdCVHR6SGtaREFtMFFjMm9xRmpuUXhSWFZrdHZ0WnpRcXAzVXpCeUZEa2N2eHN3THhhUzRDNzhHNTgyb3pxd1JfYlpLemFPWTYxei1UTlZoVWJUalBxOHgzT0dfa2hMSVd2ZWpkbVpUd1IwU2dLVlE0S3FjNXdhSk0wdnJSaVpnZXBqU0ROaWRsZnVOdGRaMl9KaXJKNUN1QllHX2dKby1hOWc3VnUzTkJqZm1USi1RRlAtSml0RElfVlBSUmdKUmFHOFZHWUZOdUxfMjFHMDdnSm4wSnNSZE5zUDZYdzNJS2d5RE9qdkZndy1B?oc=5",
+      "datetime": 1797897822,
+      "summary": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week The Economic Times",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -229,24 +246,6 @@
       "market_relevant": true,
       "headline_cn": "巨型科技推动年终反弹希望，美国股指期货上涨",
       "sector_impacts": []
-    },
-    {
-      "headline": "US stocks roll to another gain and Wall Street’s longest winning streak since October",
-      "source": "WHEC.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYm1TZllEaGlBUE56YnFIVVBWQnNBRlVrTEhRWFp5YjZEWmxtbmVTc0hFR09HMXVlTTBYdTJwV3dxcUlVWVQtaGFzSDR1bG9PU2o2WUNzMzVUN18tTFloWGxMSmk2bjd2OXVlUzNCZEUwZE5QekZxTXVMWUoxZEpPMVFlRk9FSUgxVUdrOFNkUl9nLWNjVXV2QUZOZ0lzZklnLWFPV1V2NGxJOFlwWjB1eWUwdFFIWVFHRkE?oc=5",
-      "datetime": 1797887475,
-      "summary": "US stocks roll to another gain and Wall Street’s longest winning streak since October WHEC.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "美股再创新高 华尔街创10月以来最长连涨纪录",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
     },
     {
       "headline": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
@@ -907,6 +906,30 @@
     "sectors_covered": 7,
     "top_bullish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 2,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' majo",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -936,6 +959,30 @@
       }
     ],
     "top_bearish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El ",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
+            "reason": "金融/券商利空承压"
+          }
+        ]
+      },
       {
         "ticker": "XLE",
         "name_zh": "能源",
@@ -969,9 +1016,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -979,14 +1026,14 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "出口管制/供应链摩擦承压"
+            "dir": "bullish",
+            "title": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' majo",
+            "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "科技/半导体利空承压"
+            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1007,9 +1054,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 3,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1022,9 +1069,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "美股再创新高 华尔街创10月以来最长连涨纪录",
-            "reason": "金融/券商利好催化"
+            "dir": "bearish",
+            "title": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
