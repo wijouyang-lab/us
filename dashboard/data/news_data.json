@@ -1,7 +1,48 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T22:06:44Z",
+  "generated_at": "2026-12-22T22:21:33Z",
   "market_news": [
+    {
+      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "datetime": 1797977544,
+      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
+      "datetime": 1797977138,
+      "summary": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap Bloomberg.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "US CDC sets out plan to regain measles elimination status",
       "source": "CNBC Top News",
@@ -14,10 +55,10 @@
     },
     {
       "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQ2hRWG1FWndSeHA1R0RFUVVOeTRmMF96YXgzSnFSZWJNTEt2ZE9KcGFsYjltcGRnSWhieXd1ajlib09xU1NhZGo4c1NBcFNSMnJ1ZXdOeWVUVFZxQWJuZEM5dFFGNXVHdEU2UWpqc1lZdmtsQ1Z1NktFY1RpVjRFT3NFNkVRMlJjeG1ibXhVTE81eFk?oc=5",
-      "datetime": 1797974825,
-      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Yahoo Finance",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
+      "datetime": 1797974862,
+      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
@@ -82,30 +123,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-      "datetime": 1797973570,
-      "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
@@ -151,6 +168,16 @@
           "reason": "科技/半导体利好催化"
         }
       ]
+    },
+    {
+      "headline": "Where is the U.S. Stock Market Heading in 2027?",
+      "source": "Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZTNDZERsczZWREFhd1FHVjVnNlIzV3poMFpTcWlaNkJfSTlZb2FNX3RVcmVmd1N1NTRjTDNfT1lkaW5fdkVIa2w4OUFUdVEwOXBlZ3JqMmlZR3l4Z0steXNUNlBLZEM1WGllOXlVZlBtWmMyQjBLT3U3WnU4Smlmb3ZOVHpPZjBqZldkZzhoZGlaWDg?oc=5",
+      "datetime": 1797969603,
+      "summary": "Where is the U.S. Stock Market Heading in 2027? Barchart.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
@@ -243,24 +270,6 @@
       "market_relevant": true,
       "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-      "datetime": 1797963772,
-      "summary": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "华尔街因芯片出口限制而下跌，英伟达因标准普尔举措而扩大损失",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -399,17 +408,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/piper-sandler-says-buy-reits-in-2027-to-ride-out-the-bumpy-economy.html",
-      "datetime": 1797951433,
-      "summary": "REITs including Curbline Properties and EastGroup Properties may help investors ride out any bumpy economic conditions in 2027, Piper Sandler says.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1249,17 +1247,17 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "由于更严格的筹码规则，美国股市将连续四天上涨",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
+            "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
             "reason": "科技/半导体利空承压"
           }
         ]
