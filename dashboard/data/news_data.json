@@ -1,12 +1,30 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T19:06:59Z",
+  "generated_at": "2026-12-22T19:21:47Z",
   "market_news": [
     {
-      "headline": "Op-ed: AI chip export bill: Why, when, and how China may choose to retaliate",
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797967021,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
-      "datetime": 1797966220,
+      "datetime": 1797966867,
       "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -30,6 +48,26 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
+    },
+    {
+      "headline": "Trump says his library foundation is buying Red Cross HQ for $25 million in White House expansion project",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/trump-red-cross-washington-dc-headquarters.html",
+      "datetime": 1797966859,
+      "summary": "Trump said that the \"main purpose\" of the purchase is to make the Red Cross building \"a part of\" the adjoining White House complex.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, FMC & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+      "datetime": 1797966676,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
@@ -63,24 +101,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797964768,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
@@ -101,6 +121,23 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
+      "datetime": 1797963772,
+      "summary": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -151,34 +188,6 @@
       ]
     },
     {
-      "headline": "Stocks making the biggest moves midday: Nvidia, Marvell, Cadence Design, ExxonMobil, FMC & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
-      "datetime": 1797962091,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "中午涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、FMC 等",
-      "sector_impacts": []
-    },
-    {
-      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
-      "datetime": 1797962089,
-      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
@@ -187,17 +196,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says his library foundation is buying Red Cross HQ for White House expansion project",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/trump-red-cross-washington-dc-headquarters.html",
-      "datetime": 1797960588,
-      "summary": "Trump said that the \"main purpose\" of the purchase is to make the Red Cross building \"a part of\" the adjoining White House complex.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普表示，他的图书馆基金会正在购买红十字会总部用于白宫扩建项目",
       "sector_impacts": []
     },
     {
@@ -221,24 +219,6 @@
       "market_relevant": true,
       "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall St retreats as chip export curbs halt AI rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-      "datetime": 1797959778,
-      "summary": "Wall St retreats as chip export curbs halt AI rally Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "芯片出口限制阻碍人工智能涨势，华尔街股市撤退",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
@@ -418,6 +398,17 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
+    },
+    {
+      "headline": "Trading the S&P 500",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vZ1ZZLTM5Y3l2N3RNNEZTMzRGTVFQVXJFRkZPc3VmNWk4dkx0ZEZyVzZMU09MQXBJU3Z5U1RROVYwUGtSa3E0NE1ueUZQNzBHb0VOYUNwZUhZMS1sb0FSYUU2TDJvWkpIX2FKRg?oc=5",
+      "datetime": 1797947247,
+      "summary": "Trading the S&P 500 Forex.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "交易标准普尔 500 指数",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1250,19 +1241,19 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
+        "bullish_count": 3,
+        "bearish_count": 7,
+        "net_score": -4,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
-            "reason": "出口管制/供应链摩擦承压"
-          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
@@ -1280,7 +1271,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1299,7 +1290,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "进口商品关税推高零售成本"
           },
           {
@@ -1308,25 +1299,39 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
+          }
+        ]
       }
     ],
     "by_sector": {
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
+        "bullish_count": 3,
+        "bearish_count": 7,
+        "net_score": -4,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
-            "reason": "出口管制/供应链摩擦承压"
-          },
           {
             "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
@@ -1346,19 +1351,14 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "December is usually a strong month for stocks. This year, it may hinge",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1393,7 +1393,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
@@ -1412,7 +1412,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Op-ed: AI chip export bill: Why, when, and how China may choose to ret",
+            "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese ",
             "reason": "进口商品关税推高零售成本"
           },
           {
