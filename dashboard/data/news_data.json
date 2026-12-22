@@ -1,7 +1,66 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T15:51:54Z",
+  "generated_at": "2026-12-22T16:06:53Z",
   "market_news": [
+    {
+      "headline": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+      "datetime": 1797955170,
+      "summary": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "投资者期待关键通胀指标，10年期国债收益率仍保持在5%以上",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Chip stocks fall after House passes bill tightening AI export controls",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+      "datetime": 1797955131,
+      "summary": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "datetime": 1797955100,
+      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik",
       "source": "CNBC Top News",
@@ -23,17 +82,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-      "datetime": 1797953847,
-      "summary": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "投资者期待关键通胀指标，10年期国债收益率仍保持在5%以上",
-      "sector_impacts": []
-    },
-    {
       "headline": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally",
       "source": "Investor's Business Daily",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRTdnYU5CWWduY1Y0SUozWXpkN19YTGdLZk8tMVlVcUY0c21rNFg3dGtjcDBKSkhuRXMwbnphajVnVVNrVWpHVDNOSTNFc1gxY0N0a0dPTUtUSWhvYkFEVXNuS3NybUwxWW9yWDJ4RThCd3puc0djS1FpVzhnQVZseUJOcHVmTFdpSE9v?oc=5",
@@ -47,24 +95,6 @@
           "name_zh": "能源",
           "dir": "bullish",
           "reason": "能源/原油利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "datetime": 1797953676,
-      "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -93,36 +123,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Chip stocks fall after House passes bill tightening AI export controls",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-      "datetime": 1797951848,
-      "summary": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
         }
       ]
     },
@@ -190,35 +190,6 @@
       "market_relevant": true,
       "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
       "sector_impacts": []
-    },
-    {
-      "headline": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in Q1 (SP500)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNc0pieGxkenlXbGZyc3pSbUVGc0NoZVN2aXpSZkFpYWE2ZDB6Q2tzb3FaVTJPX2lRSG9DWE9KcW1PallueDhoQk1nRHd4cjNPYnVyVUZrZENPU1p1VXVKUS01NThlNjF6cmZvSkY1NkFUX0NKM3NSUlBmUFpjTklpcU1FX3R6WWp6bnZyMmZsaXFQWjFqYnhsLXE5OHFlUW9IV3RNTUpHUkNaaEp2dTE4SVFlYw?oc=5",
-      "datetime": 1797949329,
-      "summary": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in Q1 (SP500) Seeking Alpha",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
     },
     {
       "headline": "KBW downgrades Coinbase, sees bitcoin under continued pressure from cybersecurity fear",
@@ -289,6 +260,35 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Rate Hikes & AI Funding Doubts Put Volatility in Focus",
+      "source": "ETF Trends",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSmZCZ25vY2xuUFY1NDVHUTI0ZkZyaW1WZV9jSVBwZkhfbHhsNm9yMzQwTWdRLWgxZkZtbm1mcDdWS1NKYmlOeFR5ZDNLM3lTSlNrS3VPMDJSVV84by1LMjRleHVyX01oUkpDNzlPMUpQTkJJSnY2bnJDdy1hQUVRVEwyMTk1Q0V3ZEFPY2dNVVU3bVprNXJERmN0MVBpUnlR0gGmAUFVX3lxTFBudjRoOW40VXFnRDZGUjA2dTlDNkVZcTI4bTVZMHRWdkhtLXQ5WGtZWHNCNEE2RWxuTnhXMmxhNGN4d0VONU5pcWlrcG95RGVmMmZ5TXNWeEI2c0JFdG5WOUt6NUpDRjMtbVFCdTM1dG01bmZVVjMzMUtTcHRTbUJJUUdEZTBlNE90TXRNblEtMDJOMkVYbEdDUFVaWTB2ZDlGa0JaR0E?oc=5",
+      "datetime": 1797944427,
+      "summary": "Rate Hikes & AI Funding Doubts Put Volatility in Focus ETF Trends",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
     },
     {
       "headline": "2026 was a big year for Apple. Here's what's in store for next year",
@@ -1234,7 +1234,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in",
+            "title": "Rate Hikes & AI Funding Doubts Put Volatility in Focus",
             "reason": "利率偏高支撑银行净息差"
           },
           {
@@ -1274,6 +1274,11 @@
         "sample_headlines": [
           {
             "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
           },
@@ -1281,11 +1286,6 @@
             "dir": "bullish",
             "title": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1336,7 +1336,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in",
+            "title": "Rate Hikes & AI Funding Doubts Put Volatility in Focus",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
@@ -1352,6 +1352,11 @@
         "sample_headlines": [
           {
             "dir": "bearish",
+            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
             "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
             "reason": "科技/半导体利空承压"
           },
@@ -1359,11 +1364,6 @@
             "dir": "bullish",
             "title": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过收紧人工智能出口管制的法案后芯片股下跌",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1384,7 +1384,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in",
+            "title": "Rate Hikes & AI Funding Doubts Put Volatility in Focus",
             "reason": "利率偏高支撑银行净息差"
           },
           {
@@ -1492,7 +1492,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Citi’s Chronert sets S&P 500 PT at 8,300, with peak Fed hawkishness in",
+            "title": "Rate Hikes & AI Funding Doubts Put Volatility in Focus",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
