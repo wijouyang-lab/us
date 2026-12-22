@@ -1,16 +1,68 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T18:06:41Z",
+  "generated_at": "2026-12-22T18:36:50Z",
   "market_news": [
+    {
+      "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/josh-brown-buys-ibm-says-buyers-are-in-control-here.html",
+      "datetime": 1797964181,
+      "summary": "Big Blue has been rallying on growing optimism around its quantum business.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-      "datetime": 1797962772,
+      "datetime": 1797963904,
       "summary": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级"
+      "headline_cn": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
+      "datetime": 1797963528,
+      "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html",
+      "datetime": 1797962777,
+      "summary": "Nvidia's steep valuation discount and strong earnings growth present a compelling buying opportunity despite political and leadership uncertainty.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
@@ -20,7 +72,15 @@
       "summary": "On Monday, the S&P 500 extended its largest four-day gain since April 2025.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新"
+      "headline_cn": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
@@ -30,7 +90,8 @@
       "summary": "Sen. Jack Reed, D-R.I., who will chair the Senate Armed Services Committee next Congress, has called Defense Secretary Pete Hegseth to testify in January.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证"
+      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks making the biggest moves midday: Nvidia, Marvell, Cadence Design, ExxonMobil, FMC & more",
@@ -40,7 +101,8 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "中午涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、FMC 等"
+      "headline_cn": "中午涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、FMC 等",
+      "sector_impacts": []
     },
     {
       "headline": "Op-ed: The part of the U.S. chip export controls bill most likely to trigger Chinese retaliation",
@@ -50,7 +112,27 @@
       "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分"
+      "headline_cn": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
@@ -60,7 +142,8 @@
       "summary": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市"
+      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
+      "sector_impacts": []
     },
     {
       "headline": "Trump says his library foundation is buying Red Cross HQ for White House expansion project",
@@ -70,7 +153,8 @@
       "summary": "Trump said that the \"main purpose\" of the purchase is to make the Red Cross building \"a part of\" the adjoining White House complex.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普表示，他的图书馆基金会正在购买红十字会总部用于白宫扩建项目"
+      "headline_cn": "特朗普表示，他的图书馆基金会正在购买红十字会总部用于白宫扩建项目",
+      "sector_impacts": []
     },
     {
       "headline": "Goldman Traders See Pension Funds, CTAs Supporting S&P Rebound",
@@ -80,7 +164,15 @@
       "summary": "Goldman Traders See Pension Funds, CTAs Supporting S&P Rebound Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "高盛交易员认为养老基金、CTA 支持标普反弹"
+      "headline_cn": "高盛交易员认为养老基金、CTA 支持标普反弹",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
@@ -90,7 +182,8 @@
       "summary": "Cyberattacks and sabotage push NATO allies to study the Nordic “total defense” model, based on cooperation, resilience and long-term preparation.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式"
+      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式",
+      "sector_impacts": []
     },
     {
       "headline": "Not Convinced by the S&P 500's Recent Rally? Here's a Timeless Warren Buffett Quote to Consider for Investing in 2027.",
@@ -100,7 +193,8 @@
       "summary": "Not Convinced by the S&P 500's Recent Rally? Here's a Timeless Warren Buffett Quote to Consider for Investing in 2027. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。"
+      "headline_cn": "不相信标准普尔 500 指数最近的反弹？以下是 2027 年投资时值得考虑的沃伦·巴菲特的永恒名言。",
+      "sector_impacts": []
     },
     {
       "headline": "Wall St retreats as chip export curbs halt AI rally",
@@ -110,7 +204,15 @@
       "summary": "Wall St retreats as chip export curbs halt AI rally Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "芯片出口限制阻碍人工智能涨势，华尔街股市撤退"
+      "headline_cn": "芯片出口限制阻碍人工智能涨势，华尔街股市撤退",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
@@ -120,17 +222,8 @@
       "summary": "Nike did not give a reason for ending Kevin Durant's deal. Durant attributed the decision to his investment in the Futures Basketball League, a Nike competitor.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "凯文·杜兰特的律师表示，耐克“必须对终止 NBA 球星的终身合同做出回应”"
-    },
-    {
-      "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
-      "datetime": 1797958975,
-      "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响"
+      "headline_cn": "凯文·杜兰特的律师表示，耐克“必须对终止 NBA 球星的终身合同做出回应”",
+      "sector_impacts": []
     },
     {
       "headline": "Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts",
@@ -140,7 +233,8 @@
       "summary": "Here's how to compare Trump Accounts vs. 529 college savings plans vs. custodial accounts for year-end gifts.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普吹捧 SpaceX 股票礼物。特朗普账户与 529 账户和托管账户的比较"
+      "headline_cn": "特朗普吹捧 SpaceX 股票礼物。特朗普账户与 529 账户和托管账户的比较",
+      "sector_impacts": []
     },
     {
       "headline": "Baird’s favorite stocks for 2027 include chip and data center plays that could more than double",
@@ -150,7 +244,15 @@
       "summary": "Baird identifies stock opportunities for 2027 ranging rom tech and consumer, to industrials",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上"
+      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Here’s the S&P 500’s Bull Case for 2027",
@@ -160,7 +262,8 @@
       "summary": "Here’s the S&P 500’s Bull Case for 2027 Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "这是 2027 年标准普尔 500 指数的牛市情况"
+      "headline_cn": "这是 2027 年标准普尔 500 指数的牛市情况",
+      "sector_impacts": []
     },
     {
       "headline": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally",
@@ -170,7 +273,15 @@
       "summary": "Rising Oil Prices, Treasury Yields Help Stall S&P 500 Santa Rally Investor's Business Daily",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势"
+      "headline_cn": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
     },
     {
       "headline": "Christmas tree indicator points to cautious consumer spending",
@@ -180,17 +291,26 @@
       "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎"
+      "headline_cn": "圣诞树指标表明消费者支出谨慎",
+      "sector_impacts": []
     },
     {
       "headline": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa",
       "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNQlZlY20yOWhyeU5QTFVyX2JLVUpMRkthRjd2OXJ0YlVqc29zc2FJN3ozWVVoc1pJYjRfZldHZHJjSExqblk1SUdzTUE2TC1PbG8zamNreEludVRPajRscndWVjdja0ZveFZhdVVzT0FISVh0a1hnTmFkZ0xkc1FaOC1oeU53RXk1RDF2NHc4eHFrNVZaRG1uRkpIYWdweFpORzZGSk8tVFZfcmxGMlNBbnJETFpQemExWElNYTRYM0lLdU9Od2tfRW9qUTcycm1JenBNRUFQeVN6bll2OXl1ZUljblhrNGdxYW5lXzlSRzB6V2IzUFlBU2dVaVk5MG5wUTFBSEdONm4yUFozb3hObm5aLWtnTG8teW1RUzRwdzB0YXR2ZTRF0gGsAkFVX3lxTE81WHRRYmkzZUFzU0hrTVlIY21WRHpWNDl4S3hsRDVwRmlZUV8xUHNtTDE1UzBLdWlseU95WWVSRTV1MkFuSGRrTlVoSkJsci1wVzIyZ290b3lYaU8zR0FKM0hVbXhKd2hwSERRWWxpaVNCeE54dFV5VklBQXFhd1RpTFdsYkl1bURXbzNjamtHdFpzQkF0Ul9WM0JnSzRxZUlLellKYWdlODJjMHpWNXJpLTRvclp0WU9VYW5IVzRDYTFfYUFNc1d5NVFYOW9rOUpaYjM4RERwbXduaEhZQjk3YlY4RFZ1LWlSakZ1UnhfNW4wZUVjRmFZZnhHcFpQV19CSlhTcHM4cjFaQWtDNzdUdVptR3N5WEd5Z1dhZFFZYnhwQjBqU1ZwcWRhZA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOX2VSNDF3amtZZHI3eVh5MU5ub0xZTGNtcmRCMF9pSTY4QUkycGs2NUwtN0I1U0lEdEp2ZFYxTlBVQjFMSzlLRlRRZnkwVGgxcTRDaVFUVzFiN0lpbE9rdUUwZTJKa3RlZU81SXF6N0RJeUtlRlByXzhwWVBCeVJwRzRvSG1nWjNiVm9sbXZpNVhWTnZXSjR5bzVTTElKcGU1a2p4MXZueGJRU1VjcEJlWDdqQ2FCclp0dGpkeWhGU25mZUktNDN6Qy1TRnhJNlZjdmtUWmFXMjMxMFQ2cmhsSGtxRjcxa0xQOFpiTXZ6X0NnUGVEd3ZCNk16TVFPdUVBemQ5SUQzQk5ON1hhTmV5UlRBSEdnaFR3bU4wODhxb9IBpAJBVV95cUxPNTczeWpKUG15c1lUTUJ3eDdMOC1PYzVWYTZsS0dHT0ZsRzZuRGlzcnA1Vk1FcHpyTnhKZ0tiZXZBMDJ3SWxpNnpFbTRmTEtrQjZKWnJ3YlNuZHozcGpUTkZQblZwQW1ZbExRcmQ1YmdUS0tyMGx6ZUY1STVRaHZmc2FRMDJ3VkNZSWdDTy1fMGpiZmdObi15TlJOTU1kLVUzZ19ZSTg0aTVTWWh6WTBXb0YxRVpyQkZpRDV0aFR4WUpySUxDZjlGOWNSMzFiQVhVRmlsSnByeENlbm9lQmYtMjFLWGlCaVlSLTNQTTJCc1lzMWlhaWEtdTRqYkg0UHRjQU56WFk5SEJNZWZ2Y3l1bGdzQllRZjhlY1FHTnRadE1OXzJB?oc=5",
       "datetime": 1797953119,
       "summary": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa The Economic Times",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今天美国股市暴跌：为什么纳斯达克指数暴跌1.32%，道琼斯指数和标准普尔500指数也下跌；英伟达、英特尔和 Sa"
+      "headline_cn": "今天美国股市暴跌：为什么纳斯达克指数暴跌1.32%，道琼斯指数和标准普尔500指数也下跌；英伟达、英特尔和 Sa",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
@@ -200,7 +320,8 @@
       "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”"
+      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”",
+      "sector_impacts": []
     },
     {
       "headline": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
@@ -210,7 +331,8 @@
       "summary": "REITs including Curbline Properties and EastGroup Properties may help investors ride out any bumpy economic conditions in 2027, Piper Sandler says.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的"
+      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
@@ -220,7 +342,8 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数"
+      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
+      "sector_impacts": []
     },
     {
       "headline": "KBW downgrades Coinbase, sees bitcoin under continued pressure from cybersecurity fear",
@@ -230,7 +353,15 @@
       "summary": "Coinbase Global is likely to keep struggling as uncertainties around AI-linked cyberattacks and the risks they pose to bitcoin remain top of mind, per KBW.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "KBW 下调 Coinbase 评级，认为比特币面临网络安全担忧的持续压力"
+      "headline_cn": "KBW 下调 Coinbase 评级，认为比特币面临网络安全担忧的持续压力",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal",
@@ -240,7 +371,27 @@
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal Benzinga",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌"
+      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "Trading the S&P 500",
@@ -250,7 +401,8 @@
       "summary": "Trading the S&P 500 Forex.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "交易标准普尔 500 指数"
+      "headline_cn": "交易标准普尔 500 指数",
+      "sector_impacts": []
     },
     {
       "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
@@ -260,27 +412,8 @@
       "summary": "Here are the biggest calls on Wall Street on Tuesday.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "以下是周二最大的分析师电话会议：Anthropic、SpaceX、Nvidia、亚马逊、Netflix、Meta、迪士尼等"
-    },
-    {
-      "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
-      "datetime": 1797945164,
-      "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "CNBC 20 年来的民意调查揭示了美国人如何看待经济和他们自己"
-    },
-    {
-      "headline": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1VR3dPM0FrYmpVMlVYeVpMVmlORVFlZ3VyRnJrQTliZnBxLVRSOEt1X01VdXU5UURZbUZ0S04zVENHejZsSGluVjF2X2JQeWVOeWt2MUdHeHVXOHowdlNJYTh6SEM2Sk94MXpjTUcxUVl4SmNPZ1FET0lMZEM?oc=5",
-      "datetime": 1797945045,
-      "summary": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown Yahoo! Finance Canada",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日美国股市：中国芯片出口打击令标普 500 指数期货下跌"
+      "headline_cn": "以下是周二最大的分析师电话会议：Anthropic、SpaceX、Nvidia、亚马逊、Netflix、Meta、迪士尼等",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1089,5 +1222,234 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 5,
+    "top_bullish": [
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
+            "reason": "能源/原油利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 6,
+        "net_score": -3,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "Nvidia is trading at a steep discount. I'm not passing up this opportu",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 6,
+        "net_score": -3,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "Nvidia is trading at a steep discount. I'm not passing up this opportu",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "由于芯片股对新限制法案做出反应，纳斯达克五天来首次下跌：实时更新",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔因潜在出口违规和缺乏行政监管而下调英伟达信用评级",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "高盛交易员认为养老基金、CTA 支持标普反弹",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "油价上涨和国债收益率阻碍标普 500 指数圣诞老人涨势",
+            "reason": "能源/原油利好催化"
+          }
+        ]
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "专栏：美国芯片出口管制法案最有可能引发中国报复的部分",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后道琼斯指数和标准普尔 500 指数期货下跌",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      }
+    }
+  }
 }
