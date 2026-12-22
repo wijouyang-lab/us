@@ -1,26 +1,16 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T22:36:44Z",
+  "generated_at": "2026-12-22T22:51:48Z",
   "market_news": [
-    {
-      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
-      "datetime": 1797978206,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
-      "sector_impacts": []
-    },
     {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-      "datetime": 1797977700,
+      "datetime": 1797979083,
       "summary": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
       "sentiment": "bearish",
       "market_relevant": true,
+      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -43,6 +33,17 @@
       ]
     },
     {
+      "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+      "datetime": 1797978206,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
+      "sector_impacts": []
+    },
+    {
       "headline": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
@@ -50,6 +51,7 @@
       "summary": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap Bloomberg.com",
       "sentiment": "bearish",
       "market_relevant": true,
+      "headline_cn": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -67,6 +69,7 @@
       "summary": "How major US stock indexes fared Tuesday 12/22/2026 kare11.com",
       "sentiment": "neutral",
       "market_relevant": true,
+      "headline_cn": "2026 年 12 月 22 日星期二美国主要股指表现如何",
       "sector_impacts": []
     },
     {
@@ -77,6 +80,7 @@
       "summary": "The US CDC released a five-point plan Tuesday to reduce measles cases, which have reached their highest level in decades.",
       "sentiment": "bullish",
       "market_relevant": true,
+      "headline_cn": "美国疾病预防控制中心制定计划恢复麻疹消除地位",
       "sector_impacts": []
     },
     {
@@ -399,7 +403,7 @@
     {
       "headline": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa",
       "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOX2VSNDF3amtZZHI3eVh5MU5ub0xZTGNtcmRCMF9pSTY4QUkycGs2NUwtN0I1U0lEdEp2ZFYxTlBVQjFMSzlLRlRRZnkwVGgxcTRDaVFUVzFiN0lpbE9rdUUwZTJKa3RlZU81SXF6N0RJeUtlRlByXzhwWVBCeVJwRzRvSG1nWjNiVm9sbXZpNVhWTnZXSjR5bzVTTElKcGU1a2p4MXZueGJRU1VjcEJlWDdqQ2FCclp0dGpkeWhGU25mZUktNDN6Qy1TRnhJNlZjdmtUWmFXMjMxMFQ2cmhsSGtxRjcxa0xQOFpiTXZ6X0NnUGVEd3ZCNk16TVFPdUVBemQ5SUQzQk5ON1hhTmV5UlRBSEdnaFR3bU4wODhxb9IBpAJBVV95cUxPNTczeWpKUG15c1lUTUJ3eDdMOC1PYzVWYTZsS0dHT0ZsRzZuRGlzcnA1Vk1FcHpyTnhKZ0tiZXZBMDJ3SWxpNnpFbTRmTEtrQjZKWnJ3YlNuZHozcGpUTkZQblZwQW1ZbExRcmQ1YmdUS0tyMGx6ZUY1STVRaHZmc2FRMDJ3VkNZSWdDTy1fMGpiZmdObi15TlJOTU1kLVUzZ19ZSTg0aTVTWWh6WTBXb0YxRVpyQkZpRDV0aFR4WUpySUxDZjlGOWNSMzFiQVhVRmlsSnByeENlbm9lQmYtMjFLWGlCaVlSLTNQTTJCc1lzMWlhaWEtdTRqYkg0UHRjQU56WFk5SEJNZWZ2Y3l1bGdzQllRZjhlY1FHTnRadE1OXzJB?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNQlZlY20yOWhyeU5QTFVyX2JLVUpMRkthRjd2OXJ0YlVqc29zc2FJN3ozWVVoc1pJYjRfZldHZHJjSExqblk1SUdzTUE2TC1PbG8zamNreEludVRPajRscndWVjdja0ZveFZhdVVzT0FISVh0a1hnTmFkZ0xkc1FaOC1oeU53RXk1RDF2NHc4eHFrNVZaRG1uRkpIYWdweFpORzZGSk8tVFZfcmxGMlNBbnJETFpQemExWElNYTRYM0lLdU9Od2tfRW9qUTcycm1JenBNRUFQeVN6bll2OXl1ZUljblhrNGdxYW5lXzlSRzB6V2IzUFlBU2dVaVk5MG5wUTFBSEdONm4yUFozb3hObm5aLWtnTG8teW1RUzRwdzB0YXR2ZTRF0gGsAkFVX3lxTE81WHRRYmkzZUFzU0hrTVlIY21WRHpWNDl4S3hsRDVwRmlZUV8xUHNtTDE1UzBLdWlseU95WWVSRTV1MkFuSGRrTlVoSkJsci1wVzIyZ290b3lYaU8zR0FKM0hVbXhKd2hwSERRWWxpaVNCeE54dFV5VklBQXFhd1RpTFdsYkl1bURXbzNjamtHdFpzQkF0Ul9WM0JnSzRxZUlLellKYWdlODJjMHpWNXJpLTRvclp0WU9VYW5IVzRDYTFfYUFNc1d5NVFYOW9rOUpaYjM4RERwbXduaEhZQjk3YlY4RFZ1LWlSakZ1UnhfNW4wZUVjRmFZZnhHcFpQV19CSlhTcHM4cjFaQWtDNzdUdVptR3N5WEd5Z1dhZFFZYnhwQjBqU1ZwcWRhZA?oc=5",
       "datetime": 1797953119,
       "summary": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa The Economic Times",
       "sentiment": "bearish",
@@ -1261,7 +1265,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1289,7 +1293,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1305,12 +1309,12 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
+            "title": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
             "reason": "科技/半导体利空承压"
           },
           {
@@ -1377,7 +1381,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1391,7 +1395,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "进口商品关税推高零售成本"
           }
         ]
