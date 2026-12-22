@@ -1,16 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T13:28:46Z",
+  "generated_at": "2026-12-22T13:36:52Z",
   "market_news": [
     {
-      "headline": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html",
-      "datetime": 1797945865,
-      "summary": "Successful completion of Starship's flight would mark the first time that the entire assembly of an orbital-class spacecraft was recovered in a single mission.",
-      "sentiment": "bearish",
+      "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/big-tuesday-analyst-calls-on-wall-street-like-anthropic.html",
+      "datetime": 1797946535,
+      "summary": "Here are the biggest calls on Wall Street on Tuesday.",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 旨在通过史无前例的火箭回收来完成星际飞船的飞行",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves premarket Tuesday: Nvidia, AMD, Qualcomm, FMC, Amrize & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+      "datetime": 1797946096,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -19,16 +28,6 @@
       "url": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
       "datetime": 1797945164,
       "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/big-tuesday-analyst-calls-on-wall-street-like-anthropic.html",
-      "datetime": 1797945136,
-      "summary": "Here are the biggest calls on Wall Street on Tuesday.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -158,24 +157,6 @@
       ]
     },
     {
-      "headline": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
-      "datetime": 1797940796,
-      "summary": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "芯片股抛售令年终涨势搁置：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Gold Is ‘Trapped,’ Says Robin Brooks – Why An S&P 500 ‘Melt-Up’ Could Cap Upside In 2027",
       "source": "Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOODhFQUhfQ3FialZ4dTdfX0ZuNXZCWWExVWxISEdULUZTRVpJdl93YWtESHM1cHdFbmhESlM3X0dWczV3LWFXUjF5WnN0Ml9idmlGdjVhSXp1dWRyWEswSzFVNHc0RDQzMk9QeHhaYVB3TDdlcHdRdmhnSVZGRHM4WnMtUENCSEJWcE4wSU1ZdWs4Z0M1SWxfS19iOEhOLTVWV3c?oc=5",
@@ -190,6 +171,24 @@
           "name_zh": "原材料",
           "dir": "bullish",
           "reason": "原材料/金属利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
+      "datetime": 1797938089,
+      "summary": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap Bloomberg.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "芯片股抛售令年终涨势搁置：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
