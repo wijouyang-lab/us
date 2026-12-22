@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T12:36:07Z",
+  "generated_at": "2026-12-22T12:51:07Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 11,
-    "白宫财政": 8,
+    "关税贸易": 12,
+    "白宫财政": 7,
     "金融监管": 10,
     "央行讲话": 13,
     "货币政策": 15
   },
-  "high_impact_count": 25,
+  "high_impact_count": 26,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -167,21 +167,6 @@
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
     },
     {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "HHS.gov",
-      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
-      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
-      "published_at": "2026-12-16T17:00:00Z",
-      "date": "2026-12-16",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
-    },
-    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -286,6 +271,21 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
+      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
+      "published_at": "2026-12-15T05:18:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "whitehouse_tariff",
