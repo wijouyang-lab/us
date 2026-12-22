@@ -1,7 +1,34 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T23:36:45Z",
+  "generated_at": "2026-12-22T23:51:37Z",
   "market_news": [
+    {
+      "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+      "datetime": 1797983121,
+      "summary": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "datetime": 1797982751,
+      "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
       "source": "CNBC Investing",
@@ -21,13 +48,14 @@
       ]
     },
     {
-      "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1797981801,
-      "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
+      "headline": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
+      "datetime": 1797981124,
+      "summary": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap Bloomberg.com",
       "sentiment": "bearish",
       "market_relevant": true,
+      "headline_cn": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -36,16 +64,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/jim-cramer-5-stock-market-no-fly-zones-for-investors-to-avoid.html",
-      "datetime": 1797981164,
-      "summary": "CNBC’s Jim Cramer identified five stock market “no-fly zones”: athleisure, gambling, discount retailers, data center builders and packaged food.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
@@ -78,6 +96,17 @@
       ]
     },
     {
+      "headline": "How major US stock indexes fared Tuesday 12/22/2026",
+      "source": "KVUE",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd2dwY0xneVVuMDJOczM1QlROaDlYczFuTFVUQXd5N2t1OUlSMklIZU1FQjFUd2p1aGhYemlKUmYxNWkxVVhyOXIyVFV6d3lfMENmTkt6SG53SlBVYUxZOC04a01KbkM5NldObTROWnRNM1Y1bWcwcGZMbFRBbllTemQteFBBenZvdVM4T0dCbVdTOG5hOE1oZF9jeTdNNURIU1pHZ2lZeUFtYTVJNmRCZDNvVk44SlA2djlPTkRGSjZRc090REN4bWxsYk1Ld1N6dFZlMXB5b1pUMHNNUGRobQ?oc=5",
+      "datetime": 1797978418,
+      "summary": "How major US stock indexes fared Tuesday 12/22/2026 KVUE",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "2026 年 12 月 22 日星期二美国主要股指表现如何",
+      "sector_impacts": []
+    },
+    {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
@@ -87,24 +116,6 @@
       "market_relevant": true,
       "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
       "sector_impacts": []
-    },
-    {
-      "headline": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1797977138,
-      "summary": "Asian Stocks Set to Fall as US Chip Curbs Weigh: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "US CDC sets out plan to regain measles elimination status",
@@ -136,24 +147,6 @@
       ]
     },
     {
-      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
-      "datetime": 1797974743,
-      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
@@ -167,8 +160,8 @@
     {
       "headline": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News",
       "source": "Moomoo",
-      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOT3R0VkpuWkV5RUMwQmgwMkJNdWJUOVFZTVhseng1TTJHNUJwaVdVU0Y2bUdCWUVpNW1XcFQyemEycDZJeUp1MUExaGdDdjRZUzVOX09PRzNtcVV0dnZLVHIxcHRLamtOVmdWajA3czJyRkhKQUhHQ1J6OHI5ek05NGF5a3REQjJmYzljZDV2dC1SbG9SLXNncEN3WXNPdjlBUFZ3c2VCVWNrVW1ESTVRRWszM2hZcVg1UmNEa0hLVkp0OVhSZXhrV1ZVZjJXOTl0RjJOdEc0Ymd6aENQZ21IYVIxLUV2cWpQSmRxN0JYTWxmenBwMEdwaXVXYTRMSk40dE5ES3JkNm9GVnpxdU8zVWhzaGYyUFdINVkxcQ?oc=5",
-      "datetime": 1797973974,
+      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQYjhoRW9vWnBtRFp6S3VOempFU29qd1BXUUhiOHg3cG1CVENkVTh1MlRlWHlPUVdJdUVVbmt6NE1tS1R6elY2ZWF4X0YwY256WmM2RnJ4ekkzempxaU5mc3RQWlJmcFZZbkN6WkpuU3ZlcURHdVdIZFkxTUFYRWdES2RjYVM5SENCZEJrT3ZsMExMZko5V1RydHZmaWY4UWJoUTBBeWkwa1hLNXUwYXNteGsxVUwxTE43TWhVNG9GNjdQbDFLUWFlS090elRSZzQwNUJQYzNYRmdVeG9CS0MwOGduNy13UVNXcWFUVzhENUlrYnBYQms0cnRRMVlQVGlLakJtdWNLWXU1WkMtcG8zeks0aWlCVk0tMjIyb3lR?oc=5",
+      "datetime": 1797973449,
       "summary": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News Moomoo",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -284,6 +277,29 @@
       "market_relevant": true,
       "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
       "sector_impacts": []
+    },
+    {
+      "headline": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+      "datetime": 1797964848,
+      "summary": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -404,24 +420,6 @@
       "market_relevant": true,
       "headline_cn": "圣诞树指标表明消费者支出谨慎",
       "sector_impacts": []
-    },
-    {
-      "headline": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNQlZlY20yOWhyeU5QTFVyX2JLVUpMRkthRjd2OXJ0YlVqc29zc2FJN3ozWVVoc1pJYjRfZldHZHJjSExqblk1SUdzTUE2TC1PbG8zamNreEludVRPajRscndWVjdja0ZveFZhdVVzT0FISVh0a1hnTmFkZ0xkc1FaOC1oeU53RXk1RDF2NHc4eHFrNVZaRG1uRkpIYWdweFpORzZGSk8tVFZfcmxGMlNBbnJETFpQemExWElNYTRYM0lLdU9Od2tfRW9qUTcycm1JenBNRUFQeVN6bll2OXl1ZUljblhrNGdxYW5lXzlSRzB6V2IzUFlBU2dVaVk5MG5wUTFBSEdONm4yUFozb3hObm5aLWtnTG8teW1RUzRwdzB0YXR2ZTRF0gGsAkFVX3lxTE81WHRRYmkzZUFzU0hrTVlIY21WRHpWNDl4S3hsRDVwRmlZUV8xUHNtTDE1UzBLdWlseU95WWVSRTV1MkFuSGRrTlVoSkJsci1wVzIyZ290b3lYaU8zR0FKM0hVbXhKd2hwSERRWWxpaVNCeE54dFV5VklBQXFhd1RpTFdsYkl1bURXbzNjamtHdFpzQkF0Ul9WM0JnSzRxZUlLellKYWdlODJjMHpWNXJpLTRvclp0WU9VYW5IVzRDYTFfYUFNc1d5NVFYOW9rOUpaYjM4RERwbXduaEhZQjk3YlY4RFZ1LWlSakZ1UnhfNW4wZUVjRmFZZnhHcFpQV19CSlhTcHM4cjFaQWtDNzdUdVptR3N5WEd5Z1dhZFFZYnhwQjBqU1ZwcWRhZA?oc=5",
-      "datetime": 1797953119,
-      "summary": "US stock market crashes today: Why Nasdaq plunges 1.32% as Dow and S&P 500 also fall; Nvidia, Intel and Sa The Economic Times",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今天美国股市暴跌：为什么纳斯达克指数暴跌1.32%，道琼斯指数和标准普尔500指数也下跌；英伟达、英特尔和 Sa",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1233,7 +1231,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -1258,33 +1256,23 @@
             "reason": "金融/券商利好催化"
           }
         ]
-      }
-    ],
-    "top_bearish": [
+      },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 6,
-        "net_score": -1,
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
+            "reason": "能源/原油利好催化"
           }
         ]
-      },
+      }
+    ],
+    "top_bearish": [
       {
         "ticker": "XLI",
         "name_zh": "工业",
@@ -1333,9 +1321,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 6,
-        "net_score": -1,
+        "bearish_count": 5,
+        "net_score": 0,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bullish",
             "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
@@ -1343,13 +1336,8 @@
           },
           {
             "dir": "bearish",
-            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
+            "title": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1388,10 +1376,16 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
+            "reason": "能源/原油利好催化"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
