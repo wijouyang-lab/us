@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T04:36:02Z",
+  "generated_at": "2026-12-22T04:51:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
+    "关税贸易": 11,
     "白宫财政": 8,
     "金融监管": 10,
-    "央行讲话": 14,
+    "央行讲话": 13,
     "货币政策": 15
   },
-  "high_impact_count": 24,
+  "high_impact_count": 25,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -74,6 +74,22 @@
       ],
       "impact": "medium",
       "title_zh": "副总统 JD 万斯在亚利桑那州凤凰城发表讲话 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
+      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
+      "published_at": "2026-12-18T22:31:09Z",
+      "date": "2026-12-18",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
@@ -271,22 +287,6 @@
       ],
       "impact": "high",
       "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 - The White House (.gov)",
-      "summary": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZnB6RTV3VktVZWdhYXRjbmd6bjg5eTFZSUJwVWJKVVZ0aktKeGs3MHZmaWZsVEtyblFkTnZOSUNMcGxLUDhYNTZkRzdjVnI2R1hnSy1wZnVnVTd5UlhjVkFpNDVqUWpxUzl6bExUWEwya21tVFJJVHp0cXBVSHpvMVRuZjFXeXJZeklqT003Sm5nZlVrTkRscGNKYkIyQU4zeHd5MlZRRkx2NFVfelJzYVVuTUx0T2VWTDdjaDMwZjgzdlBSSUstMEZ5bHBiU0xfZjhRYg?oc=5",
-      "published_at": "2026-12-14T17:06:17Z",
-      "date": "2026-12-14",
-      "tags": [
-        "央行讲话",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统以强有力的开场白拉开了二十国集团领导人峰会的序幕。 🇺🇸 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
