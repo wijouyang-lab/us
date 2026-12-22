@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T15:06:09Z",
+  "generated_at": "2026-12-22T15:21:09Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,10 +16,10 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 13,
+    "关税贸易": 12,
     "白宫财政": 7,
     "金融监管": 10,
-    "央行讲话": 12,
+    "央行讲话": 13,
     "货币政策": 15
   },
   "high_impact_count": 26,
@@ -230,22 +230,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
-      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
-      "published_at": "2026-12-16T03:20:42Z",
-      "date": "2026-12-16",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "NPR",
       "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
       "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
@@ -302,6 +286,22 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 - The White House (.gov)",
+      "summary": "President Trump kicks off the G20 Leaders’ Summit with powerful opening remarks. 🇺🇸 The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZnB6RTV3VktVZWdhYXRjbmd6bjg5eTFZSUJwVWJKVVZ0aktKeGs3MHZmaWZsVEtyblFkTnZOSUNMcGxLUDhYNTZkRzdjVnI2R1hnSy1wZnVnVTd5UlhjVkFpNDVqUWpxUzl6bExUWEwya21tVFJJVHp0cXBVSHpvMVRuZjFXeXJZeklqT003Sm5nZlVrTkRscGNKYkIyQU4zeHd5MlZRRkx2NFVfelJzYVVuTUx0T2VWTDdjaDMwZjgzdlBSSUstMEZ5bHBiU0xfZjhRYg?oc=5",
+      "published_at": "2026-12-14T17:06:17Z",
+      "date": "2026-12-14",
+      "tags": [
+        "央行讲话",
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统以强有力的开场白拉开了二十国集团领导人峰会的序幕。 🇺🇸 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
