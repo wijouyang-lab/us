@@ -1,35 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T08:36:40Z",
+  "generated_at": "2026-12-22T08:51:29Z",
   "market_news": [
     {
-      "headline": "ASML shares fall around 3% after House passes bill tightening AI export controls",
+      "headline": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+      "datetime": 1797928967,
+      "summary": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "投资者期待关键通胀指标，10年期国债收益率仍保持在5%以上"
+    },
+    {
+      "headline": "ASML shares fall 3% after House passes bill tightening AI export controls",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-      "datetime": 1797927390,
+      "datetime": 1797928786,
       "summary": "ASML says U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "众议院通过收紧人工智能出口管制法案后 ASML 股价下跌 3%"
+    },
+    {
+      "headline": "Stocks Settle Higher as AI Optimism Boosts Market Sentiment",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNOGdjbXN1WkJGVk1VaWhjNVBRZ3RYTHdEYlJWQ3lsaTFaLUdieU1mSUhHV1BVdE0wTm0zOHNEcUREUGU3aU14U0NjS2ktbkloOHNVcXJMRFdMLVpRSGpvNG1LbjQwVWl1VjhWWWR5UFBCQ09vUXpjVXdQNi1BVzYteF8wWWxhMzluZUdKRndjN1ZaQQ?oc=5",
+      "datetime": 1797928260,
+      "summary": "Stocks Settle Higher as AI Optimism Boosts Market Sentiment Nasdaq",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "人工智能乐观情绪提振市场情绪，股市走高"
     },
     {
       "headline": "Stock futures mixed as investors assess the tech rally's staying power: Live updates",
@@ -39,15 +40,7 @@
       "summary": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新"
     },
     {
       "headline": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
@@ -57,7 +50,7 @@
       "summary": "After spending tens of billions of dollars to build up a cloud portfolio, SAP is now opening its wallet in an attempt to play a bigger role in AI.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "SAP 希望通过 Pigment 交易在人工智能领域迎头赶上。消息人士称价格为 30 亿美元"
     },
     {
       "headline": "Morgan Stanley’s Mike Wilson Sees ‘Robust Rally’ Ahead for S&P 500, Sees 20% Upside — Urges Investors to",
@@ -67,14 +60,7 @@
       "summary": "Morgan Stanley’s Mike Wilson Sees ‘Robust Rally’ Ahead for S&P 500, Sees 20% Upside — Urges Investors to Benzinga",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "摩根士丹利 (Morgan Stanley) 的迈克·威尔逊 (Mike Wilson) 预计标普 500 指数将迎来“强劲反弹”，预计上涨 20% - 敦促投资者"
     },
     {
       "headline": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
@@ -84,15 +70,7 @@
       "summary": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束"
     },
     {
       "headline": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
@@ -102,8 +80,7 @@
       "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。"
     },
     {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
@@ -113,8 +90,7 @@
       "summary": "Cyberattacks and sabotage push NATO allies to study the Nordic “total defense” model, based on cooperation, resilience, and long-term preparation.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式",
-      "sector_impacts": []
+      "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式"
     },
     {
       "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
@@ -124,15 +100,7 @@
       "summary": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景"
     },
     {
       "headline": "Asia equities mostly lower as investors weigh RBA minutes, China growth upgrade; US PCE eyed",
@@ -142,8 +110,7 @@
       "summary": "Asia equities mostly lower as investors weigh RBA minutes, China growth upgrade; US PCE eyed Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "由于投资者权衡澳洲联储会议纪要和中国经济增长升级，亚洲股市大多走低；美国PCE关注",
-      "sector_impacts": []
+      "headline_cn": "由于投资者权衡澳洲联储会议纪要和中国经济增长升级，亚洲股市大多走低；美国PCE关注"
     },
     {
       "headline": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
@@ -153,8 +120,7 @@
       "summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”",
-      "sector_impacts": []
+      "headline_cn": "特朗普称民主党在参议院国防法案投票后向伊朗颁发了“希望证书”"
     },
     {
       "headline": "Morgan Stanley Calls End to US Stock Market Correction, Sees S&P 500 Hitting 8,700 in 2027",
@@ -164,8 +130,7 @@
       "summary": "Morgan Stanley Calls End to US Stock Market Correction, Sees S&P 500 Hitting 8,700 in 2027 kaohoon international",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "摩根士丹利呼吁美国股市调整结束，预计标普500指数将于2027年触及8,700点",
-      "sector_impacts": []
+      "headline_cn": "摩根士丹利呼吁美国股市调整结束，预计标普500指数将于2027年触及8,700点"
     },
     {
       "headline": "Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal",
@@ -175,8 +140,7 @@
       "summary": "Nike said it has terminated its lifetime endorsement deal with Houston Rockets star Kevin Durant, ending a partnership of nearly two decades.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "耐克终止终身合同后，凯文·杜兰特感到“震惊和悲伤”",
-      "sector_impacts": []
+      "headline_cn": "耐克终止终身合同后，凯文·杜兰特感到“震惊和悲伤”"
     },
     {
       "headline": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
@@ -186,8 +150,7 @@
       "summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "国会通过法案禁止有关恐怖主义、死亡、战争和军事行动的预测市场事件合同",
-      "sector_impacts": []
+      "headline_cn": "国会通过法案禁止有关恐怖主义、死亡、战争和军事行动的预测市场事件合同"
     },
     {
       "headline": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
@@ -197,8 +160,7 @@
       "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "中国创历史新低的债券收益率引发了对日本式经济停滞的担忧",
-      "sector_impacts": []
+      "headline_cn": "中国创历史新低的债券收益率引发了对日本式经济停滞的担忧"
     },
     {
       "headline": "Small businesses are betting against their own losses. Here’s how it could pay off",
@@ -208,8 +170,7 @@
       "summary": "Small businesses are increasingly using prediction markets to hedge operating risks, but low liquidity, wide spreads and basis risk can limit the upsides.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "小企业正在押注自己的损失。以下是它如何获得回报",
-      "sector_impacts": []
+      "headline_cn": "小企业正在押注自己的损失。以下是它如何获得回报"
     },
     {
       "headline": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
@@ -219,33 +180,7 @@
       "summary": "Wall St closes higher for fourth straight day as Alphabet, Meta climb Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Alphabet、Meta 攀升，华尔街连续第四天收高",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bullish",
-          "reason": "通信/互联网利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaHpXcjlEbGhCV0szdjlUMTlqS0ZVdGpqVS1FQmhHZmpkV1psR1dPY1M5TWp6RDdKSmFySFpuakRlOEFNY3JUcFlqX2hnQ0VWeG1SbDdZeFlSSm5WNkhfYUVvYk13MVhlTld5TVhDcGZlTVQ3ZHlCa2I0ZU1sVjUtUER5ZTdSNXpQMHJmOWR5TE5rck9LX09Fdk4za3lJVEFxMWFDcl9IWFBiLWFIQ0phVGZVYmlHZ0RpTlJaSnVqRnEta1ZvM1lRRWpuRTFrSHh5WDV3a0M3NjdhVzdLbmNZdExxTTBfTmhCdi1kcVUxYWXSAfYBQVVfeXFMUEFmbGdCVHR6SGtaREFtMFFjMm9xRmpuUXhSWFZrdHZ0WnpRcXAzVXpCeUZEa2N2eHN3THhhUzRDNzhHNTgyb3pxd1JfYlpLemFPWTYxei1UTlZoVWJUalBxOHgzT0dfa2hMSVd2ZWpkbVpUd1IwU2dLVlE0S3FjNXdhSk0wdnJSaVpnZXBqU0ROaWRsZnVOdGRaMl9KaXJKNUN1QllHX2dKby1hOWc3VnUzTkJqZm1USi1RRlAtSml0RElfVlBSUmdKUmFHOFZHWUZOdUxfMjFHMDdnSm4wSnNSZE5zUDZYdzNJS2d5RE9qdkZndy1B?oc=5",
-      "datetime": 1797897822,
-      "summary": "US Stock Market today: Reasons behind S&P 500, Nasdaq, Dow Jones' major gains in Christmas week The Economic Times",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "今日美国股市：标普 500 指数、纳斯达克指数、道琼斯指数在圣诞周大幅上涨的原因",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "Alphabet、Meta 攀升，华尔街连续第四天收高"
     },
     {
       "headline": "Cheniere Becomes First LNG-Focused Company to Join S&P 500",
@@ -255,8 +190,7 @@
       "summary": "Cheniere Becomes First LNG-Focused Company to Join S&P 500 Hart Energy",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Cheniere 成为第一家加入标准普尔 500 指数的专注于液化天然气的公司",
-      "sector_impacts": []
+      "headline_cn": "Cheniere 成为第一家加入标准普尔 500 指数的专注于液化天然气的公司"
     },
     {
       "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
@@ -266,8 +200,7 @@
       "summary": "The S&P 500 closed higher for a fourth straight session on Monday as the tech sector extended its winning run.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
-      "sector_impacts": []
+      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "Wall Street and oil gain as investors eye AI, inflation risks",
@@ -277,27 +210,7 @@
       "summary": "Wall Street and oil gain as investors eye AI, inflation risks Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        }
-      ]
+      "headline_cn": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨"
     },
     {
       "headline": "SpaceX launches Starship in bid for first full rocket recovery",
@@ -307,8 +220,17 @@
       "summary": "SpaceX launched its giant Starship rocket, aiming to pull off an unprecedented feat by returning both stages of the spacecraft to their launch site.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 发射 Starship 首次实现火箭完全回收",
-      "sector_impacts": []
+      "headline_cn": "SpaceX 发射 Starship 首次实现火箭完全回收"
+    },
+    {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1797891387,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE"
     },
     {
       "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
@@ -318,27 +240,7 @@
       "summary": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普"
     },
     {
       "headline": "Christmas tree indicator points to cautious consumer spending",
@@ -348,8 +250,7 @@
       "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎",
-      "sector_impacts": []
+      "headline_cn": "圣诞树指标表明消费者支出谨慎"
     },
     {
       "headline": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
@@ -359,8 +260,7 @@
       "summary": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数将迎来 10 月份以来最长的连续上涨：市场总结"
     },
     {
       "headline": "Capital One to buy Cars.com for about $993 million",
@@ -370,8 +270,7 @@
       "summary": "The acquisition will expand Capital One Auto's portfolio beyond Auto Navigator and Dealer Navigator.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "第一资本斥资约 9.93 亿美元收购 Cars.com",
-      "sector_impacts": []
+      "headline_cn": "第一资本斥资约 9.93 亿美元收购 Cars.com"
     },
     {
       "headline": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
@@ -381,37 +280,7 @@
       "summary": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期",
-      "sector_impacts": []
-    },
-    {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797886030,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
-      "headline": "California sues DraftKings, accuses it of running illegal sports gambling platform",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/21/california-sues-draftkings-accuses-it-of-running-illegal-sports-gambling-platform.html",
-      "datetime": 1797885274,
-      "summary": "The lawsuit seeks a court order ending DraftKings' operation of daily fantasy sports games in California as well as financial penalties, restitution and more.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "加州起诉 DraftKings，指控其运营非法体育博彩平台",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "SpaceX 股价周一触及特朗普账户，早于预期"
     }
   ],
   "ticker_news": {
@@ -905,259 +774,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
-    "top_bullish": [
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Alphabet、Meta 攀升，华尔街连续第四天收高",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 3,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Morgan Stanley’s Mike Wilson Sees ‘Robust Rally’ Ahead for S&P 500, Se",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 3,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "投资者评估科技股反弹的持久力，股指期货涨跌互现：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "随着人工智能涨势动摇，亚洲科技股可能下跌：市场结束",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Alphabet、Meta 攀升，华尔街连续第四天收高",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 3,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Morgan Stanley’s Mike Wilson Sees ‘Robust Rally’ Ahead for S&P 500, Se",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "随着投资者关注人工智能和通胀风险，华尔街和石油价格上涨",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "ASML shares fall around 3% after House passes bill tightening AI expor",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "众议院通过人工智能出口管制法案，并在英伟达丑闻影响下将其提交给特朗普",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }
