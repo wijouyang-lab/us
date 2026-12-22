@@ -1,7 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T16:06:53Z",
+  "generated_at": "2026-12-22T16:21:51Z",
   "market_news": [
+    {
+      "headline": "FAA to convene meeting to cut flights at San Diego airport, citing congestion",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/faa-to-convene-meeting-to-cut-flights-at-san-diego-airport-citing-congestion.html",
+      "datetime": 1797956450,
+      "summary": "The Federal Aviation Administration will convene a meeting in early January to reduce flights at San Diego International Airport, citing congestion issues.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/trump-accounts-529-plans-custodial-accounts-year-end-gifts.html",
+      "datetime": 1797955898,
+      "summary": "Here's how to compare Trump Accounts vs. 529 college savings plans vs. custodial accounts for year-end gifts.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Here’s the S&P 500’s Bull Case for 2027",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY2pEU1ZVUFh1TWFjUHpYRVBrb0J6bUZIUDQycmxISmxXcEhhRVJZRm1WaURXQnBvazA4NDJVbFBVVmRrUDVmS000a3BxT3dyOEVvVFJmNmdKaXZtOEw3TlBVYnNYWHd4WHhJNVRvMGpjSTcxVG5MblZ2VkYwZENEUFQya0o5R09lbWFBQ0xSbHZYbVNlMjdjblFzWUpmcGxVQnd3?oc=5",
+      "datetime": 1797955261,
+      "summary": "Here’s the S&P 500’s Bull Case for 2027 Bloomberg.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
       "source": "CNBC Top News",
@@ -67,16 +97,6 @@
       "url": "https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html",
       "datetime": 1797954379,
       "summary": "Len Blavatnik's AI Media Investments will own a 33.3% share of voting power in the media company.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "FAA to convene meeting to cut flights at San Diego airport, citing congestion",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/faa-to-convene-meeting-to-cut-flights-at-san-diego-airport-citing-congestion.html",
-      "datetime": 1797953997,
-      "summary": "The Federal Aviation Administration ⁠will convene a meeting in ​early ​January ​to reduce flights at San Diego International ⁠Airport, ‌citing congestion issues.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -210,6 +230,35 @@
       ]
     },
     {
+      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOWTRwdzV6dG1uaDFhRTdZVG50VHNNZmFCVTN6anZVQjlPZnlSWktKQjhXYWdIcnNScEk2RXY5VFFma01MdnZndnlac0NWeE1FWWxYRkZ4a2lpclBTZWdzQzVMM1NhOWlwUzRheG11MUE5TUhGVHlUeXFWdXVlVk9oYVVoOXd6MW5XaE1KWXRoRXlRT3hyaEpfUzdZUm41QmVYd05TNVRENVhkV2Z4cnZKcVVDMWhyb2NZM3JNME5BVTNpZC15ajlRV3QyMXhxQ2hUSTZJX0JUT1JmQnc4THhaUmNIdEl1dlk4S040b2hpQ0w2M3FsWmQ5UTFVZWRzc2RsdFRhSEw2TUFuMzBpY3Y3U3JPeUl6MGM?oc=5",
+      "datetime": 1797947700,
+      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces 100% Tariff on Anthracite Coal Benzinga",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
       "headline": "Trading the S&P 500",
       "source": "Forex.com",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vZ1ZZLTM5Y3l2N3RNNEZTMzRGTVFQVXJFRkZPc3VmNWk4dkx0ZEZyVzZMU09MQXBJU3Z5U1RROVYwUGtSa3E0NE1ueUZQNzBHb0VOYUNwZUhZMS1sb0FSYUU2TDJvWkpIX2FKRg?oc=5",
@@ -243,10 +292,10 @@
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDFyM0JTVkxsVldNclp4TUNORDdadjN2aFVqZDhYeGNGSzZhUW8waC0tM3Q3dmxhenVMdTZQTkk0cTRsN29jTjZ5d3o2dERpYldyaFUwdkphWUp5RE1mYnV3emZkQndGZG54cHVpRkFVTmNCcXctRmZISzJPd3BMb3hhZVJwX1ZTMFNRWWU0OVQ1Zw?oc=5",
+      "source": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1VR3dPM0FrYmpVMlVYeVpMVmlORVFlZ3VyRnJrQTliZnBxLVRSOEt1X01VdXU5UURZbUZ0S04zVENHejZsSGluVjF2X2JQeWVOeWt2MUdHeHVXOHowdlNJYTh6SEM2Sk94MXpjTUcxUVl4SmNPZ1FET0lMZEM?oc=5",
       "datetime": 1797945045,
-      "summary": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown Yahoo Finance",
+      "summary": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown Yahoo! Finance Canada",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -344,36 +393,6 @@
       ]
     },
     {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Trump Announces 100% Tariff on Anthracit",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOWTRwdzV6dG1uaDFhRTdZVG50VHNNZmFCVTN6anZVQjlPZnlSWktKQjhXYWdIcnNScEk2RXY5VFFma01MdnZndnlac0NWeE1FWWxYRkZ4a2lpclBTZWdzQzVMM1NhOWlwUzRheG11MUE5TUhGVHlUeXFWdXVlVk9oYVVoOXd6MW5XaE1KWXRoRXlRT3hyaEpfUzdZUm41QmVYd05TNVRENVhkV2Z4cnZKcVVDMWhyb2NZM3JNME5BVTNpZC15ajlRV3QyMXhxQ2hUSTZJX0JUT1JmQnc4THhaUmNIdEl1dlk4S040b2hpQ0w2M3FsWmQ5UTFVZWRzc2RsdFRhSEw2TUFuMzBpY3Y3U3JPeUl6MGM?oc=5",
-      "datetime": 1797933963,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Trump Announces 100% Tariff on Anthracit Benzinga",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html",
@@ -383,35 +402,6 @@
       "market_relevant": true,
       "headline_cn": "世界其他地区注意到的北欧“全面防​​御”模式",
       "sector_impacts": []
-    },
-    {
-      "headline": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON0k3Sm1fZTVQQ2E1clFUbU9OaFo0QlI5NnRrQk1oTURvcV8tWkNqcW9fSjVIekFURFR5TGhjdW02b2RfZWh2U1hqN0ZDNkJpS1NEYXgwOE02eU5zZmQ4LWZfUUlBUWpfMEtVV1VCSFpDbVc1RjBKSEo1R25yckRGYjhDMjRpdGxSQ092cVFsQ1A2Mnk3Rk5Ja2pVaU13NTBiMnNJaFRzZUZQUQ?oc=5",
-      "datetime": 1797921902,
-      "summary": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数正在发出股市警告。这是 2027 年我的投资方向。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
-      "datetime": 1797918780,
-      "summary": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1229,8 +1219,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bearish_count": 0,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1241,11 +1231,6 @@
             "dir": "bullish",
             "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -1303,7 +1288,7 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "title": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announ",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1322,7 +1307,7 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "title": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announ",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1379,8 +1364,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bearish_count": 0,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1391,11 +1376,6 @@
             "dir": "bullish",
             "title": "自 1980 年以来每次熊市中都值得买入的 2 只金融股，表现均优于标准普尔 500 指数",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -1435,7 +1415,7 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "title": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announ",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1454,7 +1434,7 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：特朗普宣布对无烟煤征收 100% 关税后，道琼斯指数和标准普尔 500 指数期货涨跌互现",
+            "title": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announ",
             "reason": "进口商品关税推高零售成本"
           }
         ]
