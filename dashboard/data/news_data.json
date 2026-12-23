@@ -1,12 +1,49 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T10:51:34Z",
+  "generated_at": "2026-12-23T11:06:51Z",
   "market_news": [
+    {
+      "headline": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
+      "source": "Fortune",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA4SjQtZ0VZVVpta1ZRdmM0TU5ISElxRnphZjZXZmZMWm52bmNVaUpJb3dGWF9kQ1J6OVBrSzYtdmFLeGFOV2pXSTVaVTBlcXVBSUc3TlJPSnhhWTVTSnV1X2FuLXA5ckYwcmJlbmVuVGk?oc=5",
+      "datetime": 1798023780,
+      "summary": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party Fortune",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors?",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHpLMFBveUpVVzFFUHBWTml3ZUF4aWNJeFB5aFNDVy1PdGZsdTBfOWdUZlByQTVkVHpVY2hoRm5ZQ2o2QnBKMWhEaFUwNHA2bk5RLWtiM0Q5X3dqV3B6ejI2Mzk4Rl9ZRWFUZnBaeFFsRkxOXzBScjc2TGE2Tm5ZTG80eU03UUJrMDVGbUN5amRHTXpud0ZOczU4cXpzaHEyeExNTTFYdFBEa2pkTFp5Qg?oc=5",
+      "datetime": 1798023602,
+      "summary": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors? The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXdLaUl2eXg2b08wMjJGQTZycVhFOFJRU1R2UVZEWnNNWm9vOF96bDkzQjltVTlwWEhUSEM4QThKZ3N3OExfZWMwd0FObktsMVJRQ0w4Q2lhUXI1V3V6TndKUUs2Rk5GZ0p1WHZZYzIyNUt5V1ZIUmtBU0luZjNSUXpSeU1vaFZkTE4xUmxaTzNhejJ1Q3NRRnc2TGtwSmR0X2Y3VFV5MFprekhpMml4c0ZiOFRxNGxvc3RLS0h4ZHZ1OGFBa3c?oc=5",
+      "datetime": 1798023602,
+      "summary": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/clint-eastwood-dies-at-96-hollywood-actor.html",
-      "datetime": 1798022924,
+      "datetime": 1798023242,
       "summary": "Clint Eastwood, who portrayed characters such as Dirty Harry and \"The Man with No Name\" before becoming an Oscar-winning director, has died at the age of 96.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -92,17 +129,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "国际货币基金组织在与俄罗斯的假期停火前警告乌克兰债务“不可持续”",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Is the S&P 500 Bottom In? PCE Could Put the Recovery to the Test",
-      "source": "Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMy02M2NlblZxbnR5WjhYdFltM2FtdU1JRW9MbXVlNVR3WWx1NGZjVjJ6akhVZVhTMWpaSmNuNlNhQ0RnakZXUzNzc09BYTJ3VmtlVW1VVEJaQjdFMnA0dktQWTFZakxCTWtGN0hnSTNFNXRnMEgwa05jNU1CWGNaamg4TnFsRGRKV05ET2xraGpHRC1MUzN5a3JCTERVWGhpdFRuQkprTU5lc2c?oc=5",
-      "datetime": 1798016802,
-      "summary": "Is the S&P 500 Bottom In? PCE Could Put the Recovery to the Test Investing.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数已触底吗？ PCE 可能会考验经济复苏",
       "sector_impacts": []
     },
     {
@@ -291,6 +317,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+      "datetime": 1797983121,
+      "summary": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "为什么富有的亚洲买家花费数百万美元购买瑞士阿尔卑斯山的房屋",
+      "sector_impacts": []
+    },
+    {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
@@ -350,14 +387,14 @@
       "sector_impacts": []
     },
     {
-      "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
+      "headline": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
-      "datetime": 1797974444,
-      "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
+      "url": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
+      "datetime": 1797969342,
+      "summary": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器",
+      "headline_cn": "在美国大部分地区，这是公寓的买方市场——即使是在住房短缺的城市",
       "sector_impacts": []
     },
     {
@@ -370,53 +407,6 @@
       "market_relevant": true,
       "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”",
       "sector_impacts": []
-    },
-    {
-      "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
-      "datetime": 1797963528,
-      "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html",
-      "datetime": 1797962777,
-      "summary": "Nvidia's steep valuation discount and strong earnings growth present a compelling buying opportunity despite political and leadership uncertainty.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "英伟达的交易价格大幅折扣。我不会放弃这个机会",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
-      "datetime": 1797962089,
-      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1233,9 +1223,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1264,6 +1254,11 @@
         "net_score": -2,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "Treasury yields are little changed ahead of PCE inflation data",
             "reason": "高利率压制高估值科技久期"
@@ -1271,11 +1266,6 @@
           {
             "dir": "bearish",
             "title": "专家表示，OpenAI 的“婚礼”报告显示了人工智能人性化的风险",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1342,6 +1332,11 @@
         "net_score": -2,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "Treasury yields are little changed ahead of PCE inflation data",
             "reason": "高利率压制高估值科技久期"
@@ -1349,11 +1344,6 @@
           {
             "dir": "bearish",
             "title": "专家表示，OpenAI 的“婚礼”报告显示了人工智能人性化的风险",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1369,9 +1359,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
