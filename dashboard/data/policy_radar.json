@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T11:36:10Z",
+  "generated_at": "2026-12-23T11:51:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,7 +12,7 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
@@ -49,7 +49,7 @@
       "title": "Exclusive: Trump names Jarrod Agen as White House communications director - Axios",
       "summary": "Exclusive: Trump names Jarrod Agen as White House communications director Axios",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaHRoQlVkN3BiQmp4aVdPaDJsOWYtVjlsaFR1Y253bXhHYjZkejl2Z3FJQ2lLYzE1dDkxbWotNE5NUko3TXBQOGhnZXFZLXRVOEROb1Atdl9JZWNvS200U2J2VjJBbnkxNVhqRFFQa05ncjZpY3NreldiUEdROEFZT21LYjZKMW5xYmphUnV3VQ?oc=5",
-      "published_at": "2026-12-22T18:06:24Z",
+      "published_at": "2026-12-22T18:40:06Z",
       "date": "2026-12-22",
       "tags": [
         "白宫财政"
@@ -245,22 +245,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
-      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
-      "published_at": "2026-12-16T03:20:42Z",
-      "date": "2026-12-16",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "NPR",
       "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
       "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
@@ -317,6 +301,22 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
+      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
