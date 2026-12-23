@@ -69,3 +69,30 @@ def test_build_holding_dividends_detects_uup_ex_div_without_network(tmp_path: Pa
     assert res["events"][0]["ticker"] == "UUP"
     assert res["events"][0]["cash_broker_usd"] == 750.33
     assert res["summary"]["broker_equity_with_pending_div"] == 50190.76
+
+
+def test_shadow_race_ex_div_healing_and_no_double_counting(tmp_path: Path):
+    import pandas as pd
+    import shadow_race as sr
+
+    div_p = tmp_path / "holding_dividends.json"
+    div_p.write_text(
+        json.dumps({"events": [{"ticker": "UUP", "ex_date": "2026-12-21", "amount_per_share": 0.71324, "source": "invesco"}]}),
+        encoding="utf-8",
+    )
+    idx = pd.to_datetime(["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"])
+
+    # Case 1: Unadjusted Yahoo cliff (-2.62% on ex-date) -> must heal to ~-0.29% and preserve prior return
+    raw_df = pd.DataFrame({"UUP": [30.34, 30.49, 29.69, 29.68]}, index=idx)
+    c_adj, _, applied = sr._apply_unadjusted_ex_dividends(raw_df, raw_df.copy(), div_json_path=div_p)
+    assert len(applied) == 1
+    assert applied[0]["ticker"] == "UUP"
+    healed_ret = float(c_adj["UUP"].iloc[2] / c_adj["UUP"].iloc[1] - 1.0)
+    assert abs(healed_ret - (-0.00291)) < 0.0005
+    # Prior day return (12-17 -> 12-18) must be 100% invariant
+    assert abs(float(c_adj["UUP"].iloc[1] / c_adj["UUP"].iloc[0] - 1.0) - (30.49 / 30.34 - 1.0)) < 1e-9
+
+    # Case 2: Already back-adjusted by Yahoo (only -0.29% drop on ex-date) -> must skip (NO double-counting!)
+    c_adj2, _, applied2 = sr._apply_unadjusted_ex_dividends(c_adj, c_adj.copy(), div_json_path=div_p)
+    assert applied2 == []
+    assert float(c_adj2["UUP"].iloc[1]) == float(c_adj["UUP"].iloc[1])

@@ -409,6 +409,91 @@ def _simulate_shadow_ytd(
     }
 
 
+def _apply_unadjusted_ex_dividends(
+    close_all: pd.DataFrame,
+    open_all: pd.DataFrame,
+    div_json_path: Path | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, List[Dict[str, object]]]:
+    """Heal temporary Yahoo Finance ex-dividend backfill lag on Total-Return shadow series.
+
+    Uses standard CRSP backward adjustment strictly when the observed ex-date drop matches
+    an unadjusted payout (obs_ret <= -0.55 * div_yield). Automatically becomes a no-op as
+    soon as Yahoo back-adjusts historical prices, preventing double-counting.
+    Read-only to shadow_race.py; never modifies X16_THERM live trading or CSV ledgers.
+    """
+    events: Dict[tuple[str, str], Dict[str, object]] = {}
+    div_path = div_json_path if div_json_path is not None else (ROOT / "dashboard" / "data" / "holding_dividends.json")
+    if div_path.exists():
+        try:
+            raw = json.loads(div_path.read_text(encoding="utf-8"))
+            for ev in raw.get("events") or []:
+                tk = str(ev.get("ticker") or "").strip().upper()
+                exd = str(ev.get("ex_date") or "").strip()[:10]
+                amt = float(ev.get("amount_per_share") or ev.get("amount") or 0.0)
+                if tk and exd and amt > 0:
+                    events[(tk, exd)] = {"ticker": tk, "ex_date": exd, "amount": amt, "source": ev.get("source", "holding_dividends")}
+        except Exception:
+            pass
+    try:
+        from dashboard.build_holding_dividends import VERIFIED_DISTRIBUTIONS
+
+        for ev in VERIFIED_DISTRIBUTIONS:
+            tk = str(ev.get("ticker") or "").strip().upper()
+            exd = str(ev.get("ex_date") or "").strip()[:10]
+            amt = float(ev.get("amount") or 0.0)
+            if tk and exd and amt > 0 and (tk, exd) not in events:
+                events[(tk, exd)] = {"ticker": tk, "ex_date": exd, "amount": amt, "source": ev.get("source", "verified_registry")}
+    except Exception:
+        pass
+
+    if not events:
+        return close_all, open_all, []
+
+    c_adj = close_all.copy()
+    o_adj = open_all.copy()
+    applied: List[Dict[str, object]] = []
+    idx = c_adj.index
+
+    for (tk, exd), ev in sorted(events.items()):
+        if tk not in c_adj.columns:
+            continue
+        ex_ts = pd.Timestamp(exd)
+        pos = int(idx.searchsorted(ex_ts))
+        if pos <= 0 or pos >= len(idx):
+            continue
+        # Only adjust if the trading bar is within 3 calendar days of ex_date (handles weekend/holiday shifts)
+        if abs((idx[pos] - ex_ts).days) > 3:
+            continue
+        c_prev = float(c_adj[tk].iloc[pos - 1])
+        c_now = float(c_adj[tk].iloc[pos])
+        amt = float(ev["amount"])
+        if not (math.isfinite(c_prev) and math.isfinite(c_now) and c_prev > amt > 0):
+            continue
+        obs_ret = c_now / c_prev - 1.0
+        div_yield = amt / c_prev
+        # Guard against double-counting: only adjust if observed drop clearly reflects unadjusted ex-div cliff
+        if obs_ret > -0.55 * div_yield:
+            continue
+        factor = (c_prev - amt) / c_prev
+        if factor <= 0.5 or factor >= 1.0:
+            continue
+        mask = idx < idx[pos]
+        c_adj.loc[mask, tk] = c_adj.loc[mask, tk] * factor
+        if tk in o_adj.columns:
+            o_adj.loc[mask, tk] = o_adj.loc[mask, tk] * factor
+        healed_ret = c_now / float(c_adj[tk].iloc[pos - 1]) - 1.0
+        applied.append({
+            "ticker": tk,
+            "ex_date": exd,
+            "amount": round(amt, 5),
+            "raw_drop_pct": round(obs_ret * 100.0, 3),
+            "healed_total_ret_pct": round(healed_ret * 100.0, 3),
+            "factor": round(factor, 6),
+            "source": ev["source"],
+        })
+    return c_adj, o_adj, applied
+
+
 def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02") -> Dict[str, object]:
     df = m.load_prices()
     sectors = m._sector_map()
@@ -419,6 +504,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     close_all = close_all.loc[valid_dates]
     open_all = open_all.reindex(valid_dates)
     vol_all = vol_all.reindex(valid_dates)
+    close_all, open_all, ex_div_applied = _apply_unadjusted_ex_dividends(close_all, open_all)
 
     etf_cols = [c for c in close_all.columns if c in m.X11_ETF_SET]
     etf_close = close_all[etf_cols].copy()
@@ -487,6 +573,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         "history_sessions": int(len(valid_dates)),
         "stock_universe_count": int(len(stk_cols)),
         "ytd_start": start_date,
+        "ex_dividend_adjustments": ex_div_applied,
         "spy_benchmark": {"ytd_return_pct": spy_ret, "ytd_mdd_pct": spy_mdd, "nav_points": spy_nav_pts},
         "strategies": entries,
     }
