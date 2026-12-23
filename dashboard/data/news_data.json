@@ -1,12 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T00:21:50Z",
+  "generated_at": "2026-12-23T00:36:45Z",
   "market_news": [
     {
       "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1797985215,
+      "datetime": 1797985641,
       "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -185,24 +185,6 @@
       ]
     },
     {
-      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
-      "datetime": 1797974743,
-      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html",
@@ -268,6 +250,36 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
+      "datetime": 1797966008,
+      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -1235,29 +1247,29 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 5,
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
         "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
           },
           {
             "dir": "bullish",
-            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
-            "reason": "科技/半导体利好催化"
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1314,15 +1326,53 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 5,
+        "bearish_count": 6,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     ],
     "by_sector": {
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 5,
-        "net_score": 1,
+        "bullish_count": 5,
+        "bearish_count": 6,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1352,14 +1402,19 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
@@ -1456,9 +1511,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }
