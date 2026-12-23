@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T09:52:23Z",
+  "generated_at": "2026-12-23T10:06:37Z",
   "market_news": [
+    {
+      "headline": "The S&P 500 would be trading at 3,290 — if you take out all Fed decision days",
+      "source": "MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0V6U3JjaVFsNWdmLTc5dldUWWU5ZVdDSkNMODBYSmV0R1RYSmVTaG5qc1VhVjZxdzRKZFhWY1FGVzFidEl1LVFnOFhzNFd0MjdFRnU2UUY3RHVNcWhiYUdnTmp4TDg4cmlvLUFYTlVHX0swOXZqUEdlOGpTZ19OYjlMX3lpWndib1pHc2drNzQ5aklWSlJPWVBpNkoxXzVEVjhJSkFmYUxLbWlqY19zaTdnMVA3UFphVFE?oc=5",
+      "datetime": 1798019940,
+      "summary": "The S&P 500 would be trading at 3,290 — if you take out all Fed decision days MarketWatch",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "如果剔除所有美联储决策日，标准普尔 500 指数的交易价格将为 3,290 点"
+    },
     {
       "headline": "Ukrainian debt ‘unsustainable,’ IMF warns, ahead of holiday ceasefire with Russia",
       "source": "CNBC Top News",
@@ -10,7 +20,7 @@
       "summary": "The IMF approved $1.6 billion for Ukraine and warned that its debt remains unsustainable without further restructuring as Russian attacks strain the economy.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "国际货币基金组织在与俄罗斯的假期停火前警告乌克兰债务“不可持续”"
     },
     {
       "headline": "Is the S&P 500 Bottom In? PCE Could Put the Recovery to the Test",
@@ -20,7 +30,7 @@
       "summary": "Is the S&P 500 Bottom In? PCE Could Put the Recovery to the Test Investing.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数已触底吗？ PCE 可能会考验经济复苏"
     },
     {
       "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -30,7 +40,7 @@
       "summary": "The chip giant has been given the nickname the \"central bank of AI.\"",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "英伟达2026年700亿美元的投资狂潮加深了AI公司对芯片制造商的依赖"
     },
     {
       "headline": "META_TITLE_QUOTE",
@@ -40,8 +50,7 @@
       "summary": "META_TITLE_QUOTE Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
+      "headline_cn": "META_TITLE_QUOTE"
     },
     {
       "headline": "America's relationships and global order will be tested in 2027's electoral supercycle",
@@ -51,7 +60,7 @@
       "summary": "From the U.S. midterms to the ousting of Spain's longstanding government, 2026 was a pivotal year in global politics.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国的关系和全球秩序将在 2027 年的选举超级周期中受到考验"
     },
     {
       "headline": "U.S. court finds FBI violated domestic surveillance rules",
@@ -61,7 +70,7 @@
       "summary": "U.S. intelligence officials released a court ruling showing that the FBI had violated rules governing a contentious domestic surveillance program.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国法院裁定联邦调查局违反国内监控规则"
     },
     {
       "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
@@ -71,7 +80,7 @@
       "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧"
     },
     {
       "headline": "Japan’s megabanks are betting billions on India’s credit boom",
@@ -81,14 +90,7 @@
       "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元"
     },
     {
       "headline": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
@@ -98,24 +100,7 @@
       "summary": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stay Ahead of Market Uncertainty With SLDE, RELY and LB",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVkFYRGhPellzWkxWUERfYWZJYXRYb1hPdkJUVGpBd1lvZWVvbTBHRGlMMy0yd25sZDkwVHlxb1BybDRlNEZYbldSMTFPZTN6ZUcweUxIdnRFTWJmRHhsN19aSWQ1eUhHcFJxRTBqZnc3aEdNcTM2TXFUNzd4ZTJVemhFcEJOblAwUFNkekJtbU1XMnlaMU4yYzhUeTBPYkJ5QU1WaXdnSnY3YUF5QlpCTlZKb1ViUVBCcHQxWlBpS1kzanNFeVFMcmtZclh2QkpoZE5CRnJ3?oc=5",
-      "datetime": 1798001069,
-      "summary": "Stay Ahead of Market Uncertainty With SLDE, RELY and LB The Globe and Mail",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "专家表示，OpenAI 的“婚礼”报告显示了人工智能人性化的风险"
     },
     {
       "headline": "Trump says 'no immediate plan' for new military action against Iran",
@@ -125,7 +110,7 @@
       "summary": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot, hours after Benjamin Netanyahu urged new strikes on Iran.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "特朗普表示“没有立即计划”对伊朗采取新的军事行动"
     },
     {
       "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
@@ -135,7 +120,7 @@
       "summary": "Clint Eastwood, who portrayed characters such as Dirty Harry and \"The Man with No Name\" before becoming an Oscar-winning director, has died at the age of 96.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "著名硬汉演员、奥斯卡获奖导演克林特·伊斯特伍德去世，享年 96 岁"
     },
     {
       "headline": "U.S. stock futures steady after Wall St declines on AI chip export curbs",
@@ -145,15 +130,7 @@
       "summary": "U.S. stock futures steady after Wall St declines on AI chip export curbs Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定"
     },
     {
       "headline": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks",
@@ -163,15 +140,7 @@
       "summary": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍"
     },
     {
       "headline": "U.S Stock Market prediction: Will S&P 500, Nasdaq, Dow Jones lead Wall Street to major fall ahead of Chris",
@@ -181,21 +150,7 @@
       "summary": "U.S Stock Market prediction: Will S&P 500, Nasdaq, Dow Jones lead Wall Street to major fall ahead of Chris The Economic Times",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌"
     },
     {
       "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
@@ -205,15 +160,7 @@
       "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级"
     },
     {
       "headline": "Wednesday's big stock stories: What’s likely to move the market in the next trading session",
@@ -223,27 +170,7 @@
       "summary": "The S&P 500 snapped a four-day rally on Tuesday as chip stocks sold off after Congress passed an AI chip export control measure.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "周三的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
@@ -253,8 +180,7 @@
       "summary": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "为什么富有的亚洲买家花费数百万美元购买瑞士阿尔卑斯山的房屋",
-      "sector_impacts": []
+      "headline_cn": "为什么富有的亚洲买家花费数百万美元购买瑞士阿尔卑斯山的房屋"
     },
     {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
@@ -264,15 +190,7 @@
       "summary": "Inverse ETFs that bet against the chip giant are surging in the fourth quarter, but they aren't the best funds for long-term investors.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思"
     },
     {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
@@ -282,27 +200,7 @@
       "summary": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定"
     },
     {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
@@ -312,8 +210,7 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
-      "sector_impacts": []
+      "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等"
     },
     {
       "headline": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
@@ -323,8 +220,7 @@
       "summary": "Wall Street lower on AI worries, Middle East attacks push up oil prices Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "华尔街因人工智能担忧而走低，中东袭击推高油价",
-      "sector_impacts": []
+      "headline_cn": "华尔街因人工智能担忧而走低，中东袭击推高油价"
     },
     {
       "headline": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
@@ -334,8 +230,7 @@
       "summary": "SpaceX concluded its latest test flight by successfully catching the upper stage of the Starship rocket after previously catching the booster.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器",
-      "sector_impacts": []
+      "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器"
     },
     {
       "headline": "Why AI Could Permanently Change How We Value The S&P 500 (NYSEARCA:SPY)",
@@ -345,8 +240,7 @@
       "summary": "Why AI Could Permanently Change How We Value The S&P 500 (NYSEARCA:SPY) Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "为什么人工智能可以永久改变我们对标准普尔 500 指数的估值方式 (NYSEARCA:SPY)",
-      "sector_impacts": []
+      "headline_cn": "为什么人工智能可以永久改变我们对标准普尔 500 指数的估值方式 (NYSEARCA:SPY)"
     },
     {
       "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
@@ -356,15 +250,7 @@
       "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选"
     },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
@@ -374,8 +260,7 @@
       "summary": "Big Blue has been rallying on growing optimism around its quantum business.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”",
-      "sector_impacts": []
+      "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”"
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -385,8 +270,7 @@
       "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
-      "sector_impacts": []
+      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响"
     },
     {
       "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
@@ -396,15 +280,7 @@
       "summary": "Nvidia's steep valuation discount and strong earnings growth present a compelling buying opportunity despite political and leadership uncertainty.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "英伟达的交易价格大幅折扣。我不会放弃这个机会",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "英伟达的交易价格大幅折扣。我不会放弃这个机会"
     }
   ],
   "ticker_news": {
@@ -1213,218 +1089,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
-    "top_bullish": [],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 6,
-        "net_score": -4,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 6,
-        "net_score": -4,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Japan’s megabanks are betting billions on India’s credit boom",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }
