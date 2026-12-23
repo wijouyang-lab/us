@@ -1,22 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T00:06:54Z",
+  "generated_at": "2026-12-23T00:21:50Z",
   "market_news": [
-    {
-      "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
-      "datetime": 1797983121,
-      "summary": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
     {
       "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1797982751,
+      "datetime": 1797985215,
       "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -28,6 +18,65 @@
           "reason": "科技/半导体利空承压"
         }
       ]
+    },
+    {
+      "headline": "Wednesday's big stock stories: What’s likely to move the market in the next trading session",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/wednesdays-big-stock-stories-whats-likely-to-move-the-market.html",
+      "datetime": 1797984525,
+      "summary": "The S&P 500 snapped a four-day rally on Tuesday as chip stocks sold off after Congress passed an AI chip export control measure.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Jim Cramer says these 5 stocks would make great Christmas gifts for your kids",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/jim-cramer-these-5-stocks-could-be-the-best-christmas-gifts-for-kids.html",
+      "datetime": 1797983811,
+      "summary": "CNBC’s Jim Cramer recommended five stocks to buy for your kids this Christmas and hold for years: SpaceX, Anthropic, Eli Lilly, Amazon and Apple.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cramer's lightning round: Buy IBM",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/cramers-lightning-round-buy-ibm.html",
+      "datetime": 1797983701,
+      "summary": "\"Mad Money\" host Jim Cramer rings the lightning round bell, which means he's giving his answers to callers' stock questions at rapid speed.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+      "datetime": 1797983121,
+      "summary": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
@@ -96,6 +145,17 @@
       ]
     },
     {
+      "headline": "How major US stock indexes fared Tuesday 12/22/2026",
+      "source": "KVUE",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd2dwY0xneVVuMDJOczM1QlROaDlYczFuTFVUQXd5N2t1OUlSMklIZU1FQjFUd2p1aGhYemlKUmYxNWkxVVhyOXIyVFV6d3lfMENmTkt6SG53SlBVYUxZOC04a01KbkM5NldObTROWnRNM1Y1bWcwcGZMbFRBbllTemQteFBBenZvdVM4T0dCbVdTOG5hOE1oZF9jeTdNNURIU1pHZ2lZeUFtYTVJNmRCZDNvVk44SlA2djlPTkRGSjZRc090REN4bWxsYk1Ld1N6dFZlMXB5b1pUMHNNUGRobQ?oc=5",
+      "datetime": 1797978418,
+      "summary": "How major US stock indexes fared Tuesday 12/22/2026 KVUE",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "2026 年 12 月 22 日星期二美国主要股指表现如何",
+      "sector_impacts": []
+    },
+    {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
@@ -104,27 +164,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
-      "datetime": 1797976507,
-      "summary": "Wall Street lower on AI worries, Middle East attacks push up oil prices Reuters",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US CDC sets out plan to regain measles elimination status",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/us-cdc-sets-out-plan-to-regain-measles-elimination-status.html",
-      "datetime": 1797976499,
-      "summary": "The US CDC released a five-point plan Tuesday to reduce measles cases, which have reached their highest level in decades.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "美国疾病预防控制中心制定计划恢复麻疹消除地位",
       "sector_impacts": []
     },
     {
@@ -215,17 +254,6 @@
       ]
     },
     {
-      "headline": "Trump says his library foundation is buying Red Cross HQ for $25 million in White House expansion project",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/trump-red-cross-washington-dc-headquarters.html",
-      "datetime": 1797966859,
-      "summary": "Trump said that the \"main purpose\" of the purchase is to make the Red Cross building \"a part of\" the adjoining White House complex.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普表示，他的图书馆基金会将斥资 2500 万美元购买红十字会总部，用于白宫扩建项目",
-      "sector_impacts": []
-    },
-    {
       "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
       "source": "Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
@@ -240,36 +268,6 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
-      "datetime": 1797966008,
-      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -294,6 +292,29 @@
       "market_relevant": true,
       "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
       "sector_impacts": []
+    },
+    {
+      "headline": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+      "datetime": 1797964848,
+      "summary": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -403,17 +424,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Christmas tree indicator points to cautious consumer spending",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
-      "datetime": 1797953255,
-      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "圣诞树指标表明消费者支出谨慎",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1228,26 +1238,40 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 1,
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 6,
+        "bearish_count": 5,
         "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
-            "reason": "金融/券商利空承压"
+            "title": "Stock futures tick higher as release of Fed’s preferred inflation gaug",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bullish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率偏高支撑银行净息差"
-          },
+            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
-            "reason": "金融/券商利好催化"
+            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
+            "reason": "能源/原油利好催化"
           }
         ]
       }
@@ -1257,9 +1281,14 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -1268,26 +1297,17 @@
         ]
       },
       {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "进口商品关税推高零售成本"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -1300,9 +1320,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 6,
         "bearish_count": 5,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1310,14 +1330,14 @@
             "reason": "科技/半导体利空承压"
           },
           {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
             "dir": "bullish",
             "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "由于美国芯片限制的影响，亚洲股市将下跌：市场结束",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1332,19 +1352,14 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
@@ -1356,10 +1371,16 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
+            "reason": "能源/原油利好催化"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
@@ -1373,9 +1394,14 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -1387,9 +1413,14 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wednesday's big stock stories: What’s likely to move the market in the",
+            "reason": "进口商品关税推高零售成本"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -1425,15 +1456,9 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       }
     }
   }
