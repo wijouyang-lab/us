@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T12:06:12Z",
+  "generated_at": "2026-12-23T12:21:07Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,36 +12,21 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 10,
-    "关税贸易": 12,
+    "白宫财政": 11,
+    "关税贸易": 13,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
-  "zh_translated_count": 47,
+  "high_impact_count": 24,
+  "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Nextgov/FCW",
-      "title": "White House tells agencies to enforce existing laws on AI - Nextgov/FCW",
-      "summary": "White House tells agencies to enforce existing laws on AI Nextgov/FCW",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ2VfR0dMZkhMM0NiZllIS2pPRXB5V2RVSkVSX083RXlDU3lqYUliOGZQdnBvaktyODc1UHJEMjVlZS1LZ1R6dW9jSHd0Z3VjaGJ0VTVEVTg4UzJjMmpQcDdUbjhXenhlcENGeVlfVzlodHgyQ01FWFBzM0lELWo1ck4wYmNDbTR4SkxNeXB0OFE1ZGVBVEc1SG1YbXlfekhMbTZrMFJyM3haQ2tzZGRvenNQX0ZxQQ?oc=5",
-      "published_at": "2026-12-22T20:29:00Z",
-      "date": "2026-12-22",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": ""
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -49,7 +34,7 @@
       "title": "Exclusive: Trump names Jarrod Agen as White House communications director - Axios",
       "summary": "Exclusive: Trump names Jarrod Agen as White House communications director Axios",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaHRoQlVkN3BiQmp4aVdPaDJsOWYtVjlsaFR1Y253bXhHYjZkejl2Z3FJQ2lLYzE1dDkxbWotNE5NUko3TXBQOGhnZXFZLXRVOEROb1Atdl9JZWNvS200U2J2VjJBbnkxNVhqRFFQa05ncjZpY3NreldiUEdROEFZT21LYjZKMW5xYmphUnV3VQ?oc=5",
-      "published_at": "2026-12-22T18:40:06Z",
+      "published_at": "2026-12-22T18:12:14Z",
       "date": "2026-12-22",
       "tags": [
         "白宫财政"
@@ -72,6 +57,22 @@
       ],
       "impact": "high",
       "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
+      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+      "published_at": "2026-12-21T21:41:00Z",
+      "date": "2026-12-21",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -119,6 +120,22 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
+      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
+      "published_at": "2026-12-18T22:31:09Z",
+      "date": "2026-12-18",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
@@ -305,6 +322,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
+      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "The White House (.gov)",
       "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
       "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
@@ -317,21 +349,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
@@ -442,17 +459,17 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US opens tariff probes into imported batteries, storage systems - Reuters",
-      "summary": "US opens tariff probes into imported batteries, storage systems Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRUJWRE5kYThhdzY2YmpwY09pTVZrdzAxejN3V20xVHl3NkdvdW5NcjE5Z09uUVR1UkJCaUMxUkZQMlNVTU5Va2N4QldEYWI4bzhGVHBrbnNuWnQzQjJ0ZHJPMXJOdHF2d2h0cDIyZXdRamxWblpyNkotUW5RZF9wNXNLNndUMUpGUFZrbGFmNndYV3hrRmc0NTBqaU92ZjFTM0pDZW96UGpYZlE?oc=5",
-      "published_at": "2026-12-11T08:00:00Z",
-      "date": "2026-12-11",
+      "publisher": "The White House (.gov)",
+      "title": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief - The White House (.gov)",
+      "summary": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPajhSYmxwWk5GeVY3d3Z3LWZyWjR3QTJEcW5vT25KQWFVbml0Sld3UG1TMlVPY1pXMUkxWWRyaHpERTdMaVlhTlV3WVlIV0VYdFNTRVFZSE5lZGZ1N1VqejlnZ2poOVluczJ3TlNmcEJSbFZlTWcxY1NBcE5MTDBjQzhmWUFCdDBqV2pDVVNtaW9zSVBRSzQ5bDlfUThKX2tFbElxM2gzMUdjYVl4azVwMWE2S05JR19FdmhSeVphYw?oc=5",
+      "published_at": "2026-12-10T08:00:00Z",
+      "date": "2026-12-10",
       "tags": [
-        "关税贸易"
+        "白宫财政"
       ],
-      "impact": "high",
-      "title_zh": "美国对进口电池、存储系统展开关税调查 - 路透中文网"
+      "impact": "medium",
+      "title_zh": "特朗普总统的能源主导议程带来真正的缓解，天然气价格暴跌 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -469,21 +486,6 @@
       ],
       "impact": "high",
       "title_zh": "在特朗普关税阴影下，莫迪前往欧洲和加拿大达成大型贸易协议 - 半岛电视台"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief - The White House (.gov)",
-      "summary": "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPajhSYmxwWk5GeVY3d3Z3LWZyWjR3QTJEcW5vT25KQWFVbml0Sld3UG1TMlVPY1pXMUkxWWRyaHpERTdMaVlhTlV3WVlIV0VYdFNTRVFZSE5lZGZ1N1VqejlnZ2poOVluczJ3TlNmcEJSbFZlTWcxY1NBcE5MTDBjQzhmWUFCdDBqV2pDVVNtaW9zSVBRSzQ5bDlfUThKX2tFbElxM2gzMUdjYVl4azVwMWE2S05JR19FdmhSeVphYw?oc=5",
-      "published_at": "2026-12-10T08:00:00Z",
-      "date": "2026-12-10",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统的能源主导议程带来真正的缓解，天然气价格暴跌 - 白宫 (.gov)"
     },
     {
       "category": "fed_monetary",
