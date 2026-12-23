@@ -1,16 +1,66 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T20:51:54Z",
+  "generated_at": "2026-12-23T21:21:43Z",
   "market_news": [
     {
-      "headline": "S&P 500 gains, shaking off a hot inflation report, as markets look to continue year-end rebound: Live updates",
+      "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
+      "datetime": 1798060639,
+      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave"
+    },
+    {
+      "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+      "datetime": 1798060548,
+      "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月"
+    },
+    {
+      "headline": "Dow closes above 50,000 as year-end rally gains steam, U.S.-China trade truce extended: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1798058573,
+      "datetime": 1798060166,
       "summary": "The S&P 500 rose on Wednesday as the year-end rally resumed, with investors looking past data showing a three-year high in core inflation.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数上涨，摆脱了热门通胀报告，市场预计年底将继续反弹：实时更新"
+      "headline_cn": "随着年底反弹势头增强，美中贸易休战延长，道指收于 50,000 点上方：实时更新"
+    },
+    {
+      "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+      "datetime": 1798059756,
+      "summary": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大"
+    },
+    {
+      "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+      "datetime": 1798059722,
+      "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验"
+    },
+    {
+      "headline": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnNfYkdvWldzdl9NV0wzQnZGb0tNdkQyNFNsYzgzZW5XSWRLV2trWjgtRFE3OXV4X1BkUk96amN6NkdGZl9lY3hxT1Qxdlp4aTVxR1hPcEpWV2Q5bDduZWJJbWRYaUdTN2FSTlB0SFRqcTQ5cmpSSkJfeWxpdG9TNXR2UFlkX1NCNUNIbDV5Umd6WGVpSTZrUEI4WmpLengya2JCdUJabUZYck5YVTE4RkJDSkZwU3c4WlpnXzdVNTMtdzdi?oc=5",
+      "datetime": 1798058641,
+      "summary": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy? The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "Nvidia 现在的市盈率是 15 倍，低于标准普尔 500 指数。这是理所当然的买入吗？"
     },
     {
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
@@ -43,24 +93,14 @@
       "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结"
     },
     {
-      "headline": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
-      "datetime": 1798054141,
-      "summary": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution Reuters",
+      "headline": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeGJVb081WDNBazR4R2h1TTB4UEY5QW1vcmVfX3JrN29PNHZNSWMwQ1FYeTlsQTRuc1BOZW9aOERkc2haQkIyVXNLaEZMSGJrYmQ1OWJieW1TdjZpZURZTGEyZWJyN2NuZnZCWGRMSnZfNzVRMWh6SjNJVmFaSFBGeFQwWTZGMTg0blVUMkprOEJick51cFpUSWlYNmV2N2xEVkVNek9ZS1ppbmpEVks0TzJQZ1lPUQ?oc=5",
+      "datetime": 1798054944,
+      "summary": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "华尔街因英伟达而上涨，但由于通胀数据引发谨慎，交易波动"
-    },
-    {
-      "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-      "datetime": 1798051801,
-      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave"
+      "headline_cn": "随着主要通胀数据降温、英伟达复苏，美国股市上涨"
     },
     {
       "headline": "U.S. new home sales drop to more than four-year low in November",
@@ -93,16 +133,6 @@
       "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法"
     },
     {
-      "headline": "US Stock Futures Steady as Traders Await Key PCE Inflation Print",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeGJVb081WDNBazR4R2h1TTB4UEY5QW1vcmVfX3JrN29PNHZNSWMwQ1FYeTlsQTRuc1BOZW9aOERkc2haQkIyVXNLaEZMSGJrYmQ1OWJieW1TdjZpZURZTGEyZWJyN2NuZnZCWGRMSnZfNzVRMWh6SjNJVmFaSFBGeFQwWTZGMTg0blVUMkprOEJick51cFpUSWlYNmV2N2xEVkVNek9ZS1ppbmpEVks0TzJQZ1lPUQ?oc=5",
-      "datetime": 1798049068,
-      "summary": "US Stock Futures Steady as Traders Await Key PCE Inflation Print Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美国股市期货稳定，交易者等待关键的个人消费支出通胀数据"
-    },
-    {
       "headline": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
@@ -111,16 +141,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "特朗普将签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减"
-    },
-    {
-      "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
-      "datetime": 1798048093,
-      "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验"
     },
     {
       "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
@@ -233,16 +253,6 @@
       "headline_cn": "调查显示共和党人对特朗普领导下的经济失去信心"
     },
     {
-      "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
-      "datetime": 1798033898,
-      "summary": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "一类新型药物可能会重塑一种常见血癌的治疗方法。强生 (J&J) 处于领先地位"
-    },
-    {
       "headline": "Stock Market Today: Dow, S&P 500 and Nasdaq 100 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KOD",
       "source": "Benzinga",
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeHllNGE2dmNsRndrYUt5RENaWjFQNndLak4tWVpZMGZOSEtmVzZ2UXhwMFA5bzVidHVKSmE3TTQxcFZBaklBUWtOQXhTTlFkVDlVaXFrOU1obElSVXAzQlZDTjlwV2NfZkJ0SkpoLURpQzR2V3JxVkFuVGF5aHduN2RLMUNwbFNRWXdKSnp6S2dxY01GeEg0bS12bExMVFZydDJiRnEtX2l4WnNVRkRJam1jd045Q2dGRVIwc3hmdDkwRHpFVDRvNVRONkxEanZ5RmE2Wld3TU9ZZ3p1VnhuQ09QWHY?oc=5",
@@ -271,16 +281,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "现在持有 S&P 500 ETF 的隐藏风险"
-    },
-    {
-      "headline": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
-      "datetime": 1798027201,
-      "summary": "AI developers are betting they can convince users and businesses that their new voice capabilities are worth paying for.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "AI进入语音时代 OpenAI、Anthropic、Meta 争夺用户"
     }
   ],
   "ticker_news": {
