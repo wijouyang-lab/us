@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T23:06:14Z",
+  "generated_at": "2026-12-23T23:21:05Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,14 +16,14 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
+    "关税贸易": 11,
     "白宫财政": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
   "high_impact_count": 22,
-  "zh_translated_count": 47,
+  "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -134,21 +134,6 @@
       ],
       "impact": "high",
       "title_zh": "索尼击败了寻求分享特朗普关税退款的消费者诉讼 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "Trump Accounts Top $13 Billion as President Trump Urges Parents to Claim Their Children's Accounts TODAY! - The White House (.gov)",
-      "summary": "Trump Accounts Top $13 Billion as President Trump Urges Parents to Claim Their Children's Accounts TODAY! The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOFNBNWxTUVVLZ09wRTY0Vi1zTHlQTkh2UU1tZlBoRndpNU82ZjhocU1rNlQ5c1lHYlJtZjNVckkwR25GVmRjUWc4YzRZOWhmdVJaZHNsV19kUmNQMUxZdERoQ0JSSWwtdjhlRUxTY29hb3d5Q3luU1Z3WlpEb0NRMmZHREQ2NWFQYmxsTldRR25uU0xlb1IybzExbVRKOXVqM3hLbXRiMmxScERNRmtDWHR0eXExSHd4MFMtQVh6OUFTYTl6TXpndTc2cm56R1Rzd3hRMTNTOWxnUEl6VHVOZw?oc=5",
-      "published_at": "2026-12-21T20:30:05Z",
-      "date": "2026-12-21",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": ""
     },
     {
       "category": "sec_regulatory",
@@ -347,6 +332,22 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
+      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
