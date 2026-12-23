@@ -276,13 +276,33 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
           +'<td>'+stopCell+'</td>'
           +'</tr>';
       }).join('');
-      posEl.innerHTML=tblShell(
+      posEl.innerHTML='<div id="momDivBannerSlot"></div>'+tblShell(
         '当前持仓明细 ('+openPos.length+' 只)',
         'US-50000-001 · '+esc(s.name||'X15_APEX')+' <button type="button" id="momExportCsvBtn" style="margin-left:8px;padding:3px 9px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">📥 导出对账 CSV</button>',
         ['代码','股数','均价','现价','市值','占比','浮盈亏','移动止损线'],
         posRows,
         true
       );
+      fetch('./dashboard/data/holding_dividends.json?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(dv){
+          var slot=document.getElementById('momDivBannerSlot');
+          if(!slot||!dv||!dv.has_active_notice) return;
+          var evs=dv.events||[], sm=dv.summary||{};
+          if(!evs.length) return;
+          var itemsHtml=evs.map(function(e){
+            var stLbl=e.status==='PENDING_PAYOUT'?'在途待派息 ('+esc(e.pay_date)+' 到账)':'近期已派息';
+            return '<strong>'+esc(e.ticker)+'</strong>（'+esc(e.ex_date)+' 除息 $'+Number(e.dividend_per_share||0).toFixed(4)+'/股 × '+Number(e.shares_broker||0).toFixed(0)+'股 ≈ <strong style="color:#15803d">+$'+Number(e.cash_broker_usd||0).toFixed(2)+'</strong> · '+stLbl+'）';
+          }).join(' &nbsp;|&nbsp; ');
+          var eqReal=sm.broker_equity_with_pending_div;
+          var retReal=sm.total_return_with_div_pct;
+          var realTxt=(eqReal!==null&&eqReal!==undefined)?(' · 含在途分红真实总净值约 <strong style="color:#15803d">$'+Number(eqReal).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' ('+(Number(retReal||0)>=0?'+':'')+Number(retReal||0).toFixed(2)+'%)</strong>'):'';
+          slot.innerHTML='<div style="margin-bottom:10px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;color:#78350f;font-size:12.5px;line-height:1.6">'
+            +'<div style="font-weight:800;margin-bottom:3px">💰 持仓除息与在途现金分红提示（总计 +$'+Number(sm.total_recent_div_broker_usd||0).toFixed(2)+realTxt+'）</div>'
+            +'<div>'+itemsHtml+'</div>'
+            +'<div style="font-size:11.5px;opacity:.9;margin-top:3px">ℹ️ '+esc(dv.explanation_zh||'')+'</div>'
+            +'</div>';
+        }).catch(function(){});
       var expBtn=document.getElementById('momExportCsvBtn');
       if(expBtn){
         expBtn.onclick=function(){

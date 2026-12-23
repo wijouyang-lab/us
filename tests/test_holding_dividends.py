@@ -1,0 +1,71 @@
+"""Unit tests for holding ex-dividend banner payload & dividend-aware Kill-Switch drift protection."""
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+from brokers.kill_switch import KillSwitchConfig, evaluate_kill_switch
+from dashboard.build_holding_dividends import build_holding_dividends
+
+
+def test_kill_switch_allows_verified_dividend_credit_but_still_blocks_losses(tmp_path: Path):
+    meta = tmp_path / "mom_stop12_5_meta.json"
+    meta.write_text(json.dumps({"equity": 49400.0}), encoding="utf-8")
+    div_p = tmp_path / "dashboard" / "data" / "holding_dividends.json"
+    div_p.parent.mkdir(parents=True, exist_ok=True)
+    div_p.write_text(
+        json.dumps({"summary": {"total_recent_div_broker_usd": 806.19}}),
+        encoding="utf-8",
+    )
+
+    # Case 1: Broker equity +$820 (+1.66% raw > 1.5%), but explained by +$806.19 dividend -> MUST PASS!
+    rep_ok = evaluate_kill_switch(
+        today_ny="2026-12-28",
+        broker_equity=50220.0,
+        recent_orders=[],
+        planned_sides=[],
+        price_history_csv=None,
+        meta_json=meta,
+        config=KillSwitchConfig(max_equity_drift_pct=0.015),
+    )
+    assert rep_ok.triggered is False
+    assert rep_ok.checks["equity_drift"]["ok"] is True
+    assert rep_ok.checks["equity_drift"]["dividend_adjusted_usd"] == 806.19
+
+    # Case 2: Broker equity drops -$1,000 (-2.02%) -> dividend adjustment MUST NOT mask a real loss!
+    rep_loss = evaluate_kill_switch(
+        today_ny="2026-12-28",
+        broker_equity=48400.0,
+        recent_orders=[],
+        planned_sides=[],
+        price_history_csv=None,
+        meta_json=meta,
+        config=KillSwitchConfig(max_equity_drift_pct=0.015),
+    )
+    assert rep_loss.triggered is True
+    assert rep_loss.checks["equity_drift"]["ok"] is False
+
+
+def test_build_holding_dividends_detects_uup_ex_div_without_network(tmp_path: Path, monkeypatch):
+    (tmp_path / "mom_stop12_5_positions.csv").write_text(
+        "portfolio_id,strategy_id,ticker,shares,entry_price,entry_date,cost_basis,stop_price,last_price,market_value,unrealized_pnl,weight_pct,status,signal_date\n"
+        "US-50000-001,X16_THERM,UUP,1057.26,30.125,2026-12-11,31881.85,0,29.68,31379.52,-502.33,63.5,OPEN,2026-12-10\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "mom_stop12_5_meta.json").write_text(json.dumps({"equity": 49402.67}), encoding="utf-8")
+    dd = tmp_path / "dashboard" / "data"
+    dd.mkdir(parents=True, exist_ok=True)
+    (dd / "broker_paper.json").write_text(
+        json.dumps({"account": {"equity": 49440.43}, "positions": [{"symbol": "UUP", "qty": 1052, "avg_entry_price": 30.18, "current_price": 29.7}]}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr("dashboard.build_holding_dividends._fetch_yf_dividends", lambda tk, since_date: ([], None))
+    out_p = dd / "holding_dividends.json"
+    res = build_holding_dividends(root=tmp_path, output_path=out_p, today=date(2026, 12, 23))
+    assert res["has_active_notice"] is True
+    assert len(res["events"]) == 1
+    assert res["events"][0]["ticker"] == "UUP"
+    assert res["events"][0]["cash_broker_usd"] == 750.33
+    assert res["summary"]["broker_equity_with_pending_div"] == 50190.76

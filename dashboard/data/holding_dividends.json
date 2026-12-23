@@ -1,0 +1,47 @@
+{
+  "schema": "holding_dividends.v1",
+  "generated_at": "2026-12-23T15:15:04Z",
+  "asof_date": "2026-12-23",
+  "has_active_notice": true,
+  "events": [
+    {
+      "ticker": "SHY",
+      "ex_date": "2026-12-18",
+      "pay_date": "2026-12-25",
+      "dividend_per_share": 0.266,
+      "shares_broker": 210.0,
+      "shares_csv": 210.45,
+      "cash_broker_usd": 55.86,
+      "cash_csv_usd": 55.98,
+      "status": "PENDING_PAYOUT",
+      "source": "yfinance_dividends",
+      "note": "yfinance 官方除息记录"
+    },
+    {
+      "ticker": "UUP",
+      "ex_date": "2026-12-21",
+      "pay_date": "2026-12-28",
+      "dividend_per_share": 0.71324,
+      "shares_broker": 1052.0,
+      "shares_csv": 1057.26,
+      "cash_broker_usd": 750.33,
+      "cash_csv_usd": 754.08,
+      "status": "PENDING_PAYOUT",
+      "source": "invesco_official_verified",
+      "note": "Invesco DB US Dollar Index Bullish Fund 年度大额派息（一年一次）"
+    }
+  ],
+  "upcoming": [],
+  "summary": {
+    "total_recent_div_broker_usd": 806.19,
+    "total_recent_div_csv_usd": 810.06,
+    "pending_payout_broker_usd": 806.19,
+    "paid_recent_broker_usd": 0,
+    "broker_equity_reported": 49440.43,
+    "csv_equity_reported": 49402.67,
+    "broker_equity_with_pending_div": 50246.62,
+    "csv_equity_with_total_div": 50212.73,
+    "total_return_with_div_pct": 0.49
+  },
+  "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；在途现金分红将于派息日（Pay Date）自动入账。"
+}

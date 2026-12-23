@@ -215,15 +215,31 @@ def evaluate_kill_switch(
     }
 
     # --- Check 4: Local CSV Ledger vs Broker Equity Drift (> 1.5%) ---
+    # Dividend-aware protection: when a held ETF/stock pays a cash dividend (e.g. UUP annual payout)
+    # credited to broker cash while local CSV doesn't book cash dividends, credit up to the verified
+    # recent holding dividend amount ONLY when broker_equity > csv_equity so genuine losses still trip.
     drift_pct: Optional[float] = None
     csv_eq: Optional[float] = None
+    div_adj_usd = 0.0
     drift_ok = True
     if meta_json is not None and meta_json.exists() and broker_equity > 0:
         try:
             meta = json.loads(meta_json.read_text(encoding="utf-8"))
             if meta.get("equity") is not None and float(meta["equity"]) > 0:
                 csv_eq = float(meta["equity"])
-                drift_pct = (broker_equity / csv_eq) - 1.0
+                eff_csv_eq = csv_eq
+                if broker_equity > csv_eq:
+                    div_p = meta_json.parent / "dashboard" / "data" / "holding_dividends.json"
+                    if div_p.exists():
+                        try:
+                            dv = json.loads(div_p.read_text(encoding="utf-8"))
+                            rec_div = float((dv.get("summary") or {}).get("total_recent_div_broker_usd") or 0.0)
+                            if rec_div > 0:
+                                div_adj_usd = min(rec_div, broker_equity - csv_eq)
+                                eff_csv_eq = csv_eq + div_adj_usd
+                        except Exception:
+                            pass
+                drift_pct = (broker_equity / eff_csv_eq) - 1.0
                 if abs(drift_pct) > cfg.max_equity_drift_pct:
                     drift_ok = False
                     reasons.append(
@@ -237,6 +253,7 @@ def evaluate_kill_switch(
         "ok": drift_ok,
         "csv_equity": round(csv_eq, 2) if csv_eq is not None else None,
         "broker_equity": round(broker_equity, 2),
+        "dividend_adjusted_usd": round(div_adj_usd, 2),
         "drift_pct": round(drift_pct * 100.0, 3) if drift_pct is not None else None,
         "limit_pct": round(cfg.max_equity_drift_pct * 100.0, 2),
     }
