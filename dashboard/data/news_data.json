@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T13:06:49Z",
+  "generated_at": "2026-12-23T13:21:51Z",
   "market_news": [
+    {
+      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
+      "datetime": 1798030973,
+      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
+      "datetime": 1798030780,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Here are Wednesday's biggest analyst calls: Apple, Anthropic, SpaceX, Nvidia, Disney, Dollar General & more",
       "source": "CNBC Top News",
@@ -51,16 +71,6 @@
       ]
     },
     {
-      "headline": "The S&P 500 winning streak was snapped. Here’s why 309 stocks tell a different story.",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOT2hLcUZyZjlSX2k3UGlxSmNIU3RvSzdnbkoycFdwRVRVMVdyd2lQQ0dxRE5zV3ZfMFZNWHVSUm1Lbm1kMFB1TWxEZUNldXhOcnRvU2pwSlcxYXhOQnJjeFJ3UFVweVJJRlg2TDAzeTFUMEV0YkJsWk5BMHRTZjQ2UDYta1lya2RJMzRjUDVZNjNxeFZCT1duc0ZLdDlEZHhBbEhLT1NBQW5ZMUo0MkpoOUNWWDhGcFI3cXRJTnhMc2xpTE0?oc=5",
-      "datetime": 1798027500,
-      "summary": "The S&P 500 winning streak was snapped. Here’s why 309 stocks tell a different story. MarketWatch",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
@@ -79,6 +89,23 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors?",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbk9oYVVHZS1PTFUydllIU1ZhZEZiZnp4WnBzRHU1ZjVVRVhma1FCMmI0XzRFaXZ5VlFMekVzb2NpckZSQnFpSGh4dS1uN3luSGMwbk9hSjROdzY3cU1WZEJMRGd1cnlPNlR0NmxSWDM0cS1Rd2MxUU5iZlg2TmFvREg5Z1BpM0NjT1l3ZFN3MmhCUXJXT0pScWNSR0FUbi1EX3VfbGpfdHcycEE?oc=5",
+      "datetime": 1798024800,
+      "summary": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors? Nasdaq",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
@@ -101,16 +128,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1798023955,
-      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
       "source": "Fortune",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBrVGpUMWQyVzhoWWk1WjJ1ZUZxZEl1eUc1b1A4Z1J3SFdCeGxjZHFEMnl1eUN1amlJTHVkR3F2ZnBCdmZSSGVTa2p5ckFSaXlpa3g3cFZhWFljUUFTQUpnRDA2Q0otU0ppVzJYbThocjJ6QQ?oc=5",
@@ -128,24 +145,21 @@
       ]
     },
     {
-      "headline": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors?",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHpLMFBveUpVVzFFUHBWTml3ZUF4aWNJeFB5aFNDVy1PdGZsdTBfOWdUZlByQTVkVHpVY2hoRm5ZQ2o2QnBKMWhEaFUwNHA2bk5RLWtiM0Q5X3dqV3B6ejI2Mzk4Rl9ZRWFUZnBaeFFsRkxOXzBScjc2TGE2Tm5ZTG80eU03UUJrMDVGbUN5amRHTXpud0ZOczU4cXpzaHEyeExNTTFYdFBEa2pkTFp5Qg?oc=5",
-      "datetime": 1798023602,
-      "summary": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors? The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXdLaUl2eXg2b08wMjJGQTZycVhFOFJRU1R2UVZEWnNNWm9vOF96bDkzQjltVTlwWEhUSEM4QThKZ3N3OExfZWMwd0FObktsMVJRQ0w4Q2lhUXI1V3V6TndKUUs2Rk5GZ0p1WHZZYzIyNUt5V1ZIUmtBU0luZjNSUXpSeU1vaFZkTE4xUmxaTzNhejJ1Q3NRRnc2TGtwSmR0X2Y3VFV5MFprekhpMml4c0ZiOFRxNGxvc3RLS0h4ZHZ1OGFBa3c?oc=5",
-      "datetime": 1798023602,
-      "summary": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move The Motley Fool",
+      "headline": "US stock futures steady before inflation data; AI worries in focus",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONXFyd3l0UEhTbEdKMEwyemEzSHNubzFiMmp1d3BCQzJ1Wjl0QmF5dGltY3BOWk5XRkZFR0RtN051d0VJalFpZnF3MHZxX0tycDVSMUQwMXZBd0dock9WenhHTERuMkhTVnJhU3REUWFrTHZqZWpYOGE0NklRV0t4MUhRbU83M3lybjFfQl9BcXVjMzVqaC1Oa3NaS3h4V3M?oc=5",
+      "datetime": 1798023085,
+      "summary": "US stock futures steady before inflation data; AI worries in focus Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027.",
@@ -216,6 +230,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "英伟达2026年700亿美元的投资狂潮加深了AI公司对芯片制造商的依赖",
+      "sector_impacts": []
+    },
+    {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1798014528,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE",
       "sector_impacts": []
     },
     {
@@ -358,17 +383,6 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
-    },
-    {
-      "headline": "Jim Cramer says these 5 stocks would make great Christmas gifts for your kids",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/jim-cramer-these-5-stocks-could-be-the-best-christmas-gifts-for-kids.html",
-      "datetime": 1797983811,
-      "summary": "CNBC’s Jim Cramer recommended five stocks to buy for your kids this Christmas and hold for years: SpaceX, Anthropic, Eli Lilly, Amazon and Apple.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "吉姆·克莱默 (Jim Cramer) 表示，这 5 只股票可以成为送给孩子的精美圣诞礼物",
-      "sector_impacts": []
     },
     {
       "headline": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
@@ -1229,8 +1243,8 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 5,
+        "bullish_count": 4,
+        "bearish_count": 6,
         "net_score": -2,
         "sample_headlines": [
           {
@@ -1240,13 +1254,13 @@
           },
           {
             "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "title": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That",
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "高利率压制高估值科技久期"
+            "dir": "bullish",
+            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1297,8 +1311,8 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 5,
+        "bullish_count": 4,
+        "bearish_count": 6,
         "net_score": -2,
         "sample_headlines": [
           {
@@ -1308,13 +1322,13 @@
           },
           {
             "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "title": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That",
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "高利率压制高估值科技久期"
+            "dir": "bullish",
+            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
