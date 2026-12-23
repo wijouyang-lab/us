@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T08:21:52Z",
+  "generated_at": "2026-12-23T08:36:47Z",
   "market_news": [
     {
       "headline": "Stock futures fall as release of Fed’s preferred inflation gauge looms: Live updates",
@@ -278,6 +278,17 @@
       ]
     },
     {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1797981608,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE",
+      "sector_impacts": []
+    },
+    {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
@@ -406,24 +417,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
-      "datetime": 1797962089,
-      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
         }
       ]
     }
@@ -1238,32 +1231,7 @@
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
     "sectors_covered": 4,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Japan’s megabanks are betting billions on India’s credit boom",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      }
-    ],
+    "top_bullish": [],
     "top_bearish": [
       {
         "ticker": "XLK",
@@ -1364,9 +1332,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
