@@ -1,6 +1,6 @@
 {
   "schema": "ai_committee.v1",
-  "generated_at": "2026-12-23T17:09:13Z",
+  "generated_at": "2026-12-23T17:22:55Z",
   "asof_date": "2026-12-22",
   "debate_engine": "deterministic_enriched_v2",
   "prompt_security_audit": {
@@ -11,13 +11,13 @@
   "memos": [
     {
       "role": "bull_researcher",
-      "stance": "CAUTIOUS",
-      "conviction": 0.53,
+      "stance": "NEUTRAL",
+      "conviction": 0.6,
       "key_points": [
         "现役体制 BEAR_DEFENSIVE（SPY 20日 +1.4% / 63日 -5.0%），正紧密跟踪右侧翻多拐点",
         "标普 500 站上 200 日年线广度 44.9%，资金仍集中在少数防御与强趋势龙头",
         "美联储净流动性近 4 周扩张 (+$31B)，为风险资产提供短期流动性缓冲",
-        "新闻面定向利好板块：科技(XLK)、金融(XLF)、能源(XLE)（整体情绪倾度 +0.12）",
+        "美股方向性财经新闻偏利多 (净倾度 +0.18)",
         "AI 行业轮动最强前三：医疗健康(XLV 66.9分/相对SPY +10.9%)、能源(XLE 65.9分/相对SPY +3.6%)、房地产 (REITs)(VNQ 65.3分/相对SPY +10.1%)",
         "核心策略 ETF 多头优势标的：UUP(美元指数牛市 ETF 71.5分)、SHY(1-3 年短期美债 64.0分)",
         "AI 标普强股候选龙头：BDX(XLV 77.6分/63日+16.3%)、NDAQ(XLF 76.2分/63日+20.3%)、CBOE(XLF 76.1分/63日+39.0%)"
@@ -40,7 +40,7 @@
         "单一美元因子集中度偏高（UUP > 50%），若美联储突然转鸽或美债收益率急跌，美元回调将直接冲击净值（已挂 -10% 黑天鹅 GTC 止损兜底）",
         "VIX/VIX3M 期限比 0.84x（未倒挂，但需留意假突破后的隐波反抽）",
         "Kritzman 跨资产吸收率 76.8%（警戒线 82%，密切防范相关性共振飙升）",
-        "AI 研报承压行业：信息技术 (科技)(XLK 31.3分)、公用事业(XLU 46.7分)、工业(XLI 49.3分)，显示盘面内部仍有结构性失血",
+        "AI 研报承压行业：信息技术 (科技)(XLK 33.1分)、公用事业(XLU 46.7分)、工业(XLI 49.3分)，显示盘面内部仍有结构性失血",
         "SPY 期权风险定价：ATM IV 13.68% · PCR(OI) 1.78 · 下方 Put Wall $605.0 / 上方 Call Wall $800.0",
         "未来 14 天高冲击宏观事件雷区：2027-01-04 📊 ISM制造业PMI"
       ],
@@ -57,7 +57,7 @@
         "高收益债信用利差 HY OAS 处于中性偏紧区间 (3.85%)，需盯紧 4.5% 警戒线",
         "美联储净流动性 $5.88T：4周 +31B / 13周 +18B（整体平稳）",
         "美债 10Y-2Y 期限利差 +0.17%（正常正斜率，衰退倒挂已解除）",
-        "衍生品日历：下次月度期权到期日 2027-01-15（距今 — 天），留意 Gamma 钉扎效应",
+        "衍生品日历：下次月度期权到期日 2027-01-15（距今 23 天），留意 Gamma 钉扎效应",
         "跨资产核心 ETF 评分快照：UUP(超配 / 强势 71.5分) · SHY(避风港 / 吃息底仓 64.0分) · SPY(低配 / 回避 45.6分) · IEF(低配 / 回避 39.3分)"
       ],
       "flagged_tickers": [],
@@ -73,7 +73,7 @@
       "SHY": 0.3453
     },
     "confidence": 0.8,
-    "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+    "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
     "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
     "vetoed_tickers": [],
     "cited_evidence": [
@@ -87,7 +87,7 @@
     "model_id": "committee_4role_deterministic_v1"
   },
   "cio_briefing": {
-    "debate_rebuttal_zh": "CIO 综合裁决：多头（CAUTIOUS）指出了 医疗健康(XLV 66.9分)、能源(XLE 65.9分)、房地产 (REITs)(VNQ 65.3分) 与 BDX(XLV 77.6分)、NDAQ(XLF 76.2分)、CBOE(XLF 76.1分) 的结构性抗跌机会；空头（CAUTIOUS）重点警示了现役防守仓的单一因子暴露与潜在假突破风险；宏观首席（NEUTRAL）确认当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】。三方尚未形成压倒性偏离共识，执行最严格风控纪律：100% 尊重并跟随冻结量化基准 X16_THERM。",
+    "debate_rebuttal_zh": "CIO 综合裁决：多头（NEUTRAL）指出了 医疗健康(XLV 66.9分)、能源(XLE 65.9分)、房地产 (REITs)(VNQ 65.3分) 与 BDX(XLV 77.6分)、NDAQ(XLF 76.2分)、CBOE(XLF 76.1分) 的结构性抗跌机会；空头（CAUTIOUS）重点警示了现役防守仓的单一因子暴露与潜在假突破风险；宏观首席（NEUTRAL）确认当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】。三方尚未形成压倒性偏离共识，执行最严格风控纪律：100% 尊重并跟随冻结量化基准 X16_THERM。",
     "asset_verdicts": {
       "core_etfs": "UUP(超配 / 强势 71.5分)、SHY(避风港 / 吃息底仓 64.0分)、SPY(低配 / 回避 45.6分)、IEF(低配 / 回避 39.3分)",
       "leading_sectors": "医疗健康(XLV 66.9分)、能源(XLE 65.9分)、房地产 (REITs)(VNQ 65.3分)",

@@ -606,8 +606,10 @@ def _build_strategy_etf_dossiers(
 
         bear_parts = []
         if div_ev:
+            dps = div_ev.get("dividend_per_share") or div_ev.get("amount_per_share") or div_ev.get("amount")
+            dps_txt = f"${float(dps):.4f}/股" if dps is not None else "已除息"
             bear_parts.append(
-                f"近期除息 {div_ev.get('ex_date')} (${div_ev.get('amount_per_share')}/股，派息日 {div_ev.get('pay_date')})，注意未复权现价跳空"
+                f"近期除息 {div_ev.get('ex_date')} ({dps_txt}，派息日 {div_ev.get('pay_date') or '待公布'})，注意未复权现价跳空"
             )
         if above_200 is False:
             bear_parts.append("跌破 200 日均线，下行趋势未解除")

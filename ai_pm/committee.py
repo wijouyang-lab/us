@@ -308,7 +308,8 @@ def _macro_liquidity_analyst(pkt: Dict[str, Any]) -> AgentMemo:
 
     opex = opt.get("opex") or {}
     if opex.get("next_monthly_opex"):
-        pts.append(f"衍生品日历：下次月度期权到期日 {opex.get('next_monthly_opex')}（距今 {opex.get('days_to_opex', '—')} 天），留意 Gamma 钉扎效应")
+        d_opex = opex.get("days_to_monthly_opex") if opex.get("days_to_monthly_opex") is not None else opex.get("days_to_opex")
+        pts.append(f"衍生品日历：下次月度期权到期日 {opex.get('next_monthly_opex')}（距今 {d_opex if d_opex is not None else '—'} 天），留意 Gamma 钉扎效应")
 
     top_etfs = asset_res.get("top_etfs") or []
     if top_etfs:

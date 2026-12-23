@@ -1,6 +1,6 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-23T17:09:13Z",
+  "generated_at": "2026-12-23T17:22:55Z",
   "asof_date": "2026-12-22",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
@@ -74,7 +74,7 @@
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.839,
+    "vix_vix3m_ratio": 0.837,
     "kritzman_ar_pct": 76.84,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -89,14 +89,26 @@
     "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 9,
+    "news_bullish_count": 10,
     "news_bearish_count": 7,
-    "news_net_tilt": 0.125,
+    "news_net_tilt": 0.176,
     "top_directional_news": [
       {
         "sentiment": "bearish",
         "source": "CNBC Top News",
         "headline": "U.S. new home sales drop to more than four-year low in November",
+        "headline_cn": null
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "Investors who lost faith in the bull this year paid the price",
+        "headline_cn": null
+      },
+      {
+        "sentiment": "bullish",
+        "source": "CNBC Top News",
+        "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
         "headline_cn": null
       },
       {
@@ -125,21 +137,9 @@
       },
       {
         "sentiment": "bullish",
-        "source": "CNBC Top News",
-        "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
+        "source": "Reuters",
+        "headline": "Wall St seesaws as megacaps decline but defensive stocks gain; rate-hike bets intact",
         "headline_cn": null
-      },
-      {
-        "sentiment": "bullish",
-        "source": "CNBC Investing",
-        "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
-        "headline_cn": null
-      },
-      {
-        "sentiment": "bearish",
-        "source": "Bloomberg.com",
-        "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-        "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结"
       }
     ],
     "high_impact_policy": [
@@ -546,7 +546,7 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "net": 2
+        "net": 3
       },
       {
         "ticker": "XLF",
@@ -573,7 +573,7 @@
     ]
   },
   "asset_research": {
-    "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.84%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.68%、PCR(OI) 1.78、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 67分)、能源(XLE 66分)、房地产 (REITs)(VNQ 65分)，承压板块为 信息技术 (科技)(XLK 31分)、公用事业(XLU 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+    "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.84%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.68%、PCR(OI) 1.78、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 67分)、能源(XLE 66分)、房地产 (REITs)(VNQ 65分)，承压板块为 信息技术 (科技)(XLK 33分)、公用事业(XLU 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
     "top_etfs": [
       {
         "ticker": "UUP",
@@ -585,7 +585,7 @@
         "ret_63d_pct": 3.6,
         "above_sma200": true,
         "bull_thesis_zh": "现役 X16_THERM 实盘持仓 63.5%；价格稳居 200 日年线上方，中长期趋势健康；63日动量 +3.6%（相对 SPY +8.7%）",
-        "bear_risk_zh": "近期除息 2026-12-21 ($None/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 6.83% · PCR(OI) 0.9"
+        "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 6.83% · PCR(OI) 0.9"
       },
       {
         "ticker": "SHY",
@@ -597,7 +597,7 @@
         "ret_63d_pct": -0.06,
         "above_sma200": false,
         "bull_thesis_zh": "现役 X16_THERM 实盘持仓 34.5%",
-        "bear_risk_zh": "近期除息 2026-12-18 ($None/股，派息日 2026-12-25)，注意未复权现价跳空；跌破 200 日均线，下行趋势未解除；期权 ATM IV 5.48% · PCR(OI) 6.67"
+        "bear_risk_zh": "近期除息 2026-12-18 ($0.2660/股，派息日 2026-12-25)，注意未复权现价跳空；跌破 200 日均线，下行趋势未解除；期权 ATM IV 5.48% · PCR(OI) 6.67"
       },
       {
         "ticker": "SPY",
@@ -718,7 +718,7 @@
       {
         "ticker": "XLK",
         "name_zh": "信息技术 (科技)",
-        "score": 31.3,
+        "score": 33.1,
         "rating_zh": "回避 Avoid",
         "ret_20d_pct": 1.45
       },
@@ -1083,12 +1083,12 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 2.98,
-      "broker_paper": 18.67,
-      "macro_risk_radar": 0.54,
-      "news_data": 0.54,
-      "policy_radar": 0.55,
-      "sp500_leaders": 0.55
+      "mom_stop12_5": 3.21,
+      "broker_paper": 18.9,
+      "macro_risk_radar": 0.27,
+      "news_data": 0.27,
+      "policy_radar": 0.28,
+      "sp500_leaders": 0.28
     },
     "stale_feeds": []
   },

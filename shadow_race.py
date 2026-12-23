@@ -429,7 +429,7 @@ def _apply_unadjusted_ex_dividends(
             for ev in raw.get("events") or []:
                 tk = str(ev.get("ticker") or "").strip().upper()
                 exd = str(ev.get("ex_date") or "").strip()[:10]
-                amt = float(ev.get("amount_per_share") or ev.get("amount") or 0.0)
+                amt = float(ev.get("dividend_per_share") or ev.get("amount_per_share") or ev.get("amount") or 0.0)
                 if tk and exd and amt > 0:
                     events[(tk, exd)] = {"ticker": tk, "ex_date": exd, "amount": amt, "source": ev.get("source", "holding_dividends")}
         except Exception:

@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T17:09:13Z",
+  "generated_at": "2026-12-23T17:22:55Z",
   "asof_date": "2026-12-22",
   "isolated_shadow_only": true,
   "live_x16_therm_frozen": true,
   "latest_decision": {
     "schema": "ai_journal.v1",
-    "timestamp_utc": "2026-12-23T17:09:13Z",
+    "timestamp_utc": "2026-12-23T17:22:55Z",
     "asof_date": "2026-12-22",
     "model_id": "committee_4role_deterministic_v1",
     "mode": "baseline_hold",
     "confidence": 0.8,
-    "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+    "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
     "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
     "vetoed_tickers": [],
     "cited_evidence": [
@@ -65,12 +65,12 @@
   "recent_decisions": [
     {
       "schema": "ai_journal.v1",
-      "timestamp_utc": "2026-12-23T17:09:13Z",
+      "timestamp_utc": "2026-12-23T17:22:55Z",
       "asof_date": "2026-12-22",
       "model_id": "committee_4role_deterministic_v1",
       "mode": "baseline_hold",
       "confidence": 0.8,
-      "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+      "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
       "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
       "vetoed_tickers": [],
       "cited_evidence": [
