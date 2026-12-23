@@ -365,3 +365,169 @@ def compute_sec_pead_sleeve(
     if rem >= 0.005:
         w[SAFE] = rem
     return w, {"pead_active_count": len(picks), "pead_picks": picks[:5]}
+
+
+def compute_p29_statarb_rev_sleeve(
+    close_stk: pd.DataFrame,
+    sector_map: Dict[str, str],
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal S&P 500 within-sector 5-day residual mean-reversion stat-arb sleeve (1.0x zero-leverage L/S)."""
+    if close_stk is None or len(close_stk) < 70:
+        return {SAFE: MAX_TOTAL}, {"p29_statarb_pairs": 0}
+    cols = list(close_stk.columns)
+    P = close_stk.tail(70).to_numpy(dtype=float)
+    c_now = P[-1]
+    r5 = c_now / np.maximum(P[-6], 1e-6) - 1.0
+    r63 = c_now / np.maximum(P[-64], 1e-6) - 1.0
+    dr = P[-61:][1:] / np.maximum(P[-61:][:-1], 1e-6) - 1.0
+    vol60 = np.nanstd(dr, axis=0) * math.sqrt(252.0)
+
+    sec_groups: Dict[str, list[int]] = {}
+    for j, tk in enumerate(cols):
+        sec = sector_map.get(tk)
+        if sec:
+            sec_groups.setdefault(sec, []).append(j)
+
+    longs: list[str] = []
+    shorts: list[str] = []
+    for sec, idxs in sec_groups.items():
+        if len(idxs) < 12:
+            continue
+        arr = np.array(idxs, dtype=int)
+        ok = (
+            np.isfinite(c_now[arr]) & (c_now[arr] > 10.0)
+            & np.isfinite(r5[arr]) & np.isfinite(r63[arr])
+            & np.isfinite(vol60[arr]) & (vol60[arr] > 0.12) & (vol60[arr] < 0.70)
+        )
+        good = arr[ok]
+        if len(good) < 10:
+            continue
+        med5 = float(np.median(r5[good]))
+        z_res = (r5[good] - med5) / np.maximum(vol60[good] * math.sqrt(5.0 / 252.0), 0.015)
+        order = np.argsort(z_res)
+        pick_l = [cols[good[k]] for k in order[:2] if z_res[order[k]] < -1.2 and r63[good[k]] > -0.25]
+        pick_s = [cols[good[k]] for k in order[-2:] if z_res[order[k]] > 1.2 and r63[good[k]] < 0.45]
+        m_pair = min(len(pick_l), len(pick_s))
+        if m_pair > 0:
+            longs.extend(pick_l[:m_pair])
+            shorts.extend(pick_s[:m_pair])
+
+    w: Dict[str, float] = {}
+    if longs and shorts:
+        wl = min(0.04, 0.46 / len(longs))
+        ws = min(0.04, 0.46 / len(shorts))
+        for k in longs:
+            w[k] = wl
+        for k in shorts:
+            w[k] = -ws
+        gross = sum(abs(v) for v in w.values())
+        rem = max(0.0, MAX_TOTAL - gross)
+        if rem > 0.01:
+            w[SAFE] = rem
+        return w, {"p29_statarb_pairs": min(len(longs), len(shorts))}
+    return {SAFE: MAX_TOTAL}, {"p29_statarb_pairs": 0}
+
+
+def compute_p29_sec_pead_ls_sleeve(
+    close_stk: pd.DataFrame,
+    lookback_cal_days: int = 24,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal SEC EDGAR PIT bidirectional SUE L/S sleeve (Long SUE>=+10% / Short SUE<=-10%, 1.0x gross)."""
+    if close_stk is None or len(close_stk) < 25:
+        return {SAFE: MAX_TOTAL}, {"p29_pead_ls_cnt": 0}
+    from pathlib import Path
+
+    csv_path = Path(__file__).resolve().parent / "dashboard" / "data" / "sec_pit_fundamentals.csv"
+    if not csv_path.exists():
+        return {SAFE: MAX_TOTAL}, {"p29_pead_ls_cnt": 0}
+    try:
+        df = pd.read_csv(csv_path)
+        df["FiledDate"] = pd.to_datetime(df["FiledDate"], errors="coerce")
+        df["SUE_YOY"] = pd.to_numeric(df["SUE_YOY"], errors="coerce")
+        df = df.dropna(subset=["Ticker", "FiledDate", "SUE_YOY"])
+    except Exception:
+        return {SAFE: MAX_TOTAL}, {"p29_pead_ls_cnt": 0}
+
+    asof = pd.Timestamp(close_stk.index[-1])
+    lo_dt = asof - pd.Timedelta(days=lookback_cal_days)
+    recent = df[(df["FiledDate"] <= asof) & (df["FiledDate"] >= lo_dt)]
+    if recent.empty:
+        return {SAFE: MAX_TOTAL}, {"p29_pead_ls_cnt": 0}
+
+    longs: list[str] = []
+    shorts: list[str] = []
+    seen = set()
+    for row in recent.sort_values("FiledDate", ascending=False).itertuples(index=False):
+        tk = str(row.Ticker).upper()
+        if tk in seen or tk not in close_stk.columns:
+            continue
+        seen.add(tk)
+        ser = close_stk[tk].dropna()
+        if len(ser) < 10 or float(ser.iloc[-1]) <= 8.0:
+            continue
+        r5 = float(ser.iloc[-1] / ser.iloc[-6] - 1.0)
+        sue = float(row.SUE_YOY)
+        if sue >= 0.10 and r5 > 0.015:
+            longs.append(tk)
+        elif sue <= -0.10 and r5 < -0.015:
+            shorts.append(tk)
+
+    w: Dict[str, float] = {}
+    if longs:
+        wl = min(0.06, 0.48 / len(longs))
+        for k in longs[:8]:
+            w[k] = wl
+    if shorts:
+        ws = min(0.06, 0.48 / len(shorts))
+        for k in shorts[:8]:
+            w[k] = -ws
+    gross = sum(abs(v) for v in w.values())
+    if gross < MAX_TOTAL - 0.01:
+        w[SAFE] = MAX_TOTAL - gross
+    return w, {"p29_pead_ls_cnt": len(longs) + len(shorts)}
+
+
+def compute_p29_crisis_cta_sleeve(etf_close: pd.DataFrame) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal 5-asset Crisis-Alpha bidirectional Donchian/trend sleeve (TLT/GLD/UUP/DBC/SPY, 1.0x gross)."""
+    if etf_close is None or len(etf_close) < 130:
+        return {SAFE: MAX_TOTAL}, {"p29_cta_active": 0}
+    raw_w: Dict[str, float] = {}
+    for tk in ("TLT", "GLD", "UUP", "DBC", "SPY"):
+        if tk not in etf_close.columns:
+            continue
+        win = etf_close[tk].ffill().tail(127).to_numpy(dtype=float)
+        if len(win) < 127 or not np.all(np.isfinite(win)) or win[-1] <= 0:
+            continue
+        hi55, lo55 = float(np.max(win[-56:-1])), float(np.min(win[-56:-1]))
+        mid55, rng55 = 0.5 * (hi55 + lo55), max(hi55 - lo55, 1e-6)
+        donch = max(-1.0, min(1.0, (win[-1] - mid55) / (0.5 * rng55)))
+        tr63 = 1.0 if win[-1] > win[-64] else -1.0
+        tr126 = 1.0 if win[-1] > win[0] else -1.0
+        sig = 0.50 * donch + 0.25 * tr63 + 0.25 * tr126
+        dr = win[-61:][1:] / win[-61:][:-1] - 1.0
+        vol60 = float(np.std(dr)) * math.sqrt(252.0)
+        if vol60 >= 0.02 and abs(sig) >= 0.25:
+            raw_w[tk] = max(-0.28, min(0.28, sig * (0.08 / max(vol60, 0.05)) * 0.55))
+    gross = sum(abs(v) for v in raw_w.values())
+    if gross > 0.96:
+        sc = 0.96 / gross
+        raw_w = {k: v * sc for k, v in raw_w.items()}
+        gross = 0.96
+    if gross < MAX_TOTAL - 0.01:
+        raw_w[SAFE] = MAX_TOTAL - gross
+    return raw_w, {"p29_cta_active": sum(1 for k in raw_w if k != SAFE)}
+
+
+def blend_signed_sleeves(sleeves: list[Tuple[Dict[str, float], float]]) -> Dict[str, float]:
+    """Combine signed (Long/Short) sleeves strictly enforcing 1.0x zero-leverage (sum(|w|) <= MAX_TOTAL)."""
+    merged: Dict[str, float] = {}
+    for w_map, scale in sleeves:
+        for k, v in w_map.items():
+            if abs(v) > 1e-6:
+                merged[k] = merged.get(k, 0.0) + scale * v
+    merged = {k: v for k, v in merged.items() if abs(v) >= 0.004}
+    gross = sum(abs(v) for v in merged.values())
+    if gross > MAX_TOTAL:
+        sc = MAX_TOTAL / gross
+        merged = {k: v * sc for k, v in merged.items()}
+    return merged

@@ -28,6 +28,7 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("P29_REAL_IS_OPT", "P29_REAL_IS_OPT", "Shadow 1.0x Full-Perm Champion (P29 50% ENT20 + 26% 同业统计套利中性 + 18% IBIT趋势 + 4% SEC财报多空 + 2% 危机CTA · 10Y SR 1.666 / 盲考 1.112)"),
     ("X16_CRYPTO_PEAD", "X16_CRYPTO_PEAD", "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)"),
     ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
     ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
@@ -89,6 +90,35 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag = dict(diag)
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
+        return tgt, diag
+    if mode == "P29_REAL_IS_OPT":
+        base_tgt, diag = x15.compute_x15_targets(
+            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
+        )
+        ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+        core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
+        stat_w, stat_diag = ms.compute_p29_statarb_rev_sleeve(close_stk, sector_map)
+        pead_ls_w, pead_diag = ms.compute_p29_sec_pead_ls_sleeve(close_stk)
+        cta_w, cta_diag = ms.compute_p29_crisis_cta_sleeve(etf_close)
+        # 18.07% IBIT trend satellite (cash-backed into SHY when trend off, strictly 1.0x!)
+        ib_base = {x11.SAFE: x15.MAX_TOTAL}
+        ib_w, ib_diag = x15.apply_ibit_trend_satellite(ib_base, ibit_series, weight=1.0)
+        tgt = ms.blend_signed_sleeves([
+            (core_ent, 0.4973),
+            (stat_w, 0.2587),
+            (ib_w, 0.1807),
+            (pead_ls_w, 0.0356),
+            (cta_w, 0.0185),
+        ])
+        diag = dict(diag)
+        diag.update(ent_diag)
+        diag.update(stat_diag)
+        diag.update(pead_diag)
+        diag.update(cta_diag)
+        diag.update(ib_diag)
+        diag["mode"] = "P29_REAL_IS_OPT"
+        diag["gross_leverage"] = round(sum(abs(v) for v in tgt.values()), 3)
         return tgt, diag
     if mode == "X16_CRYPTO_PEAD":
         base_tgt, diag = x15.compute_x15_targets(
@@ -236,11 +266,11 @@ def _simulate_shadow_ytd(
         return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
 
     all_close = pd.concat([close_stk, etf_close], axis=1)
-    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") and ibit_series is not None and len(ibit_series.dropna()):
+    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
     all_open = pd.concat([open_stk, etf_close], axis=1)
-    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") and ibit_series is not None and len(ibit_series.dropna()):
+    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") and ibit_series is not None and len(ibit_series.dropna()):
         all_open["IBIT"] = ibit_series.reindex(dates)
     all_open = all_open.loc[:, ~all_open.columns.duplicated()]
 
@@ -251,7 +281,7 @@ def _simulate_shadow_ytd(
             rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
-    etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else set())
+    etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else set())
 
     nav = 50000.0
     weights: Dict[str, float] = {}
@@ -262,14 +292,14 @@ def _simulate_shadow_ytd(
     trades = 0
     bear_streak = 0
     is_x15_margin = mode == "X15_LEV14"
-    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_")
+    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_") or mode == "P29_REAL_IS_OPT"
     is_x16_shield = mode == "X16_SHIELD"
     is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shadow
     stop_cooldown: Dict[str, int] = {}
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
-        x15.deadband_for_mode("X15_APEX" if is_x15_margin else ("X16_THERM" if mode.startswith("X16_") else mode))
+        x15.deadband_for_mode("X15_APEX" if is_x15_margin else ("X16_THERM" if (mode.startswith("X16_") or mode == "P29_REAL_IS_OPT") else mode))
         if is_x15
         else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
     )
@@ -304,9 +334,14 @@ def _simulate_shadow_ytd(
                     if math.isfinite(c_now) and math.isfinite(c_prv) and c_prv > 0:
                         day_ret += w * (c_now / c_prv - 1.0)
             long_gross = sum(w for w in weights.values() if w > 0)
+            short_gross = sum(abs(w) for w in weights.values() if w < 0)
+            rf_t = float(irx_pct.iloc[t]) / 100.0 if (len(irx_pct) > t and math.isfinite(float(irx_pct.iloc[t]))) else 0.04
             if long_gross > 1.0:
-                rf_t = float(irx_pct.iloc[t]) / 100.0 if (len(irx_pct) > t and math.isfinite(float(irx_pct.iloc[t]))) else 0.04
                 day_ret -= (long_gross - 1.0) * (rf_t + MARGIN_SPREAD_ANN) / 252.0
+            if short_gross > 1e-6:
+                # Realistic IBKR Pro short borrow (75 bps/yr) + short-proceeds rebate (max(0, ^IRX - 50 bps))
+                short_rebate = max(0.0, rf_t - 0.0050)
+                day_ret += short_gross * (short_rebate - 0.0075) / 252.0
             nav *= 1.0 + day_ret
             port_rets.append(day_ret)
             nav_series.append(round(nav, 2))
@@ -341,7 +376,7 @@ def _simulate_shadow_ytd(
             stopped_now: List[str] = []
             freed_total = 0.0
             for tk in list(weights.keys()):
-                if tk in etf_set or tk not in close_stk.columns:
+                if tk in etf_set or tk not in close_stk.columns or weights.get(tk, 0.0) <= 0.0:
                     continue
                 s = close_stk[tk].iloc[max(0, t - 65) : t + 1].dropna()
                 if len(s) < 20:
@@ -532,7 +567,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
 
     entries = []
     for sid, mode, role in RACE_STRATEGIES:
-        use_ibit = ibit_series if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else None
+        use_ibit = ibit_series if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else None
         tgt, diag = _compute_targets(
             close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode, ibit_series=use_ibit
         )
@@ -541,11 +576,11 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         )
         top_holdings = [
             {"ticker": k, "weight_pct": round(v * 100.0, 2)}
-            for k, v in sorted(tgt.items(), key=lambda x: -x[1])[:8]
+            for k, v in sorted(tgt.items(), key=lambda x: -abs(x[1]))[:8]
         ]
-        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD") else set())
-        stk_pct = round(sum(v for k, v in tgt.items() if k not in etf_display_set) * 100.0, 2)
-        etf_pct = round(sum(v for k, v in tgt.items() if k in etf_display_set) * 100.0, 2)
+        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else set())
+        stk_pct = round(sum(abs(v) for k, v in tgt.items() if k not in etf_display_set) * 100.0, 2)
+        etf_pct = round(sum(abs(v) for k, v in tgt.items() if k in etf_display_set) * 100.0, 2)
         gross_pct = round(stk_pct + etf_pct, 2)
         cash_pct = round(100.0 - gross_pct, 2) if mode == "X15_LEV14" else round(max(0.0, 100.0 - gross_pct), 2)
         entries.append({
@@ -553,6 +588,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             "mode": mode,
             "role": role,
             "is_margin_research": mode == "X15_LEV14",
+            "uses_shorting": mode == "P29_REAL_IS_OPT",
             "regime": diag["regime"],
             "is_bull": diag["is_bull"],
             "is_rate_hike": diag["is_rate_hike"],

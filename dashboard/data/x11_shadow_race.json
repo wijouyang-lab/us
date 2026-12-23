@@ -1,11 +1,20 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T16:40:37+00:00",
+  "generated_at": "2026-12-23T18:13:08+00:00",
   "asof_date": "2026-12-22",
   "history_sessions": 1248,
   "stock_universe_count": 503,
   "ytd_start": "2026-01-02",
   "ex_dividend_adjustments": [
+    {
+      "ticker": "SHY",
+      "ex_date": "2026-12-18",
+      "amount": 0.266,
+      "raw_drop_pct": -0.307,
+      "healed_total_ret_pct": 0.02,
+      "factor": 0.996731,
+      "source": "yfinance_dividends"
+    },
     {
       "ticker": "UUP",
       "ex_date": "2026-12-21",
@@ -228,6 +237,7 @@
       "mode": "X16_THERM",
       "role": "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -247,9 +257,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 18.78,
-      "ytd_end_nav": 59391.24,
-      "ytd_sharpe": 1.138,
+      "ytd_return_pct": 18.92,
+      "ytd_end_nav": 59457.72,
+      "ytd_sharpe": 1.148,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -451,7 +461,256 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 59391.24
+          "nav": 59457.72
+        }
+      ]
+    },
+    {
+      "id": "P29_REAL_IS_OPT",
+      "mode": "P29_REAL_IS_OPT",
+      "role": "Shadow 1.0x Full-Perm Champion (P29 50% ENT20 + 26% 同业统计套利中性 + 18% IBIT趋势 + 4% SEC财报多空 + 2% 危机CTA · 10Y SR 1.666 / 盲考 1.112)",
+      "is_margin_research": false,
+      "uses_shorting": true,
+      "regime": "BEAR_DEFENSIVE",
+      "is_bull": false,
+      "is_rate_hike": true,
+      "vol_cap": 0.12,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 93.81,
+      "cash_weight_pct": 6.19,
+      "gross_weight_pct": 93.81,
+      "positions_count": 6,
+      "top_holdings": [
+        {
+          "ticker": "SHY",
+          "weight_pct": 61.06
+        },
+        {
+          "ticker": "UUP",
+          "weight_pct": 28.0
+        },
+        {
+          "ticker": "SPY",
+          "weight_pct": 1.89
+        },
+        {
+          "ticker": "QQQ",
+          "weight_pct": 1.72
+        },
+        {
+          "ticker": "TLT",
+          "weight_pct": 0.7
+        },
+        {
+          "ticker": "DBC",
+          "weight_pct": 0.43
+        }
+      ],
+      "ytd_return_pct": 1.42,
+      "ytd_end_nav": 50708.15,
+      "ytd_sharpe": -0.387,
+      "ytd_mdd_pct": -7.97,
+      "ytd_rebalances": 13,
+      "nav_points": [
+        {
+          "date": "2026-01-02",
+          "nav": 50293.52
+        },
+        {
+          "date": "2026-01-09",
+          "nav": 51110.23
+        },
+        {
+          "date": "2026-01-16",
+          "nav": 51526.23
+        },
+        {
+          "date": "2026-01-26",
+          "nav": 52075.21
+        },
+        {
+          "date": "2026-02-02",
+          "nav": 51676.4
+        },
+        {
+          "date": "2026-02-09",
+          "nav": 52277.18
+        },
+        {
+          "date": "2026-02-17",
+          "nav": 51878.53
+        },
+        {
+          "date": "2026-02-24",
+          "nav": 52541.38
+        },
+        {
+          "date": "2026-03-03",
+          "nav": 52342.04
+        },
+        {
+          "date": "2026-03-10",
+          "nav": 52363.8
+        },
+        {
+          "date": "2026-03-17",
+          "nav": 52468.17
+        },
+        {
+          "date": "2026-03-24",
+          "nav": 51745.13
+        },
+        {
+          "date": "2026-03-31",
+          "nav": 51846.32
+        },
+        {
+          "date": "2026-04-08",
+          "nav": 51714.47
+        },
+        {
+          "date": "2026-04-15",
+          "nav": 51806.9
+        },
+        {
+          "date": "2026-04-22",
+          "nav": 51966.62
+        },
+        {
+          "date": "2026-04-29",
+          "nav": 52058.57
+        },
+        {
+          "date": "2026-05-06",
+          "nav": 52563.49
+        },
+        {
+          "date": "2026-05-13",
+          "nav": 52938.8
+        },
+        {
+          "date": "2026-05-20",
+          "nav": 52261.92
+        },
+        {
+          "date": "2026-05-28",
+          "nav": 52516.68
+        },
+        {
+          "date": "2026-06-04",
+          "nav": 52997.1
+        },
+        {
+          "date": "2026-06-11",
+          "nav": 52961.33
+        },
+        {
+          "date": "2026-06-18",
+          "nav": 53820.36
+        },
+        {
+          "date": "2026-06-26",
+          "nav": 53248.67
+        },
+        {
+          "date": "2026-07-06",
+          "nav": 53795.95
+        },
+        {
+          "date": "2026-07-13",
+          "nav": 53651.34
+        },
+        {
+          "date": "2026-07-20",
+          "nav": 53458.14
+        },
+        {
+          "date": "2026-07-27",
+          "nav": 53532.53
+        },
+        {
+          "date": "2026-08-03",
+          "nav": 53343.48
+        },
+        {
+          "date": "2026-08-10",
+          "nav": 53012.51
+        },
+        {
+          "date": "2026-08-17",
+          "nav": 53106.43
+        },
+        {
+          "date": "2026-08-24",
+          "nav": 52800.9
+        },
+        {
+          "date": "2026-08-31",
+          "nav": 52934.96
+        },
+        {
+          "date": "2026-09-08",
+          "nav": 52880.06
+        },
+        {
+          "date": "2026-09-15",
+          "nav": 52850.64
+        },
+        {
+          "date": "2026-09-22",
+          "nav": 54376.4
+        },
+        {
+          "date": "2026-09-29",
+          "nav": 54071.08
+        },
+        {
+          "date": "2026-10-06",
+          "nav": 54599.53
+        },
+        {
+          "date": "2026-10-13",
+          "nav": 54502.59
+        },
+        {
+          "date": "2026-10-20",
+          "nav": 54354.41
+        },
+        {
+          "date": "2026-10-27",
+          "nav": 54444.51
+        },
+        {
+          "date": "2026-11-03",
+          "nav": 53536.82
+        },
+        {
+          "date": "2026-11-10",
+          "nav": 52783.05
+        },
+        {
+          "date": "2026-11-17",
+          "nav": 51397.85
+        },
+        {
+          "date": "2026-11-24",
+          "nav": 50647.35
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 50418.88
+        },
+        {
+          "date": "2026-12-09",
+          "nav": 50455.82
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 50793.69
+        },
+        {
+          "date": "2026-12-22",
+          "nav": 50708.15
         }
       ]
     },
@@ -460,6 +719,7 @@
       "mode": "X16_CRYPTO_PEAD",
       "role": "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -503,9 +763,9 @@
           "weight_pct": 2.35
         }
       ],
-      "ytd_return_pct": 4.74,
-      "ytd_end_nav": 52369.89,
-      "ytd_sharpe": 0.042,
+      "ytd_return_pct": 4.9,
+      "ytd_end_nav": 52450.11,
+      "ytd_sharpe": 0.054,
       "ytd_mdd_pct": -11.84,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -707,7 +967,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 52369.89
+          "nav": 52450.11
         }
       ]
     },
@@ -716,6 +976,7 @@
       "mode": "X16_KALMAN20",
       "role": "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -728,36 +989,36 @@
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 53.4
+          "weight_pct": 53.84
         },
         {
           "ticker": "SHY",
-          "weight_pct": 35.63
-        },
-        {
-          "ticker": "GLD",
-          "weight_pct": 2.33
+          "weight_pct": 35.81
         },
         {
           "ticker": "DBC",
-          "weight_pct": 2.18
+          "weight_pct": 2.29
+        },
+        {
+          "ticker": "GLD",
+          "weight_pct": 2.24
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.77
+          "weight_pct": 1.47
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 1.45
+          "weight_pct": 1.2
         },
         {
           "ticker": "TLT",
-          "weight_pct": 1.24
+          "weight_pct": 1.15
         }
       ],
-      "ytd_return_pct": 15.55,
-      "ytd_end_nav": 57774.69,
-      "ytd_sharpe": 0.985,
+      "ytd_return_pct": 15.7,
+      "ytd_end_nav": 57852.15,
+      "ytd_sharpe": 0.999,
       "ytd_mdd_pct": -5.05,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -959,7 +1220,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 57774.69
+          "nav": 57852.15
         }
       ]
     },
@@ -968,6 +1229,7 @@
       "mode": "X16_ENTROPY20",
       "role": "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -1007,9 +1269,9 @@
           "weight_pct": 0.91
         }
       ],
-      "ytd_return_pct": 16.98,
-      "ytd_end_nav": 58491.68,
-      "ytd_sharpe": 1.157,
+      "ytd_return_pct": 17.1,
+      "ytd_end_nav": 58551.12,
+      "ytd_sharpe": 1.167,
       "ytd_mdd_pct": -4.87,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -1211,7 +1473,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 58491.68
+          "nav": 58551.12
         }
       ]
     },
@@ -1220,6 +1482,7 @@
       "mode": "X16_HMM20",
       "role": "Shadow Math Challenger (P19 80% X16_THERM + 20% 3态高斯HMM贝叶斯 · 留出集SR 1.006)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -1247,9 +1510,9 @@
           "weight_pct": 2.71
         }
       ],
-      "ytd_return_pct": 12.83,
-      "ytd_end_nav": 56417.15,
-      "ytd_sharpe": 0.745,
+      "ytd_return_pct": 12.96,
+      "ytd_end_nav": 56480.24,
+      "ytd_sharpe": 0.756,
       "ytd_mdd_pct": -5.72,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -1451,7 +1714,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 56417.15
+          "nav": 56480.24
         }
       ]
     },
@@ -1460,6 +1723,7 @@
       "mode": "X15_APEX",
       "role": "Prior Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -1479,9 +1743,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 17.1,
-      "ytd_end_nav": 58548.77,
-      "ytd_sharpe": 1.016,
+      "ytd_return_pct": 17.23,
+      "ytd_end_nav": 58614.3,
+      "ytd_sharpe": 1.026,
       "ytd_mdd_pct": -5.26,
       "ytd_rebalances": 17,
       "nav_points": [
@@ -1683,7 +1947,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 58548.77
+          "nav": 58614.3
         }
       ]
     },
@@ -1692,6 +1956,7 @@
       "mode": "X15_GROWTH",
       "role": "Max-Compounding Growth Challenger (Barra-EWMA 65/35)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -1711,9 +1976,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 10.83,
-      "ytd_end_nav": 55413.88,
-      "ytd_sharpe": 0.538,
+      "ytd_return_pct": 10.95,
+      "ytd_end_nav": 55475.9,
+      "ytd_sharpe": 0.548,
       "ytd_mdd_pct": -6.21,
       "ytd_rebalances": 14,
       "nav_points": [
@@ -1915,7 +2180,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 55413.88
+          "nav": 55475.9
         }
       ]
     },
@@ -1924,6 +2189,7 @@
       "mode": "X15_LEV14",
       "role": "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)",
       "is_margin_research": true,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -1943,9 +2209,9 @@
           "weight_pct": 8.82
         }
       ],
-      "ytd_return_pct": 22.36,
-      "ytd_end_nav": 61179.09,
-      "ytd_sharpe": 1.244,
+      "ytd_return_pct": 22.39,
+      "ytd_end_nav": 61196.66,
+      "ytd_sharpe": 1.247,
       "ytd_mdd_pct": -7.51,
       "ytd_rebalances": 14,
       "nav_points": [
@@ -2147,7 +2413,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 61179.09
+          "nav": 61196.66
         }
       ]
     },
@@ -2156,6 +2422,7 @@
       "mode": "X16_THERM_IBIT5",
       "role": "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -2175,9 +2442,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 17.01,
-      "ytd_end_nav": 58505.96,
-      "ytd_sharpe": 0.991,
+      "ytd_return_pct": 17.14,
+      "ytd_end_nav": 58571.45,
+      "ytd_sharpe": 1.001,
       "ytd_mdd_pct": -6.47,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -2379,7 +2646,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 58505.96
+          "nav": 58571.45
         }
       ]
     },
@@ -2388,6 +2655,7 @@
       "mode": "X16_THERM_AR",
       "role": "Shadow Math Challenger (P4 Kritzman跨资产吸收率>1.5σ共振减仓 · 四象限全胜)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -2407,9 +2675,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 18.78,
-      "ytd_end_nav": 59391.24,
-      "ytd_sharpe": 1.138,
+      "ytd_return_pct": 18.92,
+      "ytd_end_nav": 59457.72,
+      "ytd_sharpe": 1.148,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -2611,7 +2879,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 59391.24
+          "nav": 59457.72
         }
       ]
     },
@@ -2620,6 +2888,7 @@
       "mode": "X16_DEF_CTA20",
       "role": "Shadow Defensive Frontier (P3 80% X16_THERM + 20% 纯宏观CTA · 留出集Calmar 1.99)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -2639,9 +2908,9 @@
           "weight_pct": 27.44
         }
       ],
-      "ytd_return_pct": 20.59,
-      "ytd_end_nav": 60295.76,
-      "ytd_sharpe": 1.226,
+      "ytd_return_pct": 20.7,
+      "ytd_end_nav": 60349.72,
+      "ytd_sharpe": 1.234,
       "ytd_mdd_pct": -8.42,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -2843,7 +3112,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 60295.76
+          "nav": 60349.72
         }
       ]
     },
@@ -2852,6 +3121,7 @@
       "mode": "X16_SHIELD",
       "role": "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -2871,9 +3141,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 15.87,
-      "ytd_end_nav": 57936.12,
-      "ytd_sharpe": 0.919,
+      "ytd_return_pct": 16.0,
+      "ytd_end_nav": 58000.96,
+      "ytd_sharpe": 0.929,
       "ytd_mdd_pct": -5.52,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -3075,7 +3345,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 57936.12
+          "nav": 58000.96
         }
       ]
     },
@@ -3084,6 +3354,7 @@
       "mode": "X14_APEX",
       "role": "Prior Live Champion (R63 Joint Multi-Asset MV)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -3103,9 +3374,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 14.99,
-      "ytd_end_nav": 57496.21,
-      "ytd_sharpe": 0.953,
+      "ytd_return_pct": 15.12,
+      "ytd_end_nav": 57560.56,
+      "ytd_sharpe": 0.964,
       "ytd_mdd_pct": -5.64,
       "ytd_rebalances": 16,
       "nav_points": [
@@ -3307,7 +3578,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 57496.21
+          "nav": 57560.56
         }
       ]
     },
@@ -3316,6 +3587,7 @@
       "mode": "X14_GROWTH",
       "role": "Max-Compounding Growth Challenger (GP-MV 65/35)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -3335,9 +3607,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 7.9,
-      "ytd_end_nav": 53951.18,
-      "ytd_sharpe": 0.31,
+      "ytd_return_pct": 8.02,
+      "ytd_end_nav": 54011.57,
+      "ytd_sharpe": 0.32,
       "ytd_mdd_pct": -7.29,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -3539,7 +3811,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 53951.18
+          "nav": 54011.57
         }
       ]
     },
@@ -3548,6 +3820,7 @@
       "mode": "X14_PIT",
       "role": "Strict Clean-PIT Sovereign King (GP-MV 45/55)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -3567,9 +3840,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 2.73,
-      "ytd_end_nav": 51362.87,
-      "ytd_sharpe": -0.133,
+      "ytd_return_pct": 2.85,
+      "ytd_end_nav": 51424.12,
+      "ytd_sharpe": -0.122,
       "ytd_mdd_pct": -9.85,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -3771,7 +4044,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51362.87
+          "nav": 51424.12
         }
       ]
     },
@@ -3780,6 +4053,7 @@
       "mode": "X12_GROWTH",
       "role": "Prior Live Champion (R55 65/35)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -3799,9 +4073,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 12.91,
-      "ytd_end_nav": 56454.98,
-      "ytd_sharpe": 0.622,
+      "ytd_return_pct": 13.04,
+      "ytd_end_nav": 56518.17,
+      "ytd_sharpe": 0.631,
       "ytd_mdd_pct": -10.14,
       "ytd_rebalances": 18,
       "nav_points": [
@@ -4003,7 +4277,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 56454.98
+          "nav": 56518.17
         }
       ]
     },
@@ -4012,6 +4286,7 @@
       "mode": "X12_APEX",
       "role": "X12 Max-Sharpe Track (45/55)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -4031,9 +4306,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 6.36,
-      "ytd_end_nav": 53179.94,
-      "ytd_sharpe": 0.171,
+      "ytd_return_pct": 6.48,
+      "ytd_end_nav": 53239.46,
+      "ytd_sharpe": 0.18,
       "ytd_mdd_pct": -11.91,
       "ytd_rebalances": 18,
       "nav_points": [
@@ -4235,7 +4510,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 53179.94
+          "nav": 53239.46
         }
       ]
     },
@@ -4244,6 +4519,7 @@
       "mode": "X12_PIT",
       "role": "X12 3-Engine Clean-PIT Track",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -4263,9 +4539,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 4.38,
-      "ytd_end_nav": 52189.31,
-      "ytd_sharpe": 0.016,
+      "ytd_return_pct": 4.5,
+      "ytd_end_nav": 52247.72,
+      "ytd_sharpe": 0.026,
       "ytd_mdd_pct": -11.56,
       "ytd_rebalances": 17,
       "nav_points": [
@@ -4467,7 +4743,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 52189.31
+          "nav": 52247.72
         }
       ]
     },
@@ -4476,6 +4752,7 @@
       "mode": "X11_APEX",
       "role": "Prior Live Champion (R48)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -4495,9 +4772,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.18,
-      "ytd_end_nav": 51587.65,
-      "ytd_sharpe": -0.068,
+      "ytd_return_pct": 3.29,
+      "ytd_end_nav": 51645.39,
+      "ytd_sharpe": -0.06,
       "ytd_mdd_pct": -12.8,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -4699,7 +4976,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51587.65
+          "nav": 51645.39
         }
       ]
     },
@@ -4708,6 +4985,7 @@
       "mode": "X11_R49_SORTINO",
       "role": "R49 Challenger (Sortino-Mom)",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -4727,9 +5005,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.59,
-      "ytd_end_nav": 51796.51,
-      "ytd_sharpe": -0.04,
+      "ytd_return_pct": 3.71,
+      "ytd_end_nav": 51854.48,
+      "ytd_sharpe": -0.032,
       "ytd_mdd_pct": -12.28,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -4931,7 +5209,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51796.51
+          "nav": 51854.48
         }
       ]
     },
@@ -4940,6 +5218,7 @@
       "mode": "X11_PIT",
       "role": "X11 Strict PIT Track",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -4959,9 +5238,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 2.85,
-      "ytd_end_nav": 51424.69,
-      "ytd_sharpe": -0.089,
+      "ytd_return_pct": 2.96,
+      "ytd_end_nav": 51482.25,
+      "ytd_sharpe": -0.082,
       "ytd_mdd_pct": -12.78,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -5163,7 +5442,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51424.69
+          "nav": 51482.25
         }
       ]
     },
@@ -5172,6 +5451,7 @@
       "mode": "X11_DEF",
       "role": "X11 Ultra-Low-DD Track",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -5191,9 +5471,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.86,
-      "ytd_end_nav": 51931.53,
-      "ytd_sharpe": -0.023,
+      "ytd_return_pct": 3.98,
+      "ytd_end_nav": 51989.66,
+      "ytd_sharpe": -0.015,
       "ytd_mdd_pct": -13.19,
       "ytd_rebalances": 30,
       "nav_points": [
@@ -5395,7 +5675,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51931.53
+          "nav": 51989.66
         }
       ]
     },
@@ -5404,6 +5684,7 @@
       "mode": "X11_ACT80",
       "role": "X11 Active Daily-Scan Track",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -5423,9 +5704,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 6.95,
-      "ytd_end_nav": 53472.75,
-      "ytd_sharpe": 0.19,
+      "ytd_return_pct": 7.07,
+      "ytd_end_nav": 53532.6,
+      "ytd_sharpe": 0.198,
       "ytd_mdd_pct": -12.06,
       "ytd_rebalances": 27,
       "nav_points": [
@@ -5627,7 +5908,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 53472.75
+          "nav": 53532.6
         }
       ]
     },
@@ -5636,6 +5917,7 @@
       "mode": "X7_TRIN",
       "role": "Classic Pure-Rule Anchor",
       "is_margin_research": false,
+      "uses_shorting": false,
       "regime": "BEAR_DEFENSIVE",
       "is_bull": false,
       "is_rate_hike": true,
@@ -5655,9 +5937,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 2.39,
-      "ytd_end_nav": 51193.86,
-      "ytd_sharpe": -0.113,
+      "ytd_return_pct": 2.5,
+      "ytd_end_nav": 51251.16,
+      "ytd_sharpe": -0.106,
       "ytd_mdd_pct": -13.52,
       "ytd_rebalances": 27,
       "nav_points": [
@@ -5859,7 +6141,7 @@
         },
         {
           "date": "2026-12-22",
-          "nav": 51193.86
+          "nav": 51251.16
         }
       ]
     }
