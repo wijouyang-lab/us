@@ -1,12 +1,22 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T21:51:55Z",
+  "generated_at": "2026-12-23T22:21:40Z",
   "market_news": [
+    {
+      "headline": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
+      "datetime": 1798064393,
+      "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减"
+    },
     {
       "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-      "datetime": 1798062470,
+      "datetime": 1798063969,
       "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -16,11 +26,31 @@
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
-      "datetime": 1798062199,
+      "datetime": 1798063475,
       "summary": "A 7% limited partner stake in the Golden State Group, which owns the NBA's Warriors and the WNBA's Valkyries, is being sold for roughly $700 million.",
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "金州勇士队母公司的股份以约 110 亿美元的估值出售"
+    },
+    {
+      "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+      "datetime": 1798062901,
+      "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "SpaceX表示，在星链速度限制后，它发现乌克兰“广泛”未经授权使用无人机"
+    },
+    {
+      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
+      "datetime": 1798062057,
+      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结"
     },
     {
       "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
@@ -41,16 +71,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "“股市变成了弹球机”：标普500指数和纳斯达克指数在圣诞节前反弹"
-    },
-    {
-      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWDV0RHBfMHpIU0ZOSE9BNG15MmtoRWE5UWduNEl4VFBuZ2g2VDBUTlF0MWFISTVLQ0lLbTJCblMtUmlscnlCR0EwZ3RNaU9wYXEtUlg3d2ZVX25YWEdCWllsTGFMSU92c0EyVzVLTV9iYmxXRkxwZzFDWDUyellRY3dtZkhxNC1rYTZ2NEpvMHpxU1A5R1I5UVNPdTBuQ3R5OXd4NWx5Z0VGQ1BFLWtjamJQM0pZUQ?oc=5",
-      "datetime": 1798060950,
-      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影"
     },
     {
       "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -83,24 +103,14 @@
       "headline_cn": "Nvidia 现在的市盈率是 15 倍，低于标准普尔 500 指数。这是理所当然的买入吗？"
     },
     {
-      "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
-      "datetime": 1798057365,
-      "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
+      "headline": "Citi Sees a Surprising Shift Coming for the S&P 500",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYWtaMmNlc1czNDVuYXhBUWxCV3o5cGF0SF9hdGl6SHlFd1VLREF5QjlGSnVrRjRoTEVRSTlyZmdVNU5jMmtTTWxnSERDdGlKVmRsSHNIVTF6MmpCbTdieGUyV01nZHpST2dBSmF1aVNLSHAyNl82WHJiQmFEamFoaHhaMVNrenB2TzRMa1dqZHQteF9BNUhxQkJTel9KX2M?oc=5",
+      "datetime": 1798056658,
+      "summary": "Citi Sees a Surprising Shift Coming for the S&P 500 Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX表示，在星链速度限制后，它发现乌克兰“广泛”未经授权使用无人机"
-    },
-    {
-      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1798057251,
-      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结"
+      "headline_cn": "花旗预计标准普尔 500 指数将出现令人惊讶的转变"
     },
     {
       "headline": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers",
@@ -153,16 +163,6 @@
       "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法"
     },
     {
-      "headline": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
-      "datetime": 1798048477,
-      "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普将签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减"
-    },
-    {
       "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3NGS2ZReDZ0WElpZlhfUl9aNDFFQWs0Q21TYzdwMi1TZ1R2ejhfY3NOSXhPc0k0YVJsQkJQNU91RFpjWkFscTJoNmdGZkpvSFRVclRMZ1lmWW5xWGk0ZElhUFpMRGVQQm9ZZW5memZmYklIaHRZLTJPNHdKM1NKU04tN29GUjU1MUpCLXpycjNTbkVhdkxra21xUWxETXE0WWZYa09Ia3d1VWVaSnZGOHloWVZwdUZPa1NEZEZMRjhUZUtDd0RxNmtLVFd5Wkl4b0RYOHNDVWZJQWNr?oc=5",
@@ -183,6 +183,16 @@
       "headline_cn": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象"
     },
     {
+      "headline": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+      "datetime": 1798045838,
+      "summary": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "ASML 计划游说反对针对 ​​Nvidia 的美国 AI 芯片法案"
+    },
+    {
       "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
@@ -201,6 +211,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "该消费股刚刚经历了巨大的动力转变。如何从这里进行交易"
+    },
+    {
+      "headline": "Stock Market Today: S&P 500, Nasdaq Rise Despite Core Inflation Hitting 3.4%",
+      "source": "Coinpaper",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOX1VDMjV5Q09JZzBZRHBkWldGRW1OSVk0SGRsT3NTSk9zNFYwMmpqZ1N1c0xCQWNtby1TY0RUSkFtYkh6cXlEN1E1S185SmdxZEJGWkF0VFVvR0tKTVE2bzRZTFgtVXVzcmFGVG9weDVjY25rdWF4NmxBdmFTbHJEV3dSektOVHIxNVYwSm1oYmg0SmtoWlUyM0NiMVJhVjI4Z1VoTjRpdDQ?oc=5",
+      "datetime": 1798042351,
+      "summary": "Stock Market Today: S&P 500, Nasdaq Rise Despite Core Inflation Hitting 3.4% Coinpaper",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "今日股市：尽管核心通胀率达到 3.4%，标准普尔 500 指数和纳斯达克指数仍上涨"
     },
     {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
@@ -253,16 +273,6 @@
       "headline_cn": "美联储首选指标显示核心通胀加速至三年高点"
     },
     {
-      "headline": "Republicans are losing faith in the economy under Trump, surveys show",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
-      "datetime": 1798038198,
-      "summary": "The Conference Board found that Republican consumer confidence fell significantly in December. CNBC polling showed doubts before the midterms.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "调查显示共和党人对特朗普领导下的经济失去信心"
-    },
-    {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
@@ -271,16 +281,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "一类新型药物可能会重塑一种常见血癌的治疗方法。强生 (J&J) 处于领先地位"
-    },
-    {
-      "headline": "Stock Market Today: Dow, S&P 500 and Nasdaq 100 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KOD",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeHllNGE2dmNsRndrYUt5RENaWjFQNndLak4tWVpZMGZOSEtmVzZ2UXhwMFA5bzVidHVKSmE3TTQxcFZBaklBUWtOQXhTTlFkVDlVaXFrOU1obElSVXAzQlZDTjlwV2NfZkJ0SkpoLURpQzR2V3JxVkFuVGF5aHduN2RLMUNwbFNRWXdKSnp6S2dxY01GeEg0bS12bExMVFZydDJiRnEtX2l4WnNVRkRJam1jd045Q2dGRVIwc3hmdDkwRHpFVDRvNVRONkxEanZ5RmE2Wld3TU9ZZ3p1VnhuQ09QWHY?oc=5",
-      "datetime": 1798033200,
-      "summary": "Stock Market Today: Dow, S&P 500 and Nasdaq 100 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KOD Benzinga",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克 100 指数期货在 PCE 通胀数据公布之前上涨 — SPCX、ANT、KOD"
     }
   ],
   "ticker_news": {
