@@ -1,7 +1,24 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T04:36:36Z",
+  "generated_at": "2026-12-23T04:51:41Z",
   "market_news": [
+    {
+      "headline": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
+      "datetime": 1798001119,
+      "summary": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
@@ -27,6 +44,16 @@
       "datetime": 1797995467,
       "summary": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot, hours after Benjamin Netanyahu urged new strikes on Iran.",
       "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/clint-eastwood-dies-at-96-hollywood-actor.html",
+      "datetime": 1797992662,
+      "summary": "Clint Eastwood, who portrayed characters such as Dirty Harry and \"The Man with No Name\" before becoming an Oscar-winning director, has died at the age of 96.",
+      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -177,17 +204,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "吉姆·克莱默 (Jim Cramer) 表示，这 5 只股票可以成为送给孩子的精美圣诞礼物",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Cramer's lightning round: Buy IBM",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/cramers-lightning-round-buy-ibm.html",
-      "datetime": 1797983701,
-      "summary": "\"Mad Money\" host Jim Cramer rings the lightning round bell, which means he's giving his answers to callers' stock questions at rapid speed.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "克莱默的闪电回合：收购 IBM",
       "sector_impacts": []
     },
     {
@@ -350,17 +366,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
-      "datetime": 1797965090,
-      "summary": "Sen. Jack Reed, D-R.I., who will chair the Senate Armed Services Committee next Congress, has called Defense Secretary Pete Hegseth to testify in January.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
       "sector_impacts": []
     },
     {
@@ -1303,9 +1308,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bearish_count": 9,
+        "net_score": -6,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
@@ -1315,11 +1325,6 @@
             "dir": "bearish",
             "title": "美股暴跌、加息、通胀袭来：美国12月消费者信心大幅下滑，创六年多来最大降幅。",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1386,9 +1391,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bearish_count": 9,
+        "net_score": -6,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
@@ -1398,11 +1408,6 @@
             "dir": "bearish",
             "title": "美股暴跌、加息、通胀袭来：美国12月消费者信心大幅下滑，创六年多来最大降幅。",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },

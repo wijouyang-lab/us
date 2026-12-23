@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-23T04:36:38Z",
+  "generated_at": "2026-12-23T04:51:42Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -125,9 +125,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bearish_count": 9,
+        "net_score": -6,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
@@ -137,11 +142,6 @@
             "dir": "bearish",
             "title": "美股暴跌、加息、通胀袭来：美国12月消费者信心大幅下滑，创六年多来最大降幅。",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -208,9 +208,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bearish_count": 9,
+        "net_score": -6,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
@@ -220,11 +225,6 @@
             "dir": "bearish",
             "title": "美股暴跌、加息、通胀袭来：美国12月消费者信心大幅下滑，创六年多来最大降幅。",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -868,9 +868,14 @@
       },
       "news_catalyst": {
         "bullish_count": 3,
-        "bearish_count": 8,
-        "net_score": -5,
+        "bearish_count": 9,
+        "net_score": -6,
         "samples": [
+          {
+            "dir": "bearish",
+            "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts sa",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
@@ -880,11 +885,6 @@
             "dir": "bearish",
             "title": "美股暴跌、加息、通胀袭来：美国12月消费者信心大幅下滑，创六年多来最大降幅。",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -903,7 +903,7 @@
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
       "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 8 条行业利空线索；期权看跌偏斜偏陡 (+6.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.85% (IV 27.29%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 9 条行业利空线索；期权看跌偏斜偏陡 (+6.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.85% (IV 27.29%)。",
       "key_levels": {
         "close": 164.74,
         "put_wall": 150.0,
