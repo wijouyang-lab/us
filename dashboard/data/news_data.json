@@ -1,12 +1,12 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T08:06:50Z",
+  "generated_at": "2026-12-23T08:21:52Z",
   "market_news": [
     {
       "headline": "Stock futures fall as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1798012698,
+      "datetime": 1798013563,
       "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -278,17 +278,6 @@
       ]
     },
     {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797981608,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
@@ -361,6 +350,24 @@
       "market_relevant": true,
       "headline_cn": "为什么人工智能可以永久改变我们对标准普尔 500 指数的估值方式 (NYSEARCA:SPY)",
       "sector_impacts": []
+    },
+    {
+      "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
+      "datetime": 1797966286,
+      "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
     },
     {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
@@ -1236,8 +1243,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1358,8 +1365,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
