@@ -121,7 +121,8 @@ def evaluate_proactive_alerts(
                 "detail": f"现价 ${p.get('current_price')} vs 券商 GTC 止损价 ${p.get('open_stop_price')}（{p.get('stop_policy')}）",
             })
 
-    for p in (mom.get("positions") or []):
+    raw_mom_pos = (mom.get("portfolio") or {}).get("positions") or mom.get("positions") or []
+    for p in raw_mom_pos:
         if str(p.get("status", "OPEN")).upper() != "OPEN":
             continue
         sp = float(p.get("stop_price") or 0.0)

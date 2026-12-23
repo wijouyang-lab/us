@@ -48,7 +48,8 @@ def build_live_risk_and_daily_brief(
     arena = _load(data_dir / "ai_model_arena.json")
 
     weights: Dict[str, float] = {}
-    for p in (mom.get("positions") or []):
+    raw_positions = (mom.get("portfolio") or {}).get("positions") or mom.get("positions") or []
+    for p in raw_positions:
         if str(p.get("status", "OPEN")).upper() != "OPEN":
             continue
         tk = str(p.get("ticker") or "").upper()
@@ -56,9 +57,20 @@ def build_live_risk_and_daily_brief(
         if tk and w > 1e-4:
             weights[tk] = round(w, 4)
     if not weights:
+        for p in (bp.get("positions") or []):
+            tk = str(p.get("symbol") or "").upper()
+            w = float(p.get("weight_pct") or 0.0) / 100.0
+            if tk and w > 1e-4:
+                weights[tk] = round(w, 4)
+    if not weights:
         weights = {"SHY": 0.98}
 
-    eq = float((bp.get("account") or {}).get("equity") or (mom.get("account") or {}).get("total_equity") or 50000.0)
+    eq = float(
+        (bp.get("account") or {}).get("equity")
+        or (mom.get("portfolio") or {}).get("equity")
+        or (mom.get("account") or {}).get("total_equity")
+        or 50000.0
+    )
     risk = analyze_portfolio_risk(weights, equity_usd=eq)
     risk["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     risk["asof_date"] = str((mom.get("signals") or {}).get("asof_date") or datetime.now(timezone.utc).date().isoformat())

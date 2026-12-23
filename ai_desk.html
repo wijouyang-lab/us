@@ -536,7 +536,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           <td class="num">${esc(r.sessions_logged)}</td>
           <td class="num"><span class="badge ${Number(r.compliance_rate_pct)>=100?'ok':'warn'}">${Number(r.compliance_rate_pct||0).toFixed(1)}%</span></td>
           <td class="num">${esc(r.latest_checks_passed ?? '—')}/10</td>
-          <td><span class="code-pill">${esc(r.latest_mode || '—')}</span></td>
+          <td><span class="code-pill">${esc(r.latest_mode || (r.contestant_id === 'X16_THERM_BASELINE' ? 'frozen_x16' : 'committee_shadow'))}</span></td>
         </tr>`).join('') + `</tbody></table>`;
     }else{
       aWrap.innerHTML = '<div style="padding:14px" class="muted">暂无多模型赛马数据。</div>';
@@ -596,7 +596,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           <td><span class="badge ${sevCls(e.severity)}">${esc(String(e.severity||'').toUpperCase())}</span></td>
           <td><span class="code-pill">${esc((e.items||[]).join(', '))}</span></td>
           <td style="white-space:normal;min-width:240px">${esc(e.summary_zh || '')}</td>
-          <td>${e.filing_url ? `<a href="${esc(e.filing_url)}" target="_blank" rel="noopener" class="btn" style="padding:3px 8px;font-size:11.5px">查看原文 ↗</a>` : '—'}</td>
+          <td>${(e.filing_url || e.url) ? `<a href="${esc(e.filing_url || e.url)}" target="_blank" rel="noopener" class="btn" style="padding:3px 8px;font-size:11.5px">查看原文 ↗</a>` : '—'}</td>
         </tr>`).join('') + `</tbody></table>`;
     }else{
       document.getElementById('sec8kMeta').textContent = '近 30 天无重大 8-K 突发风险公告';

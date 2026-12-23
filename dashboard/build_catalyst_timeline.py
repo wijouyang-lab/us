@@ -153,6 +153,8 @@ def build_catalyst_timeline(
                 if sig in seen_macro:
                     continue
                 seen_macro.add(sig)
+                val_raw = it.get("value")
+                prev_txt = f"{val_raw}{it.get('unit') or ''}" if val_raw is not None else "待公布"
                 events.append({
                     "date": nd,
                     "days_until": (d - today).days,
@@ -160,7 +162,7 @@ def build_catalyst_timeline(
                     "impact": "high" if key in high_keys else "medium",
                     "title": f"📊 {name}",
                     "time_bj": str(it.get("next_release_bj") or it.get("next_release_et") or nd),
-                    "detail": f"前值 {it.get('value')}{it.get('unit') or ''}（{it.get('date') or '—'}）· {it.get('release_rule') or ''}",
+                    "detail": f"前值 {prev_txt}（{it.get('date') or '—'}）· {it.get('release_rule') or ''}",
                 })
         except Exception:
             pass

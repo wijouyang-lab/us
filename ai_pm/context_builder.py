@@ -81,12 +81,13 @@ def build_ai_context_packet(
     # 1. Frozen X16_THERM mathematical baseline weights & live positions
     baseline_weights: Dict[str, float] = {}
     open_positions: List[Dict[str, Any]] = []
-    for p in (mom.get("positions") or []):
+    raw_mom_pos = (mom.get("portfolio") or {}).get("positions") or mom.get("positions") or []
+    for p in raw_mom_pos:
         if str(p.get("status", "OPEN")).upper() != "OPEN":
             continue
         tk = str(p.get("ticker") or "").upper()
         w = round(float(p.get("weight_pct") or 0.0) / 100.0, 4)
-        if tk:
+        if tk and w > 0:
             baseline_weights[tk] = w
             open_positions.append({
                 "ticker": tk,
@@ -97,6 +98,12 @@ def build_ai_context_packet(
                 "unrealized_pnl": p.get("unrealized_pnl"),
                 "stop_price": p.get("stop_price"),
             })
+    if not baseline_weights:
+        for p in (bp.get("positions") or []):
+            tk = str(p.get("symbol") or "").upper()
+            w = round(float(p.get("weight_pct") or 0.0) / 100.0, 4)
+            if tk and w > 0:
+                baseline_weights[tk] = w
 
     broker_positions = [
         {
@@ -164,8 +171,10 @@ def build_ai_context_packet(
         tk = str(x.get("ticker") or "").upper()
         if not tk:
             continue
-        rec = insider_net_by_tk.setdefault(tk, {"buy_usd": 0.0, "sell_usd": 0.0, "buy_cnt": 0, "sell_cnt": 0})
         val = float(x.get("value_usd") or 0.0)
+        if val <= 0.0:
+            continue  # Skip $0 non-cash RSU/option awards so CIO prompt shows real open-market cash trades only
+        rec = insider_net_by_tk.setdefault(tk, {"buy_usd": 0.0, "sell_usd": 0.0, "buy_cnt": 0, "sell_cnt": 0})
         if str(x.get("action") or "").upper() == "BUY":
             rec["buy_usd"] += val
             rec["buy_cnt"] += 1
@@ -280,7 +289,7 @@ def build_ai_context_packet(
         "strict_pit_no_lookahead": True,
         "frozen_live_strategy": "X16_THERM",
         "portfolio": {
-            "csv_equity": (mom.get("account") or {}).get("total_equity"),
+            "csv_equity": (mom.get("portfolio") or {}).get("equity") or (mom.get("account") or {}).get("total_equity"),
             "broker_equity": (bp.get("account") or {}).get("equity"),
             "broker_cash": (bp.get("account") or {}).get("cash"),
             "reconcile_health": reconcile.get("health_status"),

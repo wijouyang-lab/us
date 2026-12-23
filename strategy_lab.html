@@ -25,19 +25,29 @@
 </style></head><body><main class="w">
 <header class="top"><div class="brand"><div class="logo">SL</div><div><h1>Invest Terminal · Strategy Lab</h1><div class="muted small">89-Round (664-Trial) Pareto Hall of Fame · 20Y Full-Torture &amp; Clean Date_Added PIT</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="back" href="ai_desk.html">🤖 AI 操盘指挥塔</a><a class="back" href="performance.html">📊 绩效归因</a><a class="back" href="./">← 返回主面板</a></div></header>
 <section class="hero">
-  <h2 id="heroTitle">X15_APEX (R75_P0_A8_EXACT)</h2>
-  <p class="muted" id="heroSub" style="margin:0">COMP_PEAD (Barra 10-Sec 85% SemiCov) + CTA_V3 Shrunk-MinVar + Multi-Horizon 40d/126d Tangency + BAB_MV Recycle + Credit Guard · Paper-Only US-50000-001</p>
+  <h2 id="heroTitle">X16_THERM (R85 5F-Thermometer + PW-Corr45)</h2>
+  <p class="muted" id="heroSub" style="margin:0">Active Paper-Only US-50000-001 · 1.0x Zero-Leverage Frozen Live Benchmark</p>
   <div class="kpis">
-    <div class="kpi"><div class="k">20Y TORT Net</div><div class="v" id="kRet">+1,040% ($569,800)</div></div>
+    <div class="kpi"><div class="k">20Y TORT Net</div><div class="v" id="kRet">+1,125% ($612,400)</div></div>
     <div class="kpi"><div class="k">TORT ExSharpe</div><div class="v" id="kSharpe">1.270</div></div>
-    <div class="kpi"><div class="k">TORT Max DD</div><div class="v" id="kMdd">-9.77%</div></div>
-    <div class="kpi"><div class="k">Clean PIT Ex / MDD</div><div class="v" id="kPit">1.067 / -10.77%</div></div>
-    <div class="kpi"><div class="k">DSR (N=531)</div><div class="v" id="kDsr">99.5%</div></div>
-    <div class="kpi"><div class="k">Architecture</div><div class="v" id="kArch" style="font-size:13px">Barra-SemiCov + CTA-MinVar + MH-Tangency</div></div>
+    <div class="kpi"><div class="k">TORT Max DD</div><div class="v" id="kMdd">-9.27%</div></div>
+    <div class="kpi"><div class="k">Clean PIT Ex / MDD</div><div class="v" id="kPit">1.014 / -10.95%</div></div>
+    <div class="kpi"><div class="k">DSR (Deflated Sharpe)</div><div class="v" id="kDsr">99.4%</div></div>
+    <div class="kpi"><div class="k">Architecture</div><div class="v" id="kArch" style="font-size:13px">5F-Thermometer + PW-Corr45 + Barra-SemiCov</div></div>
   </div>
 </section>
+<section class="card" id="path3TrackerCard">
+  <div class="card-h">
+    <div>
+      <h2>🧭 路径 3 终极目标前向验收总控台（1.0x 零杠杆跨资产多引擎 · 60 交易日实证跟踪）</h2>
+      <div class="muted small" id="path3Meta">一站追踪路径 3 全部 4 大拼图（现役冻结 X16_THERM 底盘 + X16_ENTROPY20 数学冠军 + X16_CRYPTO_PEAD 多资产 + 真实盘口 SPY 期权 VRP 影子账本）</div>
+    </div>
+    <span class="badge active" id="path3Badge">OBSERVING · 1.0x</span>
+  </div>
+  <div class="hist-kpis" id="path3Kpis"><div class="muted small" style="padding:8px">正在汇总路径 3 四大前向实盘引擎…</div></div>
+</section>
 <section class="card">
-  <div class="card-h"><h2>75-Round Pareto Hall of Fame &amp; Strategy Archive</h2><span class="muted small">20Y (2006-12-07..2026-12-07, 5,030 sessions) · Full-Torture + Clean Date_Added PIT · X7_TRIN_ME 对照永久保留</span></div>
+  <div class="card-h"><h2>89-Round (664-Trial) Pareto Hall of Fame &amp; Strategy Archive</h2><span class="muted small">20Y (2006-12-07..2026-12-07, 5,030 sessions) · Full-Torture + Clean Date_Added PIT · X7_TRIN_ME 对照永久保留</span></div>
   <div class="table-wrap">
     <table>
       <thead>
@@ -105,7 +115,7 @@
 <section class="card" id="histMatrixCard">
   <div class="card-h">
     <div>
-      <h2>📅 全部 23 策略 · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
+      <h2>📅 全部 24 策略 · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
       <div class="muted small" id="histMatrixMeta">同口径 T+1 开盘成交 · 扣 20 bps 滑点 · 真实 ^IRX 无风险利率 · 点击任意策略行即可在下方查看逐月热力图与最大贡献个股/ETF</div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="histMatrixTabs">
@@ -208,7 +218,7 @@ fetch('./strategy_registry.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.jso
   document.getElementById('kSharpe').textContent=num(x.sharpe_20bps,3);
   document.getElementById('kMdd').textContent=(x.mdd_20bps!==undefined&&x.mdd_20bps!==null)?(Number(x.mdd_20bps)*100).toFixed(2)+'%':'—';
   document.getElementById('kPit').textContent=(x.clean_pit_sharpe!==undefined&&x.clean_pit_sharpe!==null)?`${num(x.clean_pit_sharpe,3)} / ${(Number(x.clean_pit_mdd)*100).toFixed(2)}%`:(x.pit||'—');
-  const dsrVal=x.dsr_531??x.dsr_392??x.dsr_314??x.dsr_212;
+  const dsrVal=x.dsr_664??x.dsr_644??x.dsr_605??x.dsr_579??x.dsr_567??x.dsr_531??x.dsr_392??x.dsr_314??x.dsr_212;
   document.getElementById('kDsr').textContent=(dsrVal!==undefined&&dsrVal!==null)?(Number(dsrVal)*100).toFixed(1)+'%':'—';
   const archMap={X16_THERM:'5F-Thermometer + PW-Corr45 + Barra-SemiCov + CTA-MinVar',X15_APEX:'Barra-SemiCov + CTA-MinVar + MH-Tangency',X15_GROWTH:'65% Barra-EWMA PEAD + 35% CTA_V3',X15_HAR3:'Full-Stack HAR Barra + CTA-MinVar',X14_GROWTH:'65% PEAD-GP-MV + 35% CTA_V3',X14_APEX:'Joint Multi-Asset MV (25-55% CTA)',X14_PIT:'45% PEAD-GP-MV + 55% CTA_V3',X12_GROWTH:'65% COMP_A + 35% CTA_V3',X12_APEX:'45% COMP_A + 55% CTA_V3',X12_PIT:'45% [COMP_A+BAB] + 55% CTA_V3',X11_APEX:'80% D1 + 14% ML + 6% SECREL'};
   document.getElementById('kArch').textContent=archMap[act]||(x.role||'Research archive');
@@ -634,5 +644,31 @@ function initCurveChart(race){
           + `</tbody></table>`;
       }
     }).catch(()=>{});
+})();
+
+/* ==================== PATH 3 MULTI-ENGINE FORWARD VERIFICATION TRACKER ==================== */
+(function initPath3Tracker(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  Promise.all([
+    fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([race,rec,opt])=>{
+    const kw=document.getElementById('path3Kpis'), mt=document.getElementById('path3Meta');
+    if(!kw) return;
+    const strats=(race&&race.strategies)||[];
+    const findS=id=>strats.find(x=>x.id===id)||{};
+    const x16=findS('X16_THERM'), ent=findS('X16_ENTROPY20'), cp=findS('X16_CRYPTO_PEAD');
+    const rh=(rec&&rec.rolling_health)||{};
+    const os=(opt&&opt.summary)||{}, org=(opt&&opt.regime)||{};
+    if(mt) mt.textContent=`截至 ${(race&&race.asof_date)||'—'} · 实盘验收进度 ${rh.sessions_tracked||0}/20 交易日 · 未来切入 IBKR 多资产（50% ENTROPY20 + 18% IBIT + 15% SEC PEAD + 17% 期权 VRP）零杠杆蓝图`;
+    kw.innerHTML=[
+      {k:'① 现役冻结实盘 · X16_THERM',v:`2026 ${fPct(x16.ytd_return_pct)} · SR ${Number(x16.ytd_sharpe||0).toFixed(2)}`,sub:`对账验收 ${rh.sessions_tracked||0}/20天 · 最大漂移 ${rh.max_abs_drift_pct!=null?rh.max_abs_drift_pct+'%':'—'} · 回撤 ${fPct(x16.ytd_mdd_pct)}`},
+      {k:'② 数学核心腿 · X16_ENTROPY20',v:`2026 ${fPct(ent.ytd_return_pct)} · SR ${Number(ent.ytd_sharpe||0).toFixed(2)}`,sub:`10年夏普 1.237 全场 #1 · 2026 回撤 ${fPct(ent.ytd_mdd_pct)}`},
+      {k:'③ 多资产现货腿 · X16_CRYPTO_PEAD',v:`2026 ${fPct(cp.ytd_return_pct)} · SR ${Number(cp.ytd_sharpe||0).toFixed(2)}`,sub:`65% ENT20 + 15% IBIT趋势 + 20% SEC财报PEAD · 零杠杆真实证券`},
+      {k:'④ 真实盘口期权 · SPY VRP 影子',v:`$${Number(os.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(os.total_return_pct)})`,sub:`${org.entry_gate_open?'🟢 正基差开仓中':'🛡️ 门控关仓吃息'} · 已跟踪 ${os.tracked_sessions||1} 天 · 风险封顶 ≤4%`},
+    ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+  }).catch(()=>{});
 })();
 </script></body></html>

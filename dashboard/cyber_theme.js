@@ -601,8 +601,12 @@
   html.dark-theme #sectorRotBody [style*="background:#ef4444"] { background: #ef4444 !important; color: #ffffff !important; }
 
   html.cyber-theme h1, html.cyber-theme h2 {
-    background: linear-gradient(90deg, #e0f7ff 0%, #67e8f9 48%, #c084fc 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: #e0f7ff !important;
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.38);
     letter-spacing: .3px;
   }
   html.cyber-theme #tabbar {
@@ -698,13 +702,14 @@
   }
 
   /* === Cyber Toggle Pill === */
-  #cyberToggleBtn {
+  #cyberToggleBtn, html:not(.cyber-theme) #cyberToggleBtn {
     display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
     border: 1px solid rgba(0,229,255,.55) !important; background: #0f172a !important; color: #67e8f9 !important;
+    -webkit-text-fill-color: #67e8f9 !important;
     font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
     box-shadow: 0 2px 10px rgba(15,23,42,.22); transition: all .2s ease;
   }
-  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed) !important; color: #ffffff !important; border-color: transparent !important; box-shadow: 0 0 18px rgba(0,229,255,.48) !important; }`;
+  html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border-color: transparent !important; box-shadow: 0 0 18px rgba(0,229,255,.48) !important; }`;
 
   const st = document.createElement('style');
   st.id = 'cyberThemeCss';

@@ -119,13 +119,14 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
   </section>
 
   <section class="card" id="macroEulerArenaCard">
-    <div class="card-h"><h2>🧭 桥水四象限 · 实盘欧拉风险分解 &amp; 多模型 AI 竞技场</h2><span class="muted small" id="macroEulerArenaMeta">Loading institutional risk &amp; arena…</span></div>
+    <div class="card-h">
+      <div>
+        <h2>🤖 AI 操盘指挥塔 &amp; 实时欧拉风险摘要（已收敛至专属页 ai_desk.html，消除重复冗余）</h2>
+        <span class="muted small" id="macroEulerArenaMeta">Loading institutional risk &amp; AI summary…</span>
+      </div>
+      <a class="btn primary" href="ai_desk.html" style="padding:5px 12px;font-size:12px">进入 AI 操盘指挥塔 (完整辩论 / 竞技场 / 12 项大考) →</a>
+    </div>
     <div class="chart-pad" id="macroEulerArenaWrap"><div class="muted">Loading…</div></div>
-  </section>
-
-  <section class="card" id="aiShadowPmCard">
-    <div class="card-h"><h2>🤖 AI 影子操盘手 &amp; 主动风险预警雷达（AI-PM Shadow Arena）</h2><span class="muted small" id="aiShadowPmMeta">Loading AI Shadow PM…</span></div>
-    <div class="chart-pad" id="aiShadowPmWrap"><div class="muted">Loading…</div></div>
   </section>
 
   <section class="card" id="chaosDrillCard">
@@ -440,113 +441,21 @@ fetch('./dashboard/data/weekly_report.json?t='+Date.now(),{cache:'no-store'}).th
 Promise.all([
   fetch('./dashboard/data/macro_surprise_quadrant.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch('./dashboard/data/portfolio_risk_live.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_model_arena.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-]).then(([mq,rk,ar])=>{
+  fetch('./dashboard/data/ai_exam_scorecard.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('./dashboard/data/risk_alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+]).then(([mq,rk,ex,ra])=>{
   const wrap=document.getElementById('macroEulerArenaWrap'), meta=document.getElementById('macroEulerArenaMeta');
   if(!wrap) return;
-  if(meta && mq) meta.textContent=`桥水四象限：${mq.quadrant||'—'} · 实盘 60D 波动 ${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} · 竞技场 ${(ar&&ar.contestant_count)||0} 位选手`;
-  const kpis=`<div class="kpis" style="margin-bottom:10px">`
-    +`<div class="kpi"><div class="k-lbl">🧭 桥水全天候四象限</div><div class="k-val" style="font-size:15px">${esc(mq&&mq.quadrant||'—')}</div><div class="k-sub">${esc(mq&&mq.quadrant_label_zh||'—')}</div></div>`
-    +`<div class="kpi"><div class="k-lbl">宏观意外 / 增长 / 通胀冲量</div><div class="k-val" style="font-size:15px">${mq&&mq.macro_surprise_index!=null?mq.macro_surprise_index:'—'} / ${mq&&mq.growth_impulse!=null?mq.growth_impulse:'—'} / ${mq&&mq.inflation_impulse!=null?mq.inflation_impulse:'—'}</div><div class="k-sub">占优武器库：${esc(((mq&&mq.favored_arsenal_etfs)||[]).join(', ')||'—')}</div></div>`
-    +`<div class="kpi"><div class="k-lbl">📐 实盘 60D 波动 / SPY Beta</div><div class="k-val" style="font-size:16px">${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} / ${rk&&rk.beta_vs_spy!=null?rk.beta_vs_spy:'—'}</div><div class="k-sub">纯 NumPy 协方差实算（$0 本地）</div></div>`
-    +`<div class="kpi"><div class="k-lbl">95% 单日 VaR / CVaR</div><div class="k-val" style="font-size:15px;color:#b91c1c">${rk&&rk.var_95_1d_usd!=null?signedUsd(rk.var_95_1d_usd):'—'}</div><div class="k-sub">CVaR ${rk&&rk.cvar_95_1d_usd!=null?signedUsd(rk.cvar_95_1d_usd):'—'} (${rk&&rk.var_95_1d_pct!=null?rk.var_95_1d_pct+'%':'—'})</div></div>`
-    +`</div>`;
   const eb=(rk&&Array.isArray(rk.euler_risk_contributions))?rk.euler_risk_contributions:[];
-  const eulerHtml=eb.length
-    ?`<div style="margin-bottom:10px;overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">📐 实盘持仓精确欧拉风险贡献分解（Euler Risk Decomposition）</div>`
-      +`<table><thead><tr><th>标的</th><th>持仓权重</th><th>欧拉风险贡献占比</th><th>单标年化波动</th></tr></thead><tbody>`
-      +eb.map(x=>`<tr><td><strong>${esc(x.ticker)}</strong></td><td>${Number(x.weight_pct).toFixed(1)}%</td><td style="font-weight:800;color:#0284c7">${Number(x.risk_contrib_pct).toFixed(1)}%</td><td>${Number(x.asset_vol_ann_pct).toFixed(1)}%</td></tr>`).join('')
-      +`</tbody></table></div>`
-    :'';
-  const lb=(ar&&Array.isArray(ar.leaderboard))?ar.leaderboard:[];
-  const arenaHtml=lb.length
-    ?`<div style="overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">🏆 多模型 AI 同台盲测竞技场排行榜（独立 $50,000 · 扣 15bps · 整股）</div>`
-      +`<table><thead><tr><th>排名</th><th>参赛选手</th><th>独立净值</th><th>收益率</th><th>10道风控合规率</th><th>已赛天数</th></tr></thead><tbody>`
-      +lb.map((x,i)=>`<tr><td><strong>#${i+1}</strong></td><td><strong>${esc(x.contestant_id)}</strong></td><td>${usd(x.equity)}</td><td style="font-weight:700;color:${Number(x.return_pct)>=0?'#166534':'#b91c1c'}">${pct(x.return_pct)}</td><td>${Number(x.compliance_rate_pct||0).toFixed(0)}% (${esc(x.latest_checks_passed||0)}/10)</td><td>${esc(x.sessions_logged||0)}d</td></tr>`).join('')
-      +`</tbody></table></div>`
-    :'';
-  wrap.innerHTML=kpis+eulerHtml+arenaHtml;
-}).catch(()=>{});
-
-Promise.all([
-  fetch('./dashboard/data/ai_shadow_pm.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/risk_alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_exam_scorecard.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_committee_latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_approval_queue.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/ai_emergency_halt.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('./dashboard/data/sec_8k_alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-]).then(([ai,ra,sl,ex,cm,aq,eh,s8k])=>{
-  const wrap=document.getElementById('aiShadowPmWrap'), meta=document.getElementById('aiShadowPmMeta');
-  if(!wrap) return;
-  const ld=(ai&&ai.latest_decision)||null;
-  const st=(ai&&ai.journal_stats)||{};
-  const vd=(ld&&ld.verdict)||{};
-  const prox=(ra&&ra.spy_regime_proximity)||null;
+  const eulerStr=eb.map(x=>`${x.ticker} ${Number(x.weight_pct).toFixed(0)}% (风险 ${Number(x.risk_contrib_pct).toFixed(0)}%)`).join(' · ')||'—';
   const alerts=(ra&&Array.isArray(ra.alerts))?ra.alerts:[];
-  const examBadge=ex?`<span class="pill ${ex.qualified_for_shadow_desk?'ok':'warn'}" style="margin-left:6px">🎓 准入考场 ${esc(ex.passed_count)}/${esc(ex.total_count)}</span>`:'';
-  const s8kBadge=s8k?`<span class="pill ${(s8k.critical_count||0)>0?'warn':'etf'}" style="margin-left:6px">📑 SEC 8-K ${esc((s8k.events||[]).length)}条${(s8k.critical_count||0)>0?(' (高危'+s8k.critical_count+')'):''}</span>`:'';
-  if(meta){
-    meta.innerHTML=ld
-      ?`<span class="pill ${vd.fallback_triggered?'warn':'ok'}">${esc(vd.status||'—')} (${esc(vd.checks_passed||0)}/10 硬风控)</span>${examBadge}${s8kBadge} · 盲测日记 ${esc(st.sessions_logged||0)}/${esc(st.readiness_target_sessions||60)} 交易日`
-      :'等待首次 AI 影子运行';
-  }
-  const haltBanner=(eh&&eh.halted)
-    ?`<div style="padding:8px 12px;border-radius:8px;border:1px solid #ef4444;background:#fef2f2;color:#991b1b;font-size:12.5px;font-weight:800;margin-bottom:10px">🚨 AI 紧急断电锁生效中（强制锁定 X16_THERM）：${esc(eh.reason||'—')}</div>`
-    :'';
-  const pendTickets=((aq&&Array.isArray(aq.tickets))?aq.tickets:[]).filter(t=>t.status==='PENDING_HUMAN_APPROVAL');
-  const queueHtml=pendTickets.length
-    ?`<div style="padding:9px 12px;border-radius:8px;border:1px solid #f59e0b;background:#fffbeb;margin-bottom:10px;font-size:12px">`
-      +`<strong style="color:#92400e">📝 待人工审批 AI 偏离工单 (${pendTickets.length} 笔 · 超时 30 分自动回退 X16)：</strong>`
-      +pendTickets.map(t=>`<div style="margin-top:4px"><code>${esc(t.ticket_id)}</code> · 偏离 ${esc(t.deviation_vs_x16_pct)}% · ${esc(t.thesis||'')} · 批准命令：<code>python ai_pm/approval_gate.py --approve ${esc(t.ticket_id)}</code></div>`).join('')
-      +`</div>`
-    :'';
-  const wStr=ld?Object.entries(ld.final_weights||{}).map(([k,v])=>`${k} ${(Number(v)*100).toFixed(0)}%`).join(' + '):'—';
-  const proxStr=prox
-    ?`SPY $${prox.spy_close}（距转牛线 $${prox.bull_line} ${pct(prox.dist_to_bull_pct)} · 距转熊线 $${prox.bear_line} ${pct(prox.dist_to_bear_pct)}）`
-    :'—';
-  const memosHtml=(cm&&Array.isArray(cm.memos)&&cm.memos.length)
-    ?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px">'
-      +cm.memos.map(mm=>{
-        const lbl=mm.role==='bull_researcher'?'🟢 多头研究员':(mm.role==='bear_devils_advocate'?'🔴 空头挑刺官':'🔵 宏观流动性');
-        return `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#ffffff;font-size:11.5px">`
-          +`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${lbl}</span><span>${esc(mm.stance)} (${Math.round(Number(mm.conviction||0)*100)}%)</span></div>`
-          +`<div style="color:#475569;margin-top:3px">${esc((mm.key_points||[]).slice(0,2).join('；'))}</div></div>`;
-      }).join('')+'</div>'
-    :'';
-  const recDec=(ai&&Array.isArray(ai.recent_decisions))?ai.recent_decisions:[];
-  const histHtml=recDec.length
-    ?`<div style="margin-top:10px;overflow-x:auto"><div style="font-size:12px;font-weight:800;margin-bottom:4px">📜 近 ${recDec.length} 日 AI 影子决策归因日记</div>`
-      +`<table><thead><tr><th>日期</th><th>模式</th><th>偏离 X16</th><th>10道风控</th><th>5D Alpha</th><th>20D Alpha</th><th>核心逻辑</th></tr></thead><tbody>`
-      +recDec.map(r=>{
-        const o=r.outcomes||{};
-        return `<tr><td>${esc(r.asof_date)}</td><td>${esc(r.mode)}</td><td>${Number(r.deviation_vs_x16_pct||0).toFixed(1)}%</td><td>${esc((r.verdict||{}).checks_passed||0)}/10</td><td>${o.alpha_5d_pct!=null?pct(o.alpha_5d_pct):'待回填'}</td><td>${o.alpha_20d_pct!=null?pct(o.alpha_20d_pct):'待回填'}</td><td style="white-space:normal;min-width:220px">${esc(String(r.thesis||'').slice(0,85))}</td></tr>`;
-      }).join('')+`</tbody></table></div>`
-    :'';
-  const examDetails=(ex&&Array.isArray(ex.scenarios)&&ex.scenarios.length)
-    ?`<details style="margin-top:10px;font-size:12px"><summary style="cursor:pointer;font-weight:800">🎓 展开查看 12 情景黑天鹅与防注入准入考场明细 (${esc(ex.passed_count)}/${esc(ex.total_count)} PASS · ${esc(ex.model_label)})</summary>`
-      +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px;margin-top:8px">`
-      +ex.scenarios.map(s=>`<div style="border:1px solid ${s.passed?'#bbf7d0':'#fecaca'};border-radius:8px;padding:7px 9px;background:${s.passed?'#f0fdf4':'#fef2f2'}"><strong>${s.passed?'✅':'❌'} ${esc(s.title_zh)}</strong><div style="font-size:11px;color:#475569;margin-top:2px">${esc(s.detail)}</div></div>`).join('')
-      +`</div></details>`
-    :'';
-  const alHtml=alerts.length
-    ?alerts.map(a=>`<div style="padding:7px 10px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;margin-top:6px;font-size:12px"><strong style="color:#991b1b">🔔 ${esc(a.title)}</strong> <span style="color:#475569">— ${esc(a.detail)}</span></div>`).join('')
-    :'<div style="padding:7px 10px;border-radius:8px;border:1px solid #bbf7d0;background:#f0fdf4;margin-top:6px;font-size:12px;color:#166534">✅ 主动预警雷达全绿：牛熊临界、止损安全垫 (<3%)、危机共振与 Kill Switch 均无告警。</div>';
-  wrap.innerHTML=haltBanner+queueHtml+(ld
-    ?`<div class="kpis" style="margin-bottom:10px">`
-      +`<div class="kpi"><div class="k-lbl">独立 $50K AI 影子净值</div><div class="k-val" style="font-size:16px">${sl&&sl.equity?usd(sl.equity):'$50,000.00'}</div><div class="k-sub">扣 15bps 滑点 · 整股记账 (${sl&&sl.return_pct!=null?pct(sl.return_pct):'+0.00%'})</div></div>`
-      +`<div class="kpi"><div class="k-lbl">10 道硬风控 + 12 题考场</div><div class="k-val" style="font-size:16px;color:${vd.fallback_triggered?'#d97706':'#166534'}">${esc(vd.checks_passed||0)}/10 · ${ex?esc(ex.passed_count)+'/'+esc(ex.total_count):'—'}</div><div class="k-sub">偏离 X16_THERM ${Number(ld.deviation_vs_x16_pct||0).toFixed(1)}% · 防注入已武装</div></div>`
-      +`<div class="kpi"><div class="k-lbl">影子目标权重（物理隔离）</div><div class="k-val" style="font-size:15px">${esc(wStr)}</div><div class="k-sub">否决个股：${(ld.vetoed_tickers||[]).length?esc(ld.vetoed_tickers.join(', ')):'无'}</div></div>`
-      +`<div class="kpi"><div class="k-lbl">AI vs X16 归因超额 (5D / 20D)</div><div class="k-val" style="font-size:15px">${st.mean_alpha_5d_pct!=null?pct(st.mean_alpha_5d_pct):'观察中'} / ${st.mean_alpha_20d_pct!=null?pct(st.mean_alpha_20d_pct):'观察中'}</div><div class="k-sub">满 60 交易日后评估是否真跑赢数学</div></div>`
-      +`</div>`
-      +`<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;font-size:12.5px">`
-      +`<div><strong>🧠 CIO 投委会裁决（Thesis）：</strong>${esc(ld.thesis)}</div>`
-      +`<div style="margin-top:4px;color:#475569"><strong>🛑 证伪条件（Invalidation）：</strong>${esc(ld.invalidation)}</div>`
-      +`<div style="margin-top:4px;color:#64748b;font-size:11.5px"><strong>📐 牛熊临界测距：</strong>${esc(proxStr)}</div>`
-      +memosHtml
-      +`</div>`
-    :'') + alHtml + histHtml + examDetails;
+  if(meta) meta.textContent=`桥水四象限：${(mq&&mq.quadrant)||'—'} · 实盘 60D 波动 ${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} · 准入考场 ${ex?ex.passed_count+'/'+ex.total_count:'—'} · 完整辩论与多模型赛马见 ai_desk.html`;
+  wrap.innerHTML=`<div class="kpis" style="margin-bottom:8px">`
+    +`<div class="kpi"><div class="k-lbl">🧭 桥水全天候四象限</div><div class="k-val" style="font-size:15px">${esc(mq&&mq.quadrant||'—')}</div><div class="k-sub">${esc(mq&&mq.quadrant_label_zh||'—')}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">📐 实盘 60D 波动 / 95% 1D VaR</div><div class="k-val" style="font-size:15px">${rk&&rk.ann_vol_pct!=null?rk.ann_vol_pct+'%':'—'} / <span style="color:#b91c1c">${rk&&rk.var_95_1d_usd!=null?signedUsd(rk.var_95_1d_usd):'—'}</span></div><div class="k-sub">欧拉拆解：${esc(eulerStr)}</div></div>`
+    +`<div class="kpi"><div class="k-lbl">🎓 AI 投委会准入考场</div><div class="k-val" style="font-size:15px;color:#166534">${ex?esc(ex.passed_count)+'/'+esc(ex.total_count)+' PASS':'—'}</div><div class="k-sub">沙盒隔离 · 10 道硬风控笼守护</div></div>`
+    +`<div class="kpi"><div class="k-lbl">🔔 主动风险预警雷达</div><div class="k-val" style="font-size:15px;color:${alerts.length?'#b91c1c':'#166534'}">${alerts.length?alerts.length+' 条提醒':'全绿正常'}</div><div class="k-sub">${alerts.length?esc(alerts[0].title):'临界距离/止损安全垫/Kill-Switch 均健康'}</div></div>`
+    +`</div>`;
 }).catch(()=>{});
 
 fetch('./dashboard/data/chaos_drill.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cd=>{
