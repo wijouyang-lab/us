@@ -1,16 +1,15 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T05:21:47Z",
+  "generated_at": "2026-12-23T05:36:40Z",
   "market_news": [
     {
-      "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
+      "headline": "Stock futures fall as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1798002751,
+      "datetime": 1798004156,
       "summary": "Investors await fresh inflation data for clues on the Fed's interest rate path after renewed selling pressure in tech stocks",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -43,6 +42,23 @@
       "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
       "datetime": 1798001119,
       "summary": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eyes On Inflation Data — SPCX, AGLT, KODK, COHR, KBH In Focus",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVkJfQ0V5M2x5MEtzZm1qNFV6dkE3eHFOOWZvUUhHLWNoYVR3c2JoVUREN1RMT1dYRVNra3VpZ3R5eXhaRjNFWm5qcU5HXzFheXhfazEyZkYyRmxRNmNhQTU0bDMzTWFZMEVzd1VHbEFEYlIyWFJXbTdLQ1RMMHpCN0gzd1dKeG5WOFAyX29SWWpDWEE?oc=5",
+      "datetime": 1798000440,
+      "summary": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eyes On Inflation Data — SPCX, AGLT, KODK, COHR, KBH In Focus Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
       "sector_impacts": [
@@ -322,36 +338,6 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
-      "datetime": 1797966008,
-      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -1256,14 +1242,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 4,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1293,7 +1279,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
+            "title": "Stock futures fall as release of Fed’s preferred inflation gauge looms",
             "reason": "科技/半导体利空承压"
           },
           {
@@ -1303,7 +1289,7 @@
           },
           {
             "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
+            "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eye",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1345,20 +1331,6 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
       }
     ],
     "by_sector": {
@@ -1371,7 +1343,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "随着美联储首选通胀指标发布的临近​​，股票期货走高：实时更新",
+            "title": "Stock futures fall as release of Fed’s preferred inflation gauge looms",
             "reason": "科技/半导体利空承压"
           },
           {
@@ -1381,7 +1353,7 @@
           },
           {
             "dir": "bearish",
-            "title": "华尔街因人工智能芯片出口限制而下跌后，美国股指期货稳定",
+            "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eye",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1397,9 +1369,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1500,15 +1472,9 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       }
     }
   }
