@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T08:36:47Z",
+  "generated_at": "2026-12-23T08:51:40Z",
   "market_news": [
+    {
+      "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+      "datetime": 1798015575,
+      "summary": "The chip giant has been given the nickname the \"central bank of AI.\"",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures fall as release of Fed’s preferred inflation gauge looms: Live updates",
       "source": "CNBC Top News",
@@ -35,16 +45,6 @@
       "url": "https://www.cnbc.com/2026/12/23/us-court-finds-fbi-violated-domestic-surveillance-rules.html",
       "datetime": 1798006605,
       "summary": "U.S. intelligence officials released a court ruling showing that the FBI had violated rules governing a contentious domestic surveillance program.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
-      "datetime": 1798005601,
-      "summary": "The chip giant has been given the nickname the \"central bank of AI.\"",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -363,24 +363,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
-      "datetime": 1797966286,
-      "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/josh-brown-buys-ibm-says-buyers-are-in-control-here.html",
@@ -417,6 +399,24 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
+      "source": "Chase Bank",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
+      "datetime": 1797962089,
+      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
         }
       ]
     }
@@ -1231,7 +1231,32 @@
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
     "sectors_covered": 4,
-    "top_bullish": [],
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 3,
+        "bearish_count": 1,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Japan’s megabanks are betting billions on India’s credit boom",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "美股预测：标普500、纳斯达克、道琼斯将领先华尔街大幅下跌",
+            "reason": "金融/券商利空承压"
+          }
+        ]
+      }
+    ],
     "top_bearish": [
       {
         "ticker": "XLK",
@@ -1332,9 +1357,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
+        "bullish_count": 3,
+        "bearish_count": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
