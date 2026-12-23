@@ -1,13 +1,23 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T13:52:01Z",
+  "generated_at": "2026-12-23T14:07:06Z",
   "market_news": [
     {
       "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
       "source": "CNBC Economy",
       "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-      "datetime": 1798033824,
+      "datetime": 1798034497,
       "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
+      "datetime": 1798033898,
+      "summary": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -84,6 +94,16 @@
       "sector_impacts": []
     },
     {
+      "headline": "The Top S&P 500 Stock Of 2026",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1OSVotMjVjNHd2dXVxeEU3WFRSdGhpS1FWbktnalV0NnVTNDEzRVdEaTljaEVjcEppSjhaNS0xVzBRN0tSRWI4dWpMNlhOZ0d3dFh5N2kydy1kRkR0dEhCQmNLeURvTzloaWxvSG9fR1Bpa0ZzM0xQYXVvWUowSmc?oc=5",
+      "datetime": 1798028149,
+      "summary": "The Top S&P 500 Stock Of 2026 Seeking Alpha",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
       "source": "Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkt5c1o5T2Fsazl4SnlmVFVITWczNThBOGotOUlFRDRwV0xWOE5ISE9xeFpKclRyRmp6cEVfS1BuN0dJaGI1ZU54QW5DY3VOeWczb2pBbUJMbEZ6RjhPX3ZYUVNWSzgxQm12enpGNFU0VEhyLTd3dThJUXUxY2QyTHR1dV9fekhQODF5cEhR?oc=5",
@@ -101,31 +121,21 @@
       ]
     },
     {
-      "headline": "The S&P 500 winning streak was snapped. Here’s why 309 stocks tell a different story.",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOT2hLcUZyZjlSX2k3UGlxSmNIU3RvSzdnbkoycFdwRVRVMVdyd2lQQ0dxRE5zV3ZfMFZNWHVSUm1Lbm1kMFB1TWxEZUNldXhOcnRvU2pwSlcxYXhOQnJjeFJ3UFVweVJJRlg2TDAzeTFUMEV0YkJsWk5BMHRTZjQ2UDYta1lya2RJMzRjUDVZNjNxeFZCT1duc0ZLdDlEZHhBbEhLT1NBQW5ZMUo0MkpoOUNWWDhGcFI3cXRJTnhMc2xpTE0?oc=5",
-      "datetime": 1798027500,
-      "summary": "The S&P 500 winning streak was snapped. Here’s why 309 stocks tell a different story. MarketWatch",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
-      "datetime": 1798027201,
-      "summary": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
       "datetime": 1798027201,
       "summary": "AI developers are betting they can convince users and businesses that their new voice capabilities are worth paying for.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US stocks to watch today, December 23: Nvidia, Anthropic, Intel and rare earth stocks in focus as Dow, S&P",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPY3hwSGRBVmk1Z3d2RndLLTVIZ01uSVZoZUdxaUdzNFl5WnNZZEFHczZWOEpodnpQYWZSYU9oSGZqRVBiZGpZR21nYVkxQjhoREltTjd1ZHhaMG9hS0xJRmJ3dXNzdGlVclRrRVd5dGM3VW9qUVJ6T3o4UEgza09JaC1MU0N0QWx1WC1Kek94Q2Z4Z3ZZQzBKRWs5TERrUmNHMk96OUpmNE1Ld0cxMnJLOHc4eG1wSWNNcm0wQzU3MTRXbmh4OFRRbHFXNl94bUVpa19TRk1ZdGh5dW5tdjJxQ2syT0ZlSFhKdkt1YmtzN0Nqa1pmT0NhbGJFOUkxZTVmYmdXX2tUa0V4UjJPYnlPaHVPa0E1RnlCZlhOR2R2OTJEM2Zsb3h5RWg3cGjSAbICQVVfeXFMTjZyeS1tWm5zQTRYYS13Rkx2VFRDTnpoZzJPN0hWR0pXUVQxMnU5bnRkQ2ZCZFpfNm9RSVRiT2s5V2ZpWS1pTUdmT2RhVDRiYVY1MGlWczhDOGwxZENUeGhVWHZkRVhBRmtPRUFyU1lxQnVsNzN4Z0s0ZERNdmFmMVZiNEJ5Y250ODNVSHpXd2cwcURlLUNFMFVVbElXNmtxWWNmZzlzbWptYUFfTnp4RGZqRnZaRXlNU2stVVVENUFaLXJqVnQtMUxBYm9URDJEUW0xU291MFpFc0VJdHloQmlEZHdKTFZZa2JLT212cnNjdzJ1WXlxSklQUG5XbE9SZ0JLbTN5MDhUN1VIRjVpMFpOQmRJOWY1NlljdUdhTDNZNm8tQnBDX2U1Z1ZxaVZuOVdB?oc=5",
+      "datetime": 1798027200,
+      "summary": "US stocks to watch today, December 23: Nvidia, Anthropic, Intel and rare earth stocks in focus as Dow, S&P The Economic Times",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -178,16 +188,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXdLaUl2eXg2b08wMjJGQTZycVhFOFJRU1R2UVZEWnNNWm9vOF96bDkzQjltVTlwWEhUSEM4QThKZ3N3OExfZWMwd0FObktsMVJRQ0w4Q2lhUXI1V3V6TndKUUs2Rk5GZ0p1WHZZYzIyNUt5V1ZIUmtBU0luZjNSUXpSeU1vaFZkTE4xUmxaTzNhejJ1Q3NRRnc2TGtwSmR0X2Y3VFV5MFprekhpMml4c0ZiOFRxNGxvc3RLS0h4ZHZ1OGFBa3c?oc=5",
-      "datetime": 1798023602,
-      "summary": "S&P 500 Sell-Off: Why History Says Doing Nothing Is Often the Best Investing Move The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "Judge blocks New York City delivery driver protection law in win for Amazon, Uber",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/judge-blocks-nyc-delivery-driver-protection-law-amazon-uber.html",
@@ -230,10 +230,10 @@
     },
     {
       "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPckZ6aXhBWWdOX0tzcnZHVXhPT2gycFA3Z3JreEtzMFc1TnBKYUE0dmQzUVdlbUZIMlJZLUI5WGRLdkZjOVBPWE1IdWdmaGFLLWh1UEd3eG9OeF94cVByWTZQcXdQc2dvNy1SUllLYk1FX1NoaWtWQWdBMk9HNjZTUm5CTVZMd0RjNHpvVmRxa3RZZw?oc=5",
-      "datetime": 1798009200,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree Yahoo Finance",
+      "source": "BeInCrypto",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
+      "datetime": 1798003208,
+      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
