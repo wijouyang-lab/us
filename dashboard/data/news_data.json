@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T19:51:41Z",
+  "generated_at": "2026-12-23T20:06:46Z",
   "market_news": [
+    {
+      "headline": "S&P 500 gains, shaking off a hot inflation report, as markets look to continue year-end rebound: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "datetime": 1798056362,
+      "summary": "The S&P 500 rose on Wednesday as the year-end rally resumed, with investors looking past data showing a three-year high in core inflation.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
+      "datetime": 1798056292,
+      "summary": "A 7% limited partner stake in the Golden State Group, which owns the NBA's Warriors and the WNBA's Valkyries, is being sold for roughly $700 million.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
       "source": "CNBC Top News",
@@ -14,22 +34,12 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stake in Golden State Warriors parent company being sold for about $11 billion valuation",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stake-in-golden-state-warriors-parent-company-being-sold-for-about-11-billion-valuation.html",
-      "datetime": 1798055299,
-      "summary": "A 7% limited partner stake in the Golden State Group, which owns the NBA's Warriors and the WNBA's Valkyries, is being sold for roughly $700 million.",
+      "headline": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+      "datetime": 1798054141,
+      "summary": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution Reuters",
       "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 gains, shaking off a hot inflation report, as markets look to continue year-end rebound: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "datetime": 1798055145,
-      "summary": "The S&P 500 rose on Wednesday as the year-end rally resumed, with investors looking past data showing a three-year high in core inflation.",
-      "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -181,36 +191,6 @@
           "name_zh": "必选消费",
           "dir": "bullish",
           "reason": "必选消费利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Wall St edges up as healthcare, tech offset megacap weakness; rate-hike bets intact",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
-      "datetime": 1798047287,
-      "summary": "Wall St edges up as healthcare, tech offset megacap weakness; rate-hike bets intact Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于医疗保健、科技股抵消了大型股的疲软，华尔街小幅上涨；加息押注完好无损",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -1519,9 +1499,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1535,8 +1515,8 @@
           },
           {
             "dir": "bullish",
-            "title": "由于医疗保健、科技股抵消了大型股的疲软，华尔街小幅上涨；加息押注完好无损",
-            "reason": "利率偏高支撑银行净息差"
+            "title": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1588,8 +1568,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1600,11 +1580,6 @@
             "dir": "bearish",
             "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
             "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "由于医疗保健、科技股抵消了大型股的疲软，华尔街小幅上涨；加息押注完好无损",
-            "reason": "利率上行抬升地产融资成本"
           }
         ]
       },
@@ -1612,8 +1587,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1652,8 +1627,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1689,9 +1664,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 4,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1705,8 +1680,8 @@
           },
           {
             "dir": "bullish",
-            "title": "由于医疗保健、科技股抵消了大型股的疲软，华尔街小幅上涨；加息押注完好无损",
-            "reason": "利率偏高支撑银行净息差"
+            "title": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1799,8 +1774,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1810,11 +1785,6 @@
           {
             "dir": "bearish",
             "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "由于医疗保健、科技股抵消了大型股的疲软，华尔街小幅上涨；加息押注完好无损",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
