@@ -45,6 +45,7 @@
     <span class="badge active" id="path3Badge">OBSERVING · 1.0x</span>
   </div>
   <div class="hist-kpis" id="path3Kpis"><div class="muted small" style="padding:8px">正在汇总路径 3 四大前向实盘引擎…</div></div>
+  <div class="kpi" id="path3AiBrief" style="margin-top:10px;padding:10px 12px;font-size:12.5px;line-height:1.6">正在同步 AI 核心 ETF / 行业 / 龙头个股研报摘要…</div>
 </section>
 <section class="card">
   <div class="card-h"><h2>89-Round (664-Trial) Pareto Hall of Fame &amp; Strategy Archive</h2><span class="muted small">20Y (2006-12-07..2026-12-07, 5,030 sessions) · Full-Torture + Clean Date_Added PIT · X7_TRIN_ME 对照永久保留</span></div>
@@ -654,8 +655,9 @@ function initCurveChart(race){
     fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([race,rec,opt])=>{
-    const kw=document.getElementById('path3Kpis'), mt=document.getElementById('path3Meta');
+    fetch('./dashboard/data/ai_sector_stock_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([race,rec,opt,ar])=>{
+    const kw=document.getElementById('path3Kpis'), mt=document.getElementById('path3Meta'), ab=document.getElementById('path3AiBrief');
     if(!kw) return;
     const strats=(race&&race.strategies)||[];
     const findS=id=>strats.find(x=>x.id===id)||{};
@@ -669,6 +671,12 @@ function initCurveChart(race){
       {k:'③ 多资产现货腿 · X16_CRYPTO_PEAD',v:`2026 ${fPct(cp.ytd_return_pct)} · SR ${Number(cp.ytd_sharpe||0).toFixed(2)}`,sub:`65% ENT20 + 15% IBIT趋势 + 20% SEC财报PEAD · 零杠杆真实证券`},
       {k:'④ 真实盘口期权 · SPY VRP 影子',v:`$${Number(os.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(os.total_return_pct)})`,sub:`${org.entry_gate_open?'🟢 正基差开仓中':'🛡️ 门控关仓吃息'} · 已跟踪 ${os.tracked_sessions||1} 天 · 风险封顶 ≤4%`},
     ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+    if(ab && ar){
+      const etfTop=(ar.etfs||[]).slice(0,3).map(e=>`${e.ticker}(${e.rating_zh} ${e.composite_score}分)`).join(' · ')||'—';
+      const secTop=(ar.sectors||[]).slice(0,3).map(s=>`${s.name_zh}/${s.ticker}(${s.composite_score}分)`).join(' · ')||'—';
+      const stkTop=(ar.stocks||[]).slice(0,3).map(s=>`${s.ticker}(${s.composite_score}分)`).join(' · ')||'—';
+      ab.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><strong>🎯 AI 个股 / 策略 ETF / 行业研报速览（${esc(ar.asof_date||'—')} · ${esc(ar.macro_quadrant||'—')}）</strong><a class="back" style="padding:3px 9px;font-size:12px" href="ai_desk.html">展开完整 AI 资产研报 &amp; 深度辩论 →</a></div><div class="muted small" style="margin-bottom:4px">${esc(ar.executive_brief_zh||'—')}</div><div class="small">🛡️ 核心 ETF：<strong>${esc(etfTop)}</strong> ｜ 📊 强势行业：<strong>${esc(secTop)}</strong> ｜ 🚀 龙头个股：<strong>${esc(stkTop)}</strong></div>`;
+    }
   }).catch(()=>{});
 })();
 </script></body></html>

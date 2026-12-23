@@ -275,12 +275,57 @@ def build_ai_context_packet(
     opt_pulse = {
         "opex": opt_intel.get("opex") or {},
         "summary": opt_intel.get("summary") or {},
+        "spy_options": (opt_intel.get("tickers") or {}).get("SPY") or {},
     } if opt_intel else {}
     sec_cat = news.get("sector_impact_summary") or {}
     news_sec_brief = {
         "top_bullish": [{"ticker": x.get("ticker"), "name_zh": x.get("name_zh"), "net": x.get("net_score")} for x in (sec_cat.get("top_bullish") or [])[:3]],
         "top_bearish": [{"ticker": x.get("ticker"), "name_zh": x.get("name_zh"), "net": x.get("net_score")} for x in (sec_cat.get("top_bearish") or [])[:3]],
     } if sec_cat else {}
+    ai_res = _read_json(data_dir / "ai_sector_stock_research.json")
+    live_risk = _read_json(data_dir / "portfolio_risk_live.json")
+    asset_research_brief = {
+        "executive_brief_zh": ai_res.get("executive_brief_zh"),
+        "top_etfs": [
+            {
+                "ticker": e.get("ticker"), "name_zh": e.get("name_zh"), "held_weight_pct": e.get("held_weight_pct"),
+                "score": e.get("composite_score"), "rating_zh": e.get("rating_zh"), "ret_20d_pct": e.get("ret_20d_pct"),
+                "ret_63d_pct": e.get("ret_63d_pct"), "above_sma200": e.get("above_sma200"),
+                "bull_thesis_zh": e.get("bull_thesis_zh"), "bear_risk_zh": e.get("bear_risk_zh"),
+            }
+            for e in (ai_res.get("etfs") or [])[:8]
+        ],
+        "top_sectors": [
+            {
+                "ticker": s.get("ticker"), "name_zh": s.get("name_zh"), "score": s.get("composite_score"),
+                "rating_zh": s.get("rating_zh"), "ret_20d_pct": s.get("ret_20d_pct"), "rel_spy_63d_pct": s.get("rel_spy_63d_pct"),
+                "bull_thesis_zh": s.get("bull_thesis_zh"), "bear_risk_zh": s.get("bear_risk_zh"),
+            }
+            for s in (ai_res.get("sectors") or [])[:4]
+        ],
+        "weak_sectors": [
+            {
+                "ticker": s.get("ticker"), "name_zh": s.get("name_zh"), "score": s.get("composite_score"),
+                "rating_zh": s.get("rating_zh"), "ret_20d_pct": s.get("ret_20d_pct"),
+            }
+            for s in sorted(ai_res.get("sectors") or [], key=lambda x: float(x.get("composite_score") or 50))[:3]
+        ],
+        "top_stocks": [
+            {
+                "ticker": st.get("ticker"), "sector": st.get("sector"), "sector_etf": st.get("sector_etf"),
+                "score": st.get("composite_score"), "rating_zh": st.get("rating_zh"), "ret_63d_pct": st.get("ret_63d_pct"),
+                "passes_x16_filter": st.get("passes_x16_filter"), "bull_thesis_zh": st.get("bull_thesis_zh"),
+            }
+            for st in (ai_res.get("stocks") or [])[:6]
+        ],
+    } if ai_res else {}
+    euler_risk_brief = {
+        "ann_vol_pct": live_risk.get("ann_vol_pct"),
+        "beta_vs_spy": live_risk.get("beta_vs_spy"),
+        "var_95_1d_usd": live_risk.get("var_95_1d_usd"),
+        "cvar_95_1d_usd": live_risk.get("cvar_95_1d_usd"),
+        "euler_risk_contributions": live_risk.get("euler_risk_contributions") or [],
+    } if live_risk else {}
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -323,6 +368,8 @@ def build_ai_context_packet(
         "sector_rotation": sector_ranks,
         "options_pulse": opt_pulse,
         "news_sector_catalysts": news_sec_brief,
+        "asset_research": asset_research_brief,
+        "euler_risk": euler_risk_brief,
         "candidate_shortlist": shortlist,
         "episodic_memory": ep_mem,
         "telemetry_freshness": {

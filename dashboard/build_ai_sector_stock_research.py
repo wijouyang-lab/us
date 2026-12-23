@@ -482,6 +482,172 @@ def _optional_llm_synthesis(
     return eb, {}, "deterministic_quant_v1"
 
 
+CORE_STRATEGY_ETFS: List[Dict[str, str]] = [
+    {"ticker": "UUP", "name_zh": "美元指数牛市 ETF", "category": "宏观避险 / 外汇", "role_zh": "X16_THERM 熊市防御主力美元盾牌"},
+    {"ticker": "SHY", "name_zh": "1-3 年短期美债", "category": "类现金 / 避风港", "role_zh": "零杠杆吃息底仓与个股止损资金池"},
+    {"ticker": "GLD", "name_zh": "实物黄金 ETF", "category": "大宗避险 / 抗滞胀", "role_zh": "滞胀/信用危机对冲与 CTA 核心腿"},
+    {"ticker": "TLT", "name_zh": "20+ 年超长美债", "category": "久期利率 / 衰退盾", "role_zh": "通缩衰退/降息周期主力久期资产"},
+    {"ticker": "IEF", "name_zh": "7-10 年中期美债", "category": "利率避险", "role_zh": "温和降息环境低波利率对冲"},
+    {"ticker": "TIP", "name_zh": "通胀保值国债 TIPS", "category": "抗通胀债", "role_zh": "实际利率回落期抗通胀防御腿"},
+    {"ticker": "DBC", "name_zh": "综合大宗商品 ETF", "category": "商品趋势", "role_zh": "再通胀/滞胀期 CTA 商品动量腿"},
+    {"ticker": "SLV", "name_zh": "白银 ETF", "category": "贵金属高弹性", "role_zh": "黄金共振期高贝塔贵金属卫星"},
+    {"ticker": "SPY", "name_zh": "标普 500 指数", "category": "美股大盘基准", "role_zh": "牛熊温度计锚点 & 路径3期权 VRP 标的"},
+    {"ticker": "QQQ", "name_zh": "纳斯达克 100", "category": "科技成长指数", "role_zh": "AI/成长牛市风险偏好晴雨表"},
+    {"ticker": "IBIT", "name_zh": "贝莱德比特币现货 ETF", "category": "另类加密趋势", "role_zh": "路径3 15% 低相关另类趋势卫星"},
+]
+
+
+def _build_strategy_etf_dossiers(
+    data_dir: Path,
+    quadrant: str,
+    quad_zh: str,
+    favored_arsenal: List[str],
+    opt_by_tk: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Build read-only institutional AI dossiers for the 11 core strategy ETFs from local price cache."""
+    mom = _read_json(data_dir / "mom_stop12_5.json")
+    div_doc = _read_json(data_dir / "holding_dividends.json")
+    held_map: Dict[str, Dict[str, Any]] = {}
+    for p in (mom.get("portfolio") or {}).get("positions") or mom.get("positions") or []:
+        if str(p.get("status", "OPEN")).upper() == "OPEN":
+            tk = str(p.get("ticker") or "").upper()
+            if tk:
+                held_map[tk] = p
+    div_by_tk: Dict[str, Dict[str, Any]] = {}
+    for ev in (div_doc.get("events") or []):
+        tk = str(ev.get("ticker") or "").upper()
+        if tk and tk not in div_by_tk:
+            div_by_tk[tk] = ev
+
+    price_csv = ROOT / "quant_factor_price_history.csv"
+    close_df = None
+    if price_csv.exists():
+        try:
+            import pandas as pd
+            raw_df = pd.read_csv(price_csv, usecols=["Date", "Ticker", "Close"])
+            raw_df["Date"] = pd.to_datetime(raw_df["Date"])
+            want = {x["ticker"] for x in CORE_STRATEGY_ETFS}
+            sub = raw_df[raw_df["Ticker"].isin(want)]
+            close_df = sub.pivot(index="Date", columns="Ticker", values="Close").sort_index()
+        except Exception:
+            close_df = None
+
+    spy_ret63 = 0.0
+    if close_df is not None and "SPY" in close_df.columns:
+        sp = close_df["SPY"].dropna()
+        if len(sp) > 63:
+            spy_ret63 = float(sp.iloc[-1] / sp.iloc[-64] - 1.0) * 100.0
+
+    fav_set = {str(x).upper() for x in (favored_arsenal or [])}
+    out: List[Dict[str, Any]] = []
+    for meta in CORE_STRATEGY_ETFS:
+        tk = meta["ticker"]
+        r5 = r20 = r63 = vol60 = close_px = None
+        above_200 = None
+        if close_df is not None and tk in close_df.columns:
+            s = close_df[tk].dropna()
+            if len(s) >= 2:
+                close_px = round(float(s.iloc[-1]), 2)
+                if len(s) > 5:
+                    r5 = round(float(s.iloc[-1] / s.iloc[-6] - 1.0) * 100.0, 2)
+                if len(s) > 20:
+                    r20 = round(float(s.iloc[-1] / s.iloc[-21] - 1.0) * 100.0, 2)
+                if len(s) > 63:
+                    r63 = round(float(s.iloc[-1] / s.iloc[-64] - 1.0) * 100.0, 2)
+                    vol60 = round(float(s.pct_change().tail(60).std() * (252.0 ** 0.5) * 100.0), 1)
+                if len(s) >= 200:
+                    above_200 = bool(float(s.iloc[-1]) >= float(s.tail(200).mean()))
+
+        rel_spy = round(r63 - spy_ret63, 2) if r63 is not None else None
+        held = held_map.get(tk)
+        held_wt = round(float(held.get("weight_pct") or 0.0), 1) if held else 0.0
+        in_fav = tk in fav_set
+        div_ev = div_by_tk.get(tk)
+        opt = opt_by_tk.get(tk) or {}
+
+        # Composite score (0..100): Trend/Mom + Macro Quadrant Fit + Low-Vol / Live Holding anchor
+        score = 50.0
+        if above_200 is True:
+            score += 12.0
+        elif above_200 is False:
+            score -= 10.0
+        if r63 is not None:
+            score += max(-15.0, min(18.0, r63 * 1.1))
+        if r20 is not None:
+            score += max(-10.0, min(12.0, r20 * 1.4))
+        if in_fav:
+            score += 10.0
+        if held_wt > 0:
+            score += 6.0
+        if tk == "SHY":
+            # 1-3Y T-Bill cash proxy: evaluate as safe-harbor yield reserve, never penalize for low beta or monthly ex-div
+            score = round(max(58.0, min(72.0, 58.0 + (6.0 if held_wt > 0 else 0.0) + (4.0 if in_fav else 0.0))), 1)
+            rating, rating_zh = "HOLD", "避风港 / 吃息底仓"
+        else:
+            score = round(max(12.0, min(95.0, score)), 1)
+            if score >= 68:
+                rating, rating_zh = "OVERWEIGHT", "超配 / 强势"
+            elif score >= 48:
+                rating, rating_zh = "HOLD", "标配 / 观察"
+            else:
+                rating, rating_zh = "UNDERWEIGHT", "低配 / 回避"
+
+        bull_parts = []
+        if held_wt > 0:
+            bull_parts.append(f"现役 X16_THERM 实盘持仓 {held_wt:.1f}%")
+        if in_fav:
+            bull_parts.append(f"命中桥水【{quad_zh}】优先武器库")
+        if above_200 is True:
+            bull_parts.append("价格稳居 200 日年线上方，中长期趋势健康")
+        if r63 is not None and r63 > 0:
+            bull_parts.append(f"63日动量 {r63:+.1f}%（相对 SPY {rel_spy:+.1f}%）")
+        if not bull_parts:
+            bull_parts.append(f"{meta['role_zh']}，当前等待右侧趋势确认")
+
+        bear_parts = []
+        if div_ev:
+            bear_parts.append(
+                f"近期除息 {div_ev.get('ex_date')} (${div_ev.get('amount_per_share')}/股，派息日 {div_ev.get('pay_date')})，注意未复权现价跳空"
+            )
+        if above_200 is False:
+            bear_parts.append("跌破 200 日均线，下行趋势未解除")
+        if vol60 is not None and vol60 >= 25.0:
+            bear_parts.append(f"60日年化波动 {vol60:.1f}% 偏高，仅适合作为受控仓位卫星")
+        if opt.get("atm_iv_pct") is not None:
+            bear_parts.append(f"期权 ATM IV {opt.get('atm_iv_pct')}% · PCR(OI) {opt.get('pcr_oi')}")
+        if not bear_parts:
+            bear_parts.append("若宏观象限切换至全面风险偏好（Risk-On），防御资产相对收益可能落后权益")
+
+        out.append({
+            "ticker": tk,
+            "name_zh": meta["name_zh"],
+            "category": meta["category"],
+            "role_zh": meta["role_zh"],
+            "held_weight_pct": held_wt,
+            "in_quadrant_arsenal": in_fav,
+            "close": close_px,
+            "ret_5d_pct": r5,
+            "ret_20d_pct": r20,
+            "ret_63d_pct": r63,
+            "rel_spy_63d_pct": rel_spy,
+            "vol60_pct": vol60,
+            "above_sma200": above_200,
+            "composite_score": score,
+            "rating": rating,
+            "rating_zh": rating_zh,
+            "bull_thesis_zh": "；".join(bull_parts),
+            "bear_risk_zh": "；".join(bear_parts),
+            "options_snapshot": {
+                "atm_iv_pct": opt.get("atm_iv_pct"),
+                "pcr_oi": opt.get("pcr_oi"),
+                "put_wall": opt.get("put_wall"),
+                "call_wall": opt.get("call_wall"),
+            } if opt else None,
+        })
+    out.sort(key=lambda x: (-1 if x["held_weight_pct"] > 0 else 0, -x["composite_score"]))
+    return out
+
+
 def build_ai_sector_stock_research(
     data_dir: Path = DATA_DIR,
     out_path: Optional[Path] = OUT_JSON,
@@ -539,6 +705,15 @@ def build_ai_sector_stock_research(
     ]
     stock_dossiers.sort(key=lambda x: -x["composite_score"])
 
+    # 3.5 Analyze 11 Core Strategy Macro / Defensive / Benchmark ETFs
+    etf_dossiers = _build_strategy_etf_dossiers(
+        data_dir=data_dir,
+        quadrant=quadrant,
+        quad_zh=quad_zh,
+        favored_arsenal=list(quad_doc.get("favored_arsenal_etfs") or []),
+        opt_by_tk=opt_by_tk,
+    )
+
     # 4. Executive Brief & Optional Hash-Cached DeepSeek-Flash Synthesis
     ar_latest = ((sec_rot.get("absorption_ratio") or {}).get("latest") or {})
     opex = opt_doc.get("opex") or {}
@@ -582,6 +757,7 @@ def build_ai_sector_stock_research(
         "market_options_pulse": opt_doc.get("summary") or {},
         "news_sector_catalysts": news.get("sector_impact_summary") or {},
         "executive_brief_zh": exec_brief,
+        "etfs": etf_dossiers,
         "sectors": sector_dossiers,
         "stocks": stock_dossiers,
         "stocks_by_ticker": {x["ticker"]: x for x in stock_dossiers},

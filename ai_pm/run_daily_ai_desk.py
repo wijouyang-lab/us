@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from ai_pm.approval_gate import QUEUE_PATH, enqueue_if_material
-from ai_pm.committee import run_committee_debate
+from ai_pm.committee import enrich_committee_with_llm, run_committee_debate
 from ai_pm.context_builder import DATA_DIR, build_ai_context_packet
 from ai_pm.llm_router import ModelEndpoint, call_model_endpoint, evaluate_dual_model_consensus
 from ai_pm.risk_envelope import AIDecisionProposal, RiskEnvelopeConfig
@@ -40,11 +40,36 @@ def _build_endpoint_from_env(prefix: str) -> Optional[ModelEndpoint]:
     model = os.environ.get(f"{prefix}_MODEL", "").strip()
     api_key = os.environ.get(f"{prefix}_API_KEY", "").strip()
     base_url = os.environ.get(f"{prefix}_BASE_URL", "").strip()
-    if not prov or not model:
-        return None
-    if prov != "ollama" and not api_key:
-        return None
-    return ModelEndpoint(provider=prov, model=model, api_key=api_key, base_url=base_url)
+    if prov and model and (prov == "ollama" or api_key):
+        return ModelEndpoint(provider=prov, model=model, api_key=api_key, base_url=base_url)
+
+    # Seamless fallback for primary endpoint: reuse already-configured ClawSocket / DeepSeek secrets
+    if prefix == "AI_PM":
+        cs_key = os.environ.get("CLAWSOCKET_API_KEY", "").strip()
+        cs_url = os.environ.get("CLAWSOCKET_BASE_URL", "").strip()
+        if cs_key and cs_url:
+            cs_model = (
+                os.environ.get("GPT_MODEL", "").strip()
+                or os.environ.get("CLAWSOCKET_LIVE_MODEL", "").strip()
+                or "deepseek-flash"
+            )
+            return ModelEndpoint(
+                provider="openai_compatible",
+                model=cs_model,
+                api_key=cs_key,
+                base_url=cs_url,
+                timeout_sec=35,
+            )
+        ds_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        if ds_key:
+            return ModelEndpoint(
+                provider="openai_compatible",
+                model=os.environ.get("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat",
+                api_key=ds_key,
+                base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").strip(),
+                timeout_sec=35,
+            )
+    return None
 
 
 def run_daily_ai_desk(
@@ -89,8 +114,18 @@ def run_daily_ai_desk(
         )
         consensus_info: Optional[Dict[str, Any]] = None
     else:
-        # 2. Run 4-role Multi-Agent Committee Debate
+        # 2. Run 4-role Multi-Agent Committee Debate (+ live DeepSeek/LLM deep enrichment when enabled)
+        p_ep = primary_endpoint or (_build_endpoint_from_env("AI_PM") if use_live_llm else None)
+        s_ep = secondary_endpoint or (_build_endpoint_from_env("AI_PM_SECONDARY") if use_live_llm else None)
         committee_res = run_committee_debate(packet=pkt, config=config)
+        if p_ep is not None:
+            committee_res = enrich_committee_with_llm(
+                committee_res=committee_res,
+                packet=pkt,
+                endpoint=p_ep,
+                budget_path=budget_path,
+                urlopen_fn=urlopen_fn,
+            )
         comm_path.write_text(json.dumps(committee_res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         cio_raw = committee_res["cio_proposal"]
         chosen_prop = AIDecisionProposal(
@@ -106,8 +141,6 @@ def run_daily_ai_desk(
         )
 
         # 3. Optional Live LLM / Dual-Model Consensus Override (only when explicitly configured)
-        p_ep = primary_endpoint or (_build_endpoint_from_env("AI_PM") if use_live_llm else None)
-        s_ep = secondary_endpoint or (_build_endpoint_from_env("AI_PM_SECONDARY") if use_live_llm else None)
         consensus_info = None
 
         if p_ep is not None:
