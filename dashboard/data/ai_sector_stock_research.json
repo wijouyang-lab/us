@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-23T04:21:39Z",
+  "generated_at": "2026-12-23T04:28:26Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -124,9 +124,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 8,
-        "net_score": -5,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -207,9 +207,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 8,
-        "net_score": -5,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -867,9 +867,9 @@
         "options": 22.0
       },
       "news_catalyst": {
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 8,
-        "net_score": -5,
+        "net_score": -6,
         "samples": [
           {
             "dir": "bearish",
@@ -902,7 +902,7 @@
         "signal_zh": "看跌偏斜陡峭 (+6.4%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $164 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 2 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 8 条行业利空线索；期权看跌偏斜偏陡 (+6.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.85% (IV 27.29%)。",
       "key_levels": {
         "close": 164.74,
