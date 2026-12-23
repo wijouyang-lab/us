@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-23T15:06:46Z",
+  "generated_at": "2026-12-23T15:21:48Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -81,7 +81,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 4,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -104,20 +104,6 @@
             "dir": "bearish",
             "title": "排除美联储决策日，标准普尔 500 指数将下跌 55%——这只是高盛最疯狂的市场统计数据之一",
             "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼 2027 年的目标价。原因如下",
-            "reason": "通信/互联网利好催化"
           }
         ]
       },
@@ -204,16 +190,10 @@
       "XLC": {
         "ticker": "XLC",
         "name_zh": "通信服务",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼 2027 年的目标价。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLF": {
         "ticker": "XLF",

@@ -1,7 +1,39 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T15:06:43Z",
+  "generated_at": "2026-12-23T15:21:46Z",
   "market_news": [
+    {
+      "headline": "Three analysts just raised their price targets on Disney heading into 2027. Here’s why",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/23/three-analysts-just-raised-their-price-targets-on-disney-heres-why.html",
+      "datetime": 1798039171,
+      "summary": "The analysts pointed to the entertainment company's theme parks, movie releases and more to explain their bullish calls.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
+      "datetime": 1798039009,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周三涨幅最大的股票：稀土矿商、人工智能芯片制造商、Anthropic 等",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "datetime": 1798038966,
+      "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "美联储首选指标显示核心通胀加速至三年高点",
+      "sector_impacts": []
+    },
     {
       "headline": "Republicans are losing faith in the economy under Trump, surveys show",
       "source": "CNBC Top News",
@@ -11,6 +43,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "调查显示共和党人对特朗普领导下的经济失去信心",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus in Morning Trading",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWEZpSFh2UGk1MWk4bnc2SjExMEROMllYM1Q0bDFkbmhsZE9FSFFuQlRaQ1Vfb0JHeVVnRnF3eGNXQzAyZUxvYjZpT1JlLVBJeDA5TkZCeVJqRjdkMUdlU2FhVF9tQ0ZUTlVuYUJKRHpzbldkU1NkN2RIanRCaVZWNno5Y2cwMnVOdko5OUlSX2RiUGs?oc=5",
+      "datetime": 1798038121,
+      "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus in Morning Trading Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -81,35 +123,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-      "datetime": 1798035619,
-      "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美联储首选指标显示核心通胀加速至三年高点",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Three analysts just raised their price targets on Disney heading in to 2027. Here’s why",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/23/three-analysts-just-raised-their-price-targets-on-disney-heres-why.html",
-      "datetime": 1798035306,
-      "summary": "The analysts pointed to the entertainment company's theme parks, movie releases and more to explain their bullish calls.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "三位分析师刚刚上调了迪士尼 2027 年的目标价。原因如下",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bullish",
-          "reason": "通信/互联网利好催化"
-        }
-      ]
-    },
-    {
       "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
@@ -169,17 +182,6 @@
           "reason": "能源/原油利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
-      "datetime": 1798030780,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周三涨幅最大的股票：稀土矿商、人工智能芯片制造商、Anthropic 等",
-      "sector_impacts": []
     },
     {
       "headline": "Here are Wednesday's biggest analyst calls: Apple, Anthropic, SpaceX, Nvidia, Disney, Dollar General & more",
@@ -310,17 +312,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数 12 月罕见下跌。历史表明这就是 2027 年会发生的事情。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYlF2UlBvOGFZMzhCTzhURERKMzY0T3l3bDhzb0I0ajcyYXlWYXlscTZ5LVNDVTEwMmNRcFlGa21SRUdtaUVvczlabVFMNzY2aDFEaHRQY0JIajA0d1lWLVpTbnNNM2t3bWJLcy1uUGFHeHp0Z0E0Wl9aTUtIQ3NTRHhTRGhENmMzcDRCLTVyekhaNkktTHVSTnI3SHQ?oc=5",
-      "datetime": 1798020721,
-      "summary": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "股市刚刚闪现出一个你可能错过的罕见信号。历史表明 2027 年将会有重大举措。",
       "sector_impacts": []
     },
     {
@@ -1470,7 +1461,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 4,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -1493,20 +1484,6 @@
             "dir": "bearish",
             "title": "排除美联储决策日，标准普尔 500 指数将下跌 55%——这只是高盛最疯狂的市场统计数据之一",
             "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼 2027 年的目标价。原因如下",
-            "reason": "通信/互联网利好催化"
           }
         ]
       },
@@ -1593,16 +1570,10 @@
       "XLC": {
         "ticker": "XLC",
         "name_zh": "通信服务",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼 2027 年的目标价。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLF": {
         "ticker": "XLF",
