@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T04:28:25Z",
+  "generated_at": "2026-12-23T04:36:36Z",
   "market_news": [
     {
       "headline": "Stock futures tick higher as release of Fed’s preferred inflation gauge looms: Live updates",
@@ -411,17 +411,6 @@
       ]
     },
     {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797960145,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html",
@@ -453,6 +442,24 @@
       "market_relevant": true,
       "headline_cn": "特朗普吹捧 SpaceX 股票礼物。特朗普账户与 529 账户和托管账户的比较",
       "sector_impacts": []
+    },
+    {
+      "headline": "Baird’s favorite stocks for 2027 include chip and data center plays that could more than double",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/bairds-favorite-stocks-for-2027-include-chip-and-data-center-plays-that-could-more-than-double.html",
+      "datetime": 1797957978,
+      "summary": "Baird identifies stock opportunities for 2027 ranging rom tech and consumer, to industrials",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -1295,9 +1302,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1378,9 +1385,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 8,
-        "net_score": -6,
+        "net_score": -5,
         "sample_headlines": [
           {
             "dir": "bearish",
