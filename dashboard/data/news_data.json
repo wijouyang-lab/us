@@ -1,128 +1,87 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T14:07:06Z",
+  "generated_at": "2026-12-23T14:12:08Z",
   "market_news": [
     {
-      "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-      "datetime": 1798034497,
-      "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+      "headline": "Gold holds steady ahead of key US inflation data - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRmJDVjB4WW5VUUtfX3ZFTE1mak9NTGg3YnRiTzNZMXBxRHNVM0diRURfQWJXZnYwVE9oU0MxSHNUZlptaHNFcmtKRFRKXzI5RURWMzNxRGtIQnhyemUxV0hkbFA3Ymk5ZlVDb09IRUpDSGFkM19GQS13dWdoSS1ZYmhnbGxiQ1NkODJfSzBBUmVoRmhSWXhiUWdKdUNpZw?oc=5",
+      "datetime": 1798030200,
+      "summary": "Gold holds steady ahead of key US inflation data  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Hezbollah steps up anti-government protests in Lebanon - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZjAwMTE2MlNheDJJYmc1U0hvdU1xc2V3aHlCcURDLWJ1WXY0VGFrMkV0UjFKZFZvS2R2QTNQMEw3MlRzQ2pfR2R5cy1SdndSNUhzZU9saHRRQ3YweFAzaW1DZjVyU0IxelktNWZHeVliS2w2SkRmYVFhVE9LZ3FuNHF6d1JuX0lpYkYtVUdoSV9nM1pHZ3NGc2oxZWhmZEl4dFJKZ3JRb3I?oc=5",
+      "datetime": 1798029790,
+      "summary": "Hezbollah steps up anti-government protests in Lebanon  Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
     {
+      "headline": "Global shares rise ahead of US inflation data as AI doubts linger - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZkVpNUNmLWpGYWNOQzdMQ29vOHptMjRhZ011bTZkc0pjbVVCaENwTTV2X1cybC1xSFc3SDRXMS1SZGVCc2s0V0xzLVBzd0Q3TzFHcnEzcElWdzBLclVRY1dCd1VVSy1RQkVPTUZRc1c2N045OHdFV1pIWE5pRjZlNVlMbw?oc=5",
+      "datetime": 1798029606,
+      "summary": "Global shares rise ahead of US inflation data as AI doubts linger  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Dollar sits near 21-month high before last US inflation data of the year - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+      "datetime": 1798028487,
+      "summary": "Dollar sits near 21-month high before last US inflation data of the year  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israeli strikes kill five people in Gaza, health ministry says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSkNiTVB6bUF0bjRXUVp2aXluREZqR2NpQ243Mk5ZRzl4aGxxOXZyWWZIQnRDV1pnQWsxZlJRTFItRFJUSzZnSHVudE9ZTFpSSWpXb1NkdV94eTBGZEgyTWZhZmFKMG4xNVdyOUVVdU1ja3M5V3FhY0tOUi1FVTV2cFo4dm5GYVVDa09vWnUxY0tSTVdTSVR3X2l0UXh3ckczeUREZHRKVlI5YWNLdFRBeHhR?oc=5",
+      "datetime": 1798027809,
+      "summary": "Israeli strikes kill five people in Gaza, health ministry says  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Russia launches heavy missile attack on Ukraine hours before Christmas ceasefire - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPelVOcUJIZU1CdndDc0kweGRNUkxSUWdFUjZrUWUzUFpYekhMSEdxa3Mta0NLLTdvQmpGdWUwNks5d3p4MHZJME1KZHl1Z1dadzJ4Y1VmVW5JLXo0V0h5STJ1Mk5LbVVYTGJWNjhQbElRSjF6QW1FS2RTQW5sdHl6LXlweVdCa1lPSW5NREI3Nmd4NHRUZFllT3VMeXdMYXFmZE1udXpCMmlNdDBkY1AwSVBoQ201N2lDaWZZeUZ3N09VSjB6?oc=5",
+      "datetime": 1798027482,
+      "summary": "Russia launches heavy missile attack on Ukraine hours before Christmas ceasefire  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "source": "CNBC Top News",
+      "source": "CNBC",
       "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
-      "datetime": 1798033898,
+      "datetime": 1798027201,
       "summary": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
     {
-      "headline": "Republicans are losing faith in the economy under Trump, surveys show",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
-      "datetime": 1798032806,
-      "summary": "The Conference Board found that Republican consumer confidence fell significantly in December. CNBC polling showed doubts before the midterms.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
-      "datetime": 1798031702,
-      "summary": "The Energy Department has approved home energy rebate programs for many states since July, after a delay when the Trump administration took office.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1798030973,
-      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
-      "datetime": 1798030780,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Here are Wednesday's biggest analyst calls: Apple, Anthropic, SpaceX, Nvidia, Disney, Dollar General & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/wednesdays-biggest-street-analyst-calls.html",
-      "datetime": 1798030504,
-      "summary": "Here are the biggest calls on Wall Street on Wednesday.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/clint-eastwood-dies-at-96-hollywood-actor.html",
-      "datetime": 1798029395,
-      "summary": "Clint Eastwood, who portrayed characters such as Dirty Harry and \"The Man with No Name\" before becoming an Oscar-winning director, has died at the age of 96.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "著名硬汉演员、奥斯卡获奖导演克林特·伊斯特伍德去世，享年 96 岁",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Hidden Risk in Owning an S&P 500 ETF Right Now",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQckVVbE9kMmY1OVByQXJReWJvVmxmeHIyZDlJbmVtUHN1YXRiaVdzZ0oxXzZ2c1E5eDdGZnBEZjZrNzVGQmI1WjM4SHVobVpwb3BKVDA3Wm5xMk5vYWlJa2Eyb2M3WkRZZGtYTVFMQ1lmMjZhU3UxWDJ0amt6SGw2cDNKTlZVMmFRRGFpUzFLNExncFB5ZE9r?oc=5",
-      "datetime": 1798029302,
-      "summary": "The Hidden Risk in Owning an S&P 500 ETF Right Now The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Top S&P 500 Stock Of 2026",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1OSVotMjVjNHd2dXVxeEU3WFRSdGhpS1FWbktnalV0NnVTNDEzRVdEaTljaEVjcEppSjhaNS0xVzBRN0tSRWI4dWpMNlhOZ0d3dFh5N2kydy1kRkR0dEhCQmNLeURvTzloaWxvSG9fR1Bpa0ZzM0xQYXVvWUowSmc?oc=5",
-      "datetime": 1798028149,
-      "summary": "The Top S&P 500 Stock Of 2026 Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkt5c1o5T2Fsazl4SnlmVFVITWczNThBOGotOUlFRDRwV0xWOE5ISE9xeFpKclRyRmp6cEVfS1BuN0dJaGI1ZU54QW5DY3VOeWczb2pBbUJMbEZ6RjhPX3ZYUVNWSzgxQm12enpGNFU0VEhyLTd3dThJUXUxY2QyTHR1dV9fekhQODF5cEhR?oc=5",
-      "datetime": 1798027640,
-      "summary": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22 Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
-      "source": "CNBC Top News",
+      "source": "CNBC",
       "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
       "datetime": 1798027201,
       "summary": "AI developers are betting they can convince users and businesses that their new voice capabilities are worth paying for.",
@@ -131,205 +90,70 @@
       "sector_impacts": []
     },
     {
-      "headline": "US stocks to watch today, December 23: Nvidia, Anthropic, Intel and rare earth stocks in focus as Dow, S&P",
-      "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPY3hwSGRBVmk1Z3d2RndLLTVIZ01uSVZoZUdxaUdzNFl5WnNZZEFHczZWOEpodnpQYWZSYU9oSGZqRVBiZGpZR21nYVkxQjhoREltTjd1ZHhaMG9hS0xJRmJ3dXNzdGlVclRrRVd5dGM3VW9qUVJ6T3o4UEgza09JaC1MU0N0QWx1WC1Kek94Q2Z4Z3ZZQzBKRWs5TERrUmNHMk96OUpmNE1Ld0cxMnJLOHc4eG1wSWNNcm0wQzU3MTRXbmh4OFRRbHFXNl94bUVpa19TRk1ZdGh5dW5tdjJxQ2syT0ZlSFhKdkt1YmtzN0Nqa1pmT0NhbGJFOUkxZTVmYmdXX2tUa0V4UjJPYnlPaHVPa0E1RnlCZlhOR2R2OTJEM2Zsb3h5RWg3cGjSAbICQVVfeXFMTjZyeS1tWm5zQTRYYS13Rkx2VFRDTnpoZzJPN0hWR0pXUVQxMnU5bnRkQ2ZCZFpfNm9RSVRiT2s5V2ZpWS1pTUdmT2RhVDRiYVY1MGlWczhDOGwxZENUeGhVWHZkRVhBRmtPRUFyU1lxQnVsNzN4Z0s0ZERNdmFmMVZiNEJ5Y250ODNVSHpXd2cwcURlLUNFMFVVbElXNmtxWWNmZzlzbWptYUFfTnp4RGZqRnZaRXlNU2stVVVENUFaLXJqVnQtMUxBYm9URDJEUW0xU291MFpFc0VJdHloQmlEZHdKTFZZa2JLT212cnNjdzJ1WXlxSklQUG5XbE9SZ0JLbTN5MDhUN1VIRjVpMFpOQmRJOWY1NlljdUdhTDNZNm8tQnBDX2U1Z1ZxaVZuOVdB?oc=5",
-      "datetime": 1798027200,
-      "summary": "US stocks to watch today, December 23: Nvidia, Anthropic, Intel and rare earth stocks in focus as Dow, S&P The Economic Times",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0V6U3JjaVFsNWdmLTc5dldUWWU5ZVdDSkNMODBYSmV0R1RYSmVTaG5qc1VhVjZxdzRKZFhWY1FGVzFidEl1LVFnOFhzNFd0MjdFRnU2UUY3RHVNcWhiYUdnTmp4TDg4cmlvLUFYTlVHX0swOXZqUEdlOGpTZ19OYjlMX3lpWndib1pHc2drNzQ5aklWSlJPWVBpNkoxXzVEVjhJSkFmYUxLbWlqY19zaTdnMVA3UFphVFE?oc=5",
-      "datetime": 1798024560,
-      "summary": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats MarketWatch",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow, S&P 500 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KODK in Focus",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeHllNGE2dmNsRndrYUt5RENaWjFQNndLak4tWVpZMGZOSEtmVzZ2UXhwMFA5bzVidHVKSmE3TTQxcFZBaklBUWtOQXhTTlFkVDlVaXFrOU1obElSVXAzQlZDTjlwV2NfZkJ0SkpoLURpQzR2V3JxVkFuVGF5aHduN2RLMUNwbFNRWXdKSnp6S2dxY01GeEg0bS12bExMVFZydDJiRnEtX2l4WnNVRkRJam1jd045Q2dGRVIwc3hmdDkwRHpFVDRvNVRONkxEanZ5RmE2Wld3TU9ZZ3p1VnhuQ09QWHY?oc=5",
-      "datetime": 1798024351,
-      "summary": "Stock Market Today: Dow, S&P 500 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KODK in Focus Benzinga",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
-      "source": "Fortune",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBrVGpUMWQyVzhoWWk1WjJ1ZUZxZEl1eUc1b1A4Z1J3SFdCeGxjZHFEMnl1eUN1amlJTHVkR3F2ZnBCdmZSSGVTa2p5ckFSaXlpa3g3cFZhWFljUUFTQUpnRDA2Q0otU0ppVzJYbThocjJ6QQ?oc=5",
-      "datetime": 1798023780,
-      "summary": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party Fortune",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors?",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHpLMFBveUpVVzFFUHBWTml3ZUF4aWNJeFB5aFNDVy1PdGZsdTBfOWdUZlByQTVkVHpVY2hoRm5ZQ2o2QnBKMWhEaFUwNHA2bk5RLWtiM0Q5X3dqV3B6ejI2Mzk4Rl9ZRWFUZnBaeFFsRkxOXzBScjc2TGE2Tm5ZTG80eU03UUJrMDVGbUN5amRHTXpud0ZOczU4cXpzaHEyeExNTTFYdFBEa2pkTFp5Qg?oc=5",
-      "datetime": 1798023602,
-      "summary": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors? The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Judge blocks New York City delivery driver protection law in win for Amazon, Uber",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/judge-blocks-nyc-delivery-driver-protection-law-amazon-uber.html",
-      "datetime": 1798023555,
-      "summary": "New York City lawmakers last week adopted a separate law targeted at reining in Amazon's use of subcontracted couriers to deliver packages.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNEFzX0N1SktmNXRFX1hIaWVUUHNiX1NXS0pmS2U0dW0teEhjZWRfTGp5Y3BLUkhZWF9vOGxseE9QQVNmOE50Q1BPVkY5UkNVTGJCMEtoV0xteEduNDIyZURsYWdNYTlQTU9zWmlEMTJQLVpMZ2dSTzlPOWJrQ3BSOVdhc0FQWWZlcVBxQTJfeGE1YkF5LVFibUNmckxnMy14ZG5R?oc=5",
-      "datetime": 1798022702,
-      "summary": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYlF2UlBvOGFZMzhCTzhURERKMzY0T3l3bDhzb0I0ajcyYXlWYXlscTZ5LVNDVTEwMmNRcFlGa21SRUdtaUVvczlabVFMNzY2aDFEaHRQY0JIajA0d1lWLVpTbnNNM2t3bWJLcy1uUGFHeHp0Z0E0Wl9aTUtIQ3NTRHhTRGhENmMzcDRCLTVyekhaNkktTHVSTnI3SHQ?oc=5",
-      "datetime": 1798020721,
-      "summary": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
-      "datetime": 1798015575,
-      "summary": "The chip giant has been given the nickname the \"central bank of AI.\"",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "英伟达2026年700亿美元的投资狂潮加深了AI公司对芯片制造商的依赖",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
-      "datetime": 1798003208,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Japan’s megabanks are betting billions on India’s credit boom",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-      "datetime": 1798002459,
-      "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Trump says 'no immediate plan' for new military action against Iran",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/us-israel-iran-war-trump-eisenkot.html",
-      "datetime": 1797995467,
-      "summary": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot, hours after Benjamin Netanyahu urged new strikes on Iran.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "特朗普表示“没有立即计划”对伊朗采取新的军事行动",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQM2RBUHpTelR4X3pNeEZmNURpdmI2OFBjMC12T2xDa2c3eHcwcTJSV3BZUmFoQzJDWWFLZDRuVUoyV3pwajMxcDlKUThNSWxFYjl0ZWh6R0w2c2FMcnkwNFZ4NEhKaFYzeF9ubHlVM1hnQVpVRUN2Nm16YkZnak1mcGRoNzJjZHc2NXJhcTdTdnJzSGc?oc=5",
-      "datetime": 1797986820,
-      "summary": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
+      "headline": "Spain boycotts 2027 Eurovision contest over Israel's presence - Reuters",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-      "datetime": 1797985325,
-      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVloYW9Pa2pxSU9ReDNfTTNvUHpJbUtxVFFJWE0tcWJhRlhmZmtZR2I5ZDkxUFJSbjZqUS1WNkRCMDlBU2JnOXFhRVBZeDFSbnBNaDdQYVhaSzhMQkZCV2dmT05kY2tRc3l2by1CSW41ZERienFLSGhrUU80eW44SmZtWXZKSTZhRzh6eEhrMGtmY01FYU5lOXBUdGJQTlNWbXBORFp5bHFLR1huM25vYlY1a1Q?oc=5",
+      "datetime": 1798026023,
+      "summary": "Spain boycotts 2027 Eurovision contest over Israel's presence  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Fertilizer maker CF faces dimmer outlook after Iran war windfall - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSm10LS1hVjVUV2N3QmZTRklfU2FDZ2tRb3JBWGpSREtTN3d2TWJORlk3T3V2MnBVQzNhVUZBY2luaE1wMUhkenlzWDhxbFpRUHBONzAtWm1PUVhncnduSGZnTHZlVElpdWJrdmlIaWo2ZFpCNHNCM2FQeTlNbWk1ekZDMDlrNGdCdXhDYjlOTnQxMjBHbERnRUp4WXdTQ193LUt6QnFzRHJiTWJ0eE95V01NY2hmQQ?oc=5",
+      "datetime": 1798024474,
+      "summary": "Fertilizer maker CF faces dimmer outlook after Iran war windfall  Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Flooded tunnels prolong agony for families after deadly India mine blast - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcTZJZllvSEt6Q3VxMFZiam5BWFgxUTdUU1R5dWxzUExDRmUtdW9VMU9Ec3BiajZ0VHhMOHBPNDYtZC1jT2QyWFpSdEc4VUtSVmY3Q0FIVFcwZ2JSWUp6MDZmOGJ6aTdPc21mSi1sM1VMcmpLU3c4NTNlbS1UMW5yblF0OW15TW1qcUxvLXc5U1RPTWIwYjhEdy1MWmRfd0dhUHIwS3VtX1lNY2JIQXNOVGFRc3NVM0E?oc=5",
+      "datetime": 1798024412,
+      "summary": "Flooded tunnels prolong agony for families after deadly India mine blast  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5",
+      "datetime": 1798023307,
+      "summary": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Indian shares inch higher as oil retreat spurs reversal of intraday losses - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc1Z0YVNNTGZkbXhHR3ZiYm1jNjdsSEJyNHB3eV93VjFyMlpvSlVuZnhZcXZpTnhMYTBlN0gzVmoteDRYUTQyY195X3ZFSURGWUtlOERkWWNTRXQwb3dJWHdRSDVPZGQ0LU1qLVpzeVVFZHJ2NjFUNHcxQkk5V0M2QjZfWV9NSWFHRzhHTHNvaEYybXpEUWl6ZVI2R3FJV1Bkdl81QXI2MTU?oc=5",
+      "datetime": 1798021776,
+      "summary": "Indian shares inch higher as oil retreat spurs reversal of intraday losses  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": [
         {
-          "ticker": "XLK",
-          "name_zh": "科技",
+          "ticker": "XLE",
+          "name_zh": "能源",
           "dir": "bearish",
-          "reason": "科技/半导体利空承压"
+          "reason": "能源/原油利空承压"
         }
       ]
     },
     {
-      "headline": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
-      "datetime": 1797984533,
-      "summary": "Findings from the company behind Claude appeared to ease investor fears that advances in AI could leave the Bitcoin network vulnerable to hacking.",
-      "sentiment": "bullish",
+      "headline": "Trump says, 'We'll see' when asked if he will sign AI chips export control bill - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY3hIQjZrMFhHVXZRN3JveWhFR2d0OGxwa01nTzQ1UTJWcndjdVYwbW13TC1MdzA1WDZJMzdXQ3Nub1pLYURNRU9xanFXVmNtLWU3U1o0T0tBenFucFNrUHpYM0pYTXNWYWRMMFRwVnFuRTdweHdHQklYTW1lNkloWmEyZFg4QUNIaGpxR1Y2WENyWk5tbDJGc1ZoeVRETWRnRWRqT3R1VmNIM0xFSDFQWS1VZ3FIeU9J?oc=5",
+      "datetime": 1798020656,
+      "summary": "Trump says, 'We'll see' when asked if he will sign AI chips export control bill  Reuters",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Wednesday's big stock stories: What’s likely to move the market in the next trading session",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/22/wednesdays-big-stock-stories-whats-likely-to-move-the-market.html",
-      "datetime": 1797984525,
-      "summary": "The S&P 500 snapped a four-day rally on Tuesday as chip stocks sold off after Congress passed an AI chip export control measure.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -350,44 +174,1041 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
+    },
+    {
+      "headline": "Russian court jails ex-Radio Free Europe journalist for 13 years in Ukraine-related treason case - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWjdQUjhlaHNZSTdzUzZ4TWx4dTBMYzE1akZmQmFWaTRGQ1ZweU5zR3FVS2NHa2lCZndVZF9lcVg5X05WWURIR3lGN2t6N1h1Yzc5LWVtMnZPUElBMVB6amJ3YzB3eDdCQnBBaGJUa252OTBiMUFBd0lfd0o3STI3eUY3VThBYTNCRmxLTVZvNXpqMjlFZEdFWm9FWFFHNklsYTRpc3NwR1dUVVdaUmtyMlpDS3B3UEd0TUlYdEZlZ0Ntb1JxZ3FIUUtEZlhyME1L?oc=5",
+      "datetime": 1798019703,
+      "summary": "Russian court jails ex-Radio Free Europe journalist for 13 years in Ukraine-related treason case  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Oil prices fall after Trump says no immediate plan on Iran - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5",
+      "datetime": 1798018171,
+      "summary": "Oil prices fall after Trump says no immediate plan on Iran  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "US-Iran war triggers profound shift in energy markets, IEA chief tells FT - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQLUxfckhMUmFiMDFVNmNaN05OWXdiWmlCSGdLQW0zT19kQjJwckNuNFo3YjFocTMwc3JwTFRpaEgwZm9heU9QUm41b0pzY3VUNUVlUTlISU5MTXN4YkNheDVfQTFIWjk4QlVRMHpGWWRsSVQyYk1HS3ZpMEY2VGxOQ1d3eURScW50YS1pMWNBekFob05qUVVFZDlnaWk2ZHJGVGdqN0d1QjlLcjFsREdPSHdNLUhfbXVVeGdEQTFB?oc=5",
+      "datetime": 1798015411,
+      "summary": "US-Iran war triggers profound shift in energy markets, IEA chief tells FT  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "'Go ahead, make my day' and other quotes from Clint Eastwood characters - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVjVMNGdjcUR2aXM1LXVwdTNnVWhHZzFEajFnc2wxNGNDUmYxQk45SDRrTUJxZEM5bFJqS2I1bU9FdWVWcEp4WElIRXVLTm1zN0NfSTBELVo2cG1NOHdOOWZZcHZ2ZXFIMVpCaG1lY01VSy1ib1B3aXdybXZuWjZKbm5rZ3NFM1dXNnlYYjZ3TDdBVVFjelFKUXJWeXVGNk5BZC1PTEo3VENlbWZYaEJWV0xtSjRid1phV0E?oc=5",
+      "datetime": 1798014738,
+      "summary": "'Go ahead, make my day' and other quotes from Clint Eastwood characters  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israel agrees to Syria dialogue, PM says after meeting Trump - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORGZoQmR6cWJmVlZPaFZzaWFOa1VRREZYU2NVOGVSWHJpbGdLSFpzallGWmFpR2NkSWtoWUl0c20tckdOcEJIMC1KM0MzOXY5aEpHd0NUWXduQUI3cjdHdk5haXp1SXFBQ1hPWlEyU0JtbDhST25fM0N6NHVZNHIyZDM3RV83ZG5IWFBFelBNQ0FVVWdXYW4tWDRLbHVabGlmSEZId1J1NUpvMFplRUFubVBlVzhrQkk?oc=5",
+      "datetime": 1798014022,
+      "summary": "Israel agrees to Syria dialogue, PM says after meeting Trump  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Reactions to the death of Hollywood great Clint Eastwood - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNGNta1ZiVVpOUTJLUVIxc3FTRXR2MF83NC1qTGxQNWxsT2w2cmd2Q3ZrYkMyQ3dLTzUzVnppRFR4VkJvc1lLQjNteGRTWWk5amkxaC1UeWxCbHBTRndOWlFRX3JFeDRHYll3Yk1DM04wejgtVFpqTmdSLTB0bTI0NTNoRE93MjM0bGFMdzRCcmx4SUlFY210dTJmQmJVdVZiZ3NxSWNLYkg?oc=5",
+      "datetime": 1798013681,
+      "summary": "Reactions to the death of Hollywood great Clint Eastwood  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "PODCAST: Iran vows revenge, Ukraine ballistic missile, Maradona verdict (updated) - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdzB4U0JzdDB4Qkh2cEYxTVg1aE4yUVpyck9BNGtkakswRXgyeEctYW9aam5SbnpscHZDVjdNY3ZOU0VHbE5sN0wyZVpRb2MzdGNZbGJRcGY1ZElsRkF1aVlOYkxjcko2WGlzNGh2Rk5rWkFrVzk4TURQbFE2MHZRVVZ4N3NNY3QwZmw2Y0tweWRiU3ZBaHN4UWphTWRLV0tOMW1EZw?oc=5",
+      "datetime": 1798011989,
+      "summary": "PODCAST: Iran vows revenge, Ukraine ballistic missile, Maradona verdict (updated)  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nepal receives bodies of four peacekeepers killed in Israeli strike - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONlJTeHpldjVTcWh4SVlzS00xT3NzZTB5SjkyQzYyTndiRjdVaFFEY2s1RTdfQXhTZkhQeERXRW1ZUmZMcDBiRzVYRUs5RlVzS0FfSktxaEc5NGpjOVpMdF90d3N2RXN2eVEyb1ZTeGk1SkhRTm1obVcwbDJuTE83UTN2WWlfMHBZcThrUjU5eW5jQnAzc1BZR2ZGOHRVcjc1aEZWaHQtQThjNXBUYlVFX0JuQTZXcUk?oc=5",
+      "datetime": 1798010743,
+      "summary": "Nepal receives bodies of four peacekeepers killed in Israeli strike  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Japan raises FY2027 growth outlook, banking on food tax cut, investment push - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN21jUWJnODJDMEdjR2tqaEJINXVod01nMzZQSThHR0dQOHdsZm9pV2xIbVNrcWtyaWo4cFRkVzRCcC1EckxvSGRLV1IzLWZ4c05nbE1heG9LMm4ybE93T2phelZ3b1MtU1VVMDBieVlBbHBkbzlqT1V4QlAwTzVBNDNXYWpLMTRzTG9oRXlTTDVWaUpwV0I4MEcxekF3c3hmY3BRdDBPSktZWC0yVnRFUm8tWQ?oc=5",
+      "datetime": 1798007293,
+      "summary": "Japan raises FY2027 growth outlook, banking on food tax cut, investment push  Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Russian forces attack Ukraine with ballistic missiles, hit infrastructure and homes ahead of ceasefire - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQTFMd0ZNcUFPMXcwVDExeEx3VVdBV3l4amVBU09ndFFsZEhNZVhFdUF4SmxLeEhxbWx2NTVvWW5pNTBENVI0NEJJTTBzbEZwNWFCLVp4WFlZV2g1dnRFT25lUzk2ZVA1cE1tcEV4NFlSMnByVXNaM3VIaEpYVGxaNHBIZUFCbHhCbF9kWmNIMFlJWnNIRXJRTWZUbVR3QQ?oc=5",
+      "datetime": 1798005218,
+      "summary": "Russian forces attack Ukraine with ballistic missiles, hit infrastructure and homes ahead of ceasefire  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "工业/军工/航空利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "US military says it struck vessel in Caribbean, killing two - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ0JiMEpxbGVkRjRPbnAxUm5OYWJHWHB5VFcxQXFjSUpETEo2MTRiVEFBTm5Bd1ZpOHJlUGM3MDI3VlB5M1k1cGZfLWpwOUUxMmdCRExraDdJakZWUmlnZ2wza1JQTWFlLUlLZUFOX1l1MW02XzBmUy1jbEtWM1NpbF96c1R3Z05PSmxzM2FxNHFOQ2Q3VldvRndTZFJxQQ?oc=5",
+      "datetime": 1798004023,
+      "summary": "US military says it struck vessel in Caribbean, killing two  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Pakistani airstrike in Afghanistan kills 12, Taliban government says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMEVVYkN2UHZCOTkzTVhHZDBUOElUTXlqaElKWTBxcnN2VVJ5X1VRNy1HQW5zcUxnYlZ4NGpsTDlQYjBmLXlJM1B2QzhiZnUwVVVaclBGcUM0bUlxNm9uOUhWMjhpckEtLVFxSURfMF9lUTBCNGxCakZzTnFjdzJxV1FpN1lWbFZtN3VzTmpEcWxCWXNaQ1d4aFBDN1FQVXJpRWIwdTl5WHlJTzFwTGpzSGN6eWt2OF9VeUg4?oc=5",
+      "datetime": 1797998966,
+      "summary": "Pakistani airstrike in Afghanistan kills 12, Taliban government says  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+      "datetime": 1797995288,
+      "summary": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israeli-occupied south Lebanon on edge as UN force exits after decades - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVVRSR0YyOEVDN2hZUDFRWWM0bmxsa1BORWNoVEIzRzNIZUthOEhJT1ZOaWJ3TnFKTWRFdDVxbzVXbWVkN1pwRWdSeWVyWU9lM0RXSVBmRG5VV2hVaUN0dGhpRGJkeTBndzJraEthMkNYZ2hsendOZHpWNzlIbnI4amtNeWkwbXdnb0NNMC1aa19IMXhXX2JSbU05SG0ydGtWU2h5Zm9vSGhNdUZON285dWFQYUxDNzlRWGc?oc=5",
+      "datetime": 1797994153,
+      "summary": "Israeli-occupied south Lebanon on edge as UN force exits after decades  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Clint Eastwood has died, aged 96, New York Times reports - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSmhvUjJfVXFzRlVUam41U3RKX2dxbGUtcEpfcm5pWURBN25ULVNuQnJsb29kdjU5QU1iTlEwTWVRbHB1a1psTU9pczBkNFJWeUhJcnRvVVBFaWlmVW5nNUxDSkZhT3dRM2hMM1NOV3c4cm5FZ0RXR2ppUGVINXNFZ3pVX0ZEVFZSSGtvRndHRHN1SHFwVVF5OWZDNlBnMEN3S0pSeUtzUHhFNXdQLVJrX0hlWQ?oc=5",
+      "datetime": 1797990735,
+      "summary": "Clint Eastwood has died, aged 96, New York Times reports  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Ukraine claims first successful FP-7 ballistic missile strike - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVDlVd1VsVUJROXpTOHJJOUdTUXBzbWM1Wm5ENjFQcHoyNUZIckw0SWI4aDVuemZvcmQwblZQRDdUeGlzazBSaFhNR0hGOWFQLUhQaC03S0JGMlY3cEpwSjZXRl84bktnUG5QVkhZc1VHMGxfMFVOUnJ1VXh5UXlRLVlaeEpmTWN3cHF3TlpRMHA2UkV2R1g0cW1oNUNhRUNRZ2ZOWHdOWlZLY1RzYW5yejVfcnEzQjhGWFRyZ2dPMXdPdw?oc=5",
+      "datetime": 1797988030,
+      "summary": "Ukraine claims first successful FP-7 ballistic missile strike  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "MLS Cup final drew 1.298 million viewers, league says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNN1FocWhfaVRneXNKcDU5cWw2M1o2UVhIZ25HOUw3SklBZ2tmR1dvT0laYWJQM0RxcjEyazRvVE5sMzlCVXFFSHlnR2lIcnVEd1pmX25YNFNOcFhncFdzZ1lCY3BsTkVpYlRnZDA4OHNlWmFETWFhdXJqblhlZldvN0g2QzlqNmtxOC0yd0RKT3lmV0hqVkduWFdNU1paUktBMmx0OXV3S1c3Nmc1Wmlz?oc=5",
+      "datetime": 1797987484,
+      "summary": "MLS Cup final drew 1.298 million viewers, league says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "New US chip bill threatens to widen tech war pain to suppliers, allies - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMF9WcmZSZkQySklDY1dnUVBuUWVuVGZ2NmExSFVLWkMtVU5JeURiRU1UeW5YUElpVzh1dkRpZzJ2Y3EyYnZlUU0yYTZfODNrZUxvbTYzQnNjbWNGWkwtWXdQWFFLZXhHTEw4X1M5X005RC13TVFCOTBsdm5JQmV6YzRoUEJjOVJGNERxZ3I0dWQxVms0YlU4ZHFDbFJOQVA0ZjlHaDE2b2trTl9CRmYwMA?oc=5",
+      "datetime": 1797986901,
+      "summary": "New US chip bill threatens to widen tech war pain to suppliers, allies  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "UK business confidence strengthens ahead of 2027, survey shows - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQjF6S3lBNVpnVG0zcUJ2cUdKdGlRcFdHSEljRms3cjlBZWdIYnNQaE5seUEzNHVPVk5rVWw1SXJzQmVrZlZaM3dvYkxpRFRwaWNWWmU1Zy11TzcyTnVKSGhyQ3pMUjV4Nng3MDBrdGh6U0tKQUhITXFnODQydF92UmM5cFFXaWFJRlZqY0R2VDNQUndCUzE0elBoc2Z4ZGtTNHd4MHZB?oc=5",
+      "datetime": 1797984237,
+      "summary": "UK business confidence strengthens ahead of 2027, survey shows  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Sembcorp unit signs $507 million gas supply deal with Aster Power - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTl9oMXRZTWVvbFd6WWVra1lyUF9XMnJUT2c4NWJyZHJ6UzBQT3p4OXJPUVE2Z2dTSEpuZ1AtdkVPclZqczNuT0l0MURaZk1RRV8xZWtheFVRUWpYd2RDSlFWYkhTeEZVejJUVTFScHZIRDBTd2l1UGx5R1AyRFM1UEZVSG5ESjVUSEFkTEx4d2E3aXFleFNQYmkyeUc2WkR2Rkx0eVR5RXNkMFdTd2M0ekUwWnhXQWM?oc=5",
+      "datetime": 1797983504,
+      "summary": "Sembcorp unit signs $507 million gas supply deal with Aster Power  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "EXCLUSIVE: GTCR nears deal to acquire Applied Systems, sources say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPangybVRjM2FxcnZHazVxT2VMN3M5ZlZma2hEY0lqZzBSTW15TFV4bWlnYmtvQUZjaTJXdEZRN0FrcE5tZFF0bXd3eUo5RFQ1eF9UTVMxOWV6cTQ1empsdWhTeUI4QTZsMXNQaXd4TmtJYm54amtYWlhNOXFESmoweFJiYWdtbGNCWE9qQzR1UmR1Q2JlTlNSUw?oc=5",
+      "datetime": 1797983145,
+      "summary": "EXCLUSIVE: GTCR nears deal to acquire Applied Systems, sources say  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Latest landslide in southern Peru kills at least 23 people - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVWZ3UDRNc1JKeDYtbU50WnFzS3hzRkpwdHRPa19NZzdzbUQzRXV3WTkxX1lQUzRKQnpjUVBRZUM3Q0hvTjl6TDM0RllGM3BPMndBVE1hcjNOaE0zNGhQNmtsRTA2OWdIZDVGTEJDV0lCRFFTMUg5dXl4U2pkdFA5SVdWRjBpVG1WQXlJRlozZ3E3ay1CR2hLdG11SWc?oc=5",
+      "datetime": 1797982903,
+      "summary": "Latest landslide in southern Peru kills at least 23 people  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Argentine court convicts members of Maradona's medical team in homicide trial - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONGF2X1E4RFF0NjZ4TWtmbU9OemduTHVjNm84M3hnYk9NTnMyODI0Y3FoT3g0NVoyNVRoQ09WMHJBUGxHMDR1LUdNWWlVU2x6OFgwQUNvdERKMnJ0MlJ0SlJ3MC13WFEybDVySkJBWGc1U2lRVmFWTlpodEZWSmlvbU5OMldmMGNRTGM1YlNxRkRIdjJiMEExV1hlMU1QaVBoQlNPdzlQZU9NWUI5aE5mcjNn?oc=5",
+      "datetime": 1797981694,
+      "summary": "Argentine court convicts members of Maradona's medical team in homicide trial  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/22/jim-cramer-5-stock-market-no-fly-zones-for-investors-to-avoid.html",
+      "datetime": 1797981164,
+      "summary": "CNBC’s Jim Cramer identified five stock market “no-fly zones”: athleisure, gambling, discount retailers, data center builders and packaged food.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US FDA approves Viatris' fast-acting non-opioid pill for acute pain - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRUhNS3JIeFJsSGowVE1qaU12YnRlQkJnZ3k4emJSR294U292TnBxV1A1U0NjaUJka2xheU1BaDhSVUU0eWRsRUlfMjJRTmRXMjFvZjdpUGw1Q01uUDFyTXVwTWE2SC14aDBkUmE2aG5yVzBTd2FpSm9iczBqd09IeTZaZzRLVDRGLVpFejk4WmJBcEVYQUUzSWhia1h6RDRaYkphMTVFOFdpT1I2UC1Vc1Y3RVNpb3I1TEdrZjRn?oc=5",
+      "datetime": 1797980220,
+      "summary": "US FDA approves Viatris' fast-acting non-opioid pill for acute pain  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "IMF approves $1.6 billion for Ukraine as Russian attacks strain economy - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcXpsMVctUmc1Y1JEVlJZUEJsdHR2VXc1a2NkdUI2WFJnRThCTF9WOWthOEs3RFZtRFJlZ2R6MDA1QW9QTklsYlFUVmhQRElWYmZVc1E5MVBubUJyMXNOTlMzQ1dSSjFHRW5hd1hmdHcxcGhNbVBKa2FUNzVaRnF0aWRJaFpEaXhPZHFfOVV5QjREQk5ORFJsZkhBdU9pY1hxbkU0TWkxcW01Y1B1VlpxQw?oc=5",
+      "datetime": 1797973230,
+      "summary": "IMF approves $1.6 billion for Ukraine as Russian attacks strain economy  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Beirut blast indictment accuses former PM Diab, over 50 officials of murder - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZzJNRzdIOWpJTUNBZHg4ZlVVazNEaTI0MU5POFNIUjN1S3ZnNzZ5Wl9nbHdMOVM0N1FMSUdDMEFwbGNDckRXYnJHRkUzdlZfMmZRVTZSbWdSMVNXUTJWQXRZcUY3UFg5XzR1N1RjZDA0MFN5UDViV0VBVEpIbWdzMFR3Z3NRS2RXNUI1ajFxR0pVdmxJdUZsMU1nbEctbDNRSy1Lbm9CV2ZBNnlfMDFB?oc=5",
+      "datetime": 1797971359,
+      "summary": "Beirut blast indictment accuses former PM Diab, over 50 officials of murder  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Another setback for Nvidia — plus, what to make of Meta's latest move in AI",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/22/another-setback-for-nvidia-plus-what-to-make-of-metas-latest-move-in-ai.html",
+      "datetime": 1797968725,
+      "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+      "datetime": 1797968557,
+      "summary": "Gold hits more than three-week low as energy-driven inflation fears lift yields  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Brazil prosecutors charge four police officers over body camera violations during deadly raid - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT1FTdUFjVnVFQ3JsWTBlcy1OaFo4MG1ITHpQd01GR0ExYTQ4bzNKdTVvY19sbFZGWi14QVJRMlo4aE1ENURFRG9US292djFJeDd3ekxtc1c4ZC1XVk9YWThHOFc3YzBOb3BTX2E0X0xYVkhyNWJ2SGh2XzRwWWg4ZV9oOWcwX2tjSVNZdDBEMFhHUk9hNnlQdFZkZC1IRXBOdENpSllHc1FXTGFtc0I3Y21VRDJaSG5MNnpDeFdhUHJoUVU?oc=5",
+      "datetime": 1797966147,
+      "summary": "Brazil prosecutors charge four police officers over body camera violations during deadly raid  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+      "datetime": 1797964848,
+      "summary": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US consumer confidence falls in December as midterm elections euphoria fizzles - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2FDNmw4X3o1dkozdkt3ZWczZDA0QzVUQ1FEX2dVLVVuaDVrZzdHSmZfQThkRFBFaGY3dXA3RUZwcFVzVnN0OFlxaWFJWlFPRjdKeXNSYU1zTENwTWtpRHdwN1FkbE1FMHloYVkxVFdCY3JJRmlSLWp3UF8yUjZ3aGdqZkV0V191c3IzbmpkaE9pUTNJQzV3NXpEczVsQzNOSG9ieUJTZ3RGXzR1QWw3c1FEODg?oc=5",
+      "datetime": 1797962588,
+      "summary": "US consumer confidence falls in December as midterm elections euphoria fizzles  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Why Jim Cramer is warming up to the idea of owning Elon Musk’s SpaceX",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/22/why-jim-cramer-is-warming-up-to-the-idea-of-owning-elon-musks-spacex-.html",
+      "datetime": 1797961952,
+      "summary": "Jim finds SpaceX increasingly compelling because some of its once-speculative growth opportunities are becoming tangible businesses with earnings potential.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Italy's bid for EU-backed AI gigafactory at risk as state-backed firms balk, sources say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMVpLUkJRVS0xS2MyVm0tcU1pR2N2NUx4TTNfek1WZkRHZ0R2emVIbUdta2tJcHBkR1NTVDRTYjd6NmIxSl8xMmVicTZSTE51U0dvNENRWEdYZzVmM3J1YVdGWmhESld4U1FjOVV4d1NyTzRhRmpvTkpZSWI0eVhsU2hIekh4Z090TEJJNnhfTjgwcjRwSXozUnRiOFFlOWR5X3kzSlc5MXR3cThpeEw4V1U1N2ZjbDB0YmtjQkZIT1YtV2c?oc=5",
+      "datetime": 1797961296,
+      "summary": "Italy's bid for EU-backed AI gigafactory at risk as state-backed firms balk, sources say  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Op-ed: The part of the U.S. chip export controls bill most likely to trigger Chinese retaliation",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
+      "datetime": 1797960983,
+      "summary": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Maersk says container ship hit by debris off UAE - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOaXpVc3VrZ0czUUh6WVdpV0RMclVXUlI4cUJyWW5wYk44SklkSXM1LXdaN3doZjRRSDVwdnVvamdqWnh2UXktUklHZHV4UnE1eUlyblZGbEY5dnVrREZDQWU5SENWR0EtZ3NkOWMxMG9Tc0g1NTlwQjE5VE1wTnpmTlctcDBwUGJBRTFpN3Y4QjhTQTRr?oc=5",
+      "datetime": 1797960817,
+      "summary": "Maersk says container ship hit by debris off UAE  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Crypto exchange Binance reports $3 billion profit in 2025 - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM1MxVkZ4al9qOG81cTY3OWdGNU95SHB2TzZiaDVRN3BLbDdETXlUeUotSGFodlMwbjdud2VldHdZS29NTWgzUzFLdEt3ZHRsb3o5Tk85eE5UZHBUOWp3T0N4WlI2WmhQbnlraTE0bjUzaF90NHVNQ1pILXRFYnhwVFhjTV9xU3ZzUFF6N0RaZjFQSlhDb2k4d1B1V2Q4dndpWVpr?oc=5",
+      "datetime": 1797960603,
+      "summary": "Crypto exchange Binance reports $3 billion profit in 2025  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Court limits Texas lawsuit over Tylenol's alleged autism risk - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMGZkU0JmajBHOVhRQXc4R3dUY3RuWVduaTg2NGtrSXBKY1dveUs4RXJsdnM0NjA4UTdRdklfVk5aN2YxMmNSZ1NpVy1LcDhsUHlLTTNzaUkza2pQUDR4TU5tZExEU3psSEJCSmlNc2Y4eHZFM1R3bVdEMzZXdC13YzlETGo1Z3NKanFtSVFCZ1NhdmZmTm5Ba2ZnRVVWakVwVnowRw?oc=5",
+      "datetime": 1797960463,
+      "summary": "Court limits Texas lawsuit over Tylenol's alleged autism risk  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israeli Arabs live in fear after attacks that followed pro-Netanyahu protests - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOWVXdHNybWVNejFTeVgyUFp3YVd4bThMV3JTb3B1WlNoOFRLLTZrSXlGdkV4NndrcFFyQWF4OHdoaWM4SGVxUGUySDFDaGd4Mmc2a2RJZmdJLXQxeXJXTFJtVHE5anFFaUxHZTlIdkhJZ3RRaWVhQlVZTVluWEpQdzF4cmRrbGVJTEJlYl9NSEhIZGw5em02dTYzYXFNNWNCM1FYN0RfUlJ2d1NLUzRiY1ZLZ1VpS2Z3MTJzRjVYNFdpQXZjUnRR?oc=5",
+      "datetime": 1797960003,
+      "summary": "Israeli Arabs live in fear after attacks that followed pro-Netanyahu protests  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "FTSE 100 rises for fourth day as energy and financials gain - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY1Z1RGNEVlF2alRMeVZ1X045RHZ1MHd0M1pUc3MzOE8wbFBwWkpPSU1Db2tZYVF6ejQyYUZPZlVLMTBhZzBCNXkyTWJCR3FjSDZxUDJ6Ml9MSVl6RzRmaHUxdngxcGRCR0hWNU5PUnVmRDdBMVZkVXR5VXY0UUFWN1JpejJNSDZ5bEZCbEo3R1lHWThLelM0Wk94R2l5MDFodEl4UEtiNDQ?oc=5",
+      "datetime": 1797959948,
+      "summary": "FTSE 100 rises for fourth day as energy and financials gain  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "30-year-old helped grow his father’s Mexican ice pop company into a $2 million-a-year business",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/make-it/2026/12/22/father-and-son-ice-pop-company-brings-in-over-2-million-annually.html",
+      "datetime": 1797958479,
+      "summary": "Eduardo Garcia helped grow Helados La Azteca, a Mexican ice pop company started by his father, into a five-location business that brings in millions of dollars per year.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/22/kevin-durant-lawyer-lifetime-contract-terminated.html",
+      "datetime": 1797957897,
+      "summary": "Nike did not give a reason for ending the deal. Durant attributed the decision to his investment in the Future's Basketball League, a Nike competitor.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Jim Cramer says these 5 stocks are buys as China chip curbs rattle the market",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/22/jim-cramer-says-these-5-stocks-are-buys-as-china-chip-curbs-rattle-the-market.html",
+      "datetime": 1797956716,
+      "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Saxony-Anhalt minister questions German intelligence findings behind AfD's extremist classification - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOThDbHlfbmhxZ2stUnRUX1I5bTRqM2pWLVBpaXhZVXBhSFU3YzZjZWlNX0luOFlPTjZYUU1IRXNkSkxjYmRlOGdrNVFUOXQxdTl2Qk4zREczc1VxanNqWTRIbmdDeEhpX0VzenZOX2VPSFMySmJOblNqeVhRVExGeHZoQWlWeVRzcDNpbk9rajQ4WGJoWDNhTTZTbFJxazRnR2ZSLThuSlo4QXI4emVtd0JYNFlDZw?oc=5",
+      "datetime": 1797956623,
+      "summary": "Saxony-Anhalt minister questions German intelligence findings behind AfD's extremist classification  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Germany's Merz opposes push to examine AfD party ban - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQU0F0Vzc5Y0hmbVA2cjlOd3dSbnVhSHJvR05fNDdCLXFILU9lcUFqYWdhR3ppZTZDSjA1dkY1bjh5N0psN0xtUWxRZUdaaVplaWU4MXozWG85MjdYak4wVVZTbkJkeGUxNmU5SnNTY0QyWmM1bVo4QmZSUFVBUWV6SmVtNzJhM0hSWmRsMjVBVnV6cVZVTTB0a1ZOMGNwUGFMSzRvTEpJQS1NTElJdUVwb0NB?oc=5",
+      "datetime": 1797956549,
+      "summary": "Germany's Merz opposes push to examine AfD party ban  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdVFmelZ2Z25RMUd3U2wtTFhfZTB6TFI5YlAzQnh4MDZiRk1XNjNqclkzNlhhY1Exb0JLMXB0azJvSndLMFRZc0ZabkkzQVY1V21lTTRCZXNyZlFNaEFGSXBLMElfYkZnWlo2Y1dMVEFsdVpFdThGUXNpdDhleFR2ZklfWmpPbjh6S2M4RHJ4Q0VDV1gwX1lRdTJ6LW1FaUJuQzZQWkhNMzlGRk82RW9lMm9CLUl4aElQNHVrMW9JLTNIZVFt?oc=5",
+      "datetime": 1797956094,
+      "summary": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Santander reduces proposed job cuts at tech unit to 1,730, union says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQcXJNWEVoaGYya18zLVZuZ2xOWnprdXREcVVZZzFveC1TYnBDQVNvQnp5Q1JxU0hoQzJtMkRUM2ZycjVOc2RRc3dOTjE1UFFvaGhyZGotNEF0V2tJSG45S2UzUFQzUHNDaWYyeEFLTGlqSk5YWHg0TVhPUllSMWlvd0hpZUZ3RWNYRFVvZ3lmbmFwSFVFaHFSRlBzSkk3dlJwY3NjRTdoQ1M2SF9kcWRqelNrNk9BSnhHS2JKRA?oc=5",
+      "datetime": 1797956067,
+      "summary": "Santander reduces proposed job cuts at tech unit to 1,730, union says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbGxZN0xkNHdKVGNjNlQ0cWE1MThsYXB2OUxrWm8tckZTVVRMUUZjRFF4Q2w1NmtxUlF0MGFMZFJwLXJpcmhZNTVhTk9oYkNpbmdPNEh4MDV5d0NCMnU2TVY0UDR1QkF2YllQaF8zNkt0WE9TWnNMbzlSX0JwMUU1WTBTTFZxNHRsbXV5YmtocS1PWTBvbmdKZGs0Q2FmY01xZENaN013VG1CRzViY2dmd25wYW83SEU?oc=5",
+      "datetime": 1797955417,
+      "summary": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Ukraine expecting new delivery of air defence munitions after Zelenskiy, Trump call - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQR1NjaTFZUG9BRy1qUWpmaG5zdm5MZ0VfMlBRbVF2a3YySUdLckE0WTRTLWF2RHZvdWowMVNlX3pqSjJWWFVSS09lSFFSSGlJUXBMVU9IZ1ptbWxpVU1vdDJfZTdfLTdaRlRkLUpHbXE5Y09XcVMyNzJDVGMwT2ZUTmNCZUQ0VERnaDBROTR3XzZNUWRNM0ZDRVo3dy1GSWpYMVpkd2MwRm5hTE44elBGdnVvWnJIR0hBRW9HbFBXT240Qy1lOUVCb1JvWFVwMjdpMXF0THhPMFE0dw?oc=5",
+      "datetime": 1797953897,
+      "summary": "Ukraine expecting new delivery of air defence munitions after Zelenskiy, Trump call  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html",
+      "datetime": 1797952905,
+      "summary": "Len Blavatnik's AI Media Investments will own a 33.3% share of voting power in the media company.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Belgrade mayor arrested on suspicion of concealing assets - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRjBFXzRjSjF5aWFDX0ZOeTdHcmM4MGl6NE9PODBlYWRTcGJQalRCeWpyRDM5Q1lONl8tOFpjYmtmZV8ya0gxNFJVYjBRREVadm1ObkRid1k1aUlUR2ZldnItb2Q0ZGRzV3lsNGo4V2VQc1Zva2hWRzN4dXFKT1VrUVRaaVhJUlU5MWc1UFptb3VkS1F2OXJ1Ug?oc=5",
+      "datetime": 1797951703,
+      "summary": "Belgrade mayor arrested on suspicion of concealing assets  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Italy backtracks on initiative to empower women on bank accounts - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQa3duY1lYSXM5OUN1MjRSanN4d3BtWlJGbGZ3WGNpc2FoNG5wM0NvS3JPd0lqckp6b0ljMC1pbFB3QlVoWFVhdGZBbWdXSEUxLWxNb1JJYXBxVWYxcl9RT1I4YlRKcHRxMEh2STQtRFdLSkhPckhvREh4T0RnSzNQel9UbUJLdXNiQTdhRmQ5UkJuS2Z6RWUyNHhDa1p3aW85NThsWXZORGoxa0JL?oc=5",
+      "datetime": 1797950875,
+      "summary": "Italy backtracks on initiative to empower women on bank accounts  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Supertanker rates likely to stay elevated after soaring in 2026 - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa1ZOWTFKMVVUcWpmRTNMWmx1ZTZjTXFrZjc0VlJfVTBTd3hVZWRERmZMYnpqQkdweHdodmV1VjBTNnl6YTZzZE9CaElMMDAyZjJEM1hGWmVWdTdDQ1Vndi02MnhxU3Q4NVoyUGM4bW5ob3dpNVBXckxKMERIUXZiRUNVVlYwXzQzQW9YUGNtNXBCQ25kZVJwX0Y4N04zN3daV2dvNlJnbVhHVW5ueWc?oc=5",
+      "datetime": 1797950746,
+      "summary": "Supertanker rates likely to stay elevated after soaring in 2026  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Several tankers hit off Iraq and UAE in latest Gulf escalation - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOXRLdG1vaUM0NEpjT29ZZ1dyV0RXZFJLdkdrU3h6ODNpTFJOZzVlc3d2cDd5c2NaLWY3Y05TOTNhWVJGT3Z5dHFGdlRyWlNhTUtsdmctYlhNcVNqMnJMLWFfaV93alp2VDFZdHJSVWF3YVREWjJwb3BZVkU1cHl4T0haZUJpQ0I0blAzU2dPdEFLcTloX2dlbmhwY2JDLXJIRWZDaW5aN3Yzc3pCaFRYVjg5TU5nSFBtV19CX2doc1VGTFhWaEJPVkVFZ2xmQQ?oc=5",
+      "datetime": 1797950284,
+      "summary": "Several tankers hit off Iraq and UAE in latest Gulf escalation  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Chinese semiconductor body calls for countermeasures against US action - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQU1NCcTJuYTRiOHBiaWUwQjVwYkFSbEFLQzQ0OXhLQXhFR2drV2xpeW9LMmdMQ3FfVmx6TWhnMEZteFNYSXltM2MzMUxjbm1sTXhidHhyM05fbHllWE9FU0Y3eE8xX3BpWVhWSm5WT0JnNmRpbFJCMHVGTlRDd3hLR0w5OElfZXk4NjRha0ZVQ0wtbW1sUmtyYThELVZNaXVtUkxNLTd2TGdsMDVfWXR0eVI5ajM?oc=5",
+      "datetime": 1797949183,
+      "summary": "Chinese semiconductor body calls for countermeasures against US action  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "China's foreign minister urges EU to view Beijing as partner, not rival - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMVJuZ1dnejJlT1NvU2RMZ25COFFPcmpTcGJrRWR3cE9WbS1fcjRxd2FOTmdacGVlaEJBb3QzajFXQWxEbUxoOVlta0tialF5aWN6NVBUU2lnaTJuSzh1VlBVdXpGYXM2QWhXZ2hHUV9wT2R2Qm8zRUl1QWduNm56TzhLLWxBbkpHQVNPS1U2Skd2T0hyQy1uck1lZFhlZzByamhLbmtmUVpZUnZKQlYydQ?oc=5",
+      "datetime": 1797948697,
+      "summary": "China's foreign minister urges EU to view Beijing as partner, not rival  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Jim Cramer's top 10 things to watch in the stock market Tuesday",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/22/jim-cramers-top-10-things-to-watch-in-the-stock-market-tuesday.html",
+      "datetime": 1797948384,
+      "summary": "Semis are getting rocked after the House on Monday passed a package of AI export bills.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "AI giants seek to shape US rules ahead of Democratic takeover of Congress - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUzhVZzJVSTZ5ZXZYelRkOFZ5bUJ1ZHhpdGkwM2txRXhKU0s0MmZyREFLMHpOTTc4X2hiQjJJZmhYdnd5RlB1Z3Z2dGhRTUgyZWRGdmhJbWU3RjBWR2lhNks5UzExYldvRV9hTlE4WGs3Zy1aN0NQTUhlbENobmc1RVU5V25HQkhxTE5aaG5lc091WDhja0EwYy1zakVvZ0RnQzUycUE3elVRS0w5aU9iUlh3UjNVcE1Q?oc=5",
+      "datetime": 1797948213,
+      "summary": "AI giants seek to shape US rules ahead of Democratic takeover of Congress  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Apple Debuts $699 Water-Resistant iPad Mini With OLED Screen",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-26/apple-launches-699-water-resistant-ipad-mini-with-oled-screen",
+      "datetime": 1797947791,
+      "summary": "The tablet, priced at $699(₹82,990), features an 8.5-inch OLED, or organic light-emitting diode, screen that delivers deeper blacks, brighter whites and improved contrast.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Gunmen kill 24, abduct at least 40 in northern Nigeria attacks - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZHRacjd0NE56R0ZuNks5M2lFOGNUam1pbmZiWVdwb0tueWxyUmxZaG1ua0lzNTA4NW55NXZiMnY5cTQ1UkNvS2xEMGxFaFF6N0ZlT2huYkZpb3ozQUdGSnNDY1NUTmhUZWZ5eG1hMjdGVTY3SXVaSkdWM08xVGgzYnJmaHAzMDJkZXBwa2piX1dDQ1AwUFQ5Y3JabjFEVkw3V0NCcXJRWQ?oc=5",
+      "datetime": 1797946577,
+      "summary": "Gunmen kill 24, abduct at least 40 in northern Nigeria attacks  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Spain's far-right Vox to back Feijoo as PM, yet to decide on coalition - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVjR1bG5mdV9vbDk2bnlzaVFocWJaYjgwTkFOODBNd3hYeGZGVGF5eTc0ckpCTW44THRPVGxqMDBCZGk2VHFoYzVPRlBpbWpCRzRWYkhteERGamctaWZvSWlMUFp3VnQxMWtwZTFOeUpZNkFaVHdsc0VXVUJQTWRyVUFxck5nUWNxU1FNMTZJZmVDMHh3NC1fV3huUy0tSUU?oc=5",
+      "datetime": 1797946063,
+      "summary": "Spain's far-right Vox to back Feijoo as PM, yet to decide on coalition  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Sixth man jailed over UK's Pelicot-type rape case - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWDlyZURndG50MF9OVXdjaFJLMFB5NTVyOV90TTdVUUo5MnQwVWpvbXNVUW8zeWZaY2IzTnBDSXgtT1lTVEpSeDF4bXQxdGZnUTROT0J5eEk0dUtlNklpWGJkZUwtcWdpUDYwYm9YaU00WUdDSVpCak1jSXRXODI3dzJLVEI2ZEZ0cjdPR0g5TlE3bTZX?oc=5",
+      "datetime": 1797946014,
+      "summary": "Sixth man jailed over UK's Pelicot-type rape case  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Inflation, AI and debt will test central bankers' mettle in 2027 - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
+      "datetime": 1797945383,
+      "summary": "Inflation, AI and debt will test central bankers' mettle in 2027  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/what-20-years-of-cnbc-polling-reveal/",
+      "datetime": 1797945164,
+      "summary": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "India's Maruti Suzuki flags 35,000 units production hit after fire at supplier facility - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVFVETzVOb2N1dEFWc2FqZlM2RF9heVc0Qm5BOUhVbXZhcmh2V0dETTlibFJCOWhybTlRSUllRFpGUEFWUE9fQVhhWVRnM1BBbU5INHczLWJKbG5VMTF1ZExpc3d1ZlpTaXMxWHZOVHlSWTFOdV81MkpxazJpTWJYVjQ3TVBoTmJIVVN5WHYzcDJFWFdxbHFaTE5LamZMY09qcTdUZzhHQjREdEpiU1o5dlQ3dVpxbFEydllOdWd3?oc=5",
+      "datetime": 1797944116,
+      "summary": "India's Maruti Suzuki flags 35,000 units production hit after fire at supplier facility  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0Q3b3FVZkVlWUdyV19SbmJZMHllWUt2ckswRlNTLTIwVmpOYllheEpJNUNVcjZwV1d3cXFCbUh1bGRnWHF1RHhBUUdaVjBsV3NrLVJQUEJBcUh4YnZKMG5NZGJrTWc4YTdNa3ZMUTRoNDdwUHNFY2x5UnV0dW4yZXlRNVlqb2lPX3VEVjc0NlRSb0JxMGNmZ0dUZlBxOVd3R2o5YVFRbS1UTHgz?oc=5",
+      "datetime": 1797943354,
+      "summary": "Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Four investing themes emerging on Wall Street for 2027",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/22/wall-street-investing-themes-2027.html",
+      "datetime": 1797943273,
+      "summary": "Mike Santoli breaks down 'Own the AI adopters' and the other major investing themes that appear to be the consensus views on Wall Street.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "UK's Persia International Bank seeks court administration order, BoE says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTlljUWxYQi1XVDdTZTRMeWNScmhoTEFXbmRzTVhnNGp4QW9PNE9KbWhHM0RLdjA3bFA2TnVSRHBXMGo5RndGZHdTUnJrc0xLOUJyUXN2ZEJoNjVMU0t1R2lETDBUVUU0RVdTSWxvZTRqYW1PdG52cGxVQW9IQUs4MXFib0E2QlFheGVsZTZMbmJQT1B2bWk2VUhOMkhxcGxIUExRdXI0dF9SRE9aNkpiX19VQVpjRHJuSWJONFhXZy1Ydw?oc=5",
+      "datetime": 1797942224,
+      "summary": "UK's Persia International Bank seeks court administration order, BoE says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Greenland wants prosperity payoff from US and Danish military buildup - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOXBha2xIcWc0NFV3eHF5ZXpHd2JqbUpOV3B3OEdwU3NuS19SdmNJQS1hVk8xQ2FIWmI4M1NORFN0MVpIV2l4Q2hBTHBGaWxOWVNjWHJ2S3ZHZ2NLU1kwQmx3REV2Z00xUVdGSEZsT3hYbW1lU1NaektRYjdKTENMZDRiYzM1YVMyTHFSUHA2UWVta01hMWhldnlyNXJyT1JmbGd6N2lpTDN3OGpQdXc?oc=5",
+      "datetime": 1797939393,
+      "summary": "Greenland wants prosperity payoff from US and Danish military buildup  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Sterling nudges higher as traders process latest UK data - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVElha0ZjdUFQcFhSUzd3ZEVWNnZERDVYYUxRcnppQ282QWF1WFlIaWlqV1gwV0FRUFRnMzNpaXNUNDk0Wm5zTDJhZTRSMmZyVmRudUtrR3B5NE12alkyVkU2czd1Zk0tSTBTTzZCa1ZjMmpwTjRKMXFUS0RCMVV0Y0lVa1dMcXNzWGkzeFFwY3p4ZkhSQ1ZXMUE1X3UzcXM?oc=5",
+      "datetime": 1797938961,
+      "summary": "Sterling nudges higher as traders process latest UK data  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "EU transfers nearly €10 billion to Ukraine - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNYi1iM1VhcEN5TmUxaDlrb0R4VHNKOUZUcjlOSHpsVVNYN1dhSDRIZDNJQVU0S25ydHlxQURFeUh6dm1fdDFLT3k0QlZIQk5JOXFad3ZlUWc4RTQ5UXoxaVVfTncwdGNrazhjMXZyTVRxUWZwTWZxZDhjdS1lSTc5OU5FSWk0dXM?oc=5",
+      "datetime": 1797938371,
+      "summary": "EU transfers nearly €10 billion to Ukraine  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Iran's security chief promises revenge for 'hasty assassinations' - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVNSeXJXMWdsTjN0TzFoZnR5Mm03b2txME8tc05RLVhia1BSMEF5ZlNuZVZoMC10WndCeHFaZjZvQnJ2OHZZRmRsdUhxN3ZmNTlCelo4RDhCWDI3T3JqNkhOc2xNTU5BV1BqeVIzZkI3dUVzVFd5MHp4M1pJRTdla0hBV0w4S1NIODJvNGhsdGVpcWhrREg3eGtQVzZud01QOEpWd0E1NWhhazNLT3RtSjln?oc=5",
+      "datetime": 1797938158,
+      "summary": "Iran's security chief promises revenge for 'hasty assassinations'  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "India's RBI consults banks on rebuilding FX reserves without hurting rupee, sources say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUWx4UTZ4Y042OGw3aXJoeTZiS2hyb1pJSzA2cGFtbFFQQWd6Y2ZnUG1kcGNiZUhndXI1eWRIeHYzSGNDdG5POUMza0g4WmJUMGVzVkF2ZE9haXltbmk1WjI5RnJ4TjdKM3Y3MWhDRm43ZHJkS2preksxX0NCazBzYUp4VklHa3JJMTVzME14eEJ0eVlVTERrUWF4SmFRSW02N2dyb1dQaWFSUDlhMXdKSl9WVXpCcVBTQlV4MjRvWWF3Nm9x?oc=5",
+      "datetime": 1797937969,
+      "summary": "India's RBI consults banks on rebuilding FX reserves without hurting rupee, sources say  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Italy's opposition agrees common platform to challenge Meloni in 2027 election - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeTNzVFZ4YlpNQ1JIVWVDRTNCajltZ1hhbHV6WTRiUTVIdzF1eUdyaWdST3dzOF9IZW16clZ0QllyY1hXYjBFLTBWV0JLSkYtbXFXRUlVeWhsTmxtS0RPVFFCcGVHVjA2enlvMTkxWXljdGlIZ1BUMmFxWnNmMXpHdkJtX0FiUEx2dV95OXpvUDVZZndBMlU1WDAzUFZxT3RNaG91SEJURDE3dXRGdkRvWE5uMnVvcGdBbDhPVg?oc=5",
+      "datetime": 1797937845,
+      "summary": "Italy's opposition agrees common platform to challenge Meloni in 2027 election  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Death toll in Serbia explosives blast rises to 20, Russia denies involvement - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTEFJN3dScEZRTVQ4eHU1XzNEMGx1Z1A1TTFwOUxuMUhVR3kyNVBIUzQ4Z3FpWVlHQ1pNakVFUWZfc1NVcDRUaEQ4Y1NzTHhxUmN1UWE0SVBtM2FJc01Ba1AzVklxOVB0blNVYVhhNWgtc1l3TlBMUzBhT1dXazR5dmYtSXNtVFExcVpJYmE1WHVCQXNaR0hDMzZ5OGJubEtwTkJiWG9TbGFxak0yR2ZVaGY4cVgwSkgzQXc?oc=5",
+      "datetime": 1797936342,
+      "summary": "Death toll in Serbia explosives blast rises to 20, Russia denies involvement  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "South African rand weakens ahead of US inflation data - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT2dZU2FKS244U21iaHpkN3FWX1d3UmROTUNFU3BDaGE4OGV6SlphLXhoMjkzUW5VcmZ2MFoxcmdhM1JGYkZEaF9GZnpCbzYwZlBsRnpIaVpfOWVnQ0dYTmZBR1dCQTZ1ODM4YzIzS0dYN2x5RndadS1MRFF4ZU44cGxtX1V1WTl6SmtaWGpmeHpZLVZERXRXN1BKR1pLb0FoSko1YTRNVHJHc1BHVWhOY2pCSQ?oc=5",
+      "datetime": 1797934593,
+      "summary": "South African rand weakens ahead of US inflation data  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYW1WM2hTX2t6QklCc2pxQVN6TzNIdGdzcTUtRk9rcWJvZkR5UDdFanRuYUFyM3pRSC0zUEFCV2QzODdBcWRZV011WmZ6XzRkMzczR2U0clBxOUZ1aE9SWWJoa0E0MHdGb1RJdzFBeFp0WURkUDRVWlNaMmc0V0kxb1IxMVBkT2E2dlY2NEZRT0JLaHBIdGhGQlVKX0tFVzlnY1pqSXdIcDFNUm1fRGJIbW8yWWQ?oc=5",
+      "datetime": 1797934207,
+      "summary": "Rupee logs worst drop in nearly three weeks troubled by outflows, dollar  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Netanyahu move to strike Iran in last days in office failed, Army Radio reports - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSDl5NHFLLVVXOWhSclRDTWVPM1ZJdVJKSjQ3dlE3eG9HUy1HOWs4V1dMa2FQbXFIOGprb0pGeEFlVXhfSW9fT0JDQUJoVXJSdFpoRzFxaW9WZXZKdlRldmdlYjk5M3d2N3hjNV9JYVR4MGlhNjVjVm5JT0pSR1NJUG5pU3p0S01zeWNhNjBvMEdZM2R1S2ZoQnBmaDVPRGYyVmdHSFBhRFo2eHZMYTFRc3VUd1huTG9EcnFLSXJrV2dZWXRRZUJTejE2Qm0?oc=5",
+      "datetime": 1797934144,
+      "summary": "Netanyahu move to strike Iran in last days in office failed, Army Radio reports  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stellantis to extend stoppages at French factories to cut excess stock - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTWhFUUU1OTNvVGJCRXBOcS1CcnhVS0hUSEhnVWJaRzQ3UTRPRUo3UVlvRTV4WDBhdF9LMEpMR0tvdFFfMkpXMW9CTVBHMEtmNEFmY3hrVTNDQl9OenZBN2NqN0JNOGhaaFdYODN0RG5Vd3NNNnVNb1p1YUdNX2FoMUlqUEo2VlE5MEpMT0lmWllLbDlSeEk4VmJvWHlFUGtlRlNnR1Vn?oc=5",
+      "datetime": 1797934101,
+      "summary": "Stellantis to extend stoppages at French factories to cut excess stock  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Iran says attack that killed Iranians in Iraq will not go unanswered - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
+      "datetime": 1797933900,
+      "summary": "Iran says attack that killed Iranians in Iraq will not go unanswered  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Euro finds small relief ahead of this week's US inflation print - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
+      "datetime": 1797933280,
+      "summary": "Euro finds small relief ahead of this week's US inflation print  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "UK economic growth revised down in Q3 as slowdown signs mount - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOEI0MmpLMElQVHRyejkxS0NpZ0liYURUSW92cUJtNXAxZ3lEV0Rid1c0WUVhSEVYSi1XSDhPa2ZqV0xBMUg0STRVRDBSUjNTSWx0ZlZRdmtCTy1xZEVUWUJ2VkR6ckF4N1loV0hDc2RxZmN4bnJZR0pTcTJzRnl4a3V1ekhyY3AzblJwd0RIZ3RhMUhMVzIyTlN2Wkppc2p0QUtFdg?oc=5",
+      "datetime": 1797930831,
+      "summary": "UK economic growth revised down in Q3 as slowdown signs mount  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "AstraZeneca scraps experimental cancer drug programme; lupus drug succeeds trial - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQXzdVUGpsTUF4VEhXenVsbWNoUk5EcUZHa2pIcnhuekhQQzZCallLYW1MOGVtQ0pTNXJXNFBhZ0N3MWwxckdxYjRYazlkN1RkMVh1RS04VDZRck84QWduaFJwTXk5TkphbVdZYkZPcEgyNWthZ1lzZkpWQWkxT0lVem9hT2hTSEtpb2RhMGlmdEdWSHRLRzhCVmxSMFlyN2UzOWRPamc2R1o4cHFTeDRMbDBqMjhQcl9yU3pMeTM0b24weEsxaVFn?oc=5",
+      "datetime": 1797928907,
+      "summary": "AstraZeneca scraps experimental cancer drug programme; lupus drug succeeds trial  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Japan's navy is set to shrink. Can drones fill the gap? - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPV0FaTHpadnNzVlFGaTNFeWpoNVNyQVhhVGpoTjRuWE1lNnl2U0w1WS0tSVZyOUI4ckVucG9RRzBqcXRLVk9BX1FYVkEzaGNiUkNpbjVFTXk5NUtuVVduSUJsejZTUHdFMHN3SkZkbDg4bU50czhhUFgyaC1sNjN5NWdNTGxoazVibE9rZk9BMWJrM1kxWVJUYWk0OFFfbFBMTVE?oc=5",
+      "datetime": 1797928197,
+      "summary": "Japan's navy is set to shrink. Can drones fill the gap?  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Macron suggests new multinational mission in Lebanon after UNIFIL withdrawal - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYkpUWW9OSTFvaWJnNHFGY3F3MGRMa0FfUFhmLUNxWEpwTlRrdEtPcm9takxqV2xjbWQ2LWVCTkNPMXVlM3pJTUN0ZEVGVHRRbmY4NTJFS1dBRjB2SHJkdW9Rc0JyRlBmMFJzMTVsTTRaRzZSNWxTS0JTVFcwbDRobGJHZTFmeGdnMjFQNWFVWkR6aGI2anVvR01QVW1EMUdoSFR3NzN6d2NzeFdUTDZuREFoQWw?oc=5",
+      "datetime": 1797928101,
+      "summary": "Macron suggests new multinational mission in Lebanon after UNIFIL withdrawal  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Chinese movie-goers still hoping to see 'Dune' after Dalai Lama costume clash - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOODQ4RjUxWHBRdmxoZ0VVNTdzdFJfWkducFdXSlpib2xKbjQ5LTNacXdZd1RFT19tZVpvc3JseEM3YlBteVd1aDczcFZCQ3RSazV5M3dvdVE2VExoeGVNZUdvT3U4c3AtZ0dOUGtab0NNZWhzYUdVRnlBLXNOWDQwWDlsYlZ6emhRN0oxM1ItMjJma1BBMzhSaFQ1bEpMeGJhdmgwWG52QnZCd3dxNGt6ek0xM0tDeGJhcFV6V0k5dEJvYjhOTEE?oc=5",
+      "datetime": 1797927995,
+      "summary": "Chinese movie-goers still hoping to see 'Dune' after Dalai Lama costume clash  Reuters",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
-    "AES": [
+    "AES": [],
+    "VST": [
       {
-        "headline": "Solar Stocks Diverge as Power Infrastructure Leads and Panel Makers Lag",
+        "headline": "Nuclear Stocks Split as Cash-Generative Power Producers and Equipment Suppliers Outpace Speculative Fuel and Reactor Names",
         "source": "ChartMill",
-        "url": "https://finnhub.io/api/news?id=7497eb1eb97676b8d48e15a78654017c1789361d8ad4acdeac33852c39a889c5",
-        "datetime": 1797339950,
-        "summary": "Solar stocks stay weak, but leadership shifts to power equipment, storage, utility and infrastructure finance as pure-play manufacturing struggles.",
-        "headline_cn": "由于电力基础设施领先而面板制造商落后，太阳能股票出现分化",
+        "url": "https://finnhub.io/api/news?id=b62f655986c05f9caff5f09d96d64ba274ab2849a3ca9f3f4181bd85a68fc52d",
+        "datetime": 1798031176,
+        "summary": "Nuclear energy stocks are diverging: investors favor cash-generative operators like VST and CEG over speculative buildout names. Track the theme’s split.",
+        "sentiment": "neutral",
+        "market_relevant": true,
+        "sector_impacts": []
+      },
+      {
+        "headline": "Vistra is Down 8% in 2026: Bank of America Predicts 45% Returns in The Next Year",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=5ee0b9d2b6d2447aae089735ce61fafc0699d4f21ab43b423ca928153e7e035e",
+        "datetime": 1798028701,
+        "summary": "Record earnings, raised guidance, and a nuclear deal with Amazon should have sent Vistra soaring. Instead, Texas politics knocked the stock into a deep slide, and one Wall Street bank thinks the market has misread the real risk.",
+        "sentiment": "bullish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLF",
+            "name_zh": "金融",
+            "dir": "bullish",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "Amazon Makes Major Nuclear Power Move to Fuel AI",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=03107aa87de674731dd9e2130357e22f09e068a4ebec51ae676baff5332aad6f",
+        "datetime": 1798024719,
+        "summary": "The AI power race is taking an interesting turn.",
+        "sentiment": "neutral",
+        "market_relevant": true,
+        "sector_impacts": []
+      },
+      {
+        "headline": "X Energy (XE) Could Be 35% Undervalued Following Amazon And Vistra Beaver Valley Plan",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=81d7a0d14eb42ac947917f6f3dd7f95c29c860247bed87f325ae19a96dda1460",
+        "datetime": 1798013259,
+        "summary": "X-Energy (XE) is back in focus after Vistra and Amazon agreed to advance feasibility work on a potential 12 unit Xe-100 small modular reactor project at Beaver Valley in Pennsylvania. The X-Energy share price has been volatile this year, with a 7 day share price return of 13.89% and a 30 day gain of 11.95% after the Amazon and Vistra partnership headlines, yet the year to date share price return is still down 66.30%, which signals recent momentum is building from a deeply negative starting...",
+        "sentiment": "bullish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "5 Non-Tech Stocks That Beat Nvidia Over the Last 5 Years",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=7fa603b91dd61acbe579da1b09a24c81ba15bfad53dc46e73b245fd48925b02d",
+        "datetime": 1797985038,
+        "summary": "A $10,000 investment in the AI chipmaker grew to $46,891 over the five years ended November 30, 2026, with dividends reinvested. A maker of jet engine parts turned the same $10,000 into $79,814 and still finished second. Did November’s selloff make the difference? The chipmaker lost a quarter of its value that month despite a […]",
         "sentiment": "bearish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLK",
+            "name_zh": "科技",
+            "dir": "bearish",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "headline": "X Energy (XE) Plans 960 MW Small Modular Reactor Project At Beaver Valley",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=c41abcac1b8a7f3e15e8c7379421cea4a8be2cb3c26477aac544f04e9ad947c2",
+        "datetime": 1797981293,
+        "summary": "X-Energy (NasdaqGS:XE), Amazon and Vistra plan a 960 MW small modular reactor project at Beaver Valley using up to 12 Xe-100 units. The planned facility is intended to use existing Beaver Valley nuclear infrastructure and support Amazon through a long-term power arrangement. The three parties frame the Beaver Valley SMR project as a major step toward commercial deployment of advanced nuclear technology. There is more to X-Energy than the planned 960 MW Beaver Valley SMR project with Amazon...",
+        "sentiment": "bullish",
         "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLI",
             "name_zh": "工业",
-            "dir": "bearish",
-            "reason": "工业/军工/航空利空承压"
+            "dir": "bullish",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "Amazon.com (AMZN), Why Is It Getting Fresh Attention Today?",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=b44b69d10a3871d9aceb86c378d77ad8a2da98b60a5239977a2ecbed9b774d7c",
+        "datetime": 1797977417,
+        "summary": "Amazon.com (AMZN) just agreed to help fund a proposed small modular reactor project at Vistra’s Beaver Valley nuclear site in Pennsylvania, with a plan to lock in long term carbon free power. Investors have rewarded this flurry of energy, AI and logistics announcements with a firm bid, with Amazon.com’s share price delivering a 19.04% year to date return and a 30-day share price return of 9.24%, while the 3-year total shareholder return of 75.74% suggests momentum has been building over a...",
+        "sentiment": "neutral",
+        "market_relevant": true,
+        "sector_impacts": []
+      },
+      {
+        "headline": "Is Vistra (VST) Undervalued Following Its PHLX Utility Sector Index Inclusion?",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=585a8bed3c805644d274d700fc68cfe5cd53d160f0f368c87866ac36e3ae665b",
+        "datetime": 1797973952,
+        "summary": "Vistra (VST) just joined the PHLX Utility Sector Index, a move that can shift how large funds treat the stock and influence trading volumes over time. Vistra’s recent index inclusion lands on top of a sharp short term swing, with a 1-day share price return of 6.46% and a 30-day share price return of 29.20%, yet the year to date share price return is still down 9.88% while the 5-year total shareholder return is very large at more than 6x, which points to strong longer term momentum even as...",
+        "sentiment": "bullish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "Amazon (AMZN) Backs 12 Pennsylvania SMRs In Long Term Nuclear Power Deal",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=772d04e272a7142286c3821887bce016b6324f13388d83427eaede14a02e074e",
+        "datetime": 1797973907,
+        "summary": "Amazon.com (NasdaqGS: AMZN) has agreed to help fund and purchase power from 12 Xe-100 small modular reactors planned in Pennsylvania. The reactors are part of a project involving Vistra and X-Energy that supports Amazon’s target of 5 GW of new nuclear capacity by 2039. Amazon has also entered a separate long-term arrangement tied to the existing Beaver Valley nuclear facility to secure additional generation. The Amazon SMR funding and power offtake deal with Vistra and X-Energy sits...",
+        "sector_impacts": []
+      },
+      {
+        "headline": "BofA Raises Vistra Stock Target Twice in Two Days to $215",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=825d761dcfebd0b526663abb00450712b042ee9ab1dfeee834fa37ab7cc604f7",
+        "datetime": 1797970796,
+        "summary": "The bank added Amazon's 20-year nuclear contract to its earnings estimates",
+        "sector_impacts": []
+      },
+      {
+        "headline": "What Will Decide Vistra Stock Over The Next Six Months?",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=da58de28de5398743749cc18ba99d9b58659ccc1173d8c227170ba09868cb09b",
+        "datetime": 1797969604,
+        "summary": "Vistra stock closed at about $149 on Monday, about 20% higher than a month earlier but still about 10% lower than a year ago, counting dividends. The power producer has already put a range on what it expects to earn in 2027, and on Monday it announced a long-term deal with Amazon for one of its nuclear plants. Below are the events most likely to move Vistra stock over the next six months, and when you will know how each turns out.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Own Vistra For Income? Its Amazon Deal Won't Help",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=2d267093e164382531312804134ebff1226788261aa6922e436838f5103ba466",
+        "datetime": 1797967806,
+        "summary": "If you own Vistra as a bet on AI's appetite for power, or you're thinking of buying it, Monday's jump deserves a closer look. The stock rose about 6.5% after the company signed a 20-year deal to supply Amazon with power from its Beaver Valley nuclear plant. A long contract with a giant buyer sounds steadying, but it doesn't turn Vistra into a utility. The deal is small next to the whole company, and the shares still swing like a power producer's, so whether Vistra is worth buying comes down to w",
+        "sector_impacts": [
+          {
+            "ticker": "XLK",
+            "name_zh": "科技",
+            "dir": "bullish",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
           },
           {
             "ticker": "XLU",
             "name_zh": "公用事业",
-            "dir": "bearish",
-            "reason": "公用事业/电力利空承压"
+            "dir": "bullish",
+            "reason": "公用事业/电力利好催化"
           }
         ]
-      }
-    ],
-    "VST": [
+      },
+      {
+        "headline": "Amazon inks agreements to support new nuclear development at Pennsylvania facility",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=f2f36682b57b06387fdb41b649947553d88719f76f46ed910ea2e742cb3e1ace",
+        "datetime": 1797961680,
+        "summary": "The tech giant signed a joint agreement with utility company Vistra and nuclear developer X-energy to add 960-MW of advanced reactors to a Pennsylvania facility. Amazon also inked a PPA with the utility for existing nuclear capacity.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Oklo Sinks 6%, NuScale Down 7% as AI Selloff Hits “The Longest of the Long Term”",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=f5eaaad7f256cfa736d7495a099a7b6eb96bb215a1d8ce81c982cf3d811ff3d1",
+        "datetime": 1797961677,
+        "summary": "Key TakeawaysOklo fell 6% today with no news of its own as AI-infrastructure stocks sold off, and NuScale Power fell with it. Oklo has almost no revenue, so its stock moves with views on how long the AI power build-out will last.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "How to Play X-Energy Stock on a New Nuclear Energy Project Win",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=5e4f179d090670324a9bb373d8f06f51519951c2cc9ca9891cf1987ddb764318",
+        "datetime": 1797952173,
+        "summary": "X-Energy's latest 960-megawatt nuclear project with Amazon and Vistra strengthens its commercial pipeline, while Wall Street sees nearly 90% upside potential for the stock.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "What Moved X-Energy Stock Higher?",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=9054ea0e0ccf2f11189b8dad4aea2a489c49f45abf905eb58f00da9d3cc13fee",
+        "datetime": 1797950436,
+        "summary": "X-Energy stock rose 9.3% on Monday, December 21. The broader market was far calmer, with the S&P 500 up 0.7%. The stock jumped on X-Energy's new deal with Vistra and Amazon for a proposed nuclear project in Pennsylvania, its third project with Amazon. X-Energy expects its first project to be running only in the early 2030s, so the question for an owner is what one more partner changes.",
+        "sector_impacts": [
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "Major US grid provider warns of power outages to come: What to know",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=d5246c514e0de823b6063bd1e15e97d9c4865a0cb2dbeb1839c14d3679e944be",
+        "datetime": 1797950096,
+        "summary": "America's biggest electric grid provider, PJM Interconnection, is warning of future power outages as energy demand is expected to strain modern infrastructure. The 8:30 Hosts Jake Conley, Julie Hyman, and Pras Subramanian discuss these grid capacity warnings, especially as more AI data centers come online.",
+        "sector_impacts": [
+          {
+            "ticker": "XLK",
+            "name_zh": "科技",
+            "dir": "bullish",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "数据中心用电拉动电力公用事业"
+          },
+          {
+            "ticker": "XLI",
+            "name_zh": "工业",
+            "dir": "bearish",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
+      },
+      {
+        "headline": "X-energy CEO Says Nuclear Can Bring Power Prices Back To ‘More Normal Levels’ After Amazon-Vistra Deal",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=cf734c5b76cce1817404bab6901b6a5401459697a2576ccf1c7732030e94bd0d",
+        "datetime": 1797945442,
+        "summary": "X-energy CEO J. Clay Sell told CNBC in an interview that nuclear power could become more competitive with natural gas over time.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Nvidia, Amazon and Anthropic Are All Hiring Their Own Energy Traders Now",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=59608b47434a864dd4a9f1f52efd4c62beea8654ca7ceed8873d1a9f4cb3af9f",
+        "datetime": 1797944867,
+        "summary": "One AI lab wants a single hire to be \"the whole desk\" for its power and gas trades, while another giant is quietly locking up a nuclear plant for 20 years. Two very different bets on the same costly problem.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Vistra Stock Rose 6.5% On Amazon's Nuclear Power Deal",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=18dcc790ef7616b08f785eaa947439c38488db6c7ab0cb38fdf084872f6f91cb",
+        "datetime": 1797943207,
+        "summary": "Vistra stock rose 6.5% on Monday, December 21, to close at $148.90, after Amazon signed a 20-year deal to buy power from its Beaver Valley nuclear plant and agreed to fund development of up to 12 small reactors there. In four of five earlier big tech nuclear power deals we measured, the seller’s stock was higher three months later, with Talen up 52% after its first Amazon deal. Investors are paying for a signed 20-year customer for an existing plant, not for new reactors: small-reactor maker Okl",
+        "sector_impacts": []
+      },
       {
         "headline": "This Week In Energy Transition - Eranovum Expands Renewable EV Charging Across Europe",
         "source": "Yahoo",
         "url": "https://finnhub.io/api/news?id=e3256c96fa9eb0e4e47be83a333293b044a8fada136f356cecee5ae4bce063f3",
         "datetime": 1797939423,
         "summary": "Eranovum has launched a fully renewable energy-powered EV charging network operating across Spain, France, and Belgium, managed via the AMPECO platform. With over 1,500 charging points at more than 400 locations, Eranovum integrates photovoltaic generation, storage, and destination charging, revolutionizing the European EV charging landscape by partnering with major retailers. This expansion highlights the synergy between renewable energy generation and electric vehicle charging...",
-        "sentiment": "neutral",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLY",
@@ -401,8 +1222,30 @@
             "dir": "bullish",
             "reason": "公用事业/电力利好催化"
           }
-        ],
-        "headline_cn": "本周能源转型 - Eranovum 在欧洲扩展可再生电动汽车充电"
+        ]
+      },
+      {
+        "headline": "Company News for Dec 22, 2026",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=f996490de8e9621e85101ade8e027ab7cf44a3afc27a789fb8c7a8ac51dff529",
+        "datetime": 1797937500,
+        "summary": "Companies In The News Are: MLYS, COIN, CRWV, XE, VST, AMZN.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Meta To $880? Here Are 10 Top Analyst Forecasts For Tuesday",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=32e485bf773853b50ff65badcfb4e924d70c5a32ff41689a8a589487d4a8cbd7",
+        "datetime": 1797932405,
+        "summary": "Analysts raised targets for DUK, XNCR, VST and WING, while cutting CB, BTGO, META and ATO; CB was downgraded.",
+        "sector_impacts": [
+          {
+            "ticker": "XLC",
+            "name_zh": "通信服务",
+            "dir": "bearish",
+            "reason": "通信/互联网利空承压"
+          }
+        ]
       },
       {
         "headline": "Stock Market Today: Congress Clears the AI Chip Export Bill 331-0, and Wall Street Rallies for a Fourth Day Anyway",
@@ -410,8 +1253,6 @@
         "url": "https://finnhub.io/api/news?id=7adb30b43b05551eb5788cadf1c104714b52d1a10a38dac0dace45320fc705ad",
         "datetime": 1797928003,
         "summary": "US stocks rose for a fourth straight session as Alphabet and GM jumped, chip equipment makers sold off ahead of the House export vote, Capital One bought Cars.com and the 10-year yield moved back above 5%.",
-        "sentiment": "bullish",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLK",
@@ -431,8 +1272,51 @@
             "dir": "bullish",
             "reason": "金融/券商利好催化"
           }
-        ],
-        "headline_cn": "今日股市：国会通过 AI 芯片出口法案 331-0，华尔街连续第四天上涨"
+        ]
+      },
+      {
+        "headline": "What's Going On With X-Energy Stock Tuesday?",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=94e29919ead8f1340a2c84f1a8ea1a0daa62f6c69fb4aeb2bb29c3e21c620eee",
+        "datetime": 1797926646,
+        "summary": "X-Energy (XE) stock slips premarket after Monday&#39;s 9% rally on an Amazon-backed nuclear project in Pennsylvania.",
+        "sector_impacts": [
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "B of A Securities Maintains Buy on Vistra, Raises Price Target to $215",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=da5dce59784c23c76172a7b7f2fc99e46b35dea2249644cf810c091b25c50d9b",
+        "datetime": 1797924019,
+        "summary": "B of A Securities  analyst Julien Dumoulin-Smith   maintains Vistra (NYSE:VST) with a Buy and raises the price target from $206 to $215.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "What's Going On With Vistra Stock Tuesday?",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=c6ee409360339ec681568f5764ec69445672002a63e1f65dcbb57d05c3e410e4",
+        "datetime": 1797919721,
+        "summary": "Vistra (NYSE: VST) stock slips in Tuesday premarket after a 6.3% Monday rally on an Amazon-backed nuclear power deal.",
+        "sector_impacts": [
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          },
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
       },
       {
         "headline": "XE Stock Eyes Best Month Ever — Wall Street Sees Shares Doubling As Another Amazon-Backed Nuclear Project Clears NRC Hurdle",
@@ -440,10 +1324,7 @@
         "url": "https://finnhub.io/api/news?id=9e81c67ad06751783e314f90e5a1b22b8b26c9243888a7d47da4a7dc090f0883",
         "datetime": 1797918154,
         "summary": "According to Koyfin, 12 analysts covering X-Energy have a 12-month average price target of $20.45, implying a potential upside of 96.82% from the last close.",
-        "sentiment": "neutral",
-        "market_relevant": true,
-        "sector_impacts": [],
-        "headline_cn": "XE 股票有望迎来有史以来最好的一个月——随着亚马逊支持的另一个核项目清除 NRC 障碍，华尔街认为股价翻了一番"
+        "sector_impacts": []
       },
       {
         "headline": "X-Energy (XE) Powers Higher After Landing New Major Nuclear Deal",
@@ -451,10 +1332,7 @@
         "url": "https://finnhub.io/api/news?id=e03df02cccc9dd7cfc05171ae5cd86dd6675cc837ab8f42bdfa94fb221aa9bde",
         "datetime": 1797913332,
         "summary": "X-Energy Inc. (NASDAQ:XE) is one of the 10 Stocks Delivering Huge Christmas Treats to Investors. X-Energy rallied for a third consecutive day on Monday, surging 9.25 percent to finish at $10.39 apiece, after bagging a 1-GW small modular reactor project in Shippingport, Pennsylvania. In a statement on the same day, X-Energy Inc. (NASDAQ:XE) said that […]",
-        "sentiment": "neutral",
-        "market_relevant": true,
-        "sector_impacts": [],
-        "headline_cn": "X-Energy（XE）在达成新的重大核协议后动力更高"
+        "sector_impacts": []
       },
       {
         "headline": "3 Nuclear Energy Stocks for AI Data Center Power",
@@ -462,8 +1340,6 @@
         "url": "https://finnhub.io/api/news?id=6a478e8ec2534ac2520762229195e0bf11bc3a0e92614c3129e7fccd41f1e165",
         "datetime": 1797898480,
         "summary": "Amazon’s plan to back small modular reactors for data center power has pushed nuclear energy from niche to front-page finance story. That move hints at long-lived cash flows, big capital projects, and shifting expectations around clean, firm electricity. If you care about where the next wave of spending might cluster, keep reading. This article walks through 3 U.S. stocks exposed to this news and what that could mean for investors. The three stocks below are just a sample, since the wider...",
-        "sentiment": "neutral",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLK",
@@ -477,8 +1353,7 @@
             "dir": "bullish",
             "reason": "数据中心用电拉动电力公用事业"
           }
-        ],
-        "headline_cn": "3 只用于人工智能数据中心电力的核能股"
+        ]
       },
       {
         "headline": "Update: Wall Street Stretches Rally as Holiday-Shortened Week Begins",
@@ -486,8 +1361,6 @@
         "url": "https://finnhub.io/api/news?id=a70bc85380f6344a3ff143107285598d7c910b369c70100c605a93cae72bb2aa",
         "datetime": 1797889512,
         "summary": "(Updates with market moves at the end of the day, and other changes, if any.) Wall Street's main",
-        "sentiment": "bullish",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLF",
@@ -495,8 +1368,7 @@
             "dir": "bullish",
             "reason": "金融/券商利好催化"
           }
-        ],
-        "headline_cn": "更新：随着假期缩短的一周开始，华尔街继续上涨"
+        ]
       },
       {
         "headline": "Amazon's nuclear deal lights up Vistra and X-Energy stocks",
@@ -504,17 +1376,15 @@
         "url": "https://finnhub.io/api/news?id=01353c49ca74eab0ac78ccd481c4eac961b8aa11444e98fc1c7f6cc8c50841a8",
         "datetime": 1797887784,
         "summary": "Amazon bankrolls early work on 12 small reactors in Pennsylvania.",
-        "sentiment": "bullish",
-        "market_relevant": true,
-        "sector_impacts": [
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ],
-        "headline_cn": "亚马逊核协议提振瑞致达和 X-Energy 股票"
+        "sector_impacts": []
+      },
+      {
+        "headline": "SpaceX, Vistra, AST SpaceMobile, Viking Therapeutics and Roblox: Why These 5 Stocks Are on Investors' Radar Today",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=835c26459f1be2e93e9254734ccfeaf8f78d2fe60146b9b27bef55b2af19245d",
+        "datetime": 1797887179,
+        "summary": "The Dow Jones Industrial Average rose 0.45% to 49,799.83, while the S&amp;P 500 gained 0.66% to 7,349.16.",
+        "sector_impacts": []
       },
       {
         "headline": "Sector Update: Energy Stocks Gain Monday",
@@ -522,17 +1392,7 @@
         "url": "https://finnhub.io/api/news?id=3185ca2de8400c495d91ddeb282897fd57a768d2168b7d46af0492b25f1da32a",
         "datetime": 1797887015,
         "summary": "Energy stocks rose Monday with the NYSE Energy Sector Index advancing 1.6% and the State Street Ener",
-        "sentiment": "bullish",
-        "market_relevant": true,
-        "sector_impacts": [
-          {
-            "ticker": "XLE",
-            "name_zh": "能源",
-            "dir": "bullish",
-            "reason": "能源/原油利好催化"
-          }
-        ],
-        "headline_cn": "行业动态：能源股周一上涨"
+        "sector_impacts": []
       },
       {
         "headline": "S&P 500 Top Movers in Today's US Session: VST, GM, CSGP Lead Gainers; HAS, KLAC, AMAT Lead Losers",
@@ -812,6 +1672,35 @@
         "sector_impacts": []
       },
       {
+        "headline": "Options Action: Energy goes nuclear",
+        "source": "CNBC",
+        "url": "https://finnhub.io/api/news?id=0322e11e2b31f3081aeea6aa1b8477a9fe93208e24547650311f87fedc0ffd00",
+        "datetime": 1797858685,
+        "summary": "CNBC’s Oliver Renick joins ‘Halftime Report’ to discuss the latest Options Action on nuclear names.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "X-Energy Stock Jumps on Amazon’s Latest Nuclear Deal. The Bigger Catalyst Is Still Ahead",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=36b41345e89a547ef12192f19f18eab6678216474dc4991a4bb29f1dc7ae953c",
+        "datetime": 1797858192,
+        "summary": "X-energy stock jumped after Amazon backed another 960-MW nuclear project—the bigger catalyst is turning its reactor pipeline into reality.",
+        "sector_impacts": [
+          {
+            "ticker": "XLE",
+            "name_zh": "能源",
+            "dir": "bullish",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "ticker": "XLY",
+            "name_zh": "可选消费",
+            "dir": "bullish",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      {
         "headline": "XE Stock Rockets As X-Energy Partners With Vistra, Amazon On 960MW Nuclear Project",
         "source": "Yahoo",
         "url": "https://finnhub.io/api/news?id=8ac84e3f37e7025b03e7c1697caecc5f44a17d4962b22af2e718cf3681f01ca1",
@@ -833,6 +1722,22 @@
         "url": "https://finnhub.io/api/news?id=e2b31449e041f07cb2617c00cea7b0ec57f169991a1b43f53f920f06613ff21a",
         "datetime": 1797853102,
         "summary": "Shares of Vistra (NYSE:VST) rose 5. 6%, while X-Energy (NASDAQ:XE) gained 10.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Cars.com, Sana Biotechnology, KNOT Offshore Partners And Other Big Stocks Moving Higher On Monday",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=b912fbd8894bfefa6b5f7247f230dac4982a8e05eaa9f15d237fe91674c6b7c0",
+        "datetime": 1797852966,
+        "summary": "U.S. stocks rose; Cars.com surged after Capital One’s $993M acquisition deal, while Sana, AST SpaceMobile and others posted major gains.",
+        "sector_impacts": []
+      },
+      {
+        "headline": "Bernstein Reiterates Outperform on Vistra, Maintains $182 Price Target",
+        "source": "Benzinga",
+        "url": "https://finnhub.io/api/news?id=98f088b56c4229d374d6f7f0e5e8e45e59d4e2243cc3523ff71858cfa192cc32",
+        "datetime": 1797852701,
+        "summary": "Bernstein  analyst Sunaina Ocalan   reiterates Vistra (NYSE:VST) with a Outperform and maintains $182 price target.",
         "sector_impacts": []
       },
       {
@@ -1094,90 +1999,24 @@
             "reason": "能源/原油利好催化"
           }
         ]
-      },
-      {
-        "headline": "Vistra Is Down 23% in 2026. Texas Just Cut 11 GW From Its Data Center Line",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=caefa206d82914c790ae0e11bec2f417f6c3e509bf83d092dcaf3298e4333993",
-        "datetime": 1797367833,
-        "summary": "Key TakeawaysVistra stock is down 22. 8% this year and sits about 30% below its 52-week high, even after a record third quarter.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Constellation Energy Is Down 36% in 2026 Despite a 66% Earnings Jump: Sell, or Load Up?",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=df8cee2a1b6001c4fc2ecc5395b7670df823e9912fef2fd7caafc246e1cacadf",
-        "datetime": 1797366970,
-        "summary": "Key TakeawaysConstellation Energy is down 35. 6% this year and hit a 52-week low last week, even after a third-quarter beat and a second guidance raise.",
-        "sector_impacts": [
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Vistra Can’t Shake Its 2026 Slump: Why Wells Fargo Sees 55% Upside",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=378a36546b267875a3204b1999b12cf562ec5e3d22c2c9228c49395af4378ea7",
-        "datetime": 1797342719,
-        "summary": "Key TakeawaysWells Fargo kept its Overweight rating and $198 target on Vistra on Dec. 11.",
-        "sector_impacts": [
-          {
-            "ticker": "XLF",
-            "name_zh": "金融",
-            "dir": "bearish",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "headline": "Constellation Energy Has Lost 38% in a Year. Wells Fargo Still Sees $352",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=8311a1cce7886188a40f30e70ea517e1ebfa043d75e44c255904762eae8b306b",
-        "datetime": 1797338222,
-        "summary": "Key TakeawaysConstellation Energy closed at $235. 70 on Dec.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Latest News In Energy Transition - Southeast Asia's Solar Surge Offers Opportunities for Europe",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=6e1029dc73c1d886667dc33aa40fe4006b56bd84889218cd14d974b86311d3a1",
-        "datetime": 1797334635,
-        "summary": "Southeast Asia is poised for significant solar energy expansion, with an additional 60-90 GW of capacity needed by 2030 to meet national renewable energy targets across countries like Vietnam, Thailand, Malaysia, Indonesia, Singapore, and the Philippines. This burgeoning demand presents valuable opportunities for European inverter manufacturers, equipment distributors, EPC contractors, system integrators, and independent power producers to enter the market. A recent report provides a...",
-        "sector_impacts": [
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
       }
     ]
   },
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
+            "title": "Japan raises FY2027 growth outlook, banking on food tax cut, investmen",
             "reason": "金融/券商利好催化"
           }
         ]
@@ -1185,40 +2024,64 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
         "bearish_count": 3,
-        "net_score": -1,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Yo",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
-            "reason": "科技/半导体利好催化"
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "跨境制造与全球贸易成本上升"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
-            "reason": "科技/半导体利空承压"
+            "title": "Russian forces attack Ukraine with ballistic missiles, hit infrastruct",
+            "reason": "工业/军工/航空利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
+        "ticker": "XLE",
+        "name_zh": "能源",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
-            "reason": "跨境制造与全球贸易成本上升"
+            "title": "Indian shares inch higher as oil retreat spurs reversal of intraday lo",
+            "reason": "能源/原油利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Oil prices fall after Trump says no immediate plan on Iran - Reuters",
+            "reason": "能源/原油利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1226,12 +2089,17 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1241,24 +2109,19 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Yo",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
-            "reason": "科技/半导体利好催化"
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
-            "reason": "科技/半导体利空承压"
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
+            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1273,18 +2136,13 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
+            "title": "Japan raises FY2027 growth outlook, banking on food tax cut, investmen",
             "reason": "金融/券商利好催化"
           }
         ]
@@ -1293,9 +2151,20 @@
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Indian shares inch higher as oil retreat spurs reversal of intraday lo",
+            "reason": "能源/原油利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Oil prices fall after Trump says no immediate plan on Iran - Reuters",
+            "reason": "能源/原油利空承压"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
@@ -1309,12 +2178,22 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "Russian forces attack Ukraine with ballistic missiles, hit infrastruct",
+            "reason": "工业/军工/航空利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1323,12 +2202,17 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "title": "Trump says, 'We'll see' when asked if he will sign AI chips export con",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "Op-ed: The part of the U.S. chip export controls bill most likely to t",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1353,9 +2237,15 @@
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Gold holds steady ahead of key US inflation data - Reuters",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
       },
       "XLRE": {
         "ticker": "XLRE",
