@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T17:22:55Z",
-  "asof_date": "2026-12-22",
+  "generated_at": "2026-12-23T22:28:04Z",
+  "asof_date": "2026-12-23",
   "isolated_shadow_only": true,
   "live_x16_therm_frozen": true,
   "latest_decision": {
     "schema": "ai_journal.v1",
-    "timestamp_utc": "2026-12-23T17:22:55Z",
-    "asof_date": "2026-12-22",
+    "timestamp_utc": "2026-12-23T22:28:04Z",
+    "asof_date": "2026-12-23",
     "model_id": "committee_4role_deterministic_v1",
     "mode": "baseline_hold",
     "confidence": 0.8,
-    "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+    "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
     "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
     "vetoed_tickers": [],
     "cited_evidence": [
@@ -23,31 +23,31 @@
       "高收益债信用利差 HY OAS 处于中性偏紧区间 (3.85%)，需盯紧 4.5% 警戒线"
     ],
     "baseline_weights": {
-      "UUP": 0.6352,
-      "SHY": 0.3453
+      "UUP": 0.6357,
+      "SHY": 0.3449
     },
     "proposed_weights": {
-      "UUP": 0.6352,
-      "SHY": 0.3453
+      "UUP": 0.6357,
+      "SHY": 0.3449
     },
     "final_weights": {
-      "UUP": 0.6349,
-      "SHY": 0.3451
+      "UUP": 0.6353,
+      "SHY": 0.3447
     },
-    "deviation_vs_x16_pct": 0.02,
+    "deviation_vs_x16_pct": 0.03,
     "verdict": {
       "approved": true,
       "status": "CLAMPED_APPROVED",
       "fallback_triggered": false,
       "final_weights": {
-        "UUP": 0.6349,
-        "SHY": 0.3451
+        "UUP": 0.6353,
+        "SHY": 0.3447
       },
       "violations": [
-        "R3_LEVERAGE_CAP: total weight 98.0% scaled down to 98%"
+        "R3_LEVERAGE_CAP: total weight 98.1% scaled down to 98%"
       ],
       "adjustments": [
-        "Scaled portfolio by 0.9995 to enforce 1.0x zero leverage"
+        "Scaled portfolio by 0.9994 to enforce 1.0x zero leverage"
       ],
       "checks_passed": 9,
       "checks_total": 10
@@ -55,7 +55,7 @@
     "outcomes": {}
   },
   "journal_stats": {
-    "sessions_logged": 5,
+    "sessions_logged": 6,
     "deviations_proposed": 0,
     "fallbacks_triggered": 0,
     "mean_alpha_5d_pct": null,
@@ -65,12 +65,62 @@
   "recent_decisions": [
     {
       "schema": "ai_journal.v1",
-      "timestamp_utc": "2026-12-23T17:22:55Z",
+      "timestamp_utc": "2026-12-23T22:28:04Z",
+      "asof_date": "2026-12-23",
+      "model_id": "committee_4role_deterministic_v1",
+      "mode": "baseline_hold",
+      "confidence": 0.8,
+      "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+      "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
+      "vetoed_tickers": [],
+      "cited_evidence": [
+        "现役体制 BEAR_DEFENSIVE（SPY 20日 +1.4% / 63日 -5.0%），正紧密跟踪右侧翻多拐点",
+        "标普 500 站上 200 日年线广度 44.9%，资金仍集中在少数防御与强趋势龙头",
+        "危机雷达处于警戒区 (🟡 宏观警戒状态（需关注信用/波动变化）)，尚未解除系统性回撤警报",
+        "现役实仓风险审计：最大风险源为 UUP（权重 63.52% / 欧拉风险贡献 100.18%），组合 60日波动 5.02% · 95%单日VaR $159 · Beta -0.027",
+        "桥水全天候四象限：【REFLATION · 再通胀扩张（增长强 + 通胀偏热）】（增长冲量 4.1 / 通胀冲量 26.3）",
+        "高收益债信用利差 HY OAS 处于中性偏紧区间 (3.85%)，需盯紧 4.5% 警戒线"
+      ],
+      "baseline_weights": {
+        "UUP": 0.6357,
+        "SHY": 0.3449
+      },
+      "proposed_weights": {
+        "UUP": 0.6357,
+        "SHY": 0.3449
+      },
+      "final_weights": {
+        "UUP": 0.6353,
+        "SHY": 0.3447
+      },
+      "deviation_vs_x16_pct": 0.03,
+      "verdict": {
+        "approved": true,
+        "status": "CLAMPED_APPROVED",
+        "fallback_triggered": false,
+        "final_weights": {
+          "UUP": 0.6353,
+          "SHY": 0.3447
+        },
+        "violations": [
+          "R3_LEVERAGE_CAP: total weight 98.1% scaled down to 98%"
+        ],
+        "adjustments": [
+          "Scaled portfolio by 0.9994 to enforce 1.0x zero leverage"
+        ],
+        "checks_passed": 9,
+        "checks_total": 10
+      },
+      "outcomes": {}
+    },
+    {
+      "schema": "ai_journal.v1",
+      "timestamp_utc": "2026-12-23T17:09:13Z",
       "asof_date": "2026-12-22",
       "model_id": "committee_4role_deterministic_v1",
       "mode": "baseline_hold",
       "confidence": 0.8,
-      "thesis": "投委会辩论结论（多头=NEUTRAL / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
+      "thesis": "投委会辩论结论（多头=CAUTIOUS / 空头=CAUTIOUS / 宏观=NEUTRAL）：未形成压倒性偏离共识，严格尊重并跟随冻结量化基准 X16_THERM。",
       "invalidation": "若空头与宏观双双转空（红灯共振）或持仓触发事件排雷，启动防御偏离。",
       "vetoed_tickers": [],
       "cited_evidence": [

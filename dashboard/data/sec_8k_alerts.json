@@ -1,11 +1,23 @@
 {
   "schema": "sec_8k_alerts.v1",
-  "generated_at": "2026-12-22T22:29:13Z",
+  "generated_at": "2026-12-23T22:28:04Z",
   "lookback_days": 30,
   "tickers_scanned": 12,
-  "critical_count": 1,
-  "high_count": 7,
+  "critical_count": 2,
+  "high_count": 10,
   "events": [
+    {
+      "ticker": "NCPL",
+      "form": "8-K",
+      "filing_date": "2026-12-23",
+      "severity": "critical",
+      "items": [
+        "3.01",
+        "9.01"
+      ],
+      "summary_zh": "Item 3.01: 交易所退市警告 (Delisting Notice)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226058176/form8-k.htm"
+    },
     {
       "ticker": "NCPL",
       "form": "8-K",
@@ -90,6 +102,31 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261203.htm"
     },
     {
+      "ticker": "DIS",
+      "form": "8-K/A",
+      "filing_date": "2026-12-03",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000074/dis-20261123.htm"
+    },
+    {
+      "ticker": "DIS",
+      "form": "8-K",
+      "filing_date": "2026-12-03",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动；Item 8.01: 其他重大监管/诉讼事项",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/dis-20261203.htm"
+    },
+    {
       "ticker": "NCPL",
       "form": "8-K",
       "filing_date": "2026-11-30",
@@ -101,6 +138,18 @@
       ],
       "summary_zh": "Item 1.01: 重大商业协议或并购",
       "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226054650/form8-k.htm"
+    },
+    {
+      "ticker": "DIS",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000069/dis-20261123.htm"
     },
     {
       "ticker": "PTC",
