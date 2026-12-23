@@ -1,7 +1,53 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T15:36:54Z",
+  "generated_at": "2026-12-23T15:51:50Z",
   "market_news": [
+    {
+      "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
+      "datetime": 1798040784,
+      "summary": "A UAE sheikh has exited his position in the Trump family's World Liberty Financial crypto venture before Democrats take over Congress.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
+      "datetime": 1798040138,
+      "summary": "Claude Opus 5.6 and Sonnet 5.6 cost the same per token as their predecessors. Analysts are watching whether stronger models will lift paid usage.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        },
+        {
+          "ticker": "XLP",
+          "name_zh": "必选消费",
+          "dir": "bullish",
+          "reason": "必选消费利好催化"
+        }
+      ]
+    },
     {
       "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
       "source": "CNBC Investing",
@@ -95,23 +141,6 @@
       ]
     },
     {
-      "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
-      "datetime": 1798037612,
-      "summary": "A UAE sheikh has exited his position in the Trump family's World Liberty Financial crypto venture before Democrats take over Congress.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
       "headline": "The market shrugged off the higher-than-expected inflation figures. What can we expect from the Fed?",
       "source": "Oninvest",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORGhJa3FlNFpKVHRBUGk2ZlJ0UVR5OC1BRDFlSDRRc2RQcTVONnR5TjZaaWJtWjFqcVowa0RMLS1lYUNmWjMtNUYtQUVqY3E0N1M5VlY0UW9wRHdCWVZhTXhpRnhyZ1BDZnA3UmpjZ2tkVWg0Mm9HRl9SN0NNaE9ONUtSX0xuS0s5UHN6Q3pieG5BWlk5VHRQa1VHUFItSjZJS1lNemFBVTRiWEFIdndkTGNlU3ZNN3pBUDE3V1NlY0xtSERQMW5RUVZR?oc=5",
@@ -192,17 +221,6 @@
           "reason": "能源/原油利好催化"
         }
       ]
-    },
-    {
-      "headline": "Here are Wednesday's biggest analyst calls: Apple, Anthropic, SpaceX, Nvidia, Disney, Dollar General & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/wednesdays-biggest-street-analyst-calls.html",
-      "datetime": 1798030504,
-      "summary": "Here are the biggest calls on Wall Street on Wednesday.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "以下是周三最重要的分析师电话会议：苹果、Anthropic、SpaceX、Nvidia、迪士尼、Dollar General 等",
-      "sector_impacts": []
     },
     {
       "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
@@ -360,22 +378,15 @@
       ]
     },
     {
-      "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-      "datetime": 1797985325,
-      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Reuters",
-      "sentiment": "bearish",
+      "headline": "Trump says 'no immediate plan' for new military action against Iran",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/us-israel-iran-war-trump-eisenkot.html",
+      "datetime": 1797995467,
+      "summary": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot, hours after Benjamin Netanyahu urged new strikes on Iran.",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "特朗普表示“没有立即计划”对伊朗采取新的军事行动",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1459,29 +1470,29 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
-            "reason": "利率偏高支撑银行净息差"
-          },
           {
             "dir": "bullish",
             "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrat",
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "排除美联储决策日，标准普尔 500 指数将下跌 55%——这只是高盛最疯狂的市场统计数据之一",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1498,16 +1509,35 @@
             "reason": "能源/原油利好催化"
           }
         ]
+      },
+      {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "必选消费利好催化"
+          }
+        ]
       }
     ],
     "top_bearish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 4,
-        "net_score": -3,
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
@@ -1516,11 +1546,6 @@
           {
             "dir": "bearish",
             "title": "拥有 S&P 500 指数基金？仅 Nvidia 股票就占 12 月 22 日损失的一半以上",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "US stock futures steady before inflation data; AI worries in focus",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1544,10 +1569,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 4,
-        "net_score": -3,
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
@@ -1556,11 +1586,6 @@
           {
             "dir": "bearish",
             "title": "拥有 S&P 500 指数基金？仅 Nvidia 股票就占 12 月 22 日损失的一半以上",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "US stock futures steady before inflation data; AI worries in focus",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1576,24 +1601,24 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
-            "reason": "利率偏高支撑银行净息差"
-          },
           {
             "dir": "bullish",
             "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrat",
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "排除美联储决策日，标准普尔 500 指数将下跌 55%——这只是高盛最疯狂的市场统计数据之一",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1638,10 +1663,16 @@
       "XLP": {
         "ticker": "XLP",
         "name_zh": "必选消费",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
+            "reason": "必选消费利好催化"
+          }
+        ]
       },
       "XLU": {
         "ticker": "XLU",
