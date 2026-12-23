@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T21:36:13Z",
+  "generated_at": "2026-12-23T21:51:24Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 12,
     "关税贸易": 11,
+    "白宫财政": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
   "high_impact_count": 22,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "S&P Global",
+      "title": "US to impose 100% tariff on anthracite coal imports - S&P Global",
+      "summary": "US to impose 100% tariff on anthracite coal imports S&P Global",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSzZnWk4tS3FuZl9HNkpjV1RqX00zak9STGRJb0UyNV9laGR4WXU1T2dONzV5QlVHT3AyNHZvMnQ4SVYtRTEyUzdSUl9Wc19KN09nN0ZUQ0wtUUVibkk3TUQxNVBsSFJWODdfeDA5MHd1N2dzdkZ1T3dscFZ2NjEzLWFjYmNFdEpVQ2FuYjVsOUNiN2V6cHZRUnhyU0RDQ3JxYW9wNTAwYmVXR280dGo2d25EeDc0SmRDbFAwanNwWVJ5dTA?oc=5",
+      "published_at": "2026-12-23T11:26:15Z",
+      "date": "2026-12-23",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -150,22 +165,6 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
-      "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
-      "published_at": "2026-12-18T23:15:03Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
@@ -305,6 +304,21 @@
       "title_zh": "SEC 与 CFTC、FINRA 和 NFA 共同举办考试峰会"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Supply Chain Dive",
+      "title": "US concludes tariff agreement talks with Vietnam, India - Supply Chain Dive",
+      "summary": "US concludes tariff agreement talks with Vietnam, India Supply Chain Dive",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdG9yM09iMXM1Y0hieUhJZDBUdmpEM3V2ajBJcnZFLTJGTHUydXhnNkFaMEFxLVVCU21UNTRLS294UXJaV29yQVlhR2U2NEpieEQ2ZUh2dXJ1Z1E1czMwcTZaMU8xR1BFa01yRUE4OWNsZENXSWZaVW5HbHNIenRSa3NQRXNTc0Y2SzZjc1BkM3BzcUhWWWJQcmNiX19KMUtZ?oc=5",
+      "published_at": "2026-12-15T15:35:55Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+    },
+    {
       "category": "fed_speeches",
       "source_label": "美联储官员讲话",
       "publisher": "美联储官员讲话",
@@ -318,21 +332,6 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，介绍性发言"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Supply Chain Dive",
-      "title": "US concludes tariff agreement talks with Vietnam, India - Supply Chain Dive",
-      "summary": "US concludes tariff agreement talks with Vietnam, India Supply Chain Dive",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdG9yM09iMXM1Y0hieUhJZDBUdmpEM3V2ajBJcnZFLTJGTHUydXhnNkFaMEFxLVVCU21UNTRLS294UXJaV29yQVlhR2U2NEpieEQ2ZUh2dXJ1Z1E1czMwcTZaMU8xR1BFa01yRUE4OWNsZENXSWZaVW5HbHNIenRSa3NQRXNTc0Y2SzZjc1BkM3BzcUhWWWJQcmNiX19KMUtZ?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
     },
     {
       "category": "whitehouse_tariff",
