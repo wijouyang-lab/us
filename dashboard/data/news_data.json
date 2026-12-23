@@ -1,7 +1,51 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T16:21:56Z",
+  "generated_at": "2026-12-23T16:36:56Z",
   "market_news": [
+    {
+      "headline": "U.S. new home sales drop to more than four-year low in November",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november.html",
+      "datetime": 1798043343,
+      "summary": "New home sales dropped 11.1% in November",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "房地产利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+      "datetime": 1798043072,
+      "summary": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html",
+      "datetime": 1798042953,
+      "summary": "Mike Khouw breaks down an options trade in Chewy.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
       "source": "Forex.com",
@@ -94,16 +138,6 @@
       ]
     },
     {
-      "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html",
-      "datetime": 1798041128,
-      "summary": "Mike Khouw breaks down an options trade in Chewy.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
@@ -193,16 +227,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Warren Buffett Once Recommended Putting 90% of Your Money in the S&P 500. Here's Why I'd Make 1 Change.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeWFlbFVGZ25GeXdsOS03elU1Y1hNZ2ctZm9XM25HLUdJQ3Bub2M1TDRLQnNYeUxoM1VxUURIRGljLTRLQzlfcUc5T0owUVE4NjBRNUZ1X2hkS2cxcE82MXF1MUx2dUZGeEhub1M1emVCSXVrSEg2aldYNzBZOFBXM0hPTEdCRGM4eXl2YnNOTVNucVg5NVBrSTgyUEJzbDNJRWZCNHp4VXpjd01TdTAwVWgzM3E?oc=5",
-      "datetime": 1798038901,
-      "summary": "Warren Buffett Once Recommended Putting 90% of Your Money in the S&P 500. Here's Why I'd Make 1 Change. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "Republicans are losing faith in the economy under Trump, surveys show",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
@@ -214,15 +238,31 @@
       "sector_impacts": []
     },
     {
-      "headline": "OpenAI’s poetry-writing agents just proved that bots aren’t superior to us in this small way",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/make-it/2026/12/23/openai-ai-agents-virtual-wedding-procrastination.html",
-      "datetime": 1798036442,
-      "summary": "\"It seems you can't erase the human urge to disengage and distract from soul-crushing work. Even for workers without souls,\" writes Ilana Gordon.",
+      "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus in Morning Trading",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWEZpSFh2UGk1MWk4bnc2SjExMEROMllYM1Q0bDFkbmhsZE9FSFFuQlRaQ1Vfb0JHeVVnRnF3eGNXQzAyZUxvYjZpT1JlLVBJeDA5TkZCeVJqRjdkMUdlU2FhVF9tQ0ZUTlVuYUJKRHpzbldkU1NkN2RIanRCaVZWNno5Y2cwMnVOdko5OUlSX2RiUGs?oc=5",
+      "datetime": 1798038121,
+      "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus in Morning Trading Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "OpenAI 的诗歌写作代理刚刚证明，机器人并不在这一点上比我们优越",
       "sector_impacts": []
+    },
+    {
+      "headline": "SNAPSHOT Wall St opens subdued after inflation data; AI worries linger",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+      "datetime": 1798036464,
+      "summary": "SNAPSHOT Wall St opens subdued after inflation data; AI worries linger Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
@@ -294,24 +334,6 @@
       "market_relevant": true,
       "headline_cn": "著名硬汉演员、奥斯卡获奖导演克林特·伊斯特伍德去世，享年 96 岁",
       "sector_impacts": []
-    },
-    {
-      "headline": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkt5c1o5T2Fsazl4SnlmVFVITWczNThBOGotOUlFRDRwV0xWOE5ISE9xeFpKclRyRmp6cEVfS1BuN0dJaGI1ZU54QW5DY3VOeWczb2pBbUJMbEZ6RjhPX3ZYUVNWSzgxQm12enpGNFU0VEhyLTd3dThJUXUxY2QyTHR1dV9fekhQODF5cEhR?oc=5",
-      "datetime": 1798027640,
-      "summary": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22 Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "拥有 S&P 500 指数基金？仅 Nvidia 股票就占 12 月 22 日损失的一半以上",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
@@ -386,17 +408,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "分析师预计 2027 年标准普尔 500 指数盈利将强劲增长。这对投资者意味着什么？",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Judge blocks New York City delivery driver protection law in win for Amazon, Uber",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/judge-blocks-nyc-delivery-driver-protection-law-amazon-uber.html",
-      "datetime": 1798023555,
-      "summary": "New York City lawmakers last week adopted a separate law targeted at reining in Amazon's use of subcontracted couriers to deliver packages.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "法官阻止纽约市送货司机保护法，为亚马逊和优步赢得胜利",
       "sector_impacts": []
     }
   ],
@@ -1481,15 +1492,20 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 7,
     "top_bullish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
+        "bullish_count": 5,
         "bearish_count": 3,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidi",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bullish",
             "title": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
@@ -1499,11 +1515,6 @@
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1562,6 +1573,20 @@
     ],
     "top_bearish": [
       {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "U.S. new home sales drop to more than four-year low in November",
+            "reason": "房地产利空承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
@@ -1580,10 +1605,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
+        "bullish_count": 5,
         "bearish_count": 3,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidi",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bullish",
             "title": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
@@ -1593,11 +1623,6 @@
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1722,9 +1747,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "U.S. new home sales drop to more than four-year low in November",
+            "reason": "房地产利空承压"
+          }
+        ]
       }
     }
   }
