@@ -1,14 +1,24 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T13:21:51Z",
+  "generated_at": "2026-12-23T13:37:06Z",
   "market_news": [
     {
-      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1798030973,
-      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
+      "headline": "Republicans are losing faith in the economy under Trump, surveys show",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
+      "datetime": 1798032806,
+      "summary": "The Conference Board found that Republican consumer confidence fell significantly in December. CNBC polling showed doubts before the midterms.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
+      "datetime": 1798031702,
+      "summary": "The Energy Department has approved home energy rebate programs for many states since July, after a delay when the Trump administration took office.",
+      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -44,33 +54,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "The Hidden Risk in Owning an S&P 500 ETF Right Now",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQckVVbE9kMmY1OVByQXJReWJvVmxmeHIyZDlJbmVtUHN1YXRiaVdzZ0oxXzZ2c1E5eDdGZnBEZjZrNzVGQmI1WjM4SHVobVpwb3BKVDA3Wm5xMk5vYWlJa2Eyb2M3WkRZZGtYTVFMQ1lmMjZhU3UxWDJ0amt6SGw2cDNKTlZVMmFRRGFpUzFLNExncFB5ZE9r?oc=5",
-      "datetime": 1798029302,
-      "summary": "The Hidden Risk in Owning an S&P 500 ETF Right Now The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkt5c1o5T2Fsazl4SnlmVFVITWczNThBOGotOUlFRDRwV0xWOE5ISE9xeFpKclRyRmp6cEVfS1BuN0dJaGI1ZU54QW5DY3VOeWczb2pBbUJMbEZ6RjhPX3ZYUVNWSzgxQm12enpGNFU0VEhyLTd3dThJUXUxY2QyTHR1dV9fekhQODF5cEhR?oc=5",
-      "datetime": 1798027640,
-      "summary": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22 Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
@@ -89,126 +72,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors?",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbk9oYVVHZS1PTFUydllIU1ZhZEZiZnp4WnBzRHU1ZjVVRVhma1FCMmI0XzRFaXZ5VlFMekVzb2NpckZSQnFpSGh4dS1uN3luSGMwbk9hSjROdzY3cU1WZEJMRGd1cnlPNlR0NmxSWDM0cS1Rd2MxUU5iZlg2TmFvREg5Z1BpM0NjT1l3ZFN3MmhCUXJXT0pScWNSR0FUbi1EX3VfbGpfdHcycEE?oc=5",
-      "datetime": 1798024800,
-      "summary": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That Mean for Investors? Nasdaq",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0V6U3JjaVFsNWdmLTc5dldUWWU5ZVdDSkNMODBYSmV0R1RYSmVTaG5qc1VhVjZxdzRKZFhWY1FGVzFidEl1LVFnOFhzNFd0MjdFRnU2UUY3RHVNcWhiYUdnTmp4TDg4cmlvLUFYTlVHX0swOXZqUEdlOGpTZ19OYjlMX3lpWndib1pHc2drNzQ5aklWSlJPWVBpNkoxXzVEVjhJSkFmYUxLbWlqY19zaTdnMVA3UFphVFE?oc=5",
-      "datetime": 1798024560,
-      "summary": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats MarketWatch",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow, S&P 500 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KODK in Focus",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeHllNGE2dmNsRndrYUt5RENaWjFQNndLak4tWVpZMGZOSEtmVzZ2UXhwMFA5bzVidHVKSmE3TTQxcFZBaklBUWtOQXhTTlFkVDlVaXFrOU1obElSVXAzQlZDTjlwV2NfZkJ0SkpoLURpQzR2V3JxVkFuVGF5aHduN2RLMUNwbFNRWXdKSnp6S2dxY01GeEg0bS12bExMVFZydDJiRnEtX2l4WnNVRkRJam1jd045Q2dGRVIwc3hmdDkwRHpFVDRvNVRONkxEanZ5RmE2Wld3TU9ZZ3p1VnhuQ09QWHY?oc=5",
-      "datetime": 1798024351,
-      "summary": "Stock Market Today: Dow, S&P 500 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KODK in Focus Benzinga",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
-      "source": "Fortune",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBrVGpUMWQyVzhoWWk1WjJ1ZUZxZEl1eUc1b1A4Z1J3SFdCeGxjZHFEMnl1eUN1amlJTHVkR3F2ZnBCdmZSSGVTa2p5ckFSaXlpa3g3cFZhWFljUUFTQUpnRDA2Q0otU0ppVzJYbThocjJ6QQ?oc=5",
-      "datetime": 1798023780,
-      "summary": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party Fortune",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "US stock futures steady before inflation data; AI worries in focus",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONXFyd3l0UEhTbEdKMEwyemEzSHNubzFiMmp1d3BCQzJ1Wjl0QmF5dGltY3BOWk5XRkZFR0RtN051d0VJalFpZnF3MHZxX0tycDVSMUQwMXZBd0dock9WenhHTERuMkhTVnJhU3REUWFrTHZqZWpYOGE0NklRV0t4MUhRbU83M3lybjFfQl9BcXVjMzVqaC1Oa3NaS3h4V3M?oc=5",
-      "datetime": 1798023085,
-      "summary": "US stock futures steady before inflation data; AI worries in focus Yahoo Finance",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNEFzX0N1SktmNXRFX1hIaWVUUHNiX1NXS0pmS2U0dW0teEhjZWRfTGp5Y3BLUkhZWF9vOGxseE9QQVNmOE50Q1BPVkY5UkNVTGJCMEtoV0xteEduNDIyZURsYWdNYTlQTU9zWmlEMTJQLVpMZ2dSTzlPOWJrQ3BSOVdhc0FQWWZlcVBxQTJfeGE1YkF5LVFibUNmckxnMy14ZG5R?oc=5",
-      "datetime": 1798022702,
-      "summary": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYlF2UlBvOGFZMzhCTzhURERKMzY0T3l3bDhzb0I0ajcyYXlWYXlscTZ5LVNDVTEwMmNRcFlGa21SRUdtaUVvczlabVFMNzY2aDFEaHRQY0JIajA0d1lWLVpTbnNNM2t3bWJLcy1uUGFHeHp0Z0E0Wl9aTUtIQ3NTRHhTRGhENmMzcDRCLTVyekhaNkktTHVSTnI3SHQ?oc=5",
-      "datetime": 1798020721,
-      "summary": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Treasury yields are little changed ahead of PCE inflation data",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-      "datetime": 1798020364,
-      "summary": "Treasury yields were little changed, as investors look to inflation data that could shape expectations for further Federal Reserve interest rate hikes in 2027.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
     },
     {
       "headline": "Ukrainian debt ‘unsustainable,’ IMF warns, ahead of holiday ceasefire with Russia",
@@ -233,28 +96,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1798014528,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
-      "datetime": 1798003208,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
-      "sector_impacts": []
-    },
-    {
       "headline": "Japan’s megabanks are betting billions on India’s credit boom",
       "source": "CNBC Economy",
       "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
@@ -273,24 +114,6 @@
       ]
     },
     {
-      "headline": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
-      "datetime": 1798001119,
-      "summary": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "专家表示，OpenAI 的“婚礼”报告显示了人工智能人性化的风险",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Trump says 'no immediate plan' for new military action against Iran",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/us-israel-iran-war-trump-eisenkot.html",
@@ -300,42 +123,6 @@
       "market_relevant": true,
       "headline_cn": "特朗普表示“没有立即计划”对伊朗采取新的军事行动",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQM2RBUHpTelR4X3pNeEZmNURpdmI2OFBjMC12T2xDa2c3eHcwcTJSV3BZUmFoQzJDWWFLZDRuVUoyV3pwajMxcDlKUThNSWxFYjl0ZWh6R0w2c2FMcnkwNFZ4NEhKaFYzeF9ubHlVM1hnQVpVRUN2Nm16YkZnak1mcGRoNzJjZHc2NXJhcTdTdnJzSGc?oc=5",
-      "datetime": 1797986820,
-      "summary": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-      "datetime": 1797985325,
-      "summary": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克指数因芯片出口限制而收低，英伟达降级",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
@@ -401,6 +188,207 @@
           "reason": "科技/半导体利好催化"
         }
       ]
+    },
+    {
+      "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
+      "datetime": 1797979083,
+      "summary": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/josh-brown-buys-ibm-says-buyers-are-in-control-here.html",
+      "datetime": 1797965960,
+      "summary": "Big Blue has been rallying on growing optimism around its quantum business.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "乔什·布朗 (Josh Brown) 收购 IBM，表示买家“掌控一切”",
+      "sector_impacts": []
+    },
+    {
+      "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
+      "datetime": 1797963528,
+      "summary": "The Trump administration restricted access to four refundable tax credits, including the child tax credit and earned income tax credit.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美国国税局和财政部限制某些移民的税收抵免退款。多达 700,000 名申报者可能受到影响",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nvidia is trading at a steep discount. I'm not passing up this opportunity",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-is-trading-at-a-steep-discount-im-not-passing-up-this-opportunity.html",
+      "datetime": 1797962777,
+      "summary": "Nvidia's steep valuation discount and strong earnings growth present a compelling buying opportunity despite political and leadership uncertainty.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "英伟达的交易价格大幅折扣。我不会放弃这个机会",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/22/kevin-durant-lawyer-lifetime-contract-terminated.html",
+      "datetime": 1797959010,
+      "summary": "Nike did not give a reason for ending Kevin Durant's deal. Durant attributed the decision to his investment in the Futures Basketball League, a Nike competitor.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "凯文·杜兰特的律师表示，耐克“必须对终止 NBA 球星的终身合同做出回应”",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Baird’s favorite stocks for 2027 include chip and data center plays that could more than double",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/bairds-favorite-stocks-for-2027-include-chip-and-data-center-plays-that-could-more-than-double.html",
+      "datetime": 1797957978,
+      "summary": "Baird identifies stock opportunities for 2027 ranging rom tech and consumer, to industrials",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "Baird 最喜欢的 2027 年股票包括芯片和数据中心股票，这些股票可能会上涨一倍以上",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Christmas tree indicator points to cautious consumer spending",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html",
+      "datetime": 1797953255,
+      "summary": "A late burst of tree-buying helped rescue a slow start, but signs of a cautious shopper are emerging as the year winds down.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "圣诞树指标表明消费者支出谨慎",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/piper-sandler-says-buy-reits-in-2027-to-ride-out-the-bumpy-economy.html",
+      "datetime": 1797951433,
+      "summary": "REITs including Curbline Properties and EastGroup Properties may help investors ride out any bumpy economic conditions in 2027, Piper Sandler says.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "Piper Sandler 表示，在 2027 年购买房地产投资信托基金 (REITS) 以渡过经济不景气的时期。这是三个最喜欢的",
+      "sector_impacts": []
+    },
+    {
+      "headline": "KBW downgrades Coinbase, sees bitcoin under continued pressure from cybersecurity fear",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/kbw-downgrades-coinbase.html",
+      "datetime": 1797948492,
+      "summary": "Coinbase Global is likely to keep struggling as uncertainties around AI-linked cyberattacks and the risks they pose to bitcoin remain top of mind, per KBW.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "KBW 下调 Coinbase 评级，认为比特币面临网络安全担忧的持续压力",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/22/big-tuesday-analyst-calls-on-wall-street-like-anthropic.html",
+      "datetime": 1797946660,
+      "summary": "Here are the biggest calls on Wall Street on Tuesday.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "以下是周二最大的分析师电话会议：Anthropic、SpaceX、Nvidia、亚马逊、Netflix、Meta、迪士尼等",
+      "sector_impacts": []
+    },
+    {
+      "headline": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
+      "datetime": 1797918780,
+      "summary": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "datetime": 1797907712,
+      "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "中国创历史新低的债券收益率引发了对日本式经济停滞的担忧",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Small businesses are betting against their own losses. Here’s how it could pay off",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html",
+      "datetime": 1797901697,
+      "summary": "Small businesses are increasingly using prediction markets to hedge operating risks, but low liquidity, wide spreads and basis risk can limit the upsides.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "小企业正在押注自己的损失。以下是它如何获得回报",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/21/tuesdays-big-stock-stories-whats-likely-to-move-the-market.html",
+      "datetime": 1797895990,
+      "summary": "The S&P 500 closed higher for a fourth straight session on Monday as the tech sector extended its winning run.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1212,83 +1200,50 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 4,
     "top_bullish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 0,
-        "net_score": 3,
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "利率偏高支撑银行净息差"
+            "title": "Bitcoin rallies after Anthropic research appears to temper quantum jit",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bullish",
-            "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-            "reason": "金融/券商利好催化"
+            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
+            "reason": "科技/半导体利好催化"
           }
         ]
       }
     ],
     "top_bearish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Yo",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
             "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
+          },
           {
             "dir": "bearish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "利率上行抬升地产融资成本"
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
@@ -1296,12 +1251,17 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1312,22 +1272,22 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 6,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
-            "dir": "bearish",
-            "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Yo",
-            "reason": "科技/半导体利空承压"
-          },
-          {
             "dir": "bullish",
-            "title": "Analysts Expect Strong S&P 500 Earnings Growth in 2027. What Does That",
+            "title": "Bitcoin rallies after Anthropic research appears to temper quantum jit",
             "reason": "科技/半导体利好催化"
           },
           {
+            "dir": "bearish",
+            "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
             "dir": "bullish",
-            "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ",
+            "title": "这只 Nvidia ETF 本季度上涨了约 40%。上车前请三思",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1343,24 +1303,19 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
-        "bearish_count": 0,
-        "net_score": 3,
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "利率偏高支撑银行净息差"
-          },
           {
             "dir": "bullish",
             "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "华尔街预计 2027 年标准普尔 500 指数将上涨 15%。分析师认为这 5 只股票的涨幅将翻倍",
-            "reason": "金融/券商利好催化"
+            "dir": "bearish",
+            "title": "风险的代价：飓风、战争和厄尔尼诺现象下保险公司的 2027 年前景",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -1384,12 +1339,17 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1398,12 +1358,17 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "周三的重大股票故事：下一个交易日可能会影响市场的因素",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
             "reason": "进口商品关税推高零售成本"
           }
         ]
@@ -1436,15 +1401,9 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Treasury yields are little changed ahead of PCE inflation data",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       }
     }
   }
