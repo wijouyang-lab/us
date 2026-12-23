@@ -179,15 +179,17 @@
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限离线实验室：Phase 25 零杠杆破壁 1.513 夏普 vs Phase 24 开放做空实证（单次留出集）</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 对比 1.0x 多引擎破壁（X16_ENTROPY20 + 卖Put + BTC/ETH + SEC PEAD）与 10 套做空策略真实摩擦表现</div>
+      <h2>🚀 零杠杆全权限巅峰实验室：Phase 29 纯真价冠军 1.666 夏普 · Phase 30 / 25 / 24 完整实证（单次留出集）</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 总敞口 ≤ 1.00x 零杠杆 · 实测 100% 真实历史价格最高达 10 年超额夏普 1.666 / 回撤 -6.18%（盲考 1.112）</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="ctrl-btn on" data-fp="p25">Phase 25 · 1.0x 破壁 1.513</button>
+      <button type="button" class="ctrl-btn on" data-fp="p29">🏆 Phase 29 · 纯真价 1.666</button>
+      <button type="button" class="ctrl-btn" data-fp="p30">🔬 Phase 30 · 6大机构引擎实证</button>
+      <button type="button" class="ctrl-btn" data-fp="p25">Phase 25 · 路径3 1.513</button>
       <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
     </div>
   </div>
-  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24/25 lab…</div></div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24/25/29/30 lab…</div></div>
 </section>
 <section class="card" id="quantGuardCard">
   <div class="card-h">
@@ -591,35 +593,37 @@ function initCurveChart(race){
     }).catch(()=>{});
 })();
 
-/* ==================== PHASE 24 & 25 FULL-PERMISSION OFFLINE LAB ==================== */
+/* ==================== PHASE 24 / 25 / 29 / 30 FULL-PERMISSION OFFLINE LAB ==================== */
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let p25=null, p24=null, cur='p25';
+  let datasets={p29:null,p30:null,p25:null,p24:null}, cur='p29';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
-    const d=cur==='p25'?p25:p24;
+    const d=datasets[cur];
     if(!d||!Array.isArray(d.tracks)){ w.innerHTML='<div style="padding:14px" class="muted">暂无数据。</div>'; return; }
     w.innerHTML=`<table><thead><tr><th>属性</th><th>策略 ID</th><th>架构说明</th><th style="text-align:right">与 X16 相关性</th><th style="text-align:right">IS 夏普 / 回撤</th><th style="text-align:right">留出集年化</th><th style="text-align:right">留出集夏普</th><th style="text-align:right">留出集回撤 / Calmar</th><th style="text-align:right">2022 熊市</th><th style="text-align:right">10 年夏普</th></tr></thead><tbody>`
       + d.tracks.map(t=>{
           const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
-          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">真实价格</span>':'<span class="badge challenger">BS模型</span>'));
-          const hi=(cur==='p25' && Number(f.sharpe||0)>=1.50)?'active':'';
+          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>'));
+          const hi=(cur!=='p24' && Number(f.sharpe||0)>=1.50)?'active':'';
           return `<tr class="${hi}"><td>${tag}</td><td><strong>${esc(t.id)}</strong></td><td style="white-space:normal;min-width:230px">${esc(t.name_zh)}</td><td style="text-align:right">${Number(t.corr_x16_oos??0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right"><span style="color:#b91c1c;font-weight:700">${fPct(o.mdd_pct,1)}</span> / ${Number(o.calmar||0).toFixed(2)}</td><td style="text-align:right;font-weight:700;color:${(t.stress_2022_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.5?'#15803d':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td></tr>`;
         }).join('') + `</tbody></table>`;
   };
   document.querySelectorAll('#fullPermTabs button').forEach(b=>{
     b.onclick=()=>{
-      cur=b.getAttribute('data-fp')||'p25';
+      cur=b.getAttribute('data-fp')||'p29';
       document.querySelectorAll('#fullPermTabs button').forEach(x=>x.classList.toggle('on',x===b));
       render();
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase29_zero_leverage_150_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([a,b])=>{ p25=a; p24=b; render(); });
+  ]).then(([p29,p30,p25,p24])=>{ datasets={p29,p30,p25,p24}; render(); });
 })();
 
 /* ==================== PHASE 27 QUANT GUARD AST LOOKAHEAD & FACTOR IC DECAY ==================== */
