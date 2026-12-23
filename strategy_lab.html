@@ -46,6 +46,10 @@
   </div>
   <div class="hist-kpis" id="path3Kpis"><div class="muted small" style="padding:8px">正在汇总路径 3 四大前向实盘引擎…</div></div>
   <div class="kpi" id="path3AiBrief" style="margin-top:10px;padding:10px 12px;font-size:12.5px;line-height:1.6">正在同步 AI 核心 ETF / 行业 / 龙头个股研报摘要…</div>
+  <details style="margin-top:10px" id="path3IbkrDetails">
+    <summary class="small" style="cursor:pointer;font-weight:700;padding:6px 2px">🏦 展开 / 收起：路径 3 → IBKR 整股 + 期权腿 Dry-Run 执行蓝图（只读预检 · 绝不下单）</summary>
+    <div id="path3IbkrBody" style="margin-top:8px"><div class="muted small">正在加载 IBKR 整股执行蓝图…</div></div>
+  </details>
 </section>
 <section class="card">
   <div class="card-h"><h2>89-Round (664-Trial) Pareto Hall of Fame &amp; Strategy Archive</h2><span class="muted small">20Y (2006-12-07..2026-12-07, 5,030 sessions) · Full-Torture + Clean Date_Added PIT · X7_TRIN_ME 对照永久保留</span></div>
@@ -656,15 +660,16 @@ function initCurveChart(race){
     fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ai_sector_stock_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([race,rec,opt,ar])=>{
-    const kw=document.getElementById('path3Kpis'), mt=document.getElementById('path3Meta'), ab=document.getElementById('path3AiBrief');
+    fetch('./dashboard/data/path3_ibkr_blueprint.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([race,rec,opt,ar,ibkr])=>{
+    const kw=document.getElementById('path3Kpis'), mt=document.getElementById('path3Meta'), ab=document.getElementById('path3AiBrief'), ib=document.getElementById('path3IbkrBody');
     if(!kw) return;
     const strats=(race&&race.strategies)||[];
     const findS=id=>strats.find(x=>x.id===id)||{};
     const x16=findS('X16_THERM'), ent=findS('X16_ENTROPY20'), cp=findS('X16_CRYPTO_PEAD');
     const rh=(rec&&rec.rolling_health)||{};
     const os=(opt&&opt.summary)||{}, org=(opt&&opt.regime)||{};
-    if(mt) mt.textContent=`截至 ${(race&&race.asof_date)||'—'} · 实盘验收进度 ${rh.sessions_tracked||0}/20 交易日 · 未来切入 IBKR 多资产（50% ENTROPY20 + 18% IBIT + 15% SEC PEAD + 17% 期权 VRP）零杠杆蓝图`;
+    if(mt) mt.textContent=`截至 ${(race&&race.asof_date)||'—'} · 实盘验收进度 ${rh.sessions_tracked||0}/20 交易日 · 未来切入 IBKR 多资产（50% ENTROPY20 + 33% CRYPTO/PEAD + 17% 期权 VRP）零杠杆蓝图`;
     kw.innerHTML=[
       {k:'① 现役冻结实盘 · X16_THERM',v:`2026 ${fPct(x16.ytd_return_pct)} · SR ${Number(x16.ytd_sharpe||0).toFixed(2)}`,sub:`对账验收 ${rh.sessions_tracked||0}/20天 · 最大漂移 ${rh.max_abs_drift_pct!=null?rh.max_abs_drift_pct+'%':'—'} · 回撤 ${fPct(x16.ytd_mdd_pct)}`},
       {k:'② 数学核心腿 · X16_ENTROPY20',v:`2026 ${fPct(ent.ytd_return_pct)} · SR ${Number(ent.ytd_sharpe||0).toFixed(2)}`,sub:`10年夏普 1.237 全场 #1 · 2026 回撤 ${fPct(ent.ytd_mdd_pct)}`},
@@ -676,6 +681,13 @@ function initCurveChart(race){
       const secTop=(ar.sectors||[]).slice(0,3).map(s=>`${s.name_zh}/${s.ticker}(${s.composite_score}分)`).join(' · ')||'—';
       const stkTop=(ar.stocks||[]).slice(0,3).map(s=>`${s.ticker}(${s.composite_score}分)`).join(' · ')||'—';
       ab.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><strong>🎯 AI 个股 / 策略 ETF / 行业研报速览（${esc(ar.asof_date||'—')} · ${esc(ar.macro_quadrant||'—')}）</strong><a class="back" style="padding:3px 9px;font-size:12px" href="ai_desk.html">展开完整 AI 资产研报 &amp; 深度辩论 →</a></div><div class="muted small" style="margin-bottom:4px">${esc(ar.executive_brief_zh||'—')}</div><div class="small">🛡️ 核心 ETF：<strong>${esc(etfTop)}</strong> ｜ 📊 强势行业：<strong>${esc(secTop)}</strong> ｜ 🚀 龙头个股：<strong>${esc(stkTop)}</strong></div>`;
+    }
+    if(ib && ibkr){
+      const cs=ibkr.capital_summary||{}, ol=ibkr.options_vrp_leg||{}, tks=ibkr.order_tickets||[], cks=ibkr.pretrade_checks||[], gts=ibkr.ibkr_graduation_gates||[];
+      const chkHtml=cks.map(c=>`<span class="badge ${c.passed?'active':'prior'}" title="${esc(c.detail)}">${c.passed?'✅':'⚠️'} ${esc(c.name)}</span>`).join(' ');
+      const gateHtml=gts.map(g=>`<span class="badge ${g.done?'active':'prior'}">${g.done?'✅':'⏳'} ${esc(g.gate)} (${esc(g.progress)})</span>`).join(' ');
+      const rowsHtml=tks.map(t=>`<tr><td><strong>${esc(t.symbol)}</strong></td><td>${esc(t.asset_class)}</td><td class="num"><strong>${esc(t.qty)} 股</strong></td><td class="num">${esc(t.order_type)} $${Number(t.limit_price).toFixed(2)}</td><td class="num">$${Number(t.est_notional_usd).toLocaleString(undefined,{maximumFractionDigits:0})} (${Number(t.actual_weight_pct).toFixed(1)}%)</td><td>${t.stop_price?'$'+Number(t.stop_price).toFixed(2)+' · ':''}${esc(t.stop_label_zh)}</td><td class="small muted">${esc((t.source_sleeves||[]).join(' + '))}</td></tr>`).join('');
+      ib.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${chkHtml}</div><div class="small" style="margin-bottom:8px"><strong>期权 VRP 腿（17% 资金）：</strong>${esc(ol.status_zh||'—')} · 订单形态 <code>${esc(ol.ibkr_order_type||'—')}</code> · 参考权益 $${Number(cs.reference_equity_usd||50000).toLocaleString()} · 总仓位 <strong>${cs.gross_exposure_pct}%</strong> · 预留现金 $${Number(cs.cash_reserve_usd||0).toLocaleString()}</div><div class="table-wrap"><table><thead><tr><th>标的</th><th>类别</th><th class="num">IBKR 整股</th><th class="num">限价保护单</th><th class="num">预计市值 / 权重</th><th>配套 GTC 硬止损</th><th>来源策略腿</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted">IBKR 切换验收门禁：</span>${gateHtml}</div>`;
     }
   }).catch(()=>{});
 })();
