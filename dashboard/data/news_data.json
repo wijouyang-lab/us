@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T03:21:50Z",
+  "generated_at": "2026-12-23T03:36:31Z",
   "market_news": [
     {
       "headline": "Trump says 'no immediate plan' for new military action against Iran",
@@ -293,6 +293,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5",
+      "datetime": 1797966286,
+      "summary": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027 Yahoo Finance",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
       "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
       "source": "Seeking Alpha",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
@@ -390,17 +408,6 @@
           "reason": "金融/券商利好催化"
         }
       ]
-    },
-    {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797960145,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
     },
     {
       "headline": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
@@ -1251,8 +1258,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1265,9 +1272,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率偏高支撑银行净息差"
+            "dir": "bearish",
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
           }
         ]
       }
@@ -1387,8 +1394,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1401,9 +1408,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
-            "reason": "利率偏高支撑银行净息差"
+            "dir": "bearish",
+            "title": "摩根大通下调标准普尔 500 指数目标，但表示这两只股票是 2027 年的首选",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
