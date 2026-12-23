@@ -1,19 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T15:28:39Z",
+  "generated_at": "2026-12-23T15:36:45Z",
   "asof_date": "2026-12-23",
   "horizon_days": 45,
   "count": 9,
   "events": [
-    {
-      "date": "2026-12-23",
-      "days_until": 0,
-      "category": "macro",
-      "impact": "medium",
-      "title": "📊 每周EIA原油库存",
-      "time_bj": "2026-12-23 23:30 北京",
-      "detail": "前值 None千桶（—）· 每周三 美东10:30 (EIA)"
-    },
     {
       "date": "2026-12-24",
       "days_until": 1,
@@ -22,6 +13,15 @@
       "title": "📊 每周初请失业金人数",
       "time_bj": "2026-12-24 21:30 北京",
       "detail": "前值 181.0K（2026-11-01）· 每周四 美东08:30 (DOL)"
+    },
+    {
+      "date": "2026-12-30",
+      "days_until": 7,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 每周EIA原油库存",
+      "time_bj": "2026-12-30 23:30 北京",
+      "detail": "前值 None千桶（—）· 每周三 美东10:30 (EIA)"
     },
     {
       "date": "2027-01-04",

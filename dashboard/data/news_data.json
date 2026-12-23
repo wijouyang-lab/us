@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T15:28:45Z",
+  "generated_at": "2026-12-23T15:36:54Z",
   "market_news": [
+    {
+      "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html",
+      "datetime": 1798039757,
+      "summary": "Mike Khouw breaks down an options trade in Chewy.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Three analysts just raised their price targets on Disney heading into 2027. Here’s why",
       "source": "CNBC Investing",
@@ -235,6 +245,23 @@
       "sector_impacts": []
     },
     {
+      "headline": "US stock futures steady before inflation data; AI worries in focus",
+      "source": "The Mighty 790 KFGO",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR294T3NqazRPbTEtTmZCZ3lfN0dBWEYxYVlnS1lsYzVxTFlVWndzT0lWUndmSFdUcFFPZlJqOFE4cjB4eWthalJUNzJEaDl3ZzRLWHJQMk5WMTUxSXVOc0lkMThSR0V5Znk3MTV6RnNNTjVkdUVRME9BMVZEY3hJaXg4bElDSmdmYlctenFuS214S1BfMGo0LUJn?oc=5",
+      "datetime": 1798025497,
+      "summary": "US stock futures steady before inflation data; AI worries in focus The Mighty 790 KFGO",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
       "headline": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
       "source": "MarketWatch",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd0V6U3JjaVFsNWdmLTc5dldUWWU5ZVdDSkNMODBYSmV0R1RYSmVTaG5qc1VhVjZxdzRKZFhWY1FGVzFidEl1LVFnOFhzNFd0MjdFRnU2UUY3RHVNcWhiYUdnTmp4TDg4cmlvLUFYTlVHX0swOXZqUEdlOGpTZ19OYjlMX3lpWndib1pHc2drNzQ5aklWSlJPWVBpNkoxXzVEVjhJSkFmYUxLbWlqY19zaTdnMVA3UFphVFE?oc=5",
@@ -304,17 +331,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNEFzX0N1SktmNXRFX1hIaWVUUHNiX1NXS0pmS2U0dW0teEhjZWRfTGp5Y3BLUkhZWF9vOGxseE9QQVNmOE50Q1BPVkY5UkNVTGJCMEtoV0xteEduNDIyZURsYWdNYTlQTU9zWmlEMTJQLVpMZ2dSTzlPOWJrQ3BSOVdhc0FQWWZlcVBxQTJfeGE1YkF5LVFibUNmckxnMy14ZG5R?oc=5",
-      "datetime": 1798022702,
-      "summary": "The S&P 500 Is Having a Rare Down December. History Says This Is What Happens in 2027. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数 12 月罕见下跌。历史表明这就是 2027 年会发生的事情。",
-      "sector_impacts": []
-    },
-    {
       "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
       "source": "Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPckZ6aXhBWWdOX0tzcnZHVXhPT2gycFA3Z3JreEtzMFc1TnBKYUE0dmQzUVdlbUZIMlJZLUI5WGRLdkZjOVBPWE1IdWdmaGFLLWh1UEd3eG9OeF94cVByWTZQcXdQc2dvNy1SUllLYk1FX1NoaWtWQWdBMk9HNjZTUm5CTVZMd0RjNHpvVmRxa3RZZw?oc=5",
@@ -358,24 +374,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
-      "datetime": 1797984533,
-      "summary": "Findings from the company behind Claude appeared to ease investor fears that advances in AI could leave the Bitcoin network vulnerable to hacking.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "人类研究似乎缓解了量子恐慌后比特币上涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     }
@@ -1506,9 +1504,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bullish_count": 1,
+        "bearish_count": 4,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1521,9 +1519,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "股票：尽管英伟达等科技股破坏了圣诞老人集会，但标准普尔 500 指数仍坚守圣诞老人集会",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "US stock futures steady before inflation data; AI worries in focus",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1546,9 +1544,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bullish_count": 1,
+        "bearish_count": 4,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1561,9 +1559,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bullish",
-            "title": "股票：尽管英伟达等科技股破坏了圣诞老人集会，但标准普尔 500 指数仍坚守圣诞老人集会",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "US stock futures steady before inflation data; AI worries in focus",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
