@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-22T23:51:37Z",
+  "generated_at": "2026-12-23T00:06:54Z",
   "market_news": [
     {
       "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
@@ -96,17 +96,6 @@
       ]
     },
     {
-      "headline": "How major US stock indexes fared Tuesday 12/22/2026",
-      "source": "KVUE",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd2dwY0xneVVuMDJOczM1QlROaDlYczFuTFVUQXd5N2t1OUlSMklIZU1FQjFUd2p1aGhYemlKUmYxNWkxVVhyOXIyVFV6d3lfMENmTkt6SG53SlBVYUxZOC04a01KbkM5NldObTROWnRNM1Y1bWcwcGZMbFRBbllTemQteFBBenZvdVM4T0dCbVdTOG5hOE1oZF9jeTdNNURIU1pHZ2lZeUFtYTVJNmRCZDNvVk44SlA2djlPTkRGSjZRc090REN4bWxsYk1Ld1N6dFZlMXB5b1pUMHNNUGRobQ?oc=5",
-      "datetime": 1797978418,
-      "summary": "How major US stock indexes fared Tuesday 12/22/2026 KVUE",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2026 年 12 月 22 日星期二美国主要股指表现如何",
-      "sector_impacts": []
-    },
-    {
       "headline": "Stocks making the biggest moves Tuesday: Nvidia, Marvell, Cadence Design, ExxonMobil, SharkNinja & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
@@ -115,6 +104,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "周二涨幅最大的股票：Nvidia、Marvell、Cadence Design、ExxonMobil、SharkNinja 等",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+      "datetime": 1797976507,
+      "summary": "Wall Street lower on AI worries, Middle East attacks push up oil prices Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -143,6 +142,24 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5",
+      "datetime": 1797974743,
+      "summary": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "由于更严格的筹码规则，美国股市将连续四天上涨",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -277,29 +294,6 @@
       "market_relevant": true,
       "headline_cn": "参议院民主党人呼吁赫格斯就伊朗战争问题在国会作证",
       "sector_impacts": []
-    },
-    {
-      "headline": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
-      "datetime": 1797964848,
-      "summary": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices Reuters",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
     },
     {
       "headline": "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
@@ -1231,7 +1225,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -1254,20 +1248,6 @@
             "dir": "bullish",
             "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
             "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
-            "reason": "能源/原油利好催化"
           }
         ]
       }
@@ -1376,16 +1356,10 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
-            "reason": "能源/原油利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLV": {
         "ticker": "XLV",

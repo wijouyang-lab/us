@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-22T23:51:39Z",
+  "generated_at": "2026-12-23T00:06:56Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "5404dd698021903e",
+  "llm_input_hash": "9ed41876c9b3ba53",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -93,7 +93,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -116,20 +116,6 @@
             "dir": "bullish",
             "title": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
             "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
-            "reason": "能源/原油利好催化"
           }
         ]
       }
@@ -238,16 +224,10 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
-            "reason": "能源/原油利好催化"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLV": {
         "ticker": "XLV",
@@ -325,65 +305,8 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.84%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.1%、PCR(OI) 1.84、Put/Call Wall 位于 $535.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 能源(XLE 66分)、医疗健康(XLV 66分)、房地产 (REITs)(VNQ 65分)，承压板块为 信息技术 (科技)(XLK 26分)、工业(XLI 46分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.84%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.1%、PCR(OI) 1.84、Put/Call Wall 位于 $535.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 66分)、房地产 (REITs)(VNQ 65分)、能源(XLE 64分)，承压板块为 信息技术 (科技)(XLK 26分)、工业(XLI 46分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "sectors": [
-    {
-      "ticker": "XLE",
-      "name_zh": "能源",
-      "group": "cyclical",
-      "close": 61.45,
-      "ret_5d_pct": 7.88,
-      "ret_20d_pct": 2.64,
-      "ret_63d_pct": -1.48,
-      "rel_spy_63d_pct": 3.61,
-      "above_sma200": true,
-      "composite_score": 65.9,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "宏观顺风 + 资金轮入",
-      "pillars": {
-        "trend": 72.4,
-        "macro": 76.0,
-        "news": 61.0,
-        "options": 45.0
-      },
-      "news_catalyst": {
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "Stocks slide as AI sentiment falters again, Middle East attacks push u",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 24,
-        "atm_iv_pct": 21.87,
-        "implied_move_pct": 5.61,
-        "pcr_oi": 1.17,
-        "iv_skew_pct": 1.41,
-        "put_wall": 50.0,
-        "max_pain": 59.0,
-        "call_wall": 65.0,
-        "options_regime": "NEUTRAL_PINNED",
-        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $50 / Max Pain $59 / Call Wall 阻力 $65"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.8%)，63日相对SPY超额 +3.6%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
-      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±5.61% (IV 21.87%)。",
-      "key_levels": {
-        "close": 61.45,
-        "put_wall": 50.0,
-        "max_pain": 59.0,
-        "call_wall": 65.0,
-        "vs_sma200_pct": 1.84
-      },
-      "ai_analyst_note": null
-    },
     {
       "ticker": "XLV",
       "name_zh": "医疗健康",
@@ -471,6 +394,57 @@
         "max_pain": null,
         "call_wall": null,
         "vs_sma200_pct": 1.02
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLE",
+      "name_zh": "能源",
+      "group": "cyclical",
+      "close": 61.45,
+      "ret_5d_pct": 7.88,
+      "ret_20d_pct": 2.64,
+      "ret_63d_pct": -1.48,
+      "rel_spy_63d_pct": 3.61,
+      "above_sma200": true,
+      "composite_score": 64.1,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "宏观顺风 + 资金轮入",
+      "pillars": {
+        "trend": 72.4,
+        "macro": 76.0,
+        "news": 50.0,
+        "options": 45.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 24,
+        "atm_iv_pct": 21.87,
+        "implied_move_pct": 5.61,
+        "pcr_oi": 1.17,
+        "iv_skew_pct": 1.41,
+        "put_wall": 50.0,
+        "max_pain": 59.0,
+        "call_wall": 65.0,
+        "options_regime": "NEUTRAL_PINNED",
+        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $50 / Max Pain $59 / Call Wall 阻力 $65"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.8%)，63日相对SPY超额 +3.6%；契合【REFLATION】宏观象限轮动主线。",
+      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±5.61% (IV 21.87%)。",
+      "key_levels": {
+        "close": 61.45,
+        "put_wall": 50.0,
+        "max_pain": 59.0,
+        "call_wall": 65.0,
+        "vs_sma200_pct": 1.84
       },
       "ai_analyst_note": null
     },

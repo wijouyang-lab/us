@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T23:51:04Z",
+  "generated_at": "2026-12-23T00:06:21Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,7 +16,7 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 8,
+    "白宫财政": 9,
     "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
@@ -34,7 +34,7 @@
       "title": "Exclusive: Trump names Jarrod Agen as White House communications director - Axios",
       "summary": "Exclusive: Trump names Jarrod Agen as White House communications director Axios",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaHRoQlVkN3BiQmp4aVdPaDJsOWYtVjlsaFR1Y253bXhHYjZkejl2Z3FJQ2lLYzE1dDkxbWotNE5NUko3TXBQOGhnZXFZLXRVOEROb1Atdl9JZWNvS200U2J2VjJBbnkxNVhqRFFQa05ncjZpY3NreldiUEdROEFZT21LYjZKMW5xYmphUnV3VQ?oc=5",
-      "published_at": "2026-12-22T18:48:35Z",
+      "published_at": "2026-12-22T18:04:48Z",
       "date": "2026-12-22",
       "tags": [
         "白宫财政"
@@ -181,21 +181,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-17T05:19:14Z",
-      "date": "2026-12-17",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
@@ -454,6 +439,22 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统的能源主导议程带来真正的缓解，天然气价格暴跌 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow - Al Jazeera",
+      "summary": "Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWWNmZE1hVFFvM2dEMXkwMzJGNEttUzhyWmY0cUdYNHlDZ2lnTXRTNVVYVzFGZlB3WnNhZV9RTjZ3aUdGWFNGcWpQNF9weTdpdUk4T3o1NTU5U244U0UxczY3a2dHRWlFRHNQQ1o4LTlkdGd4aGcwSDhvNGtKZEZodmVOLWRQZmREYjZPWngxcEw2TUFCSGhCUTlGWmd4d1RFZWVkNl96Y0FSTWpoVVNnVk91QmI3WknSAbwBQVVfeXFMUHE4M0R6clFmeGh0dUN3TnRGdDRPS0ZpNmlFNVpkMlNMUzFDSGNJc2Q4QzZPUjJzYms4WC1qRE5sRG9ZYjdwc1FabWk4eDNvSjZwdkpQaVdkYlZjeFhlbFB0RHl1MHAxZUk1M2JXdWd0MWdWU2ppNE90dUd2Njl5MFd0S1pJSkFyX29jaEVmRXctZWlMTWV5SHFEV0VWRXBHVGt2cHl1QkduZE91dTlnVGhPbFRYM1ZvNENjblM?oc=5",
+      "published_at": "2026-12-10T08:00:00Z",
+      "date": "2026-12-10",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "在特朗普关税阴影下，莫迪前往欧洲和加拿大达成大型贸易协议 - 半岛电视台"
     },
     {
       "category": "fed_monetary",
