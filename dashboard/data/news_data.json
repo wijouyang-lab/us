@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T06:06:52Z",
+  "generated_at": "2026-12-23T06:13:48Z",
   "market_news": [
     {
       "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -62,16 +62,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Stay Ahead of Market Uncertainty With SLDE, RELY and LB",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVkFYRGhPellzWkxWUERfYWZJYXRYb1hPdkJUVGpBd1lvZWVvbTBHRGlMMy0yd25sZDkwVHlxb1BybDRlNEZYbldSMTFPZTN6ZUcweUxIdnRFTWJmRHhsN19aSWQ1eUhHcFJxRTBqZnc3aEdNcTM2TXFUNzd4ZTJVemhFcEJOblAwUFNkekJtbU1XMnlaMU4yYzhUeTBPYkJ5QU1WaXdnSnY3YUF5QlpCTlZKb1ViUVBCcHQxWlBpS1kzanNFeVFMcmtZclh2QkpoZE5CRnJ3?oc=5",
-      "datetime": 1798001069,
-      "summary": "Stay Ahead of Market Uncertainty With SLDE, RELY and LB The Globe and Mail",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eyes On Inflation Data — SPCX, AGLT, KODK, COHR, KBH In Focus",
@@ -300,6 +290,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1797977914,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE",
+      "sector_impacts": []
+    },
+    {
       "headline": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
@@ -319,17 +320,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "SpaceX 在试飞中首次回收 Starship 的助推器和航天器",
-      "sector_impacts": []
-    },
-    {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797973993,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
       "sector_impacts": []
     },
     {
@@ -358,6 +348,36 @@
           "name_zh": "金融",
           "dir": "bearish",
           "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
+      "datetime": 1797966008,
+      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
         }
       ]
     },
@@ -1240,14 +1260,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1272,8 +1292,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1329,6 +1349,20 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1336,8 +1370,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1367,9 +1401,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1470,9 +1504,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }
