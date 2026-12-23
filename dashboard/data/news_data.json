@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T07:07:10Z",
+  "generated_at": "2026-12-23T07:21:44Z",
   "market_news": [
+    {
+      "headline": "America's relationships and global order will be tested in 2027's electoral supercycle",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html",
+      "datetime": 1798010250,
+      "summary": "From the U.S. midterms to the ousting of Spain's longstanding government, 2026 was a pivotal year in global politics.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "U.S. court finds FBI violated domestic surveillance rules",
       "source": "CNBC Top News",
@@ -38,6 +48,16 @@
           "reason": "科技/半导体利空承压"
         }
       ]
+    },
+    {
+      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
+      "source": "BeInCrypto",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
+      "datetime": 1798003208,
+      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Japan’s megabanks are betting billions on India’s credit boom",
@@ -229,17 +249,6 @@
       ]
     },
     {
-      "headline": "Jim Cramer says these 5 stocks would make great Christmas gifts for your kids",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/22/jim-cramer-these-5-stocks-could-be-the-best-christmas-gifts-for-kids.html",
-      "datetime": 1797983811,
-      "summary": "CNBC’s Jim Cramer recommended five stocks to buy for your kids this Christmas and hold for years: SpaceX, Anthropic, Eli Lilly, Amazon and Apple.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "吉姆·克莱默 (Jim Cramer) 表示，这 5 只股票可以成为送给孩子的精美圣诞礼物",
-      "sector_impacts": []
-    },
-    {
       "headline": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
@@ -310,17 +319,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1797977914,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
       "headline": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
@@ -372,6 +370,36 @@
       ]
     },
     {
+      "headline": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVhvRUtmQjVENmxkbmxfWW5MaHBfWE9tcVJWTmNVN0Y1aHR4YjJkTVVodUQ2aWFOYk5RWHlEUkpZRmdmVVdNZzRoaUNLdGZGWVVpYndPdkc5ZkNtUnBILTdlZ0hpLW93cTkwUXVBVU92YjZUOUNpVnFXQTZKYnp0NHlkUmxQVnYzN3doS1JHalRkV19LRGdLcXpWcHcta1JneVNiUGp5b1RHaDRFMFlRaU9ERVdqWEhqU3I2dklKWXR4ZjQ?oc=5",
+      "datetime": 1797966008,
+      "summary": "Stock market is pricing 4-5 interest rate hikes, totaling 100-125 bps – SMBC’s Joe Lavorgna (SP500) Seeking Alpha",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
       "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/22/josh-brown-buys-ibm-says-buyers-are-in-control-here.html",
@@ -408,24 +436,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
-      "source": "Chase Bank",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaG1JNjBXbk5tNWhQNXlfa0tBc0NZNDdSQjFWMkZSUW1oRXpEanV4djg5MndsTkRNYVdSeDl5Y3A4dUMzeEx0WWdiVjZlbGpXRjZBX1ZJNm9Pc0VFLWZuZ3VoRWplSkU2Y1FURG1sbGZsbnNUa3R4dGNmaGxuZWVzNEhXY1B4ZEphbjJYeHNFT1lDblQtNlBkZWRpRmZFSWNIVWktOTk3b3BGSkZpUHRBZEtnamlYbHBNaTk5LXFYNWVYOHBWQVI5UXV3bmF5OTY3ZzNERUhPbw?oc=5",
-      "datetime": 1797962089,
-      "summary": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally Chase Bank",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "十二月通常是股市强劲的月份。今年，这可能取决于圣诞老人集会",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
         }
       ]
     }
@@ -1239,7 +1249,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -1271,8 +1281,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1328,6 +1338,20 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1335,8 +1359,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1469,9 +1493,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }

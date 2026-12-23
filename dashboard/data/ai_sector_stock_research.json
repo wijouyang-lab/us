@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-23T07:07:12Z",
+  "generated_at": "2026-12-23T07:21:45Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -93,7 +93,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -125,8 +125,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -182,6 +182,20 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -189,8 +203,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -323,9 +337,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "股市预计加息 4-5 次，总计 100-125 个基点 – SMBC 的 Joe Lavorgna (SP500)",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   },
@@ -838,8 +858,8 @@
       },
       "news_catalyst": {
         "bullish_count": 2,
-        "bearish_count": 8,
-        "net_score": -6,
+        "bearish_count": 9,
+        "net_score": -7,
         "samples": [
           {
             "dir": "bearish",
@@ -873,7 +893,7 @@
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
       "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 2 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 8 条行业利空线索；期权看跌偏斜偏陡 (+6.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.85% (IV 27.29%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 9 条行业利空线索；期权看跌偏斜偏陡 (+6.37%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.85% (IV 27.29%)。",
       "key_levels": {
         "close": 164.74,
         "put_wall": 150.0,
