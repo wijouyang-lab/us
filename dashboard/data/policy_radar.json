@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T09:06:09Z",
+  "generated_at": "2026-12-23T09:21:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,16 +17,31 @@
   },
   "tag_counts": {
     "白宫财政": 11,
-    "关税贸易": 13,
+    "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 24,
-  "zh_translated_count": 48,
+  "high_impact_count": 23,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Nextgov/FCW",
+      "title": "White House tells agencies to enforce existing laws on AI - Nextgov/FCW",
+      "summary": "White House tells agencies to enforce existing laws on AI Nextgov/FCW",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ2VfR0dMZkhMM0NiZllIS2pPRXB5V2RVSkVSX083RXlDU3lqYUliOGZQdnBvaktyODc1UHJEMjVlZS1LZ1R6dW9jSHd0Z3VjaGJ0VTVEVTg4UzJjMmpQcDdUbjhXenhlcENGeVlfVzlodHgyQ01FWFBzM0lELWo1ck4wYmNDbTR4SkxNeXB0OFE1ZGVBVEc1SG1YbXlfekhMbTZrMFJyM3haQ2tzZGRvenNQX0ZxQQ?oc=5",
+      "published_at": "2026-12-22T20:29:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": ""
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -34,7 +49,7 @@
       "title": "Exclusive: Trump names Jarrod Agen as White House communications director - Axios",
       "summary": "Exclusive: Trump names Jarrod Agen as White House communications director Axios",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaHRoQlVkN3BiQmp4aVdPaDJsOWYtVjlsaFR1Y253bXhHYjZkejl2Z3FJQ2lLYzE1dDkxbWotNE5NUko3TXBQOGhnZXFZLXRVOEROb1Atdl9JZWNvS200U2J2VjJBbnkxNVhqRFFQa05ncjZpY3NreldiUEdROEFZT21LYjZKMW5xYmphUnV3VQ?oc=5",
-      "published_at": "2026-12-22T18:03:20Z",
+      "published_at": "2026-12-22T18:15:26Z",
       "date": "2026-12-22",
       "tags": [
         "白宫财政"
@@ -120,22 +135,6 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Al Jazeera",
-      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
-      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
-      "published_at": "2026-12-18T22:31:09Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
