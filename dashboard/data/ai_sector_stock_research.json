@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-23T16:07:11Z",
+  "generated_at": "2026-12-23T16:21:59Z",
   "asof_date": "2026-12-22",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -96,6 +96,30 @@
     "sectors_covered": 6,
     "top_bullish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
@@ -168,10 +192,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 3,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -180,11 +209,6 @@
           {
             "dir": "bullish",
             "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -820,21 +844,26 @@
       "ret_63d_pct": -15.66,
       "rel_spy_63d_pct": -10.57,
       "above_sma200": false,
-      "composite_score": 27.8,
+      "composite_score": 29.6,
       "rating": "AVOID",
       "rating_zh": "回避 Avoid",
-      "resonance_tag": "趋势与情绪双承压",
+      "resonance_tag": "消息催化但趋势未反转",
       "pillars": {
         "trend": 16.6,
         "macro": 32.0,
-        "news": 50.0,
+        "news": 61.0,
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 3,
-        "net_score": 0,
+        "net_score": 1,
         "samples": [
+          {
+            "dir": "bullish",
+            "title": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
@@ -843,11 +872,6 @@
           {
             "dir": "bullish",
             "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "New Anthropic models impress Wall Street even as AI adoption, revenue ",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -866,7 +890,7 @@
         "signal_zh": "看跌偏斜陡峭 (+5.6%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $164 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +8.4%，若收复年线有望触发均值回归；近24h新闻录得 4 条直接利好催化。",
       "bear_risk_zh": "仍运行于200日年线下方 (-5.0%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 3 条行业利空线索；期权看跌偏斜偏陡 (+5.63%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.6% (IV 26.31%)。",
       "key_levels": {
         "close": 164.74,
@@ -1191,13 +1215,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 24.28,
-      "composite_score": 66.4,
+      "composite_score": 66.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 89.4,
-        "sector_tailwind": 27.8,
+        "sector_tailwind": 29.6,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1214,7 +1238,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $30 / Max Pain $31 / Call Wall 阻力 $33"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +8.5%，距200日线 +26.4%），60日年化波动 46.0%；所属 信息技术 (科技) (XLK) 综合评分为 28 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +8.5%，距200日线 +26.4%），60日年化波动 46.0%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±9.07%（ATM IV 36.14%，PCR 0.6）；筹码墙参考：Put Wall 支撑 $30.0 / Max Pain $31.0 / Call Wall 阻力 $33.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $24.28 或有效击穿 Put Wall $30.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1230,13 +1254,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 62.1,
+      "composite_score": 62.5,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 27.8,
+        "sector_tailwind": 29.6,
         "options": 66.0,
         "event_safety": 65.0
       },
@@ -1253,7 +1277,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +0.1%，距200日线 +27.5%），60日年化波动 69.3%；所属 信息技术 (科技) (XLK) 综合评分为 28 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +0.1%，距200日线 +27.5%），60日年化波动 69.3%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.36%（ATM IV 5.41%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1676,13 +1700,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 24.28,
-      "composite_score": 66.4,
+      "composite_score": 66.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 89.4,
-        "sector_tailwind": 27.8,
+        "sector_tailwind": 29.6,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1699,7 +1723,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $30 / Max Pain $31 / Call Wall 阻力 $33"
       },
-      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +8.5%，距200日线 +26.4%），60日年化波动 46.0%；所属 信息技术 (科技) (XLK) 综合评分为 28 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +45.9%（20日 +8.5%，距200日线 +26.4%），60日年化波动 46.0%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±9.07%（ATM IV 36.14%，PCR 0.6）；筹码墙参考：Put Wall 支撑 $30.0 / Max Pain $31.0 / Call Wall 阻力 $33.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $24.28 或有效击穿 Put Wall $30.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1715,13 +1739,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 145.71,
-      "composite_score": 62.1,
+      "composite_score": 62.5,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 75.4,
-        "sector_tailwind": 27.8,
+        "sector_tailwind": 29.6,
         "options": 66.0,
         "event_safety": 65.0
       },
@@ -1738,7 +1762,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.15) · 多头动能/Gamma助推 · Put Wall 支撑 $190 / Max Pain $190 / Call Wall 阻力 $210"
       },
-      "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +0.1%，距200日线 +27.5%），60日年化波动 69.3%；所属 信息技术 (科技) (XLK) 综合评分为 28 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +0.1%，距200日线 +27.5%），60日年化波动 69.3%；所属 信息技术 (科技) (XLK) 综合评分为 30 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±1.36%（ATM IV 5.41%，PCR 0.15）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $190.0 / Call Wall 阻力 $210.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $145.71 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
