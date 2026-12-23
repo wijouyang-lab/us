@@ -1,7 +1,18 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T16:58:59Z",
+  "generated_at": "2026-12-23T17:06:53Z",
   "market_news": [
+    {
+      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
+      "datetime": 1798045343,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周三涨幅最大的股票：稀土矿商、人工智能芯片制造商、Anthropic 等",
+      "sector_impacts": []
+    },
     {
       "headline": "U.S. new home sales drop to more than four-year low in November",
       "source": "CNBC Top News",
@@ -165,6 +176,16 @@
       ]
     },
     {
+      "headline": "Wall St seesaws as megacaps decline but defensive stocks gain; rate-hike bets intact",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+      "datetime": 1798041250,
+      "summary": "Wall St seesaws as megacaps decline but defensive stocks gain; rate-hike bets intact Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
@@ -215,17 +236,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks making the biggest moves Wednesday: Rare earth miners, AI chipmakers, Anthropic & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
-      "datetime": 1798039009,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周三涨幅最大的股票：稀土矿商、人工智能芯片制造商、Anthropic 等",
-      "sector_impacts": []
-    },
-    {
       "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
       "source": "CNBC Economy",
       "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
@@ -246,23 +256,6 @@
       "market_relevant": true,
       "headline_cn": "调查显示共和党人对特朗普领导下的经济失去信心",
       "sector_impacts": []
-    },
-    {
-      "headline": "SNAPSHOT Wall St opens subdued after inflation data; AI worries linger",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
-      "datetime": 1798036464,
-      "summary": "SNAPSHOT Wall St opens subdued after inflation data; AI worries linger Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
@@ -1498,8 +1491,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1606,8 +1599,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
