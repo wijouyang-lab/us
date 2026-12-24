@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T05:36:41Z",
-  "asof": "2026-12-24T05:36:03Z",
+  "generated_at": "2026-12-24T05:51:53Z",
+  "asof": "2026-12-24T05:51:17Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -9,7 +9,7 @@
       "label": "宏观有值项",
       "group": "宏观",
       "value": 9,
-      "unit": "/10",
+      "unit": "/11",
       "status": "partial",
       "source": "macro_indicators"
     },
@@ -17,7 +17,7 @@
       "key": "macro_missing",
       "label": "缺失项",
       "group": "宏观",
-      "value": 1,
+      "value": 2,
       "unit": "",
       "status": "partial",
       "source": "macro_indicators"
