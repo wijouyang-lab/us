@@ -550,9 +550,13 @@ def compute_r1_top10_leaders_sleeve(
         c_now = P[-1]
         r63 = c_now / np.maximum(P[-64], 1e-6) - 1.0
         r126 = c_now / np.maximum(P[-127], 1e-6) - 1.0
-        sma200_s = np.nanmean(P[-200:], axis=0)
-        dr = P[-61:][1:] / np.maximum(P[-61:][:-1], 1e-6) - 1.0
-        vol60 = np.nanstd(dr, axis=0) * math.sqrt(252.0)
+        valid_col = np.isfinite(P[-200:]).sum(axis=0) >= 60
+        sma200_s = np.full(P.shape[1], np.nan, dtype=float)
+        vol60 = np.full(P.shape[1], np.nan, dtype=float)
+        if np.any(valid_col):
+            sma200_s[valid_col] = np.nanmean(P[-200:, valid_col], axis=0)
+            dr = P[-61:, valid_col][1:] / np.maximum(P[-61:, valid_col][:-1], 1e-6) - 1.0
+            vol60[valid_col] = np.nanstd(dr, axis=0) * math.sqrt(252.0)
         ok = (
             np.isfinite(c_now) & (c_now > 15.0) & (c_now > sma200_s)
             & np.isfinite(r63) & np.isfinite(r126) & (r63 > 0.05) & (r126 > 0.10)

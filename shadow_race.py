@@ -74,6 +74,10 @@ def _scale_x15_margin_14x(base_tgt: Dict[str, float], pv20: float | None = None)
     return active_w, scale
 
 
+_P29_MONTHLY_CORE_CACHE: Dict[str, tuple] = {}
+_P29_DAILY_SLEEVE_CACHE: Dict[str, tuple] = {}
+
+
 def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None, ibit_series=None):
     if mode == "X15_LEV14":
         base_tgt, diag = x15.compute_x15_targets(
@@ -96,41 +100,50 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag["mode"] = "X16_THERM_IBIT5"
         return tgt, diag
     if mode in ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI"):
-        base_tgt, diag = x15.compute_x15_targets(
-            close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
-            current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
-        )
-        ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
-        core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
-        stat_w, stat_diag = ms.compute_p29_statarb_rev_sleeve(close_stk, sector_map)
-        pead_ls_w, pead_diag = ms.compute_p29_sec_pead_ls_sleeve(close_stk)
-        cta_w, cta_diag = ms.compute_p29_crisis_cta_sleeve(etf_close)
-        ib_w, ib_diag = x15.apply_ibit_trend_satellite({x11.SAFE: x15.MAX_TOTAL}, ibit_series, weight=1.0)
+        asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
+        ym_key = asof_key[:7]
+        if ym_key not in _P29_MONTHLY_CORE_CACHE:
+            base_tgt, base_diag = x15.compute_x15_targets(
+                close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+                current_held=(), mode="X16_THERM", portfolio_vol_20d=None,
+            )
+            ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+            core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
+            _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag))
+        core_ent, diag, ent_diag = _P29_MONTHLY_CORE_CACHE[ym_key]
 
-        p29_tgt = ms.blend_signed_sleeves([
-            (core_ent, 0.4973),
-            (stat_w, 0.2587),
-            (ib_w, 0.1807),
-            (pead_ls_w, 0.0356),
-            (cta_w, 0.0185),
-        ])
+        if asof_key not in _P29_DAILY_SLEEVE_CACHE:
+            stat_w, stat_diag = ms.compute_p29_statarb_rev_sleeve(close_stk, sector_map)
+            pead_ls_w, pead_diag = ms.compute_p29_sec_pead_ls_sleeve(close_stk)
+            cta_w, cta_diag = ms.compute_p29_crisis_cta_sleeve(etf_close)
+            ib_w, ib_diag = x15.apply_ibit_trend_satellite({x11.SAFE: x15.MAX_TOTAL}, ibit_series, weight=1.0)
+            p29_tgt = ms.blend_signed_sleeves([
+                (core_ent, 0.4973),
+                (stat_w, 0.2587),
+                (ib_w, 0.1807),
+                (pead_ls_w, 0.0356),
+                (cta_w, 0.0185),
+            ])
+            l3_tgt: Dict[str, float] = {}
+            for w_map, sc in ((core_ent, 1.00), (stat_w, 0.35), (ib_w, 0.25)):
+                for k, v in w_map.items():
+                    if abs(v) > 1e-6:
+                        l3_tgt[k] = l3_tgt.get(k, 0.0) + sc * v
+            l3_tgt = {k: v for k, v in l3_tgt.items() if abs(v) >= 0.004}
+            l3_g = sum(abs(v) for v in l3_tgt.values())
+            if l3_g > 1.60:
+                l3_tgt = {k: v * (1.60 / l3_g) for k, v in l3_tgt.items()}
+            _P29_DAILY_SLEEVE_CACHE[asof_key] = (
+                p29_tgt, l3_tgt, ib_w, dict(stat_diag), dict(pead_diag), dict(cta_diag), dict(ib_diag),
+            )
+        p29_tgt, l3_tgt, ib_w, stat_diag, pead_diag, cta_diag, ib_diag = _P29_DAILY_SLEEVE_CACHE[asof_key]
+
         # D2 Min-MDD 3.2% vol-shield: scale risky legs to ~42% (capped 0.15..0.60 by pv20) & park rest in SHY
         d2_scale = 0.42 if (pv20 is None or not math.isfinite(pv20) or pv20 <= 1e-4) else max(0.15, min(0.60, 0.032 / max(pv20, 0.032)))
         d2_tgt = {k: v * d2_scale for k, v in p29_tgt.items()}
         d2_rem = max(0.0, x15.MAX_TOTAL - sum(abs(v) for v in d2_tgt.values()))
         if d2_rem > 0.005:
             d2_tgt[x11.SAFE] = d2_tgt.get(x11.SAFE, 0.0) + d2_rem
-
-        # L3 Portable-Alpha 1.60x Return Stack: 100% ENT20 + 35% StatArb + 25% IBIT Trend (gross up to 1.60x)
-        l3_tgt: Dict[str, float] = {}
-        for w_map, sc in ((core_ent, 1.00), (stat_w, 0.35), (ib_w, 0.25)):
-            for k, v in w_map.items():
-                if abs(v) > 1e-6:
-                    l3_tgt[k] = l3_tgt.get(k, 0.0) + sc * v
-        l3_tgt = {k: v for k, v in l3_tgt.items() if abs(v) >= 0.004}
-        l3_g = sum(abs(v) for v in l3_tgt.values())
-        if l3_g > 1.60:
-            l3_tgt = {k: v * (1.60 / l3_g) for k, v in l3_tgt.items()}
 
         if mode == "P29_REAL_IS_OPT":
             tgt = p29_tgt
@@ -324,10 +337,19 @@ def _simulate_shadow_ytd(
     all_open = all_open.loc[:, ~all_open.columns.duplicated()]
 
     # Rebalance at month-ends + start_idx - 1 (initial signal before first YTD session)
+    # For Phase 29/31/32 multi-asset/stat-arb shadow challengers ONLY, rebalance every 5 trading days
+    # so short-term stat-arb, weekly IBIT trend, and vol-managed shield run at their native cadence
+    # (NEVER affects frozen X16_THERM or the classic 24 monthly-rebalance strategies!).
+    p29_native_cadence_modes = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
     rebal_set = {start_idx - 1}
-    for i in range(start_idx, len(dates) - 1):
-        if dates[i].month != dates[i + 1].month:
-            rebal_set.add(i)
+    if mode in p29_native_cadence_modes:
+        for i in range(start_idx, len(dates) - 1):
+            if ((i - (start_idx - 1)) % 5 == 0) or (dates[i].month != dates[i + 1].month):
+                rebal_set.add(i)
+    else:
+        for i in range(start_idx, len(dates) - 1):
+            if dates[i].month != dates[i + 1].month:
+                rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
     etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ibit_modes else set())
@@ -580,6 +602,8 @@ def _apply_unadjusted_ex_dividends(
 
 
 def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02") -> Dict[str, object]:
+    _P29_MONTHLY_CORE_CACHE.clear()
+    _P29_DAILY_SLEEVE_CACHE.clear()
     df = m.load_prices()
     sectors = m._sector_map()
     close_all = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()

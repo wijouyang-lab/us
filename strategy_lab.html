@@ -230,14 +230,52 @@
     </div>
   </div>
 </section>
+<section class="card" id="monteCarloCard">
+  <div class="card-h">
+    <div>
+      <h2>🔮 蒙特卡洛 3,000 次未来 1–5 年财富扇形预测器（Block-Bootstrap 压力分位仿真）</h2>
+      <div class="muted small" id="mcMeta">基于 2017–2026 真实月度收益率进行 3 个月连续区块自助抽样（保留 2020 疫情/2022 熊市连跌聚集效应），现场生成 3,000 条未来路径，支持直连上方 DIY 调音台实时配方</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <select id="mcStratSelect" style="padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;font-size:12px">
+        <option value="DIY_LIVE">🎛️ 联动上方 DIY 调音台实时配方</option>
+        <option value="FUSION_D_ELITE_4P">🧬 FUSION_D_ELITE_4P (四冠终极合体)</option>
+        <option value="P29_REAL_IS_OPT">🏆 P29_REAL_IS_OPT (无杠杆夏普冠军)</option>
+        <option value="X16_THERM">⚡ X16_THERM (现役冻结实盘)</option>
+        <option value="P32_BARBELL_CPPI">🚀🛡️ P32_BARBELL_CPPI (零杠杆哑铃)</option>
+        <option value="L3_PORTSTACK_16X">🔥 L3_PORTSTACK_16X (1.6x 收益叠加)</option>
+        <option value="D2_P29_VOL3_SHIELD">🛡️ D2_P29_VOL3_SHIELD (极低回撤盾)</option>
+        <option value="X16_CRYPTO_PEAD">💎 X16_CRYPTO_PEAD (路径3纯现货)</option>
+        <option value="SPY_BuyHold">📈 SPY_BuyHold (标普500基准)</option>
+      </select>
+      <div id="mcHorizonBtns" style="display:inline-flex;gap:4px">
+        <button type="button" class="ctrl-btn" data-mcyr="1">1年</button>
+        <button type="button" class="ctrl-btn on" data-mcyr="3">3年</button>
+        <button type="button" class="ctrl-btn" data-mcyr="5">5年</button>
+      </div>
+      <input type="number" id="mcCapitalInput" value="50000" min="1000" step="5000" title="初始投入本金 (USD)" style="width:92px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;font-size:12px">
+      <button type="button" class="ctrl-btn" id="mcRerollBtn">🎲 重新抽样</button>
+    </div>
+  </div>
+  <div class="hist-kpis" id="mcKpis"></div>
+  <div style="padding:10px 16px 16px">
+    <div class="small muted" style="margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+      <span id="mcChartTitle"><strong>📊 3,000 条未来路径财富分位扇形图（P5 倒霉底线 · P25–P75 核心带 · P50 中位数 · P95 幸运上限）</strong></span>
+      <span>🟢 P95 幸运 · 🔵 P50 中位数 · 🟠 P5 极度倒霉保底 · ⚪ 初始本金线</span>
+    </div>
+    <div id="mcChartWrap" style="border:1px solid #e4e7ee;border-radius:10px;padding:10px;min-height:235px"><div class="muted small">正在准备 3,000 次蒙特卡洛路径仿真…</div></div>
+    <div id="mcNote" class="small muted" style="margin-top:6px"></div>
+  </div>
+</section>
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 31 四冠王与终极合体 · Phase 29/30/25/24 完整实证（单次留出集）</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 覆盖无杠杆最高夏普(1.669)、加杠杆收益叠加(21.4%年化)、最高收益(39.0%年化)、极低回撤(-2.69%)与四冠终极合体</div>
+      <h2>🚀 全权限巅峰实验室：Phase 33 纯传统零加密 · Phase 31/32 四冠王与哑铃 · Phase 29/30/25/24 完整实证</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 覆盖纯传统零加密多资产、无杠杆最高夏普(1.669)、加杠杆收益叠加(21.4%年化)、极低回撤(-2.69%)与四冠终极合体</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="ctrl-btn on" data-fp="p32">🚀🛡️ Phase 32 · 高收益×低回撤哑铃</button>
+      <button type="button" class="ctrl-btn on" data-fp="p33">🌍 Phase 33 · 纯传统零加密</button>
+      <button type="button" class="ctrl-btn" data-fp="p32">🚀🛡️ Phase 32 · 高收益×低回撤哑铃</button>
       <button type="button" class="ctrl-btn" data-fp="p31">👑 Phase 31 · 四冠王与合体</button>
       <button type="button" class="ctrl-btn" data-fp="p29">🏆 Phase 29 · 零杠杆 1.666</button>
       <button type="button" class="ctrl-btn" data-fp="p30">🔬 Phase 30 · 6大机构引擎</button>
@@ -245,7 +283,7 @@
       <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
     </div>
   </div>
-  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24/25/29/30/31 lab…</div></div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–33 research lab…</div></div>
 </section>
 <section class="card" id="quantGuardCard">
   <div class="card-h">
@@ -262,7 +300,7 @@
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
-<script src="dashboard/ops_health_and_theme.js?v=20261217k"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261224a"></script>
 <script src="dashboard/cyber_theme.js?v=20261217y"></script>
 <script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
@@ -758,6 +796,9 @@ function initCurveChart(race){
       <text x="${padL}" y="${H-6}" fill="#64748b" font-size="10">${esc(ymList[0])}</text>
       <text x="${W-padR}" y="${H-6}" text-anchor="end" fill="#64748b" font-size="10">${esc(ymList[ymList.length-1])}</text>
     </svg>`;
+    const recipeSummary=LEGS.filter(l=>norm[l.id]>=0.01).map(l=>`${l.id.split('_')[0]} ${(norm[l.id]*100).toFixed(0)}%`).join(' + ');
+    window._getDiyMonthlyReturns=()=>({returns:mRets.slice(), label:`DIY 实时配方 (${recipeSummary})`});
+    window.dispatchEvent(new CustomEvent('diy-mixer-updated'));
   }
 
   document.querySelectorAll('[data-diypreset]').forEach(b=>{
@@ -793,6 +834,153 @@ function initCurveChart(race){
       });
       buildSliders();
       recompute();
+    }).catch(()=>{});
+})();
+
+/* ==================== MONTE CARLO 3,000-PATH BLOCK-BOOTSTRAP FAN CHART ==================== */
+(function initMonteCarloLab(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  let stratMonthly={}, horizonYrs=3, cap=50000, seed=20261224;
+
+  function mulberry32(a){
+    return function(){
+      let t=(a+=0x6D2B79F5);
+      t=Math.imul(t^(t>>>15), t|1);
+      t^=t+Math.imul(t^(t>>>7), t|61);
+      return ((t^(t>>>14))>>>0)/4294967296;
+    };
+  }
+  function pctile(sorted, p){
+    if(!sorted.length) return 0;
+    const idx=(sorted.length-1)*p;
+    const lo=Math.floor(idx), hi=Math.ceil(idx);
+    if(lo===hi) return sorted[lo];
+    return sorted[lo]+(sorted[hi]-sorted[lo])*(idx-lo);
+  }
+
+  function runSim(){
+    const sel=document.getElementById('mcStratSelect');
+    const kpiW=document.getElementById('mcKpis'), chartW=document.getElementById('mcChartWrap'), noteW=document.getElementById('mcNote');
+    if(!sel||!kpiW||!chartW) return;
+    const sid=sel.value||'DIY_LIVE';
+    let rets=[], label=sid;
+    if(sid==='DIY_LIVE' && typeof window._getDiyMonthlyReturns==='function'){
+      const o=window._getDiyMonthlyReturns();
+      rets=o.returns||[];
+      label=o.label||'DIY 实时配方';
+    } else {
+      rets=stratMonthly[sid]||[];
+      const opt=sel.options[sel.selectedIndex];
+      label=opt?opt.textContent:sid;
+    }
+    if(rets.length<12){
+      chartW.innerHTML='<div class="muted small">等待 10 年月度历史数据加载完成…</div>';
+      return;
+    }
+
+    const N=3000, M=horizonYrs*12, blockLen=3;
+    const rng=mulberry32(seed + horizonYrs*97 + sid.length*13);
+    const cols=Array.from({length:M+1}, ()=>new Float64Array(N));
+    let lossCnt=0, doubleCnt=0, dd15Cnt=0, sumMaxDd=0;
+    const maxStart=Math.max(1, rets.length - blockLen + 1);
+
+    for(let p=0; p<N; p++){
+      let nav=cap, peak=cap, mdd=0;
+      cols[0][p]=cap;
+      let m=0;
+      while(m<M){
+        const st=Math.floor(rng()*maxStart);
+        for(let k=0; k<blockLen && m<M; k++){
+          const r=rets[(st+k)%rets.length];
+          nav*=(1+r);
+          if(nav>peak) peak=nav;
+          const dd=nav/peak-1;
+          if(dd<mdd) mdd=dd;
+          m++;
+          cols[m][p]=nav;
+        }
+      }
+      if(nav<cap) lossCnt++;
+      if(nav>=cap*2) doubleCnt++;
+      if(mdd<=-0.15) dd15Cnt++;
+      sumMaxDd+=mdd;
+    }
+
+    const p5=[], p25=[], p50=[], p75=[], p95=[];
+    for(let m=0; m<=M; m++){
+      const arr=Array.from(cols[m]).sort((a,b)=>a-b);
+      p5.push(pctile(arr, 0.05));
+      p25.push(pctile(arr, 0.25));
+      p50.push(pctile(arr, 0.50));
+      p75.push(pctile(arr, 0.75));
+      p95.push(pctile(arr, 0.95));
+    }
+    const endP5=p5[M], endP50=p50[M], endP75=p75[M], endP95=p95[M];
+    const medTotRet=(endP50/cap-1)*100;
+    const medCagr=(Math.pow(endP50/cap, 1/horizonYrs)-1)*100;
+    const lossProb=100*lossCnt/N, dblProb=100*doubleCnt/N, dd15Prob=100*dd15Cnt/N, avgMdd=100*sumMaxDd/N;
+
+    kpiW.innerHTML=[
+      {k:`${horizonYrs}年后 P50 中位数预测市值`,v:`$${Math.round(endP50).toLocaleString()} (${fPct(medTotRet,1)})`,sub:`中位数隐含年化 ${fPct(medCagr,1)} · 初始本金 $${Math.round(cap).toLocaleString()}`},
+      {k:`${horizonYrs}年亏损概率 / >15%深跌概率`,v:`亏损 ${lossProb.toFixed(1)}% · 深跌 ${dd15Prob.toFixed(1)}%`,sub:`3,000 条路径平均中途最大回撤 ${avgMdd.toFixed(1)}%`},
+      {k:`${horizonYrs}年资产翻倍概率 (≥2x)`,v:`${dblProb.toFixed(1)}%`,sub:`P75 偏乐观情境市值 $${Math.round(endP75).toLocaleString()}`},
+      {k:'P5 极度倒霉保底 vs P95 幸运上限',v:`$${Math.round(endP5).toLocaleString()} — $${Math.round(endP95).toLocaleString()}`,sub:`90% 概率落在此区间 · P5 盈亏 ${fPct((endP5/cap-1)*100,1)}`},
+    ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+
+    // Render crisp inline SVG Fan Chart
+    const W=760, H=235, padL=58, padR=18, padT=14, padB=26;
+    const minV=Math.min(cap*0.92, ...p5)*0.96;
+    const maxV=Math.max(cap*1.08, ...p95)*1.04;
+    const sx=m=>padL+(m/M)*(W-padL-padR);
+    const sy=v=>H-padB-((v-minV)/Math.max(maxV-minV,1))*(H-padT-padB);
+    const linePts=arr=>arr.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+    const areaPts=(hi,lo)=>hi.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')+' '+lo.slice().reverse().map((v,i)=>`${sx(M-i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+    const yTicks=[minV, minV+(maxV-minV)*0.33, minV+(maxV-minV)*0.67, maxV];
+    const xTicks=[];
+    for(let y=0; y<=horizonYrs; y++) xTicks.push({m:y*12, txt:y===0?'起点':`第${y}年`});
+    const baseY=sy(cap);
+
+    chartW.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      ${yTicks.map(v=>`<line x1="${padL}" x2="${W-padR}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="rgba(148,163,184,.22)" stroke-dasharray="3,3"/><text x="${padL-7}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10.5">$${Math.round(v/1000)}k</text>`).join('')}
+      <line x1="${padL}" x2="${W-padR}" y1="${baseY.toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <polygon fill="rgba(14,165,233,0.13)" points="${areaPts(p95,p5)}"/>
+      <polygon fill="rgba(14,165,233,0.24)" points="${areaPts(p75,p25)}"/>
+      <polyline fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5,3" points="${linePts(p95)}"/>
+      <polyline fill="none" stroke="#f97316" stroke-width="1.8" stroke-dasharray="5,3" points="${linePts(p5)}"/>
+      <polyline fill="none" stroke="#0284c7" stroke-width="2.8" points="${linePts(p50)}"/>
+      <circle cx="${sx(M).toFixed(1)}" cy="${sy(endP50).toFixed(1)}" r="3.8" fill="#0284c7"/>
+      <circle cx="${sx(M).toFixed(1)}" cy="${sy(endP95).toFixed(1)}" r="3.0" fill="#16a34a"/>
+      <circle cx="${sx(M).toFixed(1)}" cy="${sy(endP5).toFixed(1)}" r="3.0" fill="#f97316"/>
+      ${xTicks.map(t=>`<text x="${sx(t.m).toFixed(1)}" y="${H-7}" text-anchor="${t.m===0?'start':(t.m===M?'end':'middle')}" fill="#64748b" font-size="10.5">${t.txt}</text>`).join('')}
+    </svg>`;
+    if(noteW) noteW.textContent=`📌 当前仿真对象：【${label}】 · 样本池：${rets.length} 个真实历史月度收益（3个月连续区块抽样 × 3,000 路径 · 种子 #${seed}）。提示：历史收益分布不构成未来收益保证，但 P5 下限与深跌概率可帮助您评估仓位心理承受度。`;
+  }
+
+  const sel=document.getElementById('mcStratSelect');
+  if(sel) sel.onchange=runSim;
+  document.querySelectorAll('#mcHorizonBtns button').forEach(b=>{
+    b.onclick=()=>{
+      horizonYrs=Number(b.getAttribute('data-mcyr'))||3;
+      document.querySelectorAll('#mcHorizonBtns button').forEach(x=>x.classList.toggle('on',x===b));
+      runSim();
+    };
+  });
+  const capInp=document.getElementById('mcCapitalInput');
+  if(capInp) capInp.addEventListener('input',()=>{ cap=Math.max(1000, Number(capInp.value)||50000); runSim(); });
+  const reroll=document.getElementById('mcRerollBtn');
+  if(reroll) reroll.onclick=()=>{ seed+=7919; runSim(); };
+  window.addEventListener('diy-mixer-updated',()=>{
+    if(sel && sel.value==='DIY_LIVE') runSim();
+  });
+
+  fetch('./dashboard/data/strategy_history_tearsheets.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null).then(d=>{
+      if(!d||!Array.isArray(d.strategies)) return;
+      d.strategies.forEach(s=>{
+        stratMonthly[s.id]=(s.monthly_detail||[]).map(m=>Number(m.return_pct||0)/100.0);
+      });
+      runSim();
     }).catch(()=>{});
 })();
 
@@ -855,11 +1043,11 @@ function initCurveChart(race){
     .then(r=>r.ok?r.json():null).then(d=>{ bsData=d; render(); }).catch(()=>{});
 })();
 
-/* ==================== PHASE 24 / 25 / 29 / 30 / 31 FULL-PERMISSION OFFLINE LAB ==================== */
+/* ==================== PHASE 24 / 25 / 29 / 30 / 31 / 32 / 33 FULL-PERMISSION OFFLINE LAB ==================== */
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let datasets={p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p32';
+  let datasets={p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p33';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
@@ -869,26 +1057,27 @@ function initCurveChart(race){
       + d.tracks.map(t=>{
           const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
           const dg=t.diagnostics||{};
-          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬四冠合体</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>')));
-          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || dg.pillar==='FUSION'))?'active':'';
+          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬四冠合体</span>':(cur==='p33'?'<span class="badge active">🌍零加密纯多</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>'))));
+          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || dg.pillar==='FUSION' || (cur==='p33' && !t.is_benchmark && Number(f.sharpe||0)>=1.25)))?'active':'';
           return `<tr class="${hi}"><td>${tag}</td><td><strong>${esc(t.id)}</strong></td><td style="white-space:normal;min-width:230px">${esc(t.name_zh)}</td><td style="text-align:right">${Number(t.corr_x16_oos??0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(f.cagr_pct,1)} / ${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right"><span style="color:#b91c1c;font-weight:700">${fPct(f.mdd_pct,1)}</span> / ${Number(f.calmar||0).toFixed(2)}</td><td style="text-align:right;font-weight:700;color:${(t.stress_2022_pct||0)>=0?'#15803d':'#b91c1c'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.5?'#15803d':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td></tr>`;
         }).join('') + `</tbody></table>`;
   };
   document.querySelectorAll('#fullPermTabs button').forEach(b=>{
     b.onclick=()=>{
-      cur=b.getAttribute('data-fp')||'p31';
+      cur=b.getAttribute('data-fp')||'p33';
       document.querySelectorAll('#fullPermTabs button').forEach(x=>x.classList.toggle('on',x===b));
       render();
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase33_no_crypto_pure_long.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase32_barbell_maxcagr_minmdd.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase31_four_champions_fusion.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase29_zero_leverage_150_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p32,p31,p29,p30,p25,p24])=>{ datasets={p32,p31,p29,p30,p25,p24}; render(); });
+  ]).then(([p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p33,p32,p31,p29,p30,p25,p24}; if(!p33) cur='p32'; render(); });
 })();
 
 /* ==================== PHASE 27 QUANT GUARD AST LOOKAHEAD & FACTOR IC DECAY ==================== */

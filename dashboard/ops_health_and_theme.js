@@ -97,6 +97,65 @@
       gap: 8px !important; margin: 0 0 10px 0 !important; padding: 0 !important;
       background: transparent !important; border: none !important; box-shadow: none !important;
     }
+
+    /* 1-Click Daily Quant Battle Report Button & Modal */
+    #dailyReportBtn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(56,189,248,.45); background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(37,99,235,.25); transition: transform .15s, box-shadow .15s;
+    }
+    #dailyReportBtn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(14,165,233,.4); }
+    #dailyReportModal {
+      display: none; position: fixed; inset: 0; z-index: 10000;
+      background: rgba(2,6,23,.68); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    #dailyReportModal.open { display: flex; }
+    .dr-box {
+      width: min(760px, 96vw); max-height: 88vh; display: flex; flex-direction: column;
+      border-radius: 16px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      box-shadow: 0 24px 64px rgba(0,0,0,.35); overflow: hidden;
+    }
+    html.dark-theme .dr-box {
+      background: #0b1326; color: #e2ecff; border-color: rgba(56,189,248,.38);
+      box-shadow: 0 24px 64px rgba(0,0,0,.65), 0 0 32px rgba(0,229,255,.15);
+    }
+    .dr-head {
+      padding: 14px 18px; border-bottom: 1px solid rgba(148,163,184,.25);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .dr-body { padding: 14px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .dr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .dr-kpi {
+      border: 1px solid rgba(148,163,184,.28); border-radius: 10px; padding: 8px 10px;
+      background: rgba(248,250,252,.85);
+    }
+    html.dark-theme .dr-kpi { background: rgba(15,23,42,.82); border-color: rgba(56,189,248,.25); }
+    .dr-kpi .k { font-size: 11px; color: #64748b; }
+    html.dark-theme .dr-kpi .k { color: #94a3b8; }
+    .dr-kpi .v { font-size: 15px; font-weight: 900; margin-top: 2px; }
+    #drTextarea {
+      width: 100%; min-height: 290px; resize: vertical; padding: 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      font: 12.5px/1.55 "JetBrains Mono",Consolas,"Microsoft YaHei",monospace;
+      box-sizing: border-box;
+    }
+    html.dark-theme #drTextarea {
+      background: #060b18; color: #dbeafe; border-color: rgba(56,189,248,.32);
+    }
+    .dr-foot {
+      padding: 12px 18px; border-top: 1px solid rgba(148,163,184,.25);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .dr-act {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    html.dark-theme .dr-act { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    .dr-act.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff !important; border-color: #38bdf8;
+    }
   `;
   const styleEl = document.createElement('style');
   styleEl.id = 'terminalDarkModeCss';
@@ -163,11 +222,12 @@
   function mountSystemTelemetryDock() {
     if (document.getElementById('sysTelemetryWrap')) return;
 
-    // 1) Create collapsed trigger button + flashing red alarm beacon inside top nav bar
+    // 1) Create collapsed trigger button + flashing red alarm beacon + Daily Report button inside top nav bar
     const wrap = document.createElement('span');
     wrap.id = 'sysTelemetryWrap';
     wrap.innerHTML =
-      '<button type="button" id="sysDockBtn" title="点击展开/收起全部自动化扫描与数据链路状态">🛰️ 系统状态 · 检测中 ▾</button>'
+      '<button type="button" id="dailyReportBtn" title="一键汇总实盘净值、在途分红、5因子温度计、29策略赛马与AI投委会决议，可直接复制到微信/飞书">📸 每日战报</button>'
+      + '<button type="button" id="sysDockBtn" title="点击展开/收起全部自动化扫描与数据链路状态">🛰️ 系统状态 · 检测中 ▾</button>'
       + '<span id="sysAlertBeacon" title="检测到自动化链路异常，点击左侧展开排查">🚨 警报</span>';
 
     const navSlot = document.getElementById('tabbar') ||
@@ -325,9 +385,165 @@
     });
   }
 
+  // =========================================================================
+  // 3. 1-Click Daily Quant Battle Report Modal (Live Alpaca + Divs + 29 Race + AI CIO)
+  // =========================================================================
+  function mountDailyReportModal() {
+    if (document.getElementById('dailyReportModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'dailyReportModal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', '美股量化每日战报卡片');
+    modal.innerHTML =
+      '<div class="dr-box">'
+      + '<div class="dr-head">'
+      + '<div><strong style="font-size:15px">📸 美股量化 · 每日实盘战报卡片</strong><div id="drSubtitle" style="font-size:11.5px;opacity:.75;margin-top:2px">正在拉取 Alpaca 实盘、在途分红、5因子温度计、29策略赛马与 AI 投委会最新数据…</div></div>'
+      + '<button type="button" class="dr-act" id="drCloseTop">✕ 关闭</button>'
+      + '</div>'
+      + '<div class="dr-body">'
+      + '<div class="dr-kpis" id="drKpis"></div>'
+      + '<textarea id="drTextarea" readonly spellcheck="false">正在生成战报…</textarea>'
+      + '</div>'
+      + '<div class="dr-foot">'
+      + '<span id="drCopyHint" style="font-size:12px;opacity:.82">可直接一键复制粘贴至微信 / 飞书 / Notion 复盘日志</span>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" class="dr-act" id="drRefreshBtn">🔄 重新汇总</button>'
+      + '<button type="button" class="dr-act primary" id="drCopyBtn">📋 一键复制战报</button>'
+      + '</div></div></div>';
+    document.body.appendChild(modal);
+
+    const closeModal = () => modal.classList.remove('open');
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.getElementById('drCloseTop').onclick = closeModal;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    const fUsd = v => '$' + Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fPct = (v, d = 2) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(d) + '%');
+
+    async function loadBattleReport() {
+      const sub = document.getElementById('drSubtitle');
+      const kpis = document.getElementById('drKpis');
+      const ta = document.getElementById('drTextarea');
+      const hint = document.getElementById('drCopyHint');
+      if (ta) ta.value = '⏳ 正在实时汇总 6 大生产数据管道…';
+      const ts = '?t=' + Date.now();
+      const get = u => fetch(u + ts, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const [broker, divs, mom, race, ai, rec] = await Promise.all([
+        get('./dashboard/data/broker_paper.json'),
+        get('./dashboard/data/holding_dividends.json'),
+        get('./dashboard/data/mom_stop12_5.json'),
+        get('./dashboard/data/x11_shadow_race.json'),
+        get('./dashboard/data/ai_committee_latest.json'),
+        get('./dashboard/data/reconcile_audit.json'),
+      ]);
+
+      const asof = (broker && broker.session_date_ny) || (mom && mom.signals && mom.signals.asof_date) || '—';
+      const acc = (broker && broker.account) || {};
+      const ds = (divs && divs.summary) || {};
+      const eqBroker = Number(acc.equity || ds.broker_equity_reported || 50000);
+      const pendDiv = Number(ds.pending_payout_broker_usd || 0);
+      const realEq = Number(ds.broker_equity_with_pending_div || (eqBroker + pendDiv));
+      const realRet = ds.total_return_with_div_pct != null ? Number(ds.total_return_with_div_pct) : ((realEq / 50000 - 1) * 100);
+      const sig = (mom && mom.signals) || {};
+      const th = sig.thermometer || {};
+      const regime = (mom && mom.regime) || th.gear || '—';
+      const thScore = th.score_100 != null ? `${Number(th.score_100).toFixed(1)}/100` : '—';
+      const posList = (broker && broker.positions) || [];
+      const raceList = ((race && race.strategies) || []).slice().sort((a, b) => Number(b.ytd_sharpe || -99) - Number(a.ytd_sharpe || -99));
+      const top3 = raceList.slice(0, 3);
+      const x16Race = raceList.find(s => s.id === 'X16_THERM');
+      const spyRace = (race && race.spy_benchmark) || {};
+      const cio = (ai && ai.cio_proposal) || {};
+      const rv = (ai && ai.risk_verdict) || {};
+      const rh = (rec && rec.rolling_health) || {};
+
+      if (sub) sub.textContent = `截面日期 ${asof} (纽约时间) · 现役冻结策略 X16_THERM (US-50000-001 · 1.0x 零杠杆)`;
+      if (kpis) {
+        kpis.innerHTML = [
+          { k: '真实含息总净值', v: `${fUsd(realEq)} (${fPct(realRet, 2)})`, c: realRet >= 0 ? '#16a34a' : '#dc2626' },
+          { k: 'Alpaca 券商 / 在途分红', v: `${fUsd(eqBroker)} / +${fUsd(pendDiv)}`, c: '' },
+          { k: '5因子牛熊温度计', v: `${thScore} · ${regime}`, c: /BULL/i.test(regime) ? '#16a34a' : '#d97706' },
+          { k: '模拟→实盘验收门控', v: `${rh.sessions_tracked ?? '—'}/20 日 · ${(rec && rec.health_status) || '—'}`, c: '#0284c7' },
+        ].map(x => `<div class="dr-kpi"><div class="k">${esc(x.k)}</div><div class="v" style="${x.c ? 'color:' + x.c : ''}">${esc(x.v)}</div></div>`).join('');
+      }
+
+      const posLines = posList.length
+        ? posList.map(p => {
+            const stopStr = p.open_stop_price ? `GTC止损 $${Number(p.open_stop_price).toFixed(2)} (安全垫 ${p.stop_cushion_pct}%)` : (p.stop_policy || '现金等价物免止损');
+            return `  • ${p.symbol} ${p.qty}股 (${Number(p.weight_pct || 0).toFixed(1)}%) | 现价 $${Number(p.current_price || 0).toFixed(2)} | 浮盈 ${fPct(p.unrealized_plpc, 2)} | ${stopStr}`;
+          }).join('\n')
+        : '  • 当前 100% 现金空仓观望';
+
+      const top3Lines = top3.length
+        ? top3.map((s, idx) => `  ${idx + 1}. ${s.id}: YTD ${fPct(s.ytd_return_pct, 2)} | 夏普 ${Number(s.ytd_sharpe || 0).toFixed(2)} | 回撤 ${fPct(s.ytd_mdd_pct, 2)}`).join('\n')
+        : '  • 暂无赛马数据';
+
+      const text = [
+        `📊 【美股量化每日战报 · ${asof}】`,
+        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+        `💰 1. 账户真实净值（含在途分红）`,
+        `  • Alpaca 券商账面：${fUsd(eqBroker)}（现金 ${fUsd(acc.cash)}）`,
+        `  • 在途除息分红：+${fUsd(pendDiv)}`,
+        `  • 真实含息总净值：${fUsd(realEq)}（累计 ${fPct(realRet, 2)}）`,
+        `  • 纸面↔券商对账：${(rec && rec.health_status) || '—'}（已验证 ${rh.sessions_tracked ?? '—'}/20 交易日，均滑点 ${rh.mean_slippage_bps ?? '—'} bps）`,
+        ``,
+        `🛡️ 2. 现役实仓与黑天鹅止损（X16_THERM · 1.0x 零杠杆）`,
+        posLines,
+        ``,
+        `🌡️ 3. 宏观体制与 5 因子牛熊温度计`,
+        `  • 综合评分：${thScore} → 档位：【${regime}】`,
+        `  • SPY $${sig.spy_close ?? '—'} vs SMA200 $${sig.spy_sma200 ?? '—'} (${fPct(sig.spy_vs_sma200_pct, 2)}) | VIX ${sig.vix_latest ?? '—'} | 3M美债 ${sig.irx_pct ?? '—'}%`,
+        ``,
+        `🏁 4. 29 策略每日影子赛马（2026 YTD 夏普前三）`,
+        top3Lines,
+        `  • 现役 X16_THERM：YTD ${x16Race ? fPct(x16Race.ytd_return_pct, 2) : '—'} (SR ${x16Race ? Number(x16Race.ytd_sharpe || 0).toFixed(2) : '—'}) vs 标普 SPY ${fPct(spyRace.ytd_return_pct, 2)}`,
+        ``,
+        `🤖 5. 四角色 AI 投委会终审结论（${(ai && ai.asof_date) || asof}）`,
+        `  • 模式：${cio.mode || '—'} | 置信度：${cio.confidence != null ? Math.round(cio.confidence * 100) + '%' : '—'} | 风控笼：${rv.checks_passed ?? '—'}/${rv.checks_total ?? 10} (${rv.status || '—'})`,
+        `  • 终审纪要：${cio.thesis || '—'}`,
+        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+        `🔗 看板直达：https://wijouyang-lab.github.io/us/`,
+      ].join('\n');
+
+      if (ta) ta.value = text;
+      if (hint) hint.textContent = '✅ 已同步最新 6 路实盘与研究数据，点击右侧按钮一键复制。';
+    }
+
+    const openBtn = document.getElementById('dailyReportBtn');
+    if (openBtn) {
+      openBtn.onclick = () => {
+        modal.classList.add('open');
+        loadBattleReport();
+      };
+    }
+    const refBtn = document.getElementById('drRefreshBtn');
+    if (refBtn) refBtn.onclick = loadBattleReport;
+    const copyBtn = document.getElementById('drCopyBtn');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        const ta = document.getElementById('drTextarea');
+        const hint = document.getElementById('drCopyHint');
+        if (!ta) return;
+        const txt = ta.value || '';
+        const ok = () => {
+          copyBtn.textContent = '✅ 已复制战报';
+          if (hint) hint.textContent = '✅ 战报已复制到剪贴板，可直接粘贴发送！';
+          setTimeout(() => { copyBtn.textContent = '📋 一键复制战报'; }, 2400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok).catch(() => { ta.select(); document.execCommand('copy'); ok(); });
+        } else {
+          ta.select(); document.execCommand('copy'); ok();
+        }
+      };
+    }
+  }
+
   function init() {
     mountThemeToggle();
     mountSystemTelemetryDock();
+    mountDailyReportModal();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

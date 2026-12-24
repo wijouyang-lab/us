@@ -1,0 +1,433 @@
+{
+  "schema": "phase33_no_crypto_pure_long.v1",
+  "generated_at": "2026-12-24T06:05:09Z",
+  "strictly_offline_research": true,
+  "zero_leverage_enforced": true,
+  "zero_shorting_enforced": true,
+  "zero_crypto_enforced": true,
+  "all_tracks_100pct_real_prices": true,
+  "runtime_sec": 146.2,
+  "best_pure_traditional_id": "T6_X16_AW_PEAD",
+  "best_pure_traditional_sharpe": 1.108,
+  "t7_is_frozen_weights": {
+    "X16_ENTROPY20": 0.6376,
+    "E3_SEC_PEAD": 0.0397,
+    "T2_US_QUALITY": 0.0494,
+    "T3_SECTOR_TOP3": 0.016,
+    "T4_ALLWEATHER": 0.2513
+  },
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略（无加密）",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.147,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.75,
+        "cagr_pct": 14.16,
+        "sharpe": 1.015,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.735
+      },
+      "full_2017_2026": {
+        "return_pct": 256.67,
+        "cagr_pct": 13.63,
+        "sharpe": 1.159,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.24,
+        "calmar": 1.546
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "name_zh": "【现役数学冠军】1.0x 纯多头 + 20% 谱熵（无加密）",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.184,
+      "corr_x16_oos": 0.985,
+      "stress_2022_pct": -1.39,
+      "is_2017_2021": {
+        "return_pct": 85.8,
+        "cagr_pct": 13.2,
+        "sharpe": 1.462,
+        "mdd_pct": -8.41,
+        "vol_pct": 7.98,
+        "calmar": 1.57
+      },
+      "oos_2022_2026": {
+        "return_pct": 81.61,
+        "cagr_pct": 12.79,
+        "sharpe": 0.989,
+        "mdd_pct": -8.33,
+        "vol_pct": 8.54,
+        "calmar": 1.537
+      },
+      "full_2017_2026": {
+        "return_pct": 237.44,
+        "cagr_pct": 13.0,
+        "sharpe": 1.218,
+        "mdd_pct": -8.41,
+        "vol_pct": 8.26,
+        "calmar": 1.545
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "T1_GLOBAL_EXUS",
+      "name_zh": "【纯传统·全球股指】欧洲VGK/日本EWJ/印度INDA/黄金美元动量",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.285,
+      "corr_x16_oos": 0.494,
+      "stress_2022_pct": -3.88,
+      "is_2017_2021": {
+        "return_pct": 42.55,
+        "cagr_pct": 7.35,
+        "sharpe": 0.634,
+        "mdd_pct": -24.79,
+        "vol_pct": 10.39,
+        "calmar": 0.297
+      },
+      "oos_2022_2026": {
+        "return_pct": 37.78,
+        "cagr_pct": 6.68,
+        "sharpe": 0.272,
+        "mdd_pct": -13.35,
+        "vol_pct": 11.77,
+        "calmar": 0.5
+      },
+      "full_2017_2026": {
+        "return_pct": 96.41,
+        "cagr_pct": 7.02,
+        "sharpe": 0.441,
+        "mdd_pct": -24.79,
+        "vol_pct": 11.1,
+        "calmar": 0.283
+      },
+      "diagnostics": {
+        "avg_risk_invested_pct": 88.9,
+        "universe": [
+          "VGK",
+          "EWJ",
+          "INDA",
+          "EFA",
+          "EEM",
+          "GLD",
+          "UUP"
+        ]
+      }
+    },
+    {
+      "id": "T2_US_QUALITY",
+      "name_zh": "【纯传统·质量红利】QUAL/USMV/SCHD/黄金美债美元轮动",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.301,
+      "corr_x16_oos": 0.609,
+      "stress_2022_pct": -2.72,
+      "is_2017_2021": {
+        "return_pct": 44.16,
+        "cagr_pct": 7.6,
+        "sharpe": 0.601,
+        "mdd_pct": -19.73,
+        "vol_pct": 11.55,
+        "calmar": 0.385
+      },
+      "oos_2022_2026": {
+        "return_pct": 54.24,
+        "cagr_pct": 9.14,
+        "sharpe": 0.573,
+        "mdd_pct": -10.43,
+        "vol_pct": 9.05,
+        "calmar": 0.876
+      },
+      "full_2017_2026": {
+        "return_pct": 122.37,
+        "cagr_pct": 8.36,
+        "sharpe": 0.585,
+        "mdd_pct": -19.73,
+        "vol_pct": 10.38,
+        "calmar": 0.424
+      },
+      "diagnostics": {
+        "avg_risk_invested_pct": 93.1,
+        "universe": [
+          "QUAL",
+          "USMV",
+          "SCHD",
+          "SPY",
+          "GLD",
+          "UUP",
+          "TLT"
+        ]
+      }
+    },
+    {
+      "id": "T3_SECTOR_TOP3",
+      "name_zh": "【纯传统·行业轮动】美股10大GICS行业ETF强动量Top3",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.572,
+      "corr_x16_oos": 0.408,
+      "stress_2022_pct": -20.6,
+      "is_2017_2021": {
+        "return_pct": 32.09,
+        "cagr_pct": 5.73,
+        "sharpe": 0.352,
+        "mdd_pct": -32.49,
+        "vol_pct": 16.95,
+        "calmar": 0.176
+      },
+      "oos_2022_2026": {
+        "return_pct": -16.54,
+        "cagr_pct": -3.58,
+        "sharpe": -0.486,
+        "mdd_pct": -28.28,
+        "vol_pct": 13.71,
+        "calmar": -0.127
+      },
+      "full_2017_2026": {
+        "return_pct": 10.25,
+        "cagr_pct": 0.99,
+        "sharpe": -0.021,
+        "mdd_pct": -32.49,
+        "vol_pct": 15.42,
+        "calmar": 0.03
+      },
+      "diagnostics": {
+        "avg_risk_invested_pct": 92.1,
+        "universe": [
+          "XLK",
+          "XLV",
+          "XLF",
+          "XLE",
+          "XLI",
+          "XLP",
+          "XLU",
+          "XLY",
+          "XLB",
+          "VNQ"
+        ]
+      }
+    },
+    {
+      "id": "T4_ALLWEATHER",
+      "name_zh": "【纯传统·全球全天候】12大跨国股/商品/美债/美元趋势Top5",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.257,
+      "corr_x16_oos": 0.639,
+      "stress_2022_pct": -6.24,
+      "is_2017_2021": {
+        "return_pct": 67.45,
+        "cagr_pct": 10.87,
+        "sharpe": 1.132,
+        "mdd_pct": -9.81,
+        "vol_pct": 8.51,
+        "calmar": 1.107
+      },
+      "oos_2022_2026": {
+        "return_pct": 43.55,
+        "cagr_pct": 7.57,
+        "sharpe": 0.392,
+        "mdd_pct": -8.0,
+        "vol_pct": 9.69,
+        "calmar": 0.946
+      },
+      "full_2017_2026": {
+        "return_pct": 140.37,
+        "cagr_pct": 9.21,
+        "sharpe": 0.738,
+        "mdd_pct": -9.81,
+        "vol_pct": 9.12,
+        "calmar": 0.939
+      },
+      "diagnostics": {
+        "avg_risk_invested_pct": 91.7,
+        "universe": [
+          "SPY",
+          "QQQ",
+          "VGK",
+          "EWJ",
+          "INDA",
+          "GLD",
+          "SLV",
+          "DBC",
+          "UUP",
+          "TLT",
+          "IEF",
+          "TIP"
+        ]
+      }
+    },
+    {
+      "id": "T5_X16_GLOBAL_MIX",
+      "name_zh": "【纯传统零加密合体A】60% ENT20 + 15% 全球 + 15% 质量 + 10% 行业",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.256,
+      "corr_x16_oos": 0.896,
+      "stress_2022_pct": -3.92,
+      "is_2017_2021": {
+        "return_pct": 67.53,
+        "cagr_pct": 10.88,
+        "sharpe": 1.153,
+        "mdd_pct": -11.07,
+        "vol_pct": 8.35,
+        "calmar": 0.983
+      },
+      "oos_2022_2026": {
+        "return_pct": 58.45,
+        "cagr_pct": 9.73,
+        "sharpe": 0.694,
+        "mdd_pct": -8.83,
+        "vol_pct": 8.15,
+        "calmar": 1.102
+      },
+      "full_2017_2026": {
+        "return_pct": 165.45,
+        "cagr_pct": 10.31,
+        "sharpe": 0.927,
+        "mdd_pct": -11.07,
+        "vol_pct": 8.25,
+        "calmar": 0.931
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "T6_X16_AW_PEAD",
+      "name_zh": "【纯传统零加密合体B】65% ENT20 + 20% 全球全天候 + 15% 官方SEC PEAD",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.24,
+      "corr_x16_oos": 0.912,
+      "stress_2022_pct": -2.01,
+      "is_2017_2021": {
+        "return_pct": 72.09,
+        "cagr_pct": 11.48,
+        "sharpe": 1.341,
+        "mdd_pct": -9.27,
+        "vol_pct": 7.53,
+        "calmar": 1.238
+      },
+      "oos_2022_2026": {
+        "return_pct": 69.89,
+        "cagr_pct": 11.29,
+        "sharpe": 0.885,
+        "mdd_pct": -7.6,
+        "vol_pct": 7.96,
+        "calmar": 1.485
+      },
+      "full_2017_2026": {
+        "return_pct": 192.37,
+        "cagr_pct": 11.38,
+        "sharpe": 1.108,
+        "mdd_pct": -9.27,
+        "vol_pct": 7.75,
+        "calmar": 1.227
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "T7_PURE_TRAD_IS_OPT",
+      "name_zh": "【纯传统零加密IS定权】仅用2017-2021定权 -> 盲考2022-2026 (0加密0做空0杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.224,
+      "corr_x16_oos": 0.928,
+      "stress_2022_pct": -2.88,
+      "is_2017_2021": {
+        "return_pct": 75.08,
+        "cagr_pct": 11.86,
+        "sharpe": 1.378,
+        "mdd_pct": -9.36,
+        "vol_pct": 7.58,
+        "calmar": 1.268
+      },
+      "oos_2022_2026": {
+        "return_pct": 66.76,
+        "cagr_pct": 10.87,
+        "sharpe": 0.834,
+        "mdd_pct": -7.79,
+        "vol_pct": 8.0,
+        "calmar": 1.395
+      },
+      "full_2017_2026": {
+        "return_pct": 191.96,
+        "cagr_pct": 11.37,
+        "sharpe": 1.1,
+        "mdd_pct": -9.36,
+        "vol_pct": 7.8,
+        "calmar": 1.215
+      },
+      "diagnostics": {
+        "is_frozen_weights": {
+          "X16_ENTROPY20": 0.6376,
+          "E3_SEC_PEAD": 0.0397,
+          "T2_US_QUALITY": 0.0494,
+          "T3_SECTOR_TOP3": 0.016,
+          "T4_ALLWEATHER": 0.2513
+        }
+      }
+    },
+    {
+      "id": "T8_PURE_TRAD_VOLMAN",
+      "name_zh": "【纯传统零加密控波版】T7 叠加 7.2% 因果波动率控舱 (≤1.0x 零杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.183,
+      "corr_x16_oos": 0.902,
+      "stress_2022_pct": -2.09,
+      "is_2017_2021": {
+        "return_pct": 54.9,
+        "cagr_pct": 9.15,
+        "sharpe": 1.321,
+        "mdd_pct": -6.49,
+        "vol_pct": 5.97,
+        "calmar": 1.411
+      },
+      "oos_2022_2026": {
+        "return_pct": 53.26,
+        "cagr_pct": 9.0,
+        "sharpe": 0.76,
+        "mdd_pct": -6.68,
+        "vol_pct": 6.39,
+        "calmar": 1.347
+      },
+      "full_2017_2026": {
+        "return_pct": 137.4,
+        "cagr_pct": 9.08,
+        "sharpe": 1.032,
+        "mdd_pct": -6.68,
+        "vol_pct": 6.18,
+        "calmar": 1.359
+      },
+      "diagnostics": {
+        "avg_gross_lev": 0.85,
+        "max_gross_lev": 1.0,
+        "target_vol_pct": 7.2
+      }
+    }
+  ]
+}
