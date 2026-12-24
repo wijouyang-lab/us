@@ -1,7 +1,31 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T06:14:05Z",
+  "generated_at": "2026-12-24T06:22:16Z",
   "market_news": [
+    {
+      "headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "datetime": 1798093269,
+      "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "AI 算力与半导体资本开支扩张"
+        },
+        {
+          "ticker": "XLU",
+          "name_zh": "公用事业",
+          "dir": "bullish",
+          "reason": "数据中心用电拉动电力公用事业"
+        }
+      ]
+    },
     {
       "headline": "The controversial Rosebank oil field in Britain highlights a global energy tension",
       "source": "CNBC Top News",
@@ -54,30 +78,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
-      "datetime": 1798089474,
-      "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
         }
       ]
     },
@@ -309,17 +309,6 @@
       ]
     },
     {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1798062343,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
-    {
       "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
@@ -442,6 +431,17 @@
           "reason": "必选消费利好催化"
         }
       ]
+    },
+    {
+      "headline": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOODhHN3hsalY0c0tvTUdxU09GaXJBT01lbjVnVU85WUZYLXFYaDV0Nzl1dUdmZFpOR3ZRMTZ6TlltaWZiRC1va1EzdW02dDF5R1NFbmdodEYwSHlwdS0xUm8tOEYzYUsyWTU5T2h1S21iLW9tWUtQOW1zUnltYU9UVE9FNEtVYS1ib2c3YmY2c0VFV1E?oc=5",
+      "datetime": 1798044169,
+      "summary": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标普 500 指数今年盈利，六大银行股全部下跌",
+      "sector_impacts": []
     },
     {
       "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
@@ -1565,6 +1565,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
             "dir": "bearish",
             "title": "AI is accelerating cyberattacks — experts warn of even more damage in ",
             "reason": "科技/半导体利空承压"
@@ -1573,11 +1578,6 @@
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
@@ -1663,6 +1663,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
             "dir": "bearish",
             "title": "AI is accelerating cyberattacks — experts warn of even more damage in ",
             "reason": "科技/半导体利空承压"
@@ -1671,11 +1676,6 @@
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
