@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T22:27:59+00:00",
-  "asof_date": "2026-12-23",
+  "generated_at": "2026-12-24T22:31:35+00:00",
+  "asof_date": "2026-12-24",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
     {
       "id": "X15_APEX",
-      "ytd_return_pct": 17.41,
-      "ytd_sharpe": 1.036,
+      "ytd_return_pct": 17.26,
+      "ytd_sharpe": 1.02,
       "ytd_mdd_pct": -5.26,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -15,8 +15,8 @@
     },
     {
       "id": "X16_THERM",
-      "ytd_return_pct": 19.1,
-      "ytd_sharpe": 1.158,
+      "ytd_return_pct": 18.95,
+      "ytd_sharpe": 1.142,
       "ytd_mdd_pct": -5.25,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -24,8 +24,8 @@
     },
     {
       "id": "X16_THERM_IBIT5",
-      "ytd_return_pct": 17.32,
-      "ytd_sharpe": 1.011,
+      "ytd_return_pct": 17.17,
+      "ytd_sharpe": 0.995,
       "ytd_mdd_pct": -6.47,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -33,7 +33,7 @@
     },
     {
       "id": "SPY",
-      "ytd_return_pct": 7.5,
+      "ytd_return_pct": 8.35,
       "ytd_sharpe": null,
       "ytd_mdd_pct": -11.62,
       "win_months": "7/12",
@@ -68,7 +68,7 @@
       "2026-09": 2.71,
       "2026-10": 2.58,
       "2026-11": -4.8,
-      "2026-12": 1.71
+      "2026-12": 1.58
     },
     "X16_THERM": {
       "2026-01": 10.09,
@@ -82,7 +82,7 @@
       "2026-09": 2.68,
       "2026-10": 2.59,
       "2026-11": -5.06,
-      "2026-12": 1.72
+      "2026-12": 1.59
     },
     "X16_THERM_IBIT5": {
       "2026-01": 10.09,
@@ -96,7 +96,7 @@
       "2026-09": 2.87,
       "2026-10": 2.29,
       "2026-11": -6.23,
-      "2026-12": 1.56
+      "2026-12": 1.43
     },
     "SPY": {
       "2026-01": 1.4,
@@ -110,7 +110,7 @@
       "2026-09": -0.37,
       "2026-10": 0.71,
       "2026-11": -6.61,
-      "2026-12": 2.18
+      "2026-12": 2.98
     }
   },
   "underwater_curves": {
@@ -273,7 +273,7 @@
       {
         "date": "2026-08-17",
         "dd_pct": -3.77,
-        "nav": 57549.38
+        "nav": 57549.37
       },
       {
         "date": "2026-08-24",
@@ -364,6 +364,11 @@
         "date": "2026-12-23",
         "dd_pct": -3.17,
         "nav": 58704.84
+      },
+      {
+        "date": "2026-12-24",
+        "dd_pct": -3.3,
+        "nav": 58629.27
       }
     ],
     "X16_THERM": [
@@ -616,6 +621,11 @@
         "date": "2026-12-23",
         "dd_pct": -3.43,
         "nav": 59549.56
+      },
+      {
+        "date": "2026-12-24",
+        "dd_pct": -3.55,
+        "nav": 59472.9
       }
     ],
     "X16_THERM_AR": [
@@ -868,6 +878,11 @@
         "date": "2026-12-23",
         "dd_pct": -3.43,
         "nav": 59549.56
+      },
+      {
+        "date": "2026-12-24",
+        "dd_pct": -3.55,
+        "nav": 59472.9
       }
     ],
     "SPY": [
@@ -1120,136 +1135,141 @@
         "date": "2026-12-23",
         "dd_pct": -5.73,
         "nav": 53752.36
+      },
+      {
+        "date": "2026-12-24",
+        "dd_pct": -4.99,
+        "nav": 54176.12
       }
     ]
   },
   "quantstats_metrics": [
     {
       "id": "X16_THERM",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 19.1,
+      "ytd_return_pct": 18.95,
       "ytd_mdd_pct": -5.25,
-      "ann_vol_pct": 11.96,
-      "sharpe": 1.158,
-      "sortino": 1.88,
-      "calmar": 3.84,
-      "omega": 1.52,
+      "ann_vol_pct": 11.95,
+      "sharpe": 1.142,
+      "sortino": 1.86,
+      "calmar": 3.79,
+      "omega": 1.51,
       "tail_ratio": 1.42,
       "var_95_pct": -2.52,
       "cvar_95_pct": -2.75,
-      "profit_factor": 1.73,
-      "win_period_pct": 59.2,
+      "profit_factor": 1.72,
+      "win_period_pct": 58.0,
       "max_consec_loss": 4,
       "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.215,
-      "alpha_ann_pct": 12.49
+      "beta_vs_spy": 0.213,
+      "alpha_ann_pct": 12.15
     },
     {
       "id": "X16_THERM_AR",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 19.1,
+      "ytd_return_pct": 18.95,
       "ytd_mdd_pct": -5.25,
-      "ann_vol_pct": 11.96,
-      "sharpe": 1.158,
-      "sortino": 1.88,
-      "calmar": 3.84,
-      "omega": 1.52,
+      "ann_vol_pct": 11.95,
+      "sharpe": 1.142,
+      "sortino": 1.86,
+      "calmar": 3.79,
+      "omega": 1.51,
       "tail_ratio": 1.42,
       "var_95_pct": -2.52,
       "cvar_95_pct": -2.75,
-      "profit_factor": 1.73,
-      "win_period_pct": 59.2,
+      "profit_factor": 1.72,
+      "win_period_pct": 58.0,
       "max_consec_loss": 4,
       "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.215,
-      "alpha_ann_pct": 12.49
+      "beta_vs_spy": 0.213,
+      "alpha_ann_pct": 12.15
     },
     {
       "id": "X16_DEF_CTA20",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 20.9,
+      "ytd_return_pct": 20.72,
       "ytd_mdd_pct": -8.42,
-      "ann_vol_pct": 13.43,
-      "sharpe": 1.244,
-      "sortino": 1.89,
-      "calmar": 2.62,
-      "omega": 1.58,
-      "tail_ratio": 1.66,
-      "var_95_pct": -2.49,
+      "ann_vol_pct": 13.42,
+      "sharpe": 1.227,
+      "sortino": 1.86,
+      "calmar": 2.59,
+      "omega": 1.57,
+      "tail_ratio": 1.67,
+      "var_95_pct": -2.47,
       "cvar_95_pct": -3.5,
-      "profit_factor": 1.78,
-      "win_period_pct": 61.2,
+      "profit_factor": 1.77,
+      "win_period_pct": 60.0,
       "max_consec_loss": 4,
       "best_period_pct": 4.53,
       "worst_period_pct": -5.12,
-      "beta_vs_spy": 0.194,
-      "alpha_ann_pct": 14.49
+      "beta_vs_spy": 0.192,
+      "alpha_ann_pct": 14.13
     },
     {
       "id": "X15_APEX",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 17.41,
+      "ytd_return_pct": 17.26,
       "ytd_mdd_pct": -5.26,
-      "ann_vol_pct": 11.47,
-      "sharpe": 1.036,
-      "sortino": 1.66,
-      "calmar": 3.49,
-      "omega": 1.47,
-      "tail_ratio": 1.34,
+      "ann_vol_pct": 11.46,
+      "sharpe": 1.02,
+      "sortino": 1.63,
+      "calmar": 3.45,
+      "omega": 1.46,
+      "tail_ratio": 1.33,
       "var_95_pct": -2.35,
       "cvar_95_pct": -2.97,
-      "profit_factor": 1.68,
-      "win_period_pct": 57.1,
+      "profit_factor": 1.67,
+      "win_period_pct": 56.0,
       "max_consec_loss": 4,
       "best_period_pct": 3.76,
       "worst_period_pct": -3.39,
-      "beta_vs_spy": 0.231,
-      "alpha_ann_pct": 10.86
+      "beta_vs_spy": 0.229,
+      "alpha_ann_pct": 10.51
     },
     {
       "id": "X7_TRIN_ME",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 2.66,
+      "ytd_return_pct": 2.53,
       "ytd_mdd_pct": -13.52,
-      "ann_vol_pct": 13.88,
-      "sharpe": -0.097,
-      "sortino": -0.25,
-      "calmar": 0.21,
-      "omega": 0.94,
-      "tail_ratio": 0.94,
-      "var_95_pct": -3.25,
+      "ann_vol_pct": 13.86,
+      "sharpe": -0.106,
+      "sortino": -0.26,
+      "calmar": 0.2,
+      "omega": 0.93,
+      "tail_ratio": 0.95,
+      "var_95_pct": -3.19,
       "cvar_95_pct": -4.05,
-      "profit_factor": 1.04,
-      "win_period_pct": 51.0,
+      "profit_factor": 1.03,
+      "win_period_pct": 50.0,
       "max_consec_loss": 6,
       "best_period_pct": 4.31,
       "worst_period_pct": -4.63,
-      "beta_vs_spy": 0.331,
-      "alpha_ann_pct": -4.06
+      "beta_vs_spy": 0.33,
+      "alpha_ann_pct": -4.46
     },
     {
       "id": "SPY",
-      "periods": 49,
+      "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 7.5,
+      "ytd_return_pct": 8.35,
       "ytd_mdd_pct": -11.62,
-      "ann_vol_pct": 13.81,
-      "sharpe": 0.328,
-      "sortino": 0.53,
-      "calmar": 0.68,
-      "omega": 1.13,
+      "ann_vol_pct": 13.8,
+      "sharpe": 0.386,
+      "sortino": 0.63,
+      "calmar": 0.75,
+      "omega": 1.15,
       "tail_ratio": 1.36,
-      "var_95_pct": -2.48,
+      "var_95_pct": -2.47,
       "cvar_95_pct": -3.04,
-      "profit_factor": 1.25,
-      "win_period_pct": 44.9,
+      "profit_factor": 1.28,
+      "win_period_pct": 46.0,
       "max_consec_loss": 5,
       "best_period_pct": 5.5,
       "worst_period_pct": -3.95,
@@ -1323,13 +1343,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 1057.26,
       "entry_date": "2026-12-11",
-      "hold_days": 12,
+      "hold_days": 13,
       "entry_price": 30.12,
-      "last_price": 29.75,
-      "return_pct": -1.24,
-      "market_value": 31453.53,
-      "weight_pct": 63.57,
-      "unrealized_pnl": -428.32,
+      "last_price": 29.68,
+      "return_pct": -1.48,
+      "market_value": 31379.52,
+      "weight_pct": 63.5,
+      "unrealized_pnl": -502.33,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1339,13 +1359,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 210.45,
       "entry_date": "2026-12-11",
-      "hold_days": 12,
+      "hold_days": 13,
       "entry_price": 81.44,
-      "last_price": 81.08,
-      "return_pct": -0.44,
-      "market_value": 17063.31,
-      "weight_pct": 34.49,
-      "unrealized_pnl": -92.9,
+      "last_price": 81.13,
+      "return_pct": -0.38,
+      "market_value": 17073.83,
+      "weight_pct": 34.55,
+      "unrealized_pnl": -82.38,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1359,7 +1379,7 @@
       "csv_entry_price": 81.44,
       "broker_entry_price": 81.33,
       "slippage_bps": -13.5,
-      "weight_diff_pct": -0.07
+      "weight_diff_pct": -0.08
     },
     {
       "symbol": "UUP",
@@ -1368,22 +1388,22 @@
       "csv_entry_price": 30.125,
       "broker_entry_price": 30.18,
       "slippage_bps": 18.3,
-      "weight_diff_pct": -0.35
+      "weight_diff_pct": -0.34
     }
   ],
   "reconcile_summary": {
     "health_status": "HEALTHY_ALIGNED",
     "equity_parity": {
-      "csv_equity": 49478.78,
+      "csv_equity": 49415.29,
       "csv_cash": 961.94,
-      "broker_equity": 49475.37,
+      "broker_equity": 49435.14,
       "broker_cash": 1171.33,
-      "diff_usd": -3.41,
-      "diff_pct": -0.007
+      "diff_usd": 19.85,
+      "diff_pct": 0.04
     },
     "weighted_slippage_bps": 7.1,
     "rolling_health": {
-      "sessions_tracked": 11,
+      "sessions_tracked": 12,
       "max_abs_equity_diff_pct": 0.596,
       "mean_slippage_bps": 6.5,
       "live_readiness_gates": {

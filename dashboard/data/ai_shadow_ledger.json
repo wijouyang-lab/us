@@ -1,27 +1,27 @@
 {
   "schema": "ai_shadow_ledger.v1",
-  "generated_at": "2026-12-23T22:28:05Z",
-  "last_asof_date": "2026-12-23",
+  "generated_at": "2026-12-24T22:31:44Z",
+  "last_asof_date": "2026-12-24",
   "isolated_shadow_only": true,
   "initial_capital": 50000.0,
-  "equity": 49579.5,
+  "equity": 49515.9,
   "cash": 855.54,
-  "market_value": 48723.96,
-  "return_pct": -0.84,
+  "market_value": 48660.36,
+  "return_pct": -0.97,
   "friction_bps_one_way": 15,
   "integer_shares_only": true,
   "positions": {
     "SHY": {
       "shares": 212,
       "avg_price": 81.5,
-      "last_price": 81.08,
-      "market_value": 17188.96
+      "last_price": 81.13,
+      "market_value": 17199.56
     },
     "UUP": {
       "shares": 1060,
       "avg_price": 29.75,
-      "last_price": 29.75,
-      "market_value": 31535.0
+      "last_price": 29.68,
+      "market_value": 31460.8
     }
   },
   "nav_history": [
@@ -59,6 +59,12 @@
       "date": "2026-12-23",
       "equity": 49579.5,
       "return_pct": -0.84,
+      "cash": 855.54
+    },
+    {
+      "date": "2026-12-24",
+      "equity": 49515.9,
+      "return_pct": -0.97,
       "cash": 855.54
     }
   ],

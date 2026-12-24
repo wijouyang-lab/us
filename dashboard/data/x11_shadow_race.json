@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T07:38:07+00:00",
-  "asof_date": "2026-12-23",
-  "history_sessions": 1249,
+  "generated_at": "2026-12-24T22:31:32+00:00",
+  "asof_date": "2026-12-24",
+  "history_sessions": 1250,
   "stock_universe_count": 503,
   "ytd_start": "2026-01-02",
   "ex_dividend_adjustments": [
@@ -26,7 +26,7 @@
     }
   ],
   "spy_benchmark": {
-    "ytd_return_pct": 7.5,
+    "ytd_return_pct": 8.35,
     "ytd_mdd_pct": -11.62,
     "nav_points": [
       {
@@ -228,6 +228,10 @@
       {
         "date": "2026-12-23",
         "nav": 53752.36
+      },
+      {
+        "date": "2026-12-24",
+        "nav": 54176.12
       }
     ]
   },
@@ -257,9 +261,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 19.1,
-      "ytd_end_nav": 59549.56,
-      "ytd_sharpe": 1.158,
+      "ytd_return_pct": 18.95,
+      "ytd_end_nav": 59472.9,
+      "ytd_sharpe": 1.142,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -462,6 +466,10 @@
         {
           "date": "2026-12-23",
           "nav": 59549.56
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 59472.9
         }
       ]
     },
@@ -476,39 +484,39 @@
       "is_rate_hike": true,
       "vol_cap": 0.12,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 94.4,
-      "cash_weight_pct": 5.6,
-      "gross_weight_pct": 94.4,
+      "etf_weight_pct": 94.57,
+      "cash_weight_pct": 5.43,
+      "gross_weight_pct": 94.57,
       "positions_count": 6,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 61.19
+          "weight_pct": 61.33
         },
         {
           "ticker": "UUP",
-          "weight_pct": 28.05
+          "weight_pct": 28.01
         },
         {
           "ticker": "SPY",
-          "weight_pct": 2.01
+          "weight_pct": 2.06
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 1.64
+          "weight_pct": 1.68
         },
         {
           "ticker": "TLT",
-          "weight_pct": 1.07
+          "weight_pct": 1.06
         },
         {
           "ticker": "DBC",
-          "weight_pct": 0.44
+          "weight_pct": 0.42
         }
       ],
-      "ytd_return_pct": 3.62,
-      "ytd_end_nav": 51809.75,
-      "ytd_sharpe": -0.089,
+      "ytd_return_pct": 3.6,
+      "ytd_end_nav": 51801.45,
+      "ytd_sharpe": -0.093,
       "ytd_mdd_pct": -6.81,
       "ytd_rebalances": 27,
       "nav_points": [
@@ -698,19 +706,23 @@
         },
         {
           "date": "2026-12-02",
-          "nav": 51465.86
+          "nav": 51465.87
         },
         {
           "date": "2026-12-09",
-          "nav": 51491.86
+          "nav": 51491.83
         },
         {
           "date": "2026-12-16",
-          "nav": 51810.95
+          "nav": 51810.67
         },
         {
           "date": "2026-12-23",
-          "nav": 51809.75
+          "nav": 51809.55
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51801.45
         }
       ]
     },
@@ -725,39 +737,39 @@
       "is_rate_hike": true,
       "vol_cap": 0.12,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 114.28,
-      "cash_weight_pct": -14.28,
-      "gross_weight_pct": 114.28,
+      "etf_weight_pct": 114.33,
+      "cash_weight_pct": -14.33,
+      "gross_weight_pct": 114.33,
       "positions_count": 6,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 80.97
+          "weight_pct": 80.99
         },
         {
           "ticker": "UUP",
-          "weight_pct": 27.97
+          "weight_pct": 27.93
         },
         {
           "ticker": "SPY",
-          "weight_pct": 2.02
+          "weight_pct": 2.08
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 1.65
+          "weight_pct": 1.7
         },
         {
           "ticker": "TLT",
-          "weight_pct": 1.08
+          "weight_pct": 1.07
         },
         {
           "ticker": "DBC",
-          "weight_pct": 0.58
+          "weight_pct": 0.56
         }
       ],
-      "ytd_return_pct": 0.05,
-      "ytd_end_nav": 50027.12,
-      "ytd_sharpe": -0.49,
+      "ytd_return_pct": 0.03,
+      "ytd_end_nav": 50017.11,
+      "ytd_sharpe": -0.493,
       "ytd_mdd_pct": -9.58,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -947,19 +959,23 @@
         },
         {
           "date": "2026-12-02",
-          "nav": 49702.04
+          "nav": 49702.05
         },
         {
           "date": "2026-12-09",
-          "nav": 49761.55
+          "nav": 49761.57
         },
         {
           "date": "2026-12-16",
-          "nav": 50105.33
+          "nav": 50105.14
         },
         {
           "date": "2026-12-23",
-          "nav": 50027.12
+          "nav": 50027.06
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 50017.11
         }
       ]
     },
@@ -981,36 +997,36 @@
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 89.67
+          "weight_pct": 89.62
         },
         {
           "ticker": "UUP",
-          "weight_pct": 55.37
+          "weight_pct": 55.29
         },
         {
           "ticker": "SPY",
-          "weight_pct": 4.03
+          "weight_pct": 4.14
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 3.3
+          "weight_pct": 3.39
         },
         {
           "ticker": "TLT",
-          "weight_pct": 2.16
+          "weight_pct": 2.13
         },
         {
           "ticker": "DBC",
-          "weight_pct": 1.33
+          "weight_pct": 1.31
         },
         {
           "ticker": "GLD",
-          "weight_pct": 0.93
+          "weight_pct": 0.92
         }
       ],
-      "ytd_return_pct": 4.6,
-      "ytd_end_nav": 52298.83,
-      "ytd_sharpe": 0.03,
+      "ytd_return_pct": 4.52,
+      "ytd_end_nav": 52260.28,
+      "ytd_sharpe": 0.023,
       "ytd_mdd_pct": -11.55,
       "ytd_rebalances": 34,
       "nav_points": [
@@ -1200,19 +1216,23 @@
         },
         {
           "date": "2026-12-02",
-          "nav": 51809.18
+          "nav": 51807.55
         },
         {
           "date": "2026-12-09",
-          "nav": 51833.39
+          "nav": 51810.91
         },
         {
           "date": "2026-12-16",
-          "nav": 52375.58
+          "nav": 52309.7
         },
         {
           "date": "2026-12-23",
-          "nav": 52298.83
+          "nav": 52289.05
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 52260.28
         }
       ]
     },
@@ -1234,19 +1254,19 @@
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 84.05
+          "weight_pct": 84.04
         },
         {
           "ticker": "UUP",
-          "weight_pct": 11.78
+          "weight_pct": 11.77
         },
         {
           "ticker": "SPY",
-          "weight_pct": 0.84
+          "weight_pct": 0.86
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 0.69
+          "weight_pct": 0.71
         },
         {
           "ticker": "TLT",
@@ -1257,9 +1277,9 @@
           "weight_pct": 0.18
         }
       ],
-      "ytd_return_pct": 0.73,
-      "ytd_end_nav": 50365.75,
-      "ytd_sharpe": -0.846,
+      "ytd_return_pct": 0.75,
+      "ytd_end_nav": 50376.39,
+      "ytd_sharpe": -0.842,
       "ytd_mdd_pct": -3.84,
       "ytd_rebalances": 18,
       "nav_points": [
@@ -1449,19 +1469,23 @@
         },
         {
           "date": "2026-12-02",
-          "nav": 50108.97
+          "nav": 50108.98
         },
         {
           "date": "2026-12-09",
-          "nav": 50163.04
+          "nav": 50163.02
         },
         {
           "date": "2026-12-16",
-          "nav": 50394.02
+          "nav": 50393.84
         },
         {
           "date": "2026-12-23",
-          "nav": 50365.75
+          "nav": 50365.62
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 50376.39
         }
       ]
     },
@@ -1487,22 +1511,22 @@
         },
         {
           "ticker": "UUP",
-          "weight_pct": 11.95
+          "weight_pct": 11.94
         },
         {
           "ticker": "SPY",
-          "weight_pct": 0.55
+          "weight_pct": 0.56
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 0.45
+          "weight_pct": 0.46
         }
       ],
       "ytd_return_pct": -1.73,
-      "ytd_end_nav": 49135.97,
+      "ytd_end_nav": 49136.4,
       "ytd_sharpe": -0.805,
       "ytd_mdd_pct": -7.97,
-      "ytd_rebalances": 54,
+      "ytd_rebalances": 53,
       "nav_points": [
         {
           "date": "2026-01-02",
@@ -1690,19 +1714,23 @@
         },
         {
           "date": "2026-12-02",
-          "nav": 48952.79
+          "nav": 48951.46
         },
         {
           "date": "2026-12-09",
-          "nav": 48978.64
+          "nav": 48972.41
         },
         {
           "date": "2026-12-16",
-          "nav": 49201.16
+          "nav": 49188.13
         },
         {
           "date": "2026-12-23",
-          "nav": 49135.97
+          "nav": 49123.63
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 49136.4
         }
       ]
     },
@@ -1712,28 +1740,52 @@
       "role": "Shadow Factor Rocket (P34 1.0x纯多头Top15: 残差动量F1 + 温水煮青蛙F2 + 右尾凸性F4 + 熊市防盾 · 10Y CAGR +17.1%)",
       "is_margin_research": false,
       "uses_shorting": false,
-      "regime": "BEAR_SHIELD",
-      "is_bull": false,
+      "regime": "BULL_CONVEX_TOP15",
+      "is_bull": true,
       "is_rate_hike": false,
       "vol_cap": 0.25,
-      "stock_weight_pct": 0.0,
-      "etf_weight_pct": 98.0,
-      "cash_weight_pct": 2.0,
-      "gross_weight_pct": 98.0,
-      "positions_count": 2,
+      "stock_weight_pct": 96.0,
+      "etf_weight_pct": 0.0,
+      "cash_weight_pct": 4.0,
+      "gross_weight_pct": 96.0,
+      "positions_count": 15,
       "top_holdings": [
         {
-          "ticker": "SHY",
-          "weight_pct": 63.0
+          "ticker": "AWK",
+          "weight_pct": 10.99
         },
         {
-          "ticker": "UUP",
-          "weight_pct": 35.0
+          "ticker": "LH",
+          "weight_pct": 9.8
+        },
+        {
+          "ticker": "CPAY",
+          "weight_pct": 8.5
+        },
+        {
+          "ticker": "FOXA",
+          "weight_pct": 7.58
+        },
+        {
+          "ticker": "CBOE",
+          "weight_pct": 7.35
+        },
+        {
+          "ticker": "DG",
+          "weight_pct": 6.84
+        },
+        {
+          "ticker": "EL",
+          "weight_pct": 6.63
+        },
+        {
+          "ticker": "REGN",
+          "weight_pct": 6.42
         }
       ],
-      "ytd_return_pct": 8.49,
-      "ytd_end_nav": 54242.73,
-      "ytd_sharpe": 0.202,
+      "ytd_return_pct": 8.44,
+      "ytd_end_nav": 54219.13,
+      "ytd_sharpe": 0.199,
       "ytd_mdd_pct": -15.59,
       "ytd_rebalances": 30,
       "nav_points": [
@@ -1936,6 +1988,10 @@
         {
           "date": "2026-12-23",
           "nav": 54242.73
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 54219.13
         }
       ]
     },
@@ -1946,7 +2002,7 @@
       "is_margin_research": false,
       "uses_shorting": true,
       "regime": "MARKET_NEUTRAL_LS",
-      "is_bull": false,
+      "is_bull": true,
       "is_rate_hike": false,
       "vol_cap": 0.25,
       "stock_weight_pct": 96.0,
@@ -1960,11 +2016,7 @@
           "weight_pct": 1.92
         },
         {
-          "ticker": "UAL",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "VST",
+          "ticker": "PWR",
           "weight_pct": 1.92
         },
         {
@@ -1973,6 +2025,10 @@
         },
         {
           "ticker": "ARE",
+          "weight_pct": 1.92
+        },
+        {
+          "ticker": "VST",
           "weight_pct": 1.92
         },
         {
@@ -1988,9 +2044,9 @@
           "weight_pct": 1.92
         }
       ],
-      "ytd_return_pct": 2.26,
-      "ytd_end_nav": 51130.07,
-      "ytd_sharpe": -0.193,
+      "ytd_return_pct": 1.87,
+      "ytd_end_nav": 50933.07,
+      "ytd_sharpe": -0.232,
       "ytd_mdd_pct": -9.21,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -2193,6 +2249,10 @@
         {
           "date": "2026-12-23",
           "nav": 51130.07
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 50933.07
         }
       ]
     },
@@ -2206,30 +2266,34 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 11.76,
-      "etf_weight_pct": 86.24,
+      "stock_weight_pct": 16.47,
+      "etf_weight_pct": 81.53,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 12,
+      "positions_count": 14,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 42.34
+          "weight_pct": 42.28
         },
         {
           "ticker": "SHY",
-          "weight_pct": 34.9
+          "weight_pct": 30.16
         },
         {
           "ticker": "SPY",
-          "weight_pct": 3.08
+          "weight_pct": 3.17
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 2.52
+          "weight_pct": 2.59
         },
         {
           "ticker": "HPE",
+          "weight_pct": 2.35
+        },
+        {
+          "ticker": "DELL",
           "weight_pct": 2.35
         },
         {
@@ -2237,17 +2301,13 @@
           "weight_pct": 2.35
         },
         {
-          "ticker": "P",
-          "weight_pct": 2.35
-        },
-        {
-          "ticker": "NTAP",
+          "ticker": "KR",
           "weight_pct": 2.35
         }
       ],
-      "ytd_return_pct": 5.03,
-      "ytd_end_nav": 52515.17,
-      "ytd_sharpe": 0.062,
+      "ytd_return_pct": 4.96,
+      "ytd_end_nav": 52481.39,
+      "ytd_sharpe": 0.056,
       "ytd_mdd_pct": -11.84,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -2293,7 +2353,7 @@
         },
         {
           "date": "2026-03-17",
-          "nav": 55004.19
+          "nav": 55004.18
         },
         {
           "date": "2026-03-24",
@@ -2450,6 +2510,10 @@
         {
           "date": "2026-12-23",
           "nav": 52515.17
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 52481.39
         }
       ]
     },
@@ -2471,36 +2535,36 @@
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 54.25
+          "weight_pct": 55.41
         },
         {
           "ticker": "SHY",
-          "weight_pct": 34.71
+          "weight_pct": 32.15
         },
         {
           "ticker": "DBC",
-          "weight_pct": 2.93
+          "weight_pct": 3.85
         },
         {
           "ticker": "GLD",
-          "weight_pct": 2.54
+          "weight_pct": 3.01
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.43
+          "weight_pct": 1.44
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 1.17
+          "weight_pct": 1.18
         },
         {
           "ticker": "TLT",
-          "weight_pct": 0.97
+          "weight_pct": 0.94
         }
       ],
-      "ytd_return_pct": 15.89,
-      "ytd_end_nav": 57947.2,
-      "ytd_sharpe": 1.011,
+      "ytd_return_pct": 15.8,
+      "ytd_end_nav": 57901.83,
+      "ytd_sharpe": 0.999,
       "ytd_mdd_pct": -5.05,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -2703,6 +2767,10 @@
         {
           "date": "2026-12-23",
           "nav": 57947.2
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 57901.83
         }
       ]
     },
@@ -2724,36 +2792,36 @@
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 55.37
+          "weight_pct": 55.29
         },
         {
           "ticker": "SHY",
-          "weight_pct": 30.87
+          "weight_pct": 30.82
         },
         {
           "ticker": "SPY",
-          "weight_pct": 4.03
+          "weight_pct": 4.14
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 3.3
+          "weight_pct": 3.39
         },
         {
           "ticker": "TLT",
-          "weight_pct": 2.16
+          "weight_pct": 2.13
         },
         {
           "ticker": "DBC",
-          "weight_pct": 1.33
+          "weight_pct": 1.31
         },
         {
           "ticker": "GLD",
-          "weight_pct": 0.93
+          "weight_pct": 0.92
         }
       ],
-      "ytd_return_pct": 17.3,
-      "ytd_end_nav": 58649.57,
-      "ytd_sharpe": 1.18,
+      "ytd_return_pct": 17.19,
+      "ytd_end_nav": 58594.65,
+      "ytd_sharpe": 1.166,
       "ytd_mdd_pct": -4.87,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -2956,6 +3024,10 @@
         {
           "date": "2026-12-23",
           "nav": 58649.57
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 58594.65
         }
       ]
     },
@@ -2970,31 +3042,35 @@
       "is_rate_hike": true,
       "vol_cap": 0.12,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 97.3,
-      "cash_weight_pct": 2.7,
-      "gross_weight_pct": 97.3,
-      "positions_count": 4,
+      "etf_weight_pct": 97.42,
+      "cash_weight_pct": 2.58,
+      "gross_weight_pct": 97.42,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 55.61
+          "weight_pct": 55.49
         },
         {
           "ticker": "SHY",
-          "weight_pct": 33.9
+          "weight_pct": 33.63
         },
         {
           "ticker": "GLD",
-          "weight_pct": 5.22
+          "weight_pct": 5.23
         },
         {
           "ticker": "TLT",
-          "weight_pct": 2.57
+          "weight_pct": 2.39
+        },
+        {
+          "ticker": "SPY",
+          "weight_pct": 0.69
         }
       ],
-      "ytd_return_pct": 13.15,
-      "ytd_end_nav": 56572.59,
-      "ytd_sharpe": 0.768,
+      "ytd_return_pct": 13.03,
+      "ytd_end_nav": 56516.68,
+      "ytd_sharpe": 0.756,
       "ytd_mdd_pct": -5.72,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -3197,6 +3273,10 @@
         {
           "date": "2026-12-23",
           "nav": 56572.59
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 56516.68
         }
       ]
     },
@@ -3225,9 +3305,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 17.41,
-      "ytd_end_nav": 58704.84,
-      "ytd_sharpe": 1.036,
+      "ytd_return_pct": 17.26,
+      "ytd_end_nav": 58629.27,
+      "ytd_sharpe": 1.02,
       "ytd_mdd_pct": -5.26,
       "ytd_rebalances": 17,
       "nav_points": [
@@ -3357,7 +3437,7 @@
         },
         {
           "date": "2026-08-17",
-          "nav": 57549.38
+          "nav": 57549.37
         },
         {
           "date": "2026-08-24",
@@ -3430,6 +3510,10 @@
         {
           "date": "2026-12-23",
           "nav": 58704.84
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 58629.27
         }
       ]
     },
@@ -3458,9 +3542,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 11.12,
-      "ytd_end_nav": 55561.59,
-      "ytd_sharpe": 0.559,
+      "ytd_return_pct": 10.98,
+      "ytd_end_nav": 55490.07,
+      "ytd_sharpe": 0.545,
       "ytd_mdd_pct": -6.21,
       "ytd_rebalances": 14,
       "nav_points": [
@@ -3663,6 +3747,10 @@
         {
           "date": "2026-12-23",
           "nav": 55561.59
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 55490.07
         }
       ]
     },
@@ -3691,9 +3779,9 @@
           "weight_pct": 8.82
         }
       ],
-      "ytd_return_pct": 22.65,
-      "ytd_end_nav": 61326.04,
-      "ytd_sharpe": 1.26,
+      "ytd_return_pct": 22.4,
+      "ytd_end_nav": 61200.69,
+      "ytd_sharpe": 1.238,
       "ytd_mdd_pct": -7.51,
       "ytd_rebalances": 14,
       "nav_points": [
@@ -3896,6 +3984,10 @@
         {
           "date": "2026-12-23",
           "nav": 61326.04
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 61200.69
         }
       ]
     },
@@ -3924,9 +4016,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 17.32,
-      "ytd_end_nav": 58661.92,
-      "ytd_sharpe": 1.011,
+      "ytd_return_pct": 17.17,
+      "ytd_end_nav": 58586.4,
+      "ytd_sharpe": 0.995,
       "ytd_mdd_pct": -6.47,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -4129,6 +4221,10 @@
         {
           "date": "2026-12-23",
           "nav": 58661.92
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 58586.4
         }
       ]
     },
@@ -4157,9 +4253,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 19.1,
-      "ytd_end_nav": 59549.56,
-      "ytd_sharpe": 1.158,
+      "ytd_return_pct": 18.95,
+      "ytd_end_nav": 59472.9,
+      "ytd_sharpe": 1.142,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -4362,6 +4458,10 @@
         {
           "date": "2026-12-23",
           "nav": 59549.56
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 59472.9
         }
       ]
     },
@@ -4390,9 +4490,9 @@
           "weight_pct": 27.44
         }
       ],
-      "ytd_return_pct": 20.9,
-      "ytd_end_nav": 60452.19,
-      "ytd_sharpe": 1.244,
+      "ytd_return_pct": 20.72,
+      "ytd_end_nav": 60362.05,
+      "ytd_sharpe": 1.227,
       "ytd_mdd_pct": -8.42,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -4574,7 +4674,7 @@
         },
         {
           "date": "2026-11-17",
-          "nav": 60001.69
+          "nav": 60001.68
         },
         {
           "date": "2026-11-24",
@@ -4595,6 +4695,10 @@
         {
           "date": "2026-12-23",
           "nav": 60452.19
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 60362.05
         }
       ]
     },
@@ -4623,9 +4727,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 16.18,
-      "ytd_end_nav": 58090.56,
-      "ytd_sharpe": 0.939,
+      "ytd_return_pct": 16.03,
+      "ytd_end_nav": 58015.78,
+      "ytd_sharpe": 0.924,
       "ytd_mdd_pct": -5.52,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -4828,6 +4932,10 @@
         {
           "date": "2026-12-23",
           "nav": 58090.56
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 58015.78
         }
       ]
     },
@@ -4856,9 +4964,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 15.3,
-      "ytd_end_nav": 57649.47,
-      "ytd_sharpe": 0.975,
+      "ytd_return_pct": 15.15,
+      "ytd_end_nav": 57575.26,
+      "ytd_sharpe": 0.959,
       "ytd_mdd_pct": -5.64,
       "ytd_rebalances": 16,
       "nav_points": [
@@ -5061,6 +5169,10 @@
         {
           "date": "2026-12-23",
           "nav": 57649.47
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 57575.26
         }
       ]
     },
@@ -5089,9 +5201,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 8.19,
-      "ytd_end_nav": 54095.0,
-      "ytd_sharpe": 0.331,
+      "ytd_return_pct": 8.05,
+      "ytd_end_nav": 54025.36,
+      "ytd_sharpe": 0.318,
       "ytd_mdd_pct": -7.29,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -5294,6 +5406,10 @@
         {
           "date": "2026-12-23",
           "nav": 54095.0
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 54025.36
         }
       ]
     },
@@ -5322,9 +5438,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.01,
-      "ytd_end_nav": 51503.66,
-      "ytd_sharpe": -0.109,
+      "ytd_return_pct": 2.88,
+      "ytd_end_nav": 51438.04,
+      "ytd_sharpe": -0.122,
       "ytd_mdd_pct": -9.85,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -5527,6 +5643,10 @@
         {
           "date": "2026-12-23",
           "nav": 51503.66
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51438.04
         }
       ]
     },
@@ -5555,9 +5675,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 13.21,
-      "ytd_end_nav": 56605.47,
-      "ytd_sharpe": 0.64,
+      "ytd_return_pct": 13.07,
+      "ytd_end_nav": 56532.6,
+      "ytd_sharpe": 0.627,
       "ytd_mdd_pct": -10.14,
       "ytd_rebalances": 18,
       "nav_points": [
@@ -5760,6 +5880,10 @@
         {
           "date": "2026-12-23",
           "nav": 56605.47
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 56532.6
         }
       ]
     },
@@ -5788,9 +5912,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 6.64,
-      "ytd_end_nav": 53321.7,
-      "ytd_sharpe": 0.191,
+      "ytd_return_pct": 6.51,
+      "ytd_end_nav": 53253.06,
+      "ytd_sharpe": 0.179,
       "ytd_mdd_pct": -11.91,
       "ytd_rebalances": 18,
       "nav_points": [
@@ -5993,6 +6117,10 @@
         {
           "date": "2026-12-23",
           "nav": 53321.7
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 53253.06
         }
       ]
     },
@@ -6021,9 +6149,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 4.66,
-      "ytd_end_nav": 52328.43,
-      "ytd_sharpe": 0.039,
+      "ytd_return_pct": 4.52,
+      "ytd_end_nav": 52261.07,
+      "ytd_sharpe": 0.025,
       "ytd_mdd_pct": -11.56,
       "ytd_rebalances": 17,
       "nav_points": [
@@ -6226,6 +6354,10 @@
         {
           "date": "2026-12-23",
           "nav": 52328.43
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 52261.07
         }
       ]
     },
@@ -6254,9 +6386,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.45,
-      "ytd_end_nav": 51725.17,
-      "ytd_sharpe": -0.051,
+      "ytd_return_pct": 3.32,
+      "ytd_end_nav": 51658.58,
+      "ytd_sharpe": -0.06,
       "ytd_mdd_pct": -12.8,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -6459,6 +6591,10 @@
         {
           "date": "2026-12-23",
           "nav": 51725.17
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51658.58
         }
       ]
     },
@@ -6487,9 +6623,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.87,
-      "ytd_end_nav": 51934.58,
-      "ytd_sharpe": -0.023,
+      "ytd_return_pct": 3.74,
+      "ytd_end_nav": 51867.73,
+      "ytd_sharpe": -0.033,
       "ytd_mdd_pct": -12.28,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -6692,6 +6828,10 @@
         {
           "date": "2026-12-23",
           "nav": 51934.58
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51867.73
         }
       ]
     },
@@ -6720,9 +6860,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 3.12,
-      "ytd_end_nav": 51561.78,
-      "ytd_sharpe": -0.072,
+      "ytd_return_pct": 2.99,
+      "ytd_end_nav": 51495.4,
+      "ytd_sharpe": -0.082,
       "ytd_mdd_pct": -12.78,
       "ytd_rebalances": 28,
       "nav_points": [
@@ -6925,6 +7065,10 @@
         {
           "date": "2026-12-23",
           "nav": 51561.78
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51495.4
         }
       ]
     },
@@ -6953,9 +7097,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 4.14,
-      "ytd_end_nav": 52069.97,
-      "ytd_sharpe": -0.006,
+      "ytd_return_pct": 4.01,
+      "ytd_end_nav": 52002.94,
+      "ytd_sharpe": -0.015,
       "ytd_mdd_pct": -13.19,
       "ytd_rebalances": 30,
       "nav_points": [
@@ -7158,6 +7302,10 @@
         {
           "date": "2026-12-23",
           "nav": 52069.97
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 52002.94
         }
       ]
     },
@@ -7186,9 +7334,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 7.23,
-      "ytd_end_nav": 53615.29,
-      "ytd_sharpe": 0.207,
+      "ytd_return_pct": 7.09,
+      "ytd_end_nav": 53546.27,
+      "ytd_sharpe": 0.196,
       "ytd_mdd_pct": -12.06,
       "ytd_rebalances": 27,
       "nav_points": [
@@ -7391,6 +7539,10 @@
         {
           "date": "2026-12-23",
           "nav": 53615.29
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 53546.27
         }
       ]
     },
@@ -7419,9 +7571,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 2.66,
-      "ytd_end_nav": 51330.33,
-      "ytd_sharpe": -0.097,
+      "ytd_return_pct": 2.53,
+      "ytd_end_nav": 51264.25,
+      "ytd_sharpe": -0.106,
       "ytd_mdd_pct": -13.52,
       "ytd_rebalances": 27,
       "nav_points": [
@@ -7624,6 +7776,10 @@
         {
           "date": "2026-12-23",
           "nav": 51330.33
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 51264.25
         }
       ]
     }

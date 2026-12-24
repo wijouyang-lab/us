@@ -1,7 +1,7 @@
 {
   "schema": "path3_ibkr_blueprint.v1",
-  "generated_at": "2026-12-23T22:27:57Z",
-  "asof_date": "2026-12-23",
+  "generated_at": "2026-12-24T22:31:33Z",
+  "asof_date": "2026-12-24",
   "dry_run_only": true,
   "never_submits_orders": true,
   "target_broker": "IBKR_PAPER_CLIENT_PORTAL (DU* + 127.0.0.1:5000)",
@@ -26,67 +26,67 @@
     ]
   },
   "capital_summary": {
-    "reference_equity_usd": 49440.43,
-    "allocated_equity_etf_usd": 45031.58,
-    "cash_reserve_usd": 4408.85,
-    "gross_exposure_pct": 91.08,
+    "reference_equity_usd": 49475.37,
+    "allocated_equity_etf_usd": 43494.15,
+    "cash_reserve_usd": 5981.22,
+    "gross_exposure_pct": 87.91,
     "ticket_count": 9,
     "stock_count": 3,
     "etf_count": 6
   },
   "options_vrp_leg": {
-    "status": "GATE_CLOSED_TBILL_PARK",
-    "status_zh": "🛡️ 门控关闭（吃息待机）· 资金全额暂泊 SHY 赚取无风险短债利息",
+    "status": "ACTIVE_SPREAD_READY",
+    "status_zh": "🟢 门控已开启 · 可部署 SPY 定义风险牛市看跌价差",
     "underlying": "SPY",
-    "strategy": "No Options Sold (Wait for SPY > SMA50 & VIX/VIX3M < 0.95)",
-    "allocated_capital_usd": 8404.87,
-    "max_defined_risk_usd": 0.0,
-    "max_defined_risk_pct": 0.0,
-    "open_shadow_spreads": 0,
-    "ibkr_order_type": "NO_OPTION_ORDER (Park in SHY)"
+    "strategy": "Bull Put Credit Spread (30-45 DTE, ~20Δ Short / ~10Δ Long)",
+    "allocated_capital_usd": 8410.81,
+    "max_defined_risk_usd": 1979.01,
+    "max_defined_risk_pct": 4.0,
+    "open_shadow_spreads": 2,
+    "ibkr_order_type": "BAG (Combo LMT Credit · Cash-Backed)"
   },
   "order_tickets": [
+    {
+      "symbol": "UUP",
+      "asset_class": "ETF",
+      "side": "BUY",
+      "qty": 693,
+      "integer_shares_only": true,
+      "order_type": "LMT",
+      "tif": "DAY",
+      "ref_price": 29.68,
+      "limit_price": 29.77,
+      "target_weight_pct": 41.6,
+      "actual_weight_pct": 41.57,
+      "est_notional_usd": 20568.24,
+      "stop_policy": "ETF_BLACKSWAN_-10%",
+      "stop_price": 26.71,
+      "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
+      "source_sleeves": [
+        "ENTROPY20(50%)",
+        "CRYPTO_PEAD(33%)"
+      ]
+    },
     {
       "symbol": "SHY",
       "asset_class": "CASH_ETF",
       "side": "BUY",
-      "qty": 255,
+      "qty": 233,
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 81.08,
-      "limit_price": 81.32,
-      "target_weight_pct": 41.95,
-      "actual_weight_pct": 41.82,
-      "est_notional_usd": 20675.4,
+      "ref_price": 81.13,
+      "limit_price": 81.37,
+      "target_weight_pct": 38.36,
+      "actual_weight_pct": 38.21,
+      "est_notional_usd": 18903.29,
       "stop_policy": "CASH_EXEMPT",
       "stop_price": null,
       "stop_label_zh": "短债类现金 · 免硬止损",
       "source_sleeves": [
         "ENTROPY20(50%)",
         "CRYPTO_PEAD(33%)",
-        "VRP_IDLE_SHY(15%)"
-      ]
-    },
-    {
-      "symbol": "UUP",
-      "asset_class": "ETF",
-      "side": "BUY",
-      "qty": 692,
-      "integer_shares_only": true,
-      "order_type": "LMT",
-      "tif": "DAY",
-      "ref_price": 29.75,
-      "limit_price": 29.84,
-      "target_weight_pct": 41.66,
-      "actual_weight_pct": 41.64,
-      "est_notional_usd": 20587.0,
-      "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 26.78,
-      "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
-      "source_sleeves": [
-        "ENTROPY20(50%)",
-        "CRYPTO_PEAD(33%)"
+        "VRP_COLLATERAL(13%)"
       ]
     },
     {
@@ -97,13 +97,13 @@
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 734.44,
-      "limit_price": 736.64,
-      "target_weight_pct": 3.03,
-      "actual_weight_pct": 2.97,
-      "est_notional_usd": 1468.88,
+      "ref_price": 740.23,
+      "limit_price": 742.45,
+      "target_weight_pct": 3.12,
+      "actual_weight_pct": 2.99,
+      "est_notional_usd": 1480.46,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 661.0,
+      "stop_price": 666.21,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)",
@@ -118,13 +118,13 @@
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 677.26,
-      "limit_price": 679.29,
-      "target_weight_pct": 2.48,
-      "actual_weight_pct": 1.37,
-      "est_notional_usd": 677.26,
+      "ref_price": 680.84,
+      "limit_price": 682.88,
+      "target_weight_pct": 2.55,
+      "actual_weight_pct": 1.38,
+      "est_notional_usd": 680.84,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 609.53,
+      "stop_price": 612.76,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)",
@@ -139,13 +139,13 @@
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 79.89,
-      "limit_price": 80.13,
-      "target_weight_pct": 1.08,
+      "ref_price": 79.67,
+      "limit_price": 79.91,
+      "target_weight_pct": 1.06,
       "actual_weight_pct": 0.97,
-      "est_notional_usd": 479.34,
+      "est_notional_usd": 478.02,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 71.9,
+      "stop_price": 71.7,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -159,53 +159,53 @@
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 49.95,
-      "limit_price": 50.1,
+      "ref_price": 50.92,
+      "limit_price": 51.07,
       "target_weight_pct": 0.78,
-      "actual_weight_pct": 0.71,
-      "est_notional_usd": 349.65,
+      "actual_weight_pct": 0.72,
+      "est_notional_usd": 356.44,
       "stop_policy": "STOCK_HARD_-15%",
-      "stop_price": 42.46,
+      "stop_price": 43.28,
       "stop_label_zh": "个股 -15% GTC 硬止损（严防单票爆雷）",
       "source_sleeves": [
         "CRYPTO_PEAD(33%)"
       ]
     },
     {
-      "symbol": "P",
-      "asset_class": "STOCK",
-      "side": "BUY",
-      "qty": 2,
-      "integer_shares_only": true,
-      "order_type": "LMT",
-      "tif": "DAY",
-      "ref_price": 139.19,
-      "limit_price": 139.61,
-      "target_weight_pct": 0.78,
-      "actual_weight_pct": 0.56,
-      "est_notional_usd": 278.38,
-      "stop_policy": "STOCK_HARD_-15%",
-      "stop_price": 118.31,
-      "stop_label_zh": "个股 -15% GTC 硬止损（严防单票爆雷）",
-      "source_sleeves": [
-        "CRYPTO_PEAD(33%)"
-      ]
-    },
-    {
-      "symbol": "NTAP",
+      "symbol": "DELL",
       "asset_class": "STOCK",
       "side": "BUY",
       "qty": 1,
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 202.83,
-      "limit_price": 203.44,
+      "ref_price": 369.71,
+      "limit_price": 370.82,
       "target_weight_pct": 0.78,
-      "actual_weight_pct": 0.41,
-      "est_notional_usd": 202.83,
+      "actual_weight_pct": 0.75,
+      "est_notional_usd": 369.71,
       "stop_policy": "STOCK_HARD_-15%",
-      "stop_price": 172.41,
+      "stop_price": 314.25,
+      "stop_label_zh": "个股 -15% GTC 硬止损（严防单票爆雷）",
+      "source_sleeves": [
+        "CRYPTO_PEAD(33%)"
+      ]
+    },
+    {
+      "symbol": "KR",
+      "asset_class": "STOCK",
+      "side": "BUY",
+      "qty": 5,
+      "integer_shares_only": true,
+      "order_type": "LMT",
+      "tif": "DAY",
+      "ref_price": 69.17,
+      "limit_price": 69.38,
+      "target_weight_pct": 0.78,
+      "actual_weight_pct": 0.7,
+      "est_notional_usd": 345.85,
+      "stop_policy": "STOCK_HARD_-15%",
+      "stop_price": 58.79,
       "stop_label_zh": "个股 -15% GTC 硬止损（严防单票爆雷）",
       "source_sleeves": [
         "CRYPTO_PEAD(33%)"
@@ -219,13 +219,13 @@
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
-      "ref_price": 28.44,
-      "limit_price": 28.53,
-      "target_weight_pct": 0.67,
+      "ref_price": 28.3,
+      "limit_price": 28.38,
+      "target_weight_pct": 0.66,
       "actual_weight_pct": 0.63,
-      "est_notional_usd": 312.84,
+      "est_notional_usd": 311.3,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 25.6,
+      "stop_price": 25.47,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -236,7 +236,7 @@
     {
       "name": "1.0x 零杠杆校验 (总仓位 ≤ 98%)",
       "passed": true,
-      "detail": "当前总仓位 91.08% · 留存现金 $4,408.85"
+      "detail": "当前总仓位 87.91% · 留存现金 $5,981.22"
     },
     {
       "name": "IBKR 纯整股约束 (无碎股)",
@@ -246,12 +246,12 @@
     {
       "name": "单只个股集中度 (≤ 10%)",
       "passed": true,
-      "detail": "当前最大单股权重 0.71%"
+      "detail": "当前最大单股权重 0.75%"
     },
     {
       "name": "期权定义风险封顶 (≤ 4%)",
       "passed": true,
-      "detail": "最大风险 0.0% ($0)"
+      "detail": "最大风险 4.0% ($1,979)"
     },
     {
       "name": "IBKR 物理模拟锁 (DU前缀 + Localhost)",
@@ -264,7 +264,7 @@
     {
       "gate": "20 交易日实盘对账健康观察",
       "done": false,
-      "progress": "10 / 20 交易日"
+      "progress": "11 / 20 交易日"
     },
     {
       "gate": "对账最大净值漂移 ≤ 1.5%",
@@ -274,7 +274,7 @@
     {
       "gate": "SPY 期权 VRP 影子账本前向跟踪",
       "done": false,
-      "progress": "7 / 20 交易日"
+      "progress": "8 / 20 交易日"
     },
     {
       "gate": "所有 Dry-Run 风控预检 100% 通过",
