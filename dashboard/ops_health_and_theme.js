@@ -226,7 +226,7 @@
     const wrap = document.createElement('span');
     wrap.id = 'sysTelemetryWrap';
     wrap.innerHTML =
-      '<button type="button" id="dailyReportBtn" title="一键汇总实盘净值、在途分红、5因子温度计、29策略赛马与AI投委会决议，可直接复制到微信/飞书">📸 每日战报</button>'
+      '<button type="button" id="dailyReportBtn" title="一键汇总实盘净值、在途分红、5因子温度计、31策略赛马与AI投委会决议，可直接复制到微信/飞书">📸 每日战报</button>'
       + '<button type="button" id="sysDockBtn" title="点击展开/收起全部自动化扫描与数据链路状态">🛰️ 系统状态 · 检测中 ▾</button>'
       + '<span id="sysAlertBeacon" title="检测到自动化链路异常，点击左侧展开排查">🚨 警报</span>';
 
@@ -289,7 +289,7 @@
       { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 24, ts: d => d.generated_at || d.updated_at },
       { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 48, ts: d => d.generated_at,
         extraErr: d => (d.kill_switch && d.kill_switch.triggered) ? 'Kill Switch 触发' : '' },
-      { id: 'race', name: '29 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, ts: d => d.generated_at },
+      { id: 'race', name: '31 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, ts: d => d.generated_at },
       { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, ts: d => d.generated_at },
       { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 24, ts: d => d.generated_at },
       { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, ts: d => d.generated_at,
@@ -398,7 +398,7 @@
     modal.innerHTML =
       '<div class="dr-box">'
       + '<div class="dr-head">'
-      + '<div><strong style="font-size:15px">📸 美股量化 · 每日实盘战报卡片</strong><div id="drSubtitle" style="font-size:11.5px;opacity:.75;margin-top:2px">正在拉取 Alpaca 实盘、在途分红、5因子温度计、29策略赛马与 AI 投委会最新数据…</div></div>'
+      + '<div><strong style="font-size:15px">📸 美股量化 · 每日实盘战报卡片</strong><div id="drSubtitle" style="font-size:11.5px;opacity:.75;margin-top:2px">正在拉取 Alpaca 实盘、在途分红、5因子温度计、31策略赛马与 AI 投委会最新数据…</div></div>'
       + '<button type="button" class="dr-act" id="drCloseTop">✕ 关闭</button>'
       + '</div>'
       + '<div class="dr-body">'
@@ -495,7 +495,7 @@
         `  • 综合评分：${thScore} → 档位：【${regime}】`,
         `  • SPY $${sig.spy_close ?? '—'} vs SMA200 $${sig.spy_sma200 ?? '—'} (${fPct(sig.spy_vs_sma200_pct, 2)}) | VIX ${sig.vix_latest ?? '—'} | 3M美债 ${sig.irx_pct ?? '—'}%`,
         ``,
-        `🏁 4. 29 策略每日影子赛马（2026 YTD 夏普前三）`,
+        `🏁 4. 31 策略每日影子赛马（2026 YTD 夏普前三）`,
         top3Lines,
         `  • 现役 X16_THERM：YTD ${x16Race ? fPct(x16Race.ytd_return_pct, 2) : '—'} (SR ${x16Race ? Number(x16Race.ytd_sharpe || 0).toFixed(2) : '—'}) vs 标普 SPY ${fPct(spyRace.ytd_return_pct, 2)}`,
         ``,

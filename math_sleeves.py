@@ -578,3 +578,120 @@ def compute_r1_top10_leaders_sleeve(
                 def_w[dtk] = 0.35
     def_w[SAFE] = MAX_TOTAL - sum(def_w.values())
     return def_w, {"r1_mode": "BEAR_SHIELD"}
+
+
+def compute_p34_convex_sleeves(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    sector_map: Dict[str, str],
+) -> Tuple[Dict[str, float], Dict[str, float], Dict[str, object]]:
+    """Causal Phase 34 winners:
+      1) F4_RIGHT_TAIL_CONVEX L/S (1.0x sector-neutral market-neutral: ONLY double-sample verified L/S alpha, IS 0.617 / OOS 0.501)
+      2) F11_IDIO_FROG_LONG (1.0x pure-long Top-15 [F1 Idio-Mom + F2 Frog-in-Pan + F4 Right-Tail Convexity] in Bull / UUP+GLD+SHY in Bear)
+    """
+    if close_stk is None or etf_close is None or "SPY" not in etf_close.columns or len(close_stk) < 205:
+        return {SAFE: MAX_TOTAL}, {SAFE: MAX_TOTAL}, {"p34_mode": "SAFE"}
+
+    cols = list(close_stk.columns)
+    P = close_stk.tail(205).to_numpy(dtype=float)
+    c_now = P[-1]
+    R1 = np.zeros_like(P)
+    R1[1:] = P[1:] / np.maximum(P[:-1], 1e-6) - 1.0
+    R1[~np.isfinite(R1)] = np.nan
+
+    r126_win = R1[-126:]
+    valid_cnt = np.isfinite(r126_win).sum(axis=0)
+    ok = np.isfinite(c_now) & (c_now > 5.0) & np.isfinite(P[-127]) & (P[-127] > 1.0) & (valid_cnt >= 105)
+    if ok.sum() < 50:
+        return {SAFE: MAX_TOTAL}, {SAFE: MAX_TOTAL}, {"p34_mode": "SAFE"}
+
+    sec_list = sorted(set(sector_map.get(c, "Other") for c in cols))
+    sec_to_id = {s: i for i, s in enumerate(sec_list)}
+    sector_ids = np.array([sec_to_id[sector_map.get(c, "Other")] for c in cols], dtype=int)
+
+    def _sec_rank(scores: np.ndarray) -> np.ndarray:
+        out = np.full_like(scores, np.nan, dtype=float)
+        v = np.isfinite(scores)
+        for sid in np.unique(sector_ids[v]):
+            m = v & (sector_ids == sid)
+            cnt = int(m.sum())
+            if cnt < 4:
+                continue
+            ord_i = np.argsort(scores[m])
+            rnk = np.empty(cnt, dtype=float)
+            rnk[ord_i] = np.linspace(-1.0, 1.0, cnt)
+            out[m] = rnk
+        return out
+
+    r126_c = np.where(np.isfinite(r126_win), r126_win, 0.0)
+    r42_c = r126_c[-42:]
+
+    # F1: Idiosyncratic Momentum (strip SPY & sector beta)
+    spy_r1 = etf_close["SPY"].ffill().pct_change().tail(126).fillna(0.0).to_numpy(dtype=float)
+    spy_c = spy_r1 - spy_r1.mean()
+    beta_m = (spy_c @ (r126_c - r126_c.mean(axis=0, keepdims=True))) / max(float(np.dot(spy_c, spy_c)), 1e-8)
+    res_m = r126_c - np.outer(spy_r1, beta_m)
+    res_sec = res_m.copy()
+    for sid in np.unique(sector_ids[ok]):
+        ms = ok & (sector_ids == sid)
+        if ms.sum() >= 4:
+            res_sec[:, ms] -= np.mean(res_m[:, ms], axis=1, keepdims=True)
+    res_use = res_sec[:-5]
+    f1 = _sec_rank(np.where(ok, res_use.sum(axis=0) / (np.std(res_use, axis=0) * math.sqrt(len(res_use)) + 1e-4), np.nan))
+
+    # F2: Frog-in-the-Pan Continuous Information
+    cum126 = P[-6] / np.maximum(P[-127], 1e-6) - 1.0
+    pos_f = (r126_c[:-5] > 0.0).mean(axis=0)
+    neg_f = (r126_c[:-5] < 0.0).mean(axis=0)
+    f2 = _sec_rank(np.where(ok, cum126 * (1.0 - 1.5 * np.sign(cum126) * (neg_f - pos_f)), np.nan))
+
+    # F4: Large-Cap Right-Tail Convexity Breakout (Positive MAX5 + Upside Skewness)
+    s42 = np.sort(r42_c, axis=0)
+    max5 = s42[-5:].mean(axis=0)
+    vol42 = np.std(r42_c, axis=0) + 1e-5
+    skew42 = np.mean(((r42_c - r42_c.mean(axis=0, keepdims=True)) / vol42) ** 3, axis=0)
+    med_m5 = max(float(np.median(max5[ok])), 1e-4)
+    f4 = _sec_rank(np.where(ok, (max5 / med_m5) + 0.15 * np.clip(skew42, -3, 3), np.nan))
+
+    # Build F4 L/S (Long Top-25 / Short Bottom-25, gross 0.96)
+    f4_ls_w: Dict[str, float] = {SAFE: MAX_TOTAL}
+    good4 = np.where(np.isfinite(f4))[0]
+    if len(good4) >= 60:
+        ord4 = good4[np.argsort(f4[good4])]
+        k = min(25, len(ord4) // 4)
+        per = 0.48 / k
+        f4_ls_w = {}
+        for i in ord4[-k:]:
+            f4_ls_w[cols[i]] = per
+        for i in ord4[:k]:
+            f4_ls_w[cols[i]] = -per
+
+    # Build F11 Pure-Long Top-15 in Bull / UUP+GLD+SHY in Bear
+    spy_s = etf_close["SPY"].ffill()
+    is_bull = float(spy_s.iloc[-1]) > float(spy_s.tail(200).mean())
+    f11_w: Dict[str, float]
+    if is_bull:
+        combo = 0.40 * f1 + 0.35 * f2 + 0.25 * f4
+        valid_sma = np.isfinite(P[-200:]).sum(axis=0) >= 60
+        sma200_s = np.full(P.shape[1], np.nan, dtype=float)
+        if np.any(valid_sma):
+            sma200_s[valid_sma] = np.nanmean(P[-200:, valid_sma], axis=0)
+        elig = np.where(np.isfinite(combo) & np.isfinite(sma200_s) & (c_now > sma200_s))[0]
+        if len(elig) >= 15:
+            top15 = elig[np.argsort(combo[elig])[-15:]]
+            vol60 = np.std(np.nan_to_num(R1[-60:, top15], nan=0.0), axis=0) + 1e-4
+            iv = 1.0 / np.maximum(vol60, 0.01)
+            iv /= iv.sum()
+            f11_w = {cols[top15[j]]: float(iv[j] * 0.96) for j in range(len(top15))}
+        else:
+            f11_w = {SAFE: MAX_TOTAL}
+    else:
+        f11_w = {}
+        for dtk in ("UUP", "GLD"):
+            if dtk in etf_close.columns and len(etf_close[dtk].dropna()) >= 65:
+                s = etf_close[dtk].ffill()
+                if float(s.iloc[-1]) > float(s.iloc[-64]):
+                    f11_w[dtk] = 0.35
+        f11_w[SAFE] = MAX_TOTAL - sum(f11_w.values())
+
+    return f4_ls_w, f11_w, {"p34_mode": "BULL_TOP15" if is_bull else "BEAR_SHIELD", "p34_f4_cnt": len(f4_ls_w)}

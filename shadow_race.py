@@ -33,6 +33,8 @@ RACE_STRATEGIES = [
     ("L3_PORTSTACK_16X", "L3_PORTSTACK_16X", "Shadow Leveraged Champion (P31 1.60x 收益叠加: 100% ENT20 + 35% 统计套利 + 25% IBIT趋势 · 10Y CAGR +21.4% / SR 1.591 · 融资对照)"),
     ("D2_P29_VOL3_SHIELD", "D2_P29_VOL3_SHIELD", "Shadow Min-MDD Fortress (P31 极低波3.2%护盾 · 10Y MDD -2.69% / SR 1.574 / Calmar 2.66 · 1.0x)"),
     ("P32_BARBELL_CPPI", "P32_BARBELL_CPPI", "Shadow Max-Return x Min-MDD Barbell (P32 零杠杆CPPI安全垫哑铃: 极低回撤盾 + IBIT趋势 + 标普Top10龙头 · 10Y SR 1.514 / Calmar 2.03 / MDD -7.67%)"),
+    ("P34_F11_CONVEX_LONG", "P34_F11_CONVEX_LONG", "Shadow Factor Rocket (P34 1.0x纯多头Top15: 残差动量F1 + 温水煮青蛙F2 + 右尾凸性F4 + 熊市防盾 · 10Y CAGR +17.1%)"),
+    ("P34_F4_CONVEX_LS", "P34_F4_CONVEX_LS", "Shadow True-Alpha L/S (P34 唯一双样本通过市场中性新因子: 大盘右尾凸性MAX5多空 · IS 0.617 / 盲测 0.501 · 1.0x)"),
     ("X16_CRYPTO_PEAD", "X16_CRYPTO_PEAD", "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)"),
     ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
     ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
@@ -76,9 +78,27 @@ def _scale_x15_margin_14x(base_tgt: Dict[str, float], pv20: float | None = None)
 
 _P29_MONTHLY_CORE_CACHE: Dict[str, tuple] = {}
 _P29_DAILY_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P34_SLEEVE_CACHE: Dict[str, tuple] = {}
 
 
 def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None, ibit_series=None):
+    if mode in ("P34_F11_CONVEX_LONG", "P34_F4_CONVEX_LS"):
+        asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
+        if asof_key not in _P34_SLEEVE_CACHE:
+            _P34_SLEEVE_CACHE[asof_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
+        f4_ls_w, f11_w, p34_diag = _P34_SLEEVE_CACHE[asof_key]
+        spy_s = etf_close["SPY"].ffill()
+        is_bull = bool(len(spy_s) >= 200 and float(spy_s.iloc[-1]) > float(spy_s.tail(200).mean()))
+        tgt = f4_ls_w if mode == "P34_F4_CONVEX_LS" else f11_w
+        diag = {
+            "mode": mode,
+            "regime": "MARKET_NEUTRAL_LS" if mode == "P34_F4_CONVEX_LS" else ("BULL_CONVEX_TOP15" if is_bull else "BEAR_SHIELD"),
+            "is_bull": is_bull,
+            "is_rate_hike": False,
+            "vol_cap": 0.25,
+            **p34_diag,
+        }
+        return tgt, diag
     if mode == "X15_LEV14":
         base_tgt, diag = x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -604,6 +624,7 @@ def _apply_unadjusted_ex_dividends(
 def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02") -> Dict[str, object]:
     _P29_MONTHLY_CORE_CACHE.clear()
     _P29_DAILY_SLEEVE_CACHE.clear()
+    _P34_SLEEVE_CACHE.clear()
     df = m.load_prices()
     sectors = m._sector_map()
     close_all = df.pivot(index="Date", columns="Ticker", values="Close").sort_index()
@@ -641,7 +662,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
 
     entries = []
     ibit_modes_all = ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
-    short_modes_all = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    short_modes_all = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P34_F4_CONVEX_LS")
     margin_modes_all = ("X15_LEV14", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P")
     for sid, mode, role in RACE_STRATEGIES:
         use_ibit = ibit_series if mode in ibit_modes_all else None
