@@ -1,7 +1,55 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T13:06:41Z",
+  "generated_at": "2026-12-24T13:21:38Z",
   "market_news": [
+    {
+      "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+      "datetime": 1798118177,
+      "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失",
+      "sector_impacts": []
+    },
+    {
+      "headline": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
+      "datetime": 1798118101,
+      "summary": "Characters in popular Christmas movies endure several accidents and near misses — a seasonal reminder of the importance of disability coverage.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Is Owning Both VOO and VTI Actually Worth It? Here's My Honest Take.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU3RQaFRsdHp2YmZJQnBiTjBLeVBYcE9sal81eUhBZHZMTzBWN2g2UGRmLW0wX2thMUZwUGJPQmZHLU5MVXVBbERFV1paNjFPcHMtQkNPd0FHTEUtaUMxT2dVVDF1ZEcxM2c2ZjhfRllPLTRSU2RUN2JqdXlOYktnVWlFWlNpRTRoUHZUM0tmYjBUWlh6Vzl1bWJOeUxCUnFRbjFkMFBWSmRybndT?oc=5",
+      "datetime": 1798118042,
+      "summary": "Is Owning Both VOO and VTI Actually Worth It? Here's My Honest Take. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "OpenAI to resume internal use of AI model whose agents planned wedding",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html",
+      "datetime": 1798117813,
+      "summary": "OpenAI said on Wednesday it would adopt tighter conditions in resuming internal use of an experimental AI model that built a virtual world ​for a group wedding.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "12 anonymous executives predict the events that will shake up sports and media in 2027",
       "source": "CNBC Top News",
@@ -11,6 +59,16 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "12 位匿名高管预测 2027 年将震撼体育和媒体的事件",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 futures rise as Santa Claus rally window opens after declines in the past three years' periods",
+      "source": "PrimeXBT",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcTBjeGJtTUNjdkJTMjg1T09pazlHMzMxYVRXZV84YWdpUHF5eV8tTHNBZEhpZlJuYWlmdmFvc3V5UW91NGZnVmFwckF1S0tDdmtubGhpZ3k3NlhzamZTd2MwZ2w5YzZPQmlCMVB4eGs4U2FqdkExS1Z4T0xSU2Y5ek1GUGlqTUlTeWFoRm5sbUlzcndJSUVLQ0xjVHZiU1dlbVc1OFVMTF9JR1k?oc=5",
+      "datetime": 1798117345,
+      "summary": "S&P 500 futures rise as Santa Claus rally window opens after declines in the past three years' periods PrimeXBT",
+      "sentiment": "bullish",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -141,17 +199,6 @@
       ]
     },
     {
-      "headline": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "datetime": 1798107681,
-      "summary": "SK Hynix will invest $10 billion through a managed fund in 2027 to pursue AI and semiconductor opportunities beyond its core chip business.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SK海力士表示将在人工智能、半导体领域投资100亿美元",
-      "sector_impacts": []
-    },
-    {
       "headline": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January.",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQVBoUF9mdS1ZYzhXcHBOS1BHY283SlpSa19BUHVjTVRyaHhkVVpxUkhacjFWcC1LRlVBME85aDU1enVBR2tsQWpNQVZ3eTFjb2VUSlNsUHh1S3ZrLWhtLXY5T3ZQWkwybi1DaVRzODlieWRWNnZTRm5EOUpuNGhxQlRWUkcyeFJxSG8zaDR5MXBENFhzMlk1UmVzeHdyYndkYlY0aTA0ZnpOS25ROFE1RjdiNHdSX0lRRjcwbVJOV2hRSW5aTjNzNXVBQ1l2aUVBbXUwVDhDSUFRcDNSb1dtVm1uY3gtcVc2UEFR?oc=5",
@@ -179,17 +226,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "Stock futures edge higher as U.S. and China extend trade truce (SPX)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTU5uWlpRUHNBd1ZPV1FfNTROWWpuVEJFcXNMTjBmaXE5QVVyWjh3ZW1ralJlSVM3SHB1cEZNVnA3cktTN2I5NHpzSzZSRmliMHc5aUoyeXdhNmdYbnhUOWYxNGRWdFhfTVRpYzh6OWo5N3RRblZtSDNXU0g1aC1uNU9sbHFrNUdl?oc=5",
-      "datetime": 1798104751,
-      "summary": "Stock futures edge higher as U.S. and China extend trade truce (SPX) Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "随着美国和中国延长贸易休战协议，股票期货小幅走高 (SPX)",
-      "sector_impacts": []
     },
     {
       "headline": "Shares advance on US-China trade truce extension and oil prices fall - ABC News - Breaking News, Latest News and Videos",
@@ -256,17 +292,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "The Stock Market Did Something This Fall That Only 8 Other Years Out of 76 Can Match. History Says How December Usually Ends.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOU0ZReFJoeng3c0RJVUhFWlJETlpQeTdBYU8xNE5WX0FKWXJsQ3YtVUZlS3hiejhnczZsVWItOTVoOGlyWWFQbzFGczNDc3E2QmF2ckZUNjUyYXFhSThzRFhmaU9pMHVhVTVNZW5LM3BtQXFsbXZLa1JPVXdWV1Z0TFhSa1RIQmx1alF6ajNjN3B5VmFISVhrQkRKNklUZFA1Z25HTkJYSFdfRjg4WUNaM2lnR2JUaE9xRTBFS3ZHNVFteEk5LVJCaEIwaXkzUHRXZjFTZ2JBVUxHT0t0eFlENUthQXVjY1AyRnRxRlgxRjhsSFdiWEc0SXJB?oc=5",
-      "datetime": 1798090862,
-      "summary": "The Stock Market Did Something This Fall That Only 8 Other Years Out of 76 Can Match. History Says How December Usually Ends. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今年秋天股市的表现是其他 76 年中只有 8 年可以媲美的。历史告诉我们十二月通常是如何结束的。",
-      "sector_impacts": []
-    },
-    {
       "headline": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors.",
       "source": "Nasdaq",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOHRRR1h1Ym5PNUdZc1dMdnBSSFpTd2tSTGx4MXpzczNKRkZzU0tydzg2OWdBTmFabnU0aHRBc2pXZ0U2S1k5SzJ0ZEFobVpnNHFwcFdYRnVnMFZOblNvS25DRjNGclFhbWFPQXMtMEVPWVlXb1JxTDFwZS00Skk0R01vRGprZDFyUzAyTkgxNE4zRnJUcHd3SWlLY1VIdk9vOV9HX25xa2tMUXN2MDBj?oc=5",
@@ -283,17 +308,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
-      "datetime": 1798072847,
-      "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失",
-      "sector_impacts": []
     },
     {
       "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -352,36 +366,6 @@
       "market_relevant": true,
       "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减",
       "sector_impacts": []
-    },
-    {
-      "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-      "datetime": 1798063969,
-      "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     },
     {
       "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
@@ -1476,14 +1460,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
+    "sectors_covered": 5,
     "top_bullish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1547,30 +1531,16 @@
         ]
       },
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
+        "ticker": "XLF",
+        "name_zh": "金融",
         "bullish_count": 0,
         "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "进口商品关税推高零售成本"
+            "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
+            "reason": "金融/券商利空承压"
           }
         ]
       }
@@ -1580,8 +1550,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 3,
-        "net_score": 2,
+        "bearish_count": 2,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1618,9 +1588,15 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
+            "reason": "金融/券商利空承压"
+          }
+        ]
       },
       "XLE": {
         "ticker": "XLE",
@@ -1648,29 +1624,17 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLP": {
         "ticker": "XLP",
