@@ -203,6 +203,33 @@
   <div class="muted small" id="bsScenarioDesc" style="padding:0 16px 8px">正在加载真实历史黑天鹅压力数据…</div>
   <div class="table-wrap" id="bsTableWrap"><div style="padding:14px" class="muted">Loading Black-Swan stress lab…</div></div>
 </section>
+<section class="card" id="diyMixerCard">
+  <div class="card-h">
+    <div>
+      <h2>🎛️ 策略调音台 · DIY 自由拼装沙盒（拖动滑块毫秒级实时回测 2017–2026 真数据）</h2>
+      <div class="muted small" id="diyMeta">任意调节 6 大冠军引擎配比，零延迟自动归一化至 100% 并现场计算 10 年净值曲线、年化、夏普、最大回撤及 2020/2022 股灾实测表现</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="ctrl-btn" data-diypreset="safe">🛡️ 稳健养老</button>
+      <button type="button" class="ctrl-btn on" data-diypreset="balanced">👑 四冠均衡</button>
+      <button type="button" class="ctrl-btn" data-diypreset="growth">🚀 激进复利</button>
+      <button type="button" class="ctrl-btn" data-diypreset="path3">🧭 路径3纯多</button>
+      <button type="button" class="ctrl-btn" id="diySaveBtn">💾 保存配方</button>
+    </div>
+  </div>
+  <div class="hist-kpis" id="diyKpis"></div>
+  <div style="padding:10px 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+    <div id="diySlidersWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div>
+      <div class="small muted" style="margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span><strong>📈 10 年净值对比曲线（$50,000 起步 · 月度真实复利）</strong></span>
+        <span id="diyLegend">🔵 我的DIY组合 · 🟢 X16_THERM · ⚪ SPY基准</span>
+      </div>
+      <div id="diyChartWrap" style="border:1px solid #e4e7ee;border-radius:10px;padding:8px;min-height:220px"><div class="muted small">正在加载 10 年月度数据…</div></div>
+      <div id="diySaveHint" class="small muted" style="margin-top:6px"></div>
+    </div>
+  </div>
+</section>
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
@@ -619,6 +646,153 @@ function initCurveChart(race){
           .concat(closed.slice(-10).reverse().map(sp=>`<tr><td><span class="badge archived">已平仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)} → ${esc(sp.exit_date||'')}</td><td>—</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)}</td><td>$${Number(sp.exit_debit||0).toFixed(2)}</td><td style="font-weight:800;color:${(sp.realized_pnl_usd||0)>=0?'#15803d':'#b91c1c'}">$${Number(sp.realized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td>${esc(sp.exit_reason||'CLOSED')}</td></tr>`));
         pw.innerHTML=`<table><thead><tr><th>状态</th><th>合约价差</th><th>开仓日期</th><th>剩余 DTE</th><th>张数</th><th>开仓净权利金</th><th>当前平仓价</th><th>盈亏 (USD)</th><th>最大封顶风险</th><th>报价源 / 平仓原因</th></tr></thead><tbody>${allRows.join('')}</tbody></table>`;
       }
+    }).catch(()=>{});
+})();
+
+/* ==================== DIY STRATEGY MIXER SANDBOX (10Y REAL MONTHLY DATA) ==================== */
+(function initDiyMixer(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  const LEGS=[
+    {id:'X16_THERM', name:'⚡ 现役冻结 X16_THERM', tag:'1.0x 纯多头', lev:0.98},
+    {id:'P29_REAL_IS_OPT', name:'🏆 无杠杆冠军 P29', tag:'1.0x 夏普1.67', lev:0.99},
+    {id:'L3_PORTSTACK_16X', name:'🔥 收益叠加 L3 (1.6x)', tag:'1.6x 年化21.4%', lev:1.60},
+    {id:'D2_P29_VOL3_SHIELD', name:'🛡️ 极低回撤盾 D2', tag:'0.4x 回撤-2.7%', lev:0.42},
+    {id:'P32_BARBELL_CPPI', name:'🚀 零杠杆哑铃 P32', tag:'1.0x 卡玛2.03', lev:0.98},
+    {id:'X16_CRYPTO_PEAD', name:'💎 路径3现货 CRYPTO_PEAD', tag:'1.0x 加密+财报', lev:0.98},
+  ];
+  const PRESETS={
+    safe:{X16_THERM:20,P29_REAL_IS_OPT:30,L3_PORTSTACK_16X:0,D2_P29_VOL3_SHIELD:50,P32_BARBELL_CPPI:0,X16_CRYPTO_PEAD:0},
+    balanced:{X16_THERM:0,P29_REAL_IS_OPT:30,L3_PORTSTACK_16X:30,D2_P29_VOL3_SHIELD:25,P32_BARBELL_CPPI:15,X16_CRYPTO_PEAD:0},
+    growth:{X16_THERM:0,P29_REAL_IS_OPT:20,L3_PORTSTACK_16X:55,D2_P29_VOL3_SHIELD:0,P32_BARBELL_CPPI:25,X16_CRYPTO_PEAD:0},
+    path3:{X16_THERM:50,P29_REAL_IS_OPT:0,L3_PORTSTACK_16X:0,D2_P29_VOL3_SHIELD:20,P32_BARBELL_CPPI:0,X16_CRYPTO_PEAD:30},
+  };
+  let weights={...PRESETS.balanced};
+  try{
+    const saved=localStorage.getItem('agy_diy_mix_v1');
+    if(saved){const parsed=JSON.parse(saved); if(parsed && typeof parsed==='object') weights={...weights,...parsed};}
+  }catch(_){}
+  let ymList=[], retById={};
+
+  function buildSliders(){
+    const sw=document.getElementById('diySlidersWrap');
+    if(!sw) return;
+    sw.innerHTML=LEGS.map(l=>`<div style="display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center">
+      <div class="small"><strong>${esc(l.name)}</strong> <span class="muted">(${esc(l.tag)})</span></div>
+      <div class="small" style="font-weight:800;min-width:56px;text-align:right" id="diyVal_${l.id}">${weights[l.id]||0}%</div>
+      <input type="range" min="0" max="100" step="5" value="${weights[l.id]||0}" data-diyleg="${l.id}" style="grid-column:1 / -1;width:100%;accent-color:#2563eb;cursor:pointer">
+    </div>`).join('');
+    sw.querySelectorAll('input[data-diyleg]').forEach(el=>{
+      el.addEventListener('input',()=>{
+        const id=el.getAttribute('data-diyleg');
+        weights[id]=Number(el.value)||0;
+        recompute();
+      });
+    });
+  }
+
+  function recompute(){
+    const kpiW=document.getElementById('diyKpis'), chartW=document.getElementById('diyChartWrap');
+    if(!ymList.length||!kpiW||!chartW) return;
+    let rawSum=LEGS.reduce((a,l)=>a+(Number(weights[l.id])||0),0);
+    if(rawSum<=0){ weights.X16_THERM=100; rawSum=100; }
+    const norm={};
+    let effLev=0;
+    LEGS.forEach(l=>{
+      const nw=(Number(weights[l.id])||0)/rawSum;
+      norm[l.id]=nw;
+      effLev+=nw*l.lev;
+      const lbl=document.getElementById('diyVal_'+l.id);
+      if(lbl) lbl.textContent=`${(nw*100).toFixed(0)}%`;
+      const sl=document.querySelector(`input[data-diyleg="${l.id}"]`);
+      if(sl && Number(sl.value)!==Number(weights[l.id]||0)) sl.value=String(weights[l.id]||0);
+    });
+
+    let nav=50000, peak=50000, mdd=0;
+    const mRets=[], diyCurve=[50000], x16Curve=[50000], spyCurve=[50000];
+    let xNav=50000, sNav=50000, r2020=1, r2022=1;
+    ymList.forEach((ym,i)=>{
+      let r=0;
+      LEGS.forEach(l=>{ r+=norm[l.id]*((retById[l.id]&&retById[l.id][i])||0); });
+      mRets.push(r);
+      nav*=(1+r);
+      if(nav>peak) peak=nav;
+      const dd=nav/peak-1;
+      if(dd<mdd) mdd=dd;
+      diyCurve.push(nav);
+      xNav*=(1+((retById.X16_THERM&&retById.X16_THERM[i])||0)); x16Curve.push(xNav);
+      sNav*=(1+((retById.SPY_BuyHold&&retById.SPY_BuyHold[i])||0)); spyCurve.push(sNav);
+      if(ym==='2020-02'||ym==='2020-03') r2020*=(1+r);
+      if(ym.startsWith('2022-')) r2022*=(1+r);
+    });
+    const yrs=ymList.length/12.0;
+    const totRet=(nav/50000-1)*100;
+    const cagr=(Math.pow(nav/50000,1/yrs)-1)*100;
+    const meanM=mRets.reduce((a,b)=>a+b,0)/mRets.length;
+    const varM=mRets.reduce((a,b)=>a+Math.pow(b-meanM,2),0)/Math.max(mRets.length-1,1);
+    const annVol=Math.sqrt(varM*12);
+    const rfAnn=0.026; // 10Y avg ^IRX ~2.6%
+    const sharpe=annVol>1e-6?((meanM*12-rfAnn)/annVol):0;
+    const calmar=Math.abs(mdd)>1e-5?(cagr/(Math.abs(mdd)*100)):0;
+
+    kpiW.innerHTML=[
+      {k:'DIY 10年期末市值 ($5万起步)',v:`$${Math.round(nav).toLocaleString()} (${fPct(totRet,1)})`,sub:`10年年化 ${fPct(cagr,2)} · 等效总杠杆 ${effLev.toFixed(2)}x`},
+      {k:'DIY 估算超额夏普 / Calmar',v:`SR ${sharpe.toFixed(2)} · Calmar ${calmar.toFixed(2)}`,sub:`月频年化波动 ${(annVol*100).toFixed(1)}% · 胜率 ${Math.round(100*mRets.filter(x=>x>0).length/mRets.length)}%`},
+      {k:'DIY 月度最大回撤',v:`${fPct(mdd*100,2)}`,sub:`$5万最大账面浮亏 -$${Math.round(Math.abs(mdd)*50000).toLocaleString()}`},
+      {k:'2020 疫情 / 2022 股债双杀',v:`${fPct((r2020-1)*100,1)} / ${fPct((r2022-1)*100,1)}`,sub:`同期 SPY：2020疫情 -19.6% · 2022全年 -18.2%`},
+    ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+
+    // Crisp inline SVG equity chart
+    const W=520, H=200, padL=48, padR=12, padT=12, padB=24;
+    const allV=[...diyCurve,...x16Curve,...spyCurve];
+    const minV=Math.min(...allV)*0.96, maxV=Math.max(...allV)*1.04;
+    const sx=i=>padL+(i/(diyCurve.length-1))*(W-padL-padR);
+    const sy=v=>H-padB-((v-minV)/Math.max(maxV-minV,1))*(H-padT-padB);
+    const poly=arr=>arr.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+    const yTicks=[minV, (minV+maxV)/2, maxV];
+    chartW.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      ${yTicks.map(v=>`<line x1="${padL}" x2="${W-padR}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="rgba(148,163,184,.25)" stroke-dasharray="3,3"/><text x="${padL-6}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">$${Math.round(v/1000)}k</text>`).join('')}
+      <polyline fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" points="${poly(spyCurve)}"/>
+      <polyline fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3" points="${poly(x16Curve)}"/>
+      <polyline fill="none" stroke="#0ea5e9" stroke-width="2.6" points="${poly(diyCurve)}"/>
+      <text x="${padL}" y="${H-6}" fill="#64748b" font-size="10">${esc(ymList[0])}</text>
+      <text x="${W-padR}" y="${H-6}" text-anchor="end" fill="#64748b" font-size="10">${esc(ymList[ymList.length-1])}</text>
+    </svg>`;
+  }
+
+  document.querySelectorAll('[data-diypreset]').forEach(b=>{
+    b.onclick=()=>{
+      const p=b.getAttribute('data-diypreset');
+      if(PRESETS[p]){ weights={...PRESETS[p]}; }
+      document.querySelectorAll('[data-diypreset]').forEach(x=>x.classList.toggle('on',x===b));
+      buildSliders();
+      recompute();
+    };
+  });
+  const saveBtn=document.getElementById('diySaveBtn');
+  if(saveBtn) saveBtn.onclick=()=>{
+    try{
+      localStorage.setItem('agy_diy_mix_v1', JSON.stringify(weights));
+      const h=document.getElementById('diySaveHint');
+      if(h) h.textContent='✅ 已将当前 DIY 策略配方保存到本机浏览器，下次打开自动恢复！';
+    }catch(_){}
+  };
+
+  fetch('./dashboard/data/strategy_history_tearsheets.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null).then(d=>{
+      if(!d||!Array.isArray(d.strategies)) return;
+      const byId={};
+      d.strategies.forEach(s=>{ byId[s.id]=s; });
+      const base=byId.X16_THERM;
+      if(!base||!Array.isArray(base.monthly_detail)) return;
+      ymList=base.monthly_detail.map(m=>m.ym);
+      [...LEGS.map(x=>x.id),'SPY_BuyHold'].forEach(id=>{
+        const mMap={};
+        ((byId[id]&&byId[id].monthly_detail)||[]).forEach(m=>{ mMap[m.ym]=Number(m.return_pct||0)/100.0; });
+        retById[id]=ymList.map(ym=>mMap[ym]||0);
+      });
+      buildSliders();
+      recompute();
     }).catch(()=>{});
 })();
 

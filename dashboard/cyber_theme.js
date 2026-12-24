@@ -709,6 +709,9 @@
     font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
     box-shadow: 0 2px 10px rgba(15,23,42,.22); transition: transform .15s ease, box-shadow .15s ease !important;
   }
+  html.cyber-theme select, html.cyber-theme input[type="number"], html.cyber-theme input[type="text"], html.cyber-theme textarea {
+    background: #0b1426 !important; color: #e2f1ff !important; border-color: rgba(0,229,255,.35) !important;
+  }
   html.cyber-theme #cyberToggleBtn { background: linear-gradient(90deg, #0891b2, #7c3aed) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border-color: transparent !important; box-shadow: 0 0 18px rgba(0,229,255,.48) !important; }`;
 
   const st = document.createElement('style');
