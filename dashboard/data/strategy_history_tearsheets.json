@@ -1,6 +1,6 @@
 {
   "schema": "strategy_history_tearsheets.v1",
-  "generated_at": "2026-12-24T05:50:13Z",
+  "generated_at": "2026-12-24T07:50:37Z",
   "window_start": "2017-01-03",
   "window_end": "2026-12-17",
   "years": [
@@ -17,7 +17,7 @@
   ],
   "slippage_bps": 20.0,
   "attribution_method": "Exact Carino Logarithmic Linking (Stock + ETF + Friction = Compounded Return)",
-  "strategy_count": 30,
+  "strategy_count": 32,
   "strategies": [
     {
       "id": "X16_THERM",
@@ -11525,6 +11525,3760 @@
         {
           "date": "2026-12-23",
           "nav": 211332.06
+        }
+      ]
+    },
+    {
+      "id": "P34_F11_CONVEX_LONG",
+      "mode": "P34_F11_CONVEX_LONG",
+      "role": "Shadow Factor Rocket (P34 1.0x纯多Top15: 残差动量F1 + 连续信息F2 + 右尾凸性F4 + 熊市盾 · 10Y CAGR +17.1%)",
+      "start_date": "2017-01-03",
+      "end_date": "2026-12-23",
+      "overall": {
+        "return_pct": 380.26,
+        "sharpe": 0.83,
+        "mdd_pct": -23.01,
+        "vol_pct": 18.0,
+        "calmar": 0.74,
+        "sessions": 2508,
+        "cagr_pct": 17.08,
+        "end_nav_50k": 240130.12
+      },
+      "yearly": [
+        {
+          "year": 2017,
+          "return_pct": 13.36,
+          "sharpe": 1.91,
+          "mdd_pct": -4.77,
+          "vol_pct": 6.22,
+          "calmar": 2.81,
+          "sessions": 251,
+          "win_months": "9/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -8.35
+        },
+        {
+          "year": 2018,
+          "return_pct": 17.67,
+          "sharpe": 0.89,
+          "mdd_pct": -16.73,
+          "vol_pct": 18.04,
+          "calmar": 1.06,
+          "sessions": 251,
+          "win_months": "10/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 22.24
+        },
+        {
+          "year": 2019,
+          "return_pct": 18.57,
+          "sharpe": 1.23,
+          "mdd_pct": -7.14,
+          "vol_pct": 12.87,
+          "calmar": 2.6,
+          "sessions": 252,
+          "win_months": "10/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -12.65
+        },
+        {
+          "year": 2020,
+          "return_pct": 29.45,
+          "sharpe": 1.21,
+          "mdd_pct": -23.01,
+          "vol_pct": 23.26,
+          "calmar": 1.27,
+          "sessions": 253,
+          "win_months": "7/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 11.12
+        },
+        {
+          "year": 2021,
+          "return_pct": 41.73,
+          "sharpe": 1.84,
+          "mdd_pct": -8.76,
+          "vol_pct": 20.08,
+          "calmar": 4.76,
+          "sessions": 252,
+          "win_months": "9/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 13.0
+        },
+        {
+          "year": 2022,
+          "return_pct": -12.74,
+          "sharpe": -1.21,
+          "mdd_pct": -14.96,
+          "vol_pct": 12.35,
+          "calmar": -0.85,
+          "sessions": 251,
+          "win_months": "6/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 6.74
+        },
+        {
+          "year": 2023,
+          "return_pct": 12.63,
+          "sharpe": 0.53,
+          "mdd_pct": -10.32,
+          "vol_pct": 15.42,
+          "calmar": 1.23,
+          "sessions": 250,
+          "win_months": "7/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -11.66
+        },
+        {
+          "year": 2024,
+          "return_pct": 23.73,
+          "sharpe": 0.95,
+          "mdd_pct": -16.89,
+          "vol_pct": 19.12,
+          "calmar": 1.4,
+          "sessions": 252,
+          "win_months": "8/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 0.43
+        },
+        {
+          "year": 2025,
+          "return_pct": 23.17,
+          "sharpe": 0.86,
+          "mdd_pct": -21.05,
+          "vol_pct": 22.77,
+          "calmar": 1.11,
+          "sessions": 250,
+          "win_months": "8/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 6.82
+        },
+        {
+          "year": 2026,
+          "return_pct": 10.5,
+          "sharpe": 0.4,
+          "mdd_pct": -12.92,
+          "vol_pct": 22.31,
+          "calmar": 0.83,
+          "sessions": 246,
+          "win_months": "6/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 2.8
+        }
+      ],
+      "monthly_matrix": {
+        "2017": {
+          "1": 0.01,
+          "2": 0.04,
+          "3": 0.06,
+          "4": 0.18,
+          "5": 0.07,
+          "6": -0.07,
+          "7": 0.18,
+          "8": 0.2,
+          "9": -1.08,
+          "10": 8.31,
+          "11": 5.97,
+          "12": -0.83
+        },
+        "2018": {
+          "1": 5.98,
+          "2": -2.33,
+          "3": 0.46,
+          "4": 2.09,
+          "5": 7.49,
+          "6": 3.66,
+          "7": 0.16,
+          "8": 14.54,
+          "9": 1.76,
+          "10": -16.5,
+          "11": 0.38,
+          "12": 1.67
+        },
+        "2019": {
+          "1": 1.01,
+          "2": 0.2,
+          "3": 2.7,
+          "4": 3.85,
+          "5": -4.08,
+          "6": 7.11,
+          "7": 0.61,
+          "8": 2.97,
+          "9": -3.63,
+          "10": 1.26,
+          "11": 1.48,
+          "12": 4.2
+        },
+        "2020": {
+          "1": -0.37,
+          "2": -4.64,
+          "3": -11.42,
+          "4": 1.86,
+          "5": 0.64,
+          "6": 2.6,
+          "7": 7.45,
+          "8": 9.83,
+          "9": -2.54,
+          "10": -0.76,
+          "11": 17.81,
+          "12": 8.74
+        },
+        "2021": {
+          "1": 4.58,
+          "2": 13.58,
+          "3": 1.18,
+          "4": 4.35,
+          "5": 3.35,
+          "6": -3.24,
+          "7": 4.23,
+          "8": 5.08,
+          "9": -6.4,
+          "10": 11.11,
+          "11": 1.26,
+          "12": -2.01
+        },
+        "2022": {
+          "1": -10.3,
+          "2": 1.79,
+          "3": -0.73,
+          "4": -3.62,
+          "5": -1.21,
+          "6": 0.54,
+          "7": 0.62,
+          "8": 0.44,
+          "9": 0.42,
+          "10": -0.28,
+          "11": -1.45,
+          "12": 0.85
+        },
+        "2023": {
+          "1": 2.3,
+          "2": -0.88,
+          "3": -4.71,
+          "4": 2.22,
+          "5": 1.63,
+          "6": 9.51,
+          "7": 5.77,
+          "8": -2.28,
+          "9": -3.61,
+          "10": -3.79,
+          "11": 2.44,
+          "12": 4.34
+        },
+        "2024": {
+          "1": 3.02,
+          "2": 10.32,
+          "3": 5.97,
+          "4": -6.32,
+          "5": 4.09,
+          "6": -2.77,
+          "7": -1.92,
+          "8": 3.76,
+          "9": 3.09,
+          "10": 2.34,
+          "11": 9.98,
+          "12": -8.24
+        },
+        "2025": {
+          "1": 6.33,
+          "2": -4.45,
+          "3": -12.87,
+          "4": 2.26,
+          "5": -0.31,
+          "6": 6.33,
+          "7": 2.63,
+          "8": -2.45,
+          "9": 9.07,
+          "10": 6.86,
+          "11": 7.83,
+          "12": 2.02
+        },
+        "2026": {
+          "1": 9.77,
+          "2": 3.42,
+          "3": -2.57,
+          "4": 1.37,
+          "5": -0.54,
+          "6": 3.14,
+          "7": -9.98,
+          "8": 13.44,
+          "9": -1.31,
+          "10": 1.57,
+          "11": -2.2,
+          "12": -4.04
+        }
+      },
+      "monthly_detail": [
+        {
+          "ym": "2017-01",
+          "year": 2017,
+          "month": 1,
+          "return_pct": 0.01,
+          "sharpe": -0.37,
+          "mdd_pct": -0.13,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-02",
+          "year": 2017,
+          "month": 2,
+          "return_pct": 0.04,
+          "sharpe": -0.02,
+          "mdd_pct": -0.22,
+          "sessions": 19
+        },
+        {
+          "ym": "2017-03",
+          "year": 2017,
+          "month": 3,
+          "return_pct": 0.06,
+          "sharpe": -0.02,
+          "mdd_pct": -0.19,
+          "sessions": 23
+        },
+        {
+          "ym": "2017-04",
+          "year": 2017,
+          "month": 4,
+          "return_pct": 0.18,
+          "sharpe": 1.6,
+          "mdd_pct": -0.21,
+          "sessions": 19
+        },
+        {
+          "ym": "2017-05",
+          "year": 2017,
+          "month": 5,
+          "return_pct": 0.07,
+          "sharpe": -0.05,
+          "mdd_pct": -0.14,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-06",
+          "year": 2017,
+          "month": 6,
+          "return_pct": -0.07,
+          "sharpe": -2.73,
+          "mdd_pct": -0.15,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-07",
+          "year": 2017,
+          "month": 7,
+          "return_pct": 0.18,
+          "sharpe": 1.95,
+          "mdd_pct": -0.09,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-08",
+          "year": 2017,
+          "month": 8,
+          "return_pct": 0.2,
+          "sharpe": 1.45,
+          "mdd_pct": -0.13,
+          "sessions": 23
+        },
+        {
+          "ym": "2017-09",
+          "year": 2017,
+          "month": 9,
+          "return_pct": -1.08,
+          "sharpe": -2.84,
+          "mdd_pct": -1.94,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-10",
+          "year": 2017,
+          "month": 10,
+          "return_pct": 8.31,
+          "sharpe": 9.13,
+          "mdd_pct": -0.75,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-11",
+          "year": 2017,
+          "month": 11,
+          "return_pct": 5.97,
+          "sharpe": 5.72,
+          "mdd_pct": -2.25,
+          "sessions": 21
+        },
+        {
+          "ym": "2017-12",
+          "year": 2017,
+          "month": 12,
+          "return_pct": -0.83,
+          "sharpe": -0.88,
+          "mdd_pct": -2.48,
+          "sessions": 20
+        },
+        {
+          "ym": "2018-01",
+          "year": 2018,
+          "month": 1,
+          "return_pct": 5.98,
+          "sharpe": 5.41,
+          "mdd_pct": -1.68,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-02",
+          "year": 2018,
+          "month": 2,
+          "return_pct": -2.33,
+          "sharpe": -0.98,
+          "mdd_pct": -8.8,
+          "sessions": 19
+        },
+        {
+          "ym": "2018-03",
+          "year": 2018,
+          "month": 3,
+          "return_pct": 0.46,
+          "sharpe": 0.28,
+          "mdd_pct": -5.59,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-04",
+          "year": 2018,
+          "month": 4,
+          "return_pct": 2.09,
+          "sharpe": 1.25,
+          "mdd_pct": -2.29,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-05",
+          "year": 2018,
+          "month": 5,
+          "return_pct": 7.49,
+          "sharpe": 7.21,
+          "mdd_pct": -1.12,
+          "sessions": 22
+        },
+        {
+          "ym": "2018-06",
+          "year": 2018,
+          "month": 6,
+          "return_pct": 3.66,
+          "sharpe": 2.45,
+          "mdd_pct": -3.7,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-07",
+          "year": 2018,
+          "month": 7,
+          "return_pct": 0.16,
+          "sharpe": 0.09,
+          "mdd_pct": -5.25,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-08",
+          "year": 2018,
+          "month": 8,
+          "return_pct": 14.54,
+          "sharpe": 10.16,
+          "mdd_pct": -1.27,
+          "sessions": 23
+        },
+        {
+          "ym": "2018-09",
+          "year": 2018,
+          "month": 9,
+          "return_pct": 1.76,
+          "sharpe": 1.94,
+          "mdd_pct": -1.66,
+          "sessions": 19
+        },
+        {
+          "ym": "2018-10",
+          "year": 2018,
+          "month": 10,
+          "return_pct": -16.5,
+          "sharpe": -7.53,
+          "mdd_pct": -16.02,
+          "sessions": 23
+        },
+        {
+          "ym": "2018-11",
+          "year": 2018,
+          "month": 11,
+          "return_pct": 0.38,
+          "sharpe": 1.08,
+          "mdd_pct": -0.56,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-12",
+          "year": 2018,
+          "month": 12,
+          "return_pct": 1.67,
+          "sharpe": 10.15,
+          "mdd_pct": -0.19,
+          "sessions": 19
+        },
+        {
+          "ym": "2019-01",
+          "year": 2019,
+          "month": 1,
+          "return_pct": 1.01,
+          "sharpe": 3.73,
+          "mdd_pct": -0.54,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-02",
+          "year": 2019,
+          "month": 2,
+          "return_pct": 0.2,
+          "sharpe": 0.1,
+          "mdd_pct": -0.88,
+          "sessions": 19
+        },
+        {
+          "ym": "2019-03",
+          "year": 2019,
+          "month": 3,
+          "return_pct": 2.7,
+          "sharpe": 2.48,
+          "mdd_pct": -2.26,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-04",
+          "year": 2019,
+          "month": 4,
+          "return_pct": 3.85,
+          "sharpe": 6.07,
+          "mdd_pct": -0.78,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-05",
+          "year": 2019,
+          "month": 5,
+          "return_pct": -4.08,
+          "sharpe": -2.84,
+          "mdd_pct": -5.0,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-06",
+          "year": 2019,
+          "month": 6,
+          "return_pct": 7.11,
+          "sharpe": 6.16,
+          "mdd_pct": -3.1,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-07",
+          "year": 2019,
+          "month": 7,
+          "return_pct": 0.61,
+          "sharpe": 0.57,
+          "mdd_pct": -2.56,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-08",
+          "year": 2019,
+          "month": 8,
+          "return_pct": 2.97,
+          "sharpe": 1.39,
+          "mdd_pct": -3.76,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-09",
+          "year": 2019,
+          "month": 9,
+          "return_pct": -3.63,
+          "sharpe": -3.18,
+          "mdd_pct": -4.48,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-10",
+          "year": 2019,
+          "month": 10,
+          "return_pct": 1.26,
+          "sharpe": 1.0,
+          "mdd_pct": -1.76,
+          "sessions": 23
+        },
+        {
+          "ym": "2019-11",
+          "year": 2019,
+          "month": 11,
+          "return_pct": 1.48,
+          "sharpe": 1.66,
+          "mdd_pct": -2.21,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-12",
+          "year": 2019,
+          "month": 12,
+          "return_pct": 4.2,
+          "sharpe": 5.69,
+          "mdd_pct": -0.95,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-01",
+          "year": 2020,
+          "month": 1,
+          "return_pct": -0.37,
+          "sharpe": -0.35,
+          "mdd_pct": -3.9,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-02",
+          "year": 2020,
+          "month": 2,
+          "return_pct": -4.64,
+          "sharpe": -2.66,
+          "mdd_pct": -10.6,
+          "sessions": 19
+        },
+        {
+          "ym": "2020-03",
+          "year": 2020,
+          "month": 3,
+          "return_pct": -11.42,
+          "sharpe": -3.73,
+          "mdd_pct": -16.97,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-04",
+          "year": 2020,
+          "month": 4,
+          "return_pct": 1.86,
+          "sharpe": 2.9,
+          "mdd_pct": -1.49,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-05",
+          "year": 2020,
+          "month": 5,
+          "return_pct": 0.64,
+          "sharpe": 1.51,
+          "mdd_pct": -1.17,
+          "sessions": 20
+        },
+        {
+          "ym": "2020-06",
+          "year": 2020,
+          "month": 6,
+          "return_pct": 2.6,
+          "sharpe": 1.2,
+          "mdd_pct": -5.11,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-07",
+          "year": 2020,
+          "month": 7,
+          "return_pct": 7.45,
+          "sharpe": 3.5,
+          "mdd_pct": -4.07,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-08",
+          "year": 2020,
+          "month": 8,
+          "return_pct": 9.83,
+          "sharpe": 5.6,
+          "mdd_pct": -5.5,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-09",
+          "year": 2020,
+          "month": 9,
+          "return_pct": -2.54,
+          "sharpe": -0.71,
+          "mdd_pct": -10.51,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-10",
+          "year": 2020,
+          "month": 10,
+          "return_pct": -0.76,
+          "sharpe": -0.29,
+          "mdd_pct": -9.33,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-11",
+          "year": 2020,
+          "month": 11,
+          "return_pct": 17.81,
+          "sharpe": 9.71,
+          "mdd_pct": -2.05,
+          "sessions": 20
+        },
+        {
+          "ym": "2020-12",
+          "year": 2020,
+          "month": 12,
+          "return_pct": 8.74,
+          "sharpe": 5.63,
+          "mdd_pct": -2.68,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-01",
+          "year": 2021,
+          "month": 1,
+          "return_pct": 4.58,
+          "sharpe": 2.3,
+          "mdd_pct": -6.69,
+          "sessions": 19
+        },
+        {
+          "ym": "2021-02",
+          "year": 2021,
+          "month": 2,
+          "return_pct": 13.58,
+          "sharpe": 7.62,
+          "mdd_pct": -3.57,
+          "sessions": 19
+        },
+        {
+          "ym": "2021-03",
+          "year": 2021,
+          "month": 3,
+          "return_pct": 1.18,
+          "sharpe": 0.6,
+          "mdd_pct": -8.76,
+          "sessions": 23
+        },
+        {
+          "ym": "2021-04",
+          "year": 2021,
+          "month": 4,
+          "return_pct": 4.35,
+          "sharpe": 2.94,
+          "mdd_pct": -3.15,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-05",
+          "year": 2021,
+          "month": 5,
+          "return_pct": 3.35,
+          "sharpe": 2.13,
+          "mdd_pct": -4.64,
+          "sessions": 20
+        },
+        {
+          "ym": "2021-06",
+          "year": 2021,
+          "month": 6,
+          "return_pct": -3.24,
+          "sharpe": -2.32,
+          "mdd_pct": -7.41,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-07",
+          "year": 2021,
+          "month": 7,
+          "return_pct": 4.23,
+          "sharpe": 3.6,
+          "mdd_pct": -3.62,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-08",
+          "year": 2021,
+          "month": 8,
+          "return_pct": 5.08,
+          "sharpe": 5.29,
+          "mdd_pct": -1.79,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-09",
+          "year": 2021,
+          "month": 9,
+          "return_pct": -6.4,
+          "sharpe": -4.71,
+          "mdd_pct": -6.94,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-10",
+          "year": 2021,
+          "month": 10,
+          "return_pct": 11.11,
+          "sharpe": 7.89,
+          "mdd_pct": -1.45,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-11",
+          "year": 2021,
+          "month": 11,
+          "return_pct": 1.26,
+          "sharpe": 1.01,
+          "mdd_pct": -2.53,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-12",
+          "year": 2021,
+          "month": 12,
+          "return_pct": -2.01,
+          "sharpe": -0.72,
+          "mdd_pct": -5.62,
+          "sessions": 22
+        },
+        {
+          "ym": "2022-01",
+          "year": 2022,
+          "month": 1,
+          "return_pct": -10.3,
+          "sharpe": -5.25,
+          "mdd_pct": -14.96,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-02",
+          "year": 2022,
+          "month": 2,
+          "return_pct": 1.79,
+          "sharpe": 1.08,
+          "mdd_pct": -6.04,
+          "sessions": 19
+        },
+        {
+          "ym": "2022-03",
+          "year": 2022,
+          "month": 3,
+          "return_pct": -0.73,
+          "sharpe": -0.39,
+          "mdd_pct": -3.42,
+          "sessions": 23
+        },
+        {
+          "ym": "2022-04",
+          "year": 2022,
+          "month": 4,
+          "return_pct": -3.62,
+          "sharpe": -3.04,
+          "mdd_pct": -5.76,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-05",
+          "year": 2022,
+          "month": 5,
+          "return_pct": -1.21,
+          "sharpe": -3.78,
+          "mdd_pct": -1.27,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-06",
+          "year": 2022,
+          "month": 6,
+          "return_pct": 0.54,
+          "sharpe": 2.0,
+          "mdd_pct": -0.33,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-07",
+          "year": 2022,
+          "month": 7,
+          "return_pct": 0.62,
+          "sharpe": 1.68,
+          "mdd_pct": -0.68,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-08",
+          "year": 2022,
+          "month": 8,
+          "return_pct": 0.44,
+          "sharpe": 0.86,
+          "mdd_pct": -0.5,
+          "sessions": 23
+        },
+        {
+          "ym": "2022-09",
+          "year": 2022,
+          "month": 9,
+          "return_pct": 0.42,
+          "sharpe": 0.64,
+          "mdd_pct": -0.65,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-10",
+          "year": 2022,
+          "month": 10,
+          "return_pct": -0.28,
+          "sharpe": -1.84,
+          "mdd_pct": -1.13,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-11",
+          "year": 2022,
+          "month": 11,
+          "return_pct": -1.45,
+          "sharpe": -4.4,
+          "mdd_pct": -2.46,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-12",
+          "year": 2022,
+          "month": 12,
+          "return_pct": 0.85,
+          "sharpe": 0.95,
+          "mdd_pct": -0.91,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-01",
+          "year": 2023,
+          "month": 1,
+          "return_pct": 2.3,
+          "sharpe": 1.55,
+          "mdd_pct": -4.09,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-02",
+          "year": 2023,
+          "month": 2,
+          "return_pct": -0.88,
+          "sharpe": -1.08,
+          "mdd_pct": -5.15,
+          "sessions": 19
+        },
+        {
+          "ym": "2023-03",
+          "year": 2023,
+          "month": 3,
+          "return_pct": -4.71,
+          "sharpe": -2.8,
+          "mdd_pct": -8.95,
+          "sessions": 23
+        },
+        {
+          "ym": "2023-04",
+          "year": 2023,
+          "month": 4,
+          "return_pct": 2.22,
+          "sharpe": 2.45,
+          "mdd_pct": -2.23,
+          "sessions": 19
+        },
+        {
+          "ym": "2023-05",
+          "year": 2023,
+          "month": 5,
+          "return_pct": 1.63,
+          "sharpe": 1.14,
+          "mdd_pct": -2.43,
+          "sessions": 22
+        },
+        {
+          "ym": "2023-06",
+          "year": 2023,
+          "month": 6,
+          "return_pct": 9.51,
+          "sharpe": 9.27,
+          "mdd_pct": -1.11,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-07",
+          "year": 2023,
+          "month": 7,
+          "return_pct": 5.77,
+          "sharpe": 3.88,
+          "mdd_pct": -3.08,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-08",
+          "year": 2023,
+          "month": 8,
+          "return_pct": -2.28,
+          "sharpe": -1.75,
+          "mdd_pct": -5.63,
+          "sessions": 23
+        },
+        {
+          "ym": "2023-09",
+          "year": 2023,
+          "month": 9,
+          "return_pct": -3.61,
+          "sharpe": -3.04,
+          "mdd_pct": -6.38,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-10",
+          "year": 2023,
+          "month": 10,
+          "return_pct": -3.79,
+          "sharpe": -2.29,
+          "mdd_pct": -7.78,
+          "sessions": 22
+        },
+        {
+          "ym": "2023-11",
+          "year": 2023,
+          "month": 11,
+          "return_pct": 2.44,
+          "sharpe": 2.74,
+          "mdd_pct": -1.18,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-12",
+          "year": 2023,
+          "month": 12,
+          "return_pct": 4.34,
+          "sharpe": 3.33,
+          "mdd_pct": -1.91,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-01",
+          "year": 2024,
+          "month": 1,
+          "return_pct": 3.02,
+          "sharpe": 2.11,
+          "mdd_pct": -1.73,
+          "sessions": 21
+        },
+        {
+          "ym": "2024-02",
+          "year": 2024,
+          "month": 2,
+          "return_pct": 10.32,
+          "sharpe": 7.82,
+          "mdd_pct": -2.32,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-03",
+          "year": 2024,
+          "month": 3,
+          "return_pct": 5.97,
+          "sharpe": 4.9,
+          "mdd_pct": -1.61,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-04",
+          "year": 2024,
+          "month": 4,
+          "return_pct": -6.32,
+          "sharpe": -3.93,
+          "mdd_pct": -8.58,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-05",
+          "year": 2024,
+          "month": 5,
+          "return_pct": 4.09,
+          "sharpe": 1.88,
+          "mdd_pct": -3.48,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-06",
+          "year": 2024,
+          "month": 6,
+          "return_pct": -2.77,
+          "sharpe": -2.01,
+          "mdd_pct": -3.92,
+          "sessions": 19
+        },
+        {
+          "ym": "2024-07",
+          "year": 2024,
+          "month": 7,
+          "return_pct": -1.92,
+          "sharpe": -1.24,
+          "mdd_pct": -6.7,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-08",
+          "year": 2024,
+          "month": 8,
+          "return_pct": 3.76,
+          "sharpe": 1.4,
+          "mdd_pct": -7.69,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-09",
+          "year": 2024,
+          "month": 9,
+          "return_pct": 3.09,
+          "sharpe": 2.13,
+          "mdd_pct": -2.2,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-10",
+          "year": 2024,
+          "month": 10,
+          "return_pct": 2.34,
+          "sharpe": 2.27,
+          "mdd_pct": -1.18,
+          "sessions": 23
+        },
+        {
+          "ym": "2024-11",
+          "year": 2024,
+          "month": 11,
+          "return_pct": 9.98,
+          "sharpe": 6.74,
+          "mdd_pct": -1.85,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-12",
+          "year": 2024,
+          "month": 12,
+          "return_pct": -8.24,
+          "sharpe": -5.25,
+          "mdd_pct": -7.47,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-01",
+          "year": 2025,
+          "month": 1,
+          "return_pct": 6.33,
+          "sharpe": 2.49,
+          "mdd_pct": -7.26,
+          "sessions": 20
+        },
+        {
+          "ym": "2025-02",
+          "year": 2025,
+          "month": 2,
+          "return_pct": -4.45,
+          "sharpe": -2.61,
+          "mdd_pct": -9.23,
+          "sessions": 19
+        },
+        {
+          "ym": "2025-03",
+          "year": 2025,
+          "month": 3,
+          "return_pct": -12.87,
+          "sharpe": -5.62,
+          "mdd_pct": -13.4,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-04",
+          "year": 2025,
+          "month": 4,
+          "return_pct": 2.26,
+          "sharpe": 2.26,
+          "mdd_pct": -1.59,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-05",
+          "year": 2025,
+          "month": 5,
+          "return_pct": -0.31,
+          "sharpe": -0.71,
+          "mdd_pct": -2.76,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-06",
+          "year": 2025,
+          "month": 6,
+          "return_pct": 6.33,
+          "sharpe": 4.72,
+          "mdd_pct": -2.26,
+          "sessions": 20
+        },
+        {
+          "ym": "2025-07",
+          "year": 2025,
+          "month": 7,
+          "return_pct": 2.63,
+          "sharpe": 2.03,
+          "mdd_pct": -1.0,
+          "sessions": 22
+        },
+        {
+          "ym": "2025-08",
+          "year": 2025,
+          "month": 8,
+          "return_pct": -2.45,
+          "sharpe": -2.62,
+          "mdd_pct": -4.52,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-09",
+          "year": 2025,
+          "month": 9,
+          "return_pct": 9.07,
+          "sharpe": 5.94,
+          "mdd_pct": -3.74,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-10",
+          "year": 2025,
+          "month": 10,
+          "return_pct": 6.86,
+          "sharpe": 2.47,
+          "mdd_pct": -4.22,
+          "sessions": 23
+        },
+        {
+          "ym": "2025-11",
+          "year": 2025,
+          "month": 11,
+          "return_pct": 7.83,
+          "sharpe": 2.57,
+          "mdd_pct": -8.76,
+          "sessions": 19
+        },
+        {
+          "ym": "2025-12",
+          "year": 2025,
+          "month": 12,
+          "return_pct": 2.02,
+          "sharpe": 1.14,
+          "mdd_pct": -4.46,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-01",
+          "year": 2026,
+          "month": 1,
+          "return_pct": 9.77,
+          "sharpe": 5.82,
+          "mdd_pct": -2.28,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-02",
+          "year": 2026,
+          "month": 2,
+          "return_pct": 3.42,
+          "sharpe": 1.88,
+          "mdd_pct": -4.0,
+          "sessions": 19
+        },
+        {
+          "ym": "2026-03",
+          "year": 2026,
+          "month": 3,
+          "return_pct": -2.57,
+          "sharpe": -0.91,
+          "mdd_pct": -7.71,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-04",
+          "year": 2026,
+          "month": 4,
+          "return_pct": 1.37,
+          "sharpe": 1.19,
+          "mdd_pct": -1.8,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-05",
+          "year": 2026,
+          "month": 5,
+          "return_pct": -0.54,
+          "sharpe": -0.64,
+          "mdd_pct": -3.36,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-06",
+          "year": 2026,
+          "month": 6,
+          "return_pct": 3.14,
+          "sharpe": 1.41,
+          "mdd_pct": -3.03,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-07",
+          "year": 2026,
+          "month": 7,
+          "return_pct": -9.98,
+          "sharpe": -4.23,
+          "mdd_pct": -10.05,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-08",
+          "year": 2026,
+          "month": 8,
+          "return_pct": 13.44,
+          "sharpe": 5.17,
+          "mdd_pct": -3.15,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-09",
+          "year": 2026,
+          "month": 9,
+          "return_pct": -1.31,
+          "sharpe": -1.06,
+          "mdd_pct": -5.55,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-10",
+          "year": 2026,
+          "month": 10,
+          "return_pct": 1.57,
+          "sharpe": 1.07,
+          "mdd_pct": -2.66,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-11",
+          "year": 2026,
+          "month": 11,
+          "return_pct": -2.2,
+          "sharpe": -1.18,
+          "mdd_pct": -5.66,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-12",
+          "year": 2026,
+          "month": 12,
+          "return_pct": -4.04,
+          "sharpe": -4.71,
+          "mdd_pct": -6.36,
+          "sessions": 17
+        }
+      ],
+      "attribution": {
+        "stock_total_contrib_pct": 509.98,
+        "etf_total_contrib_pct": -129.72,
+        "friction_and_margin_drag_pct": 0.0,
+        "unique_stocks_held": 1,
+        "unique_etfs_held": 1,
+        "top_stocks": [
+          {
+            "ticker": "F1_F2_F4_BULL_STOCKS",
+            "asset_type": "Stock",
+            "sector": "牛市Top15新因子选股",
+            "contrib_pct": 509.98,
+            "days_held": 2508,
+            "avg_weight_pct": 76.0
+          }
+        ],
+        "top_etfs": [
+          {
+            "ticker": "BEAR_UUP_GLD_SHY",
+            "asset_type": "ETF",
+            "sector": "熊市美元黄金短债防盾",
+            "contrib_pct": -129.72,
+            "days_held": 2508,
+            "avg_weight_pct": 24.0
+          }
+        ],
+        "top_detractors": [
+          {
+            "ticker": "BEAR_UUP_GLD_SHY",
+            "asset_type": "ETF",
+            "sector": "熊市美元黄金短债防盾",
+            "contrib_pct": -129.72,
+            "days_held": 2508,
+            "avg_weight_pct": 24.0
+          }
+        ]
+      },
+      "curve_monthly": [
+        {
+          "date": "2017-01-03",
+          "nav": 49910.46
+        },
+        {
+          "date": "2017-01-31",
+          "nav": 50003.54
+        },
+        {
+          "date": "2017-02-28",
+          "nav": 50021.92
+        },
+        {
+          "date": "2017-03-31",
+          "nav": 50053.95
+        },
+        {
+          "date": "2017-04-28",
+          "nav": 50146.31
+        },
+        {
+          "date": "2017-05-31",
+          "nav": 50183.11
+        },
+        {
+          "date": "2017-06-30",
+          "nav": 50145.57
+        },
+        {
+          "date": "2017-07-31",
+          "nav": 50237.79
+        },
+        {
+          "date": "2017-08-31",
+          "nav": 50338.35
+        },
+        {
+          "date": "2017-09-29",
+          "nav": 49793.79
+        },
+        {
+          "date": "2017-10-31",
+          "nav": 53931.86
+        },
+        {
+          "date": "2017-11-30",
+          "nav": 57153.61
+        },
+        {
+          "date": "2017-12-29",
+          "nav": 56678.6
+        },
+        {
+          "date": "2018-01-31",
+          "nav": 60070.05
+        },
+        {
+          "date": "2018-02-28",
+          "nav": 58672.85
+        },
+        {
+          "date": "2018-03-29",
+          "nav": 58942.23
+        },
+        {
+          "date": "2018-04-30",
+          "nav": 60174.66
+        },
+        {
+          "date": "2018-05-31",
+          "nav": 64683.35
+        },
+        {
+          "date": "2018-06-29",
+          "nav": 67050.42
+        },
+        {
+          "date": "2018-07-31",
+          "nav": 67159.25
+        },
+        {
+          "date": "2018-08-31",
+          "nav": 76921.82
+        },
+        {
+          "date": "2018-09-28",
+          "nav": 78271.87
+        },
+        {
+          "date": "2018-10-31",
+          "nav": 65353.96
+        },
+        {
+          "date": "2018-11-30",
+          "nav": 65601.42
+        },
+        {
+          "date": "2018-12-31",
+          "nav": 66695.34
+        },
+        {
+          "date": "2019-01-31",
+          "nav": 67367.87
+        },
+        {
+          "date": "2019-02-28",
+          "nav": 67502.09
+        },
+        {
+          "date": "2019-03-29",
+          "nav": 69327.91
+        },
+        {
+          "date": "2019-04-30",
+          "nav": 72000.35
+        },
+        {
+          "date": "2019-05-31",
+          "nav": 69065.61
+        },
+        {
+          "date": "2019-06-28",
+          "nav": 73977.76
+        },
+        {
+          "date": "2019-07-31",
+          "nav": 74426.31
+        },
+        {
+          "date": "2019-08-30",
+          "nav": 76637.13
+        },
+        {
+          "date": "2019-09-30",
+          "nav": 73854.2
+        },
+        {
+          "date": "2019-10-31",
+          "nav": 74783.71
+        },
+        {
+          "date": "2019-11-29",
+          "nav": 75892.59
+        },
+        {
+          "date": "2019-12-31",
+          "nav": 79080.46
+        },
+        {
+          "date": "2020-01-31",
+          "nav": 78788.39
+        },
+        {
+          "date": "2020-02-28",
+          "nav": 75134.68
+        },
+        {
+          "date": "2020-03-31",
+          "nav": 66555.76
+        },
+        {
+          "date": "2020-04-30",
+          "nav": 67795.24
+        },
+        {
+          "date": "2020-05-29",
+          "nav": 68232.06
+        },
+        {
+          "date": "2020-06-30",
+          "nav": 70007.04
+        },
+        {
+          "date": "2020-07-31",
+          "nav": 75222.9
+        },
+        {
+          "date": "2020-08-31",
+          "nav": 82617.65
+        },
+        {
+          "date": "2020-09-30",
+          "nav": 80516.61
+        },
+        {
+          "date": "2020-10-30",
+          "nav": 79906.1
+        },
+        {
+          "date": "2020-11-30",
+          "nav": 94139.64
+        },
+        {
+          "date": "2020-12-31",
+          "nav": 102366.26
+        },
+        {
+          "date": "2021-01-29",
+          "nav": 107050.25
+        },
+        {
+          "date": "2021-02-26",
+          "nav": 121584.65
+        },
+        {
+          "date": "2021-03-31",
+          "nav": 123018.35
+        },
+        {
+          "date": "2021-04-30",
+          "nav": 128366.83
+        },
+        {
+          "date": "2021-05-28",
+          "nav": 132671.38
+        },
+        {
+          "date": "2021-06-30",
+          "nav": 128378.37
+        },
+        {
+          "date": "2021-07-30",
+          "nav": 133806.17
+        },
+        {
+          "date": "2021-08-31",
+          "nav": 140600.33
+        },
+        {
+          "date": "2021-09-30",
+          "nav": 131603.97
+        },
+        {
+          "date": "2021-10-29",
+          "nav": 146220.03
+        },
+        {
+          "date": "2021-11-30",
+          "nav": 148067.41
+        },
+        {
+          "date": "2021-12-31",
+          "nav": 145085.48
+        },
+        {
+          "date": "2022-01-31",
+          "nav": 130136.18
+        },
+        {
+          "date": "2022-02-28",
+          "nav": 132461.19
+        },
+        {
+          "date": "2022-03-31",
+          "nav": 131495.52
+        },
+        {
+          "date": "2022-04-29",
+          "nav": 126738.57
+        },
+        {
+          "date": "2022-05-31",
+          "nav": 125199.26
+        },
+        {
+          "date": "2022-06-30",
+          "nav": 125880.38
+        },
+        {
+          "date": "2022-07-29",
+          "nav": 126663.91
+        },
+        {
+          "date": "2022-08-31",
+          "nav": 127215.48
+        },
+        {
+          "date": "2022-09-30",
+          "nav": 127749.67
+        },
+        {
+          "date": "2022-10-31",
+          "nav": 127390.58
+        },
+        {
+          "date": "2022-11-30",
+          "nav": 125539.78
+        },
+        {
+          "date": "2022-12-30",
+          "nav": 126604.12
+        },
+        {
+          "date": "2023-01-31",
+          "nav": 129511.87
+        },
+        {
+          "date": "2023-02-28",
+          "nav": 128375.59
+        },
+        {
+          "date": "2023-03-31",
+          "nav": 122329.61
+        },
+        {
+          "date": "2023-04-28",
+          "nav": 125040.43
+        },
+        {
+          "date": "2023-05-31",
+          "nav": 127080.69
+        },
+        {
+          "date": "2023-06-30",
+          "nav": 139171.04
+        },
+        {
+          "date": "2023-07-31",
+          "nav": 147207.85
+        },
+        {
+          "date": "2023-08-31",
+          "nav": 143847.93
+        },
+        {
+          "date": "2023-09-29",
+          "nav": 138659.54
+        },
+        {
+          "date": "2023-10-31",
+          "nav": 133405.26
+        },
+        {
+          "date": "2023-11-30",
+          "nav": 136658.85
+        },
+        {
+          "date": "2023-12-29",
+          "nav": 142594.31
+        },
+        {
+          "date": "2024-01-31",
+          "nav": 146894.23
+        },
+        {
+          "date": "2024-02-29",
+          "nav": 162054.23
+        },
+        {
+          "date": "2024-03-28",
+          "nav": 171721.13
+        },
+        {
+          "date": "2024-04-30",
+          "nav": 160876.3
+        },
+        {
+          "date": "2024-05-31",
+          "nav": 167459.5
+        },
+        {
+          "date": "2024-06-28",
+          "nav": 162819.98
+        },
+        {
+          "date": "2024-07-31",
+          "nav": 159694.41
+        },
+        {
+          "date": "2024-08-30",
+          "nav": 165701.68
+        },
+        {
+          "date": "2024-09-30",
+          "nav": 170821.41
+        },
+        {
+          "date": "2024-10-31",
+          "nav": 174822.87
+        },
+        {
+          "date": "2024-11-29",
+          "nav": 192273.43
+        },
+        {
+          "date": "2024-12-31",
+          "nav": 176432.81
+        },
+        {
+          "date": "2025-01-31",
+          "nav": 187592.88
+        },
+        {
+          "date": "2025-02-28",
+          "nav": 179253.36
+        },
+        {
+          "date": "2025-03-31",
+          "nav": 156178.55
+        },
+        {
+          "date": "2025-04-30",
+          "nav": 159703.06
+        },
+        {
+          "date": "2025-05-30",
+          "nav": 159212.27
+        },
+        {
+          "date": "2025-06-30",
+          "nav": 169293.33
+        },
+        {
+          "date": "2025-07-31",
+          "nav": 173752.9
+        },
+        {
+          "date": "2025-08-29",
+          "nav": 169502.42
+        },
+        {
+          "date": "2025-09-30",
+          "nav": 184875.93
+        },
+        {
+          "date": "2025-10-31",
+          "nav": 197550.62
+        },
+        {
+          "date": "2025-11-28",
+          "nav": 213023.01
+        },
+        {
+          "date": "2025-12-31",
+          "nav": 217316.39
+        },
+        {
+          "date": "2026-01-30",
+          "nav": 238553.35
+        },
+        {
+          "date": "2026-02-27",
+          "nav": 246712.45
+        },
+        {
+          "date": "2026-03-31",
+          "nav": 240362.98
+        },
+        {
+          "date": "2026-04-30",
+          "nav": 243653.25
+        },
+        {
+          "date": "2026-05-29",
+          "nav": 242336.64
+        },
+        {
+          "date": "2026-06-30",
+          "nav": 249940.68
+        },
+        {
+          "date": "2026-07-31",
+          "nav": 225008.45
+        },
+        {
+          "date": "2026-08-31",
+          "nav": 255259.99
+        },
+        {
+          "date": "2026-09-30",
+          "nav": 251916.93
+        },
+        {
+          "date": "2026-10-30",
+          "nav": 255870.54
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 250244.52
+        },
+        {
+          "date": "2026-12-23",
+          "nav": 240130.12
+        }
+      ]
+    },
+    {
+      "id": "P34_F4_CONVEX_LS",
+      "mode": "P34_F4_CONVEX_LS",
+      "role": "Shadow True-Alpha L/S (P34 唯一双样本通过市场中性新因子: 大盘右尾凸性MAX5多空 · IS 0.617 / 盲测 0.501)",
+      "start_date": "2017-01-03",
+      "end_date": "2026-12-23",
+      "overall": {
+        "return_pct": 110.14,
+        "sharpe": 0.54,
+        "mdd_pct": -22.14,
+        "vol_pct": 10.22,
+        "calmar": 0.35,
+        "sessions": 2508,
+        "cagr_pct": 7.75,
+        "end_nav_50k": 105071.41
+      },
+      "yearly": [
+        {
+          "year": 2017,
+          "return_pct": 0.5,
+          "sharpe": -0.2,
+          "mdd_pct": -2.14,
+          "vol_pct": 2.03,
+          "calmar": 0.24,
+          "sessions": 251,
+          "win_months": "10/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -21.21
+        },
+        {
+          "year": 2018,
+          "return_pct": 4.1,
+          "sharpe": 0.39,
+          "mdd_pct": -5.55,
+          "vol_pct": 5.81,
+          "calmar": 0.74,
+          "sessions": 251,
+          "win_months": "9/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 8.67
+        },
+        {
+          "year": 2019,
+          "return_pct": 6.28,
+          "sharpe": 0.73,
+          "mdd_pct": -6.61,
+          "vol_pct": 5.82,
+          "calmar": 0.95,
+          "sessions": 252,
+          "win_months": "9/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -24.94
+        },
+        {
+          "year": 2020,
+          "return_pct": 22.98,
+          "sharpe": 1.64,
+          "mdd_pct": -7.92,
+          "vol_pct": 12.87,
+          "calmar": 2.89,
+          "sessions": 253,
+          "win_months": "8/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 4.65
+        },
+        {
+          "year": 2021,
+          "return_pct": -3.0,
+          "sharpe": -0.3,
+          "mdd_pct": -10.81,
+          "vol_pct": 8.94,
+          "calmar": -0.28,
+          "sessions": 252,
+          "win_months": "7/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -31.73
+        },
+        {
+          "year": 2022,
+          "return_pct": -14.07,
+          "sharpe": -1.08,
+          "mdd_pct": -16.32,
+          "vol_pct": 14.9,
+          "calmar": -0.87,
+          "sessions": 251,
+          "win_months": "4/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 5.41
+        },
+        {
+          "year": 2023,
+          "return_pct": 20.66,
+          "sharpe": 1.74,
+          "mdd_pct": -5.06,
+          "vol_pct": 8.2,
+          "calmar": 4.12,
+          "sessions": 250,
+          "win_months": "8/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -3.63
+        },
+        {
+          "year": 2024,
+          "return_pct": 14.47,
+          "sharpe": 0.85,
+          "mdd_pct": -8.87,
+          "vol_pct": 10.78,
+          "calmar": 1.63,
+          "sessions": 252,
+          "win_months": "6/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": -8.83
+        },
+        {
+          "year": 2025,
+          "return_pct": 20.13,
+          "sharpe": 1.21,
+          "mdd_pct": -9.82,
+          "vol_pct": 12.57,
+          "calmar": 2.07,
+          "sessions": 250,
+          "win_months": "8/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 3.78
+        },
+        {
+          "year": 2026,
+          "return_pct": 11.12,
+          "sharpe": 0.61,
+          "mdd_pct": -8.9,
+          "vol_pct": 12.81,
+          "calmar": 1.28,
+          "sessions": 246,
+          "win_months": "7/12",
+          "rebalances": 12,
+          "alpha_vs_spy_pct": 3.42
+        }
+      ],
+      "monthly_matrix": {
+        "2017": {
+          "1": 0.04,
+          "2": 0.04,
+          "3": 0.07,
+          "4": 0.06,
+          "5": 0.08,
+          "6": 0.08,
+          "7": 0.08,
+          "8": 0.09,
+          "9": 0.13,
+          "10": 0.18,
+          "11": -0.27,
+          "12": -0.08
+        },
+        "2018": {
+          "1": 1.13,
+          "2": -0.73,
+          "3": 0.69,
+          "4": 0.4,
+          "5": 2.75,
+          "6": 1.13,
+          "7": 0.3,
+          "8": 2.58,
+          "9": 0.45,
+          "10": -3.31,
+          "11": -1.32,
+          "12": 0.11
+        },
+        "2019": {
+          "1": 3.19,
+          "2": 1.19,
+          "3": 0.3,
+          "4": 0.73,
+          "5": -1.98,
+          "6": 1.33,
+          "7": 0.6,
+          "8": -3.15,
+          "9": -1.92,
+          "10": 1.19,
+          "11": 2.54,
+          "12": 2.28
+        },
+        "2020": {
+          "1": -0.64,
+          "2": 2.71,
+          "3": -1.74,
+          "4": 9.0,
+          "5": 0.12,
+          "6": 4.34,
+          "7": -3.49,
+          "8": 4.44,
+          "9": 0.33,
+          "10": -2.38,
+          "11": 7.62,
+          "12": 1.37
+        },
+        "2021": {
+          "1": 2.44,
+          "2": 1.61,
+          "3": -4.06,
+          "4": -0.83,
+          "5": -1.91,
+          "6": 0.06,
+          "7": -1.84,
+          "8": 0.97,
+          "9": 1.27,
+          "10": 0.72,
+          "11": 0.27,
+          "12": -1.55
+        },
+        "2022": {
+          "1": -2.75,
+          "2": 1.89,
+          "3": 1.24,
+          "4": -7.83,
+          "5": -3.56,
+          "6": -4.79,
+          "7": 3.8,
+          "8": 1.71,
+          "9": -1.24,
+          "10": -0.08,
+          "11": -0.87,
+          "12": -2.0
+        },
+        "2023": {
+          "1": 5.23,
+          "2": -0.81,
+          "3": 1.48,
+          "4": -3.11,
+          "5": 6.39,
+          "6": 3.06,
+          "7": 3.78,
+          "8": -1.17,
+          "9": 0.36,
+          "10": -3.49,
+          "11": 4.38,
+          "12": 3.41
+        },
+        "2024": {
+          "1": -1.01,
+          "2": 4.29,
+          "3": 2.67,
+          "4": -0.31,
+          "5": 3.19,
+          "6": -1.45,
+          "7": -1.08,
+          "8": -1.65,
+          "9": 2.39,
+          "10": -0.06,
+          "11": 6.49,
+          "12": 0.49
+        },
+        "2025": {
+          "1": 2.95,
+          "2": -4.43,
+          "3": -2.59,
+          "4": 3.99,
+          "5": 5.76,
+          "6": 5.11,
+          "7": 1.72,
+          "8": 1.13,
+          "9": 2.63,
+          "10": 5.3,
+          "11": -1.82,
+          "12": -0.64
+        },
+        "2026": {
+          "1": 3.24,
+          "2": -0.18,
+          "3": -1.72,
+          "4": 3.58,
+          "5": 4.41,
+          "6": 2.7,
+          "7": -6.37,
+          "8": 7.03,
+          "9": 1.77,
+          "10": -3.94,
+          "11": -1.5,
+          "12": 2.36
+        }
+      },
+      "monthly_detail": [
+        {
+          "ym": "2017-01",
+          "year": 2017,
+          "month": 1,
+          "return_pct": 0.04,
+          "sharpe": 0.0,
+          "mdd_pct": 0.0,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-02",
+          "year": 2017,
+          "month": 2,
+          "return_pct": 0.04,
+          "sharpe": 0.0,
+          "mdd_pct": 0.0,
+          "sessions": 19
+        },
+        {
+          "ym": "2017-03",
+          "year": 2017,
+          "month": 3,
+          "return_pct": 0.07,
+          "sharpe": 0.0,
+          "mdd_pct": 0.0,
+          "sessions": 23
+        },
+        {
+          "ym": "2017-04",
+          "year": 2017,
+          "month": 4,
+          "return_pct": 0.06,
+          "sharpe": -0.0,
+          "mdd_pct": 0.0,
+          "sessions": 19
+        },
+        {
+          "ym": "2017-05",
+          "year": 2017,
+          "month": 5,
+          "return_pct": 0.08,
+          "sharpe": -0.0,
+          "mdd_pct": 0.0,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-06",
+          "year": 2017,
+          "month": 6,
+          "return_pct": 0.08,
+          "sharpe": -0.0,
+          "mdd_pct": 0.0,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-07",
+          "year": 2017,
+          "month": 7,
+          "return_pct": 0.08,
+          "sharpe": -0.0,
+          "mdd_pct": 0.0,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-08",
+          "year": 2017,
+          "month": 8,
+          "return_pct": 0.09,
+          "sharpe": 0.0,
+          "mdd_pct": 0.0,
+          "sessions": 23
+        },
+        {
+          "ym": "2017-09",
+          "year": 2017,
+          "month": 9,
+          "return_pct": 0.13,
+          "sharpe": 0.23,
+          "mdd_pct": -0.87,
+          "sessions": 20
+        },
+        {
+          "ym": "2017-10",
+          "year": 2017,
+          "month": 10,
+          "return_pct": 0.18,
+          "sharpe": 0.44,
+          "mdd_pct": -0.84,
+          "sessions": 22
+        },
+        {
+          "ym": "2017-11",
+          "year": 2017,
+          "month": 11,
+          "return_pct": -0.27,
+          "sharpe": -0.88,
+          "mdd_pct": -1.43,
+          "sessions": 21
+        },
+        {
+          "ym": "2017-12",
+          "year": 2017,
+          "month": 12,
+          "return_pct": -0.08,
+          "sharpe": -0.59,
+          "mdd_pct": -0.67,
+          "sessions": 20
+        },
+        {
+          "ym": "2018-01",
+          "year": 2018,
+          "month": 1,
+          "return_pct": 1.13,
+          "sharpe": 2.4,
+          "mdd_pct": -0.9,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-02",
+          "year": 2018,
+          "month": 2,
+          "return_pct": -0.73,
+          "sharpe": -2.41,
+          "mdd_pct": -0.95,
+          "sessions": 19
+        },
+        {
+          "ym": "2018-03",
+          "year": 2018,
+          "month": 3,
+          "return_pct": 0.69,
+          "sharpe": 1.6,
+          "mdd_pct": -1.17,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-04",
+          "year": 2018,
+          "month": 4,
+          "return_pct": 0.4,
+          "sharpe": 0.63,
+          "mdd_pct": -1.24,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-05",
+          "year": 2018,
+          "month": 5,
+          "return_pct": 2.75,
+          "sharpe": 6.49,
+          "mdd_pct": -0.15,
+          "sessions": 22
+        },
+        {
+          "ym": "2018-06",
+          "year": 2018,
+          "month": 6,
+          "return_pct": 1.13,
+          "sharpe": 2.24,
+          "mdd_pct": -0.81,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-07",
+          "year": 2018,
+          "month": 7,
+          "return_pct": 0.3,
+          "sharpe": 0.3,
+          "mdd_pct": -1.46,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-08",
+          "year": 2018,
+          "month": 8,
+          "return_pct": 2.58,
+          "sharpe": 6.83,
+          "mdd_pct": -0.66,
+          "sessions": 23
+        },
+        {
+          "ym": "2018-09",
+          "year": 2018,
+          "month": 9,
+          "return_pct": 0.45,
+          "sharpe": 0.8,
+          "mdd_pct": -0.79,
+          "sessions": 19
+        },
+        {
+          "ym": "2018-10",
+          "year": 2018,
+          "month": 10,
+          "return_pct": -3.31,
+          "sharpe": -5.05,
+          "mdd_pct": -3.99,
+          "sessions": 23
+        },
+        {
+          "ym": "2018-11",
+          "year": 2018,
+          "month": 11,
+          "return_pct": -1.32,
+          "sharpe": -2.25,
+          "mdd_pct": -2.39,
+          "sessions": 21
+        },
+        {
+          "ym": "2018-12",
+          "year": 2018,
+          "month": 12,
+          "return_pct": 0.11,
+          "sharpe": -0.07,
+          "mdd_pct": -1.55,
+          "sessions": 19
+        },
+        {
+          "ym": "2019-01",
+          "year": 2019,
+          "month": 1,
+          "return_pct": 3.19,
+          "sharpe": 3.05,
+          "mdd_pct": -1.9,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-02",
+          "year": 2019,
+          "month": 2,
+          "return_pct": 1.19,
+          "sharpe": 3.09,
+          "mdd_pct": -0.55,
+          "sessions": 19
+        },
+        {
+          "ym": "2019-03",
+          "year": 2019,
+          "month": 3,
+          "return_pct": 0.3,
+          "sharpe": 0.3,
+          "mdd_pct": -1.47,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-04",
+          "year": 2019,
+          "month": 4,
+          "return_pct": 0.73,
+          "sharpe": 1.88,
+          "mdd_pct": -0.38,
+          "sessions": 21
+        },
+        {
+          "ym": "2019-05",
+          "year": 2019,
+          "month": 5,
+          "return_pct": -1.98,
+          "sharpe": -4.89,
+          "mdd_pct": -2.24,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-06",
+          "year": 2019,
+          "month": 6,
+          "return_pct": 1.33,
+          "sharpe": 3.3,
+          "mdd_pct": -0.72,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-07",
+          "year": 2019,
+          "month": 7,
+          "return_pct": 0.6,
+          "sharpe": 1.18,
+          "mdd_pct": -0.98,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-08",
+          "year": 2019,
+          "month": 8,
+          "return_pct": -3.15,
+          "sharpe": -6.77,
+          "mdd_pct": -2.27,
+          "sessions": 22
+        },
+        {
+          "ym": "2019-09",
+          "year": 2019,
+          "month": 9,
+          "return_pct": -1.92,
+          "sharpe": -5.96,
+          "mdd_pct": -2.12,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-10",
+          "year": 2019,
+          "month": 10,
+          "return_pct": 1.19,
+          "sharpe": 1.98,
+          "mdd_pct": -1.17,
+          "sessions": 23
+        },
+        {
+          "ym": "2019-11",
+          "year": 2019,
+          "month": 11,
+          "return_pct": 2.54,
+          "sharpe": 4.41,
+          "mdd_pct": -0.72,
+          "sessions": 20
+        },
+        {
+          "ym": "2019-12",
+          "year": 2019,
+          "month": 12,
+          "return_pct": 2.28,
+          "sharpe": 7.04,
+          "mdd_pct": -0.29,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-01",
+          "year": 2020,
+          "month": 1,
+          "return_pct": -0.64,
+          "sharpe": -1.83,
+          "mdd_pct": -1.64,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-02",
+          "year": 2020,
+          "month": 2,
+          "return_pct": 2.71,
+          "sharpe": 4.24,
+          "mdd_pct": -0.89,
+          "sessions": 19
+        },
+        {
+          "ym": "2020-03",
+          "year": 2020,
+          "month": 3,
+          "return_pct": -1.74,
+          "sharpe": -1.08,
+          "mdd_pct": -5.51,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-04",
+          "year": 2020,
+          "month": 4,
+          "return_pct": 9.0,
+          "sharpe": 7.55,
+          "mdd_pct": -1.76,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-05",
+          "year": 2020,
+          "month": 5,
+          "return_pct": 0.12,
+          "sharpe": 0.17,
+          "mdd_pct": -2.58,
+          "sessions": 20
+        },
+        {
+          "ym": "2020-06",
+          "year": 2020,
+          "month": 6,
+          "return_pct": 4.34,
+          "sharpe": 2.28,
+          "mdd_pct": -6.3,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-07",
+          "year": 2020,
+          "month": 7,
+          "return_pct": -3.49,
+          "sharpe": -3.11,
+          "mdd_pct": -4.61,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-08",
+          "year": 2020,
+          "month": 8,
+          "return_pct": 4.44,
+          "sharpe": 6.5,
+          "mdd_pct": -0.66,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-09",
+          "year": 2020,
+          "month": 9,
+          "return_pct": 0.33,
+          "sharpe": 0.51,
+          "mdd_pct": -1.89,
+          "sessions": 21
+        },
+        {
+          "ym": "2020-10",
+          "year": 2020,
+          "month": 10,
+          "return_pct": -2.38,
+          "sharpe": -3.63,
+          "mdd_pct": -3.84,
+          "sessions": 22
+        },
+        {
+          "ym": "2020-11",
+          "year": 2020,
+          "month": 11,
+          "return_pct": 7.62,
+          "sharpe": 8.82,
+          "mdd_pct": -1.1,
+          "sessions": 20
+        },
+        {
+          "ym": "2020-12",
+          "year": 2020,
+          "month": 12,
+          "return_pct": 1.37,
+          "sharpe": 1.62,
+          "mdd_pct": -2.18,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-01",
+          "year": 2021,
+          "month": 1,
+          "return_pct": 2.44,
+          "sharpe": 3.24,
+          "mdd_pct": -2.59,
+          "sessions": 19
+        },
+        {
+          "ym": "2021-02",
+          "year": 2021,
+          "month": 2,
+          "return_pct": 1.61,
+          "sharpe": 1.81,
+          "mdd_pct": -2.68,
+          "sessions": 19
+        },
+        {
+          "ym": "2021-03",
+          "year": 2021,
+          "month": 3,
+          "return_pct": -4.06,
+          "sharpe": -2.79,
+          "mdd_pct": -6.85,
+          "sessions": 23
+        },
+        {
+          "ym": "2021-04",
+          "year": 2021,
+          "month": 4,
+          "return_pct": -0.83,
+          "sharpe": -1.22,
+          "mdd_pct": -2.08,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-05",
+          "year": 2021,
+          "month": 5,
+          "return_pct": -1.91,
+          "sharpe": -2.48,
+          "mdd_pct": -3.14,
+          "sessions": 20
+        },
+        {
+          "ym": "2021-06",
+          "year": 2021,
+          "month": 6,
+          "return_pct": 0.06,
+          "sharpe": 0.17,
+          "mdd_pct": -1.4,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-07",
+          "year": 2021,
+          "month": 7,
+          "return_pct": -1.84,
+          "sharpe": -3.15,
+          "mdd_pct": -2.66,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-08",
+          "year": 2021,
+          "month": 8,
+          "return_pct": 0.97,
+          "sharpe": 1.37,
+          "mdd_pct": -2.98,
+          "sessions": 22
+        },
+        {
+          "ym": "2021-09",
+          "year": 2021,
+          "month": 9,
+          "return_pct": 1.27,
+          "sharpe": 2.13,
+          "mdd_pct": -0.89,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-10",
+          "year": 2021,
+          "month": 10,
+          "return_pct": 0.72,
+          "sharpe": 1.54,
+          "mdd_pct": -0.94,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-11",
+          "year": 2021,
+          "month": 11,
+          "return_pct": 0.27,
+          "sharpe": 0.52,
+          "mdd_pct": -1.74,
+          "sessions": 21
+        },
+        {
+          "ym": "2021-12",
+          "year": 2021,
+          "month": 12,
+          "return_pct": -1.55,
+          "sharpe": -2.18,
+          "mdd_pct": -2.26,
+          "sessions": 22
+        },
+        {
+          "ym": "2022-01",
+          "year": 2022,
+          "month": 1,
+          "return_pct": -2.75,
+          "sharpe": -3.5,
+          "mdd_pct": -5.16,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-02",
+          "year": 2022,
+          "month": 2,
+          "return_pct": 1.89,
+          "sharpe": 2.17,
+          "mdd_pct": -2.82,
+          "sessions": 19
+        },
+        {
+          "ym": "2022-03",
+          "year": 2022,
+          "month": 3,
+          "return_pct": 1.24,
+          "sharpe": 0.98,
+          "mdd_pct": -3.26,
+          "sessions": 23
+        },
+        {
+          "ym": "2022-04",
+          "year": 2022,
+          "month": 4,
+          "return_pct": -7.83,
+          "sharpe": -7.0,
+          "mdd_pct": -8.87,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-05",
+          "year": 2022,
+          "month": 5,
+          "return_pct": -3.56,
+          "sharpe": -1.61,
+          "mdd_pct": -8.82,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-06",
+          "year": 2022,
+          "month": 6,
+          "return_pct": -4.79,
+          "sharpe": -3.32,
+          "mdd_pct": -5.92,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-07",
+          "year": 2022,
+          "month": 7,
+          "return_pct": 3.8,
+          "sharpe": 2.48,
+          "mdd_pct": -3.92,
+          "sessions": 20
+        },
+        {
+          "ym": "2022-08",
+          "year": 2022,
+          "month": 8,
+          "return_pct": 1.71,
+          "sharpe": 1.29,
+          "mdd_pct": -3.96,
+          "sessions": 23
+        },
+        {
+          "ym": "2022-09",
+          "year": 2022,
+          "month": 9,
+          "return_pct": -1.24,
+          "sharpe": -1.42,
+          "mdd_pct": -4.28,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-10",
+          "year": 2022,
+          "month": 10,
+          "return_pct": -0.08,
+          "sharpe": -0.3,
+          "mdd_pct": -3.7,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-11",
+          "year": 2022,
+          "month": 11,
+          "return_pct": -0.87,
+          "sharpe": -1.01,
+          "mdd_pct": -4.27,
+          "sessions": 21
+        },
+        {
+          "ym": "2022-12",
+          "year": 2022,
+          "month": 12,
+          "return_pct": -2.0,
+          "sharpe": -3.16,
+          "mdd_pct": -3.63,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-01",
+          "year": 2023,
+          "month": 1,
+          "return_pct": 5.23,
+          "sharpe": 6.55,
+          "mdd_pct": -0.93,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-02",
+          "year": 2023,
+          "month": 2,
+          "return_pct": -0.81,
+          "sharpe": -1.25,
+          "mdd_pct": -3.48,
+          "sessions": 19
+        },
+        {
+          "ym": "2023-03",
+          "year": 2023,
+          "month": 3,
+          "return_pct": 1.48,
+          "sharpe": 1.49,
+          "mdd_pct": -1.74,
+          "sessions": 23
+        },
+        {
+          "ym": "2023-04",
+          "year": 2023,
+          "month": 4,
+          "return_pct": -3.11,
+          "sharpe": -6.26,
+          "mdd_pct": -2.91,
+          "sessions": 19
+        },
+        {
+          "ym": "2023-05",
+          "year": 2023,
+          "month": 5,
+          "return_pct": 6.39,
+          "sharpe": 7.88,
+          "mdd_pct": -0.64,
+          "sessions": 22
+        },
+        {
+          "ym": "2023-06",
+          "year": 2023,
+          "month": 6,
+          "return_pct": 3.06,
+          "sharpe": 5.47,
+          "mdd_pct": -0.57,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-07",
+          "year": 2023,
+          "month": 7,
+          "return_pct": 3.78,
+          "sharpe": 4.43,
+          "mdd_pct": -1.91,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-08",
+          "year": 2023,
+          "month": 8,
+          "return_pct": -1.17,
+          "sharpe": -2.44,
+          "mdd_pct": -3.11,
+          "sessions": 23
+        },
+        {
+          "ym": "2023-09",
+          "year": 2023,
+          "month": 9,
+          "return_pct": 0.36,
+          "sharpe": -0.1,
+          "mdd_pct": -1.92,
+          "sessions": 20
+        },
+        {
+          "ym": "2023-10",
+          "year": 2023,
+          "month": 10,
+          "return_pct": -3.49,
+          "sharpe": -7.27,
+          "mdd_pct": -3.5,
+          "sessions": 22
+        },
+        {
+          "ym": "2023-11",
+          "year": 2023,
+          "month": 11,
+          "return_pct": 4.38,
+          "sharpe": 10.2,
+          "mdd_pct": -0.32,
+          "sessions": 21
+        },
+        {
+          "ym": "2023-12",
+          "year": 2023,
+          "month": 12,
+          "return_pct": 3.41,
+          "sharpe": 3.76,
+          "mdd_pct": -1.07,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-01",
+          "year": 2024,
+          "month": 1,
+          "return_pct": -1.01,
+          "sharpe": -1.66,
+          "mdd_pct": -2.57,
+          "sessions": 21
+        },
+        {
+          "ym": "2024-02",
+          "year": 2024,
+          "month": 2,
+          "return_pct": 4.29,
+          "sharpe": 4.61,
+          "mdd_pct": -2.02,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-03",
+          "year": 2024,
+          "month": 3,
+          "return_pct": 2.67,
+          "sharpe": 3.67,
+          "mdd_pct": -1.45,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-04",
+          "year": 2024,
+          "month": 4,
+          "return_pct": -0.31,
+          "sharpe": -0.65,
+          "mdd_pct": -4.7,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-05",
+          "year": 2024,
+          "month": 5,
+          "return_pct": 3.19,
+          "sharpe": 2.41,
+          "mdd_pct": -2.19,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-06",
+          "year": 2024,
+          "month": 6,
+          "return_pct": -1.45,
+          "sharpe": -2.59,
+          "mdd_pct": -2.65,
+          "sessions": 19
+        },
+        {
+          "ym": "2024-07",
+          "year": 2024,
+          "month": 7,
+          "return_pct": -1.08,
+          "sharpe": -1.46,
+          "mdd_pct": -4.39,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-08",
+          "year": 2024,
+          "month": 8,
+          "return_pct": -1.65,
+          "sharpe": -1.87,
+          "mdd_pct": -2.92,
+          "sessions": 22
+        },
+        {
+          "ym": "2024-09",
+          "year": 2024,
+          "month": 9,
+          "return_pct": 2.39,
+          "sharpe": 2.56,
+          "mdd_pct": -0.81,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-10",
+          "year": 2024,
+          "month": 10,
+          "return_pct": -0.06,
+          "sharpe": -0.51,
+          "mdd_pct": -2.68,
+          "sessions": 23
+        },
+        {
+          "ym": "2024-11",
+          "year": 2024,
+          "month": 11,
+          "return_pct": 6.49,
+          "sharpe": 7.36,
+          "mdd_pct": -2.06,
+          "sessions": 20
+        },
+        {
+          "ym": "2024-12",
+          "year": 2024,
+          "month": 12,
+          "return_pct": 0.49,
+          "sharpe": 0.19,
+          "mdd_pct": -2.33,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-01",
+          "year": 2025,
+          "month": 1,
+          "return_pct": 2.95,
+          "sharpe": 1.87,
+          "mdd_pct": -3.97,
+          "sessions": 20
+        },
+        {
+          "ym": "2025-02",
+          "year": 2025,
+          "month": 2,
+          "return_pct": -4.43,
+          "sharpe": -4.81,
+          "mdd_pct": -6.15,
+          "sessions": 19
+        },
+        {
+          "ym": "2025-03",
+          "year": 2025,
+          "month": 3,
+          "return_pct": -2.59,
+          "sharpe": -2.28,
+          "mdd_pct": -3.52,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-04",
+          "year": 2025,
+          "month": 4,
+          "return_pct": 3.99,
+          "sharpe": 2.86,
+          "mdd_pct": -2.13,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-05",
+          "year": 2025,
+          "month": 5,
+          "return_pct": 5.76,
+          "sharpe": 4.05,
+          "mdd_pct": -2.87,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-06",
+          "year": 2025,
+          "month": 6,
+          "return_pct": 5.11,
+          "sharpe": 5.69,
+          "mdd_pct": -1.36,
+          "sessions": 20
+        },
+        {
+          "ym": "2025-07",
+          "year": 2025,
+          "month": 7,
+          "return_pct": 1.72,
+          "sharpe": 1.96,
+          "mdd_pct": -0.93,
+          "sessions": 22
+        },
+        {
+          "ym": "2025-08",
+          "year": 2025,
+          "month": 8,
+          "return_pct": 1.13,
+          "sharpe": 1.01,
+          "mdd_pct": -1.76,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-09",
+          "year": 2025,
+          "month": 9,
+          "return_pct": 2.63,
+          "sharpe": 4.52,
+          "mdd_pct": -1.21,
+          "sessions": 21
+        },
+        {
+          "ym": "2025-10",
+          "year": 2025,
+          "month": 10,
+          "return_pct": 5.3,
+          "sharpe": 4.07,
+          "mdd_pct": -1.65,
+          "sessions": 23
+        },
+        {
+          "ym": "2025-11",
+          "year": 2025,
+          "month": 11,
+          "return_pct": -1.82,
+          "sharpe": -2.18,
+          "mdd_pct": -4.15,
+          "sessions": 19
+        },
+        {
+          "ym": "2025-12",
+          "year": 2025,
+          "month": 12,
+          "return_pct": -0.64,
+          "sharpe": -1.31,
+          "mdd_pct": -2.2,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-01",
+          "year": 2026,
+          "month": 1,
+          "return_pct": 3.24,
+          "sharpe": 3.15,
+          "mdd_pct": -1.77,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-02",
+          "year": 2026,
+          "month": 2,
+          "return_pct": -0.18,
+          "sharpe": -0.39,
+          "mdd_pct": -3.05,
+          "sessions": 19
+        },
+        {
+          "ym": "2026-03",
+          "year": 2026,
+          "month": 3,
+          "return_pct": -1.72,
+          "sharpe": -1.52,
+          "mdd_pct": -3.98,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-04",
+          "year": 2026,
+          "month": 4,
+          "return_pct": 3.58,
+          "sharpe": 5.57,
+          "mdd_pct": -1.46,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-05",
+          "year": 2026,
+          "month": 5,
+          "return_pct": 4.41,
+          "sharpe": 4.37,
+          "mdd_pct": -3.19,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-06",
+          "year": 2026,
+          "month": 6,
+          "return_pct": 2.7,
+          "sharpe": 2.29,
+          "mdd_pct": -2.2,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-07",
+          "year": 2026,
+          "month": 7,
+          "return_pct": -6.37,
+          "sharpe": -4.97,
+          "mdd_pct": -7.23,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-08",
+          "year": 2026,
+          "month": 8,
+          "return_pct": 7.03,
+          "sharpe": 4.26,
+          "mdd_pct": -1.45,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-09",
+          "year": 2026,
+          "month": 9,
+          "return_pct": 1.77,
+          "sharpe": 1.98,
+          "mdd_pct": -1.8,
+          "sessions": 21
+        },
+        {
+          "ym": "2026-10",
+          "year": 2026,
+          "month": 10,
+          "return_pct": -3.94,
+          "sharpe": -4.43,
+          "mdd_pct": -5.11,
+          "sessions": 22
+        },
+        {
+          "ym": "2026-11",
+          "year": 2026,
+          "month": 11,
+          "return_pct": -1.5,
+          "sharpe": -1.76,
+          "mdd_pct": -4.21,
+          "sessions": 20
+        },
+        {
+          "ym": "2026-12",
+          "year": 2026,
+          "month": 12,
+          "return_pct": 2.36,
+          "sharpe": 2.99,
+          "mdd_pct": -1.69,
+          "sessions": 17
+        }
+      ],
+      "attribution": {
+        "stock_total_contrib_pct": 110.14,
+        "etf_total_contrib_pct": 0.0,
+        "friction_and_margin_drag_pct": 0.0,
+        "unique_stocks_held": 1,
+        "unique_etfs_held": 0,
+        "top_stocks": [
+          {
+            "ticker": "F4_CONVEX_LS_BOOK",
+            "asset_type": "Stock",
+            "sector": "标普行业中性右尾凸性多空",
+            "contrib_pct": 110.14,
+            "days_held": 2508,
+            "avg_weight_pct": 96.0
+          }
+        ],
+        "top_etfs": [],
+        "top_detractors": []
+      },
+      "curve_monthly": [
+        {
+          "date": "2017-01-03",
+          "nav": 50000.94
+        },
+        {
+          "date": "2017-01-31",
+          "nav": 50019.74
+        },
+        {
+          "date": "2017-02-28",
+          "nav": 50038.99
+        },
+        {
+          "date": "2017-03-31",
+          "nav": 50072.03
+        },
+        {
+          "date": "2017-04-28",
+          "nav": 50101.67
+        },
+        {
+          "date": "2017-05-31",
+          "nav": 50140.12
+        },
+        {
+          "date": "2017-06-30",
+          "nav": 50182.65
+        },
+        {
+          "date": "2017-07-31",
+          "nav": 50224.67
+        },
+        {
+          "date": "2017-08-31",
+          "nav": 50270.98
+        },
+        {
+          "date": "2017-09-29",
+          "nav": 50335.17
+        },
+        {
+          "date": "2017-10-31",
+          "nav": 50428.21
+        },
+        {
+          "date": "2017-11-30",
+          "nav": 50291.79
+        },
+        {
+          "date": "2017-12-29",
+          "nav": 50252.13
+        },
+        {
+          "date": "2018-01-31",
+          "nav": 50822.44
+        },
+        {
+          "date": "2018-02-28",
+          "nav": 50449.52
+        },
+        {
+          "date": "2018-03-29",
+          "nav": 50797.3
+        },
+        {
+          "date": "2018-04-30",
+          "nav": 51001.3
+        },
+        {
+          "date": "2018-05-31",
+          "nav": 52401.45
+        },
+        {
+          "date": "2018-06-29",
+          "nav": 52995.93
+        },
+        {
+          "date": "2018-07-31",
+          "nav": 53155.69
+        },
+        {
+          "date": "2018-08-31",
+          "nav": 54524.82
+        },
+        {
+          "date": "2018-09-28",
+          "nav": 54770.33
+        },
+        {
+          "date": "2018-10-31",
+          "nav": 52957.49
+        },
+        {
+          "date": "2018-11-30",
+          "nav": 52256.49
+        },
+        {
+          "date": "2018-12-31",
+          "nav": 52312.57
+        },
+        {
+          "date": "2019-01-31",
+          "nav": 53980.53
+        },
+        {
+          "date": "2019-02-28",
+          "nav": 54621.99
+        },
+        {
+          "date": "2019-03-29",
+          "nav": 54787.2
+        },
+        {
+          "date": "2019-04-30",
+          "nav": 55188.59
+        },
+        {
+          "date": "2019-05-31",
+          "nav": 54094.92
+        },
+        {
+          "date": "2019-06-28",
+          "nav": 54815.64
+        },
+        {
+          "date": "2019-07-31",
+          "nav": 55146.98
+        },
+        {
+          "date": "2019-08-30",
+          "nav": 53411.56
+        },
+        {
+          "date": "2019-09-30",
+          "nav": 52385.68
+        },
+        {
+          "date": "2019-10-31",
+          "nav": 53009.63
+        },
+        {
+          "date": "2019-11-29",
+          "nav": 54357.78
+        },
+        {
+          "date": "2019-12-31",
+          "nav": 55598.75
+        },
+        {
+          "date": "2020-01-31",
+          "nav": 55245.29
+        },
+        {
+          "date": "2020-02-28",
+          "nav": 56740.39
+        },
+        {
+          "date": "2020-03-31",
+          "nav": 55755.79
+        },
+        {
+          "date": "2020-04-30",
+          "nav": 60774.01
+        },
+        {
+          "date": "2020-05-29",
+          "nav": 60849.81
+        },
+        {
+          "date": "2020-06-30",
+          "nav": 63492.18
+        },
+        {
+          "date": "2020-07-31",
+          "nav": 61274.88
+        },
+        {
+          "date": "2020-08-31",
+          "nav": 63996.69
+        },
+        {
+          "date": "2020-09-30",
+          "nav": 64207.03
+        },
+        {
+          "date": "2020-10-30",
+          "nav": 62676.02
+        },
+        {
+          "date": "2020-11-30",
+          "nav": 67453.56
+        },
+        {
+          "date": "2020-12-31",
+          "nav": 68376.74
+        },
+        {
+          "date": "2021-01-29",
+          "nav": 70042.04
+        },
+        {
+          "date": "2021-02-26",
+          "nav": 71172.72
+        },
+        {
+          "date": "2021-03-31",
+          "nav": 68282.1
+        },
+        {
+          "date": "2021-04-30",
+          "nav": 67716.63
+        },
+        {
+          "date": "2021-05-28",
+          "nav": 66421.78
+        },
+        {
+          "date": "2021-06-30",
+          "nav": 66459.43
+        },
+        {
+          "date": "2021-07-30",
+          "nav": 65235.75
+        },
+        {
+          "date": "2021-08-31",
+          "nav": 65870.25
+        },
+        {
+          "date": "2021-09-30",
+          "nav": 66708.08
+        },
+        {
+          "date": "2021-10-29",
+          "nav": 67187.39
+        },
+        {
+          "date": "2021-11-30",
+          "nav": 67365.71
+        },
+        {
+          "date": "2021-12-31",
+          "nav": 66324.61
+        },
+        {
+          "date": "2022-01-31",
+          "nav": 64500.57
+        },
+        {
+          "date": "2022-02-28",
+          "nav": 65718.12
+        },
+        {
+          "date": "2022-03-31",
+          "nav": 66535.72
+        },
+        {
+          "date": "2022-04-29",
+          "nav": 61324.41
+        },
+        {
+          "date": "2022-05-31",
+          "nav": 59143.98
+        },
+        {
+          "date": "2022-06-30",
+          "nav": 56308.07
+        },
+        {
+          "date": "2022-07-29",
+          "nav": 58447.15
+        },
+        {
+          "date": "2022-08-31",
+          "nav": 59444.91
+        },
+        {
+          "date": "2022-09-30",
+          "nav": 58704.89
+        },
+        {
+          "date": "2022-10-31",
+          "nav": 58659.28
+        },
+        {
+          "date": "2022-11-30",
+          "nav": 58151.38
+        },
+        {
+          "date": "2022-12-30",
+          "nav": 56991.1
+        },
+        {
+          "date": "2023-01-31",
+          "nav": 59970.69
+        },
+        {
+          "date": "2023-02-28",
+          "nav": 59485.72
+        },
+        {
+          "date": "2023-03-31",
+          "nav": 60367.25
+        },
+        {
+          "date": "2023-04-28",
+          "nav": 58492.82
+        },
+        {
+          "date": "2023-05-31",
+          "nav": 62228.89
+        },
+        {
+          "date": "2023-06-30",
+          "nav": 64131.64
+        },
+        {
+          "date": "2023-07-31",
+          "nav": 66553.62
+        },
+        {
+          "date": "2023-08-31",
+          "nav": 65775.07
+        },
+        {
+          "date": "2023-09-29",
+          "nav": 66010.45
+        },
+        {
+          "date": "2023-10-31",
+          "nav": 63708.73
+        },
+        {
+          "date": "2023-11-30",
+          "nav": 66497.39
+        },
+        {
+          "date": "2023-12-29",
+          "nav": 68766.2
+        },
+        {
+          "date": "2024-01-31",
+          "nav": 68070.26
+        },
+        {
+          "date": "2024-02-29",
+          "nav": 70992.25
+        },
+        {
+          "date": "2024-03-28",
+          "nav": 72885.77
+        },
+        {
+          "date": "2024-04-30",
+          "nav": 72657.61
+        },
+        {
+          "date": "2024-05-31",
+          "nav": 74973.22
+        },
+        {
+          "date": "2024-06-28",
+          "nav": 73886.85
+        },
+        {
+          "date": "2024-07-31",
+          "nav": 73085.61
+        },
+        {
+          "date": "2024-08-30",
+          "nav": 71881.75
+        },
+        {
+          "date": "2024-09-30",
+          "nav": 73599.74
+        },
+        {
+          "date": "2024-10-31",
+          "nav": 73556.48
+        },
+        {
+          "date": "2024-11-29",
+          "nav": 78332.93
+        },
+        {
+          "date": "2024-12-31",
+          "nav": 78714.32
+        },
+        {
+          "date": "2025-01-31",
+          "nav": 81038.16
+        },
+        {
+          "date": "2025-02-28",
+          "nav": 77446.91
+        },
+        {
+          "date": "2025-03-31",
+          "nav": 75437.83
+        },
+        {
+          "date": "2025-04-30",
+          "nav": 78444.5
+        },
+        {
+          "date": "2025-05-30",
+          "nav": 82962.08
+        },
+        {
+          "date": "2025-06-30",
+          "nav": 87200.4
+        },
+        {
+          "date": "2025-07-31",
+          "nav": 88698.32
+        },
+        {
+          "date": "2025-08-29",
+          "nav": 89702.59
+        },
+        {
+          "date": "2025-09-30",
+          "nav": 92058.84
+        },
+        {
+          "date": "2025-10-31",
+          "nav": 96939.61
+        },
+        {
+          "date": "2025-11-28",
+          "nav": 95171.32
+        },
+        {
+          "date": "2025-12-31",
+          "nav": 94559.33
+        },
+        {
+          "date": "2026-01-30",
+          "nav": 97624.27
+        },
+        {
+          "date": "2026-02-27",
+          "nav": 97449.96
+        },
+        {
+          "date": "2026-03-31",
+          "nav": 95772.57
+        },
+        {
+          "date": "2026-04-30",
+          "nav": 99201.22
+        },
+        {
+          "date": "2026-05-29",
+          "nav": 103574.61
+        },
+        {
+          "date": "2026-06-30",
+          "nav": 106373.44
+        },
+        {
+          "date": "2026-07-31",
+          "nav": 99599.81
+        },
+        {
+          "date": "2026-08-31",
+          "nav": 106604.82
+        },
+        {
+          "date": "2026-09-30",
+          "nav": 108488.7
+        },
+        {
+          "date": "2026-10-30",
+          "nav": 104217.88
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 102650.3
+        },
+        {
+          "date": "2026-12-23",
+          "nav": 105071.41
         }
       ]
     },

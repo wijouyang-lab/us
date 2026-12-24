@@ -120,7 +120,7 @@
 <section class="card" id="histMatrixCard">
   <div class="card-h">
     <div>
-      <h2>📅 全部 29 策略 + SPY · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
+      <h2>📅 全部 31 策略 + SPY · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
       <div class="muted small" id="histMatrixMeta">同口径 T+1 开盘成交 · 扣 20 bps 滑点 · 真实 ^IRX 无风险利率 · 点击任意策略行即可在下方查看逐月热力图与最大贡献个股/ETF</div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="histMatrixTabs">
@@ -243,6 +243,8 @@
         <option value="P29_REAL_IS_OPT">🏆 P29_REAL_IS_OPT (无杠杆夏普冠军)</option>
         <option value="X16_THERM">⚡ X16_THERM (现役冻结实盘)</option>
         <option value="P32_BARBELL_CPPI">🚀🛡️ P32_BARBELL_CPPI (零杠杆哑铃)</option>
+        <option value="P34_F11_CONVEX_LONG">🧬 P34_F11_CONVEX_LONG (纯多17.1%年化新因子)</option>
+        <option value="P34_F4_CONVEX_LS">🎯 P34_F4_CONVEX_LS (双样本真Alpha多空)</option>
         <option value="L3_PORTSTACK_16X">🔥 L3_PORTSTACK_16X (1.6x 收益叠加)</option>
         <option value="D2_P29_VOL3_SHIELD">🛡️ D2_P29_VOL3_SHIELD (极低回撤盾)</option>
         <option value="X16_CRYPTO_PEAD">💎 X16_CRYPTO_PEAD (路径3纯现货)</option>
@@ -270,7 +272,7 @@
 <section class="card" id="quantstatsCard">
   <div class="card-h">
     <div>
-      <h2>📊 QuantStats 对冲基金级风控体检矩阵 &amp; 一键导出独立 HTML 专业研报（30 策略全覆盖）</h2>
+      <h2>📊 QuantStats 对冲基金级风控体检矩阵 &amp; 一键导出独立 HTML 专业研报（32 策略全覆盖）</h2>
       <div class="muted small" id="qsMeta">吸收高星 <code>ranaroussi/quantstats</code> 核心指标库（纯 NumPy 零臃肿实现）：Sortino · Omega · Tail Ratio · 月度 CVaR 95% · 溃疡指数 Ulcer · 盈利因子 Profit Factor · 盈亏比</div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -324,7 +326,7 @@
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
-<script src="dashboard/ops_health_and_theme.js?v=20261224a"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261224b"></script>
 <script src="dashboard/cyber_theme.js?v=20261217y"></script>
 <script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
