@@ -1,7 +1,48 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-23T23:51:43Z",
+  "generated_at": "2026-12-24T00:21:43Z",
   "market_news": [
+    {
+      "headline": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html",
+      "datetime": 1798070289,
+      "summary": "Experts have warned that the proposed guidelines could be aligned with the Digital Personal Data Protection Act's penalties for children's data.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLC",
+          "name_zh": "通信服务",
+          "dir": "bearish",
+          "reason": "通信/互联网利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+      "datetime": 1798070075,
+      "summary": "Investors were encouraged by the extended truce, which is a small thaw in increasingly chilly conditions in the U.S.-China chip trade.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
     {
       "headline": "Three analysts just raised their price targets on Disney heading into 2027. Here’s why",
       "source": "CNBC Investing",
@@ -10,7 +51,15 @@
       "summary": "The analysts pointed to the entertainment company's theme parks, movie releases and more to explain their bullish calls.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下"
+      "headline_cn": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
+      "sector_impacts": [
+        {
+          "ticker": "XLC",
+          "name_zh": "通信服务",
+          "dir": "bullish",
+          "reason": "通信/互联网利好催化"
+        }
+      ]
     },
     {
       "headline": "SpaceX just took a big step toward reusable rockets with historic double catch. Here's what analysts are saying",
@@ -20,17 +69,18 @@
       "summary": "Wall Street is bullish on SpaceX following the space company's successful catch of two parts of one of its rockets, per several new analyst notes.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法"
+      "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法",
+      "sector_impacts": []
     },
     {
-      "headline": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
-      "source": "CNBC",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NYk1EdTRmRU0tNXB5QXd6bkpHVFFydi1pR2Zkb2xvVXRIeVBNYUxXUU8zNkRYenhtaHBNdW1aSlJILXpEWlJqVm1iLU05NzI1WjhidDhmNXRNa3ZqTlQ3LXJFZ0RjcEt5WU5KejhzV1d3UDJNZ2pv?oc=5",
-      "datetime": 1798066980,
-      "summary": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates CNBC",
+      "headline": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
+      "datetime": 1798067505,
+      "summary": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新"
+      "sector_impacts": []
     },
     {
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
@@ -40,7 +90,8 @@
       "summary": "A 7% limited partner stake in the Golden State Group, which owns the NBA's Warriors and the WNBA's Valkyries, is being sold for roughly $700 million.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "金州勇士队母公司的股份以约 110 亿美元的估值出售"
+      "headline_cn": "金州勇士队母公司的股份以约 110 亿美元的估值出售",
+      "sector_impacts": []
     },
     {
       "headline": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
@@ -50,7 +101,8 @@
       "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减"
+      "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减",
+      "sector_impacts": []
     },
     {
       "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
@@ -60,7 +112,27 @@
       "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月"
+      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
@@ -70,7 +142,8 @@
       "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX表示，在星链速度限制后，它发现乌克兰“广泛”未经授权使用无人机"
+      "headline_cn": "SpaceX表示，在星链速度限制后，它发现乌克兰“广泛”未经授权使用无人机",
+      "sector_impacts": []
     },
     {
       "headline": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers",
@@ -80,7 +153,8 @@
       "summary": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着主要通胀数据降温、英伟达复苏，美国股市上涨"
+      "headline_cn": "随着主要通胀数据降温、英伟达复苏，美国股市上涨",
+      "sector_impacts": []
     },
     {
       "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
@@ -90,7 +164,8 @@
       "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结"
+      "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结",
+      "sector_impacts": []
     },
     {
       "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
@@ -100,7 +175,15 @@
       "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave"
+      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -110,7 +193,15 @@
       "summary": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大"
+      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas",
@@ -120,7 +211,15 @@
       "summary": "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas Oninvest",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "“股市变成了弹球机”：标普500指数和纳斯达克指数在圣诞节前反弹"
+      "headline_cn": "“股市变成了弹球机”：标普500指数和纳斯达克指数在圣诞节前反弹",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
@@ -130,7 +229,27 @@
       "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验"
+      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
     },
     {
       "headline": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?",
@@ -140,7 +259,8 @@
       "summary": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy? The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Nvidia 现在的市盈率是 15 倍，低于标准普尔 500 指数。这是理所当然的买入吗？"
+      "headline_cn": "Nvidia 现在的市盈率是 15 倍，低于标准普尔 500 指数。这是理所当然的买入吗？",
+      "sector_impacts": []
     },
     {
       "headline": "Why the S&P 500 and Nvidia could be headed for new lows",
@@ -150,7 +270,15 @@
       "summary": "Recent rallies in the S&P 500 and Nvidia could be short-lived, with further downside ahead in early 2027, says investor Todd Gordon.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "为什么标准普尔 500 指数和英伟达指数可能会创出新低"
+      "headline_cn": "为什么标准普尔 500 指数和英伟达指数可能会创出新低",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "U.S. new home sales drop to more than four-year low in November",
@@ -160,7 +288,15 @@
       "summary": "Sales of new U.S. single-family homes fell to their lowest level in more than four years in November as higher mortgage rates dampened demand.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国11月新屋销售跌至四年多低点"
+      "headline_cn": "美国11月新屋销售跌至四年多低点",
+      "sector_impacts": [
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "房地产利空承压"
+        }
+      ]
     },
     {
       "headline": "Stocks making the biggest moves midday: Hub Group, Disney, Anthropic, FTAI Aviation & more",
@@ -170,7 +306,8 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "中午涨幅最大的股票：Hub Group、迪士尼、Anthropic、FTAI Aviation 等"
+      "headline_cn": "中午涨幅最大的股票：Hub Group、迪士尼、Anthropic、FTAI Aviation 等",
+      "sector_impacts": []
     },
     {
       "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
@@ -180,7 +317,8 @@
       "summary": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况"
+      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况",
+      "sector_impacts": []
     },
     {
       "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
@@ -190,17 +328,27 @@
       "summary": "Claude Opus 5.6 and Sonnet 5.6 cost the same per token as their predecessors. Analysts are watching whether stronger models will lift paid usage.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象"
-    },
-    {
-      "headline": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
-      "datetime": 1798045838,
-      "summary": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "ASML 计划游说反对针对 ​​Nvidia 的美国 AI 芯片法案"
+      "headline_cn": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        },
+        {
+          "ticker": "XLP",
+          "name_zh": "必选消费",
+          "dir": "bullish",
+          "reason": "必选消费利好催化"
+        }
+      ]
     },
     {
       "headline": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500",
@@ -210,7 +358,8 @@
       "summary": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标普 500 指数今年盈利，六大银行股全部下跌"
+      "headline_cn": "标普 500 指数今年盈利，六大银行股全部下跌",
+      "sector_impacts": []
     },
     {
       "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
@@ -220,7 +369,15 @@
       "summary": "A UAE sheikh has exited his position in the Trump family's World Liberty Financial crypto venture before Democrats take over Congress.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份"
+      "headline_cn": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
@@ -230,7 +387,8 @@
       "summary": "Mike Khouw breaks down an options trade in Chewy.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "该消费股刚刚经历了巨大的动力转变。如何从这里进行交易"
+      "headline_cn": "该消费股刚刚经历了巨大的动力转变。如何从这里进行交易",
+      "sector_impacts": []
     },
     {
       "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
@@ -240,7 +398,27 @@
       "summary": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定"
+      "headline_cn": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
@@ -250,7 +428,21 @@
       "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么"
+      "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
     },
     {
       "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
@@ -260,17 +452,8 @@
       "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储首选指标显示核心通胀加速至三年高点"
-    },
-    {
-      "headline": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
-      "datetime": 1798033898,
-      "summary": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "一类新型药物可能会重塑一种常见血癌的治疗方法。强生 (J&J) 处于领先地位"
+      "headline_cn": "美联储首选指标显示核心通胀加速至三年高点",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500 and Nasdaq 100 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KOD",
@@ -280,7 +463,8 @@
       "summary": "Stock Market Today: Dow, S&P 500 and Nasdaq 100 Futures Rise Ahead of PCE Inflation Data — SPCX, ANT, KOD Benzinga",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克 100 指数期货在 PCE 通胀数据公布之前上涨 — SPCX、ANT、KOD"
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克 100 指数期货在 PCE 通胀数据公布之前上涨 — SPCX、ANT、KOD",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1361,5 +1545,314 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 7,
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 3,
+        "bearish_count": 0,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+            "reason": "必选消费利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率上行抬升地产融资成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "美国11月新屋销售跌至四年多低点",
+            "reason": "房地产利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 5,
+        "bearish_count": 6,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Inside India newsletter: One of the world’s biggest digital markets mo",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
+            "reason": "工业/军工/航空利好催化"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 5,
+        "bearish_count": 6,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Inside India newsletter: One of the world’s biggest digital markets mo",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Inside India newsletter: One of the world’s biggest digital markets mo",
+            "reason": "通信/互联网利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 3,
+        "bearish_count": 0,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "阿联酋“间谍谢赫”在民主党掌权几周前放弃了 49% 的特朗普加密货币股份",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么",
+            "reason": "工业/军工/航空利好催化"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普是否签署人工智能芯片出口管制法案尚未确定",
+            "reason": "进口商品关税推高零售成本"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+            "reason": "必选消费利好催化"
+          }
+        ]
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率上行抬升地产融资成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "美国11月新屋销售跌至四年多低点",
+            "reason": "房地产利空承压"
+          }
+        ]
+      }
+    }
+  }
 }
