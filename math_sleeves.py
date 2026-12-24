@@ -531,3 +531,46 @@ def blend_signed_sleeves(sleeves: list[Tuple[Dict[str, float], float]]) -> Dict[
         sc = MAX_TOTAL / gross
         merged = {k: v * sc for k, v in merged.items()}
     return merged
+
+
+def compute_r1_top10_leaders_sleeve(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal 1.0x Top-10 S&P 500 breakout momentum leaders (Bull) / UUP+GLD+SHY defensive shield (Bear)."""
+    if etf_close is None or "SPY" not in etf_close.columns or len(etf_close) < 205:
+        return {SAFE: MAX_TOTAL}, {"r1_mode": "SAFE"}
+    spy = etf_close["SPY"].ffill()
+    sma200 = float(spy.tail(200).mean())
+    is_bull = float(spy.iloc[-1]) > sma200 * 1.005
+
+    if is_bull and close_stk is not None and len(close_stk) >= 205:
+        cols = list(close_stk.columns)
+        P = close_stk.tail(205).to_numpy(dtype=float)
+        c_now = P[-1]
+        r63 = c_now / np.maximum(P[-64], 1e-6) - 1.0
+        r126 = c_now / np.maximum(P[-127], 1e-6) - 1.0
+        sma200_s = np.nanmean(P[-200:], axis=0)
+        dr = P[-61:][1:] / np.maximum(P[-61:][:-1], 1e-6) - 1.0
+        vol60 = np.nanstd(dr, axis=0) * math.sqrt(252.0)
+        ok = (
+            np.isfinite(c_now) & (c_now > 15.0) & (c_now > sma200_s)
+            & np.isfinite(r63) & np.isfinite(r126) & (r63 > 0.05) & (r126 > 0.10)
+            & np.isfinite(vol60) & (vol60 > 0.15) & (vol60 < 0.75)
+        )
+        good = np.where(ok)[0]
+        if len(good) >= 6:
+            sc = (0.55 * r126[good] + 0.45 * r63[good]) / np.maximum(vol60[good], 0.20)
+            top = good[np.argsort(sc)[-10:][::-1]]
+            per = 0.96 / len(top)
+            return {cols[i]: per for i in top}, {"r1_mode": "BULL_TOP10", "r1_count": len(top)}
+        return {"QQQ": 0.60, SAFE: 0.38}, {"r1_mode": "BULL_QQQ"}
+
+    def_w: Dict[str, float] = {}
+    for dtk in ("UUP", "GLD"):
+        if dtk in etf_close.columns and len(etf_close[dtk].dropna()) >= 65:
+            s = etf_close[dtk].ffill()
+            if float(s.iloc[-1]) > float(s.iloc[-64]):
+                def_w[dtk] = 0.35
+    def_w[SAFE] = MAX_TOTAL - sum(def_w.values())
+    return def_w, {"r1_mode": "BEAR_SHIELD"}

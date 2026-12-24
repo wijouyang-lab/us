@@ -29,6 +29,10 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
     ("P29_REAL_IS_OPT", "P29_REAL_IS_OPT", "Shadow 1.0x Full-Perm Champion (P29 50% ENT20 + 26% 同业统计套利中性 + 18% IBIT趋势 + 4% SEC财报多空 + 2% 危机CTA · 10Y SR 1.666 / 盲考 1.112)"),
+    ("FUSION_D_ELITE_4P", "FUSION_D_ELITE_4P", "Shadow 4-Champion Fusion (P31 30% P29无杠杆冠 + 30% 1.6x收益叠加 + 15% IBIT趋势 + 25% 极低回撤盾 · 10Y SR 1.620 / CAGR +18.3% / MDD -9.6%)"),
+    ("L3_PORTSTACK_16X", "L3_PORTSTACK_16X", "Shadow Leveraged Champion (P31 1.60x 收益叠加: 100% ENT20 + 35% 统计套利 + 25% IBIT趋势 · 10Y CAGR +21.4% / SR 1.591 · 融资对照)"),
+    ("D2_P29_VOL3_SHIELD", "D2_P29_VOL3_SHIELD", "Shadow Min-MDD Fortress (P31 极低波3.2%护盾 · 10Y MDD -2.69% / SR 1.574 / Calmar 2.66 · 1.0x)"),
+    ("P32_BARBELL_CPPI", "P32_BARBELL_CPPI", "Shadow Max-Return x Min-MDD Barbell (P32 零杠杆CPPI安全垫哑铃: 极低回撤盾 + IBIT趋势 + 标普Top10龙头 · 10Y SR 1.514 / Calmar 2.03 / MDD -7.67%)"),
     ("X16_CRYPTO_PEAD", "X16_CRYPTO_PEAD", "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)"),
     ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
     ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
@@ -91,7 +95,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         diag.update(ib_diag)
         diag["mode"] = "X16_THERM_IBIT5"
         return tgt, diag
-    if mode == "P29_REAL_IS_OPT":
+    if mode in ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI"):
         base_tgt, diag = x15.compute_x15_targets(
             close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
             current_held=held, mode="X16_THERM", portfolio_vol_20d=pv20,
@@ -101,23 +105,67 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         stat_w, stat_diag = ms.compute_p29_statarb_rev_sleeve(close_stk, sector_map)
         pead_ls_w, pead_diag = ms.compute_p29_sec_pead_ls_sleeve(close_stk)
         cta_w, cta_diag = ms.compute_p29_crisis_cta_sleeve(etf_close)
-        # 18.07% IBIT trend satellite (cash-backed into SHY when trend off, strictly 1.0x!)
-        ib_base = {x11.SAFE: x15.MAX_TOTAL}
-        ib_w, ib_diag = x15.apply_ibit_trend_satellite(ib_base, ibit_series, weight=1.0)
-        tgt = ms.blend_signed_sleeves([
+        ib_w, ib_diag = x15.apply_ibit_trend_satellite({x11.SAFE: x15.MAX_TOTAL}, ibit_series, weight=1.0)
+
+        p29_tgt = ms.blend_signed_sleeves([
             (core_ent, 0.4973),
             (stat_w, 0.2587),
             (ib_w, 0.1807),
             (pead_ls_w, 0.0356),
             (cta_w, 0.0185),
         ])
+        # D2 Min-MDD 3.2% vol-shield: scale risky legs to ~42% (capped 0.15..0.60 by pv20) & park rest in SHY
+        d2_scale = 0.42 if (pv20 is None or not math.isfinite(pv20) or pv20 <= 1e-4) else max(0.15, min(0.60, 0.032 / max(pv20, 0.032)))
+        d2_tgt = {k: v * d2_scale for k, v in p29_tgt.items()}
+        d2_rem = max(0.0, x15.MAX_TOTAL - sum(abs(v) for v in d2_tgt.values()))
+        if d2_rem > 0.005:
+            d2_tgt[x11.SAFE] = d2_tgt.get(x11.SAFE, 0.0) + d2_rem
+
+        # L3 Portable-Alpha 1.60x Return Stack: 100% ENT20 + 35% StatArb + 25% IBIT Trend (gross up to 1.60x)
+        l3_tgt: Dict[str, float] = {}
+        for w_map, sc in ((core_ent, 1.00), (stat_w, 0.35), (ib_w, 0.25)):
+            for k, v in w_map.items():
+                if abs(v) > 1e-6:
+                    l3_tgt[k] = l3_tgt.get(k, 0.0) + sc * v
+        l3_tgt = {k: v for k, v in l3_tgt.items() if abs(v) >= 0.004}
+        l3_g = sum(abs(v) for v in l3_tgt.values())
+        if l3_g > 1.60:
+            l3_tgt = {k: v * (1.60 / l3_g) for k, v in l3_tgt.items()}
+
+        if mode == "P29_REAL_IS_OPT":
+            tgt = p29_tgt
+        elif mode == "D2_P29_VOL3_SHIELD":
+            tgt = d2_tgt
+        elif mode == "L3_PORTSTACK_16X":
+            tgt = l3_tgt
+        elif mode == "FUSION_D_ELITE_4P":
+            # 30% P29 + 30% L3(1.6x) + 15% IBIT Trend + 25% D2 Shield (net avg gross ~1.10x)
+            tgt = {}
+            for w_map, sc in ((p29_tgt, 0.30), (l3_tgt, 0.30), (ib_w, 0.15), (d2_tgt, 0.25)):
+                for k, v in w_map.items():
+                    if abs(v) > 1e-6:
+                        tgt[k] = tgt.get(k, 0.0) + sc * v
+            tgt = {k: v for k, v in tgt.items() if abs(v) >= 0.004}
+        else:
+            # P32_BARBELL_CPPI: Strict 1.0x zero-leverage Barbell (avg 69% D2 Shield + 31% Dual Rocket [65% IBIT + 35% Top10 Leaders])
+            r1_w, r1_diag = ms.compute_r1_top10_leaders_sleeve(close_stk, etf_close)
+            # Dynamic cushion proxy via realized vol (calm -> 42% rocket; elevated vol -> 18% rocket)
+            rw = 0.35 if (pv20 is None or not math.isfinite(pv20)) else max(0.15, min(0.45, 0.45 * (0.065 / max(pv20, 0.065))))
+            tgt = ms.blend_signed_sleeves([
+                (d2_tgt, 1.0 - rw),
+                (ib_w, rw * 0.65),
+                (r1_w, rw * 0.35),
+            ])
+            diag = dict(diag)
+            diag.update(r1_diag)
+
         diag = dict(diag)
         diag.update(ent_diag)
         diag.update(stat_diag)
         diag.update(pead_diag)
         diag.update(cta_diag)
         diag.update(ib_diag)
-        diag["mode"] = "P29_REAL_IS_OPT"
+        diag["mode"] = mode
         diag["gross_leverage"] = round(sum(abs(v) for v in tgt.values()), 3)
         return tgt, diag
     if mode == "X16_CRYPTO_PEAD":
@@ -266,11 +314,12 @@ def _simulate_shadow_ytd(
         return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
 
     all_close = pd.concat([close_stk, etf_close], axis=1)
-    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") and ibit_series is not None and len(ibit_series.dropna()):
+    ibit_modes = ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    if mode in ibit_modes and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
     all_open = pd.concat([open_stk, etf_close], axis=1)
-    if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") and ibit_series is not None and len(ibit_series.dropna()):
+    if mode in ibit_modes and ibit_series is not None and len(ibit_series.dropna()):
         all_open["IBIT"] = ibit_series.reindex(dates)
     all_open = all_open.loc[:, ~all_open.columns.duplicated()]
 
@@ -281,7 +330,7 @@ def _simulate_shadow_ytd(
             rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015)
-    etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else set())
+    etf_set = set(etf_close.columns) | ({"IBIT"} if mode in ibit_modes else set())
 
     nav = 50000.0
     weights: Dict[str, float] = {}
@@ -291,15 +340,16 @@ def _simulate_shadow_ytd(
     port_rets: List[float] = []
     trades = 0
     bear_streak = 0
-    is_x15_margin = mode == "X15_LEV14"
-    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_") or mode == "P29_REAL_IS_OPT"
+    p29_family = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    is_x15_margin = mode in ("X15_LEV14", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P")
+    is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_") or mode in p29_family
     is_x16_shield = mode == "X16_SHIELD"
     is_x15 = mode in x15.X15_MODES or is_x15_margin or is_x16_shadow
     stop_cooldown: Dict[str, int] = {}
     is_x14 = mode in x14.X14_MODES
     is_x12 = mode in x12.X12_MODES
     deadband = (
-        x15.deadband_for_mode("X15_APEX" if is_x15_margin else ("X16_THERM" if (mode.startswith("X16_") or mode == "P29_REAL_IS_OPT") else mode))
+        x15.deadband_for_mode("X15_APEX" if mode == "X15_LEV14" else ("X16_THERM" if (mode.startswith("X16_") or mode in p29_family) else mode))
         if is_x15
         else (x14.deadband_for_mode(mode) if is_x14 else (x12.REBALANCE_DEADBAND if is_x12 else 0.0))
     )
@@ -566,8 +616,11 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             spy_nav_pts.append({"date": spy_dates[-1], "nav": spy_navs[-1]})
 
     entries = []
+    ibit_modes_all = ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    short_modes_all = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    margin_modes_all = ("X15_LEV14", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P")
     for sid, mode, role in RACE_STRATEGIES:
-        use_ibit = ibit_series if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else None
+        use_ibit = ibit_series if mode in ibit_modes_all else None
         tgt, diag = _compute_targets(
             close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sectors, held=(), mode=mode, ibit_series=use_ibit
         )
@@ -578,17 +631,17 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             {"ticker": k, "weight_pct": round(v * 100.0, 2)}
             for k, v in sorted(tgt.items(), key=lambda x: -abs(x[1]))[:8]
         ]
-        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode in ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT") else set())
+        etf_display_set = m.X11_ETF_SET | ({"IBIT"} if mode in ibit_modes_all else set())
         stk_pct = round(sum(abs(v) for k, v in tgt.items() if k not in etf_display_set) * 100.0, 2)
         etf_pct = round(sum(abs(v) for k, v in tgt.items() if k in etf_display_set) * 100.0, 2)
         gross_pct = round(stk_pct + etf_pct, 2)
-        cash_pct = round(100.0 - gross_pct, 2) if mode == "X15_LEV14" else round(max(0.0, 100.0 - gross_pct), 2)
+        cash_pct = round(100.0 - gross_pct, 2) if mode in margin_modes_all else round(max(0.0, 100.0 - gross_pct), 2)
         entries.append({
             "id": sid,
             "mode": mode,
             "role": role,
-            "is_margin_research": mode == "X15_LEV14",
-            "uses_shorting": mode == "P29_REAL_IS_OPT",
+            "is_margin_research": mode in margin_modes_all,
+            "uses_shorting": mode in short_modes_all,
             "regime": diag["regime"],
             "is_bull": diag["is_bull"],
             "is_rate_hike": diag["is_rate_hike"],

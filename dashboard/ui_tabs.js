@@ -28,7 +28,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 25 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 29 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
@@ -173,7 +173,7 @@ const raceSec=document.createElement('section');
 raceSec.className='card sec';
 raceSec.id='embeddedRaceSec';
 raceSec.innerHTML=''
-  +'<div class="sec-h"><div><h2>📈 25 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM（主策略）/ P29_REAL_IS_OPT（1.0x冠军 1.666）/ X16_CRYPTO_PEAD / X16_ENTROPY20 与 X15_LEV14 · 加载中…</div></div>'
+  +'<div class="sec-h"><div><h2>📈 29 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM（主策略）/ P29_REAL_IS_OPT / FUSION_D_ELITE_4P / L3_PORTSTACK_16X / D2_VOL3_SHIELD / P32_BARBELL_CPPI · 加载中…</div></div>'
   +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
   +'<button type="button" class="emb-ctrl on" id="embModePct">收益率 %</button>'
   +'<button type="button" class="emb-ctrl" id="embModeNav">净值 $</button>'

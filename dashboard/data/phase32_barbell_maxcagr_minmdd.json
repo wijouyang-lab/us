@@ -1,0 +1,359 @@
+{
+  "schema": "phase32_barbell_maxcagr_minmdd.v1",
+  "generated_at": "2026-12-24T05:25:05Z",
+  "strictly_offline_research": true,
+  "zero_leverage_enforced": true,
+  "all_tracks_100pct_real_prices": true,
+  "runtime_sec": 134.6,
+  "recommended_barbell_id": "B5_CPPI_CUSHION_1X",
+  "b4_is_frozen_weights": {
+    "E2_CRYPTO": 0.6115,
+    "R1_ROCKET": 0.325,
+    "N4_CRISIS": 0.0239
+  },
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.147,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.75,
+        "cagr_pct": 14.16,
+        "sharpe": 1.015,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.735
+      },
+      "full_2017_2026": {
+        "return_pct": 256.67,
+        "cagr_pct": 13.63,
+        "sharpe": 1.159,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.24,
+        "calmar": 1.546
+      },
+      "diagnostics": {
+        "gross": "1.00x"
+      }
+    },
+    {
+      "id": "D2_VOL3_SHIELD",
+      "name_zh": "【最低回撤盾】P29 极低波3.2%护盾 (-2.69%回撤)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.059,
+      "corr_x16_oos": 0.696,
+      "stress_2022_pct": -0.74,
+      "is_2017_2021": {
+        "return_pct": 41.22,
+        "cagr_pct": 7.15,
+        "sharpe": 2.086,
+        "mdd_pct": -2.69,
+        "vol_pct": 2.83,
+        "calmar": 2.655
+      },
+      "oos_2022_2026": {
+        "return_pct": 41.1,
+        "cagr_pct": 7.19,
+        "sharpe": 1.062,
+        "mdd_pct": -1.82,
+        "vol_pct": 2.85,
+        "calmar": 3.942
+      },
+      "full_2017_2026": {
+        "return_pct": 99.25,
+        "cagr_pct": 7.17,
+        "sharpe": 1.575,
+        "mdd_pct": -2.69,
+        "vol_pct": 2.84,
+        "calmar": 2.662
+      },
+      "diagnostics": {
+        "avg_gross_lev": 0.46,
+        "max_gross_lev": 0.6,
+        "target_vol_pct": 3.2
+      }
+    },
+    {
+      "id": "G1_CRYPTO_1X",
+      "name_zh": "【最高收益箭】BTC+ETH 双币趋势 (+39%年化)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.205,
+      "corr_x16_oos": 0.107,
+      "stress_2022_pct": -20.52,
+      "is_2017_2021": {
+        "return_pct": 962.5,
+        "cagr_pct": 60.48,
+        "sharpe": 1.844,
+        "mdd_pct": -22.84,
+        "vol_pct": 27.07,
+        "calmar": 2.648
+      },
+      "oos_2022_2026": {
+        "return_pct": 148.9,
+        "cagr_pct": 20.2,
+        "sharpe": 0.726,
+        "mdd_pct": -23.72,
+        "vol_pct": 23.74,
+        "calmar": 0.852
+      },
+      "full_2017_2026": {
+        "return_pct": 2544.54,
+        "cagr_pct": 38.97,
+        "sharpe": 1.32,
+        "mdd_pct": -27.1,
+        "vol_pct": 25.48,
+        "calmar": 1.438
+      },
+      "diagnostics": {
+        "gross": "<=1.00x"
+      }
+    },
+    {
+      "id": "R1_CONC_LEADER_1X",
+      "name_zh": "【新进攻箭】标普Top10动量龙头(-12%止损)+熊市美元黄金盾",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.378,
+      "corr_x16_oos": 0.664,
+      "stress_2022_pct": -16.37,
+      "is_2017_2021": {
+        "return_pct": 269.33,
+        "cagr_pct": 29.89,
+        "sharpe": 1.555,
+        "mdd_pct": -12.56,
+        "vol_pct": 17.1,
+        "calmar": 2.38
+      },
+      "oos_2022_2026": {
+        "return_pct": 47.36,
+        "cagr_pct": 8.14,
+        "sharpe": 0.301,
+        "mdd_pct": -26.62,
+        "vol_pct": 18.5,
+        "calmar": 0.306
+      },
+      "full_2017_2026": {
+        "return_pct": 444.22,
+        "cagr_pct": 18.56,
+        "sharpe": 0.905,
+        "mdd_pct": -26.62,
+        "vol_pct": 17.81,
+        "calmar": 0.697
+      },
+      "diagnostics": {
+        "pricing_mode": "100% Real Top-10 S&P500 Breakout Leaders + -12% Trail Stop / Bear Shield (1.0x)",
+        "bull_days_pct": 81.5
+      }
+    },
+    {
+      "id": "B1_BARBELL_70_30",
+      "name_zh": "【哑铃合体A·稳健】70% 极低回撤盾 + 30% 加密趋势火箭 (1.0x)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.103,
+      "corr_x16_oos": 0.247,
+      "stress_2022_pct": -6.89,
+      "is_2017_2021": {
+        "return_pct": 167.22,
+        "cagr_pct": 21.74,
+        "sharpe": 1.965,
+        "mdd_pct": -7.04,
+        "vol_pct": 9.72,
+        "calmar": 3.089
+      },
+      "oos_2022_2026": {
+        "return_pct": 71.41,
+        "cagr_pct": 11.49,
+        "sharpe": 0.838,
+        "mdd_pct": -8.28,
+        "vol_pct": 8.7,
+        "calmar": 1.387
+      },
+      "full_2017_2026": {
+        "return_pct": 358.04,
+        "cagr_pct": 16.52,
+        "sharpe": 1.432,
+        "mdd_pct": -9.95,
+        "vol_pct": 9.23,
+        "calmar": 1.66
+      },
+      "diagnostics": {
+        "weights": {
+          "D2_SHIELD": 0.7,
+          "E2_CRYPTO": 0.3
+        }
+      }
+    },
+    {
+      "id": "B2_BARBELL_55_45",
+      "name_zh": "【哑铃合体B·进取】55% 极低回撤盾 + 45% 加密趋势火箭 (1.0x)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.125,
+      "corr_x16_oos": 0.188,
+      "stress_2022_pct": -9.89,
+      "is_2017_2021": {
+        "return_pct": 263.75,
+        "cagr_pct": 29.49,
+        "sharpe": 1.917,
+        "mdd_pct": -10.61,
+        "vol_pct": 13.41,
+        "calmar": 2.781
+      },
+      "oos_2022_2026": {
+        "return_pct": 87.45,
+        "cagr_pct": 13.52,
+        "sharpe": 0.792,
+        "mdd_pct": -11.74,
+        "vol_pct": 11.89,
+        "calmar": 1.151
+      },
+      "full_2017_2026": {
+        "return_pct": 581.86,
+        "cagr_pct": 21.27,
+        "sharpe": 1.388,
+        "mdd_pct": -13.82,
+        "vol_pct": 12.68,
+        "calmar": 1.539
+      },
+      "diagnostics": {
+        "weights": {
+          "D2_SHIELD": 0.55,
+          "E2_CRYPTO": 0.45
+        }
+      }
+    },
+    {
+      "id": "B3_TRIPLE_BARBELL",
+      "name_zh": "【哑铃合体C·三引擎】45% 极低回撤盾 + 30% 加密 + 25% 标普Top10龙头 (1.0x)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.183,
+      "corr_x16_oos": 0.47,
+      "stress_2022_pct": -10.66,
+      "is_2017_2021": {
+        "return_pct": 244.12,
+        "cagr_pct": 28.06,
+        "sharpe": 2.265,
+        "mdd_pct": -8.6,
+        "vol_pct": 10.72,
+        "calmar": 3.263
+      },
+      "oos_2022_2026": {
+        "return_pct": 75.8,
+        "cagr_pct": 12.06,
+        "sharpe": 0.788,
+        "mdd_pct": -10.68,
+        "vol_pct": 10.06,
+        "calmar": 1.128
+      },
+      "full_2017_2026": {
+        "return_pct": 504.95,
+        "cagr_pct": 19.82,
+        "sharpe": 1.551,
+        "mdd_pct": -14.52,
+        "vol_pct": 10.4,
+        "calmar": 1.365
+      },
+      "diagnostics": {
+        "weights": {
+          "D2_SHIELD": 0.45,
+          "E2_CRYPTO": 0.3,
+          "R1_ROCKET": 0.25
+        }
+      }
+    },
+    {
+      "id": "B4_CALMAR_IS_OPT",
+      "name_zh": "【哑铃合体D·IS最优卡玛】仅2017-2021最大收益回撤比定权 -> 盲考2022-2026 (1.0x)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.246,
+      "corr_x16_oos": 0.342,
+      "stress_2022_pct": -17.46,
+      "is_2017_2021": {
+        "return_pct": 587.89,
+        "cagr_pct": 47.11,
+        "sharpe": 2.172,
+        "mdd_pct": -12.99,
+        "vol_pct": 18.04,
+        "calmar": 3.626
+      },
+      "oos_2022_2026": {
+        "return_pct": 108.25,
+        "cagr_pct": 15.95,
+        "sharpe": 0.743,
+        "mdd_pct": -17.72,
+        "vol_pct": 16.39,
+        "calmar": 0.9
+      },
+      "full_2017_2026": {
+        "return_pct": 1332.55,
+        "cagr_pct": 30.67,
+        "sharpe": 1.492,
+        "mdd_pct": -23.23,
+        "vol_pct": 17.25,
+        "calmar": 1.32
+      },
+      "diagnostics": {
+        "is_frozen_weights": {
+          "E2_CRYPTO": 0.6115,
+          "R1_ROCKET": 0.325,
+          "N4_CRISIS": 0.0239
+        }
+      }
+    },
+    {
+      "id": "B5_CPPI_CUSHION_1X",
+      "name_zh": "【哑铃合体E·CPPI动态安全垫】高位释放55%双火箭 · 回撤自动锁死护盾 (1.0x)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.124,
+      "corr_x16_oos": 0.443,
+      "stress_2022_pct": -4.15,
+      "is_2017_2021": {
+        "return_pct": 154.24,
+        "cagr_pct": 20.54,
+        "sharpe": 2.114,
+        "mdd_pct": -6.52,
+        "vol_pct": 8.51,
+        "calmar": 3.152
+      },
+      "oos_2022_2026": {
+        "return_pct": 66.24,
+        "cagr_pct": 10.8,
+        "sharpe": 0.853,
+        "mdd_pct": -4.68,
+        "vol_pct": 7.72,
+        "calmar": 2.308
+      },
+      "full_2017_2026": {
+        "return_pct": 322.66,
+        "cagr_pct": 15.58,
+        "sharpe": 1.514,
+        "mdd_pct": -7.67,
+        "vol_pct": 8.13,
+        "calmar": 2.032
+      },
+      "diagnostics": {
+        "avg_rocket_pct": 30.4,
+        "avg_shield_pct": 69.6,
+        "floor_dd_pct": 8.0
+      }
+    }
+  ]
+}

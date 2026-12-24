@@ -229,7 +229,7 @@
       { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 24, ts: d => d.generated_at || d.updated_at },
       { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 48, ts: d => d.generated_at,
         extraErr: d => (d.kill_switch && d.kill_switch.triggered) ? 'Kill Switch 触发' : '' },
-      { id: 'race', name: '25 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, ts: d => d.generated_at },
+      { id: 'race', name: '29 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, ts: d => d.generated_at },
       { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, ts: d => d.generated_at },
       { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 24, ts: d => d.generated_at },
       { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, ts: d => d.generated_at,
