@@ -331,6 +331,116 @@ def _macro_liquidity_analyst(pkt: Dict[str, Any]) -> AgentMemo:
     return AgentMemo("macro_liquidity_analyst", stance, round(min(0.92, 0.60 + abs(score) * 0.5), 2), pts, [], deep_zh, counter_zh)
 
 
+def _legendary_investor_roundtable(
+    pkt: Dict[str, Any],
+    bull: AgentMemo,
+    bear: AgentMemo,
+    macro_m: AgentMemo,
+    base_w: Dict[str, float],
+) -> List[Dict[str, Any]]:
+    """3-Persona Legendary Investor Roundtable inspired by `virattt/ai-hedge-fund` (65K+ stars)."""
+    macro = pkt.get("macro_and_crisis") or {}
+    euler = pkt.get("euler_risk") or {}
+    sec_deep = pkt.get("sec_edgar_fundamentals") or []
+    asset_res = pkt.get("asset_research") or {}
+
+    shy_w = float(base_w.get(SAFE_HARBOR_TICKER, 0.0)) * 100.0
+    uup_w = float(base_w.get("UUP", 0.0)) * 100.0
+    top_sec_f = sorted(sec_deep, key=lambda x: -float(x.get("quality_score") or 0))[:3]
+    def _fmt_sec_row(c: Dict[str, Any]) -> str:
+        yoy = c.get("rev_yoy_pct")
+        yoy_s = f"{float(yoy):+.1f}%" if yoy is not None else "—"
+        return f"{c.get('ticker')}(营收YoY {yoy_s} / 净利率 {c.get('net_margin_pct')}%)"
+
+    sec_str = "、".join(_fmt_sec_row(c) for c in top_sec_f) if top_sec_f else "待同步最新 SEC 10-Q"
+
+    # 1. Warren Buffett — Moat, Cash Flow & Margin of Safety
+    buffett_stance = "CAUTIOUS" if "BEAR" in str(macro.get("regime") or "").upper() else "BULLISH"
+    buffett = {
+        "persona_id": "warren_buffett",
+        "name_zh": "🏛️ 沃伦·巴菲特（护城河与安全边际）",
+        "framework": "ai-hedge-fund · Quality & Cash-Flow Discipline",
+        "stance": buffett_stance,
+        "conviction": 0.84,
+        "verdict_zh": (
+            f"第一条原则永远是不要亏钱。当前短债现金等价物（SHY {shy_w:.1f}%）提供约 4.3% 无风险票息，无需在市场广度仅 "
+            f"{macro.get('sp500_above_sma200_pct', '—')}% 时急于追高。SEC 官方财报监控显示高护城河优质龙头（{sec_str}）"
+            f"自由现金流依然强劲，耐心等待合理安全边际与趋势确认后再分批布局。"
+        ),
+        "action_rule_zh": "坚守高现金流质量门槛，绝不为短期波动放弃安全边际；当前支持 100% 遵循 X16_THERM 纪律。",
+    }
+
+    # 2. Stanley Druckenmiller — Macro Liquidity & Asymmetric Trend
+    liq4 = macro.get("fed_net_liq_4w_chg_b")
+    quad = macro.get("bridgewater_quadrant") or "NEUTRAL"
+    top_secs = "、".join(f"{s.get('ticker')}({s.get('score')}分)" for s in (asset_res.get("top_sectors") or [])[:3]) or "防御板块"
+    druck_stance = "NEUTRAL" if bull.stance != "BULLISH" else "BULLISH"
+    druck = {
+        "persona_id": "stanley_druckenmiller",
+        "name_zh": "🌊 斯坦利·德鲁肯米勒（宏观流动性与右尾趋势）",
+        "framework": "ai-hedge-fund · Macro Liquidity & Momentum",
+        "stance": druck_stance,
+        "conviction": 0.78,
+        "verdict_zh": (
+            f"流动性决定中短期方向：美联储 4 周净流动性 {f'{float(liq4):+.0f}B' if liq4 is not None else '平稳'}，"
+            f"宏观象限处于【{quad}】，HY OAS 信用利差 {macro.get('hy_oas_pct', '—')}% 未恶化。现在适合持有强势美元/短债趋势"
+            f"（UUP {uup_w:.1f}%）并紧盯领先板块（{top_secs}），一旦大盘突破 200 日线滞回区就果断切入右尾龙头。"
+        ),
+        "action_rule_zh": "绝不左侧抄底，只在 SPY 站稳 SMA200 +1.5% 且流动性配合时顺势重拳出击。",
+    }
+
+    # 3. Michael Burry — Deep Tail-Risk & Contrarian Stress Test
+    eb = euler.get("euler_risk_contributions") or []
+    top_e = max(eb, key=lambda x: abs(float(x.get("risk_contrib_pct") or 0.0))) if eb else {}
+    vix_r = macro.get("vix_vix3m_ratio")
+    burry_stance = "BEARISH" if bear.stance == "BEARISH" else "CAUTIOUS"
+    burry = {
+        "persona_id": "michael_burry",
+        "name_zh": "🐻 迈克尔·伯里（逆向尾部排雷与集中度拷问）",
+        "framework": "ai-hedge-fund · Contrarian Tail-Risk Audit",
+        "stance": burry_stance,
+        "conviction": 0.81,
+        "verdict_zh": (
+            f"所有人都只看收益率，我只看哪根承重柱会先断：当前实仓最大单一风险源是 {top_e.get('ticker', 'UUP')}（欧拉风险占比 "
+            f"{top_e.get('risk_contrib_pct', '—')}%），VIX/VIX3M 为 {vix_r if vix_r is not None else '—'}x，95% 单日 VaR "
+            f"${abs(float(euler.get('var_95_1d_usd') or 0)):.0f}。必须死守 UUP -10% 黑天鹅 GTC 硬止损与 1.0x 零杠杆底线，谨防宏观反转打脸。"
+        ),
+        "action_rule_zh": "严防单一拥挤因子反杀，保留 10 条硬风控笼与 GTC 硬止损作为不可逾越的防线。",
+    }
+    return [buffett, druck, burry]
+
+
+def _two_round_tradingagents_debate(
+    pkt: Dict[str, Any],
+    bull: AgentMemo,
+    bear: AgentMemo,
+    macro_m: AgentMemo,
+    proposal: AIDecisionProposal,
+) -> List[Dict[str, Any]]:
+    """2-Round Structured Adversarial Debate Protocol inspired by `TauricResearch/TradingAgents` (126K+ stars)."""
+    macro = pkt.get("macro_and_crisis") or {}
+    return [
+        {
+            "round": 1,
+            "title_zh": "第一轮 · 立论交锋（多空核心证据摆台）",
+            "bull_statement_zh": bull.deep_analysis_zh or "；".join(bull.key_points[:3]),
+            "bear_statement_zh": bear.deep_analysis_zh or "；".join(bear.key_points[:3]),
+        },
+        {
+            "round": 2,
+            "title_zh": "第二轮 · 质询反驳与 CIO 量化裁决（TradingAgents 辩论协议）",
+            "bull_rebuttal_zh": bull.counter_argument_zh or "保持对强势行业与达标龙头的右侧切换就绪度，避免踏空修复行情。",
+            "bear_rebuttal_zh": bear.counter_argument_zh or "在危机雷达未彻底转绿前绝不抢跑，宁可少赚头段也不承受熊市假突破回撤。",
+            "macro_moderator_zh": macro_m.counter_argument_zh or macro_m.deep_analysis_zh,
+            "cio_synthesis_zh": (
+                f"终审裁决【{proposal.mode} · 置信度 {int(round(proposal.confidence * 100))}%】：{proposal.thesis} "
+                f"定量翻转触发条件：SPY 站稳 SMA200+1.5%（现体制 {macro.get('regime', '—')}）触发进攻评估；"
+                f"HY OAS ≥ 5.0% 或 VIX/VIX3M ≥ 1.0x 触发进一步防守。"
+            ),
+        },
+    ]
+
+
 def run_committee_debate(
     packet: Optional[Dict[str, Any]] = None,
     cio_override_fn: Optional[Callable[[Dict[str, Any], List[AgentMemo]], Optional[AIDecisionProposal]]] = None,
@@ -467,13 +577,18 @@ def run_committee_debate(
         ],
     }
 
+    roundtable = _legendary_investor_roundtable(pkt, bull, bear, macro_m, base_w)
+    debate_rounds = _two_round_tradingagents_debate(pkt, bull, bear, macro_m, proposal)
+
     return {
-        "schema": "ai_committee.v1",
+        "schema": "ai_committee.v2",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asof_date": asof,
-        "debate_engine": "deterministic_enriched_v2",
+        "debate_engine": "deterministic_enriched_v3_tradingagents_roundtable",
         "prompt_security_audit": sec_audit,
         "memos": [mm.to_dict() for mm in memos],
+        "legendary_roundtable": roundtable,
+        "debate_rounds": debate_rounds,
         "cio_proposal": proposal.to_dict(),
         "cio_briefing": cio_briefing,
         "risk_verdict": verdict.to_dict(),

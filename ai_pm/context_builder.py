@@ -326,6 +326,20 @@ def build_ai_context_packet(
         "cvar_95_1d_usd": live_risk.get("cvar_95_1d_usd"),
         "euler_risk_contributions": live_risk.get("euler_risk_contributions") or [],
     } if live_risk else {}
+    sec_edgar_deep = _read_json(data_dir / "sec_edgar_deep.json")
+    sec_edgar_brief = [
+        {
+            "ticker": c.get("ticker"),
+            "form": c.get("latest_periodic_form"),
+            "rev_yoy_pct": c.get("revenue_yoy_pct"),
+            "net_margin_pct": c.get("net_margin_pct"),
+            "fcf_b": c.get("fcf_b"),
+            "quality_score": c.get("quality_score"),
+            "verdict_zh": c.get("verdict_zh"),
+            "latest_8k_desc_zh": c.get("latest_8k_desc_zh"),
+        }
+        for c in (sec_edgar_deep.get("companies") or [])[:8]
+    ] if sec_edgar_deep else []
 
     packet: Dict[str, Any] = {
         "schema": "ai_context_packet.v1",
@@ -365,6 +379,7 @@ def build_ai_context_packet(
         },
         "smart_money_form4": insider_net_by_tk,
         "sec_8k_material_events": sec_8k_events,
+        "sec_edgar_fundamentals": sec_edgar_brief,
         "sector_rotation": sector_ranks,
         "options_pulse": opt_pulse,
         "news_sector_catalysts": news_sec_brief,

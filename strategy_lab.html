@@ -267,6 +267,28 @@
     <div id="mcNote" class="small muted" style="margin-top:6px"></div>
   </div>
 </section>
+<section class="card" id="quantstatsCard">
+  <div class="card-h">
+    <div>
+      <h2>📊 QuantStats 对冲基金级风控体检矩阵 &amp; 一键导出独立 HTML 专业研报（30 策略全覆盖）</h2>
+      <div class="muted small" id="qsMeta">吸收高星 <code>ranaroussi/quantstats</code> 核心指标库（纯 NumPy 零臃肿实现）：Sortino · Omega · Tail Ratio · 月度 CVaR 95% · 溃疡指数 Ulcer · 盈利因子 Profit Factor · 盈亏比</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <select id="qsExportSelect" style="padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;font-size:12px"></select>
+      <button type="button" class="ctrl-btn on" id="qsExportHtmlBtn">📄 一键导出独立 HTML 研报</button>
+    </div>
+  </div>
+  <div style="padding:8px 16px 4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <span class="small muted">排序维度：</span>
+    <button type="button" class="ctrl-btn on" data-qssort="sortino">🏆 按 Sortino 索提诺</button>
+    <button type="button" class="ctrl-btn" data-qssort="sharpe">⚡ 按 Sharpe 夏普</button>
+    <button type="button" class="ctrl-btn" data-qssort="ulcer_index_pct">🛡️ 按低溃疡指数</button>
+    <button type="button" class="ctrl-btn" data-qssort="cvar_95_monthly_pct">🌊 按抗极端 CVaR95</button>
+    <button type="button" class="ctrl-btn" data-qssort="profit_factor">💰 按盈利因子 PF</button>
+    <span id="qsExportHint" class="small muted" style="margin-left:auto"></span>
+  </div>
+  <div class="table-wrap" id="qsTableWrap"><div style="padding:14px" class="muted">Loading QuantStats 30-strategy risk matrix…</div></div>
+</section>
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
@@ -982,6 +1004,98 @@ function initCurveChart(race){
       });
       runSim();
     }).catch(()=>{});
+})();
+
+/* ==================== QUANTSTATS 30-STRATEGY RISK MATRIX & 1-CLICK HTML TEARSHEET EXPORTER ==================== */
+(function initQuantStatsLab(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  let qsData=null, histById={}, sortKey='sortino';
+
+  function renderTable(){
+    const wrap=document.getElementById('qsTableWrap');
+    if(!wrap||!qsData||!Array.isArray(qsData.strategies)) return;
+    const rows=qsData.strategies.slice().sort((a,b)=>{
+      if(sortKey==='ulcer_index_pct') return Number(a.ulcer_index_pct||99)-Number(b.ulcer_index_pct||99);
+      return Number(b[sortKey]||-999)-Number(a[sortKey]||-999);
+    });
+    const gradeCls=g=>/^S/.test(g)?'active':(/^A/.test(g)?'challenger':'baseline');
+    wrap.innerHTML=`<table><thead><tr><th>策略 ID</th><th>综合评级</th><th style="text-align:right">Sharpe</th><th style="text-align:right">Sortino</th><th style="text-align:right">Omega</th><th style="text-align:right">Tail Ratio</th><th style="text-align:right">月CVaR 95%</th><th style="text-align:right">溃疡指数 Ulcer</th><th style="text-align:right">盈利因子 PF</th><th style="text-align:right">月胜率 / 盈亏比</th><th style="text-align:right">最长连亏</th><th style="text-align:right">恢复因子</th></tr></thead><tbody>`
+      + rows.map(s=>`<tr class="${s.id==='X16_THERM'||s.id==='P29_REAL_IS_OPT'||s.id==='FUSION_D_ELITE_4P'?'active':''}">
+          <td><strong>${esc(s.id)}</strong>${s.id==='X16_THERM'?' <span class="badge active">实盘</span>':''}</td>
+          <td><span class="badge ${gradeCls(s.grade_zh||'')}">${esc(s.grade_zh||'—')}</span></td>
+          <td style="text-align:right;font-weight:800">${Number(s.sharpe||0).toFixed(2)}</td>
+          <td style="text-align:right;font-weight:800;color:#0284c7">${Number(s.sortino||0).toFixed(2)}</td>
+          <td style="text-align:right;font-weight:700">${Number(s.omega||0).toFixed(2)}</td>
+          <td style="text-align:right">${Number(s.tail_ratio||0).toFixed(2)}</td>
+          <td style="text-align:right;color:#b91c1c;font-weight:700">${fPct(s.cvar_95_monthly_pct,2)}</td>
+          <td style="text-align:right">${Number(s.ulcer_index_pct||0).toFixed(2)}%</td>
+          <td style="text-align:right;font-weight:700;color:#15803d">${Number(s.profit_factor||0).toFixed(2)}</td>
+          <td style="text-align:right">${Number(s.win_rate_pct||0).toFixed(1)}% / ${Number(s.payoff_ratio||0).toFixed(2)}</td>
+          <td style="text-align:right">${s.max_consec_loss_months??0} 月</td>
+          <td style="text-align:right;font-weight:700">${Number(s.recovery_factor||0).toFixed(2)}x</td>
+        </tr>`).join('') + `</tbody></table>`;
+  }
+
+  function exportStandaloneHtml(sid){
+    const q=(qsData&&qsData.strategies||[]).find(x=>x.id===sid);
+    const h=histById[sid];
+    const hint=document.getElementById('qsExportHint');
+    if(!q){ if(hint) hint.textContent='⚠️ 尚未加载完成，请稍后重试'; return; }
+    const ov=(h&&h.overall)||{};
+    const yrs=(h&&h.yearly)||[];
+    const at=(h&&h.attribution)||{};
+    const mList=(h&&h.monthly_detail)||[];
+    let nav=50000; const pts=[50000];
+    mList.forEach(m=>{ nav*=(1+Number(m.return_pct||0)/100); pts.push(nav); });
+    const W=760,H=200,pl=56,pr=14,pt=14,pb=24;
+    const mn=Math.min(...pts)*0.96, mx=Math.max(...pts)*1.04;
+    const sx=i=>pl+(i/Math.max(pts.length-1,1))*(W-pl-pr);
+    const sy=v=>H-pb-((v-mn)/Math.max(mx-mn,1))*(H-pt-pb);
+    const poly=pts.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+    const yrRows=yrs.slice().sort((a,b)=>b.year-a.year).map(y=>`<tr><td><b>${y.year}</b></td><td style="text-align:right;color:${(y.return_pct||0)>=0?'#15803d':'#b91c1c'};font-weight:700">${fPct(y.return_pct,2)}</td><td style="text-align:right">${fPct(y.alpha_vs_spy_pct,2)}</td><td style="text-align:right">${Number(y.sharpe||0).toFixed(2)}</td><td style="text-align:right;color:#b91c1c">${fPct(y.mdd_pct,2)}</td><td style="text-align:right">${esc(y.win_months||'—')}</td></tr>`).join('');
+    const topPos=[...(at.top_stocks||[]).slice(0,5), ...(at.top_etfs||[]).slice(0,5)].map(x=>`<tr><td><b>${esc(x.ticker)}</b> (${esc(x.sector||x.asset_type||'')})</td><td style="text-align:right;color:#15803d;font-weight:700">${fPct(x.contrib_pct,2)}</td><td style="text-align:right">${x.days_held} 天</td><td style="text-align:right">${x.avg_weight_pct}%</td></tr>`).join('');
+    const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QuantStats Institutional Tearsheet · ${esc(sid)}</title><style>body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}.box{max-width:960px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 28px;box-shadow:0 4px 24px rgba(15,23,42,.06)}h1{margin:0 0 4px;font-size:22px}h2{font-size:15.5px;margin:20px 0 8px;border-left:4px solid #0284c7;padding-left:8px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.kpi{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc}.kpi .k{font-size:11.5px;color:#64748b}.kpi .v{font-size:18px;font-weight:800;margin-top:2px}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 9px;border-bottom:1px solid #eef1f6;text-align:left}th{background:#f1f5f9;color:#475569}.muted{color:#64748b;font-size:12px}@media print{body{padding:0;background:#fff}.box{box-shadow:none;border:none}}</style></head><body><div class="box"><h1>📊 QuantStats 机构级策略体检报告 · ${esc(sid)}</h1><div class="muted">${esc(q.role||'')} · 回测区间 ${esc(q.start_date||'2017')} → ${esc(q.end_date||'2026')} · 综合评级：<b>${esc(q.grade_zh)}</b> · 导出时间：${new Date().toISOString().slice(0,10)}</div><div class="kpis"><div class="kpi"><div class="k">10年年化 CAGR / 累计</div><div class="v">${fPct(q.cagr_pct,2)} / ${fPct(q.total_return_pct,1)}</div></div><div class="kpi"><div class="k">Sharpe / Sortino</div><div class="v">${Number(q.sharpe).toFixed(2)} / ${Number(q.sortino).toFixed(2)}</div></div><div class="kpi"><div class="k">最大回撤 MDD / Calmar</div><div class="v" style="color:#b91c1c">${fPct(q.mdd_pct,2)} / ${Number(q.calmar).toFixed(2)}</div></div><div class="kpi"><div class="k">月 CVaR95 / 溃疡指数</div><div class="v">${fPct(q.cvar_95_monthly_pct,2)} / ${Number(q.ulcer_index_pct).toFixed(2)}%</div></div></div><h2>1. 10 年净值复利曲线（$50,000 起步 → $${Math.round(nav).toLocaleString()}）</h2><svg viewBox="0 0 ${W} ${H}" style="width:100%;border:1px solid #e2e8f0;border-radius:10px;background:#fff"><polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${poly}"/><text x="${pl}" y="${H-6}" fill="#64748b" font-size="10">${esc(mList[0]?mList[0].ym:'2017')}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" fill="#64748b" font-size="10">${esc(mList.length?mList[mList.length-1].ym:'2026')}</text><text x="${pl-6}" y="${pt+8}" text-anchor="end" fill="#64748b" font-size="10">$${Math.round(mx/1000)}k</text><text x="${pl-6}" y="${H-pb}" text-anchor="end" fill="#64748b" font-size="10">$${Math.round(mn/1000)}k</text></svg><h2>2. QuantStats 16 项机构级风险收益指标</h2><table><thead><tr><th>指标</th><th>数值</th><th>指标</th><th>数值</th></tr></thead><tbody><tr><td>Omega 比率</td><td><b>${q.omega}</b></td><td>Tail Ratio (P95/|P5|)</td><td><b>${q.tail_ratio}</b></td></tr><tr><td>盈利因子 Profit Factor</td><td><b>${q.profit_factor}</b></td><td>盈亏比 Payoff Ratio</td><td><b>${q.payoff_ratio}</b></td></tr><tr><td>月度胜率 Win Rate</td><td><b>${q.win_rate_pct}%</b></td><td>常识比率 Common Sense</td><td><b>${q.common_sense_ratio}</b></td></tr><tr><td>月度 VaR 95%</td><td><b>${fPct(q.var_95_monthly_pct,2)}</b></td><td>月度 CVaR 95%</td><td><b>${fPct(q.cvar_95_monthly_pct,2)}</b></td></tr><tr><td>溃疡绩效指数 UPI</td><td><b>${q.upi}</b></td><td>恢复因子 Recovery Factor</td><td><b>${q.recovery_factor}x</b></td></tr><tr><td>偏度 Skew / 超额峰度</td><td><b>${q.skew} / ${q.kurtosis}</b></td><td>最佳月 / 最差月 / 最长连亏</td><td><b>${fPct(q.best_month_pct,1)} / ${fPct(q.worst_month_pct,1)} / ${q.max_consec_loss_months}月</b></td></tr></tbody></table><h2>3. 分年度绩效明细表</h2><table><thead><tr><th>年份</th><th style="text-align:right">年度收益</th><th style="text-align:right">超额 SPY</th><th style="text-align:right">年夏普</th><th style="text-align:right">年最大回撤</th><th style="text-align:right">盈利月份</th></tr></thead><tbody>${yrRows}</tbody></table>${topPos?`<h2>4. 核心正贡献个股与 ETF（Carino 归因）</h2><table><thead><tr><th>标的 / 行业</th><th style="text-align:right">累计贡献</th><th style="text-align:right">持仓天数</th><th style="text-align:right">均仓位</th></tr></thead><tbody>${topPos}</tbody></table>`:''}<p class="muted" style="margin-top:20px">免责声明：本报告由量化研究看板自动生成，基于历史真实行情 T+1 开盘回测与扣费模型，仅供量化投研与风控复盘，不构成投资建议。</p></div></body></html>`;
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`QuantStats_Tearsheet_${sid}_${new Date().toISOString().slice(0,10)}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    if(hint) hint.textContent=`✅ 已导出 ${sid} 独立 HTML 体检报告！`;
+  }
+
+  document.querySelectorAll('[data-qssort]').forEach(b=>{
+    b.onclick=()=>{
+      sortKey=b.getAttribute('data-qssort')||'sortino';
+      document.querySelectorAll('[data-qssort]').forEach(x=>x.classList.toggle('on',x===b));
+      renderTable();
+    };
+  });
+  const expBtn=document.getElementById('qsExportHtmlBtn');
+  if(expBtn) expBtn.onclick=()=>{
+    const sel=document.getElementById('qsExportSelect');
+    exportStandaloneHtml((sel&&sel.value)||'X16_THERM');
+  };
+
+  Promise.all([
+    fetch('./dashboard/data/quantstats_tearsheet_metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/strategy_history_tearsheets.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([q,h])=>{
+    qsData=q;
+    if(h&&Array.isArray(h.strategies)) h.strategies.forEach(s=>{ histById[s.id]=s; });
+    const sel=document.getElementById('qsExportSelect');
+    if(sel&&qsData&&Array.isArray(qsData.strategies)){
+      sel.innerHTML=qsData.strategies.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} (Sortino ${Number(s.sortino||0).toFixed(2)} · ${esc(s.grade_zh||'')})</option>`).join('');
+      if(qsData.strategies.some(x=>x.id==='X16_THERM')) sel.value='X16_THERM';
+    }
+    const meta=document.getElementById('qsMeta');
+    if(meta&&qsData) meta.textContent=`覆盖 ${qsData.strategy_count} 套策略（${qsData.window_start} → ${qsData.window_end} · 无风险基准 ${qsData.rf_annual_pct}%）· 吸收 ranaroussi/quantstats 核心风控指标库，支持任意策略一键导出独立 HTML 专业研报`;
+    renderTable();
+  });
 })();
 
 /* ==================== BLACK-SWAN CRASH STRESS & RECOVERY SIMULATOR ==================== */

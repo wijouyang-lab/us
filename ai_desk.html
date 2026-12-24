@@ -191,6 +191,16 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     </section>
   </div>
 
+  <!-- Official SEC EDGAR Deep XBRL Fundamentals (10-Q/10-K/8-K/Form 4) -->
+  <section class="card" id="secEdgarDeepCard">
+    <div class="card-h">
+      <h2>📑 美国证监会 SEC EDGAR 官方 XBRL 财报深度体检（$0 官方一手源 · edgartools 协议）</h2>
+      <span class="muted small" id="secEdgarDeepMeta">—</span>
+    </div>
+    <div class="card-body" style="padding:10px 16px 4px" id="secEdgarExemptNote"></div>
+    <div class="table-wrap" id="secEdgarDeepWrap"><div style="padding:14px" class="muted">Loading SEC EDGAR XBRL fundamentals…</div></div>
+  </section>
+
   <!-- Official SEC EDGAR 8-K Material Alerts -->
   <section class="card" id="sec8kCard">
     <div class="card-h">
@@ -346,7 +356,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   }
 
   async function init(){
-    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes] = await Promise.all([
+    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes, secDeep] = await Promise.all([
       loadJson('dashboard/data/ai_emergency_halt.json', true),
       loadJson('dashboard/data/ai_exam_scorecard.json', true),
       loadJson('dashboard/data/sec_8k_alerts.json', true),
@@ -359,6 +369,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       loadJson('dashboard/data/ai_shadow_ledger.json', true),
       loadJson('dashboard/data/ai_context_packet.json', true),
       loadJson('dashboard/data/ai_sector_stock_research.json', true),
+      loadJson('dashboard/data/sec_edgar_deep.json', true),
     ]);
 
     const asof = (ctx && ctx.asof_date) || (comm && comm.asof_date) || '—';
@@ -542,7 +553,31 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
         <div class="small" style="margin-bottom:${w5.length ? '8px' : '0'}"><strong>反证失效线：</strong>${esc(cio.invalidation || '—')}</div>
         ${w5.length ? `<div class="small"><strong>🔭 未来 5 个交易日核心观察清单：</strong><ul style="margin:4px 0 0;padding-left:18px">${w5.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       </div>`;
-      cBody.innerHTML = memosHtml + cioHtml;
+      const roundtable = Array.isArray(comm.legendary_roundtable) ? comm.legendary_roundtable : [];
+      const rtHtml = roundtable.length ? `<div style="margin-top:12px">
+        <div class="small" style="font-weight:800;margin-bottom:8px">🏛️ 传奇投资大师圆桌视角（吸收 <code>virattt/ai-hedge-fund</code> 架构 · 护城河 / 宏观流动性 / 尾部排雷）</div>
+        <div class="grid-3" id="legendaryRoundtableGrid">${roundtable.map(p => `
+          <div class="memo-box" style="border-top:3px solid ${p.stance==='BULLISH'?'#16a34a':(p.stance==='BEARISH'?'#dc2626':'#2563eb')}">
+            <h3><span>${esc(p.name_zh || p.persona_id)}</span><span class="badge ${stanceCls(p.stance)}">${esc(p.stance)} · ${Math.round((p.conviction||0)*100)}%</span></h3>
+            <div class="small" style="margin:6px 0 8px;line-height:1.65">${esc(p.verdict_zh || '')}</div>
+            <div class="small muted" style="padding:6px 8px;border-radius:8px;background:rgba(15,23,42,.04);border-left:3px solid #0ea5e9"><strong>🎯 纪律准则：</strong>${esc(p.action_rule_zh || '')}</div>
+          </div>`).join('')}</div>
+      </div>` : '';
+      const rounds = Array.isArray(comm.debate_rounds) ? comm.debate_rounds : [];
+      const rndHtml = rounds.length ? `<div style="margin-top:12px" id="debateRoundsBox">
+        <div class="small" style="font-weight:800;margin-bottom:8px">⚔️ 两轮正反方深度交锋实录（吸收 <code>TauricResearch/TradingAgents</code> 辩论协议）</div>
+        <div class="grid-2">${rounds.map(r => `
+          <div class="memo-box">
+            <h3><span>${esc(r.title_zh || ('第 ' + r.round + ' 轮'))}</span><span class="badge info">Round ${esc(r.round)}</span></h3>
+            ${r.bull_statement_zh ? `<div class="small" style="margin:6px 0"><strong>🐂 多头立论：</strong>${esc(r.bull_statement_zh)}</div>` : ''}
+            ${r.bear_statement_zh ? `<div class="small" style="margin:6px 0"><strong>🐻 空头反击：</strong>${esc(r.bear_statement_zh)}</div>` : ''}
+            ${r.bull_rebuttal_zh ? `<div class="small" style="margin:6px 0"><strong>🐂 多头质询：</strong>${esc(r.bull_rebuttal_zh)}</div>` : ''}
+            ${r.bear_rebuttal_zh ? `<div class="small" style="margin:6px 0"><strong>🐻 空头反驳：</strong>${esc(r.bear_rebuttal_zh)}</div>` : ''}
+            ${r.macro_moderator_zh ? `<div class="small" style="margin:6px 0"><strong>🌐 宏观仲裁：</strong>${esc(r.macro_moderator_zh)}</div>` : ''}
+            ${r.cio_synthesis_zh ? `<div class="small" style="margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(37,99,235,.08);border-left:3px solid #2563eb"><strong>👔 量化条件裁决：</strong>${esc(r.cio_synthesis_zh)}</div>` : ''}
+          </div>`).join('')}</div>
+      </div>` : '';
+      cBody.innerHTML = memosHtml + rtHtml + rndHtml + cioHtml;
     }else{
       cBody.innerHTML = '<div class="muted">暂无投委会辩论记录。</div>';
     }
@@ -673,6 +708,32 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
         ${rows || '<div class="muted small">无持仓风险分解项</div>'}`;
     }else{
       erBody.innerHTML = '<div class="muted">暂无欧拉风险数据。</div>';
+    }
+
+    // 8.5 Official SEC EDGAR Deep XBRL Fundamentals Table
+    const edWrap = document.getElementById('secEdgarDeepWrap');
+    const edEx = document.getElementById('secEdgarExemptNote');
+    if(secDeep && Array.isArray(secDeep.companies) && secDeep.companies.length){
+      document.getElementById('secEdgarDeepMeta').textContent = `截面 ${secDeep.asof_date || asof} · 直连 data.sec.gov 实时解析 ${secDeep.live_fetched_count || secDeep.companies.length} 家公司 XBRL 10-Q/10-K + 8-K + Form 4`;
+      const exList = secDeep.live_etf_holdings_exempt || [];
+      if(edEx && exList.length){
+        edEx.innerHTML = `<div class="small muted">🛡️ 当前实盘持仓 ETF 豁免公司 10-Q：${exList.map(x => `<span class="code-pill" style="margin-right:5px">${esc(x.ticker)} (${esc(x.weight_pct)})</span>`).join('')} · 以下监控标普候选强股与美股核心科技/金融风向标官方 SEC 财报质量：</div>`;
+      }
+      const qBadge = sc => Number(sc) >= 80 ? 'ok' : (Number(sc) >= 65 ? 'info' : (Number(sc) >= 50 ? 'warn' : 'danger'));
+      edWrap.innerHTML = `<table><thead><tr><th>标的 / 公司</th><th>最新财报</th><th class="num">季度营收</th><th class="num">营收同比 YoY</th><th class="num">净利率</th><th class="num">自由现金流 FCF</th><th class="num">90天 Form 4</th><th>最新 8-K 公告</th><th>SEC 质量评级</th></tr></thead><tbody>` +
+        secDeep.companies.map(c => `<tr>
+          <td><strong>${esc(c.ticker)}</strong><div class="muted small">${esc((c.company_name||'').slice(0,28))}</div></td>
+          <td><span class="code-pill">${esc(c.latest_periodic_form)}</span><div class="muted small">${esc(c.period_end)}</div></td>
+          <td class="num">${c.revenue_b != null ? '$' + Number(c.revenue_b).toFixed(2) + 'B' : '—'}</td>
+          <td class="num" style="font-weight:800;color:${(c.revenue_yoy_pct||0)>=10?'#15803d':((c.revenue_yoy_pct||0)<0?'#b91c1c':'inherit')}">${c.revenue_yoy_pct != null ? pct(c.revenue_yoy_pct, 1) : '—'}</td>
+          <td class="num">${c.net_margin_pct != null ? Number(c.net_margin_pct).toFixed(1) + '%' : '—'}</td>
+          <td class="num" style="font-weight:700;color:${(c.fcf_b||0)>=0?'#15803d':'#b91c1c'}">${c.fcf_b != null ? '$' + Number(c.fcf_b).toFixed(2) + 'B' : '—'}</td>
+          <td class="num">${c.form4_count_90d ?? 0} 笔</td>
+          <td class="small" style="white-space:normal;min-width:170px">${esc(c.latest_8k_date)} · ${esc(c.latest_8k_desc_zh || '')}</td>
+          <td><span class="badge ${qBadge(c.quality_score)}">${esc(c.quality_score)}分 · ${esc(c.verdict_zh)}</span></td>
+        </tr>`).join('') + `</tbody></table>`;
+    }else if(edWrap){
+      edWrap.innerHTML = '<div style="padding:14px" class="muted">暂无 SEC EDGAR XBRL 财报深度数据。</div>';
     }
 
     // 9. SEC EDGAR 8-K Alerts Table
