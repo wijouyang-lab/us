@@ -184,6 +184,8 @@ def test_phase6_wiring_in_review_and_performance():
     assert "ai_pm/run_daily_ai_desk.py" in rev
     assert "dashboard/data/ai_shadow_ledger.json" in rev
     perf = (ROOT / "performance.html").read_text(encoding="utf-8")
-    assert "aiShadowPmCard" in perf
+    assert "macroEulerArenaCard" in perf
+    desk = (ROOT / "ai_desk.html").read_text(encoding="utf-8")
+    assert "committeeCard" in desk and "arenaLedgerCard" in desk
     assert (ROOT / "ai_pm" / "global_arsenal.json").exists()
     assert (ROOT / "docs" / "PHASE6_GLOBAL_CROSS_ASSET_REPORT.md").exists()

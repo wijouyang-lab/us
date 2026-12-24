@@ -351,9 +351,14 @@ def enrich_items_with_schedule(items: list, now_utc: datetime | None = None) -> 
         if not isinstance(it, dict):
             continue
         k = str(it.get("key") or "")
-        # Ensure ISM (or any valued monthly indicator missing a raw date) has its latest completed month date
-        if it.get("value") is not None and not it.get("date"):
-            it["date"] = _prev_month_first(ref_et_date)
+        # Ensure every scheduled indicator has a clean observation date fallback even when upstream API times out
+        if not it.get("date"):
+            spec = RELEASE_SCHEDULES.get(k)
+            if spec and spec[0] == "weekly":
+                days_since_fri = (ref_et_date.weekday() - 4) % 7 or 7
+                it["date"] = (ref_et_date - timedelta(days=days_since_fri)).isoformat()
+            elif it.get("value") is not None or k in RELEASE_SCHEDULES:
+                it["date"] = _prev_month_first(ref_et_date)
         sched = compute_next_release(k, now_utc=ref_utc, latest_date=it.get("date"))
         if sched:
             it.update(sched)
@@ -588,6 +593,7 @@ def _eia_items():
     if not rows:
         return [
             _item("eia_crude", "每周EIA原油库存", None, "千桶", None, source="EIA"),
+            _item("eia_crude_chg", "EIA原油库存变化", None, "M", None, source="EIA", note="百万桶"),
         ]
     period, latest = rows[0]
     prev = rows[1][1] if len(rows) > 1 else None
@@ -612,16 +618,31 @@ def main(argv=None) -> int:
 
     out = Path(args.out)
     prev_liq = None
+    prev_items_by_key = {}
     if out.exists():
         try:
             old_payload = json.loads(out.read_text(encoding="utf-8"))
-            if isinstance(old_payload, dict) and isinstance(old_payload.get("fed_net_liquidity"), dict):
-                if old_payload["fed_net_liquidity"].get("status") == "ok":
+            if isinstance(old_payload, dict):
+                if isinstance(old_payload.get("fed_net_liquidity"), dict) and old_payload["fed_net_liquidity"].get("status") == "ok":
                     prev_liq = old_payload["fed_net_liquidity"]
+                for old_it in (old_payload.get("items") or []):
+                    if isinstance(old_it, dict) and old_it.get("key") and old_it.get("value") is not None:
+                        prev_items_by_key[old_it["key"]] = old_it
         except Exception:
             prev_liq = None
 
     items = build_items()
+    # Stale-while-revalidate: if an upstream macro source transiently timed out, preserve prior valid reading
+    preserved_any = False
+    for idx, it in enumerate(items):
+        k = it.get("key")
+        if it.get("value") is None and k in prev_items_by_key:
+            kept = dict(prev_items_by_key[k])
+            kept["stale_preserved"] = True
+            items[idx] = kept
+            preserved_any = True
+    if preserved_any:
+        items = enrich_items_with_schedule(items)
     fed_liq = fetch_fed_net_liquidity()
     if fed_liq.get("status") != "ok" and prev_liq is not None:
         fed_liq = dict(prev_liq)
