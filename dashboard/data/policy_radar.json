@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T08:36:12Z",
+  "generated_at": "2026-12-24T08:51:07Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,14 +16,14 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
-    "白宫财政": 10,
+    "关税贸易": 13,
+    "白宫财政": 9,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
-  "zh_translated_count": 47,
+  "high_impact_count": 24,
+  "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -41,21 +41,6 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel - The White House (.gov)",
-      "summary": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFA5RzRnNmhhd0FUaG1Lci12NGYtZ2ZRQnVNZHRIaFhHRURDdEpOV1VNS1hBczMwcjh5bWZKQkhjZ0RtODJCUGpPUi02UmhlY1BpU0ZCcFY5Q3RodWNyNzNwQ0FfT2dDOG5NRldQb21Uc041VzFJalFlTVR1WGJsSk5nd0FGN09PelBNVXpOR3I0SFdPcG5WV3lubmJ6TWh0dlp2LVBIb3NkaWVyX2ItTnB6aEpOUFJpaEdlVkhJb0ZJNkczZHhrTw?oc=5",
-      "published_at": "2026-12-22T23:48:31Z",
-      "date": "2026-12-22",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": ""
     },
     {
       "category": "whitehouse_tariff",
@@ -230,6 +215,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "U.S. Chamber of Commerce",
+      "title": "How to Apply for Small Business Tariff Refunds - U.S. Chamber of Commerce",
+      "summary": "How to Apply for Small Business Tariff Refunds U.S. Chamber of Commerce",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQzk0NUtkUE12Y0hrVzMtSlhlaU5zbW04Ty1XN3M4eDJhS3R0ZlNuWnZHSXU2TFBnLUZXVERWRndObkxFQ0swZWY3RmhxOVlaNVRHOC1YcnptZW9rX1otcEotTlNRNGNVOGtmM2VReV9oWllWQVExOFg1Yktpd3FpWDN4S29EbnEyc3dxd0owbFBTcUE3?oc=5",
+      "published_at": "2026-12-17T08:00:00Z",
+      "date": "2026-12-17",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "如何申请小企业关税退款 - 美国商会"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "HHS.gov",
       "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
       "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
@@ -321,21 +321,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Supply Chain Dive",
-      "title": "US concludes tariff agreement talks with Vietnam, India - Supply Chain Dive",
-      "summary": "US concludes tariff agreement talks with Vietnam, India Supply Chain Dive",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdG9yM09iMXM1Y0hieUhJZDBUdmpEM3V2ajBJcnZFLTJGTHUydXhnNkFaMEFxLVVCU21UNTRLS294UXJaV29yQVlhR2U2NEpieEQ2ZUh2dXJ1Z1E1czMwcTZaMU8xR1BFa01yRUE4OWNsZENXSWZaVW5HbHNIenRSa3NQRXNTc0Y2SzZjc1BkM3BzcUhWWWJQcmNiX19KMUtZ?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "The White House (.gov)",
       "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
       "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
@@ -348,6 +333,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Supply Chain Dive",
+      "title": "US concludes tariff agreement talks with Vietnam, India - Supply Chain Dive",
+      "summary": "US concludes tariff agreement talks with Vietnam, India Supply Chain Dive",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdG9yM09iMXM1Y0hieUhJZDBUdmpEM3V2ajBJcnZFLTJGTHUydXhnNkFaMEFxLVVCU21UNTRLS294UXJaV29yQVlhR2U2NEpieEQ2ZUh2dXJ1Z1E1czMwcTZaMU8xR1BFa01yRUE4OWNsZENXSWZaVW5HbHNIenRSa3NQRXNTc0Y2SzZjc1BkM3BzcUhWWWJQcmNiX19KMUtZ?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
     },
     {
       "category": "whitehouse_tariff",
