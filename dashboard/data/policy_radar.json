@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T06:21:42Z",
+  "generated_at": "2026-12-24T06:36:05Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 13,
-    "白宫财政": 9,
+    "关税贸易": 12,
+    "白宫财政": 10,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -41,6 +41,21 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "Exclusive | Trump Says He Plans to Use Red Cross Headquarters for White House Office Space - WSJ",
+      "summary": "Exclusive | Trump Says He Plans to Use Red Cross Headquarters for White House Office Space WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV0pBM2w4cVhCdTBxa0h3NmR3VjdqNzFzY0lpQ0oyY01SVUEwVkVxM1ZrOFI0TExmRUh1eXZ0VWpnRURXNlpzYXhUQmszc29WalZvaE80dHlCUS1sMkRWel9yV3loajJsTjJzVXdDR2VmY0pBaWMzdjRhN0lINzFuZW1EeGhtbXN4UWIzNzZqMWFwX3BBWC1YTzVzV1pnTVl2NWhubFdrSEw0UTZoUjRV?oc=5",
+      "published_at": "2026-12-22T21:49:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "独家|特朗普称他计划将红十字会总部用作白宫办公空间 - 华尔街日报"
     },
     {
       "category": "whitehouse_tariff",
@@ -211,21 +226,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "U.S. Chamber of Commerce",
-      "title": "How to Apply for Small Business Tariff Refunds - U.S. Chamber of Commerce",
-      "summary": "How to Apply for Small Business Tariff Refunds U.S. Chamber of Commerce",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQzk0NUtkUE12Y0hrVzMtSlhlaU5zbW04Ty1XN3M4eDJhS3R0ZlNuWnZHSXU2TFBnLUZXVERWRndObkxFQ0swZWY3RmhxOVlaNVRHOC1YcnptZW9rX1otcEotTlNRNGNVOGtmM2VReV9oWllWQVExOFg1Yktpd3FpWDN4S29EbnEyc3dxd0owbFBTcUE3?oc=5",
-      "published_at": "2026-12-17T08:00:00Z",
-      "date": "2026-12-17",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "如何申请小企业关税退款 - 美国商会"
     },
     {
       "category": "sec_regulatory",
