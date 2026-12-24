@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T06:06:15Z",
+  "generated_at": "2026-12-24T06:13:31Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
-    "白宫财政": 10,
+    "关税贸易": 13,
+    "白宫财政": 9,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -41,21 +41,6 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "Exclusive | Trump Says He Plans to Use Red Cross Headquarters for White House Office Space - WSJ",
-      "summary": "Exclusive | Trump Says He Plans to Use Red Cross Headquarters for White House Office Space WSJ",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV0pBM2w4cVhCdTBxa0h3NmR3VjdqNzFzY0lpQ0oyY01SVUEwVkVxM1ZrOFI0TExmRUh1eXZ0VWpnRURXNlpzYXhUQmszc29WalZvaE80dHlCUS1sMkRWel9yV3loajJsTjJzVXdDR2VmY0pBaWMzdjRhN0lINzFuZW1EeGhtbXN4UWIzNzZqMWFwX3BBWC1YTzVzV1pnTVl2NWhubFdrSEw0UTZoUjRV?oc=5",
-      "published_at": "2026-12-22T21:49:00Z",
-      "date": "2026-12-22",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "独家|特朗普称他计划将红十字会总部用作白宫办公空间 - 华尔街日报"
     },
     {
       "category": "whitehouse_tariff",
@@ -287,6 +272,21 @@
       ],
       "impact": "high",
       "title_zh": "2026 年自行车行业贸易和关税更新 - PeopleForBikes"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
+      "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNmh6ZG1UdHdWQm04WXRNakYwcGhaV3VIaXhxRTY0MnAxelByOW1HMXg0eWFiN25nMUtmckNWYnV3Wm1EbnRBRGFaNi1jOTVaa05nSXBMOUVTT1g2TDk5WUdMRnhQMmNlZGVFVjkxeWpUZDY2b0JZb3VhUzhGNzdqWjhpd19DVkVZaEhsSnVaUzNiSmxGeWhtTEkteURGRXRtZmROZXJpMVh6VFhWSGVzYTRCUHltbVNWUXVNSTZodVBKbXd0eWRLVkswU1Y4U3FVelB2aUN3?oc=5",
+      "published_at": "2026-12-15T22:06:56Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
     },
     {
       "category": "sec_regulatory",
