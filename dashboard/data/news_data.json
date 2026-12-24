@@ -1,16 +1,43 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T02:06:43Z",
+  "generated_at": "2026-12-24T02:21:41Z",
   "market_news": [
     {
       "headline": "SK Hynix says it will invest $10 billion in AI, semiconductors",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "datetime": 1798075952,
+      "datetime": 1798078830,
       "summary": "SK Hynix will invest $10 billion through a managed fund in 2027 to pursue AI and semiconductor opportunities beyond its core chip business.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Japan to keep annual government bond sales steady at $1 trillion in next fiscal year, document shows",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/japan-to-keep-annual-government-bond-sales-steady-at-1-trillion-in-next-fiscal-year-document-shows.html",
+      "datetime": 1798078689,
+      "summary": "Japan's finance ministry plans to sell $1.04 trillion in government bonds in the fiscal year starting next April.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
+      "datetime": 1798078358,
+      "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Stocks making the biggest moves midday: Hub Group, Disney, Anthropic, FTAI Aviation & more",
@@ -274,36 +301,6 @@
       ]
     },
     {
-      "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
-      "datetime": 1798059722,
-      "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
       "headline": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnNfYkdvWldzdl9NV0wzQnZGb0tNdkQyNFNsYzgzZW5XSWRLV2trWjgtRFE3OXV4X1BkUk96amN6NkdGZl9lY3hxT1Qxdlp4aTVxR1hPcEpWV2Q5bDduZWJJbWRYaUdTN2FSTlB0SFRqcTQ5cmpSSkJfeWxpdG9TNXR2UFlkX1NCNUNIbDV5Umd6WGVpSTZrUEI4WmpLengya2JCdUJabUZYck5YVTE4RkJDSkZwU3c4WlpnXzdVNTMtdzdi?oc=5",
@@ -351,17 +348,6 @@
       ]
     },
     {
-      "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3NGS2ZReDZ0WElpZlhfUl9aNDFFQWs0Q21TYzdwMi1TZ1R2ejhfY3NOSXhPc0k0YVJsQkJQNU91RFpjWkFscTJoNmdGZkpvSFRVclRMZ1lmWW5xWGk0ZElhUFpMRGVQQm9ZZW5memZmYklIaHRZLTJPNHdKM1NKU04tN29GUjU1MUpCLXpycjNTbkVhdkxra21xUWxETXE0WWZYa09Ia3d1VWVaSnZGOHloWVZwdUZPa1NEZEZMRjhUZUtDd0RxNmtLVFd5Wkl4b0RYOHNDVWZJQWNr?oc=5",
-      "datetime": 1798047901,
-      "summary": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况",
-      "sector_impacts": []
-    },
-    {
       "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
@@ -390,17 +376,6 @@
           "reason": "必选消费利好催化"
         }
       ]
-    },
-    {
-      "headline": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRzZ1cHpFOFBFSzJBLWZKbWVCeTNzMllwdGR6bmY4d1BxZ1ZzaDBtRW1MRnFSdV9lUklOOTJRcE5WQnRyc25WMlJPMmNkNzV0Y0ttSk1kd0FzaWZ1XzF4MC1OWVZkRmh1OVoxUGU4elQ1c1UzdTg1Y2JBVFk0dUpMMUFXVjhBRVhST0E4RGN1STcydko0MHdvR3lhNTNKclNNc0tKUVlUbzEyNXdhNGc?oc=5",
-      "datetime": 1798044120,
-      "summary": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 24/7 Wall St.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标普 500 指数今年盈利，六大银行股全部下跌",
-      "sector_impacts": []
     },
     {
       "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
@@ -475,6 +450,17 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "美联储首选指标显示核心通胀加速至三年高点",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US stock futures pare gains after economic data",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObFBzOGR4Y3ZURm1GNDVEYU0zV0lFLTJaaUwtU2VTZ3VBSUlnTXJfVnpHREdDa0RBblBSMFVkbnl0aUhuOWN5bXUxVDM3TXg3Rzk2cUcwb0xRdllFT0I2U08yX1licmFrM0UwWmFpRXJITkRfUHpvODZNTkc4cmFZSjNldkptVEtGWTV6Q2tUQ1NZRXZWeXR3?oc=5",
+      "datetime": 1798033214,
+      "summary": "US stock futures pare gains after economic data Yahoo Finance",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "经济数据公布后美国股指期货回吐涨幅",
       "sector_impacts": []
     }
   ],
@@ -1564,19 +1550,14 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
             "title": "US Stock Market today: Wall Street indexes S&P 500, Dow Jones, Nasdaq ",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
@@ -1594,6 +1575,11 @@
         "sample_headlines": [
           {
             "dir": "bearish",
+            "title": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johns",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
             "title": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
             "reason": "科技/半导体利空承压"
           },
@@ -1601,11 +1587,6 @@
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "印度内部时事通讯：世界上最大的数字市场之一采取措施遏制儿童使用社交媒体和人工智能",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1625,25 +1606,6 @@
       }
     ],
     "top_bearish": [
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国11月新屋销售跌至四年多低点",
-            "reason": "房地产利空承压"
-          }
-        ]
-      },
       {
         "ticker": "XLY",
         "name_zh": "可选消费",
@@ -1686,6 +1648,20 @@
             "reason": "工业/军工/航空利好催化"
           }
         ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "美国11月新屋销售跌至四年多低点",
+            "reason": "房地产利空承压"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1698,6 +1674,11 @@
         "sample_headlines": [
           {
             "dir": "bearish",
+            "title": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johns",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
             "title": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
             "reason": "科技/半导体利空承压"
           },
@@ -1705,11 +1686,6 @@
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "印度内部时事通讯：世界上最大的数字市场之一采取措施遏制儿童使用社交媒体和人工智能",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1735,19 +1711,14 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
             "title": "US Stock Market today: Wall Street indexes S&P 500, Dow Jones, Nasdaq ",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
@@ -1849,14 +1820,9 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率上行抬升地产融资成本"
-          },
           {
             "dir": "bearish",
             "title": "美国11月新屋销售跌至四年多低点",
