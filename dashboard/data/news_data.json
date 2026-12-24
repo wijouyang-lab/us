@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T09:51:32Z",
+  "generated_at": "2026-12-24T10:06:40Z",
   "market_news": [
+    {
+      "headline": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQVBoUF9mdS1ZYzhXcHBOS1BHY283SlpSa19BUHVjTVRyaHhkVVpxUkhacjFWcC1LRlVBME85aDU1enVBR2tsQWpNQVZ3eTFjb2VUSlNsUHh1S3ZrLWhtLXY5T3ZQWkwybi1DaVRzODlieWRWNnZTRm5EOUpuNGhxQlRWUkcyeFJxSG8zaDR5MXBENFhzMlk1UmVzeHdyYndkYlY0aTA0ZnpOS25ROFE1RjdiNHdSX0lRRjcwbVJOV2hRSW5aTjNzNXVBQ1l2aUVBbXUwVDhDSUFRcDNSb1dtVm1uY3gtcVc2UEFR?oc=5",
+      "datetime": 1798106402,
+      "summary": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
       "source": "CNBC Top News",
@@ -21,14 +31,22 @@
       ]
     },
     {
-      "headline": "Stock futures edge higher as U.S. and China extend trade truce (SPX)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTU5uWlpRUHNBd1ZPV1FfNTROWWpuVEJFcXNMTjBmaXE5QVVyWjh3ZW1ralJlSVM3SHB1cEZNVnA3cktTN2I5NHpzSzZSRmliMHc5aUoyeXdhNmdYbnhUOWYxNGRWdFhfTVRpYzh6OWo5N3RRblZtSDNXU0g1aC1uNU9sbHFrNUdl?oc=5",
-      "datetime": 1798104751,
-      "summary": "Stock futures edge higher as U.S. and China extend trade truce (SPX) Seeking Alpha",
-      "sentiment": "neutral",
+      "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
+      "datetime": 1798105377,
+      "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Shares advance on US-China trade truce extension and a rally by US stocks",
@@ -49,34 +67,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "亚洲股市因贸易休战和科技反弹而上涨：市场总结",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
-      "datetime": 1798099425,
-      "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "S&P 500 futures rise after US and China extend trade truce by six months",
-      "source": "PrimeXBT",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVWNsRU9SWG84Z19OajFhdnZxaGJvZ0FvVkJoUVpodnN2V2dONmp0MWJrc0thdkRoR2NLTFpNbl9IWUtEM01MMm56SXNacXdLLUxqNjlmX2gtVF9rUEZSNW92TDNnN3ZyYUFXd0dKdUlDWWQwMmFDcDBWbGxSb0lUVzhDTlFBQ0pfbEZQdkhueXZnX05TMnVsZVlBcHg0TDA?oc=5",
-      "datetime": 1798099363,
-      "summary": "S&P 500 futures rise after US and China extend trade truce by six months PrimeXBT",
-      "sentiment": "bullish",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -327,6 +317,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
+      "datetime": 1798061832,
+      "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
       "headline": "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas",
       "source": "Oninvest",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQcTFZTTZBenVaUGZhUkRBN2I2cV9BVTBTNWR6WmpiYnV5Umc4YV9IYVlUbERCYlF1a2pjLUgwdnQtcGpuSXl2WGU4dVNhLVd2eGNRVmpMYXNNUXpaaXItaHFJdzhhblIxdmdWRWNWRUQta0FpRE1qUFhQenIzSlI1VzZCcG5kbzk1TzNWRjdUSkxFSGpBVkE1Szl5QWNEYVlBbWcwUFQtNnN6LXFkTHp5LURpMmlJbWdmZXJMamxxWWhtYkE2bVh4bHBlR3RPY3I3VE9RZmdKcUwzdw?oc=5",
@@ -345,6 +353,36 @@
       ]
     },
     {
+      "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+      "datetime": 1798059722,
+      "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
       "headline": "Why the S&P 500 and Nvidia could be headed for new lows",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/23/why-the-sp-500-and-nvidia-could-be-headed-for-new-lows.html",
@@ -359,24 +397,6 @@
           "name_zh": "科技",
           "dir": "bullish",
           "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "U.S. new home sales drop to more than four-year low in November",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november.html",
-      "datetime": 1798051334,
-      "summary": "Sales of new U.S. single-family homes fell to their lowest level in more than four years in November as higher mortgage rates dampened demand.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "美国11月新屋销售跌至四年多低点",
-      "sector_impacts": [
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "房地产利空承压"
         }
       ]
     },
@@ -1506,26 +1526,21 @@
     "sectors_covered": 8,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 4,
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
         "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
-            "reason": "科技/半导体利空承压"
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "AI 算力与半导体资本开支扩张"
+            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1544,20 +1559,6 @@
         ]
       },
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLP",
         "name_zh": "必选消费",
         "bullish_count": 1,
@@ -1568,6 +1569,20 @@
             "dir": "bullish",
             "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
             "reason": "必选消费利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "数据中心用电拉动电力公用事业"
           }
         ]
       }
@@ -1596,8 +1611,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "美国11月新屋销售跌至四年多低点",
-            "reason": "房地产利空承压"
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率上行抬升地产融资成本"
           }
         ]
       },
@@ -1621,8 +1636,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 6,
-        "bearish_count": 4,
-        "net_score": 2,
+        "bearish_count": 6,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1658,10 +1673,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率偏高支撑银行净息差"
+          },
           {
             "dir": "bullish",
             "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
@@ -1758,8 +1778,8 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "美国11月新屋销售跌至四年多低点",
-            "reason": "房地产利空承压"
+            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
+            "reason": "利率上行抬升地产融资成本"
           }
         ]
       }
