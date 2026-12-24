@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T00:36:43Z",
+  "generated_at": "2026-12-24T01:06:27Z",
   "market_news": [
+    {
+      "headline": "Stocks making the biggest moves midday: Hub Group, Disney, Anthropic, FTAI Aviation & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
+      "datetime": 1798074062,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "中午涨幅最大的股票：Hub Group、迪士尼、Anthropic、FTAI Aviation 等"
+    },
+    {
+      "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+      "datetime": 1798072847,
+      "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失"
+    },
     {
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
       "source": "CNBC Top News",
@@ -21,16 +41,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新"
-    },
-    {
-      "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
-      "datetime": 1798071417,
-      "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失"
     },
     {
       "headline": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
@@ -193,16 +203,6 @@
       "headline_cn": "美国11月新屋销售跌至四年多低点"
     },
     {
-      "headline": "Stocks making the biggest moves midday: Hub Group, Disney, Anthropic, FTAI Aviation & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
-      "datetime": 1798050069,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "中午涨幅最大的股票：Hub Group、迪士尼、Anthropic、FTAI Aviation 等"
-    },
-    {
       "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3NGS2ZReDZ0WElpZlhfUl9aNDFFQWs0Q21TYzdwMi1TZ1R2ejhfY3NOSXhPc0k0YVJsQkJQNU91RFpjWkFscTJoNmdGZkpvSFRVclRMZ1lmWW5xWGk0ZElhUFpMRGVQQm9ZZW5memZmYklIaHRZLTJPNHdKM1NKU04tN29GUjU1MUpCLXpycjNTbkVhdkxra21xUWxETXE0WWZYa09Ia3d1VWVaSnZGOHloWVZwdUZPa1NEZEZMRjhUZUtDd0RxNmtLVFd5Wkl4b0RYOHNDVWZJQWNr?oc=5",
@@ -259,8 +259,7 @@
       "datetime": 1798041345,
       "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
       "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "新兴的网络安全公司可能会在对抗人工智能驱动的网络攻击中占据优势。这就是为什么"
+      "market_relevant": true
     },
     {
       "headline": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
