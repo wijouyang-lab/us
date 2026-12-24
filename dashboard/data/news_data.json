@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T01:51:49Z",
+  "generated_at": "2026-12-24T02:06:43Z",
   "market_news": [
     {
       "headline": "SK Hynix says it will invest $10 billion in AI, semiconductors",
@@ -44,6 +44,24 @@
       "market_relevant": true,
       "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失",
       "sector_impacts": []
+    },
+    {
+      "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+      "datetime": 1798072404,
+      "summary": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
@@ -151,16 +169,6 @@
       ]
     },
     {
-      "headline": "S&P 500 Heads Into the Santa Rally Window at a Three-Week High",
-      "source": "RealMoney Pro",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNVZpNUNVUG9ibThIeFRnM1B4bUtZa2hzTFUzc1RORVVEY2FpaGdOX3FNSWMzNENvT0RJWjdFVWVMUHJyX0lQUE0yZ093OWNRcGp4QlFNd1lZM3k4M081WnI1QjN0U0h4YzdRN21KLUdGazB4VkhCd2ExZzltU1lsdTJ4WHJKcTFsUGR3SWJ2V1I4RnBsYm9QclBPRzBmOUJMSHV0T3FmVjg?oc=5",
-      "datetime": 1798064880,
-      "summary": "S&P 500 Heads Into the Santa Rally Window at a Three-Week High RealMoney Pro",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
@@ -238,24 +246,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
-      "datetime": 1798061503,
-      "summary": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -361,6 +351,17 @@
       ]
     },
     {
+      "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOV3NGS2ZReDZ0WElpZlhfUl9aNDFFQWs0Q21TYzdwMi1TZ1R2ejhfY3NOSXhPc0k0YVJsQkJQNU91RFpjWkFscTJoNmdGZkpvSFRVclRMZ1lmWW5xWGk0ZElhUFpMRGVQQm9ZZW5memZmYklIaHRZLTJPNHdKM1NKU04tN29GUjU1MUpCLXpycjNTbkVhdkxra21xUWxETXE0WWZYa09Ia3d1VWVaSnZGOHloWVZwdUZPa1NEZEZMRjhUZUtDd0RxNmtLVFd5Wkl4b0RYOHNDVWZJQWNr?oc=5",
+      "datetime": 1798047901,
+      "summary": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况",
+      "sector_impacts": []
+    },
+    {
       "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
@@ -389,6 +390,17 @@
           "reason": "必选消费利好催化"
         }
       ]
+    },
+    {
+      "headline": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRzZ1cHpFOFBFSzJBLWZKbWVCeTNzMllwdGR6bmY4d1BxZ1ZzaDBtRW1MRnFSdV9lUklOOTJRcE5WQnRyc25WMlJPMmNkNzV0Y0ttSk1kd0FzaWZ1XzF4MC1OWVZkRmh1OVoxUGU4elQ1c1UzdTg1Y2JBVFk0dUpMMUFXVjhBRVhST0E4RGN1STcydko0MHdvR3lhNTNKclNNc0tKUVlUbzEyNXdhNGc?oc=5",
+      "datetime": 1798044120,
+      "summary": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500 24/7 Wall St.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标普 500 指数今年盈利，六大银行股全部下跌",
+      "sector_impacts": []
     },
     {
       "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
@@ -463,17 +475,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "美联储首选指标显示核心通胀加速至三年高点",
-      "sector_impacts": []
-    },
-    {
-      "headline": "US stock futures pare gains after economic data",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObFBzOGR4Y3ZURm1GNDVEYU0zV0lFLTJaaUwtU2VTZ3VBSUlnTXJfVnpHREdDa0RBblBSMFVkbnl0aUhuOWN5bXUxVDM3TXg3Rzk2cUcwb0xRdllFT0I2U08yX1licmFrM0UwWmFpRXJITkRfUHpvODZNTkc4cmFZSjNldkptVEtGWTV6Q2tUQ1NZRXZWeXR3?oc=5",
-      "datetime": 1798033214,
-      "summary": "US stock futures pare gains after economic data Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "经济数据公布后美国股指期货回吐涨幅",
       "sector_impacts": []
     }
   ],
@@ -1592,6 +1593,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
+            "reason": "科技/半导体利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
@@ -1600,11 +1606,6 @@
             "dir": "bearish",
             "title": "印度内部时事通讯：世界上最大的数字市场之一采取措施遏制儿童使用社交媒体和人工智能",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "US Stock Market today: Wall Street indexes S&P 500, Dow Jones, Nasdaq ",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1696,6 +1697,11 @@
         "net_score": 1,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
+            "reason": "科技/半导体利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
             "reason": "科技/半导体利好催化"
@@ -1704,11 +1710,6 @@
             "dir": "bearish",
             "title": "印度内部时事通讯：世界上最大的数字市场之一采取措施遏制儿童使用社交媒体和人工智能",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "US Stock Market today: Wall Street indexes S&P 500, Dow Jones, Nasdaq ",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
