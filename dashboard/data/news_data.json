@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T10:06:40Z",
+  "generated_at": "2026-12-24T10:21:42Z",
   "market_news": [
     {
       "headline": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January.",
@@ -10,7 +10,17 @@
       "summary": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数刚刚经历了自 2018 年以来最糟糕的 12 月开局。历史表明，1 月可能会发生以下情况。"
+    },
+    {
+      "headline": "Morning in New York: The Stock Market Awaits New Signals",
+      "source": "Oninvest",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOC1VYmlNNUpaaHhCT1Z5bnVYNEkxWl9HaWhRRTlkZ0JYTVJsN29RdS1ZZ2hQSzNYc2o2Mm85Q19MMlNTT2FVLXRyRFcwY3d4cjdLZjlLc3FLN2ZFQWpaY28zVWZ1OWg0aXlxNWVIVkhyRjFORUxQLTRiZnd6VWtuY2pVRHNFV3ptak5XTUY2WEI?oc=5",
+      "datetime": 1798105961,
+      "summary": "Morning in New York: The Stock Market Awaits New Signals Oninvest",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "纽约早晨：股市等待新信号"
     },
     {
       "headline": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
@@ -20,15 +30,7 @@
       "summary": "Investors were encouraged by the extended truce, which is a small thaw in increasingly chilly conditions in the U.S.-China chip trade.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新"
     },
     {
       "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
@@ -38,15 +40,17 @@
       "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要"
+    },
+    {
+      "headline": "Stock futures edge higher as U.S. and China extend trade truce (SPX)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTU5uWlpRUHNBd1ZPV1FfNTROWWpuVEJFcXNMTjBmaXE5QVVyWjh3ZW1ralJlSVM3SHB1cEZNVnA3cktTN2I5NHpzSzZSRmliMHc5aUoyeXdhNmdYbnhUOWYxNGRWdFhfTVRpYzh6OWo5N3RRblZtSDNXU0g1aC1uNU9sbHFrNUdl?oc=5",
+      "datetime": 1798104751,
+      "summary": "Stock futures edge higher as U.S. and China extend trade truce (SPX) Seeking Alpha",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "随着美国和中国延长贸易休战协议，股票期货小幅走高 (SPX)"
     },
     {
       "headline": "Shares advance on US-China trade truce extension and a rally by US stocks",
@@ -56,7 +60,7 @@
       "summary": "Shares advance on US-China trade truce extension and a rally by US stocks KTLA",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "中美贸易休战延长及美股上涨带动股价上涨"
     },
     {
       "headline": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
@@ -66,8 +70,7 @@
       "summary": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "亚洲股市因贸易休战和科技反弹而上涨：市场总结",
-      "sector_impacts": []
+      "headline_cn": "亚洲股市因贸易休战和科技反弹而上涨：市场总结"
     },
     {
       "headline": "Prediction: The S&P 500 Will End 2027 at This Level (Hint: AI Stocks Will Decide It)",
@@ -77,8 +80,7 @@
       "summary": "Prediction: The S&P 500 Will End 2027 at This Level (Hint: AI Stocks Will Decide It) The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "预测：标准普尔 500 指数将在 2027 年结束时保持在这个水平（提示：人工智能股票将决定）",
-      "sector_impacts": []
+      "headline_cn": "预测：标准普尔 500 指数将在 2027 年结束时保持在这个水平（提示：人工智能股票将决定）"
     },
     {
       "headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
@@ -88,21 +90,7 @@
       "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        }
-      ]
+      "headline_cn": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国"
     },
     {
       "headline": "The controversial Rosebank oil field in Britain highlights a global energy tension",
@@ -112,8 +100,7 @@
       "summary": "Rosebank oil field in the North Sea has become a test of how governments balance the economy and climate change.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "英国罗斯班克油田争议凸显全球能源紧张局势",
-      "sector_impacts": []
+      "headline_cn": "英国罗斯班克油田争议凸显全球能源紧张局势"
     },
     {
       "headline": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
@@ -123,15 +110,7 @@
       "summary": "AI helped attackers move faster in 2026. Cybersecurity experts warn of a tougher test in 2027.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "人工智能正在加速网络攻击——专家警告 2027 年将造成更多损失",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "人工智能正在加速网络攻击——专家警告 2027 年将造成更多损失"
     },
     {
       "headline": "The Stock Market Did Something This Fall That Only 8 Other Years Out of 76 Can Match. History Says How December Usually Ends.",
@@ -141,8 +120,7 @@
       "summary": "The Stock Market Did Something This Fall That Only 8 Other Years Out of 76 Can Match. History Says How December Usually Ends. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今年秋天股市的表现是其他 76 年中只有 8 年可以媲美的。历史告诉我们十二月通常是如何结束的。",
-      "sector_impacts": []
+      "headline_cn": "今年秋天股市的表现是其他 76 年中只有 8 年可以媲美的。历史告诉我们十二月通常是如何结束的。"
     },
     {
       "headline": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors.",
@@ -152,37 +130,7 @@
       "summary": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors. Nasdaq",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 增长指数刚刚改变了规则。这对数百万投资者意味着什么。",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "datetime": 1798078830,
-      "summary": "SK Hynix will invest $10 billion through a managed fund in 2027 to pursue AI and semiconductor opportunities beyond its core chip business.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "SK海力士表示将在人工智能、半导体领域投资100亿美元",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Japan to keep annual government bond sales steady at $1 trillion in next fiscal year, document shows",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/japan-to-keep-annual-government-bond-sales-steady-at-1-trillion-in-next-fiscal-year-document-shows.html",
-      "datetime": 1798078689,
-      "summary": "Japan's finance ministry plans to sell $1.04 trillion in government bonds in the fiscal year starting next April.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "文件显示，日本下一财年政府债券发行量将稳定在 1 万亿美元",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 增长指数刚刚改变了规则。这对数百万投资者意味着什么。"
     },
     {
       "headline": "META_TITLE_QUOTE",
@@ -192,8 +140,7 @@
       "summary": "META_TITLE_QUOTE Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
+      "headline_cn": "META_TITLE_QUOTE"
     },
     {
       "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
@@ -203,8 +150,7 @@
       "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失",
-      "sector_impacts": []
+      "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失"
     },
     {
       "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -214,15 +160,7 @@
       "summary": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "英伟达股价收高，但由于通胀数据引发谨慎情绪，交易波动较大"
     },
     {
       "headline": "Stake in Golden State Warriors parent company being sold at roughly $11 billion valuation",
@@ -232,8 +170,7 @@
       "summary": "A 7% limited partner stake in the Golden State Group, which owns the NBA's Warriors and the WNBA's Valkyries, is being sold for roughly $700 million.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "金州勇士队母公司的股份以约 110 亿美元的估值出售",
-      "sector_impacts": []
+      "headline_cn": "金州勇士队母公司的股份以约 110 亿美元的估值出售"
     },
     {
       "headline": "Three analysts just raised their price targets on Disney heading into 2027. Here’s why",
@@ -243,15 +180,7 @@
       "summary": "The analysts pointed to the entertainment company's theme parks, movie releases and more to explain their bullish calls.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bullish",
-          "reason": "通信/互联网利好催化"
-        }
-      ]
+      "headline_cn": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下"
     },
     {
       "headline": "SpaceX just took a big step toward reusable rockets with historic double catch. Here's what analysts are saying",
@@ -261,8 +190,7 @@
       "summary": "Wall Street is bullish on SpaceX following the space company's successful catch of two parts of one of its rockets, per several new analyst notes.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法",
-      "sector_impacts": []
+      "headline_cn": "SpaceX 刚刚通过历史性的双重捕获，向可重复使用火箭迈出了一大步。这是分析师的说法"
     },
     {
       "headline": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
@@ -272,8 +200,7 @@
       "summary": "Winners in the first farm bill since 2018 include ethanol, U.S. beef producers and SNAP food assistance recipients.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减",
-      "sector_impacts": []
+      "headline_cn": "特朗普签署农业法案成为法律，巩固农业安全网并推迟 SNAP 削减"
     },
     {
       "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
@@ -283,38 +210,17 @@
       "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月"
     },
     {
-      "headline": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
-      "datetime": 1798062057,
-      "summary": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bearish",
+      "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+      "datetime": 1798062901,
+      "summary": "SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国股指期货在通胀报告之前保持稳定：市场总结",
-      "sector_impacts": []
+      "headline_cn": "SpaceX表示，在星链速度限制后，它发现乌克兰“广泛”未经授权使用无人机"
     },
     {
       "headline": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
@@ -324,15 +230,7 @@
       "summary": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "Altimeter 的郭士纳在股价“便宜得不容忽视”后重新买入 Nvidia 和 CoreWeave"
     },
     {
       "headline": "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas",
@@ -342,15 +240,7 @@
       "summary": "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas Oninvest",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "“股市变成了弹球机”：标普500指数和纳斯达克指数在圣诞节前反弹",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "“股市变成了弹球机”：标普500指数和纳斯达克指数在圣诞节前反弹"
     },
     {
       "headline": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
@@ -360,27 +250,7 @@
       "summary": "Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验"
     },
     {
       "headline": "Why the S&P 500 and Nvidia could be headed for new lows",
@@ -390,15 +260,7 @@
       "summary": "Recent rallies in the S&P 500 and Nvidia could be short-lived, with further downside ahead in early 2027, says investor Todd Gordon.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "为什么标准普尔 500 指数和英伟达指数可能会创出新低",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "为什么标准普尔 500 指数和英伟达指数可能会创出新低"
     },
     {
       "headline": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market",
@@ -408,8 +270,7 @@
       "summary": "If the Fed Goes Against President Trump in January, History Says This Could Happen to the Stock Market The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况",
-      "sector_impacts": []
+      "headline_cn": "历史表明，如果美联储在一月份反对特朗普总统，股市可能会发生这种情况"
     },
     {
       "headline": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
@@ -419,27 +280,7 @@
       "summary": "Claude Opus 5.6 and Sonnet 5.6 cost the same per token as their predecessors. Analysts are watching whether stronger models will lift paid usage.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        },
-        {
-          "ticker": "XLP",
-          "name_zh": "必选消费",
-          "dir": "bullish",
-          "reason": "必选消费利好催化"
-        }
-      ]
+      "headline_cn": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象"
     }
   ],
   "ticker_news": {
@@ -1520,269 +1361,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 0,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-            "reason": "必选消费利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 6,
-        "bearish_count": 6,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "芯片股、贸易协议延长提振年底涨势，股指期货走高：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "AI 算力与半导体资本开支扩张"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 0,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bullish",
-            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普考虑人工智能芯片出口法案，中美将贸易休战期延长六个月",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "尽管人工智能的采用、收入增长放缓，但新的人择模型给华尔街留下了深刻的印象",
-            "reason": "必选消费利好催化"
-          }
-        ]
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "由于加息、量子担忧挑战机构需求，比特币的四年周期将在 2027 年面临重大考验",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
