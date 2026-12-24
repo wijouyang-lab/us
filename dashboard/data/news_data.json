@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T09:21:47Z",
+  "generated_at": "2026-12-24T09:36:42Z",
   "market_news": [
+    {
+      "headline": "Is the Stock Market Overvalued Heading Into 2027? Here's What the Data Suggests.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPOUFEWUl3Q2VkRVlEV3NTaDNhSkt4cWVHczlKb1B5cUV6d2FNaVBHNlI3NlJpOUpsOVIxT0lVa1ZaUXJLcGZPUDQ3WmNtUkxHYnBjSEQycjZIYnVvNUplSEl2TVZ2UnRyYTFIb0YwaXRjNE5yMHBZTEgzcDhnQjlpNFExOTQzeHUzT0lkTmVseGp2dDhvaE1UZk1nZzlNS0diRFNJ?oc=5",
+      "datetime": 1798102502,
+      "summary": "Is the Stock Market Overvalued Heading Into 2027? Here's What the Data Suggests. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
       "source": "CNBC Top News",
@@ -69,24 +79,6 @@
       "market_relevant": true,
       "headline_cn": "预测：标准普尔 500 指数将在 2027 年结束时保持在这个水平（提示：人工智能股票将决定）",
       "sector_impacts": []
-    },
-    {
-      "headline": "Nasdaq Reclaims 25,000, Dow Tops 50,000, S&P 500 Nears 7,400: Christmas Rally Is So Back",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNlVlc2pLOEEwUEhneU11a18yek1mQTZFN1RWOVlZOENkamtGemtmY2xJeXcxazl3UzBQYXlQOHh6QXdHUzFLSEJURDZmWnNtWEFULVVsbFZLNXhmSlhWRnNRTTkzUGM3SldTNllTSlpyNWlueXhqanR1cWllQzI1cGh6X3MzTkY3ZFRSY1hVaElRYUpiU1lOZ041UUo0OHZjb3BPZVdqZVJacDQzZmFaZ0RKc21lNUlIR0p5d3ppc21HbE81elRKZmVZWDBBTGtZdXNyTmtzWjhMRlRYMXU4bA?oc=5",
-      "datetime": 1798098240,
-      "summary": "Nasdaq Reclaims 25,000, Dow Tops 50,000, S&P 500 Nears 7,400: Christmas Rally Is So Back TradingView",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "纳斯达克指数收复 25,000 点，道琼斯指数突破 50,000 点，标准普尔 500 指数接近 7,400 点：圣诞节反弹又回来了",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
@@ -1517,9 +1509,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 7,
+        "bullish_count": 6,
         "bearish_count": 4,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1533,8 +1525,8 @@
           },
           {
             "dir": "bullish",
-            "title": "纳斯达克指数收复 25,000 点，道琼斯指数突破 50,000 点，标准普尔 500 指数接近 7,400 点：圣诞节反弹又回来了",
-            "reason": "科技/半导体利好催化"
+            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
@@ -1629,9 +1621,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 7,
+        "bullish_count": 6,
         "bearish_count": 4,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1645,8 +1637,8 @@
           },
           {
             "dir": "bullish",
-            "title": "纳斯达克指数收复 25,000 点，道琼斯指数突破 50,000 点，标准普尔 500 指数接近 7,400 点：圣诞节反弹又回来了",
-            "reason": "科技/半导体利好催化"
+            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
