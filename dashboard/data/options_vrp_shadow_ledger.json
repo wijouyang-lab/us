@@ -3,10 +3,32 @@
   "account_id": "SHADOW-OPT-VRP-50000",
   "strictly_forward_shadow": true,
   "initial_capital": 50000.0,
-  "cash_balance": 50051.31,
+  "cash_balance": 50059.91,
   "realized_pnl": 0.0,
-  "tbill_interest_earned": 51.31,
-  "open_spreads": [],
+  "tbill_interest_earned": 59.91,
+  "open_spreads": [
+    {
+      "id": "SPY-2027-01-29-703P/693P",
+      "underlying": "SPY",
+      "expiry": "2027-01-29",
+      "short_strike": 703.0,
+      "long_strike": 693.0,
+      "width": 10.0,
+      "contracts": 2,
+      "entry_date": "2026-12-24",
+      "entry_spy": 739.82,
+      "entry_credit": 0.72,
+      "current_debit": 0.8,
+      "max_profit_usd": 144.0,
+      "max_risk_usd": 1856.0,
+      "collateral_usd": 2000.0,
+      "short_oi": 935,
+      "long_oi": 264,
+      "quote_source": "live_bid_ask",
+      "dte": 36,
+      "unrealized_pnl_usd": -16.0
+    }
+  ],
   "closed_trades": [],
   "equity_curve": [
     {
@@ -64,6 +86,14 @@
       "open_spreads": 0,
       "vix": 15.56,
       "vix_ratio": 0.8121
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 50043.91,
+      "return_pct": 0.088,
+      "open_spreads": 1,
+      "vix": 14.93,
+      "vix_ratio": 0.7963
     }
   ],
   "rules": {
@@ -72,34 +102,34 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-24T13:21:50Z",
-  "asof_date": "2026-12-23",
-  "last_action": "GATE_CLOSED_CASH_TBILLS",
+  "updated_at": "2026-12-24T17:37:04Z",
+  "asof_date": "2026-12-24",
+  "last_action": "OPENED SPY-2027-01-29-703P/693P @ $0.72 credit (live_bid_ask)",
   "regime": {
-    "asof_date": "2026-12-23",
-    "spy_price": 734.44,
-    "spy_sma50": 736.98,
-    "spy_above_sma50": false,
-    "vix": 15.56,
-    "vix3m": 19.16,
-    "vix_ratio": 0.8121,
-    "irx_pct": 4.34,
+    "asof_date": "2026-12-24",
+    "spy_price": 739.82,
+    "spy_sma50": 736.44,
+    "spy_above_sma50": true,
+    "vix": 14.93,
+    "vix3m": 18.75,
+    "vix_ratio": 0.7963,
+    "irx_pct": 4.33,
     "source": "yfinance_live",
-    "entry_gate_open": false,
+    "entry_gate_open": true,
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 50051.31,
-    "total_return_pct": 0.103,
+    "nav": 50043.91,
+    "total_return_pct": 0.088,
     "realized_pnl_usd": 0.0,
-    "unrealized_pnl_usd": 0,
-    "tbill_interest_usd": 51.31,
-    "collateral_locked_usd": 0,
-    "max_portfolio_risk_usd": 0,
-    "max_portfolio_risk_pct": 0.0,
-    "open_spreads_count": 0,
+    "unrealized_pnl_usd": -16.0,
+    "tbill_interest_usd": 59.91,
+    "collateral_locked_usd": 2000.0,
+    "max_portfolio_risk_usd": 1856.0,
+    "max_portfolio_risk_pct": 3.71,
+    "open_spreads_count": 1,
     "closed_trades_count": 0,
     "win_rate_pct": null,
-    "tracked_sessions": 7
+    "tracked_sessions": 8
   }
 }
