@@ -120,7 +120,7 @@
 <section class="card" id="histMatrixCard">
   <div class="card-h">
     <div>
-      <h2>📅 全部 24 策略 · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
+      <h2>📅 全部 29 策略 + SPY · 10 年历年收益 / 夏普 / 回撤横向对比矩阵（2017–2026）</h2>
       <div class="muted small" id="histMatrixMeta">同口径 T+1 开盘成交 · 扣 20 bps 滑点 · 真实 ^IRX 无风险利率 · 点击任意策略行即可在下方查看逐月热力图与最大贡献个股/ETF</div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="histMatrixTabs">
@@ -175,6 +175,33 @@
   </div>
   <div class="hist-kpis" id="optVrpKpis"></div>
   <div class="table-wrap" id="optVrpPositionsWrap"><div style="padding:14px" class="muted">Loading live SPY option-chain shadow ledger…</div></div>
+</section>
+<section class="card" id="blackSwanStressCard">
+  <div class="card-h">
+    <div>
+      <h2>🌪️ 极端黑天鹅压力剧本与回本周期实战模拟器（100% 真实历史股灾回放 · 支持自定义本金）</h2>
+      <div class="muted small" id="bsMeta">输入您的投入本金，直观对比现役 X16_THERM、无杠杆冠军 P29、四冠合体、1.6x 杠杆、极低回撤盾、P32 哑铃与 SPY 在 5 次真实极端危机中的「最大浮亏金额」与「真实回本交易天数」</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span class="small muted">投入本金：</span>
+      <input type="number" id="bsCapitalInput" value="50000" min="1000" step="5000" style="width:96px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;font-size:12.5px">
+      <button type="button" class="ctrl-btn" data-bscap="10000">$1万</button>
+      <button type="button" class="ctrl-btn on" data-bscap="50000">$5万</button>
+      <button type="button" class="ctrl-btn" data-bscap="100000">$10万</button>
+      <button type="button" class="ctrl-btn" data-bscap="250000">$25万</button>
+      <button type="button" class="ctrl-btn" data-bscap="1000000">$100万</button>
+    </div>
+  </div>
+  <div style="padding:10px 16px 6px;display:flex;gap:6px;flex-wrap:wrap" id="bsScenarioTabs">
+    <button type="button" class="ctrl-btn on" data-bssc="worst_10y">🔥 10年史上最惨单次回撤</button>
+    <button type="button" class="ctrl-btn" data-bssc="2020_covid">🦠 2020 疫情四次熔断</button>
+    <button type="button" class="ctrl-btn" data-bssc="2022_rate_bear">📉 2022 暴力加息双杀</button>
+    <button type="button" class="ctrl-btn" data-bssc="2018_q4_fed">🎄 2018 圣诞夜闪崩</button>
+    <button type="button" class="ctrl-btn" data-bssc="2025_tariff_shock">🌐 2025 关税科技急跌</button>
+    <button type="button" class="ctrl-btn" data-bssc="2026_highrate_chop">⚡ 2026 高息加密震荡</button>
+  </div>
+  <div class="muted small" id="bsScenarioDesc" style="padding:0 16px 8px">正在加载真实历史黑天鹅压力数据…</div>
+  <div class="table-wrap" id="bsTableWrap"><div style="padding:14px" class="muted">Loading Black-Swan stress lab…</div></div>
 </section>
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
@@ -593,6 +620,65 @@ function initCurveChart(race){
         pw.innerHTML=`<table><thead><tr><th>状态</th><th>合约价差</th><th>开仓日期</th><th>剩余 DTE</th><th>张数</th><th>开仓净权利金</th><th>当前平仓价</th><th>盈亏 (USD)</th><th>最大封顶风险</th><th>报价源 / 平仓原因</th></tr></thead><tbody>${allRows.join('')}</tbody></table>`;
       }
     }).catch(()=>{});
+})();
+
+/* ==================== BLACK-SWAN CRASH STRESS & RECOVERY SIMULATOR ==================== */
+(function initBlackSwanLab(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  const fUsd=v=>{const n=Number(v);if(!Number.isFinite(n))return '—';const sign=n<0?'-':(n>0?'+':'');return sign+'$'+Math.abs(n).toLocaleString(undefined,{maximumFractionDigits:0});};
+  let bsData=null, curSc='worst_10y', cap=50000;
+  function render(){
+    const wrap=document.getElementById('bsTableWrap'), desc=document.getElementById('bsScenarioDesc');
+    if(!wrap||!bsData) return;
+    const scale=Math.max(1000, Number(cap)||50000)/50000.0;
+    const scObj=(bsData.scenarios||[]).find(x=>x.id===curSc);
+    if(desc){
+      desc.textContent=curSc==='worst_10y'
+        ? `📌 10 年（2017–2026）全周期史上最深单次回撤：按您投入 $${Math.round(scale*50000).toLocaleString()} 折算最大账面浮亏金额、10 年终值与从谷底爬回前高的真实交易天数。`
+        : `📌 ${scObj?scObj.name_zh:''}（${scObj?scObj.start+' → '+scObj.end:''}）：${scObj?scObj.desc_zh:''}（当前模拟本金：$${Math.round(scale*50000).toLocaleString()}）`;
+    }
+    const rows=(bsData.strategies||[]).map(st=>{
+      const endNav=Math.round((st.end_nav_50k||50000)*scale);
+      if(curSc==='worst_10y'){
+        const w=st.worst_10y||{};
+        const lossUsd=(w.loss_on_50k_usd||0)*scale;
+        const mdd=Number(w.max_drawdown_pct||0);
+        const recTxt=w.recovery_trading_days===0?'0 天 (未跌破)':(w.recovery_trading_days!=null?`${w.recovery_trading_days} 交易日 (${w.recovery_date})`:'尚未创出新高');
+        const grade=mdd>-5?'<span class="badge active">🛡️ 铜墙铁壁</span>':(mdd>-10?'<span class="badge active">✅ 轻伤快复</span>':(mdd>-18?'<span class="badge challenger">⚠️ 中度回撤</span>':'<span class="badge margin">🔴 深水承压</span>'));
+        return `<tr class="${st.id==='FUSION_D_ELITE_4P'||st.id==='X16_THERM'?'active':''}"><td><strong>${esc(st.label_zh)}</strong></td><td style="text-align:right;font-weight:700">${fPct(st.cagr_10y_pct,1)}</td><td style="text-align:right;font-weight:700">$${endNav.toLocaleString()}</td><td style="text-align:right;font-weight:800;color:#b91c1c">${fPct(mdd,2)}</td><td style="text-align:right;font-weight:800;color:#b91c1c">${fUsd(lossUsd)}</td><td>${esc(w.peak_date||'—')} → ${esc(w.trough_date||'—')}</td><td style="font-weight:700">${esc(recTxt)}</td><td>${grade}</td></tr>`;
+      }else{
+        const c=(st.scenarios||{})[curSc]||{};
+        const ret=Number(c.crisis_return_pct||0), mdd=Number(c.max_drawdown_pct||0);
+        const lossUsd=(c.loss_on_50k_usd||0)*scale, pnlUsd=(c.pnl_on_50k_usd||0)*scale;
+        const recTxt=c.recovery_trading_days===0?'0 天 (全程未破顶)':(c.recovery_trading_days!=null?`${c.recovery_trading_days} 交易日`:'期末尚未回本');
+        const grade=ret>=0?'<span class="badge active">🛡️ 逆势盈利</span>':(mdd>-6?'<span class="badge active">✅ 轻伤快复</span>':(mdd>-15?'<span class="badge challenger">⚠️ 中度回撤</span>':'<span class="badge margin">🔴 深水承压</span>'));
+        return `<tr class="${st.id==='FUSION_D_ELITE_4P'||st.id==='X16_THERM'?'active':''}"><td><strong>${esc(st.label_zh)}</strong></td><td style="text-align:right;font-weight:800;color:${ret>=0?'#15803d':'#b91c1c'}">${fPct(ret,2)} (${fUsd(pnlUsd)})</td><td style="text-align:right;font-weight:800;color:#b91c1c">${fPct(mdd,2)}</td><td style="text-align:right;font-weight:800;color:#b91c1c">${fUsd(lossUsd)}</td><td>${esc(c.trough_date||'—')}</td><td style="font-weight:700">${esc(recTxt)}</td><td style="text-align:right">$${endNav.toLocaleString()}</td><td>${grade}</td></tr>`;
+      }
+    }).join('');
+    wrap.innerHTML=curSc==='worst_10y'
+      ? `<table><thead><tr><th>策略</th><th style="text-align:right">10年年化</th><th style="text-align:right">10年期末市值</th><th style="text-align:right">史上最大回撤</th><th style="text-align:right">最大浮亏金额</th><th>峰值 → 谷底区间</th><th>爬出深坑回本耗时</th><th>抗灾评级</th></tr></thead><tbody>${rows}</tbody></table>`
+      : `<table><thead><tr><th>策略</th><th style="text-align:right">危机期间收益 / 盈亏</th><th style="text-align:right">期间最大回撤</th><th style="text-align:right">最大浮亏金额</th><th>最低谷底日</th><th>从谷底回本耗时</th><th style="text-align:right">10年期末市值</th><th>抗灾评级</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  document.querySelectorAll('#bsScenarioTabs button').forEach(b=>{
+    b.onclick=()=>{
+      curSc=b.getAttribute('data-bssc')||'worst_10y';
+      document.querySelectorAll('#bsScenarioTabs button').forEach(x=>x.classList.toggle('on',x===b));
+      render();
+    };
+  });
+  const inp=document.getElementById('bsCapitalInput');
+  if(inp) inp.addEventListener('input',()=>{ cap=Math.max(1000, Number(inp.value)||50000); document.querySelectorAll('[data-bscap]').forEach(x=>x.classList.toggle('on', Number(x.getAttribute('data-bscap'))===cap)); render(); });
+  document.querySelectorAll('[data-bscap]').forEach(b=>{
+    b.onclick=()=>{
+      cap=Number(b.getAttribute('data-bscap'))||50000;
+      if(inp) inp.value=String(cap);
+      document.querySelectorAll('[data-bscap]').forEach(x=>x.classList.toggle('on',x===b));
+      render();
+    };
+  });
+  fetch('./dashboard/data/black_swan_stress_lab.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null).then(d=>{ bsData=d; render(); }).catch(()=>{});
 })();
 
 /* ==================== PHASE 24 / 25 / 29 / 30 / 31 FULL-PERMISSION OFFLINE LAB ==================== */

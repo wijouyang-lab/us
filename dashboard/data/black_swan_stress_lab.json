@@ -1,0 +1,577 @@
+{
+  "schema": "black_swan_stress_lab.v1",
+  "generated_at": "2026-12-24T05:50:13Z",
+  "strictly_offline_research": true,
+  "all_real_market_prices": true,
+  "reference_capital_usd": 50000,
+  "scenarios": [
+    {
+      "id": "2018_q4_fed",
+      "name_zh": "2018 Q4 美联储缩表圣诞闪崩",
+      "start": "2018-09-20",
+      "end": "2018-12-24",
+      "desc_zh": "美联储鹰派加息缩表引发美股 3 个月重挫近 20%，平安夜创年内低点。"
+    },
+    {
+      "id": "2020_covid",
+      "name_zh": "2020 新冠疫情四次熔断",
+      "start": "2020-02-19",
+      "end": "2020-03-23",
+      "desc_zh": "全球流动性瞬间枯竭，33 天内美股四次熔断、SPY 暴跌 -33.7%。"
+    },
+    {
+      "id": "2022_rate_bear",
+      "name_zh": "2022 暴力加息股债双杀",
+      "start": "2022-01-03",
+      "end": "2022-10-12",
+      "desc_zh": "40 年最高通胀叠加美联储激进加息，股债加密货币罕见全面暴跌。"
+    },
+    {
+      "id": "2025_tariff_shock",
+      "name_zh": "2025 关税冲击与科技急跌",
+      "start": "2025-02-19",
+      "end": "2025-04-08",
+      "desc_zh": "全球贸易关税升级叠加科技股估值杀跌，纳指与标普短期剧烈回撤。"
+    },
+    {
+      "id": "2026_highrate_chop",
+      "name_zh": "2026 高利率震荡与加密拉锯",
+      "start": "2026-01-02",
+      "end": "2026-12-23",
+      "desc_zh": "无风险利率高企、大盘熊市防御切换叠加加密资产高波回撤的真实年度考验。"
+    }
+  ],
+  "strategies": [
+    {
+      "id": "X16_THERM",
+      "label_zh": "现役冻结实盘 · X16_THERM (1.0x)",
+      "category": "LIVE_FROZEN",
+      "cagr_10y_pct": 13.63,
+      "sharpe_10y": 1.16,
+      "calmar_10y": 1.55,
+      "end_nav_50k": 178332.85,
+      "worst_10y": {
+        "max_drawdown_pct": -8.82,
+        "loss_on_50k_usd": -4409.0,
+        "peak_date": "2021-11-16",
+        "trough_date": "2022-01-27",
+        "recovery_date": "2022-09-23",
+        "recovery_trading_days": 165
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -5.2,
+          "max_drawdown_pct": -8.13,
+          "loss_on_50k_usd": -4065.0,
+          "pnl_on_50k_usd": -2602.0,
+          "recovery_trading_days": 190,
+          "trough_date": "2018-11-07"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -4.05,
+          "max_drawdown_pct": -7.82,
+          "loss_on_50k_usd": -3910.0,
+          "pnl_on_50k_usd": -2025.0,
+          "recovery_trading_days": 75,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": 2.14,
+          "max_drawdown_pct": -7.14,
+          "loss_on_50k_usd": -3568.0,
+          "pnl_on_50k_usd": 1069.0,
+          "recovery_trading_days": 150,
+          "trough_date": "2022-01-27"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -7.08,
+          "max_drawdown_pct": -7.08,
+          "loss_on_50k_usd": -3538.0,
+          "pnl_on_50k_usd": -3541.0,
+          "recovery_trading_days": 107,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 12.93,
+          "max_drawdown_pct": -5.4,
+          "loss_on_50k_usd": -2702.0,
+          "pnl_on_50k_usd": 6464.0,
+          "recovery_trading_days": 67,
+          "trough_date": "2026-02-02"
+        }
+      }
+    },
+    {
+      "id": "X16_ENTROPY20",
+      "label_zh": "数学核心腿 · X16_ENTROPY20 (1.0x)",
+      "category": "PATH3_CORE",
+      "cagr_10y_pct": 13.0,
+      "sharpe_10y": 1.22,
+      "calmar_10y": 1.55,
+      "end_nav_50k": 168718.5,
+      "worst_10y": {
+        "max_drawdown_pct": -8.41,
+        "loss_on_50k_usd": -4206.0,
+        "peak_date": "2020-02-19",
+        "trough_date": "2020-03-18",
+        "recovery_date": "2020-07-08",
+        "recovery_trading_days": 77
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -5.0,
+          "max_drawdown_pct": -6.44,
+          "loss_on_50k_usd": -3219.0,
+          "pnl_on_50k_usd": -2500.0,
+          "recovery_trading_days": 131,
+          "trough_date": "2018-12-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -4.97,
+          "max_drawdown_pct": -8.41,
+          "loss_on_50k_usd": -4206.0,
+          "pnl_on_50k_usd": -2483.0,
+          "recovery_trading_days": 77,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": 0.4,
+          "max_drawdown_pct": -6.08,
+          "loss_on_50k_usd": -3040.0,
+          "pnl_on_50k_usd": 199.0,
+          "recovery_trading_days": 165,
+          "trough_date": "2022-01-27"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -7.6,
+          "max_drawdown_pct": -7.62,
+          "loss_on_50k_usd": -3812.0,
+          "pnl_on_50k_usd": -3799.0,
+          "recovery_trading_days": 106,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 12.96,
+          "max_drawdown_pct": -5.03,
+          "loss_on_50k_usd": -2515.0,
+          "pnl_on_50k_usd": 6480.0,
+          "recovery_trading_days": null,
+          "trough_date": "2026-11-20"
+        }
+      }
+    },
+    {
+      "id": "P29_REAL_IS_OPT",
+      "label_zh": "①无杠杆最高夏普 · P29_REAL_IS_OPT (1.0x)",
+      "category": "CHAMP_1X",
+      "cagr_10y_pct": 14.23,
+      "sharpe_10y": 1.67,
+      "calmar_10y": 2.31,
+      "end_nav_50k": 188004.84,
+      "worst_10y": {
+        "max_drawdown_pct": -6.17,
+        "loss_on_50k_usd": -3087.0,
+        "peak_date": "2020-02-14",
+        "trough_date": "2020-03-18",
+        "recovery_date": "2020-07-22",
+        "recovery_trading_days": 87
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -2.6,
+          "max_drawdown_pct": -3.4,
+          "loss_on_50k_usd": -1699.0,
+          "pnl_on_50k_usd": -1299.0,
+          "recovery_trading_days": 67,
+          "trough_date": "2018-12-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -4.59,
+          "max_drawdown_pct": -5.59,
+          "loss_on_50k_usd": -2796.0,
+          "pnl_on_50k_usd": -2296.0,
+          "recovery_trading_days": 86,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -0.99,
+          "max_drawdown_pct": -3.4,
+          "loss_on_50k_usd": -1698.0,
+          "pnl_on_50k_usd": -494.0,
+          "recovery_trading_days": 223,
+          "trough_date": "2022-02-25"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -3.78,
+          "max_drawdown_pct": -3.8,
+          "loss_on_50k_usd": -1899.0,
+          "pnl_on_50k_usd": -1891.0,
+          "recovery_trading_days": 42,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 10.34,
+          "max_drawdown_pct": -2.78,
+          "loss_on_50k_usd": -1389.0,
+          "pnl_on_50k_usd": 5171.0,
+          "recovery_trading_days": 18,
+          "trough_date": "2026-05-19"
+        }
+      }
+    },
+    {
+      "id": "FUSION_D_ELITE_4P",
+      "label_zh": "👑四冠终极合体 · FUSION_D_ELITE_4P (~1.1x)",
+      "category": "FUSION",
+      "cagr_10y_pct": 18.31,
+      "sharpe_10y": 1.62,
+      "calmar_10y": 1.9,
+      "end_nav_50k": 266617.91,
+      "worst_10y": {
+        "max_drawdown_pct": -9.62,
+        "loss_on_50k_usd": -4808.0,
+        "peak_date": "2021-11-08",
+        "trough_date": "2022-12-05",
+        "recovery_date": "2023-02-15",
+        "recovery_trading_days": 49
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -2.82,
+          "max_drawdown_pct": -3.63,
+          "loss_on_50k_usd": -1817.0,
+          "pnl_on_50k_usd": -1411.0,
+          "recovery_trading_days": 67,
+          "trough_date": "2018-12-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -6.67,
+          "max_drawdown_pct": -7.13,
+          "loss_on_50k_usd": -3565.0,
+          "pnl_on_50k_usd": -3336.0,
+          "recovery_trading_days": 87,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -2.59,
+          "max_drawdown_pct": -4.07,
+          "loss_on_50k_usd": -2037.0,
+          "pnl_on_50k_usd": -1296.0,
+          "recovery_trading_days": 213,
+          "trough_date": "2022-03-16"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -3.78,
+          "max_drawdown_pct": -3.79,
+          "loss_on_50k_usd": -1897.0,
+          "pnl_on_50k_usd": -1888.0,
+          "recovery_trading_days": 24,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 11.14,
+          "max_drawdown_pct": -3.62,
+          "loss_on_50k_usd": -1808.0,
+          "pnl_on_50k_usd": 5571.0,
+          "recovery_trading_days": null,
+          "trough_date": "2026-11-20"
+        }
+      }
+    },
+    {
+      "id": "L3_PORTSTACK_16X",
+      "label_zh": "②加杠杆最强王者 · L3_PORTSTACK_16X (1.6x)",
+      "category": "LEVERAGED",
+      "cagr_10y_pct": 21.45,
+      "sharpe_10y": 1.59,
+      "calmar_10y": 1.85,
+      "end_nav_50k": 345892.61,
+      "worst_10y": {
+        "max_drawdown_pct": -11.62,
+        "loss_on_50k_usd": -5811.0,
+        "peak_date": "2020-02-14",
+        "trough_date": "2020-03-18",
+        "recovery_date": "2020-07-22",
+        "recovery_trading_days": 87
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -5.66,
+          "max_drawdown_pct": -7.05,
+          "loss_on_50k_usd": -3525.0,
+          "pnl_on_50k_usd": -2828.0,
+          "recovery_trading_days": 71,
+          "trough_date": "2018-12-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -8.72,
+          "max_drawdown_pct": -11.02,
+          "loss_on_50k_usd": -5511.0,
+          "pnl_on_50k_usd": -4362.0,
+          "recovery_trading_days": 87,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -2.91,
+          "max_drawdown_pct": -6.3,
+          "loss_on_50k_usd": -3151.0,
+          "pnl_on_50k_usd": -1456.0,
+          "recovery_trading_days": 228,
+          "trough_date": "2022-02-23"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -7.7,
+          "max_drawdown_pct": -7.73,
+          "loss_on_50k_usd": -3864.0,
+          "pnl_on_50k_usd": -3852.0,
+          "recovery_trading_days": 63,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 14.57,
+          "max_drawdown_pct": -5.61,
+          "loss_on_50k_usd": -2806.0,
+          "pnl_on_50k_usd": 7283.0,
+          "recovery_trading_days": null,
+          "trough_date": "2026-11-20"
+        }
+      }
+    },
+    {
+      "id": "D2_P29_VOL3_SHIELD",
+      "label_zh": "④极低回撤堡垒 · D2_P29_VOL3_SHIELD (1.0x)",
+      "category": "FORTRESS",
+      "cagr_10y_pct": 7.17,
+      "sharpe_10y": 1.57,
+      "calmar_10y": 2.66,
+      "end_nav_50k": 99625.94,
+      "worst_10y": {
+        "max_drawdown_pct": -2.69,
+        "loss_on_50k_usd": -1347.0,
+        "peak_date": "2020-02-14",
+        "trough_date": "2020-03-18",
+        "recovery_date": "2020-07-22",
+        "recovery_trading_days": 87
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -1.36,
+          "max_drawdown_pct": -1.9,
+          "loss_on_50k_usd": -952.0,
+          "pnl_on_50k_usd": -680.0,
+          "recovery_trading_days": 108,
+          "trough_date": "2018-10-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -2.03,
+          "max_drawdown_pct": -2.38,
+          "loss_on_50k_usd": -1191.0,
+          "pnl_on_50k_usd": -1016.0,
+          "recovery_trading_days": 87,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": 0.31,
+          "max_drawdown_pct": -1.54,
+          "loss_on_50k_usd": -769.0,
+          "pnl_on_50k_usd": 155.0,
+          "recovery_trading_days": 143,
+          "trough_date": "2022-02-25"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -1.52,
+          "max_drawdown_pct": -1.53,
+          "loss_on_50k_usd": -767.0,
+          "pnl_on_50k_usd": -759.0,
+          "recovery_trading_days": 22,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 5.86,
+          "max_drawdown_pct": -1.17,
+          "loss_on_50k_usd": -586.0,
+          "pnl_on_50k_usd": 2928.0,
+          "recovery_trading_days": 18,
+          "trough_date": "2026-05-19"
+        }
+      }
+    },
+    {
+      "id": "P32_BARBELL_CPPI",
+      "label_zh": "🚀🛡️高收益×低回撤哑铃 · P32_BARBELL_CPPI (1.0x)",
+      "category": "BARBELL",
+      "cagr_10y_pct": 15.58,
+      "sharpe_10y": 1.51,
+      "calmar_10y": 2.03,
+      "end_nav_50k": 211332.06,
+      "worst_10y": {
+        "max_drawdown_pct": -7.67,
+        "loss_on_50k_usd": -3834.0,
+        "peak_date": "2021-09-03",
+        "trough_date": "2022-11-11",
+        "recovery_date": "2023-04-14",
+        "recovery_trading_days": 104
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -1.84,
+          "max_drawdown_pct": -2.92,
+          "loss_on_50k_usd": -1461.0,
+          "pnl_on_50k_usd": -919.0,
+          "recovery_trading_days": 108,
+          "trough_date": "2018-10-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -5.59,
+          "max_drawdown_pct": -4.98,
+          "loss_on_50k_usd": -2490.0,
+          "pnl_on_50k_usd": -2793.0,
+          "recovery_trading_days": 90,
+          "trough_date": "2020-03-18"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -1.94,
+          "max_drawdown_pct": -2.44,
+          "loss_on_50k_usd": -1220.0,
+          "pnl_on_50k_usd": -970.0,
+          "recovery_trading_days": 213,
+          "trough_date": "2022-03-16"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -2.23,
+          "max_drawdown_pct": -2.26,
+          "loss_on_50k_usd": -1130.0,
+          "pnl_on_50k_usd": -1115.0,
+          "recovery_trading_days": 21,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 3.91,
+          "max_drawdown_pct": -4.05,
+          "loss_on_50k_usd": -2024.0,
+          "pnl_on_50k_usd": 1957.0,
+          "recovery_trading_days": null,
+          "trough_date": "2026-11-20"
+        }
+      }
+    },
+    {
+      "id": "G1_CRYPTO_1X",
+      "label_zh": "③最高收益率火箭 · G1_CRYPTO_1X (1.0x)",
+      "category": "MAX_CAGR",
+      "cagr_10y_pct": 38.97,
+      "sharpe_10y": 1.32,
+      "calmar_10y": 1.44,
+      "end_nav_50k": 1322271.87,
+      "worst_10y": {
+        "max_drawdown_pct": -27.1,
+        "loss_on_50k_usd": -13551.0,
+        "peak_date": "2021-11-08",
+        "trough_date": "2022-11-09",
+        "recovery_date": "2023-04-14",
+        "recovery_trading_days": 106
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": 0.04,
+          "max_drawdown_pct": -0.52,
+          "loss_on_50k_usd": -262.0,
+          "pnl_on_50k_usd": 22.0,
+          "recovery_trading_days": 112,
+          "trough_date": "2018-10-18"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -14.17,
+          "max_drawdown_pct": -10.94,
+          "loss_on_50k_usd": -5468.0,
+          "pnl_on_50k_usd": -7087.0,
+          "recovery_trading_days": 96,
+          "trough_date": "2020-03-10"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -10.04,
+          "max_drawdown_pct": -13.49,
+          "loss_on_50k_usd": -6743.0,
+          "pnl_on_50k_usd": -5018.0,
+          "recovery_trading_days": 153,
+          "trough_date": "2022-08-29"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": 0.58,
+          "max_drawdown_pct": 0.0,
+          "loss_on_50k_usd": 0.0,
+          "pnl_on_50k_usd": 292.0,
+          "recovery_trading_days": 0,
+          "trough_date": "2025-02-19"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 13.17,
+          "max_drawdown_pct": -9.61,
+          "loss_on_50k_usd": -4807.0,
+          "pnl_on_50k_usd": 6586.0,
+          "recovery_trading_days": 92,
+          "trough_date": "2026-04-08"
+        }
+      }
+    },
+    {
+      "id": "SPY_BuyHold",
+      "label_zh": "美股大盘基准 · SPY Buy & Hold (1.0x)",
+      "category": "BENCHMARK",
+      "cagr_10y_pct": 13.7,
+      "sharpe_10y": 0.66,
+      "calmar_10y": 0.41,
+      "end_nav_50k": 179497.31,
+      "worst_10y": {
+        "max_drawdown_pct": -33.72,
+        "loss_on_50k_usd": -16859.0,
+        "peak_date": "2020-02-19",
+        "trough_date": "2020-03-23",
+        "recovery_date": "2020-08-10",
+        "recovery_trading_days": 97
+      },
+      "scenarios": {
+        "2018_q4_fed": {
+          "crisis_return_pct": -18.7,
+          "max_drawdown_pct": -19.35,
+          "loss_on_50k_usd": -9674.0,
+          "pnl_on_50k_usd": -9348.0,
+          "recovery_trading_days": 75,
+          "trough_date": "2018-12-24"
+        },
+        "2020_covid": {
+          "crisis_return_pct": -33.4,
+          "max_drawdown_pct": -33.72,
+          "loss_on_50k_usd": -16859.0,
+          "pnl_on_50k_usd": -16700.0,
+          "recovery_trading_days": 97,
+          "trough_date": "2020-03-23"
+        },
+        "2022_rate_bear": {
+          "crisis_return_pct": -24.93,
+          "max_drawdown_pct": -25.36,
+          "loss_on_50k_usd": -12680.0,
+          "pnl_on_50k_usd": -12464.0,
+          "recovery_trading_days": 318,
+          "trough_date": "2022-10-12"
+        },
+        "2025_tariff_shock": {
+          "crisis_return_pct": -18.81,
+          "max_drawdown_pct": -19.0,
+          "loss_on_50k_usd": -9499.0,
+          "pnl_on_50k_usd": -9404.0,
+          "recovery_trading_days": 55,
+          "trough_date": "2025-04-08"
+        },
+        "2026_highrate_chop": {
+          "crisis_return_pct": 7.7,
+          "max_drawdown_pct": -11.62,
+          "loss_on_50k_usd": -5809.0,
+          "pnl_on_50k_usd": 3851.0,
+          "recovery_trading_days": null,
+          "trough_date": "2026-12-15"
+        }
+      }
+    }
+  ]
+}
