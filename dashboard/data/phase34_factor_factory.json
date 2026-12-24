@@ -1,0 +1,939 @@
+{
+  "schema": "phase34_factor_factory.v2",
+  "generated_at": "2026-12-24T07:07:12Z",
+  "is_window": "2017-01-03..2021-12-31 00:00:00",
+  "holdout_window": "2022-01-03 00:00:00..2026-12-23",
+  "is_survivor_weights": {
+    "F4_RIGHT_TAIL_CONVEX": 1.0
+  },
+  "p34_super_is_weights": {
+    "X16_ENTROPY20": 0.4325,
+    "N3_STATARB": 0.1003,
+    "E2_IBIT": 0.1949,
+    "N2_PEAD_LS": 0.0825,
+    "N4_CTA": 0.0356,
+    "P34_LS_POD": 0.1538,
+    "F11_IDIO_FROG": 0.0002
+  },
+  "factor_diagnostics": [
+    {
+      "id": "F4_RIGHT_TAIL_CONVEX",
+      "name_zh": "大盘右尾凸性突破 (MAX5正偏度)",
+      "formula_zh": "做多近42日具强右尾脉冲突破(MAX5高+正偏度)的AI/科技爆发股，做空滞涨死水股",
+      "rebalance_days": 20,
+      "ic5_is": 0.0072,
+      "ic5_is_ir": 0.37,
+      "ic5_oos": 0.0122,
+      "ic5_oos_ir": 0.56,
+      "ic20_is": 0.0105,
+      "ic20_is_ir": 0.28,
+      "ic20_oos": 0.0181,
+      "ic20_oos_ir": 0.44,
+      "is_sharpe": 0.617,
+      "oos_sharpe": 0.501,
+      "full_sharpe": 0.536,
+      "full_cagr_pct": 7.75,
+      "full_mdd_pct": -22.14,
+      "corr_x16_oos": 0.323,
+      "corr_p29_oos": 0.427,
+      "passed_is_gate": true,
+      "verdict_zh": "✅ 双样本通过 (真Alpha)"
+    },
+    {
+      "id": "F2_FROG_IN_THE_PAN",
+      "name_zh": "温水煮青蛙连续信息 (Da-Gurun RFS)",
+      "formula_zh": "126日累计收益 × 每日小幅稳步连涨离散度(惩罚单日暴涨脉冲股)",
+      "rebalance_days": 20,
+      "ic5_is": 0.0113,
+      "ic5_is_ir": 0.42,
+      "ic5_oos": 0.0111,
+      "ic5_oos_ir": 0.47,
+      "ic20_is": 0.0024,
+      "ic20_is_ir": 0.04,
+      "ic20_oos": 0.0044,
+      "ic20_oos_ir": 0.09,
+      "is_sharpe": -0.001,
+      "oos_sharpe": 0.338,
+      "full_sharpe": 0.182,
+      "full_cagr_pct": 3.97,
+      "full_mdd_pct": -20.5,
+      "corr_x16_oos": 0.42,
+      "corr_p29_oos": 0.262,
+      "passed_is_gate": false,
+      "verdict_zh": "🟢 多头选股正IC (适合纯多)"
+    },
+    {
+      "id": "F1_IDIO_MOM",
+      "name_zh": "残差特质动量 (Blitz-Huij JFE)",
+      "formula_zh": "剥离大盘SPY与行业Beta后的126日纯特质残差动量/残差波动率",
+      "rebalance_days": 20,
+      "ic5_is": 0.0133,
+      "ic5_is_ir": 0.51,
+      "ic5_oos": 0.0146,
+      "ic5_oos_ir": 0.69,
+      "ic20_is": 0.0047,
+      "ic20_is_ir": 0.09,
+      "ic20_oos": 0.0117,
+      "ic20_oos_ir": 0.27,
+      "is_sharpe": 0.108,
+      "oos_sharpe": 0.146,
+      "full_sharpe": 0.127,
+      "full_cagr_pct": 3.29,
+      "full_mdd_pct": -13.78,
+      "corr_x16_oos": 0.37,
+      "corr_p29_oos": 0.177,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F5_ASYM_BETA_SEMI",
+      "name_zh": "上下行Beta不对称度 (Ang-Chen RFS)",
+      "formula_zh": "126日大盘涨跌分拆：上行参与Beta减下行杀跌Beta + 半方差不对称",
+      "rebalance_days": 20,
+      "ic5_is": 0.0097,
+      "ic5_is_ir": 0.54,
+      "ic5_oos": -0.0017,
+      "ic5_oos_ir": -0.11,
+      "ic20_is": 0.0132,
+      "ic20_is_ir": 0.36,
+      "ic20_oos": -0.0038,
+      "ic20_oos_ir": -0.13,
+      "is_sharpe": -0.175,
+      "oos_sharpe": -0.428,
+      "full_sharpe": -0.296,
+      "full_cagr_pct": 0.02,
+      "full_mdd_pct": -23.77,
+      "corr_x16_oos": 0.227,
+      "corr_p29_oos": 0.183,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F6_52W_HIGH_ANCHOR",
+      "name_zh": "52周新高行为锚定 (George-Hwang JF)",
+      "formula_zh": "收盘价/过去252日最高价比率(行业中性化)，检验锚定效应",
+      "rebalance_days": 20,
+      "ic5_is": -0.0024,
+      "ic5_is_ir": -0.09,
+      "ic5_oos": 0.0044,
+      "ic5_oos_ir": 0.18,
+      "ic20_is": -0.0218,
+      "ic20_is_ir": -0.43,
+      "ic20_oos": 0.0098,
+      "ic20_oos_ir": 0.2,
+      "is_sharpe": -0.753,
+      "oos_sharpe": -0.511,
+      "full_sharpe": -0.624,
+      "full_cagr_pct": -4.75,
+      "full_mdd_pct": -43.69,
+      "corr_x16_oos": 0.166,
+      "corr_p29_oos": -0.016,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F7_INTRADAY_OVERNIGHT",
+      "name_zh": "盘中机构vs隔夜散户流 (Lou-Polk JFE)",
+      "formula_zh": "20日累计盘中收益(Close/Open)减隔夜跳空(Open/PrevClose)差值",
+      "rebalance_days": 10,
+      "ic5_is": -0.002,
+      "ic5_is_ir": -0.13,
+      "ic5_oos": 0.0003,
+      "ic5_oos_ir": 0.02,
+      "ic20_is": -0.0029,
+      "ic20_is_ir": -0.11,
+      "ic20_oos": 0.0253,
+      "ic20_oos_ir": 0.87,
+      "is_sharpe": -1.253,
+      "oos_sharpe": -0.253,
+      "full_sharpe": -0.703,
+      "full_cagr_pct": -3.0,
+      "full_mdd_pct": -37.33,
+      "corr_x16_oos": -0.048,
+      "corr_p29_oos": -0.019,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F3_AMIHUD_VOL_CONFIRM",
+      "name_zh": "Amihud流动性量价确认 (Amihud/WQ)",
+      "formula_zh": "20日趋势 × 相对成交额放量比率 × 流动性冲击倒数",
+      "rebalance_days": 10,
+      "ic5_is": -0.0146,
+      "ic5_is_ir": -0.77,
+      "ic5_oos": -0.0002,
+      "ic5_oos_ir": -0.01,
+      "ic20_is": -0.0426,
+      "ic20_is_ir": -1.25,
+      "ic20_oos": 0.0106,
+      "ic20_oos_ir": 0.33,
+      "is_sharpe": -1.327,
+      "oos_sharpe": -0.424,
+      "full_sharpe": -0.831,
+      "full_cagr_pct": -5.05,
+      "full_mdd_pct": -45.73,
+      "corr_x16_oos": 0.21,
+      "corr_p29_oos": 0.152,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F8_HURST_VR_ADAPTIVE",
+      "name_zh": "赫斯特方差比自适应 (VR5 Fractal)",
+      "formula_zh": "63日Lo-MacKinlay方差比VR(5)>1追趋势、<1做均值回归的体制切换",
+      "rebalance_days": 10,
+      "ic5_is": 0.0008,
+      "ic5_is_ir": 0.07,
+      "ic5_oos": 0.0083,
+      "ic5_oos_ir": 0.74,
+      "ic20_is": -0.0108,
+      "ic20_is_ir": -0.39,
+      "ic20_oos": -0.0151,
+      "ic20_oos_ir": -0.75,
+      "is_sharpe": -1.125,
+      "oos_sharpe": -0.772,
+      "full_sharpe": -0.935,
+      "full_cagr_pct": -3.29,
+      "full_mdd_pct": -34.37,
+      "corr_x16_oos": 0.106,
+      "corr_p29_oos": 0.107,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    },
+    {
+      "id": "F9_INTRADAY_3D_REV",
+      "name_zh": "剔除隔夜缺口·3日盘中流动性反转",
+      "formula_zh": "剥离财报隔夜跳空陷阱，仅对过去3日盘中(Close/Open)超跌/超涨做行业中性反转",
+      "rebalance_days": 5,
+      "ic5_is": 0.0064,
+      "ic5_is_ir": 0.4,
+      "ic5_oos": -0.0013,
+      "ic5_oos_ir": -0.09,
+      "ic20_is": 0.0112,
+      "ic20_is_ir": 0.35,
+      "ic20_oos": -0.0034,
+      "ic20_oos_ir": -0.13,
+      "is_sharpe": -1.584,
+      "oos_sharpe": -2.152,
+      "full_sharpe": -1.883,
+      "full_cagr_pct": -9.15,
+      "full_mdd_pct": -64.31,
+      "corr_x16_oos": -0.041,
+      "corr_p29_oos": -0.022,
+      "passed_is_gate": false,
+      "verdict_zh": "❌ 证伪淘汰"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 1.0,
+      "corr_p29_oos": 0.735,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.75,
+        "cagr_pct": 14.16,
+        "sharpe": 1.015,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.735
+      },
+      "full_2017_2026": {
+        "return_pct": 256.67,
+        "cagr_pct": 13.63,
+        "sharpe": 1.159,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.24,
+        "calmar": 1.546
+      },
+      "quantstats": {
+        "sortino": 2.22,
+        "omega": 2.4,
+        "cvar_95_monthly_pct": -4.53,
+        "ulcer_index_pct": 2.53
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "P29_REAL_IS_OPT",
+      "name_zh": "【现役无杠杆冠军】100%真价 1.0x 零杠杆 (SR 1.67)",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.735,
+      "corr_p29_oos": 1.0,
+      "stress_2022_pct": -3.84,
+      "is_2017_2021": {
+        "return_pct": 118.14,
+        "cagr_pct": 16.9,
+        "sharpe": 2.192,
+        "mdd_pct": -6.18,
+        "vol_pct": 6.75,
+        "calmar": 2.736
+      },
+      "oos_2022_2026": {
+        "return_pct": 71.98,
+        "cagr_pct": 11.56,
+        "sharpe": 1.114,
+        "mdd_pct": -4.57,
+        "vol_pct": 6.45,
+        "calmar": 2.529
+      },
+      "full_2017_2026": {
+        "return_pct": 275.15,
+        "cagr_pct": 14.21,
+        "sharpe": 1.667,
+        "mdd_pct": -6.18,
+        "vol_pct": 6.6,
+        "calmar": 2.301
+      },
+      "quantstats": {
+        "sortino": 3.99,
+        "omega": 3.48,
+        "cvar_95_monthly_pct": -2.78,
+        "ulcer_index_pct": 1.29
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "F1_IDIO_MOM",
+      "name_zh": "【新因子L/S·20日】残差特质动量 (Blitz-Huij JFE)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.37,
+      "corr_p29_oos": 0.177,
+      "stress_2022_pct": 5.11,
+      "is_2017_2021": {
+        "return_pct": 8.38,
+        "cagr_pct": 1.62,
+        "sharpe": 0.108,
+        "mdd_pct": -13.78,
+        "vol_pct": 8.79,
+        "calmar": 0.118
+      },
+      "oos_2022_2026": {
+        "return_pct": 27.3,
+        "cagr_pct": 4.99,
+        "sharpe": 0.146,
+        "mdd_pct": -10.39,
+        "vol_pct": 8.94,
+        "calmar": 0.48
+      },
+      "full_2017_2026": {
+        "return_pct": 37.96,
+        "cagr_pct": 3.29,
+        "sharpe": 0.127,
+        "mdd_pct": -13.78,
+        "vol_pct": 8.87,
+        "calmar": 0.239
+      },
+      "quantstats": {
+        "sortino": 0.13,
+        "omega": 1.1,
+        "cvar_95_monthly_pct": -4.33,
+        "ulcer_index_pct": 4.1
+      },
+      "diagnostics": {
+        "avg_gross_pct": 87.3,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 1.8,
+        "squeeze_stops": 255
+      }
+    },
+    {
+      "id": "F2_FROG_IN_THE_PAN",
+      "name_zh": "【新因子L/S·20日】温水煮青蛙连续信息 (Da-Gurun RFS)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.42,
+      "corr_p29_oos": 0.262,
+      "stress_2022_pct": 5.3,
+      "is_2017_2021": {
+        "return_pct": 2.75,
+        "cagr_pct": 0.54,
+        "sharpe": -0.001,
+        "mdd_pct": -20.5,
+        "vol_pct": 9.93,
+        "calmar": 0.027
+      },
+      "oos_2022_2026": {
+        "return_pct": 43.41,
+        "cagr_pct": 7.55,
+        "sharpe": 0.338,
+        "mdd_pct": -13.49,
+        "vol_pct": 11.89,
+        "calmar": 0.559
+      },
+      "full_2017_2026": {
+        "return_pct": 47.35,
+        "cagr_pct": 3.97,
+        "sharpe": 0.182,
+        "mdd_pct": -20.5,
+        "vol_pct": 10.95,
+        "calmar": 0.194
+      },
+      "quantstats": {
+        "sortino": 0.22,
+        "omega": 1.16,
+        "cvar_95_monthly_pct": -5.2,
+        "ulcer_index_pct": 6.04
+      },
+      "diagnostics": {
+        "avg_gross_pct": 86.8,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 2.3,
+        "squeeze_stops": 318
+      }
+    },
+    {
+      "id": "F3_AMIHUD_VOL_CONFIRM",
+      "name_zh": "【新因子L/S·10日】Amihud流动性量价确认 (Amihud/WQ)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.21,
+      "corr_p29_oos": 0.152,
+      "stress_2022_pct": -7.4,
+      "is_2017_2021": {
+        "return_pct": -38.65,
+        "cagr_pct": -9.32,
+        "sharpe": -1.327,
+        "mdd_pct": -39.57,
+        "vol_pct": 7.92,
+        "calmar": -0.235
+      },
+      "oos_2022_2026": {
+        "return_pct": -2.64,
+        "cagr_pct": -0.54,
+        "sharpe": -0.424,
+        "mdd_pct": -19.44,
+        "vol_pct": 9.55,
+        "calmar": -0.028
+      },
+      "full_2017_2026": {
+        "return_pct": -40.27,
+        "cagr_pct": -5.05,
+        "sharpe": -0.831,
+        "mdd_pct": -45.73,
+        "vol_pct": 8.77,
+        "calmar": -0.11
+      },
+      "quantstats": {
+        "sortino": -1.24,
+        "omega": 0.42,
+        "cvar_95_monthly_pct": -4.84,
+        "ulcer_index_pct": 32.16
+      },
+      "diagnostics": {
+        "avg_gross_pct": 88.2,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 0.9,
+        "squeeze_stops": 270
+      }
+    },
+    {
+      "id": "F4_RIGHT_TAIL_CONVEX",
+      "name_zh": "【新因子L/S·20日】大盘右尾凸性突破 (MAX5正偏度)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.323,
+      "corr_p29_oos": 0.427,
+      "stress_2022_pct": -14.07,
+      "is_2017_2021": {
+        "return_pct": 32.65,
+        "cagr_pct": 5.82,
+        "sharpe": 0.617,
+        "mdd_pct": -10.81,
+        "vol_pct": 7.98,
+        "calmar": 0.538
+      },
+      "oos_2022_2026": {
+        "return_pct": 58.42,
+        "cagr_pct": 9.73,
+        "sharpe": 0.501,
+        "mdd_pct": -16.32,
+        "vol_pct": 12.07,
+        "calmar": 0.596
+      },
+      "full_2017_2026": {
+        "return_pct": 110.14,
+        "cagr_pct": 7.75,
+        "sharpe": 0.536,
+        "mdd_pct": -22.14,
+        "vol_pct": 10.22,
+        "calmar": 0.35
+      },
+      "quantstats": {
+        "sortino": 0.86,
+        "omega": 1.52,
+        "cvar_95_monthly_pct": -5.24,
+        "ulcer_index_pct": 6.74
+      },
+      "diagnostics": {
+        "avg_gross_pct": 88.6,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 0.5,
+        "squeeze_stops": 96
+      }
+    },
+    {
+      "id": "F5_ASYM_BETA_SEMI",
+      "name_zh": "【新因子L/S·20日】上下行Beta不对称度 (Ang-Chen RFS)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.227,
+      "corr_p29_oos": 0.183,
+      "stress_2022_pct": -2.07,
+      "is_2017_2021": {
+        "return_pct": -2.95,
+        "cagr_pct": -0.6,
+        "sharpe": -0.175,
+        "mdd_pct": -18.15,
+        "vol_pct": 7.74,
+        "calmar": -0.033
+      },
+      "oos_2022_2026": {
+        "return_pct": 3.28,
+        "cagr_pct": 0.65,
+        "sharpe": -0.428,
+        "mdd_pct": -12.26,
+        "vol_pct": 7.14,
+        "calmar": 0.053
+      },
+      "full_2017_2026": {
+        "return_pct": 0.23,
+        "cagr_pct": 0.02,
+        "sharpe": -0.296,
+        "mdd_pct": -23.77,
+        "vol_pct": 7.45,
+        "calmar": 0.001
+      },
+      "quantstats": {
+        "sortino": -0.56,
+        "omega": 0.74,
+        "cvar_95_monthly_pct": -3.53,
+        "ulcer_index_pct": 9.96
+      },
+      "diagnostics": {
+        "avg_gross_pct": 86.8,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 2.4,
+        "squeeze_stops": 330
+      }
+    },
+    {
+      "id": "F6_52W_HIGH_ANCHOR",
+      "name_zh": "【新因子L/S·20日】52周新高行为锚定 (George-Hwang JF)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.166,
+      "corr_p29_oos": -0.016,
+      "stress_2022_pct": 3.29,
+      "is_2017_2021": {
+        "return_pct": -29.94,
+        "cagr_pct": -6.87,
+        "sharpe": -0.753,
+        "mdd_pct": -33.75,
+        "vol_pct": 10.17,
+        "calmar": -0.204
+      },
+      "oos_2022_2026": {
+        "return_pct": -12.08,
+        "cagr_pct": -2.56,
+        "sharpe": -0.511,
+        "mdd_pct": -25.12,
+        "vol_pct": 11.53,
+        "calmar": -0.102
+      },
+      "full_2017_2026": {
+        "return_pct": -38.4,
+        "cagr_pct": -4.75,
+        "sharpe": -0.624,
+        "mdd_pct": -43.69,
+        "vol_pct": 10.87,
+        "calmar": -0.109
+      },
+      "quantstats": {
+        "sortino": -0.99,
+        "omega": 0.51,
+        "cvar_95_monthly_pct": -6.38,
+        "ulcer_index_pct": 27.52
+      },
+      "diagnostics": {
+        "avg_gross_pct": 86.6,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 2.6,
+        "squeeze_stops": 326
+      }
+    },
+    {
+      "id": "F7_INTRADAY_OVERNIGHT",
+      "name_zh": "【新因子L/S·10日】盘中机构vs隔夜散户流 (Lou-Polk JFE)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": -0.048,
+      "corr_p29_oos": -0.019,
+      "stress_2022_pct": -3.96,
+      "is_2017_2021": {
+        "return_pct": -31.65,
+        "cagr_pct": -7.33,
+        "sharpe": -1.253,
+        "mdd_pct": -33.33,
+        "vol_pct": 6.73,
+        "calmar": -0.22
+      },
+      "oos_2022_2026": {
+        "return_pct": 8.04,
+        "cagr_pct": 1.57,
+        "sharpe": -0.253,
+        "mdd_pct": -12.46,
+        "vol_pct": 8.18,
+        "calmar": 0.126
+      },
+      "full_2017_2026": {
+        "return_pct": -26.16,
+        "cagr_pct": -3.0,
+        "sharpe": -0.703,
+        "mdd_pct": -37.33,
+        "vol_pct": 7.5,
+        "calmar": -0.08
+      },
+      "quantstats": {
+        "sortino": -1.05,
+        "omega": 0.53,
+        "cvar_95_monthly_pct": -4.02,
+        "ulcer_index_pct": 24.39
+      },
+      "diagnostics": {
+        "avg_gross_pct": 88.2,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 0.9,
+        "squeeze_stops": 268
+      }
+    },
+    {
+      "id": "F8_HURST_VR_ADAPTIVE",
+      "name_zh": "【新因子L/S·10日】赫斯特方差比自适应 (VR5 Fractal)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.106,
+      "corr_p29_oos": 0.107,
+      "stress_2022_pct": 1.23,
+      "is_2017_2021": {
+        "return_pct": -23.89,
+        "cagr_pct": -5.32,
+        "sharpe": -1.125,
+        "mdd_pct": -24.82,
+        "vol_pct": 5.65,
+        "calmar": -0.214
+      },
+      "oos_2022_2026": {
+        "return_pct": -5.86,
+        "cagr_pct": -1.21,
+        "sharpe": -0.772,
+        "mdd_pct": -19.26,
+        "vol_pct": 6.44,
+        "calmar": -0.063
+      },
+      "full_2017_2026": {
+        "return_pct": -28.35,
+        "cagr_pct": -3.29,
+        "sharpe": -0.935,
+        "mdd_pct": -34.37,
+        "vol_pct": 6.06,
+        "calmar": -0.096
+      },
+      "quantstats": {
+        "sortino": -1.21,
+        "omega": 0.44,
+        "cvar_95_monthly_pct": -3.51,
+        "ulcer_index_pct": 19.34
+      },
+      "diagnostics": {
+        "avg_gross_pct": 88.2,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 0.9,
+        "squeeze_stops": 248
+      }
+    },
+    {
+      "id": "F9_INTRADAY_3D_REV",
+      "name_zh": "【新因子L/S·5日】剔除隔夜缺口·3日盘中流动性反转",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": -0.041,
+      "corr_p29_oos": -0.022,
+      "stress_2022_pct": -16.6,
+      "is_2017_2021": {
+        "return_pct": -34.18,
+        "cagr_pct": -8.03,
+        "sharpe": -1.584,
+        "mdd_pct": -36.84,
+        "vol_pct": 5.84,
+        "calmar": -0.218
+      },
+      "oos_2022_2026": {
+        "return_pct": -41.53,
+        "cagr_pct": -10.26,
+        "sharpe": -2.152,
+        "mdd_pct": -44.09,
+        "vol_pct": 6.77,
+        "calmar": -0.233
+      },
+      "full_2017_2026": {
+        "return_pct": -61.52,
+        "cagr_pct": -9.15,
+        "sharpe": -1.883,
+        "mdd_pct": -64.31,
+        "vol_pct": 6.32,
+        "calmar": -0.142
+      },
+      "quantstats": {
+        "sortino": -1.95,
+        "omega": 0.19,
+        "cvar_95_monthly_pct": -4.06,
+        "ulcer_index_pct": 41.16
+      },
+      "diagnostics": {
+        "avg_gross_pct": 89.0,
+        "max_gross_pct": 96.0,
+        "avg_net_pct": 0.1,
+        "squeeze_stops": 77
+      }
+    },
+    {
+      "id": "F10_MULTI_HORIZON_CTA",
+      "name_zh": "【1.0x纯多·跨资产】12大ETF多周期(20/63/126日)逆波CTA + SHY底仓",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.611,
+      "corr_p29_oos": 0.541,
+      "stress_2022_pct": -7.74,
+      "is_2017_2021": {
+        "return_pct": 37.1,
+        "cagr_pct": 6.52,
+        "sharpe": 0.941,
+        "mdd_pct": -7.08,
+        "vol_pct": 5.78,
+        "calmar": 0.921
+      },
+      "oos_2022_2026": {
+        "return_pct": -1.43,
+        "cagr_pct": -0.29,
+        "sharpe": -0.581,
+        "mdd_pct": -14.63,
+        "vol_pct": 6.91,
+        "calmar": -0.02
+      },
+      "full_2017_2026": {
+        "return_pct": 35.13,
+        "cagr_pct": 3.07,
+        "sharpe": 0.114,
+        "mdd_pct": -14.63,
+        "vol_pct": 6.37,
+        "calmar": 0.21
+      },
+      "quantstats": {
+        "sortino": 0.11,
+        "omega": 1.08,
+        "cvar_95_monthly_pct": -3.38,
+        "ulcer_index_pct": 5.17
+      },
+      "diagnostics": {
+        "avg_gross_pct": 98.0,
+        "max_gross_pct": 98.0,
+        "avg_net_pct": 98.0,
+        "squeeze_stops": 0
+      }
+    },
+    {
+      "id": "F11_IDIO_FROG_LONG",
+      "name_zh": "【1.0x纯多·新因子选股】标普Top15 [残差动量F1+连续信息F2+右尾凸性F4] + 熊市防盾",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.631,
+      "corr_p29_oos": 0.559,
+      "stress_2022_pct": -12.74,
+      "is_2017_2021": {
+        "return_pct": 190.17,
+        "cagr_pct": 23.77,
+        "sharpe": 1.268,
+        "mdd_pct": -23.01,
+        "vol_pct": 17.16,
+        "calmar": 1.033
+      },
+      "oos_2022_2026": {
+        "return_pct": 65.51,
+        "cagr_pct": 10.7,
+        "sharpe": 0.424,
+        "mdd_pct": -21.05,
+        "vol_pct": 18.8,
+        "calmar": 0.508
+      },
+      "full_2017_2026": {
+        "return_pct": 380.26,
+        "cagr_pct": 17.08,
+        "sharpe": 0.828,
+        "mdd_pct": -23.01,
+        "vol_pct": 18.0,
+        "calmar": 0.742
+      },
+      "quantstats": {
+        "sortino": 1.31,
+        "omega": 1.92,
+        "cvar_95_monthly_pct": -11.55,
+        "ulcer_index_pct": 8.09
+      },
+      "diagnostics": {
+        "avg_gross_pct": 96.5,
+        "max_gross_pct": 98.0,
+        "avg_net_pct": 96.5,
+        "squeeze_stops": 0
+      }
+    },
+    {
+      "id": "P34_SURVIVOR_LS_POD",
+      "name_zh": "【Phase 34 胜出新因子L/S池】IS定权(F4_RIGHT_TAIL_CONVEX) 1.0x市场中性",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.323,
+      "corr_p29_oos": 0.427,
+      "stress_2022_pct": -14.07,
+      "is_2017_2021": {
+        "return_pct": 32.65,
+        "cagr_pct": 5.82,
+        "sharpe": 0.617,
+        "mdd_pct": -10.81,
+        "vol_pct": 7.98,
+        "calmar": 0.538
+      },
+      "oos_2022_2026": {
+        "return_pct": 58.42,
+        "cagr_pct": 9.73,
+        "sharpe": 0.501,
+        "mdd_pct": -16.32,
+        "vol_pct": 12.07,
+        "calmar": 0.596
+      },
+      "full_2017_2026": {
+        "return_pct": 110.14,
+        "cagr_pct": 7.75,
+        "sharpe": 0.536,
+        "mdd_pct": -22.14,
+        "vol_pct": 10.22,
+        "calmar": 0.35
+      },
+      "quantstats": {
+        "sortino": 0.86,
+        "omega": 1.52,
+        "cvar_95_monthly_pct": -5.24,
+        "ulcer_index_pct": 6.74
+      },
+      "diagnostics": {
+        "is_frozen_weights": {
+          "F4_RIGHT_TAIL_CONVEX": 1.0
+        }
+      }
+    },
+    {
+      "id": "P34_PURE_LONG_ENH",
+      "name_zh": "【Phase 34 纯多零做空增强】60% X16_THERM + 25% 新因子选股F11 + 15% 跨资产CTA F10",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.924,
+      "corr_p29_oos": 0.733,
+      "stress_2022_pct": -4.41,
+      "is_2017_2021": {
+        "return_pct": 99.56,
+        "cagr_pct": 14.83,
+        "sharpe": 1.366,
+        "mdd_pct": -11.45,
+        "vol_pct": 9.7,
+        "calmar": 1.295
+      },
+      "oos_2022_2026": {
+        "return_pct": 69.81,
+        "cagr_pct": 11.28,
+        "sharpe": 0.715,
+        "mdd_pct": -10.83,
+        "vol_pct": 10.12,
+        "calmar": 1.042
+      },
+      "full_2017_2026": {
+        "return_pct": 238.87,
+        "cagr_pct": 13.05,
+        "sharpe": 1.035,
+        "mdd_pct": -11.45,
+        "vol_pct": 9.91,
+        "calmar": 1.139
+      },
+      "quantstats": {
+        "sortino": 1.84,
+        "omega": 2.21,
+        "cvar_95_monthly_pct": -5.57,
+        "ulcer_index_pct": 3.16
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "P34_SUPER_7PILLAR_1X",
+      "name_zh": "【Phase 34 七引擎1.0x零杠杆终极合体】P29五腿 + 胜出新因子L/S池 + F11新因子选股 (仅IS定权)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "corr_x16_oos": 0.669,
+      "corr_p29_oos": 0.972,
+      "stress_2022_pct": -6.48,
+      "is_2017_2021": {
+        "return_pct": 126.98,
+        "cagr_pct": 17.83,
+        "sharpe": 2.18,
+        "mdd_pct": -5.1,
+        "vol_pct": 7.16,
+        "calmar": 3.498
+      },
+      "oos_2022_2026": {
+        "return_pct": 75.5,
+        "cagr_pct": 12.02,
+        "sharpe": 1.038,
+        "mdd_pct": -6.87,
+        "vol_pct": 7.37,
+        "calmar": 1.749
+      },
+      "full_2017_2026": {
+        "return_pct": 298.35,
+        "cagr_pct": 14.9,
+        "sharpe": 1.603,
+        "mdd_pct": -8.4,
+        "vol_pct": 7.27,
+        "calmar": 1.773
+      },
+      "quantstats": {
+        "sortino": 3.84,
+        "omega": 3.29,
+        "cvar_95_monthly_pct": -2.95,
+        "ulcer_index_pct": 1.82
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "is_frozen_weights": {
+          "X16_ENTROPY20": 0.4325,
+          "N3_STATARB": 0.1003,
+          "E2_IBIT": 0.1949,
+          "N2_PEAD_LS": 0.0825,
+          "N4_CTA": 0.0356,
+          "P34_LS_POD": 0.1538,
+          "F11_IDIO_FROG": 0.0002
+        }
+      }
+    }
+  ]
+}
