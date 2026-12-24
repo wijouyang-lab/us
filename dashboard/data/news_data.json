@@ -1,17 +1,34 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-24T13:21:38Z",
+  "generated_at": "2026-12-24T13:37:04Z",
   "market_news": [
     {
       "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
-      "datetime": 1798118177,
+      "datetime": 1798119348,
       "summary": "Bitmine is down about 51% this year, while ether is down 48%.",
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "汤姆·李 (Tom Lee) 捍卫 Bitmine 1.88 亿美元的薪酬方案，因为股票和以太坊遭受了巨大损失",
       "sector_impacts": []
+    },
+    {
+      "headline": "Stock futures gain as investors bet on Santa rally in shortened session: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+      "datetime": 1798119094,
+      "summary": "Investors are encouraged by the extended trade truce, which is a small thaw in increasingly chilly conditions between the U.S.-China chip trade.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
@@ -41,11 +58,50 @@
       "sector_impacts": []
     },
     {
+      "headline": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Rate Path",
+      "source": "Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQVFFMlJwZHhCV3hNbEpwclB2MTk3OE44WTRjS0J3OVpLMjlrdldKWVJ6YmpqOGlrX0JGdWg1YzRxOVFmejJzRmNZclFHd2I3OGdyRHo0a1FtZGxMYVoxa2ZtaVVQSzZ6MU96RUY0NVFJZGFtTUsycXNkbFJnZjV6WnVHTDVmS2k0b0dMTnROTEJQLVZoY0RwVllGZjAtSGFJa0ZleU96Q1d5aXdYR3RUR3pmY1hVQ2FxM3Nyd0xrVHQyV3NERk1V0gHMAUFVX3lxTFB3NXFwbm1wemNmcFlYd2NSQmlNTkF2dUtBUmtYSG53b3dxbWQ1bFcybGNfMHRJczV4ZDdFVWkzanJkXzcwYWVfQUlhVXZrMEpNRVRlQWVkZXc3ZDZNcVhiakdyVjNaU01FVTBxX1djVS0zeEZtMzdtYWd4Q3g5N20ycXdJLUpxOG52WjJEWE9VWXlzUF90VFB6cm9yWUNKOFlvY2dhUDV4QlhzQmg0UUtidzNMSHlINUUyUkM2Y3FFLVhDYksxYUNQejZfTQ?oc=5",
+      "datetime": 1798117959,
+      "summary": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Rate Path Simply Wall St",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
       "headline": "OpenAI to resume internal use of AI model whose agents planned wedding",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html",
       "datetime": 1798117813,
       "summary": "OpenAI said on Wednesday it would adopt tighter conditions in resuming internal use of an experimental AI model that built a virtual world ​for a group wedding.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Stock Market Today: S&P 500 Futures Edge Up On Steady Core PCE And Fed Path",
+      "source": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE51cWRaVmRBX0FPc3BlblNXTzN3eWo3TFFCaVFlYm1NNXJuRXcxaHZnYnV0WEZleVdGd2kyQkRKOWFrZmhVNDNRM0hBeWZieWwtbWo0Um5VY29tRk9FUER1Xzl0eVQ2ZUtXZnlPZnNOVkRWbkhjeFBDUzROX1I?oc=5",
+      "datetime": 1798117725,
+      "summary": "US Stock Market Today: S&P 500 Futures Edge Up On Steady Core PCE And Fed Path Yahoo! Finance Canada",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -59,16 +115,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "12 位匿名高管预测 2027 年将震撼体育和媒体的事件",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 futures rise as Santa Claus rally window opens after declines in the past three years' periods",
-      "source": "PrimeXBT",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcTBjeGJtTUNjdkJTMjg1T09pazlHMzMxYVRXZV84YWdpUHF5eV8tTHNBZEhpZlJuYWlmdmFvc3V5UW91NGZnVmFwckF1S0tDdmtubGhpZ3k3NlhzamZTd2MwZ2w5YzZPQmlCMVB4eGs4U2FqdkExS1Z4T0xSU2Y5ek1GUGlqTUlTeWFoRm5sbUlzcndJSUVLQ0xjVHZiU1dlbVc1OFVMTF9JR1k?oc=5",
-      "datetime": 1798117345,
-      "summary": "S&P 500 futures rise as Santa Claus rally window opens after declines in the past three years' periods PrimeXBT",
-      "sentiment": "bullish",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -92,23 +138,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stock futures gain as investors bet on Santa rally in shortened session: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-      "datetime": 1798117070,
-      "summary": "Investors are encouraged by the extended trade truce, which is a small thaw in increasingly chilly conditions between the U.S.-China chip trade.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html",
@@ -117,6 +146,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "荷兰法院命令 Meta 停止在荷兰销售智能眼镜",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
+      "datetime": 1798115055,
+      "summary": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "亚洲股市因贸易休战和科技反弹而上涨：市场总结",
       "sector_impacts": []
     },
     {
@@ -146,28 +186,6 @@
           "reason": "科技/半导体利好催化"
         }
       ]
-    },
-    {
-      "headline": "A Brief Look At 2027: The U.S. Economy And Stock / Bond Market Expectations",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdmZsYS15RVdaVERIVTZZTkdaWFNkeFBCWFJTUmpiSE1Cd3dLTHRSRHh4NzRWNll4VVdWNExkbFhFRTk2R0I1SndfcFBtTUt6aTZNdm9Sa2JqdWdUQmljb29tcnpzZjlrVW0xMGNXNGhfVTdxWlRpLTZwaHVPQXpRaFhxbEMzd202Uko0RGMxeVdxbHRsMEZHSk1RYmVoMVNOZkVB?oc=5",
-      "datetime": 1798111800,
-      "summary": "A Brief Look At 2027: The U.S. Economy And Stock / Bond Market Expectations Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2027 年简评：美国经济和股票/债券市场预期",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
-      "datetime": 1798111512,
-      "summary": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "亚洲股市因贸易休战和科技反弹而上涨：市场总结",
-      "sector_impacts": []
     },
     {
       "headline": "Investors eye Fed minutes to close out volatile US stocks year",
@@ -293,21 +311,14 @@
     },
     {
       "headline": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors.",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOHRRR1h1Ym5PNUdZc1dMdnBSSFpTd2tSTGx4MXpzczNKRkZzU0tydzg2OWdBTmFabnU0aHRBc2pXZ0U2S1k5SzJ0ZEFobVpnNHFwcFdYRnVnMFZOblNvS25DRjNGclFhbWFPQXMtMEVPWVlXb1JxTDFwZS00Skk0R01vRGprZDFyUzAyTkgxNE4zRnJUcHd3SWlLY1VIdk9vOV9HX25xa2tMUXN2MDBj?oc=5",
-      "datetime": 1798090620,
-      "summary": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors. Nasdaq",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNzRMcWpIcTRVU1kyWEVTNjRQUnBLY2dQS2c2SHBaMTJZeEJBUFl6ZkgzTGctWnpGU2hVS1RqWkxpc1UyYW1rUkRMa19naml2WWhTU0M1STFVNlc1bFpvWlVpZVRNY01WLWpfT2JXdUtDTFUyenZwWlRnQVpfYTU2S0hwMFEwYklxdXNSODhhdDZzQ2M3eXZseUNFcWVnbDRsX1g5NEk4ZFJIOVlLeVY1SWZQQWNNLWVPaUpLNVU4ZjA?oc=5",
+      "datetime": 1798089468,
+      "summary": "The S&P 500 Growth Index Just Changed Its Rules. Here's What That Means for Millions of Investors. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 增长指数刚刚改变了规则。这对数百万投资者意味着什么。",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "sector_impacts": []
     },
     {
       "headline": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -1460,14 +1471,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 2,
-        "net_score": 3,
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1475,13 +1486,13 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克期货因中美贸易休战而上涨",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
+            "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数、纳斯达克期货因与中国延长贸易休战而上涨 — BLIN、SPCX、C",
+            "title": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克期货因中美贸易休战而上涨",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1531,16 +1542,16 @@
         ]
       },
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
+        "ticker": "XLRE",
+        "name_zh": "房地产",
         "bullish_count": 0,
         "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
-            "reason": "金融/券商利空承压"
+            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
+            "reason": "利率上行抬升地产融资成本"
           }
         ]
       }
@@ -1549,9 +1560,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
-        "bearish_count": 2,
-        "net_score": 3,
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1559,13 +1570,13 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克期货因中美贸易休战而上涨",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
+            "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数、纳斯达克期货因与中国延长贸易休战而上涨 — BLIN、SPCX、C",
+            "title": "今日股市：道琼斯指数、标准普尔 500 指数和纳斯达克期货因中美贸易休战而上涨",
             "reason": "科技/半导体利好催化"
           }
         ]
@@ -1587,14 +1598,19 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1670,9 +1686,15 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
       }
     }
   }
