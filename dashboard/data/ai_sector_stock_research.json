@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-24T14:36:58Z",
+  "generated_at": "2026-12-24T14:51:44Z",
   "asof_date": "2026-12-23",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "9c525a616553e256",
+  "llm_input_hash": "b4055a09d70ec23f",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -85,212 +85,8 @@
       }
     ]
   },
-  "news_sector_catalysts": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
-    "top_bullish": [
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "中美贸易休战延长和油价下跌推动股市上涨",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 3,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s re",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数、纳斯达克期货因与中国延长贸易休战而上涨 — BLIN、SPCX、C",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "高利率压制高估值科技久期"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "三位分析师刚刚上调了迪士尼进入 2027 年的价格目标。原因如下",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "中美贸易休战延长和油价下跌推动股市上涨",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.67%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.37%、PCR(OI) 1.77、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、医疗健康(XLV 65分)、可选消费(XLY 63分)，承压板块为 信息技术 (科技)(XLK 36分)、公用事业(XLU 49分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "news_sector_catalysts": {},
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.67%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.37%、PCR(OI) 1.77、Put/Call Wall 位于 $605.0 / $800.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、医疗健康(XLV 65分)、能源(XLE 64分)，承压板块为 信息技术 (科技)(XLK 31分)、公用事业(XLU 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -636,6 +432,57 @@
       "ai_analyst_note": null
     },
     {
+      "ticker": "XLE",
+      "name_zh": "能源",
+      "group": "cyclical",
+      "close": 61.54,
+      "ret_5d_pct": 7.61,
+      "ret_20d_pct": 1.8,
+      "ret_63d_pct": -1.69,
+      "rel_spy_63d_pct": 2.58,
+      "above_sma200": true,
+      "composite_score": 64.2,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "宏观顺风 + 资金轮入",
+      "pillars": {
+        "trend": 69.3,
+        "macro": 76.0,
+        "news": 50.0,
+        "options": 52.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 22,
+        "atm_iv_pct": 22.04,
+        "implied_move_pct": 5.41,
+        "pcr_oi": 1.09,
+        "iv_skew_pct": 1.6,
+        "put_wall": 50.0,
+        "max_pain": 59.0,
+        "call_wall": 65.0,
+        "options_regime": "NEUTRAL_PINNED",
+        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $50 / Max Pain $59 / Call Wall 阻力 $65"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.9%)，63日相对SPY超额 +2.6%；契合【REFLATION】宏观象限轮动主线。",
+      "bear_risk_zh": "至 2027-01-15 期权隐含双向波动 ±5.41% (IV 22.04%)。",
+      "key_levels": {
+        "close": 61.54,
+        "put_wall": 50.0,
+        "max_pain": 59.0,
+        "call_wall": 65.0,
+        "vs_sma200_pct": 1.93
+      },
+      "ai_analyst_note": null
+    },
+    {
       "ticker": "XLY",
       "name_zh": "可选消费",
       "group": "cyclical",
@@ -683,63 +530,6 @@
         "max_pain": 114.0,
         "call_wall": 120.0,
         "vs_sma200_pct": 2.52
-      },
-      "ai_analyst_note": null
-    },
-    {
-      "ticker": "XLE",
-      "name_zh": "能源",
-      "group": "cyclical",
-      "close": 61.54,
-      "ret_5d_pct": 7.61,
-      "ret_20d_pct": 1.8,
-      "ret_63d_pct": -1.69,
-      "rel_spy_63d_pct": 2.58,
-      "above_sma200": true,
-      "composite_score": 62.5,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "宏观顺风 + 资金轮入",
-      "pillars": {
-        "trend": 69.3,
-        "macro": 76.0,
-        "news": 39.0,
-        "options": 52.0
-      },
-      "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "samples": [
-          {
-            "dir": "bearish",
-            "title": "中美贸易休战延长和油价下跌推动股市上涨",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 22,
-        "atm_iv_pct": 22.04,
-        "implied_move_pct": 5.41,
-        "pcr_oi": 1.09,
-        "iv_skew_pct": 1.6,
-        "put_wall": 50.0,
-        "max_pain": 59.0,
-        "call_wall": 65.0,
-        "options_regime": "NEUTRAL_PINNED",
-        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $50 / Max Pain $59 / Call Wall 阻力 $65"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.9%)，63日相对SPY超额 +2.6%；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-15 期权隐含双向波动 ±5.41% (IV 22.04%)。",
-      "key_levels": {
-        "close": 61.54,
-        "put_wall": 50.0,
-        "max_pain": 59.0,
-        "call_wall": 65.0,
-        "vs_sma200_pct": 1.93
       },
       "ai_analyst_note": null
     },
@@ -815,21 +605,10 @@
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 1,
-        "bearish_count": 1,
+        "bullish_count": 0,
+        "bearish_count": 0,
         "net_score": 0,
-        "samples": [
-          {
-            "dir": "bearish",
-            "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal ",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
+        "samples": []
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
@@ -845,8 +624,8 @@
         "signal_zh": "看跌未平仓偏高 (PCR 2.45) · 机构偏防御对冲 · Put Wall 支撑 $50 / Max Pain $55 / Call Wall 阻力 $55"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+2.0%)，63日相对SPY超额 +6.1%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
-      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+4.92%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±3.75% (IV 15.29%)。",
+      "bull_thesis_zh": "站稳200日年线上方 (+2.0%)，63日相对SPY超额 +6.1%；契合【REFLATION】宏观象限轮动主线。",
+      "bear_risk_zh": "期权看跌偏斜偏陡 (+4.92%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±3.75% (IV 15.29%)。",
       "key_levels": {
         "close": 55.52,
         "put_wall": 50.0,
@@ -968,27 +747,21 @@
       "ret_63d_pct": 10.14,
       "rel_spy_63d_pct": 14.41,
       "above_sma200": false,
-      "composite_score": 48.7,
+      "composite_score": 47.0,
       "rating": "UNDERWEIGHT",
       "rating_zh": "低配 Underweight",
       "resonance_tag": "结构分化 · 区间震荡",
       "pillars": {
         "trend": 57.9,
         "macro": 32.0,
-        "news": 61.0,
+        "news": 50.0,
         "options": 38.0
       },
       "news_catalyst": {
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
+        "net_score": 0,
+        "samples": []
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
@@ -1004,7 +777,7 @@
         "signal_zh": "看跌未平仓偏高 (PCR 2.03) · 机构偏防御对冲 · Put Wall 支撑 $39 / Max Pain $42.5 / Call Wall 阻力 $45"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 公用事业 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +3.3%，若收复年线有望触发均值回归；近24h新闻录得 1 条直接利好催化。",
+      "bull_thesis_zh": "短期5日动能 +3.3%，若收复年线有望触发均值回归。",
       "bear_risk_zh": "仍运行于200日年线下方 (-1.5%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；至 2027-01-15 期权隐含双向波动 ±3.76% (IV 15.3%)。",
       "key_levels": {
         "close": 43.35,
@@ -1036,26 +809,10 @@
         "options": 29.0
       },
       "news_catalyst": {
-        "bullish_count": 3,
-        "bearish_count": 3,
+        "bullish_count": 0,
+        "bearish_count": 0,
         "net_score": 0,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s re",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "今日股市：道琼斯指数、标准普尔 500 指数、纳斯达克期货因与中国延长贸易休战而上涨 — BLIN、SPCX、C",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "US Stock Market Today: S&P 500 Futures Edge Up On Higher For Longer Ra",
-            "reason": "高利率压制高估值科技久期"
-          }
-        ]
+        "samples": []
       },
       "options_snapshot": {
         "expiry": "2027-01-15",
@@ -1071,8 +828,8 @@
         "signal_zh": "看跌偏斜陡峭 (+6.8%) · 机构抢购尾部保险 · Put Wall 支撑 $150 / Max Pain $164 / Call Wall 阻力 $220"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +6.6%，若收复年线有望触发均值回归；近24h新闻录得 3 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-3.9%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 3 条行业利空线索；期权看跌偏斜偏陡 (+6.84%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.13% (IV 24.98%)。",
+      "bull_thesis_zh": "短期5日动能 +6.6%，若收复年线有望触发均值回归。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-3.9%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；期权看跌偏斜偏陡 (+6.84%)，机构买入尾部保护；至 2027-01-15 期权隐含双向波动 ±6.13% (IV 24.98%)。",
       "key_levels": {
         "close": 166.81,
         "put_wall": 150.0,
