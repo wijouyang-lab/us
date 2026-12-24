@@ -1,0 +1,687 @@
+{
+  "schema": "phase31_four_champions_fusion.v1",
+  "generated_at": "2026-12-24T05:18:34Z",
+  "strictly_offline_research": true,
+  "all_tracks_100pct_real_prices": true,
+  "margin_financing_model": "IBKR Pro (^IRX + 1.50%/yr on gross > 1.00x)",
+  "runtime_sec": 201.4,
+  "selected_champions": {
+    "P1_MAX_SHARPE_1X": "C1A_P29_1X",
+    "P2_MAX_SHARPE_LEV": "L1_P29_VOLTGT_15X",
+    "P3_MAX_CAGR": "G1_CRYPTO_1X",
+    "P4_MIN_MDD": "D3_SHY_ENT20_SAFE"
+  },
+  "fusion_b_is_weights": {
+    "C1": 0.3397,
+    "C2": 0.1021,
+    "C3": 0.126,
+    "C4": 0.4321
+  },
+  "tracks": [
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结基准】1.0x 纯多头主策略",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.147,
+      "corr_x16_oos": 1.0,
+      "stress_2022_pct": -0.07,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.45,
+        "cagr_pct": 14.13,
+        "sharpe": 1.013,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.732
+      },
+      "full_2017_2026": {
+        "return_pct": 256.12,
+        "cagr_pct": 13.62,
+        "sharpe": 1.158,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.24,
+        "calmar": 1.544
+      },
+      "diagnostics": {
+        "pillar": "BENCHMARK",
+        "avg_gross_lev": 0.98
+      }
+    },
+    {
+      "id": "C1A_P29_1X",
+      "name_zh": "【①无杠杆最高夏普·A】P29 纯真价 1.0x 冠军 (ENT20+统计套利+加密)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.13,
+      "corr_x16_oos": 0.735,
+      "stress_2022_pct": -3.82,
+      "is_2017_2021": {
+        "return_pct": 118.24,
+        "cagr_pct": 16.91,
+        "sharpe": 2.193,
+        "mdd_pct": -6.17,
+        "vol_pct": 6.75,
+        "calmar": 2.738
+      },
+      "oos_2022_2026": {
+        "return_pct": 72.14,
+        "cagr_pct": 11.59,
+        "sharpe": 1.118,
+        "mdd_pct": -4.56,
+        "vol_pct": 6.45,
+        "calmar": 2.543
+      },
+      "full_2017_2026": {
+        "return_pct": 275.68,
+        "cagr_pct": 14.23,
+        "sharpe": 1.669,
+        "mdd_pct": -6.17,
+        "vol_pct": 6.6,
+        "calmar": 2.305
+      },
+      "diagnostics": {
+        "pillar": "P1_MAX_SHARPE_1X",
+        "selected": true,
+        "weights": {
+          "X16_ENTROPY20": 0.4973,
+          "E2_CRYPTO": 0.1807,
+          "N2_PEAD_LS": 0.0356,
+          "N3_STATARB": 0.2587,
+          "N4_CRISIS": 0.0185
+        },
+        "gross_lev": 0.99
+      }
+    },
+    {
+      "id": "C1B_P29_VOLMAN_1X",
+      "name_zh": "【①无杠杆最高夏普·B】P29 因果波动控舱 (0.35x-1.0x 零杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.12,
+      "corr_x16_oos": 0.715,
+      "stress_2022_pct": -3.56,
+      "is_2017_2021": {
+        "return_pct": 98.53,
+        "cagr_pct": 14.71,
+        "sharpe": 2.168,
+        "mdd_pct": -5.83,
+        "vol_pct": 5.93,
+        "calmar": 2.524
+      },
+      "oos_2022_2026": {
+        "return_pct": 65.95,
+        "cagr_pct": 10.77,
+        "sharpe": 1.086,
+        "mdd_pct": -4.26,
+        "vol_pct": 5.93,
+        "calmar": 2.526
+      },
+      "full_2017_2026": {
+        "return_pct": 229.46,
+        "cagr_pct": 12.73,
+        "sharpe": 1.63,
+        "mdd_pct": -5.83,
+        "vol_pct": 5.93,
+        "calmar": 2.185
+      },
+      "diagnostics": {
+        "pillar": "P1_MAX_SHARPE_1X",
+        "selected": false,
+        "avg_gross_lev": 0.93,
+        "max_gross_lev": 1.0,
+        "target_vol_pct": 7.5
+      }
+    },
+    {
+      "id": "L1_P29_VOLTGT_15X",
+      "name_zh": "【②加杠杆最高夏普·A】P29 波动目标杠杆 1.5x (扣^IRX+1.5%融息)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.174,
+      "corr_x16_oos": 0.718,
+      "stress_2022_pct": -7.87,
+      "is_2017_2021": {
+        "return_pct": 154.4,
+        "cagr_pct": 20.55,
+        "sharpe": 2.111,
+        "mdd_pct": -8.36,
+        "vol_pct": 8.53,
+        "calmar": 2.457
+      },
+      "oos_2022_2026": {
+        "return_pct": 76.24,
+        "cagr_pct": 12.12,
+        "sharpe": 0.934,
+        "mdd_pct": -8.57,
+        "vol_pct": 8.39,
+        "calmar": 1.414
+      },
+      "full_2017_2026": {
+        "return_pct": 348.37,
+        "cagr_pct": 16.28,
+        "sharpe": 1.53,
+        "mdd_pct": -10.29,
+        "vol_pct": 8.46,
+        "calmar": 1.581
+      },
+      "diagnostics": {
+        "pillar": "P2_MAX_SHARPE_LEV",
+        "selected": true,
+        "avg_gross_lev": 1.33,
+        "max_gross_lev": 1.5,
+        "target_vol_pct": 10.5
+      }
+    },
+    {
+      "id": "L2_P29_VOLTGT_20X",
+      "name_zh": "【②加杠杆最高夏普·B】P29 波动目标杠杆 2.0x (扣^IRX+1.5%融息)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.225,
+      "corr_x16_oos": 0.712,
+      "stress_2022_pct": -8.65,
+      "is_2017_2021": {
+        "return_pct": 196.06,
+        "cagr_pct": 24.27,
+        "sharpe": 1.946,
+        "mdd_pct": -10.2,
+        "vol_pct": 10.93,
+        "calmar": 2.379
+      },
+      "oos_2022_2026": {
+        "return_pct": 93.28,
+        "cagr_pct": 14.23,
+        "sharpe": 0.926,
+        "mdd_pct": -9.35,
+        "vol_pct": 10.7,
+        "calmar": 1.522
+      },
+      "full_2017_2026": {
+        "return_pct": 472.21,
+        "cagr_pct": 19.16,
+        "sharpe": 1.444,
+        "mdd_pct": -11.64,
+        "vol_pct": 10.82,
+        "calmar": 1.647
+      },
+      "diagnostics": {
+        "pillar": "P2_MAX_SHARPE_LEV",
+        "selected": false,
+        "avg_gross_lev": 1.65,
+        "max_gross_lev": 2.0,
+        "target_vol_pct": 13.5
+      }
+    },
+    {
+      "id": "L3_PORTSTACK_16X",
+      "name_zh": "【②加杠杆最高夏普·C】收益叠加 1.6x (100% ENT20 + 35%套利 + 25%加密)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.237,
+      "corr_x16_oos": 0.828,
+      "stress_2022_pct": -7.79,
+      "is_2017_2021": {
+        "return_pct": 224.57,
+        "cagr_pct": 26.57,
+        "sharpe": 2.084,
+        "mdd_pct": -11.62,
+        "vol_pct": 11.11,
+        "calmar": 2.287
+      },
+      "oos_2022_2026": {
+        "return_pct": 112.76,
+        "cagr_pct": 16.47,
+        "sharpe": 1.086,
+        "mdd_pct": -8.98,
+        "vol_pct": 10.94,
+        "calmar": 1.834
+      },
+      "full_2017_2026": {
+        "return_pct": 590.57,
+        "cagr_pct": 21.44,
+        "sharpe": 1.591,
+        "mdd_pct": -11.62,
+        "vol_pct": 11.02,
+        "calmar": 1.845
+      },
+      "diagnostics": {
+        "pillar": "P2_MAX_SHARPE_LEV",
+        "selected": false,
+        "weights": {
+          "X16_ENTROPY20": 1.0,
+          "N3_STATARB": 0.35,
+          "E2_CRYPTO": 0.25
+        },
+        "gross_lev": 1.6
+      }
+    },
+    {
+      "id": "G1_CRYPTO_1X",
+      "name_zh": "【③最高收益率·A】BTC+ETH 双币趋势 (1.0x 零杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.206,
+      "corr_x16_oos": 0.107,
+      "stress_2022_pct": -20.52,
+      "is_2017_2021": {
+        "return_pct": 962.5,
+        "cagr_pct": 60.48,
+        "sharpe": 1.844,
+        "mdd_pct": -22.84,
+        "vol_pct": 27.07,
+        "calmar": 2.648
+      },
+      "oos_2022_2026": {
+        "return_pct": 148.85,
+        "cagr_pct": 20.21,
+        "sharpe": 0.726,
+        "mdd_pct": -23.72,
+        "vol_pct": 23.75,
+        "calmar": 0.852
+      },
+      "full_2017_2026": {
+        "return_pct": 2544.09,
+        "cagr_pct": 38.98,
+        "sharpe": 1.321,
+        "mdd_pct": -27.1,
+        "vol_pct": 25.48,
+        "calmar": 1.438
+      },
+      "diagnostics": {
+        "pillar": "P3_MAX_CAGR",
+        "selected": true,
+        "avg_gross_lev": 0.28
+      }
+    },
+    {
+      "id": "G2_GROWTH_VOL_18X",
+      "name_zh": "【③最高收益率·B】超级复利 1.8x (36%加密+42%X15成长+22%QQQ趋势)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.396,
+      "corr_x16_oos": 0.549,
+      "stress_2022_pct": -20.24,
+      "is_2017_2021": {
+        "return_pct": 547.29,
+        "cagr_pct": 45.33,
+        "sharpe": 2.094,
+        "mdd_pct": -18.22,
+        "vol_pct": 18.14,
+        "calmar": 2.487
+      },
+      "oos_2022_2026": {
+        "return_pct": 141.68,
+        "cagr_pct": 19.5,
+        "sharpe": 0.86,
+        "mdd_pct": -21.03,
+        "vol_pct": 17.99,
+        "calmar": 0.927
+      },
+      "full_2017_2026": {
+        "return_pct": 1464.34,
+        "cagr_pct": 31.84,
+        "sharpe": 1.482,
+        "mdd_pct": -24.38,
+        "vol_pct": 18.07,
+        "calmar": 1.306
+      },
+      "diagnostics": {
+        "pillar": "P3_MAX_CAGR",
+        "selected": false,
+        "avg_gross_lev": 1.56,
+        "max_gross_lev": 1.8,
+        "target_vol_pct": 22.0
+      }
+    },
+    {
+      "id": "G3_TURBO_VOL_20X",
+      "name_zh": "【③最高收益率·C】涡轮增压 2.0x (55%加密趋势+45%X15成长 · 20%回撤刹车)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.31,
+      "corr_x16_oos": 0.412,
+      "stress_2022_pct": -24.31,
+      "is_2017_2021": {
+        "return_pct": 918.37,
+        "cagr_pct": 59.13,
+        "sharpe": 2.144,
+        "mdd_pct": -16.63,
+        "vol_pct": 22.34,
+        "calmar": 3.555
+      },
+      "oos_2022_2026": {
+        "return_pct": 139.42,
+        "cagr_pct": 19.28,
+        "sharpe": 0.742,
+        "mdd_pct": -25.1,
+        "vol_pct": 21.55,
+        "calmar": 0.768
+      },
+      "full_2017_2026": {
+        "return_pct": 2338.13,
+        "cagr_pct": 37.86,
+        "sharpe": 1.458,
+        "mdd_pct": -29.2,
+        "vol_pct": 21.97,
+        "calmar": 1.297
+      },
+      "diagnostics": {
+        "pillar": "P3_MAX_CAGR",
+        "selected": false,
+        "avg_gross_lev": 1.57,
+        "max_gross_lev": 2.0,
+        "target_vol_pct": 26.0
+      }
+    },
+    {
+      "id": "D1_TBILL_STATARB",
+      "name_zh": "【④最低回撤·A】65%短债SHY + 25%中性统计套利 + 10% ENT20",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.026,
+      "corr_x16_oos": 0.559,
+      "stress_2022_pct": -2.9,
+      "is_2017_2021": {
+        "return_pct": 12.79,
+        "cagr_pct": 2.44,
+        "sharpe": 1.322,
+        "mdd_pct": -0.87,
+        "vol_pct": 1.03,
+        "calmar": 2.803
+      },
+      "oos_2022_2026": {
+        "return_pct": 8.05,
+        "cagr_pct": 1.58,
+        "sharpe": -1.329,
+        "mdd_pct": -3.51,
+        "vol_pct": 1.79,
+        "calmar": 0.45
+      },
+      "full_2017_2026": {
+        "return_pct": 21.87,
+        "cagr_pct": 2.01,
+        "sharpe": -0.343,
+        "mdd_pct": -3.89,
+        "vol_pct": 1.46,
+        "calmar": 0.516
+      },
+      "diagnostics": {
+        "pillar": "P4_MIN_MDD",
+        "selected": false,
+        "weights": {
+          "SHY": 0.65,
+          "N3_STATARB": 0.25,
+          "X16_ENTROPY20": 0.1
+        },
+        "gross_lev": 1.0
+      }
+    },
+    {
+      "id": "D2_P29_VOL3_SHIELD",
+      "name_zh": "【④最低回撤·B】P29 极低波3.2%护盾 (0.15x-0.60x + 闲资吃息)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.059,
+      "corr_x16_oos": 0.696,
+      "stress_2022_pct": -0.74,
+      "is_2017_2021": {
+        "return_pct": 41.22,
+        "cagr_pct": 7.15,
+        "sharpe": 2.086,
+        "mdd_pct": -2.69,
+        "vol_pct": 2.83,
+        "calmar": 2.655
+      },
+      "oos_2022_2026": {
+        "return_pct": 41.02,
+        "cagr_pct": 7.19,
+        "sharpe": 1.059,
+        "mdd_pct": -1.82,
+        "vol_pct": 2.85,
+        "calmar": 3.939
+      },
+      "full_2017_2026": {
+        "return_pct": 99.14,
+        "cagr_pct": 7.17,
+        "sharpe": 1.574,
+        "mdd_pct": -2.69,
+        "vol_pct": 2.84,
+        "calmar": 2.661
+      },
+      "diagnostics": {
+        "pillar": "P4_MIN_MDD",
+        "selected": false,
+        "avg_gross_lev": 0.46,
+        "max_gross_lev": 0.6,
+        "target_vol_pct": 3.2
+      }
+    },
+    {
+      "id": "D3_SHY_ENT20_SAFE",
+      "name_zh": "【④最低回撤·C】55%短债SHY + 35% ENT20 + 10%中性套利",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.07,
+      "corr_x16_oos": 0.909,
+      "stress_2022_pct": -3.04,
+      "is_2017_2021": {
+        "return_pct": 30.28,
+        "cagr_pct": 5.44,
+        "sharpe": 1.507,
+        "mdd_pct": -2.34,
+        "vol_pct": 2.84,
+        "calmar": 2.324
+      },
+      "oos_2022_2026": {
+        "return_pct": 22.54,
+        "cagr_pct": 4.19,
+        "sharpe": 0.059,
+        "mdd_pct": -3.53,
+        "vol_pct": 3.39,
+        "calmar": 1.188
+      },
+      "full_2017_2026": {
+        "return_pct": 59.65,
+        "cagr_pct": 4.81,
+        "sharpe": 0.72,
+        "mdd_pct": -3.81,
+        "vol_pct": 3.12,
+        "calmar": 1.265
+      },
+      "diagnostics": {
+        "pillar": "P4_MIN_MDD",
+        "selected": true,
+        "weights": {
+          "SHY": 0.55,
+          "X16_ENTROPY20": 0.35,
+          "N3_STATARB": 0.1
+        },
+        "gross_lev": 1.0
+      }
+    },
+    {
+      "id": "FUSION_A_BALANCED_4P",
+      "name_zh": "【🧬四冠合体A·固定均衡】30%C1A_P29_1X + 30%L1_P29_VOLTGT_15X + 20%G1_CRYPTO_1X + 20%D3_SHY_ENT20_SAFE",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.147,
+      "corr_x16_oos": 0.49,
+      "stress_2022_pct": -8.26,
+      "is_2017_2021": {
+        "return_pct": 189.19,
+        "cagr_pct": 23.68,
+        "sharpe": 2.133,
+        "mdd_pct": -7.8,
+        "vol_pct": 9.69,
+        "calmar": 3.035
+      },
+      "oos_2022_2026": {
+        "return_pct": 77.38,
+        "cagr_pct": 12.27,
+        "sharpe": 0.902,
+        "mdd_pct": -8.86,
+        "vol_pct": 8.88,
+        "calmar": 1.385
+      },
+      "full_2017_2026": {
+        "return_pct": 412.96,
+        "cagr_pct": 17.86,
+        "sharpe": 1.545,
+        "mdd_pct": -11.16,
+        "vol_pct": 9.3,
+        "calmar": 1.6
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "avg_gross_lev": 0.95,
+        "weights": {
+          "C1": 0.3,
+          "C2": 0.3,
+          "C3": 0.2,
+          "C4": 0.2
+        }
+      }
+    },
+    {
+      "id": "FUSION_B_IS_OPT_4P",
+      "name_zh": "【🧬四冠合体B·IS定权最优】仅2017-2021锁定四冠配比 -> 盲考2022-2026",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.118,
+      "corr_x16_oos": 0.606,
+      "stress_2022_pct": -6.03,
+      "is_2017_2021": {
+        "return_pct": 120.42,
+        "cagr_pct": 17.14,
+        "sharpe": 2.2,
+        "mdd_pct": -5.75,
+        "vol_pct": 6.82,
+        "calmar": 2.981
+      },
+      "oos_2022_2026": {
+        "return_pct": 58.24,
+        "cagr_pct": 9.71,
+        "sharpe": 0.862,
+        "mdd_pct": -6.59,
+        "vol_pct": 6.39,
+        "calmar": 1.474
+      },
+      "full_2017_2026": {
+        "return_pct": 248.81,
+        "cagr_pct": 13.38,
+        "sharpe": 1.554,
+        "mdd_pct": -8.13,
+        "vol_pct": 6.61,
+        "calmar": 1.646
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "avg_gross_lev": 0.94,
+        "is_frozen_weights": {
+          "C1": 0.3397,
+          "C2": 0.1021,
+          "C3": 0.126,
+          "C4": 0.4321
+        }
+      }
+    },
+    {
+      "id": "FUSION_C_REGIME_4P",
+      "name_zh": "【🧬四冠合体C·牛熊动态切换】顺风偏重杠杆/收益冠 · 逆风秒切回撤堡垒",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.146,
+      "corr_x16_oos": 0.435,
+      "stress_2022_pct": -6.59,
+      "is_2017_2021": {
+        "return_pct": 219.29,
+        "cagr_pct": 26.16,
+        "sharpe": 2.012,
+        "mdd_pct": -7.43,
+        "vol_pct": 11.35,
+        "calmar": 3.52
+      },
+      "oos_2022_2026": {
+        "return_pct": 77.76,
+        "cagr_pct": 12.32,
+        "sharpe": 0.812,
+        "mdd_pct": -7.1,
+        "vol_pct": 10.04,
+        "calmar": 1.735
+      },
+      "full_2017_2026": {
+        "return_pct": 467.57,
+        "cagr_pct": 19.07,
+        "sharpe": 1.448,
+        "mdd_pct": -10.88,
+        "vol_pct": 10.72,
+        "calmar": 1.752
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "avg_pillar_weights_pct": {
+          "C1": 23.7,
+          "C2": 30.2,
+          "C3": 23.6,
+          "C4": 22.6
+        },
+        "regime_rebal_counts": {
+          "bull": 379,
+          "mid": 43,
+          "bear": 79
+        }
+      }
+    },
+    {
+      "id": "FUSION_D_ELITE_4P",
+      "name_zh": "【👑四冠终极合体D】30%无杠杆冠(P29) + 30%叠加杠杆冠(1.6x) + 15%最高收益冠(加密) + 25%极低回撤盾(-2.7%)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "beta_vs_spy_oos": 0.156,
+      "corr_x16_oos": 0.575,
+      "stress_2022_pct": -6.82,
+      "is_2017_2021": {
+        "return_pct": 184.69,
+        "cagr_pct": 23.3,
+        "sharpe": 2.154,
+        "mdd_pct": -8.32,
+        "vol_pct": 9.45,
+        "calmar": 2.799
+      },
+      "oos_2022_2026": {
+        "return_pct": 87.13,
+        "cagr_pct": 13.49,
+        "sharpe": 1.04,
+        "mdd_pct": -7.55,
+        "vol_pct": 8.72,
+        "calmar": 1.787
+      },
+      "full_2017_2026": {
+        "return_pct": 432.72,
+        "cagr_pct": 18.31,
+        "sharpe": 1.62,
+        "mdd_pct": -9.62,
+        "vol_pct": 9.1,
+        "calmar": 1.904
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "avg_gross_lev": 0.93,
+        "weights": {
+          "C1A_P29_1X": 0.3,
+          "L3_PORTSTACK_16X": 0.3,
+          "G1_CRYPTO_1X": 0.15,
+          "D2_P29_VOL3_SHIELD": 0.25
+        }
+      }
+    }
+  ]
+}
