@@ -3,9 +3,9 @@
   "account_id": "SHADOW-OPT-VRP-50000",
   "strictly_forward_shadow": true,
   "initial_capital": 50000.0,
-  "cash_balance": 50059.91,
+  "cash_balance": 50068.51,
   "realized_pnl": 0.0,
-  "tbill_interest_earned": 59.91,
+  "tbill_interest_earned": 68.51,
   "open_spreads": [
     {
       "id": "SPY-2027-01-29-703P/693P",
@@ -25,7 +25,7 @@
       "short_oi": 935,
       "long_oi": 264,
       "quote_source": "live_bid_ask",
-      "dte": 37,
+      "dte": 36,
       "unrealized_pnl_usd": -30.0,
       "last_quote_source": "live_bid_ask"
     },
@@ -47,7 +47,7 @@
       "short_oi": 221,
       "long_oi": 174,
       "quote_source": "live_bid_ask",
-      "dte": 30,
+      "dte": 29,
       "unrealized_pnl_usd": -28.0,
       "last_quote_source": "live_bid_ask"
     }
@@ -117,6 +117,14 @@
       "open_spreads": 2,
       "vix": 14.82,
       "vix_ratio": 0.7921
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 50010.51,
+      "return_pct": 0.021,
+      "open_spreads": 2,
+      "vix": 14.82,
+      "vix_ratio": 0.7921
     }
   ],
   "rules": {
@@ -125,34 +133,34 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-25T02:07:06Z",
-  "asof_date": "2026-12-23",
-  "last_action": "GATE_CLOSED_CASH_TBILLS",
+  "updated_at": "2026-12-25T06:21:35Z",
+  "asof_date": "2026-12-24",
+  "last_action": "MAX_SPREADS_ACTIVE",
   "regime": {
-    "asof_date": "2026-12-23",
-    "spy_price": 734.44,
-    "spy_sma50": 736.98,
-    "spy_above_sma50": false,
+    "asof_date": "2026-12-24",
+    "spy_price": 740.23,
+    "spy_sma50": 736.45,
+    "spy_above_sma50": true,
     "vix": 14.82,
     "vix3m": 18.71,
     "vix_ratio": 0.7921,
     "irx_pct": 4.33,
     "source": "yfinance_live",
-    "entry_gate_open": false,
+    "entry_gate_open": true,
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 50001.91,
-    "total_return_pct": 0.004,
+    "nav": 50010.51,
+    "total_return_pct": 0.021,
     "realized_pnl_usd": 0.0,
     "unrealized_pnl_usd": -58.0,
-    "tbill_interest_usd": 59.91,
+    "tbill_interest_usd": 68.51,
     "collateral_locked_usd": 4000.0,
     "max_portfolio_risk_usd": 3748.0,
-    "max_portfolio_risk_pct": 7.5,
+    "max_portfolio_risk_pct": 7.49,
     "open_spreads_count": 2,
     "closed_trades_count": 0,
     "win_rate_pct": null,
-    "tracked_sessions": 8
+    "tracked_sessions": 9
   }
 }
