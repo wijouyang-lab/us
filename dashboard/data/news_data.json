@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T22:51:42Z",
+  "generated_at": "2026-12-25T23:21:47Z",
   "market_news": [
+    {
+      "headline": "Dow Drops 100, Nasdaq Adds 84, S&P 500 Inches Up 5",
+      "source": "TV News Check",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUG1PRE1VelhXWXZfZWNZV2ktVFVfQVdmbEZxRlhxbi13V0ZIZk1ZZmY4dFR0MUFFOGMtN1FFR29tQWNKd3BqR3RabWdhWnktR0VVRzFqZVdkRVM2cW5MdGlQMmpQbVBXOTdPZU5PWEJwVVRKQXFtODdfZFlzWC1jRHRMMHJiMjRzRTR6VmRnUmpJZVU?oc=5",
+      "datetime": 1798238019,
+      "summary": "Dow Drops 100, Nasdaq Adds 84, S&P 500 Inches Up 5 TV News Check",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "道琼斯指数下跌 100 点，纳斯达克指数上涨 84 点，标普 500 指数上涨 5 点"
+    },
     {
       "headline": "Gabelli Funds’ Justin Bergner Thinks Santa Rally Came Earlier This Year, Forecasts Range-Bound S&P 500 In Early 2027",
       "source": "Stocktwits",
@@ -21,16 +31,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "本季度标准普尔 500 指数除科技股外的所有板块均上涨，拖累整个市场下跌"
-    },
-    {
-      "headline": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWl9HRjRldUxJV2FQcnhEb3NRbnp1MW5OQ0tiMGdVTnBCZFpTY2FLN295a3o1MXpxMzRLLWdzbEdSTGY2NG1HOGVjczdRNmtfSjBqX1VhNFpJVUJtVWVacXkxV3JucEo3T1lBNXcwWDNsLXNBclJYd2V6STdKd0tOVy1KeHBuRFZkczNiSUR3a1Q1U0RpNlN6UkF3dC1WWjVx?oc=5",
-      "datetime": 1798228920,
-      "summary": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 24/7 Wall St.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2025 年标准普尔 500 指数最佳股票中的三只股票在 2026 年再次翻倍"
     },
     {
       "headline": "Warren Buffett Said This Is the Best Investment for Most People, and It Could Turn $500 per Month Into $1.7 Million",
@@ -64,10 +64,10 @@
     },
     {
       "headline": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUXpzNzRLTVNpNTdoNzN1RHpLa0ZuSmxCZnpWVDlvV2hVcklaX3MzdnFQYUpDSEtGdFNCTGs2bHRhLTN6VzZpeG5rTmc1SkNGMFduRVhmVTU3aWJSV0V2MTJ6OTNMeFZfUXRiN3dZLUhPaDJVYVFUYUNKZkZCdDlQbWExTTk2WllnSld2V25FVnFMM3dqQ3c?oc=5",
-      "datetime": 1798219202,
-      "summary": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15. Yahoo Finance",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNX2tvVHlzNmtBT0tEMElVaGMwNUFOejBVbElJY291NEJyNl9meU5ZZHNoY2o0TVNxZm9NOV8wVUpEY2NtaDY4OGI5SHY1QWRJdlRKQlNJVWJ5cS1NVVo1b1JJTjQxcHBQcWtFeERsVTdoSmtnRWRkMUU5bF9ZcXExN2V1aGlDWVNsTkdVVFlTN09PSzZrLS1mQXE3dGkxT0xpd1hyZnJxVFRjbHNPSkxtMXFB?oc=5",
+      "datetime": 1798218002,
+      "summary": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "圣诞老人集会来得早吗？自 12 月 15 日以来，标准普尔 500 指数上涨了 6.6%。"
@@ -93,14 +93,24 @@
       "headline_cn": "圣诞老人集会能否提升华尔街 2026 年的回报？"
     },
     {
-      "headline": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSHItU29nM3BGY1ZqOUJqbmlvTVAtRTAxdUJ3eWd3NFNIRmZYNUpwdmVCeWNZZUZqbUJjdnF3Z0F5dWdJM0NlY3ROMFdlcHZRSkRYMHVoYkN0VkJpQUt2M3pVVEhvZXVxQUpReGZwWjdKZGN0UV9ERVk4bGtPWTluR0dBZFFoa2MtNDdocExfaC1iNXBPakNfTU8xQXdha2Z5VWJnclYxVUxjVzVnTzg2NjJwWThrbld5Y3k1azBLakJDNkRhbkJWV2dB?oc=5",
-      "datetime": 1798212601,
-      "summary": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out The Motley Fool",
+      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWDV0RHBfMHpIU0ZOSE9BNG15MmtoRWE5UWduNEl4VFBuZ2g2VDBUTlF0MWFISTVLQ0lLbTJCblMtUmlscnlCR0EwZ3RNaU9wYXEtUlg3d2ZVX25YWEdCWllsTGFMSU92c0EyVzVLTV9iYmxXRkxwZzFDWDUyellRY3dtZkhxNC1rYTZ2NEpvMHpxU1A5R1I5UVNPdTBuQ3R5OXd4NWx5Z0VGQ1BFLWtjamJQM0pZUQ?oc=5",
+      "datetime": 1798210474,
+      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影"
+    },
+    {
+      "headline": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control?",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNYVVwN3Vuck1UUW5fRF80d3YyOWNxdm9EQ3FTNy03aEtKNTJ2UTZwNWlSc1VROGdSM001SDViZ3JLRFh0VWtQN1NjdEEyWjR2R3NyemZ1NjFyelR5X21FZGxQOF85Z016eHhFMWxjVDZjX3ZyNm43QTQyc0tfV3NPbUxBMFpKTG1QUU9jSE84ajc4YVlpendpUjRNRlNwN0ZmdWpIQU1valN3bkREZGVzM0Zfc1lQU2ZtOTRSZjQ4em1ZV0x4N3hLMnBxZm1NQVVSZ2l5aFBiMmt5dw?oc=5",
+      "datetime": 1798204846,
+      "summary": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? www.stonex.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "历史表明，如果熊市即将到来，避免这第一个错误的投资者将获胜"
+      "headline_cn": "未来一周股市：华尔街复苏势头增强，但多头能否保持控制力？"
     },
     {
       "headline": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions.",
@@ -121,16 +131,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "人工智能正在加速网络攻击。剧本看起来很熟悉"
-    },
-    {
-      "headline": "S&P 500 Forecast: SPX falls as OpenAI concerns weigh on tech ahead of NFP",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPelJSUEZpMHhOWTk1S2ktSHpldFNidnhHVHNfWVEyaXhvdFZxX0FQVVpTN2lTdl94R3JQVWVnX1YwdDJJaHVQalhPa1ZHcXpQc2UwVEtkMWFzWlRzX19tWDRteXBVMTZOU1BnREtvV1BiZHlac2JrOFFnSFBrQm5qNG9TeW9CVUlBRVM2QzdVVFV6cmllY1pwYk5mcXRxS2tFSTUwR3JrcnNLSnNfQktQNi1yajVMMk9Ia0NJanlR?oc=5",
-      "datetime": 1798199604,
-      "summary": "S&P 500 Forecast: SPX falls as OpenAI concerns weigh on tech ahead of NFP Forex.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：标准普尔 500 指数下跌，因 OpenAI 担忧在 NFP 到来之前对科技股构成压力"
     },
     {
       "headline": "T-Mobile US Stock Rides A 6-Day Winning Streak To A 12% Gain",
@@ -154,10 +154,10 @@
     },
     {
       "headline": "US stocks rise, closing a 2nd-straight winning week",
-      "source": "The Arkansas Democrat-Gazette",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQnE0WXhlcks1QUxVNEtzZ0tIU3BENWZpQzhzdVpIOE1BM3pDUmdhbG9IWHRTYmV5dkZFaU9RMU1tZVA5Sk9Lc19ZQ3JRaURteGZsT29FOFVhRmFvSF9raGRTekJRcnRJQ0lzTklkYktDaUxpMDV1YklicXg2Rm1VREZiUTlHQ2lrZ2pfWFFZbzJleEdydlBLTjRfcVI4THU1?oc=5",
+      "source": "Northwest Arkansas Democrat-Gazette",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOHk0a0hhRjlhQ1pQZWtHaGZ2YndRS1lMUkZsa2VKek15a1dDUFlXQVNwUE5ScXM1Y19DVHdzNnQ0ZVJ6OWZTOEh2WHlYR2txeWQwWVBlalUyYmgzLVIzUTU2VWJibEtpR3J4MkQtSjBHQXE1M2dLNTZLcXVwS00yOWZUaC1mMFVZMC1hbV95VFFFb09Id0ZlcTNlZXJfS3BOT2xta0FB?oc=5",
       "datetime": 1798184700,
-      "summary": "US stocks rise, closing a 2nd-straight winning week The Arkansas Democrat-Gazette",
+      "summary": "US stocks rise, closing a 2nd-straight winning week Northwest Arkansas Democrat-Gazette",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "美股上涨，收盘连续第二周上涨"
