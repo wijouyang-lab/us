@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T15:06:01Z",
+  "generated_at": "2026-12-25T15:21:09Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 13,
-    "白宫财政": 10,
+    "关税贸易": 14,
+    "白宫财政": 8,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 24,
+  "high_impact_count": 25,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Seattle Times",
+      "title": "Costco uses tariff refunds to discount customer favorites - The Seattle Times",
+      "summary": "Costco uses tariff refunds to discount customer favorites The Seattle Times",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbUJFbloxRVc3R3ZCb0lMOEtYb0NzUkU5Tm0xcUVyNHJtVFM1WE1KVEdkWTYzZ29rcWlVdEJmRzF5LVdSQkwyU3Rqam1YbUpjN2g4YWZSSDFreUZ4VzlGTlZyWVQyWGZBNE1vN3lxSkhqU2dwTUNjcjVtWGJEOHJlb0NZNFpnOWlOWWp6a3Rtc2pXUF9aa2RveFpGaEt0OWxVZl9GSVNB?oc=5",
+      "published_at": "2026-12-23T20:23:37Z",
+      "date": "2026-12-23",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "Costco 利用关税退款来打折顾客喜爱的商品 - 西雅图时报"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -88,22 +103,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
-      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
-      "published_at": "2026-12-21T21:41:00Z",
-      "date": "2026-12-21",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -322,22 +321,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
-      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Supply Chain Dive",
       "title": "US concludes tariff agreement talks with Vietnam, India - Supply Chain Dive",
       "summary": "US concludes tariff agreement talks with Vietnam, India Supply Chain Dive",
@@ -353,6 +336,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
+      "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNmh6ZG1UdHdWQm04WXRNakYwcGhaV3VIaXhxRTY0MnAxelByOW1HMXg0eWFiN25nMUtmckNWYnV3Wm1EbnRBRGFaNi1jOTVaa05nSXBMOUVTT1g2TDk5WUdMRnhQMmNlZGVFVjkxeWpUZDY2b0JZb3VhUzhGNzdqWjhpd19DVkVZaEhsSnVaUzNiSmxGeWhtTEkteURGRXRtZmROZXJpMVh6VFhWSGVzYTRCUHltbVNWUXVNSTZodVBKbXd0eWRLVkswU1Y4U3FVelB2aUN3?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "WSJ",
       "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
       "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
@@ -364,6 +362,22 @@
       ],
       "impact": "high",
       "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America - The White House (.gov)",
+      "summary": "President Trump’s Blockbuster G20 Summit Delivers Historic Trade and Security Wins for America The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMHlqS1VpMFRxSmxLeWowczhhajBTXzdITzViT1UySDBkUTBmN2VQUXVxT2J2WFJ3WDVfUG5Ma1VTV2pHcXJ2R3pMN2N5OWhqNktRS2xiR1lZbWhpT05XNFpod3h2S3hJa3k4a1UxUU1TeG8wTzQwc1FDTlJ3QUw1X1ZibllRUURKZU9NN21pcFJTT2dRcDF0X2NVTi1QSnRFZlFJVklKZ1FTYWY2M3FtMVVWWER1d1U3a3BNaVlR?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统轰动一时的 G20 峰会为美国带来了历史性的贸易和安全胜利 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
@@ -395,21 +409,6 @@
       ],
       "impact": "high",
       "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "G20 Summit 2026 – December 14, 2026 - The White House (.gov)",
-      "summary": "G20 Summit 2026 – December 14, 2026 The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBhaFBWQ2R3OEptT1FNYjA1MG41MlZVbHNFdFRmRHdBSjc5VEdJYXhTTmlQSUZiN0UxWlZjSWx3enJCQllwdjQzUlJ3MngwWk53c2VYSHpscTZvNXVyYVEzc2NiMjd0dVZiV0c2Ql9QLUp5aUpMMXRz?oc=5",
-      "published_at": "2026-12-14T08:00:00Z",
-      "date": "2026-12-14",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "2026 年 G20 峰会 – 2026 年 12 月 14 日 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
