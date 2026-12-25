@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T20:51:46Z",
+  "generated_at": "2026-12-25T21:21:40Z",
   "market_news": [
+    {
+      "headline": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It's Dragging the Whole Market Down",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNckFpa2VOdTBieU9qYUhlOE1xUW8wUlFOSFEtcFN6N2NrdWEyM3VKV0JtbXMwZUplemw1aGhYSmdEXzZiYUtBdTJibU85QWF5NXVZaTNvMnJPd0lRaWNpZkNORnMxWXczaG9BMXZZellaQnZQTEg5bUhKRmthZUF5b05JdWtxZ3U1X2VhNE9mdUpHTzZlNTZQa01abG93LU0tRFFkcmExUng3ZHFZc3F0UThVaXhvOU42U1dINVVDa0haUTZkenZyX0psNWYzQQ?oc=5",
+      "datetime": 1798232520,
+      "summary": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It's Dragging the Whole Market Down 24/7 Wall St.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026",
       "source": "24/7 Wall St.",
@@ -10,7 +20,8 @@
       "summary": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 24/7 Wall St.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "2025 年标准普尔 500 指数最佳股票中的三只股票在 2026 年再次翻倍"
+      "headline_cn": "2025 年标准普尔 500 指数最佳股票中的三只股票在 2026 年再次翻倍",
+      "sector_impacts": []
     },
     {
       "headline": "Warren Buffett Said This Is the Best Investment for Most People, and It Could Turn $500 per Month Into $1.7 Million",
@@ -20,7 +31,8 @@
       "summary": "Warren Buffett Said This Is the Best Investment for Most People, and It Could Turn $500 per Month Into $1.7 Million The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "沃伦·巴菲特表示，这对大多数人来说是最好的投资，每月 500 美元可以变成 170 万美元"
+      "headline_cn": "沃伦·巴菲特表示，这对大多数人来说是最好的投资，每月 500 美元可以变成 170 万美元",
+      "sector_impacts": []
     },
     {
       "headline": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
@@ -30,7 +42,8 @@
       "summary": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows 24/7 Wall St.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "策略师警告标普 500 指数可能下跌 15% 回到 3 月份低点"
+      "headline_cn": "策略师警告标普 500 指数可能下跌 15% 回到 3 月份低点",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
@@ -40,7 +53,8 @@
       "summary": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026 CryptoRank",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：2026 年罗素 2000 指数跑赢标准普尔 500 指数和纳斯达克指数"
+      "headline_cn": "今日股市：2026 年罗素 2000 指数跑赢标准普尔 500 指数和纳斯达克指数",
+      "sector_impacts": []
     },
     {
       "headline": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
@@ -50,7 +64,8 @@
       "summary": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "圣诞老人集会来得早吗？自 12 月 15 日以来，标准普尔 500 指数上涨了 6.6%。"
+      "headline_cn": "圣诞老人集会来得早吗？自 12 月 15 日以来，标准普尔 500 指数上涨了 6.6%。",
+      "sector_impacts": []
     },
     {
       "headline": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
@@ -60,7 +75,15 @@
       "summary": "Finland said Friday an object it shot down in its airspace two days ago was highly likely to have been a Russian cruise missile.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹"
+      "headline_cn": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
+      "sector_impacts": [
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "可选消费/汽车利空承压"
+        }
+      ]
     },
     {
       "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
@@ -70,7 +93,15 @@
       "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally www.stonex.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影"
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "Can A Santa Claus Rally Lift Wall Street’s 2026 Returns?",
@@ -80,7 +111,15 @@
       "summary": "Can A Santa Claus Rally Lift Wall Street’s 2026 Returns? Forbes Middle East",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "圣诞老人集会能否提升华尔街 2026 年的回报？"
+      "headline_cn": "圣诞老人集会能否提升华尔街 2026 年的回报？",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out",
@@ -90,7 +129,8 @@
       "summary": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "历史表明，如果熊市即将到来，避免这第一个错误的投资者将获胜"
+      "headline_cn": "历史表明，如果熊市即将到来，避免这第一个错误的投资者将获胜",
+      "sector_impacts": []
     },
     {
       "headline": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions.",
@@ -100,7 +140,15 @@
       "summary": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. www.stonex.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。"
+      "headline_cn": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "AI is accelerating cyberattacks. The playbook looks familiar",
@@ -110,17 +158,15 @@
       "summary": "Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "人工智能正在加速网络攻击。剧本看起来很熟悉"
-    },
-    {
-      "headline": "Gabelli Funds’ Justin Bergner Thinks Santa Rally Came Earlier This Year, Forecasts Range-Bound S&P 500 In Early 2027",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQVktCal9yWlNkVVBWcWp1a3NHSjVsdXlRdVc1U1VHNng5X0U4dzFaakJzT1N6MUpVbjlGSTdVRXlvUzF1VXpQbVpDN3J2SkVNQl9uZk9PMUdEUjBQeWFGbzlud292c0dILUd6dlBKRGNocFN4bUNCY3BnSXZTc0YtYUVPcEdVTkExclk1WlZFWGZZSVhFZGZtaHYyaDZaSVhBaTRCMVFqbGdJVjlqanhqYW5QVlFDYkhCd3NnNWZ3aml6U2lKRDFVS21COGIzUGtDZjJRSlJJVTh1RzFlSVdhZ3ZGV0hERzZvV3RNRDFra2NLWmZ0TjZ5c0xsbUhVUi1LMTNGNUtjNTRVZGczVXBr?oc=5",
-      "datetime": 1798193800,
-      "summary": "Gabelli Funds’ Justin Bergner Thinks Santa Rally Came Earlier This Year, Forecasts Range-Bound S&P 500 In Early 2027 Stocktwits",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "Gabelli Funds 的 Justin Bergner 认为今年圣诞老人集会会提前到来，并预测标普 500 指数将在 2027 年初区间波动"
+      "headline_cn": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "T-Mobile US Stock Rides A 6-Day Winning Streak To A 12% Gain",
@@ -130,7 +176,15 @@
       "summary": "T-Mobile US Stock Rides A 6-Day Winning Streak To A 12% Gain Trefis",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "T-Mobile 美国股票连续 6 天上涨，涨幅达 12%"
+      "headline_cn": "T-Mobile 美国股票连续 6 天上涨，涨幅达 12%",
+      "sector_impacts": [
+        {
+          "ticker": "XLC",
+          "name_zh": "通信服务",
+          "dir": "bullish",
+          "reason": "通信/互联网利好催化"
+        }
+      ]
     },
     {
       "headline": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
@@ -140,7 +194,15 @@
       "summary": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "华尔街策略师警告称，标准普尔 500 指数可能下跌 15% 至 3 月份低点"
+      "headline_cn": "华尔街策略师警告称，标准普尔 500 指数可能下跌 15% 至 3 月份低点",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
     },
     {
       "headline": "US stocks rise, closing a 2nd-straight winning week",
@@ -150,7 +212,8 @@
       "summary": "US stocks rise, closing a 2nd-straight winning week Northwest Arkansas Democrat-Gazette",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美股上涨，收盘连续第二周上涨"
+      "headline_cn": "美股上涨，收盘连续第二周上涨",
+      "sector_impacts": []
     },
     {
       "headline": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties",
@@ -160,7 +223,8 @@
       "summary": "The top Democrats in the US House of Representatives and the Senate spoke on Thursday to new Israeli Prime Minister Gadi Eisenkot.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "以色列总理艾森科特与民主党高层杰弗里斯和舒默通话以重置关系"
+      "headline_cn": "以色列总理艾森科特与民主党高层杰弗里斯和舒默通话以重置关系",
+      "sector_impacts": []
     },
     {
       "headline": "China stocks head for worst week in two months as tighter US chip curbs hit sentiment",
@@ -170,7 +234,15 @@
       "summary": "Chinese blue chips fell on Friday, poised to lose 2% for the week, as the prospect of tighter U.S. chip curbs dampened risk appetite.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国芯片限制收紧打击市场情绪，中国股市将迎来两个月来最糟糕的一周"
+      "headline_cn": "美国芯片限制收紧打击市场情绪，中国股市将迎来两个月来最糟糕的一周",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Copper faces a $332 billion mining investment gap even as prices slide",
@@ -180,7 +252,15 @@
       "summary": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "尽管价格下滑，铜仍面临 3320 亿美元的矿业投资缺口"
+      "headline_cn": "尽管价格下滑，铜仍面临 3320 亿美元的矿业投资缺口",
+      "sector_impacts": [
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
+        }
+      ]
     },
     {
       "headline": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
@@ -190,7 +270,8 @@
       "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "消息人士称，阿联酋“间谍谢赫”放弃了特朗普家族拟议的加密货币银行 49% 的股份"
+      "headline_cn": "消息人士称，阿联酋“间谍谢赫”放弃了特朗普家族拟议的加密货币银行 49% 的股份",
+      "sector_impacts": []
     },
     {
       "headline": "Business is booming in the year-round Christmas town",
@@ -200,7 +281,8 @@
       "summary": "Business owners have leaned into Christmas to drive tourism in Frankenmuth, Michigan. Now, the town wants to be a year-around destination.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "圣诞小镇一年四季生意兴隆"
+      "headline_cn": "圣诞小镇一年四季生意兴隆",
+      "sector_impacts": []
     },
     {
       "headline": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
@@ -210,7 +292,15 @@
       "summary": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains Reuters",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "由于贸易乐观和大型股上涨，华尔街在平安夜收高"
+      "headline_cn": "由于贸易乐观和大型股上涨，华尔街在平安夜收高",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
@@ -220,7 +310,8 @@
       "summary": "U.S. equities closed higher on Thursday as investors bet a year-end comeback will continue during the few days known for a seasonal 'Santa Claus' rally.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "股市在缩短的交易时间内收高，激发了年底圣诞老人反弹的希望"
+      "headline_cn": "股市在缩短的交易时间内收高，激发了年底圣诞老人反弹的希望",
+      "sector_impacts": []
     },
     {
       "headline": "Oil slips as Trump eases Iran fears, but set for big annual gain",
@@ -230,7 +321,8 @@
       "summary": "Oil eased on Thursday after President Trump ruled out immediate military action against Iran, reducing ​concerns over further disruptions ​to Middle East supply",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普缓解对伊朗的担忧，油价下跌，但年度涨幅有望大幅增加"
+      "headline_cn": "特朗普缓解对伊朗的担忧，油价下跌，但年度涨幅有望大幅增加",
+      "sector_impacts": []
     },
     {
       "headline": "Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s reign fades’",
@@ -240,7 +332,15 @@
       "summary": "Major sales growth is in Broadcom's future and the stock will benefit, Burry believes",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (Broadcom) 是自然的赢家”"
+      "headline_cn": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (Broadcom) 是自然的赢家”",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "From squishies to PAW Patrol, three ways investors can play the toy boom in 2027",
@@ -250,7 +350,8 @@
       "summary": "As the toy industry continues to benefit from a combination of tailwinds, stocks like Mattel, Five Below and Spin Master are bound for a boost, analysts say.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "从粘糊糊到狗狗巡逻队，投资者可以通过三种方式参与 2027 年玩具热潮"
+      "headline_cn": "从粘糊糊到狗狗巡逻队，投资者可以通过三种方式参与 2027 年玩具热潮",
+      "sector_impacts": []
     },
     {
       "headline": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
@@ -260,7 +361,15 @@
       "summary": "FirstMark Capital founder and partner Rick Heitzmann says he's aggressively investing in cybersecurity names due to the meteoric rise in AI-driven attacks.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "Airbnb 早期投资者 Rick Heitzmann 表示，武器化人工智能使网络安全成为 2027 年的首要任务"
+      "headline_cn": "Airbnb 早期投资者 Rick Heitzmann 表示，武器化人工智能使网络安全成为 2027 年的首要任务",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "This unloved retail stock is one of the great capital return stories. Investors are sticking with it",
@@ -270,7 +379,8 @@
       "summary": "Kelly Evans breaks down the long-term return story for Williams Sonoma. Investors tell her they are sticking with it despite a down year.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "这种不受欢迎的零售股票是伟大的资本回报故事之一。投资者仍在坚持"
+      "headline_cn": "这种不受欢迎的零售股票是伟大的资本回报故事之一。投资者仍在坚持",
+      "sector_impacts": []
     },
     {
       "headline": "12 anonymous executives predict the events that will shake up sports and media in 2027",
@@ -280,7 +390,8 @@
       "summary": "12 anonymous media and sports executives each make one bold industry prediction for the new year.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "12 位匿名高管预测 2027 年将震撼体育和媒体的事件"
+      "headline_cn": "12 位匿名高管预测 2027 年将震撼体育和媒体的事件",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1532,5 +1643,219 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 5,
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "圣诞老人集会能否提升华尔街 2026 年的回报？",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "华尔街策略师警告称，标准普尔 500 指数可能下跌 15% 至 3 月份低点",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "由于贸易乐观和大型股上涨，华尔街在平安夜收高",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "T-Mobile 美国股票连续 6 天上涨，涨幅达 12%",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "尽管价格下滑，铜仍面临 3320 亿美元的矿业投资缺口",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
+            "reason": "可选消费/汽车利空承压"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 3,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "T-Mobile 美国股票连续 6 天上涨，涨幅达 12%",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "圣诞老人集会能否提升华尔街 2026 年的回报？",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "华尔街策略师警告称，标准普尔 500 指数可能下跌 15% 至 3 月份低点",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "由于贸易乐观和大型股上涨，华尔街在平安夜收高",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
+            "reason": "可选消费/汽车利空承压"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "尽管价格下滑，铜仍面临 3320 亿美元的矿业投资缺口",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      }
+    }
+  }
 }
