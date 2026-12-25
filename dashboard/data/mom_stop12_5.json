@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T14:08:32+00:00",
+  "generated_at": "2026-12-25T22:24:37+00:00",
   "strategy": {
     "id": "X16_THERM",
     "name": "X16_THERM",
@@ -22,7 +22,7 @@
     "max_drawdown_target": 0.25,
     "model_id": "deepseek-flash",
     "auto_fallback": false,
-    "last_signal_at": "2026-12-25T14:08:30+00:00",
+    "last_signal_at": "2026-12-25T22:24:36+00:00",
     "benchmark_status": "VERIFIED_20Y_FULL_TORTURE_AND_CLEAN_PIT",
     "pit_status": "CLEAN_DATE_ADDED_PIT_VERIFIED"
   },
@@ -72,7 +72,7 @@
     "realized_pnl": 0.0,
     "return_pct": -1.1694199999999988,
     "last_trade_date": "2026-12-24",
-    "last_update": "2026-12-24T22:24:35.717214+00:00",
+    "last_update": "2026-12-25T22:24:31.854181+00:00",
     "positions": [
       {
         "portfolio_id": "US-50000-001",
@@ -1161,9 +1161,9 @@
     ]
   },
   "runtime": {
-    "generated_at": "2026-12-25T14:08:32+00:00",
-    "last_signal_at": "2026-12-25T14:08:30+00:00",
-    "last_portfolio_update": "2026-12-24T22:24:35.717214+00:00",
+    "generated_at": "2026-12-25T22:24:37+00:00",
+    "last_signal_at": "2026-12-25T22:24:36+00:00",
+    "last_portfolio_update": "2026-12-25T22:24:31.854181+00:00",
     "stale": false
   }
 }

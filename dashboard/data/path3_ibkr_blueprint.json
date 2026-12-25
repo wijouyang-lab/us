@@ -1,6 +1,6 @@
 {
   "schema": "path3_ibkr_blueprint.v1",
-  "generated_at": "2026-12-24T22:31:33Z",
+  "generated_at": "2026-12-25T22:28:47Z",
   "asof_date": "2026-12-24",
   "dry_run_only": true,
   "never_submits_orders": true,
@@ -26,10 +26,10 @@
     ]
   },
   "capital_summary": {
-    "reference_equity_usd": 49475.37,
-    "allocated_equity_etf_usd": 43494.15,
-    "cash_reserve_usd": 5981.22,
-    "gross_exposure_pct": 87.91,
+    "reference_equity_usd": 49435.14,
+    "allocated_equity_etf_usd": 43464.47,
+    "cash_reserve_usd": 5970.67,
+    "gross_exposure_pct": 87.92,
     "ticket_count": 9,
     "stock_count": 3,
     "etf_count": 6
@@ -39,8 +39,8 @@
     "status_zh": "🟢 门控已开启 · 可部署 SPY 定义风险牛市看跌价差",
     "underlying": "SPY",
     "strategy": "Bull Put Credit Spread (30-45 DTE, ~20Δ Short / ~10Δ Long)",
-    "allocated_capital_usd": 8410.81,
-    "max_defined_risk_usd": 1979.01,
+    "allocated_capital_usd": 8403.97,
+    "max_defined_risk_usd": 1977.41,
     "max_defined_risk_pct": 4.0,
     "open_shadow_spreads": 2,
     "ibkr_order_type": "BAG (Combo LMT Credit · Cash-Backed)"
@@ -50,15 +50,15 @@
       "symbol": "UUP",
       "asset_class": "ETF",
       "side": "BUY",
-      "qty": 693,
+      "qty": 692,
       "integer_shares_only": true,
       "order_type": "LMT",
       "tif": "DAY",
       "ref_price": 29.68,
       "limit_price": 29.77,
       "target_weight_pct": 41.6,
-      "actual_weight_pct": 41.57,
-      "est_notional_usd": 20568.24,
+      "actual_weight_pct": 41.55,
+      "est_notional_usd": 20538.56,
       "stop_policy": "ETF_BLACKSWAN_-10%",
       "stop_price": 26.71,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
@@ -78,7 +78,7 @@
       "ref_price": 81.13,
       "limit_price": 81.37,
       "target_weight_pct": 38.36,
-      "actual_weight_pct": 38.21,
+      "actual_weight_pct": 38.24,
       "est_notional_usd": 18903.29,
       "stop_policy": "CASH_EXEMPT",
       "stop_price": null,
@@ -236,7 +236,7 @@
     {
       "name": "1.0x 零杠杆校验 (总仓位 ≤ 98%)",
       "passed": true,
-      "detail": "当前总仓位 87.91% · 留存现金 $5,981.22"
+      "detail": "当前总仓位 87.92% · 留存现金 $5,970.67"
     },
     {
       "name": "IBKR 纯整股约束 (无碎股)",
@@ -251,7 +251,7 @@
     {
       "name": "期权定义风险封顶 (≤ 4%)",
       "passed": true,
-      "detail": "最大风险 4.0% ($1,979)"
+      "detail": "最大风险 4.0% ($1,977)"
     },
     {
       "name": "IBKR 物理模拟锁 (DU前缀 + Localhost)",
@@ -264,7 +264,7 @@
     {
       "gate": "20 交易日实盘对账健康观察",
       "done": false,
-      "progress": "11 / 20 交易日"
+      "progress": "12 / 20 交易日"
     },
     {
       "gate": "对账最大净值漂移 ≤ 1.5%",
@@ -274,7 +274,7 @@
     {
       "gate": "SPY 期权 VRP 影子账本前向跟踪",
       "done": false,
-      "progress": "8 / 20 交易日"
+      "progress": "9 / 20 交易日"
     },
     {
       "gate": "所有 Dry-Run 风控预检 100% 通过",

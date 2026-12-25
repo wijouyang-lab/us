@@ -1,10 +1,10 @@
 {
   "schema": "sec_8k_alerts.v1",
-  "generated_at": "2026-12-24T22:31:38Z",
+  "generated_at": "2026-12-25T22:28:54Z",
   "lookback_days": 30,
   "tickers_scanned": 12,
   "critical_count": 2,
-  "high_count": 7,
+  "high_count": 9,
   "events": [
     {
       "ticker": "NCPL",
@@ -53,6 +53,18 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1120193/000119312526494468/d199371d8ka.htm"
     },
     {
+      "ticker": "ACN",
+      "form": "8-K",
+      "filing_date": "2026-12-07",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm"
+    },
+    {
       "ticker": "CBOE",
       "form": "8-K",
       "filing_date": "2026-12-07",
@@ -78,18 +90,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1579241/000110465926135275/tm2631097d1_8k.htm"
     },
     {
-      "ticker": "ACN",
-      "form": "8-K",
-      "filing_date": "2026-12-07",
-      "severity": "high",
-      "items": [
-        "5.02",
-        "9.01"
-      ],
-      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
-      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm"
-    },
-    {
       "ticker": "VEEV",
       "form": "8-K",
       "filing_date": "2026-12-03",
@@ -100,6 +100,31 @@
       ],
       "summary_zh": "Item 2.02: 季度业绩/指引发布 (Earnings 8-K)",
       "url": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261203.htm"
+    },
+    {
+      "ticker": "DIS",
+      "form": "8-K/A",
+      "filing_date": "2026-12-03",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000074/dis-20261123.htm"
+    },
+    {
+      "ticker": "DIS",
+      "form": "8-K",
+      "filing_date": "2026-12-03",
+      "severity": "high",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "summary_zh": "Item 5.02: CEO/CFO 或核心高管变动；Item 8.01: 其他重大监管/诉讼事项",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/dis-20261203.htm"
     },
     {
       "ticker": "NCPL",

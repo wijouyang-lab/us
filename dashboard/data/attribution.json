@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T22:31:35+00:00",
+  "generated_at": "2026-12-25T22:28:50+00:00",
   "asof_date": "2026-12-24",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
@@ -273,7 +273,7 @@
       {
         "date": "2026-08-17",
         "dd_pct": -3.77,
-        "nav": 57549.37
+        "nav": 57549.38
       },
       {
         "date": "2026-08-24",
@@ -1396,16 +1396,16 @@
     "equity_parity": {
       "csv_equity": 49415.29,
       "csv_cash": 961.94,
-      "broker_equity": 49435.14,
+      "broker_equity": 49431.99,
       "broker_cash": 1171.33,
-      "diff_usd": 19.85,
-      "diff_pct": 0.04
+      "diff_usd": 16.7,
+      "diff_pct": 0.034
     },
     "weighted_slippage_bps": 7.1,
     "rolling_health": {
-      "sessions_tracked": 12,
+      "sessions_tracked": 13,
       "max_abs_equity_diff_pct": 0.596,
-      "mean_slippage_bps": 6.5,
+      "mean_slippage_bps": 6.6,
       "live_readiness_gates": {
         "min_20_sessions": false,
         "max_drift_under_1pct": true,

@@ -1,7 +1,7 @@
 {
   "schema": "sec_edgar_deep.v1",
-  "generated_at": "2026-12-24T22:31:39Z",
-  "asof_date": "2026-12-24",
+  "generated_at": "2026-12-25T22:28:54Z",
+  "asof_date": "2026-12-25",
   "source": "SEC EDGAR Official REST XBRL API (data.sec.gov · $0 Free · edgartools-compatible)",
   "live_fetched_count": 10,
   "live_etf_holdings_exempt": [
@@ -189,23 +189,23 @@
       "verdict_zh": "稳健优质 (A)"
     },
     {
-      "ticker": "BDX",
-      "cik": "0000010795",
-      "company_name": "BECTON DICKINSON & CO",
-      "latest_periodic_form": "10-K",
-      "latest_periodic_date": "2026-11-24",
-      "period_end": "2026-06-30",
+      "ticker": "CCL",
+      "cik": "0000815097",
+      "company_name": "Carnival Corp Ltd.",
+      "latest_periodic_form": "10-Q",
+      "latest_periodic_date": "2026-09-29",
+      "period_end": "2026-08-31",
       "period_freq": "Q",
-      "revenue_b": 4.98,
-      "revenue_yoy_pct": 5.4,
-      "net_margin_pct": 7.6,
-      "fcf_b": 0.55,
+      "revenue_b": 8.44,
+      "revenue_yoy_pct": 3.5,
+      "net_margin_pct": 22.8,
+      "fcf_b": 0.7,
       "cash_to_debt": 0.05,
-      "latest_8k_date": "2026-12-09",
-      "latest_8k_desc_zh": "直接财务义务/融资 / 财务报表与附件",
-      "form4_count_90d": 16,
-      "quality_score": 59,
-      "verdict_zh": "中性观察 (B)"
+      "latest_8k_date": "2026-12-18",
+      "latest_8k_desc_zh": "业绩/财报发布 / 财务报表与附件",
+      "form4_count_90d": 3,
+      "quality_score": 67,
+      "verdict_zh": "稳健优质 (A)"
     }
   ]
 }
