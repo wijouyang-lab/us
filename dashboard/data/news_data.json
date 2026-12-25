@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T17:21:44Z",
+  "generated_at": "2026-12-25T17:36:43Z",
   "market_news": [
     {
       "headline": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
@@ -121,6 +121,23 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "S&P 500 Forecast: SPX falls as OpenAI concerns weigh on tech ahead of NFP",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPelJSUEZpMHhOWTk1S2ktSHpldFNidnhHVHNfWVEyaXhvdFZxX0FQVVpTN2lTdl94R3JQVWVnX1YwdDJJaHVQalhPa1ZHcXpQc2UwVEtkMWFzWlRzX19tWDRteXBVMTZOU1BnREtvV1BiZHlac2JrOFFnSFBrQm5qNG9TeW9CVUlBRVM2QzdVVFV6cmllY1pwYk5mcXRxS2tFSTUwR3JrcnNLSnNfQktQNi1yajVMMk9Ia0NJanlR?oc=5",
+      "datetime": 1798199604,
+      "summary": "S&P 500 Forecast: SPX falls as OpenAI concerns weigh on tech ahead of NFP Forex.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -266,17 +283,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "圣诞小镇一年四季生意兴隆",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUERRYjZoM3dDV2wwSkd0bWllcWloei03bGVUeHdLT3otT3o1bl9rMWhPc3ItUG9xZ0NQQWpBczJvUnZhclBNb2E2QjJsVDgybml6NFFxdENzelhSWTNyM1JJN2hyN2RFRUJIelM3Y3plZjFYRDVtajVBbGUzN1lGdFBHUnhvTXdEX2FKeUN2Mk1IWDdVNVVCanZnTnZabndQ?oc=5",
-      "datetime": 1798149420,
-      "summary": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio. Nasdaq",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "大型科技公司正在拖累市场走低。这就是为什么这对您的 ETF 投资组合很重要。",
       "sector_impacts": []
     },
     {
@@ -1671,6 +1677,30 @@
     ],
     "top_bearish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 4,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
@@ -1704,8 +1734,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 3,
-        "net_score": 0,
+        "bearish_count": 4,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
