@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T18:21:12Z",
+  "generated_at": "2026-12-25T18:36:19Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,15 +16,15 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 10,
-    "关税贸易": 12,
+    "白宫财政": 11,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
     {
@@ -119,6 +119,21 @@
       ],
       "impact": "high",
       "title_zh": "索尼击败了寻求分享特朗普关税退款的消费者诉讼 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "First Five Years Fund",
+      "title": "First Five Years Fund Responds To White House Proposed Action on Federal Child Care Policy - First Five Years Fund",
+      "summary": "First Five Years Fund Responds To White House Proposed Action on Federal Child Care Policy First Five Years Fund",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUEVZOTRjM29OQ2tZc0NZY0NFeFZQYjI2OHJuejZVT1hkbVdzZG5tZ2UwTW91Uy1SZVRkaHBCU0dWd3o3NTl6eWJnNlZaY0hoUDhNMW1jdWtmbTdHbFo0WTdtMW5jQVB0enR4dmhpenlsTjkwc0MwWTA5T0owQVQ0aEhxUHU1QUZYbExadk1rX1c5REtiSG0zd2FUUlFmdkd2Qmc?oc=5",
+      "published_at": "2026-12-21T17:33:54Z",
+      "date": "2026-12-21",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "第一个五年基金回应白宫关于联邦儿童保育政策的拟议行动 - 第一个五年基金"
     },
     {
       "category": "sec_regulatory",
@@ -348,21 +363,6 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
