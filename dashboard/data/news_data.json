@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T17:06:40Z",
+  "generated_at": "2026-12-25T17:21:44Z",
   "market_news": [
     {
       "headline": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
@@ -26,6 +26,24 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "可选消费/汽车利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNDlqOG9XU2tieF9jWmNFTGQwbl90MkdnUkhnS0N1dUdpckRDVXh6OWFnbHVuYUZDcDRrV3pUSjZkSEtNNW9jYXpaZlBiQ0ZHcFlNOXV4TGp3UWJ3VnRVZi1CS1MzZUpXa29tdnBxb2VhYnJCRDNSLXhKckFLSVozSk5lM3ZhTmFLTFFhUTZxcHhncnB6TkdzMjdJdFhyaV8wWklRWWRzMWtJSldhSU80aF9teUxiSzg?oc=5",
+      "datetime": 1798215134,
+      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally www.stonex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -251,22 +269,15 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 climbs 0.71% to 7,430.93 as Nasdaq and Dow extend two-session winning streak",
-      "source": "CEO Economy",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1IX0Y5QzgzSXhVNGhMajE4TVd4bWNwSnBBbVN6eUY2Sm14Uzh0SWoxN1NwZUg2ODJMeHRGN0ZUVlQyUXB0MXBtZWEyMnlRRlBKR3phUzRHZlY5b2hSVVZpYmpncWhZTWphNC1z?oc=5",
-      "datetime": 1798151400,
-      "summary": "S&P 500 climbs 0.71% to 7,430.93 as Nasdaq and Dow extend two-session winning streak CEO Economy",
-      "sentiment": "bullish",
+      "headline": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUERRYjZoM3dDV2wwSkd0bWllcWloei03bGVUeHdLT3otT3o1bl9rMWhPc3ItUG9xZ0NQQWpBczJvUnZhclBNb2E2QjJsVDgybml6NFFxdENzelhSWTNyM1JJN2hyN2RFRUJIelM3Y3plZjFYRDVtajVBbGUzN1lGdFBHUnhvTXdEX2FKeUN2Mk1IWDdVNVVCanZnTnZabndQ?oc=5",
+      "datetime": 1798149420,
+      "summary": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio. Nasdaq",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "纳斯达克和道琼斯指数延续两个交易日连涨，标普 500 指数上涨 0.71% 至 7,430.93 点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "大型科技公司正在拖累市场走低。这就是为什么这对您的 ETF 投资组合很重要。",
+      "sector_impacts": []
     },
     {
       "headline": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
@@ -317,17 +328,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "特朗普缓解对伊朗的担忧，油价下跌，但年度涨幅有望大幅增加",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Takes Off on a Christmas Eve Flight: Stock Market Today",
-      "source": "Kiplinger",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZVJpYV8ybjFPVFVZQThHR0NsaVRaR2xiVl9VZlBreTVUTXJaU1lLWjNQS0VObHl3d3NyQkxGUk1NNGtPZ1FBeUtqZXVPU3hvcnpvUWc5RTZ3Q0Zwclp1SFgwSlBtWk9BZWdaNHpOOVc5OUk0dF9JNVhzUFltd05EZGo3c1ltcmZicHc3OVFrVkJSRWlEa2JtY0xZNzV2X0JyYkNNalVTRFQzOE9Nb1E?oc=5",
-      "datetime": 1798135774,
-      "summary": "S&P 500 Takes Off on a Christmas Eve Flight: Stock Market Today Kiplinger",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数搭乘平安夜航班起飞：今日股市",
       "sector_impacts": []
     },
     {
@@ -1708,6 +1708,11 @@
         "net_score": 0,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
             "reason": "科技/半导体利空承压"
@@ -1715,11 +1720,6 @@
           {
             "dir": "bearish",
             "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国芯片限制收紧打击市场情绪，中国股市将迎来两个月来最糟糕的一周",
             "reason": "科技/半导体利空承压"
           }
         ]

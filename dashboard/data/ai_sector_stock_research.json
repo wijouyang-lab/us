@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-25T17:06:42Z",
+  "generated_at": "2026-12-25T17:21:47Z",
   "asof_date": "2026-12-24",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -149,6 +149,11 @@
         "net_score": 0,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
             "reason": "科技/半导体利空承压"
@@ -156,11 +161,6 @@
           {
             "dir": "bearish",
             "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国芯片限制收紧打击市场情绪，中国股市将迎来两个月来最糟糕的一周",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1037,6 +1037,11 @@
         "net_score": 0,
         "samples": [
           {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
             "reason": "科技/半导体利空承压"
@@ -1044,11 +1049,6 @@
           {
             "dir": "bearish",
             "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美国芯片限制收紧打击市场情绪，中国股市将迎来两个月来最糟糕的一周",
             "reason": "科技/半导体利空承压"
           }
         ]
