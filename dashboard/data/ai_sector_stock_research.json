@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-25T14:30:35Z",
+  "generated_at": "2026-12-25T14:37:28Z",
   "asof_date": "2026-12-24",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -112,10 +112,10 @@
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 / 强势",
       "bull_thesis_zh": "现役 X16_THERM 实盘持仓 63.5%；价格稳居 200 日年线上方，中长期趋势健康；63日动量 +3.7%（相对 SPY +7.7%）",
-      "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 6.55% · PCR(OI) 0.9",
+      "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 6.55% · PCR(OI) 0.93",
       "options_snapshot": {
         "atm_iv_pct": 6.55,
-        "pcr_oi": 0.9,
+        "pcr_oi": 0.93,
         "put_wall": 27.0,
         "call_wall": 30.0
       }

@@ -133,7 +133,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-25T14:30:35Z",
+  "updated_at": "2026-12-25T14:22:02Z",
   "asof_date": "2026-12-24",
   "last_action": "MAX_SPREADS_ACTIVE",
   "regime": {
