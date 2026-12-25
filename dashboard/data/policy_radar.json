@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T20:51:15Z",
+  "generated_at": "2026-12-25T21:06:14Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,8 +16,8 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 11,
     "白宫财政": 11,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
@@ -27,22 +27,6 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The Hill",
-      "title": "Trump signs documents imposing 100 percent tariff on anthracite coal - The Hill",
-      "summary": "Trump signs documents imposing 100 percent tariff on anthracite coal The Hill",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYzRLSnV6c2NRaGhpclJpRC1BdkVkS1l5N2tpMm1FMWtORzlLcHBHdlJNRnYzcE9NZ3hJdXdsUmRmaUlYM0tqSXBiTzVzSG5sYTAwdTVfMkdITm11UjRiN0htRVFXZUEwdWN1ZHZ3UDg0N1RtMmdQVTJsUEhWZkFoTkJScGtob2hEUXR6ajVVWGxGODZT0gGaAUFVX3lxTE9NLXdCOWNEWUFpN3VVdEppTEhfcXRCUlVKVC1PR1hvRWdGMWpqSm1fVTQ2OEVqeVlXMmFZVUwtT3dBTW0wVjZraEdzZEh6Q192UFB1Rk5GZnpXaW1OeEo4LVRaOWgwYkRHUkxHend2WDZtTzY0a1dSV2wtbzBvSkFtT3hSRC16LTN3Z0h6ZW5McDdTYWh6NWE4R0E?oc=5",
-      "published_at": "2026-12-25T00:38:00Z",
-      "date": "2026-12-25",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普签署文件对无烟煤征收 100% 关税 - The Hill"
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -61,21 +45,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "S&P Global",
-      "title": "US to impose 100% tariff on anthracite coal imports - S&P Global",
-      "summary": "US to impose 100% tariff on anthracite coal imports S&P Global",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSzZnWk4tS3FuZl9HNkpjV1RqX00zak9STGRJb0UyNV9laGR4WXU1T2dONzV5QlVHT3AyNHZvMnQ4SVYtRTEyUzdSUl9Wc19KN09nN0ZUQ0wtUUVibkk3TUQxNVBsSFJWODdfeDA5MHd1N2dzdkZ1T3dscFZ2NjEzLWFjYmNFdEpVQ2FuYjVsOUNiN2V6cHZRUnhyU0RDQ3JxYW9wNTAwYmVXR280dGo2d25EeDc0SmRDbFAwanNwWVJ5dTA?oc=5",
-      "published_at": "2026-12-23T11:26:15Z",
-      "date": "2026-12-23",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Nextgov/FCW",
       "title": "White House tells agencies to enforce existing laws on AI - Nextgov/FCW",
       "summary": "White House tells agencies to enforce existing laws on AI Nextgov/FCW",
@@ -87,6 +56,22 @@
       ],
       "impact": "medium",
       "title_zh": "白宫要求各机构执行现有的人工智能法律 - Nextgov/FCW"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Hill",
+      "title": "Trump imposes 100 percent tariff on coal used in steelmaking - The Hill",
+      "summary": "Trump imposes 100 percent tariff on coal used in steelmaking The Hill",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT1FwS084MElOTzhpNW15dGVONEhOalMwWVhZRkdHdnRqMlRUUlczUXF3alozTWxJdS05UnRpZlgtME1tMDFJbW5FMzdxd280RkRMR3pXR3RJdUM3U0ZjT2ZfQ01PM3kwSE5IZ2JMQ2ozdEttd2lFYVlVZXB4OTYwWkN2WDdmQi1aeXJuSUhOOWVDNEJCSEVuM2hB0gGfAUFVX3lxTE02dm4tdWdHaEVHUXA4NktiMDUyRElXNnVlWFJBNnpWWkpWdHZuR3dGMGJwbmtkVXNVLVhEampXQWNZeU8xcXZqeWM0eWdrNjREVDdyT0wzeEJxdGVqUmRqdHpSa2NHQi13eEdOMmI4VzA1LUxVc3VOOFE1Tlg3WThCdkt6NjhpRkQ1WGNLckRmbW12ZjhudW96RnFYR0dEWQ?oc=5",
+      "published_at": "2026-12-22T14:55:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
     },
     {
       "category": "whitehouse_tariff",
@@ -363,6 +348,21 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
+      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
