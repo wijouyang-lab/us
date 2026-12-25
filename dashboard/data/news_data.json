@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T14:21:50Z",
+  "generated_at": "2026-12-25T14:51:40Z",
   "market_news": [
     {
       "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
@@ -21,6 +21,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "当标准普尔 500 指数下跌时，Visa 和万事达卡股票在一个季度创下历史新高"
+    },
+    {
+      "headline": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions.",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOU3V4cXdsRU9fRzNKeHIzMkZtT1RBdGZZRTlIc0owb2YxQ3lOY0MtdDVCbkhFaFRyRS1GMWFoZUlQRU1UUFEyVnpXMUFtREJtS1BOM2poeFhESG9GcF9oSXhVM3NLZlBBc1dSSGlVV3hSSUc4a1RWRExKYVlfTTd0dWw2NVE0VkxfNGVMNm5RLWcteGNDai1nRG9JRTl0OVdiMFpuX3dnTklieXV1Rjd6QkxrdnBPRlJSeGtIY1N5cGJDUQ?oc=5",
+      "datetime": 1798202313,
+      "summary": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. www.stonex.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。"
     },
     {
       "headline": "AI is accelerating cyberattacks. The playbook looks familiar",
@@ -223,16 +233,6 @@
       "headline_cn": "从粘糊糊到狗狗巡逻队，投资者可以通过三种方式参与 2027 年玩具热潮"
     },
     {
-      "headline": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions.",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTDl0RVd4azJla0wzbTNPN2FnVXZFN2ZTTzhneHMzRUxWbkZTc2NnN2lZQkJva0syemlEWHlKNXZQRElOcEhIaHktMW9yZ3VWQlByU0pqdTNMbWxWTGRzZmdiUVFJV1FsV3VBUkp3NTYydFg3dGF4czNPT0drcG9yUmVXZFRUdXo1cVNKeVJkN3FybHY4amE0ZEtHUWNac1M5V1d1NXBsTmtBNmFrV29VSy1wNFp5eUxxVGRMNlJUMUQ?oc=5",
-      "datetime": 1798130723,
-      "summary": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. Forex.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。"
-    },
-    {
       "headline": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
@@ -301,7 +301,8 @@
             "dir": "bullish",
             "reason": "科技/半导体利好催化"
           }
-        ]
+        ],
+        "headline_cn": "X-Energy (XE) 抓住了圣诞老人的拉力浪潮"
       },
       {
         "headline": "Dividend Champion, Contender, And Challenger Highlights: Week Of December 27",
@@ -311,7 +312,8 @@
         "summary": "Dividend activity for Champions, Contenders and Challengers in the week of December 27 includes dividend changes and upcoming ex-dividend and pay dates.",
         "sentiment": "neutral",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "股息冠军、竞争者和挑战者亮点：12 月 27 日当周"
       },
       {
         "headline": "Oklo Is Up 10% in a Week While Vistra Is Up 14%: Which Is the Better Buy?",
@@ -334,7 +336,8 @@
             "dir": "bullish",
             "reason": "公用事业/电力利好催化"
           }
-        ]
+        ],
+        "headline_cn": "Oklo 一周内上涨 10%，而 Vistra 则上涨 14%：哪个更好买？"
       },
       {
         "headline": "PJM’s CEO Warns of a “Legitimate Reliability Threat” and Possible Outages in 2027. That’s Pricing Power for Constellation and Vistra",
@@ -344,7 +347,8 @@
         "summary": "Key TakeawaysPJM Interconnection’s latest capacity auction fell 16. 3 gigawatts short of its reliability requirement for the 2029/2030 delivery year, with controlled outages possible as early as summer 2027.",
         "sentiment": "bearish",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "PJM 首席执行官警告称，2027 年可能会出现“合法可靠性威胁”和停电。这就是 Constellation 和 Vistra 的定价能力"
       },
       {
         "headline": "Vistra Just Gained 14% in a Week on Amazon’s Nuclear Deal. Take Profits, or Buy More?",
@@ -361,7 +365,8 @@
             "dir": "bullish",
             "reason": "可选消费/汽车利好催化"
           }
-        ]
+        ],
+        "headline_cn": "受亚马逊核协议影响，瑞致达一周股价上涨 14%。获利了结，还是买入更多？"
       },
       {
         "headline": "Energy Transition Update - AI Drives Innovation In Automobiles And Robotics",
@@ -425,7 +430,8 @@
         "summary": "The final trades of the day with CNBC's Melissa Lee and the 'Fast Money' traders.",
         "sentiment": "neutral",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "最终交易：VST、AMZN、SOXX、DAL"
       },
       {
         "headline": "Amazon Goes Nuclear: What Its Power Deal Means for Vistra and X-Energy",
