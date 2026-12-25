@@ -1,7 +1,7 @@
 {
   "schema": "holding_dividends.v1",
-  "generated_at": "2026-12-24T23:51:10Z",
-  "asof_date": "2026-12-24",
+  "generated_at": "2026-12-25T00:06:05Z",
+  "asof_date": "2026-12-25",
   "has_active_notice": true,
   "events": [
     {
@@ -13,7 +13,7 @@
       "shares_csv": 210.45,
       "cash_broker_usd": 55.86,
       "cash_csv_usd": 55.98,
-      "status": "PENDING_PAYOUT",
+      "status": "PAID_RECENT",
       "source": "yfinance_dividends",
       "note": "yfinance 官方除息记录"
     },
@@ -35,13 +35,13 @@
   "summary": {
     "total_recent_div_broker_usd": 806.19,
     "total_recent_div_csv_usd": 810.06,
-    "pending_payout_broker_usd": 806.19,
-    "paid_recent_broker_usd": 0,
+    "pending_payout_broker_usd": 750.33,
+    "paid_recent_broker_usd": 55.86,
     "broker_equity_reported": 49435.14,
     "csv_equity_reported": 49415.29,
-    "broker_equity_with_pending_div": 50241.33,
+    "broker_equity_with_pending_div": 50185.47,
     "csv_equity_with_total_div": 50225.35,
-    "total_return_with_div_pct": 0.48
+    "total_return_with_div_pct": 0.37
   },
   "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；在途现金分红将于派息日（Pay Date）自动入账。"
 }
