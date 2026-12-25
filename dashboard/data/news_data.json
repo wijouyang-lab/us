@@ -1,7 +1,18 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-25T00:21:35Z",
+  "generated_at": "2026-12-25T00:36:42Z",
   "market_news": [
+    {
+      "headline": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+      "datetime": 1798158145,
+      "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "消息人士称，阿联酋“间谍谢赫”放弃了特朗普家族拟议的加密货币银行 49% 的股份",
+      "sector_impacts": []
+    },
     {
       "headline": "What to Expect from Global Financial Markets in 2027 – Wall Street Forecasts",
       "source": "Українські Національні Новини (УНН)",
@@ -10,17 +21,6 @@
       "summary": "What to Expect from Global Financial Markets in 2027 – Wall Street Forecasts Українські Національні Новини (УНН)",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-      "datetime": 1798153762,
-      "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "消息人士称，阿联酋“间谍谢赫”放弃了特朗普家族拟议的加密货币银行 49% 的股份",
       "sector_impacts": []
     },
     {
@@ -241,6 +241,17 @@
       ]
     },
     {
+      "headline": "Will Stocks Start 2027 Strong? Here's What 25 Years of S&P 500 History Suggests",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWDI3YjNvckxRYzlTc2JJcVlBSENvZkk4RDBCQTJraEFuWHZnaU9ORGJvNGtNRWxvY2ZoRG9mbzFHSXptZW1nSDBlVmZhLXdIQXdENjNESnBqXy1MSHE4TWxPNGRyekdzVGhUck9qZE05Y3lzWElSV0ZvTENzcTk3cW9KTFZidTFYVENaSnlYVERUV1lSMHVlWUV5eTBpdUFEZmhha3h4MnFOLWhmUG9z?oc=5",
+      "datetime": 1798127342,
+      "summary": "Will Stocks Start 2027 Strong? Here's What 25 Years of S&P 500 History Suggests The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "2027 年股市开局会强劲吗？标准普尔 500 指数 25 年的历史表明了什么",
+      "sector_impacts": []
+    },
+    {
       "headline": "Investors eye Fed minutes to close out volatile US stocks year",
       "source": "WTVB",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZDNfclYzdjJKcTJjVElZcVVNX20tUHJObzVTZnA0dmxWaXBqRFg3eTNrR0kzWXRRSjEzbl9HaG5jRlpNU1hPeS1ZcHFFenJNazRKUlNZSl9ZVElpakI3MnRvMjFLUFBxNGxJTnBBMDVPS0VMUklDeGN3c3gzU3NsNkV3ZHZzVmZUcTVBNzNkWGhUV0tWWUJFSQ?oc=5",
@@ -345,30 +356,6 @@
       "market_relevant": true,
       "headline_cn": "今日美国股市：核心 PCE 和美联储走势稳定，标普 500 指数期货小幅上涨",
       "sector_impacts": []
-    },
-    {
-      "headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
-      "datetime": 1798094477,
-      "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1591,14 +1578,14 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
+    "sectors_covered": 2,
     "top_bullish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 4,
         "bearish_count": 0,
-        "net_score": 5,
+        "net_score": 4,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1640,20 +1627,6 @@
             "reason": "金融/券商利空承压"
           }
         ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
       }
     ],
     "top_bearish": [],
@@ -1661,9 +1634,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 4,
         "bearish_count": 0,
-        "net_score": 5,
+        "net_score": 4,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1757,16 +1730,10 @@
       "XLU": {
         "ticker": "XLU",
         "name_zh": "公用事业",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 KOSPI 繁荣到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLB": {
         "ticker": "XLB",
