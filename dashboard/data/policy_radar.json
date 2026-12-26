@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T12:21:10Z",
+  "generated_at": "2026-12-26T12:36:08Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,7 +16,7 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 10,
+    "白宫财政": 11,
     "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
@@ -24,7 +24,7 @@
   },
   "high_impact_count": 23,
   "zh_translated_count": 48,
-  "zh_newly_translated": 1,
+  "zh_newly_translated": 0,
   "count": 48,
   "items": [
     {
@@ -139,17 +139,18 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "National Association of Home Builders | NAHB",
-      "title": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes - National Association of Home Builders | NAHB",
-      "summary": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes National Association of Home Builders | NAHB",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50QTNLTUJwWVUwWnc0MHhKTlphRjFYd3RTQzVQTm9kZTZFSTVwUUxyUV9jSm5nQWNhYnNjTkJlNXpRM01TbmlCcU9KUXpQWWVCakVCcWIxQjA0QQ?oc=5",
-      "published_at": "2026-12-18T22:00:06Z",
+      "publisher": "Reuters",
+      "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
+      "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+      "published_at": "2026-12-18T23:15:03Z",
       "date": "2026-12-18",
       "tags": [
-        "关税贸易"
+        "关税贸易",
+        "白宫财政"
       ],
       "impact": "high",
-      "title_zh": "NAHB 联盟敦促政府推迟 1 月 1 日加息 - 全国住宅建筑商协会NAHB"
+      "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
