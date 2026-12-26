@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T20:36:09Z",
+  "generated_at": "2026-12-26T20:51:13Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,7 +16,7 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 9,
+    "白宫财政": 8,
     "宏观政策": 1,
     "关税贸易": 11,
     "金融监管": 10,
@@ -61,6 +61,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "S&P Global",
+      "title": "US to impose 100% tariff on anthracite coal imports - S&P Global",
+      "summary": "US to impose 100% tariff on anthracite coal imports S&P Global",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSzZnWk4tS3FuZl9HNkpjV1RqX00zak9STGRJb0UyNV9laGR4WXU1T2dONzV5QlVHT3AyNHZvMnQ4SVYtRTEyUzdSUl9Wc19KN09nN0ZUQ0wtUUVibkk3TUQxNVBsSFJWODdfeDA5MHd1N2dzdkZ1T3dscFZ2NjEzLWFjYmNFdEpVQ2FuYjVsOUNiN2V6cHZRUnhyU0RDQ3JxYW9wNTAwYmVXR280dGo2d25EeDc0SmRDbFAwanNwWVJ5dTA?oc=5",
+      "published_at": "2026-12-23T11:31:21Z",
+      "date": "2026-12-23",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Nextgov/FCW",
       "title": "White House tells agencies to enforce existing laws on AI - Nextgov/FCW",
       "summary": "White House tells agencies to enforce existing laws on AI Nextgov/FCW",
@@ -72,22 +87,6 @@
       ],
       "impact": "medium",
       "title_zh": "白宫要求各机构执行现有的人工智能法律 - Nextgov/FCW"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
-      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
-      "published_at": "2026-12-21T21:41:00Z",
-      "date": "2026-12-21",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
