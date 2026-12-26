@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-26T05:21:38Z",
+  "generated_at": "2026-12-26T05:36:43Z",
   "market_news": [
     {
       "headline": "Santa Claus Rally As 2026 Comes To A Close",
@@ -86,17 +86,6 @@
       ]
     },
     {
-      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
-      "datetime": 1798232677,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
-      "sector_impacts": []
-    },
-    {
       "headline": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
       "source": "24/7 Wall St.",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFQzdHFJOXV0TXlId2d2ZmcwLTB1dHFmYnNSTnN4QjZxa3ZCOHFsR3dDM3l4WnFEZFZFSmxTUnhNV2xzZjJJWXVvZlhraER6cmV6ODQwZUV5R09HVUVHVTRrRXRkT2lxa0dIM0hGZjQxQUZCQ2VTLWc5cFZUMERiR0ttZDVhVDdkNFh3empGcWhoRERqZ0pvNEMzdkNiaEVMRFFRVlpVVVZMTDZN?oc=5",
@@ -133,6 +122,24 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "可选消费/汽车利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
+      "datetime": 1798213065,
+      "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -1624,8 +1631,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 5,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1634,12 +1641,12 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
+            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1678,8 +1685,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 5,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1688,12 +1695,12 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
+            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
             "reason": "科技/半导体利空承压"
           }
         ]
