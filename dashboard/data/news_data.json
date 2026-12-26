@@ -1,13 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-26T05:52:02Z",
+  "generated_at": "2026-12-26T06:06:40Z",
   "market_news": [
     {
-      "headline": "Santa Claus Rally As 2026 Comes To A Close",
+      "headline": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+      "datetime": 1798264801,
+      "summary": "Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Economy And Stock Market Outlook For 2027 (Upgrade)",
       "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWTNmMS1QdEZWZExURG1IOE1OdVh3dS1BOWZwdUU3dk95bEx1dE1Mb2pSYmZuQWJ6N21UbkhteFBvZ0Fvc2tESE9lQ01LcXM5UUh6WWFRcGVxSHhTY2I2OVlOcVFCYTJCS0N3dzV3SG9zZnNzOG93X0dDYlUzaEFScnJ0eXFYcXZC?oc=5",
-      "datetime": 1798257300,
-      "summary": "Santa Claus Rally As 2026 Comes To A Close Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPYjlKTWVUSHVNNlhBRVNkXzR3Y2hVanpsMXdJa2tkN2R2NlNuX0xobjRRbXlheU5KMWVIVVZJN3VsMXMzTGJmbFJ3S1VudEl6czFLcmMyeE1JZUxUN1VPd1pSN08tcElWSk80dEl6bGJIT09hYnh6NkVUYTJsMmcxbFpzaTdqcFdCd2c?oc=5",
+      "datetime": 1798262249,
+      "summary": "Economy And Stock Market Outlook For 2027 (Upgrade) Seeking Alpha",
       "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": []
@@ -15,7 +38,7 @@
     {
       "headline": "A year of market shocks leaves Wall Street split on 2027 trades",
       "source": "The Economic Times",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVjYxM2ItNlE3dHlGeHVqYUNRS1dmTmJEZkVrN1p6cGJHQ2NGV1ZhNUpLUVZCVTRObU5LdERZaHpERzlqZFVlYXh5V1NTYUZJSjMzaFBTYnBWVS1tNnlzTWNCR04wQ29kUlpob3J4NTV6UC1mcXZuMHhaa2VJVEwyakJpRnZzc2EtMGI5OGdRX0x4cHl4RFRRNmVLMHVXV3U0SzJ1TGQ2dmFtRmxRRVBZbkdxS1ZwMTg5WF9wazgzb0VPa3RkNFlaZU84cFhWSG5QU051M2VQcw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxOeHRTTzdJRGZZNGxKa1MwMkRybWl4TVFpT01jQlRUY2FIVHlLV2U4V0FMYW45bkxWNWZrNWt0WWROMnFIbzZNZmQ4YnpvVVlPVm95Q3RnOEZXbnFicFBxcFZmS2p1NTF5T0hoV2xKZDNuTzNuWk41aHc1MnN5Z1poZXBYcC1ZVVZ2amdwMW00MGpoSmU3MHlLUkc0eGp2ZWlKaW1zT1FVNXFPX0puSzZEVlVENU1kRDlqZ3JLd3J4UjFpdE9uOHY3bzVLOHg1Y1lGRkRDdW5TZGY1d0pYQS1BVWtLeTVSeXUzQm5QcFVzWFJqUWFiOFVQdmhFd0FUNFpwNE83VjROTEtCRnNTcmNEN085Z3l2MUEwTTFQQ3NRcmdPWUc4YlhiMzlWcFRHMFJ0TEhZWXUwRzJNU25fd1RjR9IB3AFBVV95cUxOVmdZY1ZnczlHX3pjNF9jRGthRmY2djhJZjdzU0owZzFZZzBxMXZCTjR5RjFmaFJNQnFDWjUwWlBpWDlJSUstdTlqeV9TUXI1dTdEXzdkRUh1a2hvVjRtUUhxc3FKSmFMbWQ5T0RqM3dBSndWLVpVXzB1Y3VzSXRyeXpuVWJieldiZE5EemY1Q3lBcmpYeDlhVXRnREljdEd2ZTRiR2NOTFc0TUZzaVE1U3I0dElJcy1CenVFSzQtenprRHhBZlYwbFpjY1dlbHdrc0RiMXI1SGRlOVpP?oc=5",
       "datetime": 1798253972,
       "summary": "A year of market shocks leaves Wall Street split on 2027 trades The Economic Times",
       "sentiment": "neutral",
@@ -32,17 +55,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "历史告诉我们，如果股市崩盘，恐慌性抛售通常会造成什么损失",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Kobeissi Letter: S&P 500 Overnight Returns Reach 14.2%, While Daytime Trading Loses 6.1%",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQYWFXYW0wZEZNem1VaUFGM2Z3TTUtdnRyblZ4QllSVDA1TGZVRzZsRF9ibzl2MEJET0M5akZFNVAyVEtpMTM5NGRXTzVHQUF3aG5Ja3Jpc0Vfa2xuYlBzMlNRYnRRR1BmQ2tlTTFQLUpReHB0cmdlVEo4RWlTcE0zYnRfT1c2RnR0WTBUeWFjTlF6cmt4UG5peHlUTjBaS0UtWGh6Z0lwWHdmb01uZjA5d1BJSGFtZXE3LThkbEppNVo1aFhUMTZrbnJYREJiMmtlRVFHUnl6OXZYY0VYRWZoYw?oc=5",
-      "datetime": 1798248000,
-      "summary": "Kobeissi Letter: S&P 500 Overnight Returns Reach 14.2%, While Daytime Trading Loses 6.1% TradingView",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "科贝西信函：标普 500 指数隔夜回报率达 14.2%，日间交易损失 6.1%",
       "sector_impacts": []
     },
     {
@@ -86,14 +98,14 @@
       ]
     },
     {
-      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
-      "datetime": 1798232677,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
-      "sentiment": "bullish",
+      "headline": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News",
+      "source": "Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxOMk9fVFZpaEg2RWh2TU5QX3p2VFVldnZoWmRWZVdfUnF5M1haVFFfQnB5WmtzRmQzMnU4dnkxZmdpcEFtZFEwSXlJcy16aTBqa1piNVh2clVGMG8taGUzdWV0dk1rTlcySmFPdy1rTEtzbXJCNGF6TVdXd2liYjh3Q20zR2EyWG5rU05tQlprWnlmZ2JvQnNUU21vT0N1ejRteml3bHB0M1pLYWpjLUlVSmlUam0xb3V2Rzk2VHJqZTI0bmo4bXpYU3ZZRndnOWZjR3ZRODZnQTNwT29kcHR3bEl3QjB3NUptMk5jLVk2REMtdWM3Q2VKeWFmaFM0UEY5eF9YSnFJZFdST3dQUmtLX2FLdzV3dXkzSFdUcnk0VU9zQ0V2bXpmUHNzZHl3OE9wdm1TYWpXYnVVQy1yRXR3elo1NFY?oc=5",
+      "datetime": 1798225650,
+      "summary": "S&P 500 Index(.SPX) Stock Price Today | Quotes & News Moomoo",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
+      "headline_cn": "今日标准普尔 500 指数 (.SPX) 股价 |行情与新闻",
       "sector_impacts": []
     },
     {
@@ -133,6 +145,24 @@
           "name_zh": "可选消费",
           "dir": "bearish",
           "reason": "可选消费/汽车利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
+      "datetime": 1798213065,
+      "summary": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter Stocktwits",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 NVDA、CSCO 很重要",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
         }
       ]
     },
@@ -351,17 +381,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "这种不受欢迎的零售股票是伟大的资本回报故事之一。投资者仍在坚持",
-      "sector_impacts": []
-    },
-    {
-      "headline": "12 anonymous executives predict the events that will shake up sports and media in 2027",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
-      "datetime": 1798121915,
-      "summary": "12 anonymous media and sports executives each make one bold industry prediction for the new year.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "12 位匿名高管预测 2027 年将震撼体育和媒体的事件",
       "sector_impacts": []
     }
   ],
@@ -1617,16 +1636,21 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
+    "sectors_covered": 4,
     "top_bullish": [],
     "top_bearish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 6,
+        "net_score": -4,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild pr",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "道琼斯指数下跌 100 点，纳斯达克指数上涨 84 点，标普 500 指数上涨 5 点",
@@ -1634,12 +1658,7 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1655,6 +1674,20 @@
             "dir": "bearish",
             "title": "尽管价格下滑，铜仍面临 3320 亿美元的矿业投资缺口",
             "reason": "原材料/金属利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild pr",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -1678,9 +1711,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 4,
-        "net_score": -2,
+        "bearish_count": 6,
+        "net_score": -4,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild pr",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "道琼斯指数下跌 100 点，纳斯达克指数上涨 84 点，标普 500 指数上涨 5 点",
@@ -1688,12 +1726,7 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：由于人工智能担忧影响美联储利率决定，标准普尔 500 指数下跌。",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能正在加速网络攻击。剧本看起来很熟悉",
+            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1710,9 +1743,15 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild pr",
+            "reason": "金融/券商利空承压"
+          }
+        ]
       },
       "XLE": {
         "ticker": "XLE",
