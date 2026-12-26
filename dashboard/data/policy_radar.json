@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T18:21:03Z",
+  "generated_at": "2026-12-26T18:36:11Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,7 +12,7 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
@@ -23,7 +23,7 @@
     "货币政策": 13
   },
   "high_impact_count": 23,
-  "zh_translated_count": 48,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -383,9 +383,9 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Federal Reserve Bank of St. Louis",
-      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Bank of St. Louis",
-      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Bank of St. Louis",
+      "publisher": "Federal Reserve Economic Data | FRED | St. Louis Fed",
+      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Economic Data | FRED | St. Louis Fed",
+      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Economic Data | FRED | St. Louis Fed",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcVFsb2FrZ2JDYU02amR5YjltbjM2dFo4NVlKbkYtd3d1dEdQVThzY0ZFM3NMWG8yMjdCS2xnay10TkltWjJGSnVNRmFGN19veFVmRXk3TW0wU1VZVS10YVVRTjlPZExucWpoRDVOM1FYSlRLd0FaREZaYmN0Zy1ZQ3M5UlNpMEtvY2p1VVk0RnIwSVg1WFE?oc=5",
       "published_at": "2026-12-14T08:00:00Z",
       "date": "2026-12-14",
@@ -393,7 +393,7 @@
         "货币政策"
       ],
       "impact": "high",
-      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+      "title_zh": ""
     },
     {
       "category": "whitehouse_tariff",
