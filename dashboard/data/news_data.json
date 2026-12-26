@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-26T07:21:35Z",
+  "generated_at": "2026-12-26T07:36:38Z",
   "market_news": [
     {
       "headline": "Ecuador landslides triggered by heavy rains kill 17",
@@ -170,6 +170,24 @@
       ]
     },
     {
+      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNDlqOG9XU2tieF9jWmNFTGQwbl90MkdnUkhnS0N1dUdpckRDVXh6OWFnbHVuYUZDcDRrV3pUSjZkSEtNNW9jYXpaZlBiQ0ZHcFlNOXV4TGp3UWJ3VnRVZi1CS1MzZUpXa29tdnBxb2VhYnJCRDNSLXhKckFLSVozSk5lM3ZhTmFLTFFhUTZxcHhncnB6TkdzMjdJdFhyaV8wWklRWWRzMWtJSldhSU80aF9teUxiSzg?oc=5",
+      "datetime": 1798215134,
+      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally www.stonex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "S&P 500 Could Fall To 6,800 In 2027, Warns Piper Sandler’s Craig Johnson — Why NVDA, CSCO Matter",
       "source": "Stocktwits",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZnM5VWhiLTdqUDhWb1ZLN2xWSmp1Zm1vck1pMy0yQXRGNjNmZ2tjMGtVc0gtYnRBVk9ISU1QamIxT0FNbGxvbHJIYWhtRzVJcmNENVFiMHdXU0l4NjFGUUpFaWdyQjl2Rnppdkp5V0l2VThXSzVtODJVMF9rdXFlVVE5MEhLa1lHTzB1SjVScWgydnRCVGx2eFdScVNpLTh6Z19TZGlQczRyQnJSM09IQTM1ZlVoVWwxMVlBay1lOVNhNHNLblpGWA?oc=5",
@@ -233,17 +251,6 @@
           "reason": "科技/半导体利空承压"
         }
       ]
-    },
-    {
-      "headline": "US stocks rise, closing a 2nd-straight winning week",
-      "source": "The Arkansas Democrat-Gazette",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQnE0WXhlcks1QUxVNEtzZ0tIU3BENWZpQzhzdVpIOE1BM3pDUmdhbG9IWHRTYmV5dkZFaU9RMU1tZVA5Sk9Lc19ZQ3JRaURteGZsT29FOFVhRmFvSF9raGRTekJRcnRJQ0lzTklkYktDaUxpMDV1YklicXg2Rm1VREZiUTlHQ2lrZ2pfWFFZbzJleEdydlBLTjRfcVI4THU1?oc=5",
-      "datetime": 1798184700,
-      "summary": "US stocks rise, closing a 2nd-straight winning week The Arkansas Democrat-Gazette",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "美股上涨，收盘连续第二周上涨",
-      "sector_impacts": []
     },
     {
       "headline": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties",
@@ -1634,9 +1641,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 5,
-        "net_score": -3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1649,9 +1656,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
-            "reason": "科技/半导体利空承压"
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1702,9 +1709,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 5,
-        "net_score": -3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1717,9 +1724,9 @@
             "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "Piper Sandler 的 Craig Johnson 警告称，标普 500 指数 2027 年可能跌至 6,800 点 — 为什么 N",
-            "reason": "科技/半导体利空承压"
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
