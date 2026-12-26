@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-26T23:21:35Z",
+  "generated_at": "2026-12-26T23:36:40Z",
   "market_news": [
     {
       "headline": "S&P 500 Price Prediction: Can the Index Reach 9,000 in 2027?",
@@ -43,6 +43,35 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "SpaceX 市值 2 万亿美元，但未进入标准普尔 500 指数。以下是它需要进入的条件。",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNc2lVMk9mNlprOU5MaFYyaFJubUFlajRVbk9MOGo1X2tsNERIU3hDT0pxaGgyWlBJanl3TjJMTGJfZjgwVEo5UVZIOWRST1o0eWxLSk1SVDJRczJEcUpnM3Uzbmx6ZWlYb3Y4Nk1tNUhjZEhmMV9ZMXM5WEtKMjV4QS1tZFRpNG1hSU8zeUQ4TnZmbzhGbnlBSmg1TDNXLXZwRFk2THJkWlZEVWk1b1d2bGNn?oc=5",
+      "datetime": 1798311165,
+      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "The Stock Market Just Flashed a Signal Seen Only 4 Times Since 1929. Here's What Investors Should Know.",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPc0FCWDl3c09VdlVTUG83eWZjcW5pcFBxM29WS3V4Z0x0YnFRcVhDenE4b1g4akh5cUhEWWY4aDZKOTNwZU5BMjVydzN0X3pocmxXZndkd21XckJQYzRIVTFqRUNhR1NoM3l4M0V0MmlUS1EtcFZ2N1doQ0l4N2V6NFVDZUNKUEVzMldjUFl3c1dxVGFmaGJWM2Q5Nnk2Vkd4YTNrNDFRRXVjTWx4OHYyaTJ4R2tON2VESE1RN3poUkhJMlJ6Q05GUGtuTzFLV0JJazk1TmoySTI3WjVFNjJTeXVPRm54eE5tT0pJbEJBQ0tCNGNUY0RRSFlKbDVrTUtDYk43T2dEeXJycTlCbFd2UFV4LWMtdDQ?oc=5",
+      "datetime": 1798309361,
+      "summary": "The Stock Market Just Flashed a Signal Seen Only 4 Times Since 1929. Here's What Investors Should Know. The Globe and Mail",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "股市刚刚闪现了自 1929 年以来仅出现过 4 次的信号。以下是投资者应该了解的内容。",
       "sector_impacts": []
     },
     {
@@ -102,24 +131,6 @@
       "market_relevant": true,
       "headline_cn": "2027 年标普 500 指数会达到 8,500 点还是 9,000 点？我不在乎。这 3 个数字更重要。",
       "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZVFSb0tmYmtadVFYQTJMM21Ccm1naFBadkhsVTZtYW1jN3gyZklJdDR0b3hlRl9DazNYbEIweC1Bd0RCUTI2ZkZGNzZMTUpPX3JoVDZmS1l6RldJcmFJRXNfUEpkV21wOVFjWHpoWXQweWhNWnc3clN4WFFucmllLXA3WHNtRFBBRXloTlFfVFFEUmNQcEVwTkhNWDFLS2xSRFdVZHFMa3B1QnlzV0RtMHVfU0Judw?oc=5",
-      "datetime": 1798298048,
-      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "S&P 500 Faces Worst Losing Streak in 85 Years",
@@ -232,17 +243,6 @@
           "reason": "金融/券商利空承压"
         }
       ]
-    },
-    {
-      "headline": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control?",
-      "source": "www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNYVVwN3Vuck1UUW5fRF80d3YyOWNxdm9EQ3FTNy03aEtKNTJ2UTZwNWlSc1VROGdSM001SDViZ3JLRFh0VWtQN1NjdEEyWjR2R3NyemZ1NjFyelR5X21FZGxQOF85Z016eHhFMWxjVDZjX3ZyNm43QTQyc0tfV3NPbUxBMFpKTG1QUU9jSE84ajc4YVlpendpUjRNRlNwN0ZmdWpIQU1valN3bkREZGVzM0Zfc1lQU2ZtOTRSZjQ4em1ZV0x4N3hLMnBxZm1NQVVSZ2l5aFBiMmt5dw?oc=5",
-      "datetime": 1798264605,
-      "summary": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? www.stonex.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "未来一周股市：华尔街复苏势头增强，但多头能否保持控制力？",
-      "sector_impacts": []
     },
     {
       "headline": "Trading the S&P 500",
@@ -1628,12 +1628,12 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "戴尔是 2026 年标准普尔 500 指数中表现最佳的科技股：涨势会持续吗？",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "title": "戴尔是 2026 年标准普尔 500 指数中表现最佳的科技股：涨势会持续吗？",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -1703,12 +1703,12 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "戴尔是 2026 年标准普尔 500 指数中表现最佳的科技股：涨势会持续吗？",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bullish",
-            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "title": "戴尔是 2026 年标准普尔 500 指数中表现最佳的科技股：涨势会持续吗？",
             "reason": "科技/半导体利好催化"
           },
           {
