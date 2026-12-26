@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T10:21:06Z",
+  "generated_at": "2026-12-26T10:36:17Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,33 +16,17 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
     "白宫财政": 11,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The Hill",
-      "title": "Trump signs documents imposing 100 percent tariff on anthracite coal - The Hill",
-      "summary": "Trump signs documents imposing 100 percent tariff on anthracite coal The Hill",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYzRLSnV6c2NRaGhpclJpRC1BdkVkS1l5N2tpMm1FMWtORzlLcHBHdlJNRnYzcE9NZ3hJdXdsUmRmaUlYM0tqSXBiTzVzSG5sYTAwdTVfMkdITm11UjRiN0htRVFXZUEwdWN1ZHZ3UDg0N1RtMmdQVTJsUEhWZkFoTkJScGtob2hEUXR6ajVVWGxGODZT0gGaAUFVX3lxTE9NLXdCOWNEWUFpN3VVdEppTEhfcXRCUlVKVC1PR1hvRWdGMWpqSm1fVTQ2OEVqeVlXMmFZVUwtT3dBTW0wVjZraEdzZEh6Q192UFB1Rk5GZnpXaW1OeEo4LVRaOWgwYkRHUkxHend2WDZtTzY0a1dSV2wtbzBvSkFtT3hSRC16LTN3Z0h6ZW5McDdTYWh6NWE4R0E?oc=5",
-      "published_at": "2026-12-25T00:38:00Z",
-      "date": "2026-12-25",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普签署文件对无烟煤征收 100% 关税 - The Hill"
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -57,6 +41,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普的宴会厅项目暴露了白宫严密保守的秘密 - 纽约时报中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel - The White House (.gov)",
+      "summary": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFA5RzRnNmhhd0FUaG1Lci12NGYtZ2ZRQnVNZHRIaFhHRURDdEpOV1VNS1hBczMwcjh5bWZKQkhjZ0RtODJCUGpPUi02UmhlY1BpU0ZCcFY5Q3RodWNyNzNwQ0FfT2dDOG5NRldQb21Uc041VzFJalFlTVR1WGJsSk5nd0FGN09PelBNVXpOR3I0SFdPcG5WV3lubmJ6TWh0dlp2LVBIb3NkaWVyX2ItTnB6aEpOUFJpaEdlVkhJb0ZJNkczZHhrTw?oc=5",
+      "published_at": "2026-12-22T23:48:31Z",
+      "date": "2026-12-22",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
