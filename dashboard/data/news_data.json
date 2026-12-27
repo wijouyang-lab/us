@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-27T17:21:44Z",
+  "generated_at": "2026-12-27T17:36:44Z",
   "market_news": [
     {
       "headline": "Will the Stock Market Crash in 2027? What History Says.",
@@ -244,22 +244,15 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxON3hNRXFyNUZBRldVTWFxcHRxTUZwaGZPRFRsZHZvbXFPRmFxdnNZanpjVlQzZVNienZUXzlYak52MlJDVzZzMVpsTXladk5GWUxRRTZUa0t2c3NHSjJnMlFRcnJtQzNPQVpFUW5vSkFDVlRhUDl1ZzB5MVF3ZW1YbDZsS0IxMEMyWU1qOTZNQmUzRXNQQlItM1NqX2k0bnJjNXdweHp5ZWhZbFVScFZwVmtn?oc=5",
-      "datetime": 1798321886,
-      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
-      "sentiment": "bullish",
+      "headline": "Fidelity Select Communication Services Portfolio Q3 2026 Commentary (FBMPX)",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTmJBZzkyOC13bWRhbkt4QTlSSkYxUzlqVTlLdG9jbnVBTE11V3J5REVwRW5yRFo2VVh6bzNCMzN6Z2lkU1NkV2hNLUhYRHNRel9iWkJjcGdEOG9CTjd3XzdEX0lWRUppM3Q3cS1Ub1pZNk91RlAxd1BEbjV1c0U1UjRFSHRKUFRHRXpNTGxkWlR3MHloNXBqbkVYdmJjWVA5cUdJY3RCeUN4bVI2?oc=5",
+      "datetime": 1798341300,
+      "summary": "Fidelity Select Communication Services Portfolio Q3 2026 Commentary (FBMPX) Seeking Alpha",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "富达精选通信服务投资组合 2026 年第三季度评论 (FBMPX)",
+      "sector_impacts": []
     },
     {
       "headline": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
@@ -1645,9 +1638,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1655,14 +1648,14 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1730,9 +1723,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1740,14 +1733,14 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
