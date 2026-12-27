@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-27T19:51:41Z",
+  "generated_at": "2026-12-27T20:06:38Z",
   "market_news": [
     {
       "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
@@ -193,17 +193,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Ed Yardeni Sees A Rocky Start To 2027, But Still Expects S&P 500 To Hit 8,500 — 'Worry But Be Happy'",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOR3YzQ2t6aTVXVEpjZ01hS2h5R2QxZGFZMHBGYmtUOUZHMVBLQjRKUlRHTUlBbzhRZ1ZoLTRSUEVfN2lRODdYOFcwTFlxbnVhV2hfRDB2Ynh0N1d3OGNsY09wZ2YzT0xCeWdvclY1c21tT21FaTdNbUpiSmktUkIzRW9wb05zWjh3NTlYX2ZEdTVOeGJsWFZjSjdkdTFtTmFDSkVCQzB3NDBhQ2NTNHBOSkd1eFVCOHM0bU9xZzZscGU2Znhjd1I2cVlDczJSLUtJM1prVUdCckdoR1k0bFlFT2VPUVBCOXFnNm5vTA?oc=5",
-      "datetime": 1798359749,
-      "summary": "Ed Yardeni Sees A Rocky Start To 2027, But Still Expects S&P 500 To Hit 8,500 — 'Worry But Be Happy' TradingView",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "艾德·亚德尼 (Ed Yardeni) 预计 2027 年开局不利，但仍预计标普 500 指数将触及 8,500 点——“担心但高兴”",
-      "sector_impacts": []
-    },
-    {
       "headline": "Pro-Netanyahu protesters clash with Israeli police, set fires",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/27/pro-netanyahu-protesters-clash-with-israeli-police-set-fires.html",
@@ -224,6 +213,36 @@
       "market_relevant": true,
       "headline_cn": "中国的相似汽车迫使西方汽车制造商在两条战线上展开战斗",
       "sector_impacts": []
+    },
+    {
+      "headline": "Warren Buffett Wrote, \"If You Wait for the Robins, Spring Will Be Over.\" History Says When the Stock Market Usually Bottoms in a Recession.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOdl8zRjJ2Z0phM3lldGI5ZlpWSTR1OFh2WGV5VkJLX2xwRG10V3BWNDdoSGRwQ2w0ci1nWXdHX1pZbmFsbzJWUUUwMEgzSXRrdTlHS2g0MEppWEVXMTdIdkRMQzBGYjZPZkZOU0tjQ3VDRDlLLXZJS21UWnhTN3VsNFdVRVozZWM0YmUwMkNVNWVHSUkyUzYyZXB4NHRxd3lvOXFtQUkzTktpenh2UUVwU3RCd3BTN0lTUUc0M3MybndIbm96eXBSZE1MXzNaTHhoc1lwdnZkZjRaTzR5cFRWajgzalplZ3NCQWJQU0d4SHVWWk83N2FsUU9zbW1TZmZ3UXpDc1lfaw?oc=5",
+      "datetime": 1798350181,
+      "summary": "Warren Buffett Wrote, \"If You Wait for the Robins, Spring Will Be Over.\" History Says When the Stock Market Usually Bottoms in a Recession. The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "信用风险与坏账担忧冲击金融"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "就业转弱拖累可选消费需求"
+        },
+        {
+          "ticker": "XLP",
+          "name_zh": "必选消费",
+          "dir": "bullish",
+          "reason": "衰退防御资金轮动至必选消费"
+        }
+      ]
     },
     {
       "headline": "Trading the S&P 500",
@@ -1615,9 +1634,67 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 3,
-    "top_bullish": [],
+    "sectors_covered": 4,
+    "top_bullish": [
+      {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+            "reason": "衰退防御资金轮动至必选消费"
+          }
+        ]
+      }
+    ],
     "top_bearish": [
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+            "reason": "就业转弱拖累可选消费需求"
+          },
+          {
+            "dir": "bearish",
+            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
+            "reason": "可选消费/汽车利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "嘉信理财 (Charles Schwab) 警告股市投资者 2027 年预期降低",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "本周美国股市：华尔街连续第二周上涨——圣诞老人涨势会再延续一周吗？",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "为什么美国就业创造停滞而华尔街却上涨？",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
       {
         "ticker": "XLK",
         "name_zh": "科技",
@@ -1639,20 +1716,6 @@
             "dir": "bullish",
             "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
             "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
-            "reason": "可选消费/汽车利空承压"
           }
         ]
       }
@@ -1694,8 +1757,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
+        "bearish_count": 3,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1742,9 +1805,14 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+            "reason": "就业转弱拖累可选消费需求"
+          },
           {
             "dir": "bearish",
             "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
@@ -1755,10 +1823,16 @@
       "XLP": {
         "ticker": "XLP",
         "name_zh": "必选消费",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+            "reason": "衰退防御资金轮动至必选消费"
+          }
+        ]
       },
       "XLU": {
         "ticker": "XLU",
