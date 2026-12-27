@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T06:21:22Z",
+  "generated_at": "2026-12-27T06:36:04Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,18 +12,17 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 9,
-    "宏观政策": 1,
-    "关税贸易": 12,
+    "白宫财政": 10,
+    "关税贸易": 13,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -42,21 +41,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普的宴会厅项目暴露了白宫严密保守的秘密 - 纽约时报中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "MS NOW",
-      "title": "‘It’s Stephen Miller’s presidency’: Inside the new chief of staff’s tight grip - MS NOW",
-      "summary": "‘It’s Stephen Miller’s presidency’: Inside the new chief of staff’s tight grip MS NOW",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdkxWRjVkNUdlMVlWQlN3RTJhRFZkWGctUzJSZk1MQjZsV2k1OEZaMUxLRTBycXg2SE44Vm9EbzZHaURqeUpaUlptTzN5azlVUlFiYk1DS1RRRnFMNXVMYkNkYktvNlllR0dFcXdJUzBzNUlnbFFzWGx0WGlwR21BN0pYSHRWdjZQVFlXNGRmR2YwQQ?oc=5",
-      "published_at": "2026-12-24T02:04:00Z",
-      "date": "2026-12-24",
-      "tags": [
-        "宏观政策"
-      ],
-      "impact": "normal",
-      "title_zh": "“这是斯蒂芬·米勒的总统任期”：新任办公厅主任的严格控制内幕 - MS NOW"
     },
     {
       "category": "whitehouse_tariff",
@@ -166,6 +150,22 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Al Jazeera",
+      "title": "US government to extend Trump tariff refunds to small importers - Al Jazeera",
+      "summary": "US government to extend Trump tariff refunds to small importers Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd05LX3dRV0l1dEZ3RWZQRHpIZDI2UXRQbnNZbGFpNXo4TW1BT1JKaG9OMENuQkluVW5KZ3NxLTNBMS1KcmgtUms2Q0puczVPVnF1cW5aYW9mTXB4NUdQQnhVNVc4RFVLUW1DUEU1bjR6d0tDV0oyZlpkT2tOamJaTVZIVWVXMndxbkRwYk5EVVd4LUpsQVk4Qnc4T3RvaU8tTkxEVDlWaFJBYjB00gGyAUFVX3lxTE9ib1g1VDlvTjJDcDA3RG5IR3htOWxHdUdyR0xybmdPRnI4OHc5eXJMOWVabVdmVk81VUNUWjB1QV9SS21oY2g4Ri0ySlF2aEVQMmxLUUNJc1lOQVRCNXZORjkyZ05wVVVZWFZoTFV5ZHIyWFQwbTMyX0tDeGtVZjB3YVlXMjM4empDbHNlSW5obHpTMEpkV2lfbEJEVjlBYXJTeERLZjJ2UDdLY3FIenJVblE?oc=5",
+      "published_at": "2026-12-18T22:31:09Z",
+      "date": "2026-12-18",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国政府将向小型进口商提供特朗普关税退款 - 半岛电视台"
     },
     {
       "category": "sec_regulatory",
