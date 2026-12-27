@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T16:06:15Z",
+  "generated_at": "2026-12-27T16:21:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,12 +17,13 @@
   },
   "tag_counts": {
     "白宫财政": 10,
-    "关税贸易": 13,
+    "宏观政策": 1,
+    "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -41,6 +42,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普的宴会厅项目暴露了白宫严密保守的秘密 - 纽约时报中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "MS NOW",
+      "title": "‘It’s Stephen Miller’s presidency’: Inside the new chief of staff’s tight grip - MS NOW",
+      "summary": "‘It’s Stephen Miller’s presidency’: Inside the new chief of staff’s tight grip MS NOW",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdkxWRjVkNUdlMVlWQlN3RTJhRFZkWGctUzJSZk1MQjZsV2k1OEZaMUxLRTBycXg2SE44Vm9EbzZHaURqeUpaUlptTzN5azlVUlFiYk1DS1RRRnFMNXVMYkNkYktvNlllR0dFcXdJUzBzNUlnbFFzWGx0WGlwR21BN0pYSHRWdjZQVFlXNGRmR2YwQQ?oc=5",
+      "published_at": "2026-12-24T02:04:00Z",
+      "date": "2026-12-24",
+      "tags": [
+        "宏观政策"
+      ],
+      "impact": "normal",
+      "title_zh": "“这是斯蒂芬·米勒的总统任期”：新任办公厅主任的严格控制内幕 - MS NOW"
     },
     {
       "category": "whitehouse_tariff",
@@ -349,21 +365,6 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NPR",
-      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability - NPR",
-      "summary": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability NPR",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNmh6ZG1UdHdWQm04WXRNakYwcGhaV3VIaXhxRTY0MnAxelByOW1HMXg0eWFiN25nMUtmckNWYnV3Wm1EbnRBRGFaNi1jOTVaa05nSXBMOUVTT1g2TDk5WUdMRnhQMmNlZGVFVjkxeWpUZDY2b0JZb3VhUzhGNzdqWjhpd19DVkVZaEhsSnVaUzNiSmxGeWhtTEkteURGRXRtZmROZXJpMVh6VFhWSGVzYTRCUHltbVNWUXVNSTZodVBKbXd0eWRLVkswU1Y4U3FVelB2aUN3?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "厌倦了救助和关税损失的农民希望通过一项能够实现长期稳定的农业法案 - NPR"
     },
     {
       "category": "sec_regulatory",
