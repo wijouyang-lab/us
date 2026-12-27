@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T00:36:10Z",
+  "generated_at": "2026-12-27T00:51:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,14 +16,14 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 9,
+    "白宫财政": 10,
     "宏观政策": 1,
-    "关税贸易": 12,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -135,21 +135,6 @@
       ],
       "impact": "high",
       "title_zh": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "National Association of Home Builders | NAHB",
-      "title": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes - National Association of Home Builders | NAHB",
-      "summary": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes National Association of Home Builders | NAHB",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50QTNLTUJwWVUwWnc0MHhKTlphRjFYd3RTQzVQTm9kZTZFSTVwUUxyUV9jSm5nQWNhYnNjTkJlNXpRM01TbmlCcU9KUXpQWWVCakVCcWIxQjA0QQ?oc=5",
-      "published_at": "2026-12-18T22:00:06Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "NAHB 联盟敦促政府推迟 1 月 1 日加息 - 全国住宅建筑商协会NAHB"
     },
     {
       "category": "sec_regulatory",
@@ -290,6 +275,21 @@
       "title_zh": "2026 年自行车行业贸易和关税更新 - PeopleForBikes"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "HHS.gov",
+      "title": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable - HHS.gov",
+      "summary": "White House Senior Advisor for Addiction Recovery Kathryn Burgum Introduces ‘Strong Families. Healthy Futures.’ at White House Roundtable HHS.gov",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDUzNmV2WWZ5QzhTWUNmYjUwLUl4Q1JnRHo0amRwMmpBcDBGWE95bTRNM05nb1ZGMDFsT3lTRDlzTmpjc1RxVExxN2szemxqXzhQaG80dFZTemplVk9FTVFOZGRIYWJ2NXozTjBBQ3NDZVJKRzZoZlgzXzBUOVY3UjhGSGlQZEVqLTdIU053UUNmOGl2bmxuRjM1VFJoNzlMd1pBMElTS2xFaGppYTBzcXJFRWI?oc=5",
+      "published_at": "2026-12-16T08:00:00Z",
+      "date": "2026-12-16",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "白宫成瘾康复高级顾问凯瑟琳·伯格姆 (Kathryn Burgum) 介绍“坚强的家庭”。白宫圆桌会议上的“健康未来” - HHS.gov"
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -384,9 +384,9 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Federal Reserve Bank of St. Louis",
-      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Bank of St. Louis",
-      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Bank of St. Louis",
+      "publisher": "Federal Reserve Economic Data | FRED | St. Louis Fed",
+      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Economic Data | FRED | St. Louis Fed",
+      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Economic Data | FRED | St. Louis Fed",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcVFsb2FrZ2JDYU02amR5YjltbjM2dFo4NVlKbkYtd3d1dEdQVThzY0ZFM3NMWG8yMjdCS2xnay10TkltWjJGSnVNRmFGN19veFVmRXk3TW0wU1VZVS10YVVRTjlPZExucWpoRDVOM1FYSlRLd0FaREZaYmN0Zy1ZQ3M5UlNpMEtvY2p1VVk0RnIwSVg1WFE?oc=5",
       "published_at": "2026-12-14T08:00:00Z",
       "date": "2026-12-14",
@@ -394,7 +394,7 @@
         "货币政策"
       ],
       "impact": "high",
-      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
+      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 美联储经济数据 |弗雷德 |圣路易斯联储"
     },
     {
       "category": "whitehouse_tariff",
