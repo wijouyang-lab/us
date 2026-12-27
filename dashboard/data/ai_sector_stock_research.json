@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-27T15:36:48Z",
+  "generated_at": "2026-12-27T15:51:52Z",
   "asof_date": "2026-12-24",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "6aad7080fd7cace7",
+  "llm_input_hash": "103fdbf30add69d1",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -130,30 +130,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 3,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "为什么美国就业创造停滞而华尔街却上涨？",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "信用风险与坏账担忧冲击金融"
-          },
-          {
-            "dir": "bearish",
-            "title": "地区银行股刚刚触及 KRE 20 年历史上相对于标准普尔 500 指数的最低点",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
@@ -169,6 +145,30 @@
             "dir": "bearish",
             "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
             "reason": "可选消费/汽车利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 3,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "US stock markets this week: Wall Street ends 2nd straight week in gree",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "为什么美国就业创造停滞而华尔街却上涨？",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
+            "reason": "信用风险与坏账担忧冲击金融"
           }
         ]
       }
@@ -209,10 +209,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 3,
-        "net_score": -2,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "US stock markets this week: Wall Street ends 2nd straight week in gree",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bullish",
             "title": "为什么美国就业创造停滞而华尔街却上涨？",
@@ -222,11 +227,6 @@
             "dir": "bearish",
             "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
             "reason": "信用风险与坏账担忧冲击金融"
-          },
-          {
-            "dir": "bearish",
-            "title": "地区银行股刚刚触及 KRE 20 年历史上相对于标准普尔 500 指数的最低点",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -313,7 +313,7 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.41、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 35分)、原材料(XLB 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.41、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 37分)、原材料(XLB 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -725,21 +725,26 @@
       "ret_63d_pct": 2.3,
       "rel_spy_63d_pct": 6.33,
       "above_sma200": true,
-      "composite_score": 59.8,
+      "composite_score": 61.6,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "价强期权警惕（防回调）",
       "pillars": {
         "trend": 73.8,
         "macro": 76.0,
-        "news": 28.0,
+        "news": 39.0,
         "options": 38.0
       },
       "news_catalyst": {
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 3,
-        "net_score": -2,
+        "net_score": -1,
         "samples": [
+          {
+            "dir": "bullish",
+            "title": "US stock markets this week: Wall Street ends 2nd straight week in gree",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bullish",
             "title": "为什么美国就业创造停滞而华尔街却上涨？",
@@ -749,11 +754,6 @@
             "dir": "bearish",
             "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
             "reason": "信用风险与坏账担忧冲击金融"
-          },
-          {
-            "dir": "bearish",
-            "title": "地区银行股刚刚触及 KRE 20 年历史上相对于标准普尔 500 指数的最低点",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -771,7 +771,7 @@
         "signal_zh": "看跌未平仓偏高 (PCR 1.69) · 机构偏防御对冲 · Put Wall 支撑 $55 / Max Pain $55 / Call Wall 阻力 $57.5"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +6.3%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
+      "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +6.3%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
       "bear_risk_zh": "近24h新闻出现 3 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.1% (IV 15.38%)。",
       "key_levels": {
         "close": 56.1,
@@ -1207,18 +1207,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 89.89,
-      "composite_score": 71.7,
+      "composite_score": 72.1,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.6,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 50.0,
         "event_safety": 55.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $89.89 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1234,13 +1234,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 69.4,
+      "composite_score": 69.8,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 94.3,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 38.0,
         "event_safety": 55.0
       },
@@ -1257,7 +1257,7 @@
         "options_regime": "INSTITUTIONAL_HEDGING",
         "signal_zh": "看跌未平仓偏高 (PCR 1.48) · 机构偏防御对冲 · Put Wall 支撑 $340 / Max Pain $370 / Call Wall 阻力 $385"
       },
-      "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±8.3%（ATM IV 31.11%，PCR 1.48）；筹码墙参考：Put Wall 支撑 $340.0 / Max Pain $370.0 / Call Wall 阻力 $385.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $340.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1692,18 +1692,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 89.89,
-      "composite_score": 71.7,
+      "composite_score": 72.1,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.6,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 50.0,
         "event_safety": 55.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $89.89 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1719,13 +1719,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 69.4,
+      "composite_score": 69.8,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 94.3,
-        "sector_tailwind": 59.8,
+        "sector_tailwind": 61.6,
         "options": 38.0,
         "event_safety": 55.0
       },
@@ -1742,7 +1742,7 @@
         "options_regime": "INSTITUTIONAL_HEDGING",
         "signal_zh": "看跌未平仓偏高 (PCR 1.48) · 机构偏防御对冲 · Put Wall 支撑 $340 / Max Pain $370 / Call Wall 阻力 $385"
       },
-      "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±8.3%（ATM IV 31.11%，PCR 1.48）；筹码墙参考：Put Wall 支撑 $340.0 / Max Pain $370.0 / Call Wall 阻力 $385.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $340.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
