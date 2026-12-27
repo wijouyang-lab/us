@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-27T15:06:42Z",
+  "generated_at": "2026-12-27T15:21:42Z",
   "market_news": [
     {
       "headline": "I’ve worked with over 1,000 kids. The best way to help when your child is nervous—at every age",
@@ -61,6 +61,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "未来一周股市：标准普尔 500 指数最后一天连续 5 次下跌",
+      "sector_impacts": []
+    },
+    {
+      "headline": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5",
+      "datetime": 1798372800,
+      "summary": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally Yahoo Finance",
+      "sentiment": "bullish",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -200,6 +210,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxON3hNRXFyNUZBRldVTWFxcHRxTUZwaGZPRFRsZHZvbXFPRmFxdnNZanpjVlQzZVNienZUXzlYak52MlJDVzZzMVpsTXladk5GWUxRRTZUa0t2c3NHSjJnMlFRcnJtQzNPQVpFUW5vSkFDVlRhUDl1ZzB5MVF3ZW1YbDZsS0IxMEMyWU1qOTZNQmUzRXNQQlItM1NqX2k0bnJjNXdweHp5ZWhZbFVScFZwVmtn?oc=5",
+      "datetime": 1798321886,
+      "summary": "S&P 500 outlook: US-China chip tensions cloud the Santa Claus rally Forex.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
@@ -249,28 +277,6 @@
           "reason": "金融/券商利空承压"
         }
       ]
-    },
-    {
-      "headline": "Will the S&P 500 Rise in 2027? History and the Fed Disagree",
-      "source": "BeInCrypto",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rRUZtbS0tQmQ4cEZUOFpBb1l4S0NTWDV2c2tINHYyV3dfUVhuVXc0M0tJYURRNjk5aXYwZm5obTQxRlZCX182Z3pqTjBlWFN3R2NCSERyNmJuNkFjNDduOHdwUGJkLWhQTmc?oc=5",
-      "datetime": 1798298029,
-      "summary": "Will the S&P 500 Rise in 2027? History and the Fed Disagree BeInCrypto",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2027 年标普 500 指数会上涨吗？历史与美联储的分歧",
-      "sector_impacts": []
-    },
-    {
-      "headline": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQUJ6UnRaVjNzbkp2NGRHa1liUUhPV0ZNWlF6NFZNRWktNC02Q1RyYTFzRzhjWDNUclZGTENBekVXTkFkZGFVN3J1U3Z4ckQwbXlaa0lKWHlPTjVuRmZ0eWxjeHRhbmlYWEVmbk1YRlJrQW1SR1R6Q0ptSTVQRmdZQ1RIVGVBYUxkR0JBMFlFTzZ3SUk4TEQ0SFg5YUtOamRpcGNr?oc=5",
-      "datetime": 1798297680,
-      "summary": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year 24/7 Wall St.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "41% 的标普 500 指数股票今年未能跑赢国库券",
-      "sector_impacts": []
     },
     {
       "headline": "Goldman Sachs says these stocks are too attractive to ignore in 2027",
@@ -1634,9 +1640,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1644,14 +1650,14 @@
             "reason": "科技/半导体利好催化"
           },
           {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1719,9 +1725,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1729,14 +1735,14 @@
             "reason": "科技/半导体利好催化"
           },
           {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数展望：中美芯片紧张局势给圣诞老人涨势蒙上阴影",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
