@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-27T20:06:41Z",
+  "generated_at": "2026-12-27T20:21:47Z",
   "asof_date": "2026-12-24",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "103fdbf30add69d1",
+  "llm_input_hash": "20889b20a672800e",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -87,48 +87,14 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
-    "top_bullish": [
-      {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "衰退防御资金轮动至必选消费"
-          }
-        ]
-      }
-    ],
+    "sectors_covered": 3,
+    "top_bullish": [],
     "top_bearish": [
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "就业转弱拖累可选消费需求"
-          },
-          {
-            "dir": "bearish",
-            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
-            "reason": "可选消费/汽车利空承压"
-          }
-        ]
-      },
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "bullish_count": 1,
+        "bearish_count": 2,
         "net_score": -1,
         "sample_headlines": [
           {
@@ -142,9 +108,9 @@
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "为什么美国就业创造停滞而华尔街却上涨？",
-            "reason": "金融/券商利好催化"
+            "dir": "bearish",
+            "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -169,6 +135,20 @@
             "dir": "bullish",
             "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
             "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
+            "reason": "可选消费/汽车利空承压"
           }
         ]
       }
@@ -209,8 +189,8 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "bullish_count": 1,
+        "bearish_count": 2,
         "net_score": -1,
         "sample_headlines": [
           {
@@ -224,9 +204,9 @@
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "为什么美国就业创造停滞而华尔街却上涨？",
-            "reason": "金融/券商利好催化"
+            "dir": "bearish",
+            "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -258,14 +238,9 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "就业转弱拖累可选消费需求"
-          },
           {
             "dir": "bearish",
             "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
@@ -276,16 +251,10 @@
       "XLP": {
         "ticker": "XLP",
         "name_zh": "必选消费",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "衰退防御资金轮动至必选消费"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLU": {
         "ticker": "XLU",
@@ -313,7 +282,7 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.41、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 32分)、原材料(XLB 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.41、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 63分)、金融(XLF 62分)，承压板块为 信息技术 (科技)(XLK 32分)、原材料(XLB 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -659,63 +628,6 @@
       "ai_analyst_note": null
     },
     {
-      "ticker": "XLP",
-      "name_zh": "必选消费",
-      "group": "defensive",
-      "close": 89.01,
-      "ret_5d_pct": 1.12,
-      "ret_20d_pct": -3.56,
-      "ret_63d_pct": 8.47,
-      "rel_spy_63d_pct": 12.5,
-      "above_sma200": true,
-      "composite_score": 62.3,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "价强期权警惕（防回调）",
-      "pillars": {
-        "trend": 79.7,
-        "macro": 52.0,
-        "news": 61.0,
-        "options": 38.0
-      },
-      "news_catalyst": {
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "衰退防御资金轮动至必选消费"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-22",
-        "dte": 26,
-        "atm_iv_pct": 14.62,
-        "implied_move_pct": 3.9,
-        "pcr_oi": 2.46,
-        "iv_skew_pct": 1.51,
-        "put_wall": 88.0,
-        "max_pain": 90.0,
-        "call_wall": 91.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 2.46) · 机构偏防御对冲 · Put Wall 支撑 $88 / Max Pain $90 / Call Wall 阻力 $91"
-      },
-      "macro_fit_zh": "中性：当前【REFLATION】对 必选消费 影响相对温和",
-      "bull_thesis_zh": "站稳200日年线上方 (+4.3%)，63日相对SPY超额 +12.5%；近24h新闻录得 1 条直接利好催化。",
-      "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±3.9% (IV 14.62%)。",
-      "key_levels": {
-        "close": 89.01,
-        "put_wall": 88.0,
-        "max_pain": 90.0,
-        "call_wall": 91.0,
-        "vs_sma200_pct": 4.35
-      },
-      "ai_analyst_note": null
-    },
-    {
       "ticker": "XLF",
       "name_zh": "金融",
       "group": "cyclical",
@@ -736,8 +648,8 @@
         "options": 38.0
       },
       "news_catalyst": {
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "bullish_count": 1,
+        "bearish_count": 2,
         "net_score": -1,
         "samples": [
           {
@@ -751,9 +663,9 @@
             "reason": "金融/券商利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "为什么美国就业创造停滞而华尔街却上涨？",
-            "reason": "金融/券商利好催化"
+            "dir": "bearish",
+            "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
@@ -771,14 +683,65 @@
         "signal_zh": "看跌未平仓偏高 (PCR 1.69) · 机构偏防御对冲 · Put Wall 支撑 $55 / Max Pain $55 / Call Wall 阻力 $57.5"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +6.3%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
-      "bear_risk_zh": "近24h新闻出现 3 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.1% (IV 15.38%)。",
+      "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +6.3%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
+      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.1% (IV 15.38%)。",
       "key_levels": {
         "close": 56.1,
         "put_wall": 55.0,
         "max_pain": 55.0,
         "call_wall": 57.5,
         "vs_sma200_pct": 3.03
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLP",
+      "name_zh": "必选消费",
+      "group": "defensive",
+      "close": 89.01,
+      "ret_5d_pct": 1.12,
+      "ret_20d_pct": -3.56,
+      "ret_63d_pct": 8.47,
+      "rel_spy_63d_pct": 12.5,
+      "above_sma200": true,
+      "composite_score": 60.5,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "价强期权警惕（防回调）",
+      "pillars": {
+        "trend": 79.7,
+        "macro": 52.0,
+        "news": 50.0,
+        "options": 38.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-22",
+        "dte": 26,
+        "atm_iv_pct": 14.62,
+        "implied_move_pct": 3.9,
+        "pcr_oi": 2.46,
+        "iv_skew_pct": 1.51,
+        "put_wall": 88.0,
+        "max_pain": 90.0,
+        "call_wall": 91.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 2.46) · 机构偏防御对冲 · Put Wall 支撑 $88 / Max Pain $90 / Call Wall 阻力 $91"
+      },
+      "macro_fit_zh": "中性：当前【REFLATION】对 必选消费 影响相对温和",
+      "bull_thesis_zh": "站稳200日年线上方 (+4.3%)，63日相对SPY超额 +12.5%。",
+      "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±3.9% (IV 14.62%)。",
+      "key_levels": {
+        "close": 89.01,
+        "put_wall": 88.0,
+        "max_pain": 90.0,
+        "call_wall": 91.0,
+        "vs_sma200_pct": 4.35
       },
       "ai_analyst_note": null
     },
@@ -843,26 +806,21 @@
       "ret_63d_pct": 7.64,
       "rel_spy_63d_pct": 11.67,
       "above_sma200": true,
-      "composite_score": 56.2,
+      "composite_score": 58.0,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "价强期权警惕（防回调）",
       "pillars": {
         "trend": 85.5,
         "macro": 52.0,
-        "news": 28.0,
+        "news": 39.0,
         "options": 22.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "samples": [
-          {
-            "dir": "bearish",
-            "title": "沃伦·巴菲特写道：“如果你等待知更鸟，春天就会结束。”历史表明，股市通常会在经济衰退中触底。",
-            "reason": "就业转弱拖累可选消费需求"
-          },
           {
             "dir": "bearish",
             "title": "芬兰称本周早些时候击落的物体可能是俄罗斯巡航导弹",
@@ -885,7 +843,7 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +11.7%。",
-      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+9.69%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±5.72% (IV 21.43%)。",
+      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+9.69%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±5.72% (IV 21.43%)。",
       "key_levels": {
         "close": 119.01,
         "put_wall": 105.0,
@@ -1129,13 +1087,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 23.12,
-      "composite_score": 73.5,
+      "composite_score": 73.9,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.5,
-        "sector_tailwind": 56.2,
+        "sector_tailwind": 58.0,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1152,7 +1110,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.18) · 多头动能/Gamma助推 · Put Wall 支撑 $28 / Max Pain $29 / Call Wall 阻力 $34"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 56 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 58 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±8.55%（ATM IV 32.05%，PCR 0.18）；筹码墙参考：Put Wall 支撑 $28.0 / Max Pain $29.0 / Call Wall 阻力 $34.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $23.12 或有效击穿 Put Wall $28.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1614,13 +1572,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 23.12,
-      "composite_score": 73.5,
+      "composite_score": 73.9,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.5,
-        "sector_tailwind": 56.2,
+        "sector_tailwind": 58.0,
         "options": 72.0,
         "event_safety": 65.0
       },
@@ -1637,7 +1595,7 @@
         "options_regime": "CALL_SQUEEZE_BULLISH",
         "signal_zh": "看涨期权主导 (PCR 0.18) · 多头动能/Gamma助推 · Put Wall 支撑 $28 / Max Pain $29 / Call Wall 阻力 $34"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 56 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 58 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±8.55%（ATM IV 32.05%，PCR 0.18）；筹码墙参考：Put Wall 支撑 $28.0 / Max Pain $29.0 / Call Wall 阻力 $34.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $23.12 或有效击穿 Put Wall $28.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
