@@ -1,7 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T01:21:48Z",
+  "generated_at": "2026-12-28T01:36:43Z",
   "market_news": [
+    {
+      "headline": "Japan’s megabanks are betting billions on India’s credit boom",
+      "source": "CNBC Economy",
+      "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "datetime": 1798420943,
+      "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
     {
       "headline": "Stock futures are slightly lower ahead of final trading week of 2026: Live updates",
       "source": "CNBC Top News",
@@ -54,17 +72,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "2027 年股市面临一大明显风险。但历史表明，最大的风险可能难以想象。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock futures were little changed ahead of final trading week of 2026: Live updates",
-      "source": "CNBC",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1sNXB4djBvT1J1WDlVUGpjM3B0b0xYdC1HM0NNZ1NwWVN0eWxtaWU1d05jaktDcjZQWEJKYVdOTndMVmlZUUJIMUViM28yWXhwMnlNeElneXBJV2tfRms5MjgwWU1IaDRiUm1fVFRtX2Vja0Y3Vl9z0gF8QVVfeXFMUHVaN0xUNHpTU3dsMUR1NC16U3dja3JMNDN6OXktU20yMlMzS2lRNnB0c0ZicHQ1NXpLbF9lN0I4bTAyNVI4WEswaEN5bEpjd2ZfNlc2T0cxUW9DZ2k5TF9IbUkzcHJ1QkNUaG15bEtlRkZSNWx1clYzRDl0Mw?oc=5",
-      "datetime": 1798412760,
-      "summary": "Stock futures were little changed ahead of final trading week of 2026: Live updates CNBC",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2026 年最后交易周之前，股票期货几乎没有变化：实时更新",
       "sector_impacts": []
     },
     {
@@ -168,6 +175,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "以色列在杀害真主党军事指挥官后对黎巴嫩东部发动一波袭击",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 and Dow Jones Outlook: Top Stock Market News This Week",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObXhMVmppQTMyYWI3WUJuSWNJLVVFR1ZUSS1pM3ZlZktpMms3UkRyUHAzTlpYOUdjNnNjV0dBT29XbVYwTzdrdklwckdtaVBLZVh4eEROUXoyd2N0SjROdEx4Ukd3dVNjQTFnQjJETkhSQVAwTUl2NThGbUVuaEVDZGFDdC1JR0pwR0NGRXk2SF9ZWGFjaG9uUzNJRDdreUZycTVKOXlYZ3FQZ2JYUkRyaEQyNXNRZmk5UXo0?oc=5",
+      "datetime": 1798399807,
+      "summary": "S&P 500 and Dow Jones Outlook: Top Stock Market News This Week Benzinga",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数和道琼斯展望：本周热门股市新闻",
       "sector_impacts": []
     },
     {
@@ -343,24 +361,6 @@
       "market_relevant": true,
       "headline_cn": "消息人士称，阿联酋“间谍谢赫”放弃了特朗普家族拟议的加密货币银行 49% 的股份",
       "sector_impacts": []
-    },
-    {
-      "headline": "Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s reign fades’",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/24/michael-burry-buys-broadcom-says-it-is-natural-winner-as-nvidias-reign-fades.html",
-      "datetime": 1798134983,
-      "summary": "Major sales growth is in Broadcom's future and the stock will benefit, Burry believes",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (Broadcom) 是自然的赢家”",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1619,35 +1619,11 @@
     "top_bullish": [],
     "top_bearish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "嘉信理财 (Charles Schwab) 警告股市投资者 2027 年预期降低",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "本周美国股市：华尔街连续第二周上涨——圣诞老人涨势会再延续一周吗？",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 2,
-        "net_score": -1,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1658,11 +1634,6 @@
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1699,9 +1670,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 2,
-        "net_score": -1,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1712,11 +1683,6 @@
             "dir": "bearish",
             "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "迈克尔·伯里 (Michael Burry) 收购博通 (Broadcom)，表示“随着英伟达 (Nvidia) 统治地位的衰落，博通 (B",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1731,10 +1697,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 2,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bearish",
             "title": "嘉信理财 (Charles Schwab) 警告股市投资者 2027 年预期降低",
@@ -1744,11 +1715,6 @@
             "dir": "bullish",
             "title": "本周美国股市：华尔街连续第二周上涨——圣诞老人涨势会再延续一周吗？",
             "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能对迈阿密中央银行和瑞银集团发起攻击？一家银行对 2027 年的 10 个疯狂预测",
-            "reason": "金融/券商利空承压"
           }
         ]
       },
