@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T18:52:00Z",
+  "generated_at": "2026-12-28T19:06:55Z",
   "market_news": [
     {
       "headline": "Disney and General Motors rank among potential buyback winners heading into 2027, says Wolfe Research",
@@ -268,23 +268,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout",
-      "source": "NDTV Profit",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY3dRNXJJVE93akZXQ25WRFlMQ0lmN1RROTZzM1A5M09XdFhjaERQSEEtc0lKdGZFSDFSWHBDYzJ6Nk9ZZ2xrTDBoVUVKNXpDT2kzSUVOS2VfMVRiNThJaV8zdm1ZS1hnVndCbzkwVGVDX2hwTFNFOExnd094cmhOcEx3LUI2cXJ4MmEwOEVXN09YZVVlRDhrcUJIQXhJcGFiRDlMNXhxak1SRGNMODhOQkVKNy1TeHlRNGNUSWVuMmZtSnJzeXpkTE5n0gHSAUFVX3lxTFBjek0xNmZPR3JVOVdpWEU3eHlPZ0t3bHhGcUQ3cHBQbGZCNFlnc3NtOWdCQkdnWG51OXdNUlRGUEVPN1lBZkNhVmZqYTJNeDQ0eVJJZ25BbUFkdC1GNHpHOFZUelFGLWhteS1ueXVWNGN2ZzhnUGg0S1FPQ3hnWkNuQ3BiZlR2ZkZmeVhqVVI3VEpEVWNxa0NCbVFPY3k2ZjZYOTNUODU3SUtoV0hKdWhSSXptQUh6RXkza0ViWG5BLU56cER4eDJBN3RqeUswSENYZw?oc=5",
-      "datetime": 1798468756,
-      "summary": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout NDTV Profit",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
@@ -408,6 +391,23 @@
       "market_relevant": true,
       "headline_cn": "美国袭击古巴后石油期货飙升",
       "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED)",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNYzFvZFRtYzRiSjM4Qm9XanVNSVJKdzhXLTZlNFlkU1VkRTRpSjRjQ0c3bkpvd1lUTldoaVl0ZFB5TEZTeWJKaEswUWd5QlVxdmhqbkZ0Z1YwdEhZWVZaUTV1cnJUVDhHb0R5djFNNXNmYWd6c2JHSW1RWU02NXA4RkhLMHVHNkRjY2hnYUUxUkpYQkgzYWVyazROWWVEZVphOTVxc21UU21pT2NqV3FWWWh4QkxuZTVyQTNxcmphQVFRU2VRdWkzMjN5bWRBZnFMSnhmOEZlUnhQWkprcmgzTEJnLUhCa2pudEZfUUJIMTJRckFDaTJoWnBJVzVZZ0tRQjdIR2lFNnd0QnlxMUQ3bFhPSzlqYVU?oc=5",
+      "datetime": 1798454104,
+      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED) NewsBreak: Local News & Alerts",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
@@ -1604,6 +1604,30 @@
     ],
     "top_bearish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 5,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -1659,29 +1683,15 @@
             "reason": "原材料/金属利空承压"
           }
         ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "The housing market is still struggling, but prices keep rising. Here's",
-            "reason": "房地产利空承压"
-          }
-        ]
       }
     ],
     "by_sector": {
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 4,
-        "net_score": 0,
+        "bullish_count": 3,
+        "bearish_count": 5,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
