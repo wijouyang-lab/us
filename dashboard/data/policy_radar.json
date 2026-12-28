@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T06:21:13Z",
+  "generated_at": "2026-12-28T06:36:17Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 10,
-    "关税贸易": 13,
+    "白宫财政": 11,
+    "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 24,
-  "zh_translated_count": 48,
+  "high_impact_count": 23,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "Families Across America Thank President Trump For Trump Accounts - The White House (.gov)",
+      "summary": "Families Across America Thank President Trump For Trump Accounts The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmVaZXRxRnhERHowZFdFU3RveVJjcDV5X1c0WjZ5QXZiR1ZYQ2NHMk4zYktncFRpTk03Q05fVi1sZ1ctUGxEZVJRRXo5Vm9PWVJxWVVRWC03T0hXeG52UGdhQXNTNVNITERGZ3RYOW5zcjFUcFBGaEphcjZyak9PTVNiNERocldGQVBvb1N2aHNidWVsbFlUYlM5WFB5S2s3?oc=5",
+      "published_at": "2026-12-26T17:45:40Z",
+      "date": "2026-12-26",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": ""
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -349,21 +364,6 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
-      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
-      "published_at": "2026-12-15T08:00:00Z",
-      "date": "2026-12-15",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
