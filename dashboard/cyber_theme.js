@@ -20,9 +20,10 @@
   html.cyber-theme, html.cyber-theme body {
     background: #020510 !important;
     color: #e2ecff !important;
+    overflow-x: clip !important;
   }
   #cyCanvas {
-    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: -1; pointer-events: none; display: none; opacity: .92;
   }
   html.cyber-theme #cyCanvas { display: block; }
@@ -428,9 +429,13 @@
   html.dark-theme .w .hm-neg { background: rgba(16,185,129,.18) !important; color: #a7f3d0 !important; }
   html.dark-theme .w .hm-lo { background: rgba(16,185,129,.34) !important; color: #6ee7b7 !important; }
   html.dark-theme #histDetailCard [style*="color:#15803d"],
-  html.dark-theme #histMatrixCard [style*="color:#15803d"] { color: #6ee7b7 !important; }
+  html.dark-theme #histMatrixCard [style*="color:#15803d"],
+  html.dark-theme .w td[style*="color:#15803d"],
+  html.dark-theme .w tr.active td[style*="color:#15803d"] { color: #34d399 !important; }
   html.dark-theme #histDetailCard [style*="color:#b91c1c"],
-  html.dark-theme #histMatrixCard [style*="color:#b91c1c"] { color: #fda4af !important; }
+  html.dark-theme #histMatrixCard [style*="color:#b91c1c"],
+  html.dark-theme .w td[style*="color:#b91c1c"],
+  html.dark-theme .w tr.active td[style*="color:#b91c1c"] { color: #fb7185 !important; }
 
   /* === AI Control Tower (ai_desk.html) High-Contrast Cyber Dark Polish === */
   html.dark-theme #aiDeskMain .card,
@@ -1187,7 +1192,7 @@
         const alpha = ytd - spyYtd;
         const yEl = document.getElementById('cyHudYtdBadge');
         if (yEl) {
-          yEl.style.color = ytd >= 0 ? '#34d399' : '#fb7185';
+          yEl.style.color = ytd >= 0 ? '#fb7185' : '#34d399';
           scrambleDecode(yEl, `2026 YTD ${ytd >= 0 ? '+' : ''}${ytd.toFixed(2)}%`);
         }
         const aEl = document.getElementById('cyHudAlpha');
