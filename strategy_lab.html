@@ -307,11 +307,14 @@
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 63 全63期SEC官方基本面封神榜 (1.0x夏普1.768 · 无空盲测1.184 · 零杠杆+38.5%/-15.3% · 2x CPPI +49.3%)</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· Phase 60–63 终极跨越：引入 SEC EDGAR 官方 FiledDate PIT 财报质量与业绩超预期（89.6% 覆盖率）× Clenow R² + 平滑 BTC + 零息期权抵押复用 + 中美跨周期，剔除史上最幸运 1 年后夏普仍高达 1.52–1.55！</div>
+      <h2>🚀 全权限巅峰实验室：Phase 63–66 终极矩阵 (1.0x夏普1.768 · 纯传统盲测1.197 · 标普400扩池+36.1% · IBKR实盘蓝图)</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究与只读实盘蓝图（绝不改动冻结主策略 X16_THERM）· 覆盖 Phase 66（IBKR Pro 整股 TWAP + 零息期权抵押复用）、Phase 65（582股中盘扩池实扣25bps与-2.5%/年幸存者削减）、Phase 64（四大央行汇率对冲跨周期）与 Phase 63（SEC PIT 官方基本面 63 期封神榜）。</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
       <button type="button" class="ctrl-btn on" data-fp="p63">🏛️ Phase 63 · 63期SEC封神榜</button>
+      <button type="button" class="ctrl-btn" data-fp="p66">🧭 Phase 66 · IBKR实盘执行蓝图</button>
+      <button type="button" class="ctrl-btn" data-fp="p65">🚀 Phase 65 · 标普400中盘扩池</button>
+      <button type="button" class="ctrl-btn" data-fp="p64">🌏 Phase 64 · 四大央行跨周期</button>
       <button type="button" class="ctrl-btn" data-fp="p60">📑 Phase 60 · SEC PIT×Clenow</button>
       <button type="button" class="ctrl-btn" data-fp="p61">🎯 Phase 61 · 40主题ETF排雷</button>
       <button type="button" class="ctrl-btn" data-fp="p62">⚡ Phase 62 · 双向TSMOM CTA</button>
@@ -1215,11 +1218,70 @@ function initCurveChart(race){
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let datasets={p63:null,p62:null,p61:null,p60:null,p58:null,p57:null,p56:null,p55:null,p53:null,p52:null,p51:null,p50:null,p49:null,p48:null,p47:null,p46:null,p45:null,p44:null,p43:null,p42:null,p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p63';
+  let datasets={p66:null,p65:null,p64:null,p63:null,p62:null,p61:null,p60:null,p58:null,p57:null,p56:null,p55:null,p53:null,p52:null,p51:null,p50:null,p49:null,p48:null,p47:null,p46:null,p45:null,p44:null,p43:null,p42:null,p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p63';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
     const d=datasets[cur];
+    if(cur==='p66' && d && d.blueprints){
+      const vrp=d.vrp_collateral_stacking||{}, bps=Object.values(d.blueprints||{});
+      const hdr=`<div class="hist-kpis" style="padding:12px 16px 8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">`
+        + `<div class="hk"><div class="k">🧭 蓝图截面 & 安全护栏</div><div class="v" style="font-size:15px">${esc(d.asof_date||'—')} · 严格只读不下单</div><div class="muted small">绝不触碰冻结现役 X16_THERM · 默认模拟本金 $50,000 · 美东 10:05/10:35/11:05 MIDPRICE TWAP</div></div>`
+        + `<div class="hk"><div class="k">🧩 Track A · 零息期权抵押复用 (VRP)</div><div class="v" style="font-size:15px;color:#b91c1c">${vrp.gate_open?'🟢 门控开启':'🟡 门控静默'} · ${vrp.open_spreads??0} 组持仓</div><div class="muted small">当前定义风险 ${Number(vrp.max_defined_risk_pct||0).toFixed(2)}% / 硬封顶 ${Number(vrp.hard_risk_cap_pct||12).toFixed(1)}% · ${esc(vrp.historical_10y_lift||'')}</div></div>`
+        + `</div>`;
+      const sections=bps.map(bp=>{
+        const rows=(bp.tickets||[]).map(t=>`<tr><td><strong>${esc(t.symbol)}</strong></td><td><span class="badge ${t.side==='BUY'?'active':'margin'}">${esc(t.side)}</span></td><td style="text-align:right;font-weight:700">${Number(t.target_weight_pct||0).toFixed(2)}%</td><td style="text-align:right">$${Number(t.ref_price||0).toFixed(2)}</td><td style="text-align:right;font-weight:800;color:#b91c1c">${Number(t.qty||0)} 股</td><td style="text-align:right">$${Number(t.limit_price||0).toFixed(2)}</td><td style="white-space:normal">${esc((t.twap_slices||[]).join(' · '))}</td><td style="text-align:right">${t.gtc_stop_price!=null?('$'+Number(t.gtc_stop_price).toFixed(2)):'<span class="muted">避险无止损</span>'}</td><td style="text-align:right;color:#b91c1c">+$${Number(t.est_slippage_saved_usd||0).toFixed(2)}</td></tr>`).join('');
+        return `<div style="padding:10px 16px 4px;border-top:1px solid #eef1f6"><strong style="font-size:13px">🎯 ${esc(bp.id)} — ${esc(bp.label_zh)}</strong><div class="muted small" style="margin-top:2px">状态: <code>${esc(bp.regime)}</code> · 2026实时 YTD: <strong style="color:${Number(bp.ytd_2026_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(bp.ytd_2026_pct,2)}</strong> (夏普 ${Number(bp.ytd_2026_sharpe||0).toFixed(3)} / 回撤 ${fPct(bp.ytd_2026_mdd_pct,2)}) · 拟投入 $${Number(bp.allocated_notional_usd||0).toLocaleString('en-US',{maximumFractionDigits:0})} · 现金缓冲 $${Number(bp.cash_buffer_usd||0).toLocaleString('en-US',{maximumFractionDigits:0})} · 预计省滑点 <strong>+$${Number(bp.est_total_twap_savings_usd||0).toFixed(2)}</strong></div></div>`
+          + `<table style="margin-bottom:10px"><thead><tr><th>标的</th><th>方向</th><th style="text-align:right">目标权重</th><th style="text-align:right">真实收盘价</th><th style="text-align:right">IBKR整股</th><th style="text-align:right">限价保护</th><th>美东 TWAP 三段拆单</th><th style="text-align:right">GTC硬止损</th><th style="text-align:right">预计省滑点</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }).join('');
+      w.innerHTML=hdr+sections;
+      return;
+    }
+    if(cur==='p65' && d && Array.isArray(d.tracks)){
+      const byId=Object.fromEntries(d.tracks.map(x=>[x.id,x]));
+      const cards=[
+        {t:'🏆 65期纯传统盲测新纪录 (0加密/0做空/0杠杆)',id:'P65_TRAD_COMB_ENT_HM_HC250',sub:'55%扣削减大中小盘 + 25%ENT20 + 20%硬通货 · 2022仅-5.0%'},
+        {t:'🚀 582股大中盘扩池 (实扣25bps+2.5%/年削减)',id:'P65_SP500_PLUS_MID_NET_HC250',sub:'扣完双摩擦仍全面跑赢标普500单池 (10Y SR 1.200 vs 1.129)'},
+        {t:'📏 标普500单池对照基准 (20bps)',id:'REF_SP500_ONLY_CL2_20BPS',sub:`含 ${d.n_sp500||503} 只标普500 vs 扩池新增 ${d.n_non_sp500_midcap||79} 只中盘+爆雷股`},
+      ].map(c=>{
+        const x=byId[c.id]; if(!x) return '';
+        const f=x.full_2017_2026||{}, o=x.oos_2022_2026||{};
+        return `<div class="hk"><div class="k">${esc(c.t)}</div><div class="v" style="font-size:15px;color:#b91c1c;word-break:break-word">${esc(x.id)}</div><div class="small" style="font-weight:700;margin-top:2px">10Y夏普 ${Number(f.sharpe||0).toFixed(3)} (盲测 ${Number(o.sharpe||0).toFixed(3)}) · 年化 ${fPct(f.cagr_pct,1)} · 盲测年化 ${fPct(o.cagr_pct,1)}</div><div class="muted small">回撤 <span style="color:#15803d">${fPct(f.mdd_pct,1)}</span> · 2022: ${fPct(x.stress_2022_pct,1)} · 幸存者削减: ${esc(x.haircut||'—')} · DSR(65): ${Number(x.dsr_65||0).toFixed(3)}</div><div class="muted small">${esc(c.sub)}</div></div>`;
+      }).join('');
+      const rows=d.tracks.map(t=>{
+        const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
+        const isWin=t.id==='P65_TRAD_COMB_ENT_HM_HC250'||t.id==='P65_SP500_PLUS_MID_NET_HC250';
+        return `<tr class="${isWin?'active':''}"><td><span class="badge ${isWin?'active':(t.is_benchmark?'baseline':'challenger')}">${isWin?'🚀 65期胜出':(t.is_benchmark?'基准':'扩池对照')}</span></td><td><strong>${esc(t.id)}</strong></td><td style="text-align:right;font-weight:700">${esc(t.haircut||'0.0%')}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / <strong>${Number(o.sharpe||0).toFixed(3)}</strong></td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.2?'#b91c1c':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td><td style="text-align:right;font-weight:700">${fPct(f.cagr_pct,1)} / ${fPct(o.cagr_pct,1)}</td><td style="text-align:right;color:#15803d;font-weight:700">${fPct(f.mdd_pct,1)}</td><td style="text-align:right;font-weight:700;color:${Number(t.stress_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right">${Number(t.dsr_65||0).toFixed(3)}</td></tr>`;
+      }).join('');
+      w.innerHTML=`<div class="hist-kpis" style="padding:12px 16px 8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">${cards}</div>`
+        + `<div style="padding:4px 16px 6px" class="muted small"><strong>🧪 诚实幸存者偏差审计：</strong>刻意纳入 2021–2025 暴跌爆雷中盘股（<code>TDOC/ZM/ROKU/PLUG/SEDG/DOCU/ETSY/SNAP/OKTA/RIVN/NIO/CLF/AA</code>）并执行 <code>25 bps</code> 中盘滑点 + 额外 <code>-2.5%/年</code> 幸存者硬削减；即使如此，582股全池仍把纯传统 0加密/0做空/0杠杆盲测夏普推至 <strong>1.197</strong> 新纪录。</div>`
+        + `<table><thead><tr><th>属性</th><th>策略 ID</th><th style="text-align:right">幸存者削减</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">10年夏普</th><th style="text-align:right">10年 / 盲测年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022熊市</th><th style="text-align:right">DSR(65)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      return;
+    }
+    if(cur==='p64' && d && Array.isArray(d.four_cb_portfolios)){
+      const bMap=d.bootstrap_1000||{}, boj=d.daily_us_plus_boj||{};
+      const opt=(d.four_cb_portfolios||[]).find(x=>x.id==='P64_4CB_1X_IS_OPT')||{}, gr=(d.four_cb_portfolios||[]).find(x=>x.id==='P64_4CB_1X_GROWTH')||{}, cp=(d.four_cb_portfolios||[]).find(x=>x.id==='P64_4CB_CPPI_20X')||{};
+      const cards=`<div class="hist-kpis" style="padding:12px 16px 8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">`
+        + `<div class="hk"><div class="k">🌏 帕累托实证 · 最优解仍在美+A+VRP</div><div class="v" style="font-size:15px;color:#b91c1c">${esc(opt.id||'—')}</div><div class="small" style="font-weight:700">9.5Y夏普 ${Number(opt.full_sharpe||0).toFixed(3)} (盲测 ${Number(opt.oos_sharpe||0).toFixed(3)}) · 回撤 ${fPct(opt.full_mdd_pct,2)}</div><div class="muted small">2022正收益 ${fPct(opt.bear_2022_pct,2)} · 抽样P5 ${Number(opt.boot_p05_sr||0).toFixed(3)} · 强配22%欧日会稀释夏普至1.517</div></div>`
+        + `<div class="hk"><div class="k">🇯🇵 日频惊喜 · 美股9Pod + 日本央行 DXJ</div><div class="v" style="font-size:15px;color:#b91c1c">${esc(boj.id||'—')}</div><div class="small" style="font-weight:700">日频盲测 1.135 → ${Number(boj.oos_sharpe||0).toFixed(3)} · 10Y ${Number(boj.full_sharpe||0).toFixed(3)}</div><div class="muted small">10Y年化 ${fPct(boj.full_cagr_pct,1)} · 最大回撤 ${fPct(boj.full_mdd_pct,2)} · 与X16相关性仅 +0.28</div></div>`
+        + `<div class="hk"><div class="k">🚀 四大央行 1.0x 成长 / 2.0x CPPI</div><div class="v" style="font-size:15px;color:#b91c1c">1.0x ${fPct(gr.full_cagr_pct,1)} / CPPI ${fPct(cp.full_cagr_pct,1)}</div><div class="small" style="font-weight:700">回撤 ${fPct(gr.full_mdd_pct,1)} / ${fPct(cp.full_mdd_pct,1)} · 盲测 ${Number(gr.oos_sharpe||0).toFixed(3)} / ${Number(cp.oos_sharpe||0).toFixed(3)}</div><div class="muted small">95.5% / 90.0% 抽样路径夏普 > 1.0 · 实扣融资息</div></div>`
+        + `</div>`;
+      const pRows=(d.four_cb_portfolios||[]).map(r=>{
+        const b=bMap[r.id]||{};
+        const isWin=r.id==='P64_4CB_1X_IS_OPT'||r.id==='P64_4CB_1X_GROWTH';
+        return `<tr class="${isWin?'active':''}"><td><span class="badge ${isWin?'active':'challenger'}">${r.gross_cap<=1.0?'1.0x 零杠杆':'≤2.0x CPPI'}</span></td><td><strong>${esc(r.id)}</strong></td><td style="text-align:right">${Number(r.is_sharpe||0).toFixed(3)} / <strong>${Number(r.oos_sharpe||0).toFixed(3)}</strong></td><td style="text-align:right;font-weight:800;color:${Number(r.full_sharpe||0)>=1.5?'#b91c1c':'inherit'}">${Number(r.full_sharpe||0).toFixed(3)}</td><td style="text-align:right;font-weight:700">${fPct(r.full_cagr_pct,1)} / ${fPct(r.oos_cagr_pct,1)}</td><td style="text-align:right;color:#15803d;font-weight:700">${fPct(r.full_mdd_pct,2)}</td><td style="text-align:right;font-weight:700;color:${Number(r.bear_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(r.bear_2022_pct,2)}</td><td style="text-align:right">${Number(r.dsr_64||0).toFixed(3)}</td><td style="text-align:right">${Number(r.boot_p05_sr||0).toFixed(3)} / ${fPct(r.boot_p95_mdd_pct,1)} (${b.prob_sharpe_gt_1_pct??'—'}%)</td></tr>`;
+      }).join('');
+      const lRows=(d.daily_sovereign_legs||[]).map(t=>{
+        const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
+        return `<tr><td><strong>${esc(t.id)}</strong></td><td style="text-align:right">${Number(t.corr_x16_oos||0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / <strong>${Number(o.sharpe||0).toFixed(3)}</strong></td><td style="text-align:right;font-weight:700">${Number(f.sharpe||0).toFixed(3)}</td><td style="text-align:right">${fPct(f.cagr_pct,1)} / ${fPct(o.cagr_pct,1)}</td><td style="text-align:right;color:#15803d">${fPct(f.mdd_pct,1)}</td><td style="text-align:right;color:${Number(t.bear_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(t.bear_2022_pct,1)}</td></tr>`;
+      }).join('');
+      w.innerHTML=cards
+        + `<div style="padding:6px 16px 4px"><strong style="font-size:13px">🌐 四大央行跨货币周期组合实测（美联储 US + 中国央行 A18/A17 + 日本央行 DXJ + 欧央行 HEDJ + VRP · 1,000次区块抽样）</strong></div>`
+        + `<table style="margin-bottom:14px"><thead><tr><th>杠杆</th><th>全球组合 ID</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">9.5年夏普</th><th style="text-align:right">9.5年 / 盲测年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022熊市</th><th style="text-align:right">DSR(64)</th><th style="text-align:right">抽样 P5夏普 / P95最差回撤 (SR>1胜率)</th></tr></thead><tbody>${pRows}</tbody></table>`
+        + `<div style="padding:4px 16px 4px"><strong style="font-size:13px">💱 汇率对冲非美主权趋势单腿体检（BOJ 日本 DXJ / ECB 欧洲 HEDJ / RBI 印度 INDA / 台湾半导体 EWT）</strong></div>`
+        + `<table><thead><tr><th>主权单腿 ID</th><th style="text-align:right">与X16盲测相关性</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">10年夏普</th><th style="text-align:right">10年 / 盲测年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022熊市</th></tr></thead><tbody>${lRows}</tbody></table>`;
+      return;
+    }
     if((cur==='p63'||cur==='p58') && d && Array.isArray(d.daily_results)){
       const is63=cur==='p63', dsrK=is63?'dsr_63':'dsr_58', dsrL=is63?'DSR(63)':'DSR(58)';
       const ta=d.torture_audit||{}, byId=Object.fromEntries([...(d.daily_results||[]),...(d.global_results||[])].map(x=>[x.id,x]));
@@ -1344,6 +1406,9 @@ function initCurveChart(race){
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase66_ibkr_apex_blueprint.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase65_midcap_secular_clenow.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase64_four_central_bank_global_rp.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase63_grand_63phase_apex.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase62_bidirectional_tsmom_cta.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase61_subindustry_theme_clenow.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
@@ -1379,7 +1444,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p63) cur='p58'; render(); });
+  ]).then(([p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p63) cur='p58'; render(); });
 })();
 
 /* ==================== GLOBAL DUAL-CURRENCY + VRP COLLATERAL STACKING COCKPIT ==================== */
