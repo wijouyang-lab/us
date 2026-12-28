@@ -1,14 +1,41 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T16:51:52Z",
+  "generated_at": "2026-12-28T17:06:57Z",
   "market_news": [
+    {
+      "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/nvidia-may-be-a-coiled-spring-heres-how-mike-khouw-is-trading-it.html",
+      "datetime": 1798477161,
+      "summary": "Nvidia could be the surprise 'contrarian' pick of 2027",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
     {
       "headline": "FAA bars U.S. commercial flights from Cuban airspace after attack, flights rerouted",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "datetime": 1798476629,
+      "datetime": 1798476751,
       "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
       "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks Fall After U.S. Strike on Cuba",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWUpkeFRleENEbUVaajFwcGFHVmo0UndTY0NfREYxLXBOUVBOenRpTmY2aU1aZ092ZEhJWjcyX2stRHRyQzRTYlFiYkpGd0xUQTNzM2YxY2dsS3pZZi1JTDU2alVRWXRuV0NvdU5TMXBiQm9fS05vRjBKQ0U5cmVIXzAyWEtPZ21vYmRoTXVGd0hxei0xVTFtbGV5NA?oc=5",
+      "datetime": 1798476120,
+      "summary": "Stocks Fall After U.S. Strike on Cuba WSJ",
+      "sentiment": "bearish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -34,6 +61,29 @@
       "sector_impacts": []
     },
     {
+      "headline": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYmNuZE5BdkZkcWdCa0pjNzNjWDdvTWpOZkNWblV5ZjdpTW0zajl5QjlWYTd2S3FnbEJ0SzBoSlRfc0tIOVQ1QjVuLVVlUzhtci1ROVFfRnI5NFRualpJUnZWSEhoWURweWxFeWQzcGNPdXFhaUVhbmpDay0xOFd2SjFoNVhidjlmZllNY0p6dE1LQQ?oc=5",
+      "datetime": 1798474800,
+      "summary": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls Nasdaq",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
+        }
+      ]
+    },
+    {
       "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
@@ -57,6 +107,16 @@
       ]
     },
     {
+      "headline": "US attack on Cuba pressures world stocks, lifts dollar",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+      "datetime": 1798474003,
+      "summary": "US attack on Cuba pressures world stocks, lifts dollar Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
       "source": "Investor's Business Daily",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQOWhUazBGRWhjTl9PdGZndWlDczZxeWtBZWlTTnB2TEtXWjdhVHN5LUNJb2FtRVVwdXBqUnlkczlmbjBrT0VWdnVyTjBjRTNCTG5HNGhndzZKSkowUFVnWG9POHJXaXk2cHhVQnd5WmhLbTVP?oc=5",
@@ -76,23 +136,6 @@
       "market_relevant": true,
       "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等",
       "sector_impacts": []
-    },
-    {
-      "headline": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVENRVEx1T0dLTXQ5VkFXNHhoNG5rVDNtV3RwbUlURk10ZlhfSnVwcGNrc21FdVo4N2VSLVdndDlBSDRBTlExVW9vWG5SbEZYRy1hZ2RLUTNWdHU1cTNhRHF3S0pja1pSRGJoNkpmX21NVUlzcmk0ck8wLUMxeWs2T1BuSWItXy1WVGZkQW0zRWZfU2dvMEtBOUtkc2NlTVliWWR5cmtGeE5idE9BeThnWA?oc=5",
-      "datetime": 1798473603,
-      "summary": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bearish",
-          "reason": "原材料/金属利空承压"
-        }
-      ]
     },
     {
       "headline": "Two travel stocks on Josh Brown's list are giving investors a new buying opportunity into 2027",
@@ -171,6 +214,23 @@
       ]
     },
     {
+      "headline": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout",
+      "source": "NDTV Profit",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY3dRNXJJVE93akZXQ25WRFlMQ0lmN1RROTZzM1A5M09XdFhjaERQSEEtc0lKdGZFSDFSWHBDYzJ6Nk9ZZ2xrTDBoVUVKNXpDT2kzSUVOS2VfMVRiNThJaV8zdm1ZS1hnVndCbzkwVGVDX2hwTFNFOExnd094cmhOcEx3LUI2cXJ4MmEwOEVXN09YZVVlRDhrcUJIQXhJcGFiRDlMNXhxak1SRGNMODhOQkVKNy1TeHlRNGNUSWVuMmZtSnJzeXpkTE5n0gHSAUFVX3lxTFBjek0xNmZPR3JVOVdpWEU3eHlPZ0t3bHhGcUQ3cHBQbGZCNFlnc3NtOWdCQkdnWG51OXdNUlRGUEVPN1lBZkNhVmZqYTJNeDQ0eVJJZ25BbUFkdC1GNHpHOFZUelFGLWhteS1ueXVWNGN2ZzhnUGg0S1FPQ3hnWkNuQ3BiZlR2ZkZmeVhqVVI3VEpEVWNxa0NCbVFPY3k2ZjZYOTNUODU3SUtoV0hKdWhSSXptQUh6RXkza0ViWG5BLU56cER4eDJBN3RqeUswSENYZw?oc=5",
+      "datetime": 1798468756,
+      "summary": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout NDTV Profit",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
@@ -190,17 +250,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
-    },
-    {
-      "headline": "How Moderna stock soared 750% to become the S&P 500's top performer",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcWtPMTZuRERxMDQyMk5ocFdBS1VVMUptRncyRDBXaUNvNG9QdlhKUDNKeWRoYmRjRUVlX1FGMVdCanNtZFM0ai1vQWR3QW1jNHZzT05aWTM0eC13TXZxZkhsVjVTU0ZGSkpLZzNlWEFhd0NIYWR2YzdsRFFpcWs0SUhfdlpyblB2QjU2a1BleEpmdC1teDVHbWhIX2dEakNDaFhQYThUd0JudXFSX3hJU3FvWGRUS3VnWWFzYUtrSkZJMFFhMHpj?oc=5",
-      "datetime": 1798468035,
-      "summary": "How Moderna stock soared 750% to become the S&P 500's top performer Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "Moderna 股票如何飙升 750% 成为标准普尔 500 指数中表现最好的股票",
       "sector_impacts": []
     },
     {
@@ -251,16 +300,6 @@
       "datetime": 1798464300,
       "summary": "The S&P 500’s Fear Gauge Flashed a Warning We Haven’t Seen Since 2015 Barron's",
       "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US stock bull market faces headwinds as 2027 begins",
-      "source": "China Labour Bulletin",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQM3ROdUdIelZvaTFUX3dQelRiZDJ3UC1nRmwwSWZucHR6NU9SWDJ1bDNzWWRhMDVvcXFQVTJpYjR4eUdiUXhid0lJVWdPeU84SjMzLVZJMWxZdnJKSDhuRlgzdnZidlZQWUJfU0I1YkplcHlVWTRIT25tMDJMVDY0eXNGTV9XMVUwcERKNkF2RVhQSlU?oc=5",
-      "datetime": 1798463764,
-      "summary": "US stock bull market faces headwinds as 2027 begins China Labour Bulletin",
-      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -359,17 +398,6 @@
       ]
     },
     {
-      "headline": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYmdiYS1jaW1JMEdtSFowRTctdmhrWnlhT2lZNWVvWVlCQkU5bE54eE1BdlF6M3dNQ0wyRHc3eTdJZFpSVU5oVDNERFA0N0tsNER0R2VUcGUybThsVkN3c2lNN045ZlAxbHVkTC1BNjVCMzNITXJXc21nLVBOUmlJOW1WeXNUc0RsQ2ppMl9pQUlrTk4xQ3RhT2xYNlVOMmVTQ3psSjRqWkIwSGNtTnFfYUZ6T1dxYXQy?oc=5",
-      "datetime": 1798453801,
-      "summary": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You. The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2026年股市过得好吗？我的回答可能会让你感到惊讶。",
-      "sector_impacts": []
-    },
-    {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus",
       "source": "TradingView",
       "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPZUxsa2dod29qYmpZemw2UWloZ05jT2ZreXhQSGpjNE8xMnB2c1hnWjU3eUZqZ3RBZmk1cWxvRWlHcmwxS1BCaXhQWkFMY0pQX1ZMVXRHMHhlMjU4Sk1FaXdJOGtBNWRSNVJUWkpJS3ZacGRDUjM1eGY0enFYQmlhOTkycDJZVC1aYmtKN1VaZVRweHdUdTZaTkVUcF9CZkNlR1NhQnctNFRoYWs3RHEzRTF5Ym9uQ2NWNkUwNUhhWFh0MnBoR0MxOVdSOFJvMExBdEctX2pKWW9sUERheGd0YzVrMGlraUF3eFg4dWp5NEhvRUhWd0JUcUNZcnY0X2JfTXc?oc=5",
@@ -384,24 +412,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSHpRLXZBQ0dXQnF2a3kxMEh0NVJZLW9kSXdGbUZnbHh1NWZHNjdTTXY0WDNjcExrQ050Y1ZydEZQWDZOX25SY2dOM3ZmeWVnV0E2RWxBbXc2OVlnMDJhWTdESmlzWjBsTnB6eWpfTjRIdHcwd2FxZ2V3ZmZMUEtXcUtPNHF2bnBIbi1BeTFRdW1IV3Q3dW5GNFBGWGliQlFC?oc=5",
-      "datetime": 1798443602,
-      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
         }
       ]
     }
@@ -1559,25 +1569,6 @@
     "sectors_covered": 8,
     "top_bullish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 0,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -1602,6 +1593,20 @@
             "dir": "bullish",
             "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
             "reason": "能源/原油利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1637,30 +1642,6 @@
             "dir": "bearish",
             "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
             "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -1707,24 +1688,24 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bullish_count": 4,
+        "bearish_count": 4,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+            "reason": "科技/半导体利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
-            "reason": "出口管制/供应链摩擦承压"
+            "dir": "bullish",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1745,18 +1726,13 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 2,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
             "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
             "reason": "金融/券商利好催化"
           }
         ]
