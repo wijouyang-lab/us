@@ -541,17 +541,96 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       +'</div>'+svg+'</div>';
   }).catch(function(){});
 
-  // Physically-isolated Multi-School 3-Account Alpaca Paper Arena Strip (visible directly on homepage!)
-  fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(ma){
+  // Physically-isolated Multi-School 3-Account Alpaca Paper Arena & Return Comparison (visible directly on homepage!)
+  Promise.all([
+    fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('./dashboard/data/multi_school_broker_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+  ]).then(function(res){
+    var ma=res[0], hist=Array.isArray(res[1])?res[1]:[];
     var mBox=document.getElementById('brokerMultiAccountsBox');
     var accts=(ma&&Array.isArray(ma.accounts))?ma.accounts:[];
     if(!mBox||!accts.length) return;
     var liveCnt=accts.filter(function(a){return a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK';}).length;
+    var a1=accts.find(function(x){return x.slot_num===1;})||accts[0];
+    var a1Ret=Number(a1&&a1.return_pct||0);
+    var slotMeta={
+      ACCT1_X16_THERM_LIVE:{lbl:'账户#1 X16_THERM',col:'#2563eb'},
+      ACCT2_LYNCH_GARP:{lbl:'账户#2 林奇GARP',col:'#e11d48'},
+      ACCT3_MUNGER_CANNIBAL:{lbl:'账户#3 芒格食人族',col:'#d97706'}
+    };
+    var ranked=accts.slice().sort(function(x,y){return Number(y.return_pct||0)-Number(x.return_pct||0);});
+    var maxAbsRet=Math.max(1.5, ranked.reduce(function(m,a){return Math.max(m,Math.abs(Number(a.return_pct||0)));},0));
+    var medals=['🥇','🥈','🥉'];
+    var compRows=ranked.map(function(a,idx){
+      var retV=Number(a.return_pct||0);
+      var eqV=Number(a.equity_usd||a.initial_equity_usd||50000);
+      var initV=Number(a.initial_equity_usd||50000);
+      var pnlV=eqV-initV;
+      var spread=retV-a1Ret;
+      var retCol=retV>0?'#b91c1c':(retV<0?'#166534':'#475569');
+      var barCol=retV>0?'#dc2626':(retV<0?'#16a34a':'#94a3b8');
+      var barW=Math.max(retV===0?3:8, Math.min(100, Math.abs(retV)/maxAbsRet*100));
+      var sm=slotMeta[a.slot]||{col:'#334155'};
+      var spreadTxt=(a.slot_num===1)?'基准 (0.00%)':((spread>=0?'+':'')+spread.toFixed(2)+'%');
+      var spreadCol=(a.slot_num===1)?'#64748b':(spread>=0?'#b91c1c':'#166534');
+      return '<tr>'
+        +'<td><span style="margin-right:4px">'+(medals[idx]||('#'+(idx+1)))+'</span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:'+sm.col+';margin-right:5px;vertical-align:middle"></i><strong>'+esc(a.name_zh)+'</strong> <span style="font-size:10.5px;color:#64748b">('+esc(a.account_id||'—')+')</span></td>'
+        +'<td style="font-weight:700">'+money(eqV)+'</td>'
+        +'<td style="min-width:155px"><div style="display:flex;align-items:center;gap:6px"><span style="font-weight:800;color:'+retCol+';min-width:54px">'+(retV>=0?'+':'')+retV.toFixed(2)+'%</span><div style="flex:1;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="width:'+barW.toFixed(1)+'%;height:100%;background:'+barCol+';border-radius:999px"></div></div></div></td>'
+        +'<td style="color:'+retCol+';font-weight:700">'+(pnlV>=0?'+':'')+money(pnlV)+'</td>'
+        +'<td style="color:'+spreadCol+';font-weight:700">'+spreadTxt+'</td>'
+        +'<td style="font-size:11px;color:#475569">+'+Number(a.hist_10y_cagr_pct||0).toFixed(1)+'% · SR '+Number(a.hist_10y_sharpe||0).toFixed(2)+'</td>'
+        +'</tr>';
+    }).join('');
+
+    // Multi-Account Cumulative Return Comparison SVG (auto-connects daily points from multi_school_broker_history.json)
+    var pts=hist.filter(function(p){return p&&p.date;});
+    if(!pts.length){
+      var p0={date:ma.asof_date||'Today'};
+      accts.forEach(function(a){p0[a.slot+'_ret_pct']=Number(a.return_pct||0);});
+      pts=[p0];
+    }
+    var keys=['ACCT1_X16_THERM_LIVE','ACCT2_LYNCH_GARP','ACCT3_MUNGER_CANNIBAL'];
+    var allVals=[0];
+    pts.forEach(function(p){keys.forEach(function(k){var v=Number(p[k+'_ret_pct']); if(isFinite(v)) allVals.push(v);});});
+    var mn=Math.min.apply(null,allVals), mx=Math.max.apply(null,allVals);
+    var span=Math.max(1.6, mx-mn);
+    var pad=span*0.25;
+    mn=Math.min(mn-pad,-0.8); mx=Math.max(mx+pad,0.8);
+    var W=680, H=122, pl=48, pr=20, pt=14, pb=22, pw=W-pl-pr, ph=H-pt-pb;
+    var xOf=function(i){return pts.length===1?(pl+pw*0.5):(pl+(i/(pts.length-1))*pw);};
+    var yOf=function(v){return pt+ph-((v-mn)/(mx-mn))*ph;};
+    var y0=yOf(0);
+    var seriesSvg=keys.map(function(k){
+      var col=slotMeta[k].col;
+      var coords=[];
+      pts.forEach(function(p,i){
+        var v=Number(p[k+'_ret_pct']);
+        if(isFinite(v)) coords.push({x:xOf(i),y:yOf(v),v:v});
+      });
+      if(!coords.length) return '';
+      var path=coords.length>1?('<path d="'+coords.map(function(c,i){return (i===0?'M':'L')+c.x.toFixed(1)+','+c.y.toFixed(1);}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>'):'';
+      var dots=coords.map(function(c){return '<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="3.6" fill="'+col+'" stroke="#ffffff" stroke-width="1.2"/>';}).join('');
+      return path+dots;
+    }).join('');
+    var singleDayHint=pts.length===1
+      ? ('<text x="'+(pl+pw*0.5).toFixed(1)+'" y="'+(pt+12)+'" text-anchor="middle" font-size="10" fill="#64748b">起跑基准日 '+esc(pts[0].date)+'（三户均以 $50,000 同口径起跑，次日 16:15 ET 起自动连线对比）</text>')
+      : '';
+    var curveSvg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:122px;display:block">'
+      +'<line x1="'+pl+'" y1="'+y0.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y0.toFixed(1)+'" stroke="#94a3b8" stroke-dasharray="4,3"/>'
+      +'<line x1="'+pl+'" y1="'+(pt+ph)+'" x2="'+(W-pr)+'" y2="'+(pt+ph)+'" stroke="#cbd5e1"/>'
+      +'<text x="'+(pl-6)+'" y="'+(pt+4)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+(mx>=0?'+':'')+mx.toFixed(1)+'%</text>'
+      +'<text x="'+(pl-6)+'" y="'+(y0+3).toFixed(1)+'" text-anchor="end" font-size="9.5" fill="#475569">0.0%</text>'
+      +'<text x="'+(pl-6)+'" y="'+(pt+ph+3)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+(mn>=0?'+':'')+mn.toFixed(1)+'%</text>'
+      +'<text x="'+pl+'" y="'+(H-5)+'" font-size="9.5" fill="#64748b">'+esc(pts[0].date)+'</text>'
+      +(pts.length>1?'<text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+esc(pts[pts.length-1].date)+'</text>':'')
+      +singleDayHint+seriesSvg+'</svg>';
+
     var cardsHtml=accts.map(function(a){
       var isLive=(a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK');
       var isFrozen=(a.status==='FROZEN_LIVE_BENCHMARK');
       var retV=Number(a.return_pct||0);
-      var retCol=retV>=0?'#b91c1c':'#166534';
+      var retCol=retV>0?'#b91c1c':(retV<0?'#166534':'#475569');
       var badgeBg=isFrozen?'#fef3c7':(isLive?'#dcfce7':'#f1f5f9');
       var badgeCol=isFrozen?'#92400e':(isLive?'#166534':'#475569');
       var eqStr=(a.equity_usd!==null&&a.equity_usd!==undefined)?money(a.equity_usd):'待联机';
@@ -573,13 +652,23 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
         +'<div style="font-size:10.5px;color:#64748b">10Y 历史年化 +'+Number(a.hist_10y_cagr_pct||0).toFixed(1)+'% · 夏普 '+Number(a.hist_10y_sharpe||0).toFixed(3)+'</div>'
         +'</div>';
     }).join('');
+
     mBox.innerHTML='<div style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;overflow:hidden">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#f8fafc,#eef2ff);border-bottom:1px solid #e2e8f0">'
-      +'<div><strong style="font-size:13px;color:#0f172a">🏦 多流派 3 账户 Alpaca 纸盘实盘赛马（'+liveCnt+'/'+accts.length+' 户已联机 · 物理隔离）</strong>'
+      +'<div><strong style="font-size:13px;color:#0f172a">🏦 多流派 3 模拟账户实时收益率对比（'+liveCnt+'/'+accts.length+' 户联机 · 物理隔离 · $50K 同口径）</strong>'
       +' <span style="font-size:11px;color:#64748b">同步 '+esc((ma.generated_at||'').replace('T',' ').slice(0,16))+' UTC · 2/3号户于下个交易日 09:40 ET 自动首次建仓</span></div>'
       +'<a href="strategy_lab.html?sa=alpaca3" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff">查看完整3账户明细 &amp; 流派对比 →</a>'
       +'</div>'
-      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:12px 14px">'+cardsHtml+'</div>'
+      +'<div style="padding:10px 14px 6px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>实时排名 &amp; 模拟账户</th><th>实时净值</th><th>累计收益率对比（红涨绿跌）</th><th>盈亏美元</th><th>相对1号主户超额</th><th>10Y 历史基准</th></tr></thead><tbody>'+compRows+'</tbody></table></div>'
+      +'<div style="padding:8px 14px 10px;border-top:1px solid #eef2f6;background:#ffffff">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#475569;margin-bottom:4px">'
+      +'<div><strong>📈 3 模拟账户累计收益率走势对比</strong>'
+      +' <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#2563eb;vertical-align:middle;margin-right:3px"></i>#1 X16_THERM</span>'
+      +' <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#e11d48;vertical-align:middle;margin-right:3px"></i>#2 林奇GARP</span>'
+      +' <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#d97706;vertical-align:middle;margin-right:3px"></i>#3 芒格食人族</span></div>'
+      +'<div>已连续记录 <strong>'+pts.length+'</strong> 个实盘交易日 · 每日 16:15 ET 自动追加</div>'
+      +'</div>'+curveSvg+'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:10px 14px 12px;border-top:1px solid #eef2f6">'+cardsHtml+'</div>'
       +'</div>';
   }).catch(function(){});
 }).catch(function(){});
