@@ -173,56 +173,18 @@ SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
         "weights": {"clenow": 1.00},
         "regime_prefix": "P49_CLENOW_R2",
     },
-    "P39_GRAND_1X_IS_OPT": {
-        "weights": {"f11": 0.3778, "ibit": 0.2767, "ent": 0.1816, "x16": 0.1452, "f4": 0.0187},
-        "regime_prefix": "P39_GRAND_1X",
-    },
-    "P39_PURE_LONG_ERC": {
-        "weights": {"kal": 0.35, "hmm": 0.30, "ent": 0.15, "x16": 0.05, "f11": 0.15},
-        "regime_prefix": "P39_PL_ERC",
-    },
     "P40_NO_CRYPTO_FULL_1X": {
         "weights": {"ent": 0.4132, "x16": 0.2387, "f11": 0.2094, "f4": 0.1387},
         "regime_prefix": "P40_NOCRY_1X",
-    },
-    "P44_APEX_1X_IS_OPT": {
-        "weights": {"ent": 0.38, "ibit": 0.22, "f11": 0.12, "f4": 0.10, "cta": 0.14, "x16": 0.04},
-        "regime_prefix": "P44_APEX_1X",
     },
     "P44_APEX_ONLINE_HRP": {
         "weights": {"ent": 0.28, "x16": 0.22, "cta": 0.28, "ibit": 0.10, "f11": 0.07, "f4": 0.05},
         "regime_prefix": "P44_CRISIS_HRP",
     },
-    "P44_NO_CRYPTO_1X_OPT": {
-        "weights": {"ent": 0.36, "f11": 0.26, "cta": 0.24, "x16": 0.14},
-        "regime_prefix": "P44_NOCRY_1X",
-    },
-    "P47_A1_TRAD_1X_MDD25": {
-        "weights": {"f11": 0.75, "ent": 0.25},
-        "regime_prefix": "P47_TRAD_MDD25",
-    },
-    "P47_A4_ALL_1X_MDD25": {
-        "weights": {"f11": 0.50, "ibit": 0.35, "ent": 0.15},
-        "regime_prefix": "P47_ALL_MDD25",
-    },
-    "P47_A5_ALL_1X_50_50": {
-        "weights": {"f11": 0.50, "ibit": 0.50},
-        "regime_prefix": "P47_50_50_1X",
-    },
     "P48_H11_CPPI_TRAD_20X": {
         "weights": {"f11": 0.50, "x16": 0.50},
         "regime_prefix": "P48_CPPI_TRAD2X",
         "cppi": {"target_vol": 0.22, "max_gross": 2.00, "dd_brake_start": -0.08, "dd_brake_full": -0.18},
-    },
-    "P48_H6_CPPI_M12_25X": {
-        "weights": {"ent": 0.5991, "ibit": 0.2432, "f4": 0.0904, "x16": 0.0395, "f11": 0.0278},
-        "regime_prefix": "P48_CPPI_M12_25X",
-        "cppi": {"target_vol": 0.22, "max_gross": 2.50, "dd_brake_start": -0.07, "dd_brake_full": -0.16},
-    },
-    "P48_H10_CPPI_M12_28X": {
-        "weights": {"ent": 0.5991, "ibit": 0.2432, "f4": 0.0904, "x16": 0.0395, "f11": 0.0278},
-        "regime_prefix": "P48_CPPI_M12_28X",
-        "cppi": {"target_vol": 0.26, "max_gross": 2.80, "dd_brake_start": -0.09, "dd_brake_full": -0.20},
     },
 }
 
