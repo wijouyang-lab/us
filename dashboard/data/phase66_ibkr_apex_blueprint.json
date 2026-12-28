@@ -1,6 +1,6 @@
 {
   "schema": "phase66_ibkr_apex_blueprint.v1",
-  "generated_at": "2026-12-28T12:19:44.827416+00:00",
+  "generated_at": "2026-12-28T14:54:09.762945+00:00",
   "asof_date": "2026-12-24",
   "paper_only_guard": true,
   "production_x16_untouched": true,
@@ -8,7 +8,7 @@
     "enabled_mode": "ZERO_MARGIN_INTEREST_COLLATERAL_STACKING (30% notional cap on top of 1.0x core)",
     "gate_open": true,
     "open_spreads": 3,
-    "max_defined_risk_pct": 9.28,
+    "max_defined_risk_pct": 9.31,
     "hard_risk_cap_pct": 12.0,
     "historical_10y_lift": "P63_C3A 10Y CAGR +37.08% -> +38.49% / SR 1.700 -> 1.712 ($0 margin interest!)"
   },

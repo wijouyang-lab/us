@@ -27,69 +27,102 @@ ROOT = Path(__file__).resolve().parent
 OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
-    ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
-    ("P63_C1_SEC_APEX_1X", "P63_C1_SEC_APEX_1X", "Shadow 63-Phase ALL-TIME #1 US 1.0x Max-Sharpe (P63 SEC官方PIT财报CAN-SLIM×Clenow + 平滑R² BTC + ENT20 + 硬通货 + 右尾L/S · 10Y SR 1.747 / 盲测 1.184无空 / MDD -7.15% / DSR 0.999)"),
-    ("P63_C2_TRAD_SEC_1X", "P63_C2_TRAD_SEC_1X", "Shadow 63-Phase ALL-TIME #1 Pure-Trad 1.0x (P63 零加密零做空SEC基本面总冠: SEC CAN-SLIM + Top8防盾 + ENT20 + 硬通货 · 盲测 SR 1.152 / 2022 -0.73% / 火箭版+27.3%)"),
-    ("P63_C3A_SEC_MDD25_1X", "P63_C3A_SEC_MDD25_1X", "Shadow 63-Phase ALL-TIME #1 1.0x Max-CAGR (P63 零杠杆复利王: 50% SEC CAN-SLIM×Clenow + 50% 平滑BTC/IBIT趋势 · 10Y +37.1% / 盲测 +25.4% / MDD -15.1% / SR 1.700)"),
-    ("P55_C1_APEX_US_1X", "P55_C1_APEX_US_1X", "Shadow 55-Phase ALL-TIME Crown #1 US 1.0x Max-Sharpe (P55 零偷看八极正交: ENT20 + 去Beta纯Alpha Clenow R² + IBIT趋势 + 硬通货 + 右尾L/S · 10Y SR 1.726 / 盲测 1.159 / MDD -7.2% / DSR 0.999)"),
-    ("P55_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "Shadow 55-Phase ALL-TIME Crown #2 Pure-Trad 1.0x (P55 零加密零做空纯传统总冠: 去Beta Clenow R² + Top8防盾 + ENT20 + 硬通货 · 10Y SR 1.328 / 盲测 1.136 / MDD -8.9%)"),
-    ("P55_C3A_MDD25_1X", "P55_C3A_MDD25_1X", "Shadow 55-Phase ALL-TIME Crown #3A 1.0x Max-CAGR (P55 零杠杆复利王: 25% 去Beta Clenow + 25% Top8 Clenow + 45% IBIT趋势 + 5% 硬通货 · 10Y +38.4% / 盲测 +23.9% / MDD -17.6% / SR 1.666)"),
-    ("P55_C3B_MDD25_CPPI175", "P55_C3B_MDD25_CPPI175", "Shadow 55-Phase ALL-TIME Crown #3B Mild-1.75x CPPI (P55 轻度≤1.75x因果CPPI实扣融资息 · 10Y CAGR +45.1% / 盲测 +25.2% / MDD -19.7% / SR 1.619 · 仅研究)"),
-    ("P50_C1_APEX_US_1X", "P50_C1_APEX_US_1X", "Shadow 50-Phase Crown #1 US 1.0x Max-Sharpe (P50 六极正交总冠: ENT20 + Clenow R² + IBIT趋势 + 硬通货趋势 + 右尾凸性L/S · 10Y SR 1.71 / MDD -6.6% / DSR 0.999)"),
-    ("P50_C2_TRAD_1X_APEX", "P50_C2_TRAD_1X_APEX", "Shadow 50-Phase Crown #2 Pure-Trad 1.0x (P50 零加密零做空纯传统总冠: Clenow R² + ENT20 + 硬通货 + X16 · 2022熊市正收益 / OOS SR 1.13 / MDD -8.1%)"),
-    ("P50_C3A_MDD25_1X", "P50_C3A_MDD25_1X", "Shadow 50-Phase Crown #3A 1.0x Max-CAGR ≤25% MDD (P50 零杠杆复利王: 45% Clenow R² + 45% IBIT趋势 + 10% 硬通货 · 10Y CAGR +34.5% / OOS +23.7% / MDD -16.8% / SR 1.607)"),
-    ("P50_C3B_MDD25_CPPI", "P50_C3B_MDD25_CPPI", "Shadow 50-Phase Crown #3B Mild-1.5x CPPI Max-CAGR (P50 轻度≤1.5x因果CPPI实扣融资息: 10Y CAGR +38.6% / MDD -18.5% / SR 1.557 · 仅研究)"),
-    ("P49_E1_CLENOW_R2_1X", "P49_E1_CLENOW_R2_1X", "Shadow Phase 49 Single-Engine Breakthrough (Clenow 90D指数回归斜率×R² Top-15 + 智能避险 · 纯美股0加密0做空 · 10Y +30.0% / 盲测 +32.1% / 2022 -7.5%)"),
-    ("P38_M12_ELITE5_1X", "P38_M12_ELITE5_1X", "Shadow 1.0x ALL-TIME #1 Champion (P38 剔除负IS现金拖累腿·5精锐真Alpha: 60% ENT20 + 24% IBIT趋势 + 9% 右尾凸性L/S + 4% X16 + 3% F11 · 10Y SR 1.684 / 盲测 1.140 / CAGR +19.4%)"),
-    ("P48_H10_CPPI_M12_28X", "P48_H10_CPPI_M12_28X", "Shadow MDD≤25% Max-CAGR Ceiling (P48 分离定理·因果CPPI刹车 P38_M12 26%波≤2.8x · 实扣融资息 · 10Y CAGR +37.9% / OOS +24.3% / MDD -20.5% / SR 1.519)"),
-    ("P48_H6_CPPI_M12_25X", "P48_H6_CPPI_M12_25X", "Shadow CPPI Steady Rocket (P48 因果CPPI刹车 P38_M12 22%波≤2.5x · 实扣融资息 · 10Y CAGR +32.5% / OOS +22.0% / MDD -17.1% / SR 1.524)"),
-    ("P47_A5_ALL_1X_50_50", "P47_A5_ALL_1X_50_50", "Shadow 1.0x Zero-Leverage Max-CAGR (P47 零杠杆双极: 50% F11凸性龙头 + 50% IBIT趋势 · 10Y CAGR +32.6% / OOS +20.9% / MDD -21.4% / SR 1.540)"),
-    ("P47_A4_ALL_1X_MDD25", "P47_A4_ALL_1X_MDD25", "Shadow 1.0x Zero-Leverage Sweet-Spot (P47 零杠杆三元: 50% F11 + 35% IBIT趋势 + 15% ENT20 · 10Y CAGR +28.5% / OOS +19.7% / MDD -17.9% / SR 1.529)"),
-    ("P47_A1_TRAD_1X_MDD25", "P47_A1_TRAD_1X_MDD25", "Shadow 1.0x Pure-Traditional MDD≤25% (P47 零杠杆零加密: 75% F11凸性龙头 + 25% ENT20 · 10Y CAGR +21.2% / OOS +17.8% / MDD -19.9%)"),
-    ("P48_H11_CPPI_TRAD_20X", "P48_H11_CPPI_TRAD_20X", "Shadow Zero-Crypto CPPI (P48 零加密因果CPPI: 50% F11 + 50% X16 22%波≤2.0x · 10Y CAGR +20.6% / OOS +20.1% / MDD -18.7%)"),
-    ("P44_APEX_1X_IS_OPT", "P44_APEX_1X_IS_OPT", "Shadow 1.0x Crisis-Shielded Apex (P44 双向美债通胀CTA+危机护盾总成 · 10Y MDD -8.29% / SR 1.610 / CAGR +17.7% / DSR 0.998)"),
-    ("P44_APEX_ONLINE_HRP", "P44_APEX_ONLINE_HRP", "Shadow 1.0x 2022-Positive Crisis HRP (P44 零拟合在线危机HRP · 2022熊市+1.92% / 10Y MDD -7.39% / SR 1.270)"),
-    ("P44_NO_CRYPTO_1X_OPT", "P44_NO_CRYPTO_1X_OPT", "Shadow 1.0x Zero-Crypto Crisis Shield (P44 零加密双向美债通胀+凸性护盾 · 10Y CAGR +13.4% / SR 1.147)"),
-    ("P40_NO_CRYPTO_FULL_1X", "P40_NO_CRYPTO_FULL_1X", "Shadow 1.0x Zero-Crypto Academic Fusion (P40 41% ENT20 + 24% X16 + 20% F11 + 14% F4右尾L/S · 10Y SR 1.182 / CAGR +14.7%)"),
-    ("P39_GRAND_1X_IS_OPT", "P39_GRAND_1X_IS_OPT", "Shadow 1.0x Global High-CAGR (P39 38% F11 + 28% IBIT趋势 + 18% ENT20 + 14.5% X16 + 1.9% F4 · 10Y CAGR +28.6% / SR 1.496)"),
-    ("P39_PURE_LONG_ERC", "P39_PURE_LONG_ERC", "Shadow 1.0x Pure Long-Only ERC (P39 零做空零加密等风险贡献 · 10Y SR 1.233 / OOS 0.991 / CAGR +14.5%)"),
-    ("P38_M8_PURE_LONG_HRP", "P38_M8_PURE_LONG_HRP", "Shadow #1 Pure Long-Only Zero-Crypto Champion (P38 传统5引擎纯多HRP: X16+ENT20+KAL20+HMM20+F11 · 10Y SR 1.230 / 盲测 1.003 / CAGR +14.1% · 0做空0加密)"),
-    ("P29_REAL_IS_OPT", "P29_REAL_IS_OPT", "Shadow 1.0x Full-Perm Champion (P29 50% ENT20 + 26% 同业统计套利中性 + 18% IBIT趋势 + 4% SEC财报多空 + 2% 危机CTA · 10Y SR 1.666 / 盲考 1.112)"),
-    ("FUSION_D_ELITE_4P", "FUSION_D_ELITE_4P", "Shadow 4-Champion Fusion (P31 30% P29无杠杆冠 + 30% 1.6x收益叠加 + 15% IBIT趋势 + 25% 极低回撤盾 · 10Y SR 1.620 / CAGR +18.3% / MDD -9.6%)"),
-    ("L3_PORTSTACK_16X", "L3_PORTSTACK_16X", "Shadow Leveraged Champion (P31 1.60x 收益叠加: 100% ENT20 + 35% 统计套利 + 25% IBIT趋势 · 10Y CAGR +21.4% / SR 1.591 · 融资对照)"),
-    ("D2_P29_VOL3_SHIELD", "D2_P29_VOL3_SHIELD", "Shadow Min-MDD Fortress (P31 极低波3.2%护盾 · 10Y MDD -2.69% / SR 1.574 / Calmar 2.66 · 1.0x)"),
-    ("P32_BARBELL_CPPI", "P32_BARBELL_CPPI", "Shadow Max-Return x Min-MDD Barbell (P32 零杠杆CPPI安全垫哑铃: 极低回撤盾 + IBIT趋势 + 标普Top10龙头 · 10Y SR 1.514 / Calmar 2.03 / MDD -7.67%)"),
-    ("P34_F11_CONVEX_LONG", "P34_F11_CONVEX_LONG", "Shadow Factor Rocket (P34 1.0x纯多头Top15: 残差动量F1 + 温水煮青蛙F2 + 右尾凸性F4 + 熊市防盾 · 10Y CAGR +17.1%)"),
-    ("P34_F4_CONVEX_LS", "P34_F4_CONVEX_LS", "Shadow True-Alpha L/S (P34 唯一双样本通过市场中性新因子: 大盘右尾凸性MAX5多空 · IS 0.617 / 盲测 0.501 · 1.0x)"),
-    ("X16_CRYPTO_PEAD", "X16_CRYPTO_PEAD", "Shadow Multi-Asset Challenger (P25/26 65% X16_ENTROPY20 + 15% IBIT趋势 + 20% SEC财报PEAD · 1.0x真实证券)"),
-    ("X16_KALMAN20", "X16_KALMAN20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
-    ("X16_ENTROPY20", "X16_ENTROPY20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 香农谱熵下尾Copula · 留出集SR 1.004)"),
-    ("X16_HMM20", "X16_HMM20", "Shadow Math Challenger (P19 80% X16_THERM + 20% 3态高斯HMM贝叶斯 · 留出集SR 1.006)"),
-    ("X15_APEX", "X15_APEX", "Prior Live Champion (Barra-SemiCov + CTA-MinVar + MH-Tangency)"),
-    ("X15_GROWTH", "X15_GROWTH", "Max-Compounding Growth Challenger (Barra-EWMA 65/35)"),
-    ("X15_LEV14", "X15_LEV14", "Margin Research (C5 · 1.0x–1.4x 融资对照, 仅研究)"),
-    ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Shadow Challenger (R86/R88 X16_THERM + 5% IBIT 趋势卫星 · 12Y 1.358)"),
-    ("X16_THERM_AR", "X16_THERM_AR", "Shadow Math Challenger (P4 Kritzman跨资产吸收率>1.5σ共振减仓 · 四象限全胜)"),
-    ("X16_DEF_CTA20", "X16_DEF_CTA20", "Shadow Defensive Frontier (P3 80% X16_THERM + 20% 纯宏观CTA · 留出集Calmar 1.99)"),
-    ("X16_SHIELD", "X16_SHIELD", "Shadow Challenger (R80 广度顶背离盾 + 牛市月中补龙头)"),
-    ("X14_APEX", "X14_APEX", "Prior Live Champion (R63 Joint Multi-Asset MV)"),
-    ("X14_GROWTH", "X14_GROWTH", "Max-Compounding Growth Challenger (GP-MV 65/35)"),
-    ("X14_PIT", "X14_PIT", "Strict Clean-PIT Sovereign King (GP-MV 45/55)"),
-    ("X12_GROWTH", "X12_GROWTH", "Prior Live Champion (R55 65/35)"),
-    ("X12_APEX", "X12_APEX", "X12 Max-Sharpe Track (45/55)"),
-    ("X12_PIT", "X12_PIT", "X12 3-Engine Clean-PIT Track"),
-    ("X11_APEX", "X11_APEX", "Prior Live Champion (R48)"),
-    ("X11_R49_SORTINO", "X11_R49_SORTINO", "R49 Challenger (Sortino-Mom)"),
-    ("X11_PIT", "X11_PIT", "X11 Strict PIT Track"),
-    ("X11_DEF", "X11_DEF", "X11 Ultra-Low-DD Track"),
-    ("X11_ACT80", "X11_ACT80", "X11 Active Daily-Scan Track"),
-    ("X7_TRIN_ME", "X7_TRIN", "Classic Pure-Rule Anchor"),
+    # --- 🟢 现役基准 (LIVE_BENCH: 1 + AI_CIO_DYNAMIC = 2) ---
+    ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 冻结现役实盘)"),
+    # --- ⚡ 有杠杆精英组 (LEVERAGED: 5 >= 3) ---
+    ("P63_C3B_SEC_CPPI20", "P63_C3B_SEC_CPPI20", "Elite 63-Phase 2.0x Causal CPPI Champion (SEC CAN-SLIM×Clenow + 平滑BTC ≤2.0x 实扣^IRX+1.5% · 10Y +49.3% / 盲测 +28.6% / MDD -19.4%)"),
+    ("P55_C3B_MDD25_CPPI175", "P55_C3B_MDD25_CPPI175", "Elite 55-Phase 1.75x Causal CPPI (去Beta Clenow + IBIT ≤1.75x 实扣融资息 · 10Y +45.1% / 盲测 +25.2% / MDD -19.7%)"),
+    ("P50_C3B_MDD25_CPPI", "P50_C3B_MDD25_CPPI", "Elite 50-Phase 1.50x Causal CPPI (Clenow R² + IBIT + 硬通货 ≤1.5x 实扣融资息 · 10Y +38.6% / MDD -18.5% / SR 1.557)"),
+    ("P48_H11_CPPI_TRAD_20X", "P48_H11_CPPI_TRAD_20X", "Elite Zero-Crypto 2.0x CPPI (零加密纯传统 50% F11 + 50% X16 ≤2.0x 因果CPPI · 10Y +20.6% / 盲测 +20.1% / MDD -18.7%)"),
+    ("X15_LEV14", "X15_LEV14", "Elite Mild 1.4x Margin Research (1.0x–1.4x 波动缩放融资对照 · 实盘低回撤高夏普)"),
+    # --- 📉 含做空 / 多空对冲精英组 (SHORT_ENABLED: 5 >= 3) ---
+    ("P63_C1_SEC_APEX_1X", "P63_C1_SEC_APEX_1X", "Elite 63-Phase #1 US 1.0x Max-Sharpe (SEC PIT CAN-SLIM + 平滑BTC + ENT20 + 硬通货 + 12%右尾L/S · 10Y SR 1.747 / MDD -7.15%)"),
+    ("P55_C1_APEX_US_1X", "P55_C1_APEX_US_1X", "Elite 55-Phase 1.0x 8-Pod Max-Sharpe (ENT20 + 去Beta Clenow + IBIT + 硬通货 + 12%右尾L/S · 10Y SR 1.726 / 盲测 1.159)"),
+    ("P50_C1_APEX_US_1X", "P50_C1_APEX_US_1X", "Elite 50-Phase 1.0x 6-Pod Max-Sharpe (ENT20 + Clenow R² + IBIT + 硬通货 + 12%右尾L/S · 10Y SR 1.710 / MDD -6.6%)"),
+    ("P40_NO_CRYPTO_FULL_1X", "P40_NO_CRYPTO_FULL_1X", "Elite Zero-Crypto L/S Fusion (零加密含14%右尾中性多空: ENT20 + X16 + F11 + F4 L/S · 10Y SR 1.182 / CAGR +14.7%)"),
+    ("P34_F4_CONVEX_LS", "P34_F4_CONVEX_LS", "Elite Pure Market-Neutral L/S Anchor (72期唯一双样本通过纯市场中性多空因子: 大盘右尾凸性MAX5多空 · 1.0x)"),
+    # --- 🌐 全资产 / 跨资产精英组 (ALL_ASSET: 7 >= 3) ---
+    ("P63_C3A_SEC_MDD25_1X", "P63_C3A_SEC_MDD25_1X", "Elite 63-Phase 1.0x All-Asset Max-CAGR (50% SEC CAN-SLIM×Clenow + 50% 平滑BTC/IBIT · 10Y +37.1% / SR 1.700 / MDD -15.1%)"),
+    ("P55_C3A_MDD25_1X", "P55_C3A_MDD25_1X", "Elite 55-Phase 1.0x All-Asset Rocket (50% 去Beta/Top8 Clenow + 45% IBIT + 5% 硬通货 · 10Y +38.4% / SR 1.666 / MDD -17.6%)"),
+    ("P50_C3A_MDD25_1X", "P50_C3A_MDD25_1X", "Elite 50-Phase 1.0x All-Asset Trio (45% Clenow R² + 45% IBIT + 10% 硬通货 · 10Y +34.5% / MDD -16.8% / SR 1.607)"),
+    ("X16_DEF_CTA20", "X16_DEF_CTA20", "Elite Defensive All-Asset Frontier (80% X16_THERM + 20% 纯宏观商品/黄金/美债/美元CTA · 留出集Calmar 1.99)"),
+    ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Elite Satellite All-Asset Core (95% X16_THERM + 5% IBIT 趋势卫星 · 12Y SR 1.358)"),
+    ("P44_APEX_ONLINE_HRP", "P44_APEX_ONLINE_HRP", "Elite 2022-Positive Crisis All-Asset HRP (零拟合在线全资产危机HRP · 2022熊市+1.92% / MDD -7.39%)"),
+    ("P38_M12_ELITE5_1X", "P38_M12_ELITE5_1X", "Elite 38-Phase 5-Engine All-Asset Benchmark (ENT20 + IBIT + F4 L/S + X16 + F11 · 10Y SR 1.684 / 盲测 1.140)"),
+    # --- 🛡️ 无杠杆纯传统 / 核心单引擎精英组 (ZERO_LEVERAGE: 11 >= 3) ---
+    ("P72_TRAD_FORTRESS_1X", "P72_TRAD_FORTRESS_1X", "Elite 72-Phase Pure-Trad Fortress (0加密0空0杠杆: 30% SEC Clenow + 25% 11行业均衡Clenow + 25% ENT20 + 20% 硬通货 · 2022仅-1.77% / 盲测 1.196)"),
+    ("P72_C2_TRAD_PLUS_SECBAL", "P72_C2_TRAD_PLUS_SECBAL", "Elite 72-Phase #1 Pure-Trad Online (0加密0空0杠杆: 纳入11行业均衡Clenow · 10Y SR 1.332 / 盲测 1.163 / 剔最佳年 1.252)"),
+    ("P63_C2_TRAD_SEC_1X", "P63_C2_TRAD_SEC_1X", "Elite 63-Phase Pure-Trad SEC Champion (0加密0空0杠杆: SEC CAN-SLIM + Top8防盾 + ENT20 + 硬通货 · 盲测 1.152 / 2022 -0.73%)"),
+    ("P55_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "Elite 55-Phase Pure-Trad Champion (0加密0空0杠杆: 去Beta Clenow + Top8防盾 + ENT20 + 硬通货 · 10Y SR 1.328 / 盲测 1.136)"),
+    ("P50_C2_TRAD_1X_APEX", "P50_C2_TRAD_1X_APEX", "Elite 50-Phase Pure-Trad Champion (0加密0空0杠杆: Clenow R² + ENT20 + 硬通货 + X16 · 2022正收益 / 盲测 1.130)"),
+    ("P49_E1_CLENOW_R2_1X", "P49_E1_CLENOW_R2_1X", "Elite Single-Engine Max-Return 1.0x (纯美股 Clenow 90D斜率×R² Top-15 + 智能避险 · 10Y +30.0% / 盲测 +32.1%)"),
+    ("X16_ENTROPY20", "X16_ENTROPY20", "Elite Math Core (80% X16_THERM + 20% 香农谱熵下尾Copula · 1.0x无杠杆低回撤高夏普基石)"),
+    ("X16_KALMAN20", "X16_KALMAN20", "Elite Math Challenger (80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
+    ("X16_HMM20", "X16_HMM20", "Elite Math Challenger (80% X16_THERM + 20% 3态高斯HMM贝叶斯 · 留出集SR 1.006)"),
+    ("X16_THERM_AR", "X16_THERM_AR", "Elite Crisis Absorption Core (Kritzman跨资产吸收率>1.5σ共振减仓 · 四象限全胜)"),
+    ("X16_SHIELD", "X16_SHIELD", "Elite Breadth Crisis Shield (R80 广度顶背离盾 + 牛市月中补龙头 · 10Y SR 1.255 · 1.0x)"),
+]
+
+ELITE30_CATEGORY_MAP: Dict[str, str] = {
+    "X16_THERM": "LIVE_BENCH",
+    "AI_CIO_DYNAMIC": "LIVE_BENCH",
+    "P63_C3B_SEC_CPPI20": "LEVERAGED",
+    "P55_C3B_MDD25_CPPI175": "LEVERAGED",
+    "P50_C3B_MDD25_CPPI": "LEVERAGED",
+    "P48_H11_CPPI_TRAD_20X": "LEVERAGED",
+    "X15_LEV14": "LEVERAGED",
+    "P63_C1_SEC_APEX_1X": "SHORT_ENABLED",
+    "P55_C1_APEX_US_1X": "SHORT_ENABLED",
+    "P50_C1_APEX_US_1X": "SHORT_ENABLED",
+    "P40_NO_CRYPTO_FULL_1X": "SHORT_ENABLED",
+    "P34_F4_CONVEX_LS": "SHORT_ENABLED",
+    "P63_C3A_SEC_MDD25_1X": "ALL_ASSET",
+    "P55_C3A_MDD25_1X": "ALL_ASSET",
+    "P50_C3A_MDD25_1X": "ALL_ASSET",
+    "X16_DEF_CTA20": "ALL_ASSET",
+    "X16_THERM_IBIT5": "ALL_ASSET",
+    "P44_APEX_ONLINE_HRP": "ALL_ASSET",
+    "P38_M12_ELITE5_1X": "ALL_ASSET",
+    "P72_TRAD_FORTRESS_1X": "ZERO_LEVERAGE",
+    "P72_C2_TRAD_PLUS_SECBAL": "ZERO_LEVERAGE",
+    "P63_C2_TRAD_SEC_1X": "ZERO_LEVERAGE",
+    "P55_C2_TRAD_1X_APEX": "ZERO_LEVERAGE",
+    "P50_C2_TRAD_1X_APEX": "ZERO_LEVERAGE",
+    "P49_E1_CLENOW_R2_1X": "ZERO_LEVERAGE",
+    "X16_ENTROPY20": "ZERO_LEVERAGE",
+    "X16_KALMAN20": "ZERO_LEVERAGE",
+    "X16_HMM20": "ZERO_LEVERAGE",
+    "X16_THERM_AR": "ZERO_LEVERAGE",
+    "X16_SHIELD": "ZERO_LEVERAGE",
+}
+
+PRUNED_LEGACY_STRATEGIES = [
+    "X11_APEX", "X11_R49_SORTINO", "X11_PIT", "X11_DEF", "X11_ACT80", "X7_TRIN_ME",
+    "X12_GROWTH", "X12_APEX", "X12_PIT", "X14_APEX", "X14_GROWTH", "X14_PIT",
+    "X15_APEX", "X15_GROWTH", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "FUSION_D_ELITE_4P",
+    "L3_PORTSTACK_16X", "D2_P29_VOL3_SHIELD", "P32_BARBELL_CPPI", "P34_F11_CONVEX_LONG",
+    "P38_M8_PURE_LONG_HRP", "P39_PURE_LONG_ERC", "P39_GRAND_1X_IS_OPT", "P44_APEX_1X_IS_OPT",
+    "P44_NO_CRYPTO_1X_OPT", "P47_A1_TRAD_1X_MDD25", "P47_A4_ALL_1X_MDD25", "P47_A5_ALL_1X_50_50",
+    "P48_H6_CPPI_M12_25X", "P48_H10_CPPI_M12_28X",
 ]
 
 
 # Declarative registry for all Phase 39–48+ flagship composite & Causal CPPI shadow strategies.
 # Adding ANY future champion requires only 1 entry here (100% causal, auto-wired to IBIT/short/margin flags).
 SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
+    "P72_TRAD_FORTRESS_1X": {
+        "weights": {"sec_clenow": 0.30, "sec_bal": 0.25, "ent": 0.25, "hm": 0.20},
+        "regime_prefix": "P72_TRAD_FORT",
+    },
+    "P72_C2_TRAD_PLUS_SECBAL": {
+        "weights": {"ent": 0.26, "sec_clenow": 0.24, "sec_bal": 0.18, "cl5": 0.12, "hm": 0.14, "x16": 0.06},
+        "regime_prefix": "P72_C2_TRAD",
+    },
+    "P63_C3B_SEC_CPPI20": {
+        "weights": {"sec_clenow": 0.32, "cl5": 0.18, "ibit_smooth": 0.25, "ibit": 0.25},
+        "regime_prefix": "P63_C3B_CPPI20",
+        "cppi": {"target_vol": 0.30, "max_gross": 2.00, "dd_brake_start": -0.08, "dd_brake_full": -0.18},
+    },
     "P63_C1_SEC_APEX_1X": {
         "weights": {"ent": 0.28, "sec_clenow": 0.22, "ibit_smooth": 0.14, "ibit": 0.10, "hm": 0.14, "f4": 0.12},
         "regime_prefix": "P63_C1_SEC",
@@ -238,6 +271,7 @@ _P34_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P49_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P51_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P60_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P70_SLEEVE_CACHE: Dict[str, tuple] = {}
 _KAL_HMM_CACHE: Dict[str, tuple] = {}
 _STOP_STAT_CACHE: Dict[str, tuple] = {}
 
@@ -289,6 +323,11 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
                 _P60_SLEEVE_CACHE[ym_key] = ms.compute_p60_sec_canslim_clenow_sleeve(close_stk, etf_close, vix_series)
             legs.append((_P60_SLEEVE_CACHE[ym_key][0], float(w_spec["sec_clenow"])))
             diag.update(_P60_SLEEVE_CACHE[ym_key][1])
+        if "sec_bal" in w_spec:
+            if ym_key not in _P70_SLEEVE_CACHE:
+                _P70_SLEEVE_CACHE[ym_key] = ms.compute_p70_sector_balanced_clenow_sleeve(close_stk, etf_close, sector_map, vix_series)
+            legs.append((_P70_SLEEVE_CACHE[ym_key][0], float(w_spec["sec_bal"])))
+            diag.update(_P70_SLEEVE_CACHE[ym_key][1])
         if "f4" in w_spec:
             legs.append((f4_ls_w, float(w_spec["f4"])))
         if "f11" in w_spec:
@@ -973,6 +1012,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     _P49_SLEEVE_CACHE.clear()
     _P51_SLEEVE_CACHE.clear()
     _P60_SLEEVE_CACHE.clear()
+    _P70_SLEEVE_CACHE.clear()
     _KAL_HMM_CACHE.clear()
     _STOP_STAT_CACHE.clear()
     df = m.load_prices()
@@ -1014,7 +1054,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     ibit_modes_all = (
         "X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD",
         "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X",
-        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if "ibit" in (v.get("weights") or {})],
+        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if ("ibit" in (v.get("weights") or {}) or "ibit_smooth" in (v.get("weights") or {}))],
     )
     short_modes_all = (
         "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P",
@@ -1046,6 +1086,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             "id": sid,
             "mode": mode,
             "role": role,
+            "track_category": ELITE30_CATEGORY_MAP.get(sid, "ZERO_LEVERAGE"),
             "is_margin_research": mode in margin_modes_all,
             "uses_shorting": mode in short_modes_all,
             "regime": diag["regime"],
@@ -1088,6 +1129,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             entries.insert(1, {
                 "id": "AI_CIO_DYNAMIC",
                 "mode": "AI_CIO_DYNAMIC",
+                "track_category": "LIVE_BENCH",
                 "role": f"Self-Evolving AI CIO Shadow (Playbook v{ai_d.get('playbook_version', 1)} · 10道硬风控笼 · 右侧侦察+动态止损 · 独立$50K实盘前向跟踪)",
                 "is_margin_research": False,
                 "uses_shorting": False,
@@ -1111,6 +1153,11 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         except Exception:
             pass
 
+    cat_counts: Dict[str, int] = {}
+    for e in entries:
+        c = str(e.get("track_category") or "ZERO_LEVERAGE")
+        cat_counts[c] = cat_counts.get(c, 0) + 1
+
     payload = {
         "schema": 1,
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -1118,6 +1165,15 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
         "history_sessions": int(len(valid_dates)),
         "stock_universe_count": int(len(stk_cols)),
         "ytd_start": start_date,
+        "curation_audit": {
+            "target_max_strategies": 30,
+            "active_strategies_count": len(entries),
+            "pruned_legacy_count": len(PRUNED_LEGACY_STRATEGIES),
+            "promoted_elite_ids": ["P63_C3B_SEC_CPPI20", "P72_TRAD_FORTRESS_1X", "P72_C2_TRAD_PLUS_SECBAL"],
+            "category_counts": cat_counts,
+            "min_quota_per_pillar": 3,
+            "all_quotas_met": all(cat_counts.get(k, 0) >= 3 for k in ("LEVERAGED", "ZERO_LEVERAGE", "SHORT_ENABLED", "ALL_ASSET")),
+        },
         "ex_dividend_adjustments": ex_div_applied,
         "spy_benchmark": {"ytd_return_pct": spy_ret, "ytd_mdd_pct": spy_mdd, "nav_points": spy_nav_pts},
         "strategies": entries,

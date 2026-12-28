@@ -1,0 +1,362 @@
+{
+  "schema": "phase75_cboe_vrp_options_suite.v1",
+  "generated_at": "2026-12-28T14:45:48.319136+00:00",
+  "elapsed_sec": 3.08,
+  "tracks": [
+    {
+      "id": "REF_E9_MULTI_REGIME_VRP_PUT",
+      "name_zh": "基准 · Phase 49 多状态 CBOE ^PUT VRP 引擎",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.284,
+      "is_2017_2021": {
+        "return_pct": 52.54,
+        "cagr_pct": 8.82,
+        "sharpe": 1.073,
+        "mdd_pct": -8.68,
+        "vol_pct": 7.14,
+        "calmar": 1.016
+      },
+      "oos_2022_2026": {
+        "return_pct": 27.28,
+        "cagr_pct": 4.98,
+        "sharpe": 0.224,
+        "mdd_pct": -5.44,
+        "vol_pct": 4.45,
+        "calmar": 0.916
+      },
+      "full_2017_2026": {
+        "return_pct": 94.15,
+        "cagr_pct": 6.89,
+        "sharpe": 0.729,
+        "mdd_pct": -8.68,
+        "vol_pct": 5.95,
+        "calmar": 0.794
+      },
+      "stress_2022_pct": -2.57,
+      "dsr_75": 0.4486
+    },
+    {
+      "id": "P75_BH_CBOE_PUT_INDEX",
+      "name_zh": "基准 · CBOE ^PUT 裸卖认沽指数全期持有",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.205,
+      "is_2017_2021": {
+        "return_pct": 46.35,
+        "cagr_pct": 7.92,
+        "sharpe": 0.393,
+        "mdd_pct": -30.04,
+        "vol_pct": 23.94,
+        "calmar": 0.264
+      },
+      "oos_2022_2026": {
+        "return_pct": 48.64,
+        "cagr_pct": 8.32,
+        "sharpe": 0.415,
+        "mdd_pct": -16.01,
+        "vol_pct": 11.24,
+        "calmar": 0.52
+      },
+      "full_2017_2026": {
+        "return_pct": 117.53,
+        "cagr_pct": 8.12,
+        "sharpe": 0.376,
+        "mdd_pct": -30.04,
+        "vol_pct": 18.72,
+        "calmar": 0.27
+      },
+      "stress_2022_pct": -7.66,
+      "dsr_75": 0.1017
+    },
+    {
+      "id": "P75_BH_PBP_BUYWRITE_ETF",
+      "name_zh": "实盘ETF · PBP 标普500备兑指数ETF (全期持有)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.204,
+      "is_2017_2021": {
+        "return_pct": 40.25,
+        "cagr_pct": 7.0,
+        "sharpe": 0.448,
+        "mdd_pct": -33.31,
+        "vol_pct": 15.45,
+        "calmar": 0.21
+      },
+      "oos_2022_2026": {
+        "return_pct": 40.43,
+        "cagr_pct": 7.09,
+        "sharpe": 0.298,
+        "mdd_pct": -18.61,
+        "vol_pct": 12.17,
+        "calmar": 0.381
+      },
+      "full_2017_2026": {
+        "return_pct": 96.96,
+        "cagr_pct": 7.04,
+        "sharpe": 0.38,
+        "mdd_pct": -33.31,
+        "vol_pct": 13.91,
+        "calmar": 0.211
+      },
+      "stress_2022_pct": -11.8,
+      "dsr_75": 0.113
+    },
+    {
+      "id": "P75_BH_XYLD_SP500_CC_ETF",
+      "name_zh": "实盘ETF · XYLD 标普500卖购ETF (全期持有)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.217,
+      "is_2017_2021": {
+        "return_pct": 57.39,
+        "cagr_pct": 9.5,
+        "sharpe": 0.568,
+        "mdd_pct": -33.46,
+        "vol_pct": 16.57,
+        "calmar": 0.284
+      },
+      "oos_2022_2026": {
+        "return_pct": 37.39,
+        "cagr_pct": 6.61,
+        "sharpe": 0.268,
+        "mdd_pct": -18.66,
+        "vol_pct": 11.58,
+        "calmar": 0.354
+      },
+      "full_2017_2026": {
+        "return_pct": 116.24,
+        "cagr_pct": 8.05,
+        "sharpe": 0.439,
+        "mdd_pct": -33.46,
+        "vol_pct": 14.3,
+        "calmar": 0.241
+      },
+      "stress_2022_pct": -12.05,
+      "dsr_75": 0.153
+    },
+    {
+      "id": "P75_BH_QYLD_NDX_CC_ETF",
+      "name_zh": "实盘ETF · QYLD 纳指100卖购ETF (全期持有)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.257,
+      "is_2017_2021": {
+        "return_pct": 68.49,
+        "cagr_pct": 11.01,
+        "sharpe": 0.656,
+        "mdd_pct": -24.75,
+        "vol_pct": 16.39,
+        "calmar": 0.445
+      },
+      "oos_2022_2026": {
+        "return_pct": 41.26,
+        "cagr_pct": 7.21,
+        "sharpe": 0.27,
+        "mdd_pct": -24.41,
+        "vol_pct": 15.65,
+        "calmar": 0.295
+      },
+      "full_2017_2026": {
+        "return_pct": 138.0,
+        "cagr_pct": 9.1,
+        "sharpe": 0.468,
+        "mdd_pct": -24.75,
+        "vol_pct": 16.02,
+        "calmar": 0.368
+      },
+      "stress_2022_pct": -19.07,
+      "dsr_75": 0.1738
+    },
+    {
+      "id": "P75_O1_GATED_CBOE_PUT",
+      "name_zh": "门控 ^PUT · 仅在期限升水且 VIX<32 时收租，倒挂转国债",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.213,
+      "is_2017_2021": {
+        "return_pct": 31.89,
+        "cagr_pct": 5.7,
+        "sharpe": 0.66,
+        "mdd_pct": -13.61,
+        "vol_pct": 7.2,
+        "calmar": 0.419
+      },
+      "oos_2022_2026": {
+        "return_pct": 10.16,
+        "cagr_pct": 1.97,
+        "sharpe": -0.173,
+        "mdd_pct": -21.47,
+        "vol_pct": 9.18,
+        "calmar": 0.092
+      },
+      "full_2017_2026": {
+        "return_pct": 45.29,
+        "cagr_pct": 3.82,
+        "sharpe": 0.193,
+        "mdd_pct": -21.47,
+        "vol_pct": 8.24,
+        "calmar": 0.178
+      },
+      "stress_2022_pct": -18.03,
+      "dsr_75": 0.0359
+    },
+    {
+      "id": "P75_O2_TRADABLE_ETF_VRP_ROT",
+      "name_zh": "100%可交易ETF · PBP/XYLD/QYLD 趋势+升水门控周频轮动",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.354,
+      "is_2017_2021": {
+        "return_pct": 16.95,
+        "cagr_pct": 3.18,
+        "sharpe": 0.355,
+        "mdd_pct": -9.78,
+        "vol_pct": 6.45,
+        "calmar": 0.325
+      },
+      "oos_2022_2026": {
+        "return_pct": 31.26,
+        "cagr_pct": 5.64,
+        "sharpe": 0.267,
+        "mdd_pct": -9.88,
+        "vol_pct": 6.49,
+        "calmar": 0.57
+      },
+      "full_2017_2026": {
+        "return_pct": 53.51,
+        "cagr_pct": 4.4,
+        "sharpe": 0.311,
+        "mdd_pct": -12.05,
+        "vol_pct": 6.47,
+        "calmar": 0.365
+      },
+      "stress_2022_pct": -8.64,
+      "dsr_75": 0.0767
+    },
+    {
+      "id": "P75_O3_DYNAMIC_MULTI_VRP",
+      "name_zh": "三结构动态VRP · 升水收^PUT + 温和收PBP + 高波收QYLD",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.315,
+      "is_2017_2021": {
+        "return_pct": 16.92,
+        "cagr_pct": 3.18,
+        "sharpe": 0.402,
+        "mdd_pct": -12.45,
+        "vol_pct": 5.56,
+        "calmar": 0.255
+      },
+      "oos_2022_2026": {
+        "return_pct": 20.76,
+        "cagr_pct": 3.88,
+        "sharpe": 0.002,
+        "mdd_pct": -13.29,
+        "vol_pct": 5.84,
+        "calmar": 0.292
+      },
+      "full_2017_2026": {
+        "return_pct": 41.2,
+        "cagr_pct": 3.53,
+        "sharpe": 0.198,
+        "mdd_pct": -13.72,
+        "vol_pct": 5.7,
+        "calmar": 0.257
+      },
+      "stress_2022_pct": -11.38,
+      "dsr_75": 0.0369
+    },
+    {
+      "id": "P75_O4_C3A_STACK_E9_REF",
+      "name_zh": "零息抵押对照 · P63_C3A + 30% E9_VRP_PUT ($0融资息)",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.641,
+      "is_2017_2021": {
+        "return_pct": 730.33,
+        "cagr_pct": 52.76,
+        "sharpe": 2.378,
+        "mdd_pct": -10.84,
+        "vol_pct": 18.07,
+        "calmar": 4.867
+      },
+      "oos_2022_2026": {
+        "return_pct": 208.15,
+        "cagr_pct": 25.47,
+        "sharpe": 1.078,
+        "mdd_pct": -15.33,
+        "vol_pct": 19.07,
+        "calmar": 1.662
+      },
+      "full_2017_2026": {
+        "return_pct": 2458.65,
+        "cagr_pct": 38.49,
+        "sharpe": 1.712,
+        "mdd_pct": -15.33,
+        "vol_pct": 18.58,
+        "calmar": 2.511
+      },
+      "stress_2022_pct": -8.0,
+      "dsr_75": 0.9986
+    },
+    {
+      "id": "P75_O5_C3A_STACK_DYN_VRP",
+      "name_zh": "零息抵押新测 · P63_C3A + 30% 三结构动态VRP ($0融资息)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.64,
+      "is_2017_2021": {
+        "return_pct": 665.12,
+        "cagr_pct": 50.27,
+        "sharpe": 2.28,
+        "mdd_pct": -15.21,
+        "vol_pct": 18.14,
+        "calmar": 3.304
+      },
+      "oos_2022_2026": {
+        "return_pct": 202.8,
+        "cagr_pct": 25.03,
+        "sharpe": 1.046,
+        "mdd_pct": -15.53,
+        "vol_pct": 19.37,
+        "calmar": 1.611
+      },
+      "full_2017_2026": {
+        "return_pct": 2216.76,
+        "cagr_pct": 37.12,
+        "sharpe": 1.643,
+        "mdd_pct": -17.11,
+        "vol_pct": 18.77,
+        "calmar": 2.17
+      },
+      "stress_2022_pct": -10.56,
+      "dsr_75": 0.9972
+    }
+  ],
+  "newer_etfs_oos": [
+    {
+      "id": "JEPI",
+      "start_date": "2022-01-03",
+      "sessions": 1250,
+      "return_pct": 38.82,
+      "cagr_pct": 6.84,
+      "sharpe": 0.288,
+      "mdd_pct": -13.71,
+      "vol_pct": 11.45,
+      "calmar": 0.499
+    },
+    {
+      "id": "JEPQ",
+      "start_date": "2022-05-04",
+      "sessions": 1166,
+      "return_pct": 81.31,
+      "cagr_pct": 13.72,
+      "sharpe": 0.579,
+      "mdd_pct": -20.07,
+      "vol_pct": 17.59,
+      "calmar": 0.684
+    },
+    {
+      "id": "SPYI",
+      "start_date": "2022-08-30",
+      "sessions": 1085,
+      "return_pct": 71.11,
+      "cagr_pct": 13.29,
+      "sharpe": 0.674,
+      "mdd_pct": -16.47,
+      "vol_pct": 13.29,
+      "calmar": 0.807
+    }
+  ]
+}

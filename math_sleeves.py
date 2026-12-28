@@ -1096,4 +1096,131 @@ def compute_p57_smooth_ibit_sleeve(
     return out
 
 
+def compute_p70_sector_balanced_clenow_sleeve(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    sector_map: Dict[str, str],
+    vix_series: pd.Series | None = None,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal Phase 70 Winner: 11-GICS-Sector Balanced Top-2 SEC-Quality + Residual Clenow R^2.
+    Zero shorting, zero crypto, zero leverage; caps single-sector crowding (2022 bear only -1.7%).
+    """
+    if close_stk is None or etf_close is None or "SPY" not in etf_close.columns or len(close_stk) < 95:
+        return {SAFE: MAX_TOTAL}, {"p70_secbal_count": 0}
+
+    spy = etf_close["SPY"].ffill()
+    s50 = float(spy.tail(50).mean())
+    s200 = float(spy.tail(200).mean()) if len(spy) >= 200 else s50
+    p_spy = float(spy.iloc[-1])
+    vr = 0.90
+    if vix_series is not None and len(vix_series.dropna()) >= 5:
+        vx = float(vix_series.dropna().iloc[-1])
+        vr = vx / max(18.0, float(vix_series.dropna().tail(63).mean()))
+    if p_spy > s200 and p_spy > s50 and vr < 1.05:
+        eq_budget = 0.96
+    elif p_spy > s200 and vr < 1.15:
+        eq_budget = 0.72
+    else:
+        eq_budget = 0.0
+
+    def _finish(eq_w: Dict[str, float]) -> Dict[str, float]:
+        out = dict(eq_w)
+        rem = max(0.0, MAX_TOTAL - sum(out.values()))
+        if rem > 0.01:
+            for dtk in ("UUP", "GLD"):
+                if dtk in etf_close.columns and len(etf_close[dtk].dropna()) >= 65:
+                    s = etf_close[dtk].ffill()
+                    if float(s.iloc[-1]) > float(s.iloc[-64]):
+                        alloc = min(0.35 * rem, rem * 0.45)
+                        out[dtk] = out.get(dtk, 0.0) + alloc
+            left = max(0.0, MAX_TOTAL - sum(out.values()))
+            if left > 0.005:
+                out[SAFE] = out.get(SAFE, 0.0) + left
+        return out
+
+    if eq_budget <= 0.0:
+        return _finish({}), {"p70_secbal_count": 0, "p70_eq_budget": 0.0}
+
+    cols = list(close_stk.columns)
+    P91 = close_stk.tail(91).to_numpy(dtype=float)
+    c_now = P91[-1]
+    sma50 = np.nanmean(P91[-50:], axis=0)
+    ok_r = np.isfinite(P91[1:]) & np.isfinite(P91[:-1]) & (P91[:-1] > 1.0)
+    R90 = np.where(ok_r, P91[1:] / np.where(ok_r, P91[:-1], 1.0) - 1.0, np.nan)
+    spy_r90 = spy.pct_change().tail(90).fillna(0.0).to_numpy(dtype=float)
+    ok_id = (np.isfinite(R90).sum(axis=0) >= 85) & np.isfinite(c_now) & (c_now > 8.0) & np.isfinite(sma50) & (c_now > sma50)
+
+    picks: Dict[str, float] = {}
+    if len(spy_r90) == 90 and ok_id.sum() >= 25:
+        Rs = np.nan_to_num(R90[:, ok_id], nan=0.0)
+        ms = spy_r90 - spy_r90.mean()
+        beta = np.clip((ms @ (Rs - Rs.mean(axis=0, keepdims=True))) / max(float(np.dot(ms, ms)), 1e-10), -0.5, 3.0)
+        Y = np.cumsum(np.log1p(np.clip(Rs - np.outer(spy_r90, beta), -0.45, 0.80)), axis=0)
+        x = np.arange(90, dtype=float)
+        xm = x - x.mean()
+        ym = Y - Y.mean(axis=0, keepdims=True)
+        sl = (xm @ ym) / max(float(np.dot(xm, xm)), 1e-10)
+        r2 = np.clip(1.0 - np.sum((ym - np.outer(xm, sl)) ** 2, axis=0) / np.maximum(np.sum(ym ** 2, axis=0), 1e-10), 0.0, 1.0)
+        id_full = np.full(len(cols), np.nan)
+        id_full[ok_id] = (np.exp(np.clip(sl * 252.0, -4.0, 4.0)) - 1.0) * r2
+
+        # Blend optional SEC PIT SUE/GPA when available
+        global _SEC_PIT_DF_CACHE
+        if _SEC_PIT_DF_CACHE is None:
+            sec_p = Path(__file__).resolve().parent / "dashboard" / "data" / "sec_pit_fundamentals.csv"
+            if sec_p.exists():
+                df_s = pd.read_csv(sec_p)
+                df_s["FiledDate"] = pd.to_datetime(df_s["FiledDate"], errors="coerce")
+                _SEC_PIT_DF_CACHE = df_s.dropna(subset=["Ticker", "FiledDate"]).sort_values(["Ticker", "FiledDate"])
+            else:
+                _SEC_PIT_DF_CACHE = pd.DataFrame(columns=["Ticker", "FiledDate", "GPA", "SUE_YOY"])
+        asof_dt = close_stk.index[-1]
+        sue_arr = np.full(len(cols), np.nan)
+        gpa_arr = np.full(len(cols), np.nan)
+        if len(_SEC_PIT_DF_CACHE):
+            sub_pit = _SEC_PIT_DF_CACHE[_SEC_PIT_DF_CACHE["FiledDate"] <= asof_dt]
+            if len(sub_pit):
+                latest_pit = sub_pit.groupby("Ticker", as_index=False).last()
+                sue_map = dict(zip(latest_pit["Ticker"].astype(str).str.upper(), pd.to_numeric(latest_pit["SUE_YOY"], errors="coerce")))
+                gpa_map = dict(zip(latest_pit["Ticker"].astype(str).str.upper(), pd.to_numeric(latest_pit["GPA"], errors="coerce")))
+                for i, tk in enumerate(cols):
+                    v_s = sue_map.get(tk.upper())
+                    v_g = gpa_map.get(tk.upper())
+                    if v_s is not None and math.isfinite(float(v_s)):
+                        sue_arr[i] = float(v_s)
+                    if v_g is not None and math.isfinite(float(v_g)):
+                        gpa_arr[i] = float(v_g)
+
+        sec_groups: Dict[str, List[int]] = {}
+        for j, tk in enumerate(cols):
+            sec_groups.setdefault(sector_map.get(tk, "Other") or "Other", []).append(j)
+
+        def _sec_z(arr: np.ndarray) -> np.ndarray:
+            out_z = np.full_like(arr, np.nan)
+            for idxs in sec_groups.values():
+                v = arr[idxs]
+                ok = np.isfinite(v)
+                if ok.sum() < 4:
+                    continue
+                sd = float(np.nanstd(v))
+                if sd > 1e-9:
+                    mu = float(np.nanmean(v))
+                    for k in idxs:
+                        if np.isfinite(arr[k]):
+                            out_z[k] = float(np.clip((arr[k] - mu) / sd, -3.5, 3.5))
+            return out_z
+
+        sc = 0.65 * _sec_z(id_full) + 0.20 * np.nan_to_num(_sec_z(sue_arr), nan=0.0) + 0.15 * np.nan_to_num(_sec_z(gpa_arr), nan=0.0)
+        chosen: List[int] = []
+        for idxs in sec_groups.values():
+            ok_s = [k for k in idxs if np.isfinite(sc[k]) and np.isfinite(id_full[k]) and id_full[k] > 0.05]
+            ok_s.sort(key=lambda k: sc[k], reverse=True)
+            chosen.extend(ok_s[:2])
+        if len(chosen) >= 8:
+            per = eq_budget / len(chosen)
+            picks = {cols[int(i)]: per for i in chosen}
+
+    return _finish(picks), {"p70_secbal_count": len(picks), "p70_eq_budget": round(eq_budget, 2)}
+
+
 
