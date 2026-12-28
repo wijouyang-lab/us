@@ -247,7 +247,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         spec = SHADOW_COMPOSITE_SPECS[mode]
         w_spec: Dict[str, float] = spec["weights"]  # type: ignore[assignment]
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
-        ym_key = asof_key[:7]
+        ym_key = asof_key  # Exact YYYY-MM-DD key prevents any cross-cadence intra-month cache lookahead!
         if ym_key not in _P29_MONTHLY_CORE_CACHE:
             base_tgt, base_diag = x15.compute_x15_targets(
                 close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -346,7 +346,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         return tgt, diag
     if mode in ("P38_M12_ELITE5_1X", "P38_M8_PURE_LONG_HRP"):
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
-        ym_key = asof_key[:7]
+        ym_key = asof_key  # Exact YYYY-MM-DD key prevents any cross-cadence intra-month cache lookahead!
         if ym_key not in _P29_MONTHLY_CORE_CACHE:
             base_tgt, base_diag = x15.compute_x15_targets(
                 close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -396,7 +396,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
             return tgt, diag
     if mode in ("P34_F11_CONVEX_LONG", "P34_F4_CONVEX_LS"):
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
-        ym_key = asof_key[:7]
+        ym_key = asof_key  # Exact YYYY-MM-DD key prevents any cross-cadence intra-month cache lookahead!
         if ym_key not in _P34_SLEEVE_CACHE:
             _P34_SLEEVE_CACHE[ym_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
         f4_ls_w, f11_w, p34_diag = _P34_SLEEVE_CACHE[ym_key]
@@ -434,7 +434,7 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         return tgt, diag
     if mode in ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI"):
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
-        ym_key = asof_key[:7]
+        ym_key = asof_key  # Exact YYYY-MM-DD key prevents any cross-cadence intra-month cache lookahead!
         if ym_key not in _P29_MONTHLY_CORE_CACHE:
             base_tgt, base_diag = x15.compute_x15_targets(
                 close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
@@ -970,6 +970,9 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     _P29_MONTHLY_CORE_CACHE.clear()
     _P29_DAILY_SLEEVE_CACHE.clear()
     _P34_SLEEVE_CACHE.clear()
+    _P49_SLEEVE_CACHE.clear()
+    _P51_SLEEVE_CACHE.clear()
+    _P60_SLEEVE_CACHE.clear()
     _KAL_HMM_CACHE.clear()
     _STOP_STAT_CACHE.clear()
     df = m.load_prices()
