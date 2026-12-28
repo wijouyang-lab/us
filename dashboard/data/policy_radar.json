@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T07:51:00Z",
+  "generated_at": "2026-12-28T08:06:04Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,14 +16,14 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 10,
+    "白宫财政": 11,
     "关税贸易": 12,
     "金融监管": 10,
     "央行讲话": 12,
-    "货币政策": 13
+    "货币政策": 12
   },
-  "high_impact_count": 23,
-  "zh_translated_count": 47,
+  "high_impact_count": 22,
+  "zh_translated_count": 46,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -71,6 +71,21 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel - The White House (.gov)",
+      "summary": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFA5RzRnNmhhd0FUaG1Lci12NGYtZ2ZRQnVNZHRIaFhHRURDdEpOV1VNS1hBczMwcjh5bWZKQkhjZ0RtODJCUGpPUi02UmhlY1BpU0ZCcFY5Q3RodWNyNzNwQ0FfT2dDOG5NRldQb21Uc041VzFJalFlTVR1WGJsSk5nd0FGN09PelBNVXpOR3I0SFdPcG5WV3lubmJ6TWh0dlp2LVBIb3NkaWVyX2ItTnB6aEpOUFJpaEdlVkhJb0ZJNkczZHhrTw?oc=5",
+      "published_at": "2026-12-22T23:48:31Z",
+      "date": "2026-12-22",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -258,6 +273,21 @@
       "title_zh": "如何申请小企业关税退款 - 美国商会"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "Army – Navy — America’s Game, 2026 - The White House (.gov)",
+      "summary": "Army – Navy — America’s Game, 2026 The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBXcG1LVmNLMEZqVE80NjJFbWVrQnh6cXNPbkswM2l6NjVZbGVIWGJ2T0ZOaW9vYXhaeGFqc0UzdW5EWmluTDd3QlpYYzVaeTBfQ0c0VW1uSFJlOGtlOXI3VzV3dERILXBUa0RMTEY1RzBOZw?oc=5",
+      "published_at": "2026-12-16T14:30:49Z",
+      "date": "2026-12-16",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": ""
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -379,36 +409,6 @@
       ],
       "impact": "medium",
       "title_zh": "SEC 批准 2027 年 PCAOB 预算和会计支持费"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Federal Reserve Bank of St. Louis",
-      "title": "FOMC Summary of Economic Projections, December 2026 - Federal Reserve Bank of St. Louis",
-      "summary": "FOMC Summary of Economic Projections, December 2026 Federal Reserve Bank of St. Louis",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcVFsb2FrZ2JDYU02amR5YjltbjM2dFo4NVlKbkYtd3d1dEdQVThzY0ZFM3NMWG8yMjdCS2xnay10TkltWjJGSnVNRmFGN19veFVmRXk3TW0wU1VZVS10YVVRTjlPZExucWpoRDVOM1FYSlRLd0FaREZaYmN0Zy1ZQ3M5UlNpMEtvY2p1VVk0RnIwSVg1WFE?oc=5",
-      "published_at": "2026-12-14T08:00:00Z",
-      "date": "2026-12-14",
-      "tags": [
-        "货币政策"
-      ],
-      "impact": "high",
-      "title_zh": "FOMC 经济预测摘要，2026 年 12 月 - 圣路易斯联邦储备银行"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "G20 Summit 2026 – December 14, 2026 - The White House (.gov)",
-      "summary": "G20 Summit 2026 – December 14, 2026 The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBhaFBWQ2R3OEptT1FNYjA1MG41MlZVbHNFdFRmRHdBSjc5VEdJYXhTTmlQSUZiN0UxWlZjSWx3enJCQllwdjQzUlJ3MngwWk53c2VYSHpscTZvNXVyYVEzc2NiMjd0dVZiV0c2Ql9QLUp5aUpMMXRz?oc=5",
-      "published_at": "2026-12-14T08:00:00Z",
-      "date": "2026-12-14",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "2026 年 G20 峰会 – 2026 年 12 月 14 日 - 白宫 (.gov)"
     },
     {
       "category": "fed_speeches",
