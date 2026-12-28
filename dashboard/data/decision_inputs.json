@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T10:06:52Z",
-  "asof": "2026-12-28T10:06:06Z",
+  "generated_at": "2026-12-28T10:21:44Z",
+  "asof": "2026-12-28T10:21:03Z",
   "note": "只读决策输入快照：权重/阈值/买卖规则由量化研究定义，本层不做判断。",
   "features": [
     {
@@ -53,9 +53,9 @@
       "key": "cpi_mom_surprise",
       "label": "CPI月率预期差",
       "group": "宏观",
-      "value": null,
+      "value": -0.3,
       "unit": "pp",
-      "status": "missing",
+      "status": "ok",
       "source": "macro_forecast"
     },
     {
@@ -116,7 +116,7 @@
       "key": "news_bull",
       "label": "新闻利好",
       "group": "新闻",
-      "value": 5,
+      "value": 4,
       "unit": "/28",
       "status": "ok",
       "source": "news_data"
