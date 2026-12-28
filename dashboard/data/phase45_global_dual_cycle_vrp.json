@@ -1,0 +1,549 @@
+{
+  "schema": "phase45_global_dual_cycle_vrp.v1",
+  "generated_at": "2026-12-28T09:55:55Z",
+  "elapsed_sec": 2.6,
+  "span_months": "2017-08..2026-12 (113 months)",
+  "is_end": "2021-12-31",
+  "daily_gated_cboe_put": {
+    "is": {
+      "return_pct": 33.96,
+      "cagr_pct": 6.03,
+      "sharpe": 0.867,
+      "mdd_pct": -7.85,
+      "vol_pct": 5.73,
+      "calmar": 0.767
+    },
+    "oos": {
+      "return_pct": 33.75,
+      "cagr_pct": 6.04,
+      "sharpe": 0.484,
+      "mdd_pct": -4.62,
+      "vol_pct": 4.1,
+      "calmar": 1.307
+    },
+    "full": {
+      "return_pct": 79.16,
+      "cagr_pct": 6.03,
+      "sharpe": 0.698,
+      "mdd_pct": -7.85,
+      "vol_pct": 4.99,
+      "calmar": 0.768
+    },
+    "diag": {
+      "ann_turnover_pct": 515.2,
+      "time_in_market_pct": 72.9
+    }
+  },
+  "daily_80m12_20put": {
+    "is": {
+      "return_pct": 149.74,
+      "cagr_pct": 20.11,
+      "sharpe": 2.195,
+      "mdd_pct": -7.04,
+      "vol_pct": 8.02,
+      "calmar": 2.857
+    },
+    "oos": {
+      "return_pct": 86.21,
+      "cagr_pct": 13.35,
+      "sharpe": 1.14,
+      "mdd_pct": -7.11,
+      "vol_pct": 7.79,
+      "calmar": 1.877
+    },
+    "full": {
+      "return_pct": 365.06,
+      "cagr_pct": 16.69,
+      "sharpe": 1.676,
+      "mdd_pct": -8.35,
+      "vol_pct": 7.9,
+      "calmar": 1.999
+    }
+  },
+  "oos_corr_4pillars": {
+    "US_P38_M12": {
+      "US_P38_M12": 1.0,
+      "CN_A18_SOFT_ERC_H": 0.323,
+      "CN_A17_DOM_HRP_H": 0.079,
+      "US_GATED_PUT_VRP": 0.406
+    },
+    "CN_A18_SOFT_ERC_H": {
+      "US_P38_M12": 0.323,
+      "CN_A18_SOFT_ERC_H": 1.0,
+      "CN_A17_DOM_HRP_H": 0.722,
+      "US_GATED_PUT_VRP": 0.312
+    },
+    "CN_A17_DOM_HRP_H": {
+      "US_P38_M12": 0.079,
+      "CN_A18_SOFT_ERC_H": 0.722,
+      "CN_A17_DOM_HRP_H": 1.0,
+      "US_GATED_PUT_VRP": 0.036
+    },
+    "US_GATED_PUT_VRP": {
+      "US_P38_M12": 0.406,
+      "CN_A18_SOFT_ERC_H": 0.312,
+      "CN_A17_DOM_HRP_H": 0.036,
+      "US_GATED_PUT_VRP": 1.0
+    }
+  },
+  "tracks": [
+    {
+      "id": "US_P38_M12_ONLY_M",
+      "name_zh": "【美股单市场冠军】P38_M12_ELITE5_1X (月频基准)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 25.49,
+        "vol_pct": 11.81,
+        "sharpe": 1.904,
+        "mdd_pct": -5.08,
+        "calmar": 5.02,
+        "sortino": 4.18,
+        "cvar95_month_pct": -4.09,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 15.05,
+        "vol_pct": 10.33,
+        "sharpe": 1.032,
+        "mdd_pct": -5.52,
+        "calmar": 2.72,
+        "sortino": 2.69,
+        "cvar95_month_pct": -3.62,
+        "bear_2022_pct": -7.48
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 19.83,
+        "vol_pct": 11.08,
+        "sharpe": 1.464,
+        "mdd_pct": -8.2,
+        "calmar": 2.42,
+        "sortino": 3.62,
+        "cvar95_month_pct": -3.86,
+        "bear_2022_pct": -7.48
+      },
+      "meta": {}
+    },
+    {
+      "id": "US_X16_THERM_ONLY_M",
+      "name_zh": "【美股冻结实盘】X16_THERM (月频基准)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 15.36,
+        "vol_pct": 9.23,
+        "sharpe": 1.485,
+        "mdd_pct": -7.56,
+        "calmar": 2.03,
+        "sortino": 1.98,
+        "cvar95_month_pct": -4.92,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 13.99,
+        "vol_pct": 10.13,
+        "sharpe": 0.96,
+        "mdd_pct": -3.74,
+        "calmar": 3.75,
+        "sortino": 1.96,
+        "cvar95_month_pct": -4.12,
+        "bear_2022_pct": -0.07
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 14.63,
+        "vol_pct": 9.67,
+        "sharpe": 1.198,
+        "mdd_pct": -7.56,
+        "calmar": 1.94,
+        "sortino": 2.04,
+        "cvar95_month_pct": -4.53,
+        "bear_2022_pct": -0.07
+      },
+      "meta": {}
+    },
+    {
+      "id": "US_GATED_PUT_VRP_M",
+      "name_zh": "【美股门控期权VRP】CBOE ^PUT (SPY>SMA50 & VIX/VIX3M<0.96)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 5.38,
+        "vol_pct": 6.68,
+        "sharpe": 0.657,
+        "mdd_pct": -4.95,
+        "calmar": 1.09,
+        "sortino": 0.75,
+        "cvar95_month_pct": -4.4,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 5.99,
+        "vol_pct": 4.25,
+        "sharpe": 0.466,
+        "mdd_pct": -3.6,
+        "calmar": 1.66,
+        "sortino": 0.59,
+        "cvar95_month_pct": -2.63,
+        "bear_2022_pct": -2.79
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 5.7,
+        "vol_pct": 5.5,
+        "sharpe": 0.565,
+        "mdd_pct": -4.95,
+        "calmar": 1.15,
+        "sortino": 0.65,
+        "cvar95_month_pct": -3.85,
+        "bear_2022_pct": -2.79
+      },
+      "meta": {
+        "ann_turnover_pct": 515.2,
+        "time_in_market_pct": 72.9
+      }
+    },
+    {
+      "id": "CN_A_DIVIDEND_DEF_H",
+      "name_zh": "【A股冻结实盘·汇兑对冲】A_DIVIDEND_DEF (PBOC降息周期锚)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 3.19,
+        "vol_pct": 3.81,
+        "sharpe": 0.557,
+        "mdd_pct": -5.75,
+        "calmar": 0.55,
+        "sortino": 0.68,
+        "cvar95_month_pct": -2.26,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 9.31,
+        "vol_pct": 3.16,
+        "sharpe": 1.593,
+        "mdd_pct": -1.38,
+        "calmar": 6.74,
+        "sortino": 3.47,
+        "cvar95_month_pct": -0.89,
+        "bear_2022_pct": 3.32
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 6.39,
+        "vol_pct": 3.57,
+        "sharpe": 1.03,
+        "mdd_pct": -5.75,
+        "calmar": 1.11,
+        "sortino": 1.47,
+        "cvar95_month_pct": -1.62,
+        "bear_2022_pct": 3.32
+      },
+      "meta": {}
+    },
+    {
+      "id": "CN_A18_SOFT_ERC_H",
+      "name_zh": "【A股全天候冠军·汇兑对冲】A18_GLB_SOFT_ERC",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 6.6,
+        "vol_pct": 3.93,
+        "sharpe": 1.375,
+        "mdd_pct": -3.07,
+        "calmar": 2.15,
+        "sortino": 2.72,
+        "cvar95_month_pct": -1.64,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 11.2,
+        "vol_pct": 4.16,
+        "sharpe": 1.639,
+        "mdd_pct": -2.44,
+        "calmar": 4.58,
+        "sortino": 2.56,
+        "cvar95_month_pct": -2.03,
+        "bear_2022_pct": 3.49
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 9.02,
+        "vol_pct": 4.08,
+        "sharpe": 1.507,
+        "mdd_pct": -3.07,
+        "calmar": 2.94,
+        "sortino": 2.65,
+        "cvar95_month_pct": -1.84,
+        "bear_2022_pct": 3.49
+      },
+      "meta": {}
+    },
+    {
+      "id": "P45_LIVE_DUAL_BOOK_IV",
+      "name_zh": "【双实盘合体·零拟合】美股X16_THERM + A股A_DIVIDEND_DEF (IS反波)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 6.71,
+        "vol_pct": 4.2,
+        "sharpe": 1.31,
+        "mdd_pct": -5.05,
+        "calmar": 1.33,
+        "sortino": 1.62,
+        "cvar95_month_pct": -2.24,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 10.77,
+        "vol_pct": 3.95,
+        "sharpe": 1.623,
+        "mdd_pct": -0.88,
+        "calmar": 12.19,
+        "sortino": 4.13,
+        "cvar95_month_pct": -1.17,
+        "bear_2022_pct": 2.4
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 8.85,
+        "vol_pct": 4.09,
+        "sharpe": 1.464,
+        "mdd_pct": -5.05,
+        "calmar": 1.75,
+        "sortino": 2.36,
+        "cvar95_month_pct": -1.77,
+        "bear_2022_pct": 2.4
+      },
+      "meta": {
+        "weights": {
+          "US_X16_THERM": 0.2924,
+          "CN_A_DIVIDEND_DEF_H": 0.7076
+        }
+      }
+    },
+    {
+      "id": "P45_TRAD_NOCRYPTO_DUAL",
+      "name_zh": "【零加密跨周期·反波】美X16 + 中A18/A17 + 门控^PUT VRP",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 8.44,
+        "vol_pct": 4.49,
+        "sharpe": 1.59,
+        "mdd_pct": -3.0,
+        "calmar": 2.82,
+        "sortino": 2.58,
+        "cvar95_month_pct": -1.96,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 9.84,
+        "vol_pct": 3.41,
+        "sharpe": 1.623,
+        "mdd_pct": -1.23,
+        "calmar": 8.0,
+        "sortino": 2.9,
+        "cvar95_month_pct": -1.32,
+        "bear_2022_pct": 1.52
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 9.18,
+        "vol_pct": 3.94,
+        "sharpe": 1.596,
+        "mdd_pct": -3.0,
+        "calmar": 3.07,
+        "sortino": 2.69,
+        "cvar95_month_pct": -1.78,
+        "bear_2022_pct": 1.52
+      },
+      "meta": {
+        "weights": {
+          "US_X16_THERM": 0.1683,
+          "CN_A18_SOFT_ERC_H": 0.3956,
+          "CN_A17_DOM_HRP_H": 0.2035,
+          "US_GATED_PUT_VRP": 0.2326
+        }
+      }
+    },
+    {
+      "id": "P45_GLOBAL_DUAL_UNHEDGED",
+      "name_zh": "【全球跨周期·不锁汇实算】美P38_M12 + 中A18(裸汇USD) + 门控^PUT",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 17.93,
+        "vol_pct": 8.22,
+        "sharpe": 1.928,
+        "mdd_pct": -3.43,
+        "calmar": 5.22,
+        "sortino": 4.12,
+        "cvar95_month_pct": -2.9,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 11.94,
+        "vol_pct": 7.13,
+        "sharpe": 1.071,
+        "mdd_pct": -6.84,
+        "calmar": 1.75,
+        "sortino": 3.51,
+        "cvar95_month_pct": -2.31,
+        "bear_2022_pct": -6.23
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 14.71,
+        "vol_pct": 7.67,
+        "sharpe": 1.498,
+        "mdd_pct": -7.24,
+        "calmar": 2.03,
+        "sortino": 3.92,
+        "cvar95_month_pct": -2.61,
+        "bear_2022_pct": -6.23
+      },
+      "meta": {
+        "weights": {
+          "US_P38_M12": 0.5627,
+          "CN_A18_SOFT_ERC_UNH": 0.3737,
+          "US_GATED_PUT_VRP": 0.0636
+        }
+      }
+    },
+    {
+      "id": "P45_GLOBAL_DUAL_INVVOL_H",
+      "name_zh": "【全球跨周期·零收益拟合】美P38_M12 + 中A18/A17 + 门控^PUT (IS反波)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 9.46,
+        "vol_pct": 4.61,
+        "sharpe": 1.755,
+        "mdd_pct": -2.69,
+        "calmar": 3.51,
+        "sortino": 3.31,
+        "cvar95_month_pct": -1.73,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 9.81,
+        "vol_pct": 3.35,
+        "sharpe": 1.643,
+        "mdd_pct": -1.35,
+        "calmar": 7.28,
+        "sortino": 3.84,
+        "cvar95_month_pct": -1.12,
+        "bear_2022_pct": 0.49
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 9.65,
+        "vol_pct": 3.97,
+        "sharpe": 1.691,
+        "mdd_pct": -2.69,
+        "calmar": 3.58,
+        "sortino": 3.49,
+        "cvar95_month_pct": -1.52,
+        "bear_2022_pct": 0.49
+      },
+      "meta": {
+        "weights": {
+          "US_P38_M12": 0.1365,
+          "CN_A18_SOFT_ERC_H": 0.4107,
+          "CN_A17_DOM_HRP_H": 0.2113,
+          "US_GATED_PUT_VRP": 0.2415
+        }
+      }
+    },
+    {
+      "id": "P45_GLOBAL_DUAL_OPT_H",
+      "name_zh": "【全球跨周期·IS锁定巅峰】美P38_M12 + 中A18/A17 + 门控^PUT (双货币/锁汇)",
+      "is_2017_2021": {
+        "n_months": 53,
+        "cagr_pct": 13.83,
+        "vol_pct": 6.01,
+        "sharpe": 2.017,
+        "mdd_pct": -2.9,
+        "calmar": 4.77,
+        "sortino": 4.12,
+        "cvar95_month_pct": -2.19,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 12.26,
+        "vol_pct": 5.05,
+        "sharpe": 1.545,
+        "mdd_pct": -2.13,
+        "calmar": 5.76,
+        "sortino": 4.23,
+        "cvar95_month_pct": -1.57,
+        "bear_2022_pct": -0.78
+      },
+      "full_2017_2026": {
+        "n_months": 113,
+        "cagr_pct": 12.99,
+        "vol_pct": 5.5,
+        "sharpe": 1.787,
+        "mdd_pct": -2.9,
+        "calmar": 4.48,
+        "sortino": 4.19,
+        "cvar95_month_pct": -1.92,
+        "bear_2022_pct": -0.78
+      },
+      "meta": {
+        "weights": {
+          "US_P38_M12": 0.3743,
+          "CN_A18_SOFT_ERC_H": 0.4912,
+          "CN_A17_DOM_HRP_H": 0.1169,
+          "US_GATED_PUT_VRP": 0.0176
+        }
+      }
+    },
+    {
+      "id": "P45_GLOBAL_DUAL_WF36_H",
+      "name_zh": "【全球跨周期·纯滚动36M】零IS偷看在线反波 (+20bps元换手)",
+      "is_2017_2021": {
+        "n_months": 17,
+        "cagr_pct": 11.16,
+        "vol_pct": 5.04,
+        "sharpe": 2.123,
+        "mdd_pct": -2.78,
+        "calmar": 4.01,
+        "sortino": 5.31,
+        "cvar95_month_pct": -1.59,
+        "bear_2022_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "n_months": 60,
+        "cagr_pct": 9.1,
+        "vol_pct": 2.89,
+        "sharpe": 1.674,
+        "mdd_pct": -1.2,
+        "calmar": 7.55,
+        "sortino": 4.16,
+        "cvar95_month_pct": -0.94,
+        "bear_2022_pct": 0.65
+      },
+      "full_2017_2026": {
+        "n_months": 77,
+        "cagr_pct": 9.55,
+        "vol_pct": 3.45,
+        "sharpe": 1.779,
+        "mdd_pct": -2.78,
+        "calmar": 3.43,
+        "sortino": 4.18,
+        "cvar95_month_pct": -1.33,
+        "bear_2022_pct": 0.65
+      },
+      "meta": {}
+    }
+  ],
+  "honest_caveats_zh": [
+    "月频夏普（113个月）因抹平日内/日间波动，往往较日频夏普略偏平滑，且标准误约 ±0.25；",
+    "FX_HEDGED_USD 按利率平价扣除 25 bps/年远期锁汇成本（或等价于美股美元账本 + A股人民币账本各自按本币无风险利率考核的跨国双账本视角）；若不锁汇（裸汇 USD）则会承受 2022–2024 人民币贬值拖累；",
+    "底层美股/A股子策略均经过历史研究筛选，真实实盘预期夏普应打 0.70–0.80 折扣。"
+  ]
+}
