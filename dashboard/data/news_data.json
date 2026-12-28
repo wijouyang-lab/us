@@ -1,7 +1,41 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T17:21:58Z",
+  "generated_at": "2026-12-28T17:36:56Z",
   "market_news": [
+    {
+      "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+      "datetime": 1798479071,
+      "summary": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1798478625,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等",
+      "sector_impacts": []
+    },
     {
       "headline": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
       "source": "CNBC Top News",
@@ -23,6 +57,23 @@
       "market_relevant": true,
       "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
       "sector_impacts": []
+    },
+    {
+      "headline": "Wall St falls as China chip bill, Cuba strikes rattle markets",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
+      "datetime": 1798477301,
+      "summary": "Wall St falls as China chip bill, Cuba strikes rattle markets Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
@@ -47,6 +98,16 @@
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
       "datetime": 1798476751,
       "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock market sinks after U.S. airstrikes against Cuba",
+      "source": "CBS News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5qLTdYMFlMSk1pN1RfZlhFRFZmaFg0b2pKaE9RZkg2dFBnQkJtTjlwUWROdTZ0TnJDRWNRZmIxZjlsT2Z3Ylg4UWtjNWVTdDlqWTNGTFc3WEs2Ujk4dFMxbDAwM1dPb1dVbjFIai1FcFBfVXc0LUFhUWNnUzNVQQ?oc=5",
+      "datetime": 1798476454,
+      "summary": "Stock market sinks after U.S. airstrikes against Cuba CBS News",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -95,29 +156,6 @@
       ]
     },
     {
-      "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-      "datetime": 1798474591,
-      "summary": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
-    },
-    {
       "headline": "US attack on Cuba pressures world stocks, lifts dollar",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
@@ -138,43 +176,12 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1798473755,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等",
-      "sector_impacts": []
-    },
-    {
       "headline": "Two travel stocks on Josh Brown's list are giving investors a new buying opportunity into 2027",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/28/josh-brown-marriott-airbnb-travel-stocks-2027.html",
       "datetime": 1798473601,
       "summary": "Josh Brown and Sean Russo revisit Marriott and Airbnb, comparing earnings, chart momentum and the stock levels they’re watching heading into 2027.",
       "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 sees an unusually ordinary year despite market swings (SP500)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdGFjZldNZUxvR0hBOFVBWDJpbmpRS1pEdXpnLUgwZWhGVFhiZ1JlMGttbFpSMnlBMVB4RGRhVjFDdE1MYkdka0x3Tnk2ajF4Z0FSMlNsSmctMU1WMm40U2dxOXVTQnBWaHpVZFdHcExmTnJrYS1MZ2o0UUJmeUVXQVVURUZ4cXR2T0JiWFZVOVhmVVpHWWdydzJKOXY5ajA?oc=5",
-      "datetime": 1798472910,
-      "summary": "S&P 500 sees an unusually ordinary year despite market swings (SP500) Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
-      "datetime": 1798472080,
-      "summary": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall Reuters",
-      "sentiment": "bearish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -221,6 +228,23 @@
           "name_zh": "可选消费",
           "dir": "bullish",
           "reason": "可选消费/汽车利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout",
+      "source": "NDTV Profit",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY3dRNXJJVE93akZXQ25WRFlMQ0lmN1RROTZzM1A5M09XdFhjaERQSEEtc0lKdGZFSDFSWHBDYzJ6Nk9ZZ2xrTDBoVUVKNXpDT2kzSUVOS2VfMVRiNThJaV8zdm1ZS1hnVndCbzkwVGVDX2hwTFNFOExnd094cmhOcEx3LUI2cXJ4MmEwOEVXN09YZVVlRDhrcUJIQXhJcGFiRDlMNXhxak1SRGNMODhOQkVKNy1TeHlRNGNUSWVuMmZtSnJzeXpkTE5n0gHSAUFVX3lxTFBjek0xNmZPR3JVOVdpWEU3eHlPZ0t3bHhGcUQ3cHBQbGZCNFlnc3NtOWdCQkdnWG51OXdNUlRGUEVPN1lBZkNhVmZqYTJNeDQ0eVJJZ25BbUFkdC1GNHpHOFZUelFGLWhteS1ueXVWNGN2ZzhnUGg0S1FPQ3hnWkNuQ3BiZlR2ZkZmeVhqVVI3VEpEVWNxa0NCbVFPY3k2ZjZYOTNUODU3SUtoV0hKdWhSSXptQUh6RXkza0ViWG5BLU56cER4eDJBN3RqeUswSENYZw?oc=5",
+      "datetime": 1798468756,
+      "summary": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout NDTV Profit",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -389,23 +413,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED)",
-      "source": "NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNYzFvZFRtYzRiSjM4Qm9XanVNSVJKdzhXLTZlNFlkU1VkRTRpSjRjQ0c3bkpvd1lUTldoaVl0ZFB5TEZTeWJKaEswUWd5QlVxdmhqbkZ0Z1YwdEhZWVZaUTV1cnJUVDhHb0R5djFNNXNmYWd6c2JHSW1RWU02NXA4RkhLMHVHNkRjY2hnYUUxUkpYQkgzYWVyazROWWVEZVphOTVxc21UU21pT2NqV3FWWWh4QkxuZTVyQTNxcmphQVFRU2VRdWkzMjN5bWRBZnFMSnhmOEZlUnhQWkprcmgzTEJnLUhCa2pudEZfUUJIMTJRckFDaTJoWnBJVzVZZ0tRQjdIR2lFNnd0QnlxMUQ3bFhPSzlqYVU?oc=5",
-      "datetime": 1798454104,
-      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED) NewsBreak: Local News & Alerts",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1638,30 +1645,6 @@
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 4,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
@@ -1704,23 +1687,23 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 4,
         "bearish_count": 4,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
-            "title": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+            "title": "Wall St falls as China chip bill, Cuba strikes rattle markets",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
             "reason": "科技/半导体利好催化"
           }
         ]
