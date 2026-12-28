@@ -1,0 +1,385 @@
+{
+  "schema": "phase53_causal_ml_meta_alpha.v1",
+  "generated_at": "2026-12-28T11:22:20Z",
+  "elapsed_sec": 3.9,
+  "tracks": [
+    {
+      "id": "REF_P38_M12_ELITE5_1X",
+      "name_zh": "参照基准：Phase 38 美股零杠杆纪录 (M12_ELITE5_1X)",
+      "is_benchmark": true,
+      "is_2017_2021": {
+        "return_pct": 190.72,
+        "cagr_pct": 23.81,
+        "sharpe": 2.223,
+        "mdd_pct": -8.72,
+        "vol_pct": 9.34,
+        "calmar": 2.732
+      },
+      "oos_2022_2026": {
+        "return_pct": 101.53,
+        "cagr_pct": 15.17,
+        "sharpe": 1.14,
+        "mdd_pct": -8.25,
+        "vol_pct": 9.3,
+        "calmar": 1.839
+      },
+      "full_2017_2026": {
+        "return_pct": 485.91,
+        "cagr_pct": 19.43,
+        "sharpe": 1.684,
+        "mdd_pct": -10.03,
+        "vol_pct": 9.32,
+        "calmar": 1.938
+      },
+      "corr_x16_oos": 0.729,
+      "stress_2022_pct": -7.48,
+      "dsr_53": 0.9986,
+      "quantstats": {
+        "sortino": 2.345,
+        "omega": 1.354,
+        "tail_ratio": 1.205,
+        "cvar95_month_pct": -3.86,
+        "ulcer_index": 3.1,
+        "dsr_43trials": 0.9986,
+        "covid_2020_dd_pct": -8.66,
+        "bear_2022_ret_pct": -7.48
+      }
+    },
+    {
+      "id": "ML1_ONLINE_LOPEZ_HRP",
+      "name_zh": "真·López de Prado 层次风险平价 HRP (252日在线聚类 · 8大正交Pod · 0偷看)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 59.77,
+        "cagr_pct": 9.83,
+        "sharpe": 1.784,
+        "mdd_pct": -3.43,
+        "vol_pct": 4.73,
+        "calmar": 2.869
+      },
+      "oos_2022_2026": {
+        "return_pct": 47.72,
+        "cagr_pct": 8.18,
+        "sharpe": 0.877,
+        "mdd_pct": -4.02,
+        "vol_pct": 4.57,
+        "calmar": 2.035
+      },
+      "full_2017_2026": {
+        "return_pct": 136.01,
+        "cagr_pct": 9.01,
+        "sharpe": 1.34,
+        "mdd_pct": -4.02,
+        "vol_pct": 4.65,
+        "calmar": 2.24
+      },
+      "corr_x16_oos": 0.622,
+      "stress_2022_pct": 2.72,
+      "dsr_53": 0.9709,
+      "quantstats": {
+        "sortino": 1.808,
+        "omega": 1.261,
+        "tail_ratio": 1.077,
+        "cvar95_month_pct": -1.82,
+        "ulcer_index": 1.36,
+        "dsr_43trials": 0.9709,
+        "covid_2020_dd_pct": -1.53,
+        "bear_2022_ret_pct": 2.72
+      }
+    },
+    {
+      "id": "ML2_SORTINO_SEMI_HRP",
+      "name_zh": "下行半方差 Sortino-HRP (只惩罚下跌波动、奖励右尾飙升 · 8大Pod · 0偷看)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 59.75,
+        "cagr_pct": 9.83,
+        "sharpe": 1.766,
+        "mdd_pct": -3.54,
+        "vol_pct": 4.78,
+        "calmar": 2.778
+      },
+      "oos_2022_2026": {
+        "return_pct": 48.32,
+        "cagr_pct": 8.27,
+        "sharpe": 0.897,
+        "mdd_pct": -4.02,
+        "vol_pct": 4.55,
+        "calmar": 2.059
+      },
+      "full_2017_2026": {
+        "return_pct": 136.94,
+        "cagr_pct": 9.05,
+        "sharpe": 1.344,
+        "mdd_pct": -4.02,
+        "vol_pct": 4.67,
+        "calmar": 2.253
+      },
+      "corr_x16_oos": 0.636,
+      "stress_2022_pct": 3.16,
+      "dsr_53": 0.9716,
+      "quantstats": {
+        "sortino": 1.815,
+        "omega": 1.261,
+        "tail_ratio": 1.064,
+        "cvar95_month_pct": -1.89,
+        "ulcer_index": 1.37,
+        "dsr_43trials": 0.9716,
+        "covid_2020_dd_pct": -1.78,
+        "bear_2022_ret_pct": 3.16
+      }
+    },
+    {
+      "id": "ML3_FACTOR_MOM_SORTINO_HRP",
+      "name_zh": "因子动量(Arnott 2023) × Sortino-HRP 动态轮动 (8大Pod · 0偷看)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 64.72,
+        "cagr_pct": 10.51,
+        "sharpe": 1.796,
+        "mdd_pct": -4.26,
+        "vol_pct": 5.05,
+        "calmar": 2.464
+      },
+      "oos_2022_2026": {
+        "return_pct": 49.52,
+        "cagr_pct": 8.45,
+        "sharpe": 0.846,
+        "mdd_pct": -4.52,
+        "vol_pct": 5.05,
+        "calmar": 1.87
+      },
+      "full_2017_2026": {
+        "return_pct": 146.29,
+        "cagr_pct": 9.48,
+        "sharpe": 1.322,
+        "mdd_pct": -4.52,
+        "vol_pct": 5.05,
+        "calmar": 2.098
+      },
+      "corr_x16_oos": 0.689,
+      "stress_2022_pct": 2.09,
+      "dsr_53": 0.9669,
+      "quantstats": {
+        "sortino": 1.774,
+        "omega": 1.256,
+        "tail_ratio": 1.071,
+        "cvar95_month_pct": -2.24,
+        "ulcer_index": 1.59,
+        "dsr_43trials": 0.9669,
+        "covid_2020_dd_pct": -1.91,
+        "bear_2022_ret_pct": 2.09
+      }
+    },
+    {
+      "id": "ML4_MACRO_REGIME_SWITCHER",
+      "name_zh": "因果四象限宏观状态机 (牛市进攻/2022通胀切硬通货+利率/危机切防盾)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 268.61,
+        "cagr_pct": 29.84,
+        "sharpe": 2.275,
+        "mdd_pct": -8.08,
+        "vol_pct": 11.3,
+        "calmar": 3.694
+      },
+      "oos_2022_2026": {
+        "return_pct": 123.03,
+        "cagr_pct": 17.55,
+        "sharpe": 1.026,
+        "mdd_pct": -11.21,
+        "vol_pct": 12.69,
+        "calmar": 1.566
+      },
+      "full_2017_2026": {
+        "return_pct": 722.09,
+        "cagr_pct": 23.56,
+        "sharpe": 1.613,
+        "mdd_pct": -11.21,
+        "vol_pct": 12.02,
+        "calmar": 2.102
+      },
+      "corr_x16_oos": 0.754,
+      "stress_2022_pct": -3.33,
+      "dsr_53": 0.9969,
+      "quantstats": {
+        "sortino": 2.165,
+        "omega": 1.331,
+        "tail_ratio": 1.119,
+        "cvar95_month_pct": -5.48,
+        "ulcer_index": 4.16,
+        "dsr_43trials": 0.9969,
+        "covid_2020_dd_pct": -7.3,
+        "bear_2022_ret_pct": -3.33
+      }
+    },
+    {
+      "id": "ML5_EXPANDING_RIDGE_ML",
+      "name_zh": "严格扩展窗口 Ridge 岭回归宏观预测倾斜 (8维宏观特征真样本外ML · 0偷看)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 61.13,
+        "cagr_pct": 10.02,
+        "sharpe": 1.735,
+        "mdd_pct": -4.01,
+        "vol_pct": 4.97,
+        "calmar": 2.496
+      },
+      "oos_2022_2026": {
+        "return_pct": 51.72,
+        "cagr_pct": 8.77,
+        "sharpe": 0.948,
+        "mdd_pct": -4.04,
+        "vol_pct": 4.81,
+        "calmar": 2.168
+      },
+      "full_2017_2026": {
+        "return_pct": 144.46,
+        "cagr_pct": 9.39,
+        "sharpe": 1.349,
+        "mdd_pct": -4.14,
+        "vol_pct": 4.89,
+        "calmar": 2.268
+      },
+      "corr_x16_oos": 0.649,
+      "stress_2022_pct": 2.69,
+      "dsr_53": 0.9726,
+      "quantstats": {
+        "sortino": 1.821,
+        "omega": 1.262,
+        "tail_ratio": 1.091,
+        "cvar95_month_pct": -2.03,
+        "ulcer_index": 1.44,
+        "dsr_43trials": 0.9726,
+        "covid_2020_dd_pct": -1.84,
+        "bear_2022_ret_pct": 2.69
+      }
+    },
+    {
+      "id": "ML6_ONLINE_MW_BANDIT",
+      "name_zh": "在线对抗乘法权重 EXP3-Sharpe 元学习器 (每10日风险调整自适应进化)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 102.52,
+        "cagr_pct": 15.17,
+        "sharpe": 2.033,
+        "mdd_pct": -5.79,
+        "vol_pct": 6.54,
+        "calmar": 2.621
+      },
+      "oos_2022_2026": {
+        "return_pct": 72.14,
+        "cagr_pct": 11.57,
+        "sharpe": 1.035,
+        "mdd_pct": -7.15,
+        "vol_pct": 6.98,
+        "calmar": 1.619
+      },
+      "full_2017_2026": {
+        "return_pct": 248.63,
+        "cagr_pct": 13.36,
+        "sharpe": 1.519,
+        "mdd_pct": -7.15,
+        "vol_pct": 6.76,
+        "calmar": 1.869
+      },
+      "corr_x16_oos": 0.738,
+      "stress_2022_pct": -0.74,
+      "dsr_53": 0.9926,
+      "quantstats": {
+        "sortino": 2.06,
+        "omega": 1.299,
+        "tail_ratio": 1.12,
+        "cvar95_month_pct": -2.96,
+        "ulcer_index": 2.04,
+        "dsr_43trials": 0.9926,
+        "covid_2020_dd_pct": -4.61,
+        "bear_2022_ret_pct": -0.74
+      }
+    },
+    {
+      "id": "ML7_PURE_TRAD_SORTINO_MOM",
+      "name_zh": "纯传统(0加密/0做空/1.0x) Sortino-HRP × 因子动量 (6大纯传统Pod)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 45.06,
+        "cagr_pct": 7.73,
+        "sharpe": 1.262,
+        "mdd_pct": -4.88,
+        "vol_pct": 5.18,
+        "calmar": 1.584
+      },
+      "oos_2022_2026": {
+        "return_pct": 50.45,
+        "cagr_pct": 8.58,
+        "sharpe": 0.888,
+        "mdd_pct": -4.51,
+        "vol_pct": 4.95,
+        "calmar": 1.905
+      },
+      "full_2017_2026": {
+        "return_pct": 118.24,
+        "cagr_pct": 8.15,
+        "sharpe": 1.079,
+        "mdd_pct": -4.88,
+        "vol_pct": 5.06,
+        "calmar": 1.671
+      },
+      "corr_x16_oos": 0.704,
+      "stress_2022_pct": 5.27,
+      "dsr_53": 0.8613,
+      "quantstats": {
+        "sortino": 1.395,
+        "omega": 1.209,
+        "tail_ratio": 1.049,
+        "cvar95_month_pct": -2.45,
+        "ulcer_index": 1.69,
+        "dsr_43trials": 0.8613,
+        "covid_2020_dd_pct": -2.36,
+        "bear_2022_ret_pct": 5.27
+      }
+    },
+    {
+      "id": "ML8_HIGH_CAGR_DYNAMIC_1X",
+      "name_zh": "零杠杆 ≤25%回撤 动态高复利火箭 (Clenow多核 + 加密突破 + 硬通货动态轮动)",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 458.05,
+        "cagr_pct": 41.08,
+        "sharpe": 2.092,
+        "mdd_pct": -13.7,
+        "vol_pct": 16.62,
+        "calmar": 2.997
+      },
+      "oos_2022_2026": {
+        "return_pct": 195.26,
+        "cagr_pct": 24.39,
+        "sharpe": 0.989,
+        "mdd_pct": -16.81,
+        "vol_pct": 20.13,
+        "calmar": 1.451
+      },
+      "full_2017_2026": {
+        "return_pct": 1547.71,
+        "cagr_pct": 32.5,
+        "sharpe": 1.483,
+        "mdd_pct": -16.81,
+        "vol_pct": 18.45,
+        "calmar": 1.934
+      },
+      "corr_x16_oos": 0.685,
+      "stress_2022_pct": -7.1,
+      "dsr_53": 0.9906,
+      "quantstats": {
+        "sortino": 1.983,
+        "omega": 1.308,
+        "tail_ratio": 1.137,
+        "cvar95_month_pct": -8.5,
+        "ulcer_index": 7.0,
+        "dsr_43trials": 0.9906,
+        "covid_2020_dd_pct": -13.33,
+        "bear_2022_ret_pct": -7.1
+      }
+    }
+  ]
+}

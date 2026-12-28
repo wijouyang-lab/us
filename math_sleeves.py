@@ -794,3 +794,132 @@ def compute_p49_hard_money_sleeve(etf_close: pd.DataFrame) -> Dict[str, float]:
         raw[SAFE] = MAX_TOTAL - tot
     return raw
 
+
+def compute_p51_clenow_hyper_sleeves(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    sector_map: Dict[str, str],
+    vix_series: pd.Series | None = None,
+) -> Tuple[Dict[str, float], Dict[str, float], Dict[str, object]]:
+    """Causal Phase 51 breakthroughs:
+      1) CL2_RESIDUAL_IDIO_CLENOW: Strip SPY beta over 90d, cumulate log-alpha curve, rank by AnnSlope * R^2 Top-15.
+      2) CL5_CLENOW_CONC_TOP8: Multi-horizon (45/90/180d) Clenow R^2 Concentrated Top-8 (max 3/sector, inv-sqrt-vol).
+    Both use continuous macro thermometer + smart GLD/UUP/TLT/SHY defensive parking (1.0x, 0 short, 0 crypto).
+    """
+    if close_stk is None or etf_close is None or "SPY" not in etf_close.columns or len(close_stk) < 205:
+        return {SAFE: MAX_TOTAL}, {SAFE: MAX_TOTAL}, {"p51_mode": "SAFE"}
+
+    spy = etf_close["SPY"].ffill()
+    spy_now = float(spy.iloc[-1])
+    above200 = spy_now > float(spy.tail(200).mean())
+    above50 = spy_now > float(spy.tail(50).mean())
+    vix_now = float(vix_series.dropna().iloc[-1]) if (vix_series is not None and len(vix_series.dropna())) else 18.0
+
+    cols = list(close_stk.columns)
+    P180 = close_stk.tail(180).to_numpy(dtype=float)
+    P50 = P180[-50:]
+    valid_b = np.isfinite(P50[-1]) & (np.isfinite(P50).sum(axis=0) >= 35)
+    breadth50 = float(np.mean(P50[-1, valid_b] > np.nanmean(P50[:, valid_b], axis=0))) if valid_b.sum() >= 20 else 0.55
+
+    if above200 and above50 and vix_now < 25.0:
+        eq_budget = 0.96
+    elif above200 and vix_now < 30.0:
+        eq_budget = 0.72
+    elif (not above200) and above50 and vix_now < 22.0 and breadth50 > 0.52:
+        eq_budget = 0.40
+    else:
+        eq_budget = 0.0
+
+    def_park: Dict[str, float] = {}
+    for tk, lb, wt in (("GLD", 100, 0.28), ("UUP", 63, 0.28), ("TLT", 100, 0.22)):
+        if tk in etf_close.columns and len(etf_close[tk].dropna()) >= lb:
+            s = etf_close[tk].ffill().tail(lb).to_numpy(dtype=float)
+            if np.isfinite(s[-1]) and s[-1] > float(np.nanmean(s)):
+                def_park[tk] = wt
+
+    def _finish(picks: Dict[str, float]) -> Dict[str, float]:
+        out = dict(picks)
+        rem = max(0.0, MAX_TOTAL - sum(out.values()))
+        if rem > 0.02:
+            td = sum(def_park.values())
+            if td > 0:
+                sc_d = min(1.0, rem / td) if td > rem else (rem / MAX_TOTAL)
+                for dk, dv in def_park.items():
+                    out[dk] = out.get(dk, 0.0) + dv * sc_d
+            left = max(0.0, MAX_TOTAL - sum(out.values()))
+            if left > 0.005:
+                out[SAFE] = out.get(SAFE, 0.0) + left
+        return out
+
+    if eq_budget <= 0.0 or P180.shape[0] < 180:
+        dp = _finish({})
+        return dp, dict(dp), {"p51_eq_budget": 0.0}
+
+    def _clen_z(Pw: np.ndarray) -> np.ndarray:
+        L, N = Pw.shape
+        ok = (Pw > 1.0).all(axis=0) & np.isfinite(Pw).all(axis=0)
+        sc = np.full(N, np.nan)
+        if ok.sum() < 20:
+            return sc
+        Y = np.log(Pw[:, ok])
+        x = np.arange(L, dtype=float)
+        xm = x - x.mean()
+        ym = Y - Y.mean(axis=0, keepdims=True)
+        sl = (xm @ ym) / max(float(np.dot(xm, xm)), 1e-10)
+        r2 = np.clip(1.0 - np.sum((ym - np.outer(xm, sl)) ** 2, axis=0) / np.maximum(np.sum(ym ** 2, axis=0), 1e-10), 0.0, 1.0)
+        vals = (np.exp(np.clip(sl * 252.0, -4.0, 4.0)) - 1.0) * r2
+        lo, hi = np.percentile(vals, [2, 98])
+        cl = np.clip(vals, lo, hi)
+        sd = float(np.std(cl))
+        if sd > 1e-9:
+            sc[ok] = (cl - float(np.mean(cl))) / sd
+        return sc
+
+    # 1) CL2: Beta-neutralized Idiosyncratic 90d Clenow R^2
+    P91 = P180[-91:]
+    R90 = np.full((90, len(cols)), np.nan)
+    ok_r = np.isfinite(P91[1:]) & np.isfinite(P91[:-1]) & (P91[:-1] > 1.0)
+    R90 = np.where(ok_r, P91[1:] / np.where(ok_r, P91[:-1], 1.0) - 1.0, np.nan)
+    spy_r90 = spy.pct_change().tail(90).fillna(0.0).to_numpy(dtype=float)
+    cl2_w: Dict[str, float] = {}
+    ok_id = np.isfinite(R90).sum(axis=0) >= 87
+    if len(spy_r90) == 90 and ok_id.sum() >= 25:
+        Rs = np.nan_to_num(R90[:, ok_id], nan=0.0)
+        ms = spy_r90 - spy_r90.mean()
+        beta = np.clip((ms @ (Rs - Rs.mean(axis=0, keepdims=True))) / max(float(np.dot(ms, ms)), 1e-10), -0.5, 3.0)
+        Y = np.cumsum(np.log1p(np.clip(Rs - np.outer(spy_r90, beta), -0.45, 0.80)), axis=0)
+        x = np.arange(90, dtype=float)
+        xm = x - x.mean()
+        ym = Y - Y.mean(axis=0, keepdims=True)
+        sl = (xm @ ym) / max(float(np.dot(xm, xm)), 1e-10)
+        r2 = np.clip(1.0 - np.sum((ym - np.outer(xm, sl)) ** 2, axis=0) / np.maximum(np.sum(ym ** 2, axis=0), 1e-10), 0.0, 1.0)
+        sc_id = (np.exp(np.clip(sl * 252.0, -4.0, 4.0)) - 1.0) * r2
+        gi = np.where(ok_id)[0]
+        top15 = gi[np.argsort(sc_id)[-15:]]
+        per = eq_budget / len(top15)
+        cl2_w = {cols[int(i)]: per for i in top15}
+
+    # 2) CL5: Multi-Horizon Concentrated Top-8 (max 3/sector, inv-sqrt-vol)
+    z45, z90, z180 = _clen_z(P180[-45:]), _clen_z(P180[-90:]), _clen_z(P180)
+    ok_mh = np.isfinite(z45) & np.isfinite(z90) & np.isfinite(z180)
+    cl5_w: Dict[str, float] = {}
+    if ok_mh.sum() >= 25:
+        zmh = 0.30 * np.nan_to_num(z45, nan=0.0) + 0.45 * np.nan_to_num(z90, nan=0.0) + 0.25 * np.nan_to_num(z180, nan=0.0)
+        rv20 = np.nanstd(R90[-20:], axis=0) * math.sqrt(252.0)
+        gi = np.where(ok_mh)[0]
+        order = gi[np.argsort(zmh[gi])[::-1]]
+        picks, sc_cnt = [], {}
+        for i in order:
+            sc = sector_map.get(cols[int(i)], "Other")
+            if sc_cnt.get(sc, 0) < 3:
+                picks.append(int(i))
+                sc_cnt[sc] = sc_cnt.get(sc, 0) + 1
+            if len(picks) >= 8:
+                break
+        ivs = [1.0 / math.sqrt(max(0.15, float(rv20[i]) if np.isfinite(rv20[i]) else 0.28)) for i in picks]
+        s_iv = sum(ivs)
+        cl5_w = {cols[i]: eq_budget * v / s_iv for i, v in zip(picks, ivs)}
+
+    return _finish(cl2_w), _finish(cl5_w), {"p51_eq_budget": round(eq_budget, 2), "p51_breadth50": round(breadth50, 3)}
+
+

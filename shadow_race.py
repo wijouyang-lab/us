@@ -28,6 +28,10 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("P55_C1_APEX_US_1X", "P55_C1_APEX_US_1X", "Shadow 55-Phase ALL-TIME Crown #1 US 1.0x Max-Sharpe (P55 零偷看八极正交: ENT20 + 去Beta纯Alpha Clenow R² + IBIT趋势 + 硬通货 + 右尾L/S · 10Y SR 1.726 / 盲测 1.159 / MDD -7.2% / DSR 0.999)"),
+    ("P55_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "Shadow 55-Phase ALL-TIME Crown #2 Pure-Trad 1.0x (P55 零加密零做空纯传统总冠: 去Beta Clenow R² + Top8防盾 + ENT20 + 硬通货 · 10Y SR 1.328 / 盲测 1.136 / MDD -8.9%)"),
+    ("P55_C3A_MDD25_1X", "P55_C3A_MDD25_1X", "Shadow 55-Phase ALL-TIME Crown #3A 1.0x Max-CAGR (P55 零杠杆复利王: 25% 去Beta Clenow + 25% Top8 Clenow + 45% IBIT趋势 + 5% 硬通货 · 10Y +38.4% / 盲测 +23.9% / MDD -17.6% / SR 1.666)"),
+    ("P55_C3B_MDD25_CPPI175", "P55_C3B_MDD25_CPPI175", "Shadow 55-Phase ALL-TIME Crown #3B Mild-1.75x CPPI (P55 轻度≤1.75x因果CPPI实扣融资息 · 10Y CAGR +45.1% / 盲测 +25.2% / MDD -19.7% / SR 1.619 · 仅研究)"),
     ("P50_C1_APEX_US_1X", "P50_C1_APEX_US_1X", "Shadow 50-Phase Crown #1 US 1.0x Max-Sharpe (P50 六极正交总冠: ENT20 + Clenow R² + IBIT趋势 + 硬通货趋势 + 右尾凸性L/S · 10Y SR 1.71 / MDD -6.6% / DSR 0.999)"),
     ("P50_C2_TRAD_1X_APEX", "P50_C2_TRAD_1X_APEX", "Shadow 50-Phase Crown #2 Pure-Trad 1.0x (P50 零加密零做空纯传统总冠: Clenow R² + ENT20 + 硬通货 + X16 · 2022熊市正收益 / OOS SR 1.13 / MDD -8.1%)"),
     ("P50_C3A_MDD25_1X", "P50_C3A_MDD25_1X", "Shadow 50-Phase Crown #3A 1.0x Max-CAGR ≤25% MDD (P50 零杠杆复利王: 45% Clenow R² + 45% IBIT趋势 + 10% 硬通货 · 10Y CAGR +34.5% / OOS +23.7% / MDD -16.8% / SR 1.607)"),
@@ -83,6 +87,23 @@ RACE_STRATEGIES = [
 # Declarative registry for all Phase 39–48+ flagship composite & Causal CPPI shadow strategies.
 # Adding ANY future champion requires only 1 entry here (100% causal, auto-wired to IBIT/short/margin flags).
 SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
+    "P55_C1_APEX_US_1X": {
+        "weights": {"ent": 0.28, "cl2": 0.14, "cl5": 0.10, "ibit": 0.22, "hm": 0.14, "f4": 0.12},
+        "regime_prefix": "P55_C1_APEX",
+    },
+    "P55_C2_TRAD_1X_APEX": {
+        "weights": {"ent": 0.30, "cl2": 0.24, "cl5": 0.20, "hm": 0.18, "x16": 0.08},
+        "regime_prefix": "P55_C2_TRAD",
+    },
+    "P55_C3A_MDD25_1X": {
+        "weights": {"cl2": 0.25, "cl5": 0.25, "ibit": 0.45, "hm": 0.05},
+        "regime_prefix": "P55_C3A_1X",
+    },
+    "P55_C3B_MDD25_CPPI175": {
+        "weights": {"cl2": 0.25, "cl5": 0.25, "ibit": 0.45, "hm": 0.05},
+        "regime_prefix": "P55_C3B_CPPI175",
+        "cppi": {"target_vol": 0.28, "max_gross": 1.75, "dd_brake_start": -0.08, "dd_brake_full": -0.18},
+    },
     "P50_C1_APEX_US_1X": {
         "weights": {"ent": 0.30, "clenow": 0.20, "ibit": 0.22, "hm": 0.16, "f4": 0.12},
         "regime_prefix": "P50_C1_APEX",
@@ -200,6 +221,7 @@ _P29_MONTHLY_CORE_CACHE: Dict[str, tuple] = {}
 _P29_DAILY_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P34_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P49_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P51_SLEEVE_CACHE: Dict[str, tuple] = {}
 _KAL_HMM_CACHE: Dict[str, tuple] = {}
 _STOP_STAT_CACHE: Dict[str, tuple] = {}
 
@@ -259,6 +281,13 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
             diag.update(_P49_SLEEVE_CACHE[ym_key][2])
         if "hm" in w_spec:
             legs.append((_P49_SLEEVE_CACHE[ym_key][1], float(w_spec["hm"])))
+        if ("cl2" in w_spec or "cl5" in w_spec) and ym_key not in _P51_SLEEVE_CACHE:
+            _P51_SLEEVE_CACHE[ym_key] = ms.compute_p51_clenow_hyper_sleeves(close_stk, etf_close, sector_map, vix_series)
+        if "cl2" in w_spec:
+            legs.append((_P51_SLEEVE_CACHE[ym_key][0], float(w_spec["cl2"])))
+            diag.update(_P51_SLEEVE_CACHE[ym_key][2])
+        if "cl5" in w_spec:
+            legs.append((_P51_SLEEVE_CACHE[ym_key][1], float(w_spec["cl5"])))
 
         tgt = ms.blend_signed_sleeves(legs)
         cppi = spec.get("cppi")
