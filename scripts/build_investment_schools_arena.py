@@ -48,6 +48,7 @@ SCRATCH = Path(r"C:\Users\ouyan\.gemini\antigravity\brain\fdcd9b92-2ce6-4b38-918
 DATA_DIR = ROOT / "dashboard" / "data"
 OUT_JSON = DATA_DIR / "investment_schools_arena.json"
 BUFFETT_LIVE_JSON = DATA_DIR / "buffett_quality_live.json"
+CANNIBAL_LIVE_JSON = DATA_DIR / "munger_cannibals_live.json"
 REPORT_MD = ROOT / "docs" / "INVESTMENT_SCHOOLS_ARENA_REPORT.md"
 
 
@@ -387,12 +388,14 @@ def main() -> int:
             f"{y26:>+7.1f}% {c_spy:>+7.2f} {c_x16:>+7.2f} ${end50k:>9,.0f}"
         )
 
-    # Compute cross-school 50/50 synergy recipes (combining our live X16_THERM with Value / Trend / All-Weather!)
+    # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
         ("X16_THERM 60% + 巴菲特质量价值 40%", 0.60 * r_x16_live + 0.40 * r_buffett, "量化风控底盘 + 价值复利（零择时低换手）"),
+        ("X16_THERM 50% + 芒格食人族 25% + 巴菲特质量价值 25%", 0.50 * r_x16_live + 0.25 * r_cannibal + 0.25 * r_buffett, "三核零杠杆：量化防卫 + 超级回购股本缩减 + 护城河复利"),
         ("X16_THERM 60% + 海龟跨资产CTA 40%", 0.60 * r_x16_live + 0.40 * r_turtle_cta, "股票量化 + 跨资产趋势跟踪双轮驱动"),
         ("P78纯传统堡垒 50% + 巴菲特价值 30% + 动态全天候 20%", 0.50 * r_p78_trad + 0.30 * r_buffett + 0.20 * r_adapt_rp, "零加密零做空全流派大联盟（价值+量化+宏观）"),
+        ("P78纯传统堡垒 45% + 芒格食人族 25% + 巴菲特价值 15% + 动态全天候 15%", 0.45 * r_p78_trad + 0.25 * r_cannibal + 0.15 * r_buffett + 0.15 * r_adapt_rp, "四流派零杠杆终极联盟：高年化 + 抗熊市兼得"),
     ]:
         sf = _stats(s_blend, rf_s)
         so = _stats(s_blend.loc[oos_m], rf_s)
@@ -452,6 +455,39 @@ def main() -> int:
             "cfq": _rv(m_fund["CFQ"], 1.0, 3),
             "sloan_accrual": _rv(m_acct["SloanAccrual"], 1.0, 3),
             "buyback_yoy_pct": _rv(m_bb["BuybackYoY"], 100.0, 2),
+            "vol126_pct": round(float(vol126[t_last, j] * 100.0), 1),
+        })
+
+    # Extract latest live Munger Cannibals Top-20 holdings (Net Buyback >1.5% + FCF Yield + GPA)
+    z_bb_l = _zscore_cross_sec(np.where(valid_last, m_bb["BuybackYoY"][t_last], np.nan))
+    pos_bb_l = np.isfinite(m_bb["BuybackYoY"][t_last]) & (m_bb["BuybackYoY"][t_last] > 0.015)
+    sc_can_l = np.where(
+        valid_last & pos_bb_l & np.isfinite(z_bb_l),
+        0.55 * np.nan_to_num(z_bb_l, nan=0.0)
+        + 0.25 * np.nan_to_num(z_fcf_l, nan=0.0)
+        + 0.20 * np.nan_to_num(z_gpa_l, nan=0.0),
+        np.nan,
+    )
+    ok_can = np.where(np.isfinite(sc_can_l))[0]
+    picks_can = ok_can[np.argsort(-sc_can_l[ok_can])[:20]]
+    cannibal_live_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_can, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        def _rv_c(arr: np.ndarray, mult: float = 1.0, dec: int = 2):
+            v = arr[t_last, j]
+            return round(float(v * mult), dec) if np.isfinite(v) else None
+        cannibal_live_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec_map.get(tk, "S&P 500"),
+            "close_usd": round(float(P[t_last, j]), 2),
+            "weight_pct": round(98.0 / len(picks_can), 2),
+            "tricore25_weight_pct": round(0.25 * 98.0 / len(picks_can), 2),
+            "cannibal_score": round(float(sc_can_l[j]), 3),
+            "buyback_yoy_pct": _rv_c(m_bb["BuybackYoY"], 100.0, 2),
+            "fcf_yield_pct": _rv_c(fcf_yield, 100.0, 2),
+            "gpa_pct": _rv_c(m_fund["GPA"], 100.0, 1),
             "vol126_pct": round(float(vol126[t_last, j] * 100.0), 1),
         })
 
@@ -539,10 +575,21 @@ def main() -> int:
         "schools": rows,
         "cross_school_synergies": synergies,
         "buffett_live_holdings": buffett_live_holdings,
+        "cannibal_live_holdings": cannibal_live_holdings,
         "blend_60_40_live_snapshot": blend_60_40_snapshot,
         "allocator_monthly": allocator_monthly,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    CANNIBAL_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "munger_cannibals_live.v1",
+            "generated_at": payload["generated_at"],
+            "asof_date": payload["asof_date"],
+            "rule_zh": "SEC PIT 真实净股本缩减 > 1.5%/年 (55%) + FCF 收益率 (25%) + 毛利资产比 GPA (20%) · 季度低换手 Top-20",
+            "top20_holdings": cannibal_live_holdings,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     BUFFETT_LIVE_JSON.write_text(
         json.dumps({
             "schema": "buffett_quality_live.v1",
