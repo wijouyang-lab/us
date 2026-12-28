@@ -624,7 +624,7 @@ def test_phase18_strategy_history_tearsheets_and_attribution():
     assert d["strategy_count"] >= 20
     assert len(d["years"]) >= 9
     by_id = {s["id"]: s for s in d["strategies"]}
-    assert "X16_THERM" in by_id and "SPY_BuyHold" in by_id and "X7_TRIN_ME" in by_id
+    assert "X16_THERM" in by_id and "SPY_BuyHold" in by_id and "P78_TRAD_4PILLAR_FORT_1X" in by_id and "P63_C1_SEC_APEX_1X" in by_id
     x16 = by_id["X16_THERM"]
     assert len(x16["yearly"]) >= 9 and len(x16["monthly_detail"]) >= 100
     assert len(x16["attribution"]["top_stocks"]) >= 5

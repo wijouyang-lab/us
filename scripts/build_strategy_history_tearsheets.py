@@ -175,6 +175,24 @@ def load_merged_multiyear_panel() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFr
     irx_pct = close_all["^IRX"].dropna().reindex(valid_dates).ffill().bfill() if "^IRX" in close_all.columns else pd.Series(3.0, index=valid_dates)
     vix_series = close_all["^VIX"].dropna().reindex(valid_dates).ffill().bfill() if "^VIX" in close_all.columns else pd.Series(18.0, index=valid_dates)
     ibit_series = close_all["IBIT"].dropna().reindex(valid_dates) if "IBIT" in close_all.columns else None
+    # Splice real 2016-2024 BTC-USD onto pre-launch IBIT so 10-year crypto strategies have true 10Y history!
+    btc_p = ROOT / "research_phase25_extras_cache.csv"
+    if not btc_p.exists():
+        btc_p = Path(r"C:\Users\ouyan\.gemini\antigravity\brain\fdcd9b92-2ce6-4b38-9184-6d44482fee4f\scratch\phase44_macro_cache.csv")
+    if btc_p.exists():
+        try:
+            bdf = pd.read_csv(btc_p, index_col=0, parse_dates=True)
+            if "BTC-USD" in bdf.columns:
+                btc = pd.to_numeric(bdf["BTC-USD"], errors="coerce").dropna().reindex(valid_dates).ffill()
+                if ibit_series is not None and ibit_series.notna().sum() > 20:
+                    first_ib = ibit_series.first_valid_index()
+                    if first_ib is not None and pd.notna(btc.loc[first_ib]) and float(btc.loc[first_ib]) > 0:
+                        scale_btc = float(ibit_series.loc[first_ib]) / float(btc.loc[first_ib])
+                        ibit_series = ibit_series.combine_first(btc * scale_btc)
+                else:
+                    ibit_series = btc
+        except Exception:
+            pass
     return close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, ibit_series, sectors
 
 
@@ -236,8 +254,21 @@ def simulate_strategy_full_tearsheet(
             friction_drag_log=0.0,
         )
 
+    def _mode_uses_ibit(m_name: str) -> bool:
+        if m_name in ("X16_THERM_IBIT5", "P38_M12_ELITE5_1X"):
+            return True
+        sp = sr.SHADOW_COMPOSITE_SPECS.get(m_name)
+        if isinstance(sp, dict):
+            ws = sp.get("weights") or {}
+            return ("ibit" in ws) or ("ibit_smooth" in ws)
+        return False
+
+    uses_ibit = _mode_uses_ibit(mode)
+    is_cppi = mode in sr.SHADOW_COMPOSITE_SPECS and isinstance(sr.SHADOW_COMPOSITE_SPECS[mode].get("cppi"), dict)
+    is_composite_or_ls = (mode in sr.SHADOW_COMPOSITE_SPECS) or (mode in ("P34_F4_CONVEX_LS", "P38_M12_ELITE5_1X"))
+
     all_close = pd.concat([close_stk, etf_close], axis=1)
-    if mode == "X16_THERM_IBIT5" and ibit_series is not None and len(ibit_series.dropna()):
+    if uses_ibit and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
 
@@ -252,7 +283,7 @@ def simulate_strategy_full_tearsheet(
             rebal_set.add(i)
 
     spy_bull = x11.compute_hysteresis_bull(etf_close["SPY"], band=0.015).to_numpy(dtype=bool)
-    etf_set = set(etf_close.columns) | ({"IBIT"} if mode == "X16_THERM_IBIT5" else set())
+    etf_set = set(etf_close.columns) | ({"IBIT"} if uses_ibit else set())
     irx_arr = irx_pct.reindex(dates).ffill().fillna(3.0).to_numpy(dtype=float)
 
     is_x15_margin = mode == "X15_LEV14"
@@ -275,6 +306,8 @@ def simulate_strategy_full_tearsheet(
     rebal_by_yr: Dict[int, int] = {}
     bear_streak = 0
     stop_cooldown: Dict[str, int] = {}
+    nav_cur = 1.0
+    peak_cur = 1.0
 
     # Exact Carino logarithmic attribution accumulators
     carino_raw: Dict[str, float] = {}
@@ -307,7 +340,7 @@ def simulate_strategy_full_tearsheet(
             day_gross = 0.0
             tk_contribs: List[Tuple[str, float]] = []
             for tk, w in weights.items():
-                if w <= 1e-6:
+                if abs(w) <= 1e-6:
                     continue
                 ci = col_to_i.get(tk)
                 if ci is not None:
@@ -319,19 +352,27 @@ def simulate_strategy_full_tearsheet(
                         day_gross += contrib
                         tk_contribs.append((tk, contrib))
                 days_held[tk] = days_held.get(tk, 0) + 1
-                weight_sum[tk] = weight_sum.get(tk, 0.0) + w
+                weight_sum[tk] = weight_sum.get(tk, 0.0) + abs(w)
 
             long_gross = sum(w for w in weights.values() if w > 0)
-            margin_drag = 0.0
-            if long_gross > 1.0:
-                rf_t = irx_arr[t] / 100.0 if math.isfinite(irx_arr[t]) else 0.04
-                margin_drag = -(long_gross - 1.0) * (rf_t + sr.MARGIN_SPREAD_ANN) / 252.0
+            short_gross = sum(-w for w in weights.values() if w < 0)
+            rf_t = irx_arr[t] / 100.0 if math.isfinite(irx_arr[t]) else 0.03
+            margin_drag = -(long_gross - 1.0) * (rf_t + sr.MARGIN_SPREAD_ANN) / 252.0 if long_gross > 1.0 else 0.0
+            short_fin = 0.0
+            if short_gross > 1e-6:
+                idle_cash = max(0.0, 1.0 - long_gross) * (rf_t / 252.0)
+                short_reb = short_gross * max(0.0, rf_t - 0.0050) / 252.0
+                borrow_fee = -short_gross * (0.0075 / 252.0)
+                short_fin = idle_cash + short_reb + borrow_fee
 
-            # Total net daily return including open-execution slippage and margin interest
-            day_net = (1.0 + slip_ret) * (1.0 + day_gross + margin_drag) - 1.0
+            # Total net daily return including open-execution slippage, margin interest & short borrow/rebate
+            day_net = (1.0 + slip_ret) * (1.0 + day_gross + margin_drag + short_fin) - 1.0
             day_net = max(-0.95, day_net)
             port_rets.append(day_net)
-            rf_t_ann = irx_arr[t] / 100.0 if math.isfinite(irx_arr[t]) else 0.03
+            nav_cur *= (1.0 + day_net)
+            if nav_cur > peak_cur:
+                peak_cur = nav_cur
+            rf_t_ann = rf_t
             rf_daily_list.append(rf_t_ann / 252.0)
             sim_dates.append(dates[t])
 
@@ -360,10 +401,11 @@ def simulate_strategy_full_tearsheet(
                 held=held,
                 mode=mode,
                 pv20=pv20,
-                ibit_series=(ibit_series.iloc[lo : t + 1] if ibit_series is not None else None),
+                ibit_series=(ibit_series.iloc[lo : t + 1] if (uses_ibit and ibit_series is not None) else None),
+                cur_dd=(nav_cur / peak_cur - 1.0),
             )
             pending_tgt = tgt
-        elif t < n_tot - 1 and weights:
+        elif t < n_tot - 1 and weights and (not is_composite_or_ls):
             new_w = dict(weights)
             changed = False
             purge_now = mode.startswith(("X11", "X12", "X14", "X15", "X16")) and (not is_bull_t) and (bear_streak >= 3)
@@ -532,6 +574,7 @@ def _pack_tearsheet(
         "id": sid,
         "mode": mode,
         "role": role,
+        "track_category": sr.ELITE30_CATEGORY_MAP.get(sid, "BENCHMARK" if sid == "SPY_BuyHold" else "ZERO_LEVERAGE"),
         "start_date": str(dates[0].date()) if len(dates) else None,
         "end_date": str(dates[-1].date()) if len(dates) else None,
         "overall": {
@@ -576,7 +619,7 @@ def _run_one_worker(job: Tuple[str, str, str, int]) -> Tuple[str, float, Dict[st
         etf_close=etf_close, irx_pct=irx_pct, vix_series=vix_series,
         sector_map=sectors, sid=sid, mode=mode, role=role,
         start_idx=start_idx, slippage_bps=20.0,
-        ibit_series=(ibit_series if mode == "X16_THERM_IBIT5" else None),
+        ibit_series=ibit_series,
     )
     return sid, time.time() - ts0, res
 
@@ -609,7 +652,7 @@ def build_all_strategy_tearsheets(
                 etf_close=etf_close, irx_pct=irx_pct, vix_series=vix_series,
                 sector_map=sectors, sid=sid, mode=mode, role=role,
                 start_idx=start_idx, slippage_bps=20.0,
-                ibit_series=(ibit_series if mode == "X16_THERM_IBIT5" else None),
+                ibit_series=ibit_series,
             )
             results_map[sid] = res
             ov = res["overall"]

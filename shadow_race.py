@@ -245,17 +245,24 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
         w_spec: Dict[str, float] = spec["weights"]  # type: ignore[assignment]
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
         ym_key = asof_key  # Exact YYYY-MM-DD key prevents any cross-cadence intra-month cache lookahead!
-        if ym_key not in _P29_MONTHLY_CORE_CACHE:
-            base_tgt, base_diag = x15.compute_x15_targets(
-                close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
-                current_held=(), mode="X16_THERM", portfolio_vol_20d=None,
-            )
-            ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
-            core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
-            _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag), dict(base_tgt))
-        cached_core = _P29_MONTHLY_CORE_CACHE[ym_key]
-        core_ent, diag, ent_diag = cached_core[0], dict(cached_core[1]), cached_core[2]
-        base_tgt = cached_core[3] if len(cached_core) > 3 else core_ent
+        needs_x15_core = any(k in w_spec for k in ("x16", "ent", "kal", "hmm"))
+        if needs_x15_core:
+            if ym_key not in _P29_MONTHLY_CORE_CACHE:
+                base_tgt, base_diag = x15.compute_x15_targets(
+                    close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+                    current_held=(), mode="X16_THERM", portfolio_vol_20d=None,
+                )
+                ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+                core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
+                _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag), dict(base_tgt))
+            cached_core = _P29_MONTHLY_CORE_CACHE[ym_key]
+            core_ent, diag, ent_diag = cached_core[0], dict(cached_core[1]), cached_core[2]
+            base_tgt = cached_core[3] if len(cached_core) > 3 else core_ent
+        else:
+            spy_s = etf_close["SPY"].ffill() if "SPY" in etf_close.columns else pd.Series(dtype=float)
+            is_b = bool(len(spy_s) >= 200 and float(spy_s.iloc[-1]) > float(spy_s.tail(200).mean()))
+            diag = {"regime": "BULL_RISK_ON" if is_b else "BEAR_DEFENSIVE", "is_bull": is_b, "is_rate_hike": False, "vol_cap": 0.16}
+            core_ent, base_tgt, ent_diag = {}, {}, {}
         if ("f4" in w_spec or "f11" in w_spec) and ym_key not in _P34_SLEEVE_CACHE:
             _P34_SLEEVE_CACHE[ym_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
         f4_ls_w, f11_w, _ = _P34_SLEEVE_CACHE.get(ym_key, ({}, {}, {}))
