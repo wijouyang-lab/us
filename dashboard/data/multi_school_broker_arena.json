@@ -1,6 +1,6 @@
 {
   "schema": "multi_school_broker_arena.v1",
-  "generated_at": "2026-12-28T17:02:12.612565+00:00",
+  "generated_at": "2026-12-28T17:08:25.854493+00:00",
   "asof_date": "2026-12-28",
   "mode": "sync_only",
   "accounts": [
@@ -18,26 +18,26 @@
       "status_zh": "🔒 1号主户冻结运行中",
       "account_id": "PA3FUT9ER",
       "initial_equity_usd": 50000.0,
-      "equity_usd": 49431.99,
+      "equity_usd": 49562.44,
       "cash_usd": 1171.33,
       "cash_pct": 2.4,
-      "return_pct": -1.14,
+      "return_pct": -0.88,
       "positions_count": 2,
       "positions": [
         {
           "symbol": "UUP",
           "qty": 1052,
-          "price": 29.68,
-          "market_value": 31223.36,
-          "weight_pct": 63.2,
-          "unrealized_plpc_pct": -166.0
+          "price": 29.8,
+          "market_value": 31354.86,
+          "weight_pct": 63.3,
+          "unrealized_plpc_pct": -124.0
         },
         {
           "symbol": "SHY",
           "qty": 210,
-          "price": 81.13,
-          "market_value": 17037.3,
-          "weight_pct": 34.5,
+          "price": 81.12,
+          "market_value": 17036.25,
+          "weight_pct": 34.4,
           "unrealized_plpc_pct": -25.0
         }
       ],
@@ -67,20 +67,21 @@
         "HPE"
       ],
       "last_rebalance_date": null,
-      "status": "AWAITING_SECRETS",
-      "status_zh": "⏳ 等待 GitHub Secrets 接入",
-      "expected_secrets": [
-        "ALPACA_PAPER_ACCT2_KEY",
-        "ALPACA_PAPER_ACCT2_SECRET"
-      ],
-      "account_id": "NOT_CONFIGURED",
-      "equity_usd": null,
-      "cash_usd": null,
+      "status": "CONNECTED_LIVE",
+      "status_zh": "🟢 Alpaca 纸盘实盘联机",
+      "account_id": "PA38PWKHT",
+      "inception_date": "2026-12-28",
+      "rebal_reason": "SYNC_ONLY",
+      "market_open": true,
       "initial_equity_usd": 50000.0,
-      "return_pct": null,
+      "equity_usd": 50000.0,
+      "cash_usd": 50000.0,
+      "cash_pct": 100.0,
+      "return_pct": 0.0,
       "positions_count": 0,
       "positions": [],
-      "execution_note_zh": "请在 GitHub Secrets 添加 ALPACA_PAPER_ACCT2_KEY 与 ALPACA_PAPER_ACCT2_SECRET（PK 开头纸盘密钥）即可自动实盘下单。"
+      "recent_actions": [],
+      "execution_note_zh": "独立纸盘账户 PA38PWKHT · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     },
     {
       "slot": "ACCT3_MUNGER_CANNIBAL",
@@ -102,20 +103,21 @@
         "FICO"
       ],
       "last_rebalance_date": null,
-      "status": "AWAITING_SECRETS",
-      "status_zh": "⏳ 等待 GitHub Secrets 接入",
-      "expected_secrets": [
-        "ALPACA_PAPER_ACCT3_KEY",
-        "ALPACA_PAPER_ACCT3_SECRET"
-      ],
-      "account_id": "NOT_CONFIGURED",
-      "equity_usd": null,
-      "cash_usd": null,
+      "status": "CONNECTED_LIVE",
+      "status_zh": "🟢 Alpaca 纸盘实盘联机",
+      "account_id": "PA3RA4G25",
+      "inception_date": "2026-12-28",
+      "rebal_reason": "SYNC_ONLY",
+      "market_open": true,
       "initial_equity_usd": 50000.0,
-      "return_pct": null,
+      "equity_usd": 50000.0,
+      "cash_usd": 50000.0,
+      "cash_pct": 100.0,
+      "return_pct": 0.0,
       "positions_count": 0,
       "positions": [],
-      "execution_note_zh": "请在 GitHub Secrets 添加 ALPACA_PAPER_ACCT3_KEY 与 ALPACA_PAPER_ACCT3_SECRET（PK 开头纸盘密钥）即可自动实盘下单。"
+      "recent_actions": [],
+      "execution_note_zh": "独立纸盘账户 PA3RA4G25 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     }
   ],
   "history_sessions": 1
