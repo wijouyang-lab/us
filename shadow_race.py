@@ -28,6 +28,11 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("P50_C1_APEX_US_1X", "P50_C1_APEX_US_1X", "Shadow 50-Phase Crown #1 US 1.0x Max-Sharpe (P50 六极正交总冠: ENT20 + Clenow R² + IBIT趋势 + 硬通货趋势 + 右尾凸性L/S · 10Y SR 1.71 / MDD -6.6% / DSR 0.999)"),
+    ("P50_C2_TRAD_1X_APEX", "P50_C2_TRAD_1X_APEX", "Shadow 50-Phase Crown #2 Pure-Trad 1.0x (P50 零加密零做空纯传统总冠: Clenow R² + ENT20 + 硬通货 + X16 · 2022熊市正收益 / OOS SR 1.13 / MDD -8.1%)"),
+    ("P50_C3A_MDD25_1X", "P50_C3A_MDD25_1X", "Shadow 50-Phase Crown #3A 1.0x Max-CAGR ≤25% MDD (P50 零杠杆复利王: 45% Clenow R² + 45% IBIT趋势 + 10% 硬通货 · 10Y CAGR +34.5% / OOS +23.7% / MDD -16.8% / SR 1.607)"),
+    ("P50_C3B_MDD25_CPPI", "P50_C3B_MDD25_CPPI", "Shadow 50-Phase Crown #3B Mild-1.5x CPPI Max-CAGR (P50 轻度≤1.5x因果CPPI实扣融资息: 10Y CAGR +38.6% / MDD -18.5% / SR 1.557 · 仅研究)"),
+    ("P49_E1_CLENOW_R2_1X", "P49_E1_CLENOW_R2_1X", "Shadow Phase 49 Single-Engine Breakthrough (Clenow 90D指数回归斜率×R² Top-15 + 智能避险 · 纯美股0加密0做空 · 10Y +30.0% / 盲测 +32.1% / 2022 -7.5%)"),
     ("P38_M12_ELITE5_1X", "P38_M12_ELITE5_1X", "Shadow 1.0x ALL-TIME #1 Champion (P38 剔除负IS现金拖累腿·5精锐真Alpha: 60% ENT20 + 24% IBIT趋势 + 9% 右尾凸性L/S + 4% X16 + 3% F11 · 10Y SR 1.684 / 盲测 1.140 / CAGR +19.4%)"),
     ("P48_H10_CPPI_M12_28X", "P48_H10_CPPI_M12_28X", "Shadow MDD≤25% Max-CAGR Ceiling (P48 分离定理·因果CPPI刹车 P38_M12 26%波≤2.8x · 实扣融资息 · 10Y CAGR +37.9% / OOS +24.3% / MDD -20.5% / SR 1.519)"),
     ("P48_H6_CPPI_M12_25X", "P48_H6_CPPI_M12_25X", "Shadow CPPI Steady Rocket (P48 因果CPPI刹车 P38_M12 22%波≤2.5x · 实扣融资息 · 10Y CAGR +32.5% / OOS +22.0% / MDD -17.1% / SR 1.524)"),
@@ -78,6 +83,27 @@ RACE_STRATEGIES = [
 # Declarative registry for all Phase 39–48+ flagship composite & Causal CPPI shadow strategies.
 # Adding ANY future champion requires only 1 entry here (100% causal, auto-wired to IBIT/short/margin flags).
 SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
+    "P50_C1_APEX_US_1X": {
+        "weights": {"ent": 0.30, "clenow": 0.20, "ibit": 0.22, "hm": 0.16, "f4": 0.12},
+        "regime_prefix": "P50_C1_APEX",
+    },
+    "P50_C2_TRAD_1X_APEX": {
+        "weights": {"clenow": 0.35, "ent": 0.35, "hm": 0.20, "x16": 0.10},
+        "regime_prefix": "P50_C2_TRAD",
+    },
+    "P50_C3A_MDD25_1X": {
+        "weights": {"clenow": 0.45, "ibit": 0.45, "hm": 0.10},
+        "regime_prefix": "P50_C3A_1X",
+    },
+    "P50_C3B_MDD25_CPPI": {
+        "weights": {"clenow": 0.45, "ibit": 0.45, "hm": 0.10},
+        "regime_prefix": "P50_C3B_CPPI15",
+        "cppi": {"target_vol": 0.26, "max_gross": 1.50, "dd_brake_start": -0.08, "dd_brake_full": -0.18},
+    },
+    "P49_E1_CLENOW_R2_1X": {
+        "weights": {"clenow": 1.00},
+        "regime_prefix": "P49_CLENOW_R2",
+    },
     "P39_GRAND_1X_IS_OPT": {
         "weights": {"f11": 0.3778, "ibit": 0.2767, "ent": 0.1816, "x16": 0.1452, "f4": 0.0187},
         "regime_prefix": "P39_GRAND_1X",
@@ -173,6 +199,7 @@ def _scale_x15_margin_14x(base_tgt: Dict[str, float], pv20: float | None = None)
 _P29_MONTHLY_CORE_CACHE: Dict[str, tuple] = {}
 _P29_DAILY_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P34_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P49_SLEEVE_CACHE: Dict[str, tuple] = {}
 _KAL_HMM_CACHE: Dict[str, tuple] = {}
 _STOP_STAT_CACHE: Dict[str, tuple] = {}
 
@@ -223,6 +250,15 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
             legs.append((f11_w, float(w_spec["f11"])))
         if "cta" in w_spec:
             legs.append((_compute_macro_cta_def_sleeve(etf_close), float(w_spec["cta"])))
+        if ("clenow" in w_spec or "hm" in w_spec) and ym_key not in _P49_SLEEVE_CACHE:
+            cl_w, cl_diag = ms.compute_p49_clenow_r2_sleeve(close_stk, etf_close, vix_series)
+            hm_w = ms.compute_p49_hard_money_sleeve(etf_close)
+            _P49_SLEEVE_CACHE[ym_key] = (cl_w, hm_w, cl_diag)
+        if "clenow" in w_spec:
+            legs.append((_P49_SLEEVE_CACHE[ym_key][0], float(w_spec["clenow"])))
+            diag.update(_P49_SLEEVE_CACHE[ym_key][2])
+        if "hm" in w_spec:
+            legs.append((_P49_SLEEVE_CACHE[ym_key][1], float(w_spec["hm"])))
 
         tgt = ms.blend_signed_sleeves(legs)
         cppi = spec.get("cppi")
@@ -597,7 +633,11 @@ def _simulate_shadow_ytd(
     # For Phase 29/31/32 multi-asset/stat-arb shadow challengers ONLY, rebalance every 5 trading days
     # so short-term stat-arb, weekly IBIT trend, and vol-managed shield run at their native cadence
     # (NEVER affects frozen X16_THERM or the classic 24 monthly-rebalance strategies!).
-    p29_native_cadence_modes = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X")
+    p29_native_cadence_modes = (
+        "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P",
+        "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X",
+        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if "ibit" in (v.get("weights") or {})],
+    )
     rebal_set = {start_idx - 1}
     if mode in p29_native_cadence_modes:
         for i in range(start_idx, len(dates) - 1):

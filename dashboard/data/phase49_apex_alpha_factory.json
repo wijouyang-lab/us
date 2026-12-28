@@ -1,0 +1,407 @@
+{
+  "schema": "phase49_apex_alpha_factory.v1",
+  "generated_at": "2026-12-28T10:40:50Z",
+  "elapsed_sec": 4.0,
+  "tracks": [
+    {
+      "id": "E1_CLENOW_R2_MOM_1X",
+      "name_zh": "Clenow 90D指数回归斜率×R²平滑动量 Top15 + 连续温度计护盾 (1.0x纯多)",
+      "is_2017_2021": {
+        "return_pct": 243.51,
+        "cagr_pct": 28.02,
+        "sharpe": 1.26,
+        "mdd_pct": -27.19,
+        "vol_pct": 20.45,
+        "calmar": 1.03
+      },
+      "oos_2022_2026": {
+        "return_pct": 297.84,
+        "cagr_pct": 32.1,
+        "sharpe": 0.975,
+        "mdd_pct": -27.61,
+        "vol_pct": 28.75,
+        "calmar": 1.163
+      },
+      "full_2017_2026": {
+        "return_pct": 1266.61,
+        "cagr_pct": 30.04,
+        "sharpe": 1.079,
+        "mdd_pct": -27.61,
+        "vol_pct": 24.93,
+        "calmar": 1.088
+      },
+      "corr_m12_oos": 0.595,
+      "corr_x16_oos": 0.662,
+      "quantstats": {
+        "sortino": 1.352,
+        "omega": 1.226,
+        "tail_ratio": 1.025,
+        "cvar95_month_pct": -13.06,
+        "ulcer_index": 10.82,
+        "dsr_43trials": 0.8684,
+        "covid_2020_dd_pct": -24.78,
+        "bear_2022_ret_pct": -7.48
+      }
+    },
+    {
+      "id": "E2_SORTINO_ACCUM_1X",
+      "name_zh": "下行半方差Sortino动量 + 机构量能吸筹(Up/Down $Vol) Top15 (1.0x纯多)",
+      "is_2017_2021": {
+        "return_pct": 109.53,
+        "cagr_pct": 15.96,
+        "sharpe": 0.879,
+        "mdd_pct": -20.96,
+        "vol_pct": 17.39,
+        "calmar": 0.761
+      },
+      "oos_2022_2026": {
+        "return_pct": 178.9,
+        "cagr_pct": 22.97,
+        "sharpe": 0.844,
+        "mdd_pct": -25.79,
+        "vol_pct": 22.96,
+        "calmar": 0.891
+      },
+      "full_2017_2026": {
+        "return_pct": 484.37,
+        "cagr_pct": 19.4,
+        "sharpe": 0.851,
+        "mdd_pct": -25.79,
+        "vol_pct": 20.35,
+        "calmar": 0.752
+      },
+      "corr_m12_oos": 0.577,
+      "corr_x16_oos": 0.674,
+      "quantstats": {
+        "sortino": 1.025,
+        "omega": 1.176,
+        "tail_ratio": 1.025,
+        "cvar95_month_pct": -10.57,
+        "ulcer_index": 8.33,
+        "dsr_43trials": 0.6587,
+        "covid_2020_dd_pct": -20.75,
+        "bear_2022_ret_pct": -4.83
+      }
+    },
+    {
+      "id": "E3_SECTOR_LEADER_ROT_1X",
+      "name_zh": "层级行业龙头轮动(前5强势行业×每行业前3平滑龙头 · 常青题材, 1.0x纯多)",
+      "is_2017_2021": {
+        "return_pct": 111.83,
+        "cagr_pct": 16.21,
+        "sharpe": 0.879,
+        "mdd_pct": -27.88,
+        "vol_pct": 17.68,
+        "calmar": 0.581
+      },
+      "oos_2022_2026": {
+        "return_pct": 100.81,
+        "cagr_pct": 15.09,
+        "sharpe": 0.601,
+        "mdd_pct": -27.03,
+        "vol_pct": 20.18,
+        "calmar": 0.558
+      },
+      "full_2017_2026": {
+        "return_pct": 325.36,
+        "cagr_pct": 15.65,
+        "sharpe": 0.73,
+        "mdd_pct": -27.88,
+        "vol_pct": 18.97,
+        "calmar": 0.561
+      },
+      "corr_m12_oos": 0.606,
+      "corr_x16_oos": 0.657,
+      "quantstats": {
+        "sortino": 0.909,
+        "omega": 1.144,
+        "tail_ratio": 1.01,
+        "cvar95_month_pct": -10.66,
+        "ulcer_index": 9.36,
+        "dsr_43trials": 0.5139,
+        "covid_2020_dd_pct": -25.2,
+        "bear_2022_ret_pct": 0.23
+      }
+    },
+    {
+      "id": "E4_APEX_6FACTOR_STOCK_1X",
+      "name_zh": "6因子机构超级选股底盘(Clenow+Idio+Frog+Sortino+吸筹+凸性 Top15, 1.0x)",
+      "is_2017_2021": {
+        "return_pct": 156.83,
+        "cagr_pct": 20.78,
+        "sharpe": 1.063,
+        "mdd_pct": -24.03,
+        "vol_pct": 18.38,
+        "calmar": 0.865
+      },
+      "oos_2022_2026": {
+        "return_pct": 179.04,
+        "cagr_pct": 22.98,
+        "sharpe": 0.886,
+        "mdd_pct": -25.18,
+        "vol_pct": 21.49,
+        "calmar": 0.913
+      },
+      "full_2017_2026": {
+        "return_pct": 616.68,
+        "cagr_pct": 21.87,
+        "sharpe": 0.965,
+        "mdd_pct": -25.18,
+        "vol_pct": 19.98,
+        "calmar": 0.869
+      },
+      "corr_m12_oos": 0.639,
+      "corr_x16_oos": 0.683,
+      "quantstats": {
+        "sortino": 1.2,
+        "omega": 1.197,
+        "tail_ratio": 1.063,
+        "cvar95_month_pct": -10.96,
+        "ulcer_index": 8.56,
+        "dsr_43trials": 0.7776,
+        "covid_2020_dd_pct": -23.16,
+        "bear_2022_ret_pct": -3.63
+      }
+    },
+    {
+      "id": "E5_APEX_STOCK_TOP10_1X",
+      "name_zh": "6因子高信念集中版 Top-10 (单行业≤3只 + 连续温度计护盾, 1.0x纯多)",
+      "is_2017_2021": {
+        "return_pct": 173.11,
+        "cagr_pct": 22.27,
+        "sharpe": 1.045,
+        "mdd_pct": -23.47,
+        "vol_pct": 20.21,
+        "calmar": 0.949
+      },
+      "oos_2022_2026": {
+        "return_pct": 235.68,
+        "cagr_pct": 27.65,
+        "sharpe": 0.968,
+        "mdd_pct": -27.29,
+        "vol_pct": 24.16,
+        "calmar": 1.013
+      },
+      "full_2017_2026": {
+        "return_pct": 816.77,
+        "cagr_pct": 24.92,
+        "sharpe": 0.999,
+        "mdd_pct": -27.29,
+        "vol_pct": 22.26,
+        "calmar": 0.913
+      },
+      "corr_m12_oos": 0.609,
+      "corr_x16_oos": 0.683,
+      "quantstats": {
+        "sortino": 1.256,
+        "omega": 1.205,
+        "tail_ratio": 1.035,
+        "cvar95_month_pct": -11.43,
+        "ulcer_index": 10.11,
+        "dsr_43trials": 0.8083,
+        "covid_2020_dd_pct": -22.44,
+        "bear_2022_ret_pct": -3.42
+      }
+    },
+    {
+      "id": "E6_APEX_MN_6FACTOR_LS",
+      "name_zh": "6因子行业中性市场中性多空 (50%L/50%S · 0行业Beta · 75bps融券)",
+      "is_2017_2021": {
+        "return_pct": 6.6,
+        "cagr_pct": 1.29,
+        "sharpe": 0.068,
+        "mdd_pct": -12.88,
+        "vol_pct": 7.13,
+        "calmar": 0.1
+      },
+      "oos_2022_2026": {
+        "return_pct": 18.46,
+        "cagr_pct": 3.47,
+        "sharpe": -0.027,
+        "mdd_pct": -10.58,
+        "vol_pct": 8.15,
+        "calmar": 0.328
+      },
+      "full_2017_2026": {
+        "return_pct": 26.28,
+        "cagr_pct": 2.37,
+        "sharpe": 0.018,
+        "mdd_pct": -12.88,
+        "vol_pct": 7.66,
+        "calmar": 0.184
+      },
+      "corr_m12_oos": 0.36,
+      "corr_x16_oos": 0.512,
+      "quantstats": {
+        "sortino": 0.021,
+        "omega": 1.003,
+        "tail_ratio": 0.865,
+        "cvar95_month_pct": -3.93,
+        "ulcer_index": 5.74,
+        "dsr_43trials": 0.0135,
+        "covid_2020_dd_pct": -0.58,
+        "bear_2022_ret_pct": -2.39
+      }
+    },
+    {
+      "id": "E7_ADAPTIVE_CRYPTO_DONCH",
+      "name_zh": "唐奇安快突破双币(BTC+ETH) + 利率冲击减速 + 黄金/TBF闲置盾 (35bps)",
+      "is_2017_2021": {
+        "return_pct": 1560.27,
+        "cagr_pct": 75.48,
+        "sharpe": 1.946,
+        "mdd_pct": -23.39,
+        "vol_pct": 30.78,
+        "calmar": 3.227
+      },
+      "oos_2022_2026": {
+        "return_pct": 97.06,
+        "cagr_pct": 14.65,
+        "sharpe": 0.54,
+        "mdd_pct": -23.72,
+        "vol_pct": 22.69,
+        "calmar": 0.618
+      },
+      "full_2017_2026": {
+        "return_pct": 3171.66,
+        "cagr_pct": 41.95,
+        "sharpe": 1.335,
+        "mdd_pct": -23.72,
+        "vol_pct": 27.08,
+        "calmar": 1.769
+      },
+      "corr_m12_oos": 0.673,
+      "corr_x16_oos": 0.192,
+      "quantstats": {
+        "sortino": 1.763,
+        "omega": 1.374,
+        "tail_ratio": 1.191,
+        "cvar95_month_pct": -7.77,
+        "ulcer_index": 13.3,
+        "dsr_43trials": 0.9793,
+        "covid_2020_dd_pct": -11.1,
+        "bear_2022_ret_pct": -11.2
+      }
+    },
+    {
+      "id": "E8_MAN_AHL_18ASSET_CTA",
+      "name_zh": "Man AHL式 18标的4大类全球宏观CTA(双向美债+商品+外汇+全球股指, 1.0x)",
+      "is_2017_2021": {
+        "return_pct": 26.4,
+        "cagr_pct": 4.8,
+        "sharpe": 0.581,
+        "mdd_pct": -12.76,
+        "vol_pct": 6.65,
+        "calmar": 0.376
+      },
+      "oos_2022_2026": {
+        "return_pct": 16.61,
+        "cagr_pct": 3.15,
+        "sharpe": -0.071,
+        "mdd_pct": -15.26,
+        "vol_pct": 7.86,
+        "calmar": 0.206
+      },
+      "full_2017_2026": {
+        "return_pct": 47.39,
+        "cagr_pct": 3.97,
+        "sharpe": 0.228,
+        "mdd_pct": -15.26,
+        "vol_pct": 7.28,
+        "calmar": 0.26
+      },
+      "corr_m12_oos": 0.403,
+      "corr_x16_oos": 0.41,
+      "quantstats": {
+        "sortino": 0.306,
+        "omega": 1.04,
+        "tail_ratio": 0.935,
+        "cvar95_month_pct": -4.06,
+        "ulcer_index": 6.47,
+        "dsr_43trials": 0.0613,
+        "covid_2020_dd_pct": -9.26,
+        "bear_2022_ret_pct": -4.77
+      }
+    },
+    {
+      "id": "E9_MULTI_REGIME_VRP_PUT",
+      "name_zh": "增强版门控CBOE ^PUT期权VRP + 危机倒挂VIXM尾部凸性盾 (1.0x)",
+      "is_2017_2021": {
+        "return_pct": 52.54,
+        "cagr_pct": 8.82,
+        "sharpe": 1.073,
+        "mdd_pct": -8.68,
+        "vol_pct": 7.14,
+        "calmar": 1.016
+      },
+      "oos_2022_2026": {
+        "return_pct": 27.28,
+        "cagr_pct": 4.98,
+        "sharpe": 0.224,
+        "mdd_pct": -5.44,
+        "vol_pct": 4.45,
+        "calmar": 0.916
+      },
+      "full_2017_2026": {
+        "return_pct": 94.15,
+        "cagr_pct": 6.89,
+        "sharpe": 0.729,
+        "mdd_pct": -8.68,
+        "vol_pct": 5.95,
+        "calmar": 0.794
+      },
+      "corr_m12_oos": 0.322,
+      "corr_x16_oos": 0.284,
+      "quantstats": {
+        "sortino": 0.695,
+        "omega": 1.213,
+        "tail_ratio": 0.966,
+        "cvar95_month_pct": -4.08,
+        "ulcer_index": 2.43,
+        "dsr_43trials": 0.5119,
+        "covid_2020_dd_pct": -0.15,
+        "bear_2022_ret_pct": -2.57
+      }
+    },
+    {
+      "id": "E10_HARD_MONEY_SUPERTREND",
+      "name_zh": "零美股Beta硬资产超级趋势(金/银/核电铀/大宗/农/美元/TBF, 1.0x纯多)",
+      "is_2017_2021": {
+        "return_pct": 8.7,
+        "cagr_pct": 1.68,
+        "sharpe": 0.112,
+        "mdd_pct": -16.4,
+        "vol_pct": 9.73,
+        "calmar": 0.103
+      },
+      "oos_2022_2026": {
+        "return_pct": 93.67,
+        "cagr_pct": 14.25,
+        "sharpe": 0.757,
+        "mdd_pct": -13.02,
+        "vol_pct": 13.61,
+        "calmar": 1.095
+      },
+      "full_2017_2026": {
+        "return_pct": 110.51,
+        "cagr_pct": 7.76,
+        "sharpe": 0.48,
+        "mdd_pct": -16.4,
+        "vol_pct": 11.83,
+        "calmar": 0.473
+      },
+      "corr_m12_oos": 0.308,
+      "corr_x16_oos": 0.433,
+      "quantstats": {
+        "sortino": 0.558,
+        "omega": 1.099,
+        "tail_ratio": 1.108,
+        "cvar95_month_pct": -5.84,
+        "ulcer_index": 8.02,
+        "dsr_43trials": 0.2303,
+        "covid_2020_dd_pct": -6.36,
+        "bear_2022_ret_pct": 19.86
+      }
+    }
+  ]
+}

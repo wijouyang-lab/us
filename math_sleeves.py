@@ -695,3 +695,102 @@ def compute_p34_convex_sleeves(
         f11_w[SAFE] = MAX_TOTAL - sum(f11_w.values())
 
     return f4_ls_w, f11_w, {"p34_mode": "BULL_TOP15" if is_bull else "BEAR_SHIELD", "p34_f4_cnt": len(f4_ls_w)}
+
+
+def compute_p49_clenow_r2_sleeve(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    vix_series: pd.Series | None = None,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal Phase 49 E1_CLENOW_R2_MOM_1X:
+    90-day OLS exponential regression slope * R^2 Top-15 smooth institutional compounders,
+    scaled by continuous macro thermometer + smart GLD/UUP/TLT/SHY bear parking (1.0x, 0 short, 0 crypto).
+    """
+    if close_stk is None or etf_close is None or "SPY" not in etf_close.columns or len(close_stk) < 205:
+        return {SAFE: MAX_TOTAL}, {"p49_clenow_mode": "SAFE"}
+
+    spy = etf_close["SPY"].ffill()
+    spy_now = float(spy.iloc[-1])
+    above200 = spy_now > float(spy.tail(200).mean())
+    above50 = spy_now > float(spy.tail(50).mean())
+    vix_now = float(vix_series.dropna().iloc[-1]) if (vix_series is not None and len(vix_series.dropna())) else 18.0
+
+    cols = list(close_stk.columns)
+    P = close_stk.tail(90).to_numpy(dtype=float)
+    P50 = close_stk.tail(50).to_numpy(dtype=float)
+    valid_b = np.isfinite(P50[-1]) & (np.isfinite(P50).sum(axis=0) >= 35)
+    breadth50 = float(np.mean(P50[-1, valid_b] > np.nanmean(P50[:, valid_b], axis=0))) if valid_b.sum() >= 20 else 0.55
+
+    if above200 and above50 and vix_now < 25.0:
+        eq_budget = 0.96
+    elif above200 and vix_now < 30.0:
+        eq_budget = 0.72
+    elif (not above200) and above50 and vix_now < 22.0 and breadth50 > 0.52:
+        eq_budget = 0.40
+    else:
+        eq_budget = 0.0
+
+    # Smart defensive parking (GLD/UUP/TLT trend + SHY cash)
+    def_park: Dict[str, float] = {}
+    for tk, lb, wt in (("GLD", 100, 0.28), ("UUP", 63, 0.28), ("TLT", 100, 0.22)):
+        if tk in etf_close.columns and len(etf_close[tk].dropna()) >= lb:
+            s = etf_close[tk].ffill().tail(lb).to_numpy(dtype=float)
+            if np.isfinite(s[-1]) and s[-1] > float(np.nanmean(s)):
+                def_park[tk] = wt
+
+    valid_cl = (P > 1.0).all(axis=0) & np.isfinite(P).all(axis=0)
+    out: Dict[str, float] = {}
+    if eq_budget > 0.0 and valid_cl.sum() >= 20:
+        Y = np.log(P[:, valid_cl])
+        x = np.arange(len(P), dtype=float)
+        xm = x - x.mean()
+        xx = float(np.dot(xm, xm))
+        ym = Y - Y.mean(axis=0, keepdims=True)
+        slope = (xm @ ym) / xx
+        y_hat = np.outer(xm, slope)
+        ss_res = np.sum((ym - y_hat) ** 2, axis=0)
+        ss_tot = np.maximum(np.sum(ym ** 2, axis=0), 1e-10)
+        r2 = np.clip(1.0 - ss_res / ss_tot, 0.0, 1.0)
+        score = (np.exp(slope * 252.0) - 1.0) * r2
+        gi = np.where(valid_cl)[0]
+        top_local = np.argsort(score)[-15:]
+        per = eq_budget / len(top_local)
+        for loc in top_local:
+            out[cols[int(gi[loc])]] = per
+
+    rem = max(0.0, MAX_TOTAL - sum(out.values()))
+    if rem > 0.02:
+        tot_d = sum(def_park.values())
+        if tot_d > 0:
+            sc_d = min(1.0, rem / tot_d) if tot_d > rem else (rem / MAX_TOTAL)
+            for dk, dv in def_park.items():
+                out[dk] = out.get(dk, 0.0) + dv * sc_d
+        leftover = max(0.0, MAX_TOTAL - sum(out.values()))
+        if leftover > 0.005:
+            out[SAFE] = out.get(SAFE, 0.0) + leftover
+    return out, {"p49_clenow_eq_budget": round(eq_budget, 2), "p49_breadth50": round(breadth50, 3)}
+
+
+def compute_p49_hard_money_sleeve(etf_close: pd.DataFrame) -> Dict[str, float]:
+    """Causal Phase 49 E10_HARD_MONEY_SUPERTREND: zero-equity-beta GLD/SLV/DBC/UUP breakout + SHY cash."""
+    if etf_close is None or len(etf_close) < 130:
+        return {SAFE: MAX_TOTAL}
+    raw: Dict[str, float] = {}
+    for tk in ("GLD", "SLV", "DBC", "UUP"):
+        if tk not in etf_close.columns:
+            continue
+        s = etf_close[tk].ffill().tail(127).to_numpy(dtype=float)
+        if len(s) < 127 or not np.all(np.isfinite(s)) or s[-1] <= 0:
+            continue
+        tr = ((1.0 if s[-1] > s[-22] else 0.0) + (1.0 if s[-1] > s[-64] else 0.0) + (1.0 if s[-1] > s[0] else 0.0)) / 3.0
+        if tr >= 0.66:
+            dr = s[-21:][1:] / np.maximum(s[-21:][:-1], 1e-6) - 1.0
+            rv = float(np.std(dr)) * math.sqrt(252.0)
+            raw[tk] = min(0.32, (0.045 / max(0.08, rv if math.isfinite(rv) else 0.16)) * tr)
+    tot = sum(raw.values())
+    if tot > MAX_TOTAL:
+        raw = {k: v * (MAX_TOTAL / tot) for k, v in raw.items()}
+    elif tot < MAX_TOTAL - 0.005:
+        raw[SAFE] = MAX_TOTAL - tot
+    return raw
+
