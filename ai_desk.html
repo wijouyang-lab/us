@@ -94,6 +94,22 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   <!-- KPI Summary Row -->
   <section class="kpis" id="aiDeskKpis"></section>
 
+  <!-- Flagship Self-Thinking & Self-Evolving AI Strategy Engine (AI_CIO_DYNAMIC vs X16_THERM) -->
+  <section class="card" id="evolvingAiCard">
+    <div class="card-h">
+      <div>
+        <h2>🧠 AI 自主思考与持续进化策略引擎（AI_CIO_DYNAMIC vs 纯机械 X16_THERM 同台实盘对决）</h2>
+        <div class="muted small" id="evoMeta">正在加载 AI 自主决策账本、动态止盈止损规则与 Playbook 自我复盘记忆库…</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="evoTabs">
+        <button type="button" class="btn primary" data-evotab="decision">⚡ 今日决策与智能止损</button>
+        <button type="button" class="btn" data-evotab="playbook">🧬 自我进化记忆库</button>
+        <button type="button" class="btn" data-evotab="ledger">📈 $50K 账本与交易</button>
+      </div>
+    </div>
+    <div class="card-body" id="evoBody"><div class="muted">Loading AI_CIO_DYNAMIC…</div></div>
+  </section>
+
   <!-- 1-Click Zero-Cost AI Investment Committee Prompt Card -->
   <section class="card" id="aiPromptCard">
     <div class="card-h">
@@ -248,7 +264,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
 </main>
 
 <script src="dashboard/ops_health_and_theme.js?v=20261228p38"></script>
-<script src="dashboard/cyber_theme.js?v=20261228cn"></script>
+<script src="dashboard/cyber_theme.js?v=20261228p39"></script>
 <script>
 (function(){
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -359,7 +375,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   }
 
   async function init(){
-    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes, secDeep] = await Promise.all([
+    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes, secDeep, evoDyn, evoPb] = await Promise.all([
       loadJson('dashboard/data/ai_emergency_halt.json', true),
       loadJson('dashboard/data/ai_exam_scorecard.json', true),
       loadJson('dashboard/data/sec_8k_alerts.json', true),
@@ -373,6 +389,8 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       loadJson('dashboard/data/ai_context_packet.json', true),
       loadJson('dashboard/data/ai_sector_stock_research.json', true),
       loadJson('dashboard/data/sec_edgar_deep.json', true),
+      loadJson('dashboard/data/ai_cio_dynamic.json', true),
+      loadJson('dashboard/data/ai_playbook_memory.json', true),
     ]);
 
     const asof = (ctx && ctx.asof_date) || (comm && comm.asof_date) || '—';
@@ -410,10 +428,124 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     const effBaseW = getEffectiveBaselineWeights(ctx, comm);
     document.getElementById('aiDeskKpis').innerHTML = [
       {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(effBaseW)}`},
-      {lbl:'AI 独立影子账本净值 ($50K)', val:usd(ldgEq), sub:`累计收益 ${pct(ldgRet)} · 现金 ${usd(ledger && ledger.cash)}`},
+      {lbl:'AI 自主进化策略 AI_CIO_DYNAMIC', val:evoDyn && evoDyn.ledger ? `${usd(evoDyn.ledger.equity)} (${pct(evoDyn.ledger.return_pct)})` : usd(ldgEq), sub:`Playbook v${(evoDyn && evoDyn.playbook_version) || 1} · 相对 X16 Alpha ${evoDyn && evoDyn.vs_x16_comparison ? pct(evoDyn.vs_x16_comparison.live_alpha_pct) : '—'} · 偏离 ${evoDyn && evoDyn.latest_decision ? evoDyn.latest_decision.deviation_vs_x16_pct + '%' : '—'}`},
       {lbl:'投委会硬风控验收', val:`${vd.checks_passed ?? '—'}/10 ${vd.status || ''}`, sub:`样本外累计记录 ${js.sessions_logged ?? 0} / ${js.readiness_target_sessions ?? 60} 交易日`},
       {lbl:'SEC 8-K 高危预警 / 95% VaR', val:`${crit8k} 严重 · ${high8k} 高危`, sub:`组合 1D 95% VaR ${risk ? usd(risk.var_95_1d_usd) : '—'} · 波动 ${risk ? risk.ann_vol_pct + '%' : '—'}`},
     ].map(k => `<div class="kpi"><div class="k-lbl">${esc(k.lbl)}</div><div class="k-val">${esc(k.val)}</div><div class="k-sub">${esc(k.sub)}</div></div>`).join('');
+
+    // 2.5 Self-Thinking & Self-Evolving AI Strategy Engine (AI_CIO_DYNAMIC vs X16_THERM)
+    (function renderEvolvingAi(){
+      const body = document.getElementById('evoBody');
+      const meta = document.getElementById('evoMeta');
+      if(!body) return;
+      if(!evoDyn || !evoDyn.latest_decision){
+        body.innerHTML = '<div class="muted">暂无 AI_CIO_DYNAMIC 自主进化引擎数据（请运行 python ai_pm/evolving_cio.py 生成）。</div>';
+        return;
+      }
+      const ld = evoDyn.latest_decision || {};
+      const cmp = evoDyn.vs_x16_comparison || {};
+      const dlg = evoDyn.ledger || {};
+      const stops = evoDyn.dynamic_stop_rules || [];
+      const pb = evoPb || {};
+      const pbParams = pb.active_params || {};
+      const pbBounds = pb.safe_param_bounds || {};
+      const lessons = pb.learned_lessons || [];
+      const evoHist = pb.evolution_history || [];
+      if(meta){
+        meta.textContent = `Playbook v${evoDyn.playbook_version || 1} · 截面 ${evoDyn.asof_date} · 模式 ${ld.mode} · 硬风控笼 ${ld.envelope_checks_passed}/10 ${ld.envelope_status} · 相对 X16 实时 Alpha ${pct(cmp.live_alpha_pct)}（已跟踪 ${cmp.sessions_tracked || 1} 交易日 · 绝不触碰 X16_THERM）`;
+      }
+      let curTab = 'decision';
+      function draw(){
+        if(curTab === 'decision'){
+          const allTks = Array.from(new Set([...Object.keys(ld.baseline_x16_weights || {}), ...Object.keys(ld.final_weights || {})])).sort();
+          const diffRows = allTks.map(tk => {
+            const bw = Number((ld.baseline_x16_weights || {})[tk] || 0) * 100;
+            const fw = Number((ld.final_weights || {})[tk] || 0) * 100;
+            const df = fw - bw;
+            return `<tr><td><strong>${esc(tk)}</strong></td><td class="num">${bw.toFixed(1)}%</td><td class="num" style="font-weight:700">${fw.toFixed(1)}%</td><td class="num" style="font-weight:800;color:${Math.abs(df)<0.1?'#64748b':(df>0?'#b91c1c':'#15803d')}">${df>=0?'+':''}${df.toFixed(1)}%</td></tr>`;
+          }).join('');
+          const stopRows = stops.map(st => `<tr><td><strong>${esc(st.ticker)}</strong> <span class="code-pill">${esc(st.asset_type)}</span></td><td class="num" style="font-weight:700;color:${(st.pnl_pct||0)>=0?'#b91c1c':'#15803d'}">${pct(st.pnl_pct,2)}</td><td><span class="badge ${st.action.includes('TIGHTEN')||st.action.includes('PROFIT')?'warn':(st.action.includes('EXEMPT')?'neutral':'info')}">${esc(st.action)}</span></td><td class="num" style="font-weight:700">${st.dynamic_stop_pct!=null?st.dynamic_stop_pct+'% ($'+st.dynamic_stop_price+')':'豁免'}</td><td class="num">${st.hard_cage_floor_pct!=null?st.hard_cage_floor_pct+'% (锁死)':'—'}</td><td style="white-space:normal;min-width:220px" class="small">${esc(st.reason_zh)}</td></tr>`).join('');
+          body.innerHTML = `
+            <div class="cio-box" style="margin-top:0;margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                <strong>🧠 今日自主决策逻辑（${esc(ld.model_id)} · 置信度 ${Math.round(Number(ld.confidence||0)*100)}%）</strong>
+                <span>${(ld.decision_tags||[]).map(t=>`<span class="badge info" style="margin-left:4px">${esc(t)}</span>`).join('')} <span class="badge ok">${ld.envelope_checks_passed}/10 ${esc(ld.envelope_status)}</span></span>
+              </div>
+              <div style="font-size:13px;line-height:1.65">${esc(ld.thesis_zh)}</div>
+              <div class="small muted" style="margin-top:6px"><strong>🚨 证伪与强制撤退条件：</strong>${esc(ld.invalidation_zh)}</div>
+            </div>
+            <div class="grid-2">
+              <div class="memo-box">
+                <h3>⚖️ AI_CIO_DYNAMIC vs 纯机械 X16_THERM 仓位对照</h3>
+                <div class="table-wrap"><table><thead><tr><th>标的</th><th class="num">机械 X16</th><th class="num">AI 自主权重</th><th class="num">主动偏离</th></tr></thead><tbody>${diffRows}</tbody></table></div>
+              </div>
+              <div class="memo-box">
+                <h3>🛡️ 逐票智能动态止盈 / 止损指令（永不突破硬风控笼）</h3>
+                <div class="table-wrap"><table><thead><tr><th>持仓</th><th class="num">浮盈</th><th>AI 止损动作</th><th class="num">动态止损位</th><th class="num">物理硬底线</th><th>思考理由</th></tr></thead><tbody>${stopRows || '<tr><td colspan="6" class="muted">暂无持仓止损指令</td></tr>'}</tbody></table></div>
+              </div>
+            </div>`;
+        } else if(curTab === 'playbook'){
+          const pRows = Object.entries(pbParams).map(([k,v]) => {
+            const b = pbBounds[k];
+            return `<tr><td><code>${esc(k)}</code></td><td class="num" style="font-weight:800">${esc(String(v))}</td><td class="num">${b ? `[${b[0]}, ${b[1]}]` : '枚举/开关'}</td></tr>`;
+          }).join('');
+          const lRows = lessons.map(l => `<tr><td><span class="code-pill">${esc(l.id)}</span></td><td><span class="badge info">${esc(l.category)}</span></td><td style="white-space:normal;min-width:260px">${esc(l.rule_zh)}<div class="muted small" style="margin-top:2px">依据：${esc(l.evidence_zh||'')}</div></td><td class="num">${Math.round(Number(l.confidence||0)*100)}%</td><td>${esc(l.created_date)}</td></tr>`).join('');
+          const hRows = evoHist.map(h => `<tr><td><strong>v${esc(h.version)}</strong></td><td>${esc(h.date)}</td><td><span class="code-pill">${esc(h.author)}</span></td><td style="white-space:normal;min-width:260px">${esc(h.trigger_zh)}<div class="small muted">${esc(h.new_lesson_zh||'')}</div></td></tr>`).join('');
+          body.innerHTML = `
+            <div class="grid-2" style="margin-bottom:12px">
+              <div class="memo-box">
+                <h3>🎚️ 当前生效的 6 项受控自适应参数（v${esc(pb.version || 1)} · 越界自动钳位）</h3>
+                <div class="table-wrap"><table><thead><tr><th>可进化战术杠杆</th><th class="num">当前生效值</th><th class="num">物理安全上下限</th></tr></thead><tbody>${pRows}</tbody></table></div>
+              </div>
+              <div class="memo-box">
+                <h3>🔒 不可绕过物理硬红线（Hard Safety Cage · AI 永远不可修改）</h3>
+                <ul>
+                  <li><strong>总仓位上限</strong>：≤ 98%（1.0x 零杠杆，强制保留 ≥ 2% 现金防线）</li>
+                  <li><strong>单票 / 行业集中度上限</strong>：个股 ≤ 10%，单一行业 ≤ 25%</li>
+                  <li><strong>灾难性硬止损底线</strong>：个股 <strong>-15%</strong> / 防御 ETF <strong>-10%</strong>（AI 只能收紧，绝不能放宽或取消）</li>
+                  <li><strong>禁止做空 &amp; 禁止杠杆 ETF</strong>：所有提案必须通过 10 条确定性风控校验</li>
+                  <li><strong>物理隔离现役实盘</strong>：绝不改动冻结主策略 <code>X16_THERM</code> 或生产账本</li>
+                </ul>
+              </div>
+            </div>
+            <div class="memo-box" style="margin-bottom:12px">
+              <h3>📚 AI 实盘沉淀的活跃策略法则（自动注入每日投委会 Prompt）</h3>
+              <div class="table-wrap"><table><thead><tr><th>ID</th><th>维度</th><th>进化规则与复盘依据</th><th class="num">置信度</th><th>写入日期</th></tr></thead><tbody>${lRows}</tbody></table></div>
+            </div>
+            <div class="memo-box">
+              <h3>🧬 Git 可审计版本进化历史（随时可回滚任意版本）</h3>
+              <div class="table-wrap"><table><thead><tr><th>版本</th><th>日期</th><th>进化引擎</th><th>触发原因与规则增量</th></tr></thead><tbody>${hRows}</tbody></table></div>
+            </div>`;
+        } else {
+          const posRows = Object.entries(dlg.positions || {}).map(([tk, p]) => `<tr><td><strong>${esc(tk)}</strong></td><td class="num">${p.shares} 股</td><td class="num">${usd(p.avg_price)}</td><td class="num">${usd(p.last_price)}</td><td class="num" style="font-weight:700">${usd(p.market_value)}</td><td class="num" style="font-weight:800;color:${(p.unrealized_pnl_pct||0)>=0?'#b91c1c':'#15803d'}">${pct(p.unrealized_pnl_pct,2)}</td></tr>`).join('');
+          const trRows = (dlg.trades || []).slice().reverse().slice(0, 15).map(t => `<tr><td>${esc(t.date)}</td><td><span class="badge ${t.side==='BUY'?'danger':'ok'}">${esc(t.side)}</span></td><td><strong>${esc(t.ticker)}</strong></td><td class="num">${t.shares} 股</td><td class="num">${usd(t.price)}</td><td class="num">${usd(t.net_usd)}</td><td><span class="code-pill">${esc(t.tag||'')}</span></td></tr>`).join('');
+          body.innerHTML = `
+            <div class="kpis" style="margin-bottom:12px">
+              <div class="kpi"><div class="k-lbl">AI_CIO_DYNAMIC 影子净值 ($50K)</div><div class="k-val">${usd(dlg.equity)} (${pct(dlg.return_pct)})</div><div class="k-sub">现金 ${usd(dlg.cash)} · 市值 ${usd(dlg.market_value)} · 15bps扣费</div></div>
+              <div class="kpi"><div class="k-lbl">同期机械 X16_THERM 收益</div><div class="k-val">${pct(cmp.x16_since_return_pct)}</div><div class="k-sub">起始日 ${esc(cmp.tracking_start_date)} · 已追踪 ${cmp.sessions_tracked || 1} 交易日</div></div>
+              <div class="kpi"><div class="k-lbl">AI 相对纯机械实时超额 Alpha</div><div class="k-val" style="color:${(cmp.live_alpha_pct||0)>=0?'#b91c1c':'#15803d'}">${pct(cmp.live_alpha_pct)}</div><div class="k-sub">正值代表 AI 自主思考跑赢死板数字规则</div></div>
+            </div>
+            <div class="grid-2">
+              <div class="memo-box">
+                <h3>📦 当前整股影子持仓</h3>
+                <div class="table-wrap"><table><thead><tr><th>标的</th><th class="num">股数</th><th class="num">成本价</th><th class="num">现价</th><th class="num">市值</th><th class="num">浮盈</th></tr></thead><tbody>${posRows || '<tr><td colspan="6" class="muted">100% 现金</td></tr>'}</tbody></table></div>
+              </div>
+              <div class="memo-box">
+                <h3>🧾 最近调仓留痕（单边 15 bps 滑点）</h3>
+                <div class="table-wrap"><table><thead><tr><th>日期</th><th>方向</th><th>标的</th><th class="num">股数</th><th class="num">成交价</th><th class="num">净现金流</th><th>标签</th></tr></thead><tbody>${trRows || '<tr><td colspan="7" class="muted">暂无交易</td></tr>'}</tbody></table></div>
+              </div>
+            </div>`;
+        }
+      }
+      document.querySelectorAll('#evoTabs button').forEach(b => {
+        b.onclick = () => {
+          curTab = b.getAttribute('data-evotab') || 'decision';
+          document.querySelectorAll('#evoTabs button').forEach(x => x.classList.toggle('primary', x === b));
+          draw();
+        };
+      });
+      draw();
+    })();
 
     // 3. 1-Click Prompt Generator
     const promptTxt = buildCommitteePrompt(ctx, quad, risk, sec8k, comm);

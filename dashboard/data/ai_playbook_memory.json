@@ -1,0 +1,113 @@
+{
+  "schema": "ai_playbook_memory.v1",
+  "version": 1,
+  "updated_at": "2026-12-28T06:50:23Z",
+  "last_reflection_date": "2026-12-24",
+  "hard_safety_cage": {
+    "max_gross_exposure": 0.98,
+    "min_cash_buffer": 0.02,
+    "max_single_stock_weight": 0.1,
+    "max_sector_weight": 0.25,
+    "stock_hard_stop_floor_pct": -15.0,
+    "etf_hard_stop_floor_pct": -10.0,
+    "shorting_forbidden": true,
+    "leveraged_etfs_forbidden": true,
+    "never_mutates_x16_therm": true
+  },
+  "safe_param_bounds": {
+    "stock_stop_tighten_trigger_pct": [
+      15.0,
+      45.0
+    ],
+    "tightened_stop_pct": [
+      -10.0,
+      -5.0
+    ],
+    "partial_profit_trim_pct": [
+      15.0,
+      45.0
+    ],
+    "vix_contango_relax_floor": [
+      0.8,
+      0.92
+    ],
+    "conviction_tilt_strength": [
+      0.05,
+      0.35
+    ],
+    "right_side_scout_max_pct": [
+      0.08,
+      0.24
+    ],
+    "defensive_shift_max_pct": [
+      0.1,
+      0.35
+    ]
+  },
+  "active_params": {
+    "stock_stop_tighten_trigger_pct": 25.0,
+    "tightened_stop_pct": -7.5,
+    "partial_profit_trim_pct": 30.0,
+    "vix_contango_relax_floor": 0.86,
+    "conviction_tilt_strength": 0.2,
+    "right_side_scout_max_pct": 0.2,
+    "defensive_shift_max_pct": 0.2,
+    "event_veto_sensitivity": "BALANCED",
+    "respect_negative_vrp_caution": true
+  },
+  "learned_lessons": [
+    {
+      "id": "L001",
+      "created_date": "2026-12-28",
+      "category": "RIGHT_SIDE_RECOVERY",
+      "rule_zh": "当机械 X16_THERM 因 SMA200 滞回仍处于防守仓，但 SPY 站上 SMA50 且 VIX/VIX3M < 0.86 且危机雷达无红灯时，启用不超过 20% 的右侧高信念龙头侦察仓（精选 2–3 只达标强股），避免彻底踏空反弹行情。",
+      "confidence": 0.82,
+      "status": "ACTIVE",
+      "evidence_zh": "源于 2026 年 12 月圣诞修复行情复盘：纯机械 SMA200 滞回保护了回撤，但在初期右侧修复阶段反应偏慢。"
+    },
+    {
+      "id": "L002",
+      "created_date": "2026-12-28",
+      "category": "DYNAMIC_STOP_AND_PROFIT",
+      "rule_zh": "单只个股浮盈突破 +25% 且临近财报（T-5日内）或大盘逼近做市商 Call Wall 强阻力时，主动将移动止损从 -12% 收紧至 -7.5% 并兑现 30% 利润；但绝不允许取消 -15% 物理硬止损底线。",
+      "confidence": 0.85,
+      "status": "ACTIVE",
+      "evidence_zh": "防止高弹性 AI 芯片/电力龙头财报前大幅回吐，同时严守尾部风控红线。"
+    },
+    {
+      "id": "L003",
+      "created_date": "2026-12-28",
+      "category": "EXECUTION_MICROSTRUCTURE",
+      "rule_zh": "遵循 Phase 42 真实 60 分钟小时线微结构实证：日线收盘定信号，调仓建议避开美东 09:30 高噪开盘（中位振幅 83.4 bps），改为 10:00–11:30 ET TWAP 限价拆分（平均节省 +28.8 bps/笔）。",
+      "confidence": 0.9,
+      "status": "ACTIVE",
+      "evidence_zh": "Phase 42 实测 11 只美股核心标的 2 年 60 分钟真实 K 线统计结论。"
+    },
+    {
+      "id": "L004",
+      "created_date": "2026-12-28",
+      "category": "OPTIONS_VRP_REGIME",
+      "rule_zh": "当三指数期权链实时检测到 SPY/QQQ 出现负 VRP（ATM IV < 20D RV）时，保持对短期假突破的警惕，侦察仓上限主动打 75 折，防止在隐含波动率低估期追高吃回撤。",
+      "confidence": 0.8,
+      "status": "ACTIVE",
+      "evidence_zh": "接入方向 A 三指数真实期权链 Black-Scholes 反解 IV 诊断信号。"
+    }
+  ],
+  "reflection_stats": {
+    "total_reflections": 2,
+    "realized_decisions_audited": 1,
+    "mean_alpha_vs_x16_pct": 0.0,
+    "win_rate_pct": null,
+    "llm_assisted_reflections": 0
+  },
+  "evolution_history": [
+    {
+      "version": 1,
+      "date": "2026-12-28",
+      "author": "institutional_bootstrap_v1",
+      "trigger_zh": "初始化 AI_CIO_DYNAMIC 三层受控进化策略记忆库（锚定 10 条不可绕过硬风控笼 + 4 条实证基础法则）。",
+      "param_diffs": {},
+      "new_lesson_zh": "确立右侧侦察仓（≤20%）、动态止盈收紧（绝不取消 -15% 硬止损）、10:30 TWAP 执行与负 VRP 警惕机制。"
+    }
+  ]
+}

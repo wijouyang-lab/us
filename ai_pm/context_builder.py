@@ -250,6 +250,19 @@ def build_ai_context_packet(
         ep_mem = build_episodic_memory(journal_path=data_dir / "ai_decision_journal.jsonl", max_lessons=6)
     except Exception:
         ep_mem = {"total_journal_entries": 0, "lessons": []}
+    try:
+        from ai_pm.playbook_memory import load_or_init_playbook
+        pb_mem = load_or_init_playbook(path=data_dir / "ai_playbook_memory.json")
+        playbook_brief = {
+            "version": pb_mem.get("version", 1),
+            "active_params": pb_mem.get("active_params") or {},
+            "top_lessons": [
+                {"id": l.get("id"), "category": l.get("category"), "rule_zh": l.get("rule_zh")}
+                for l in (pb_mem.get("learned_lessons") or [])[:4]
+            ],
+        }
+    except Exception:
+        playbook_brief = {"version": 1, "active_params": {}, "top_lessons": []}
     sec_8k = _read_json(data_dir / "sec_8k_alerts.json")
     sec_8k_events = [
         {
@@ -387,6 +400,7 @@ def build_ai_context_packet(
         "euler_risk": euler_risk_brief,
         "candidate_shortlist": shortlist,
         "episodic_memory": ep_mem,
+        "ai_playbook_memory": playbook_brief,
         "telemetry_freshness": {
             "feed_ages_hours": feed_ages_h,
             "stale_feeds": stale_feeds,
@@ -437,6 +451,11 @@ def render_compact_prompt(packet: Dict[str, Any]) -> str:
             "14d Macro Catalysts: "
             + ", ".join(f"{e['date']} {e['title']}" for e in cat["upcoming_macro_high_impact"][:5])
         )
+    pb = packet.get("ai_playbook_memory") or {}
+    if pb.get("top_lessons"):
+        lines.append(f"Evolved AI Playbook (v{pb.get('version', 1)}):")
+        for l in pb["top_lessons"][:3]:
+            lines.append(f"  - [{l.get('id')}] {l.get('rule_zh')}")
     lines.append(
         "CONSTRAINTS: Output strict JSON {asof_date, mode, target_weights, vetoed_tickers, confidence, thesis, invalidation, cited_evidence}. "
         "1.0x zero leverage (sum<=0.98), single stock<=0.10, sector<=0.25, no shorting, no leveraged ETFs."

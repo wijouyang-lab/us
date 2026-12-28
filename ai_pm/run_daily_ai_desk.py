@@ -188,7 +188,21 @@ def run_daily_ai_desk(
         dispatch=dispatch_alerts,
     )
 
-    # 8. Update Multi-Model AI Shadow Arena + Live Euler Risk Snapshot & Daily CIO Brief (production dir only)
+    # 8. Update Multi-Model AI Shadow Arena + Self-Evolving AI_CIO_DYNAMIC + Live Euler Risk & Daily Brief
+    try:
+        from ai_pm.evolving_cio import run_evolving_ai_cio_cycle
+        run_evolving_ai_cio_cycle(
+            data_dir=data_dir,
+            price_csv=price_csv,
+            packet=pkt,
+            playbook_path=data_dir / "ai_playbook_memory.json",
+            out_json=data_dir / "ai_cio_dynamic.json",
+            endpoint=None if halt_state.get("halted") else (primary_endpoint or (_build_endpoint_from_env("AI_PM") if use_live_llm else None)),
+            urlopen_fn=urlopen_fn,
+            config=config,
+        )
+    except Exception:
+        pass
     try:
         from ai_pm.model_arena import run_model_arena_cycle
         run_model_arena_cycle(data_dir=data_dir, price_csv=price_csv, arena_json=data_dir / "ai_model_arena.json", use_env_llms=use_live_llm)
