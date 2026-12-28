@@ -1,13 +1,50 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T19:36:51Z",
+  "generated_at": "2026-12-28T19:52:02Z",
   "market_news": [
+    {
+      "headline": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+      "datetime": 1798487360,
+      "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "The housing market is still struggling, but prices keep rising. Here's why",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
+      "datetime": 1798486662,
+      "summary": "Home sales are falling, mortgage demand is weakening and mortgage rates are rising. All would normally point to falling home prices.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "房地产利空承压"
+        }
+      ]
+    },
     {
       "headline": "The biggest winners of the data center backlash are hyperscalers. Here's why",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/the-biggest-winner-of-data-center-backlash-is-big-tech.html",
       "datetime": 1798486415,
       "summary": "Investors expect that the companies most able to navigate the new regulatory landscape will be the hyperscalers.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock market sinks after U.S. airstrikes against Cuba",
+      "source": "CBS News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5qLTdYMFlMSk1pN1RfZlhFRFZmaFg0b2pKaE9RZkg2dFBnQkJtTjlwUWROdTZ0TnJDRWNRZmIxZjlsT2Z3Ylg4UWtjNWVTdDlqWTNGTFc3WEs2Ujk4dFMxbDAwM1dPb1dVbjFIai1FcFBfVXc0LUFhUWNnUzNVQQ?oc=5",
+      "datetime": 1798486274,
+      "summary": "Stock market sinks after U.S. airstrikes against Cuba CBS News",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -67,21 +104,14 @@
       ]
     },
     {
-      "headline": "The housing market is still struggling, but prices keep rising. Here's why",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
-      "datetime": 1798482911,
-      "summary": "Home sales are falling, mortgage demand is weakening and mortgage rates are rising. All would normally point to falling home prices.",
-      "sentiment": "bearish",
+      "headline": "US attack on Cuba pressures world stocks, lifts dollar",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+      "datetime": 1798482906,
+      "summary": "US attack on Cuba pressures world stocks, lifts dollar Reuters",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "房地产利空承压"
-        }
-      ]
+      "sector_impacts": []
     },
     {
       "headline": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
@@ -105,16 +135,6 @@
           "reason": "金融/券商利空承压"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Monday: Moderna, Dollar Tree, Coinbase, Norwegian Cruise Line & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1798482119,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
@@ -214,16 +234,6 @@
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
       "datetime": 1798476751,
       "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US attack on Cuba pressures world stocks, lifts dollar",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-      "datetime": 1798474003,
-      "summary": "US attack on Cuba pressures world stocks, lifts dollar Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -348,16 +358,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数刚刚亮出了自 1950 年以来仅出现过 8 次的警告信号。历史表明，标准普尔 500 指数下一步将走向何方。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The stock market's January trend could pay off big for investors in 2027",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRmYwWXRLSHJvbjVYMzd3TElmQlI3NkhyUDBvVmZUcEp0bzVacXZ4V3EtRTh5X1JnUElSbmZFd01JWmh1enRtUl9xYTlxMWdyTGVIbXpOanl3YUc0bk03dzVVMEVab1JSeVVIbWU1ZkIwa3RBRVBTc0FHNjB4dC15M3hqUUhwckF1QU9mMHhXZXZuc2VEN2tWQUQyRVE0ZWttVkFYb00yc2RUNlFGME5oSWtpRmdoTmdMY2ZUM2F4OF9vRm5ub3dj?oc=5",
-      "datetime": 1798463896,
-      "summary": "The stock market's January trend could pay off big for investors in 2027 Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
