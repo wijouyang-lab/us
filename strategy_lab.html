@@ -289,13 +289,13 @@
     <button type="button" class="ctrl-btn" data-qssort="profit_factor">💰 按盈利因子 PF</button>
     <span id="qsExportHint" class="small muted" style="margin-left:auto"></span>
   </div>
-  <div class="table-wrap" id="qsTableWrap"><div style="padding:14px" class="muted">Loading QuantStats 30-strategy risk matrix…</div></div>
+  <div class="table-wrap" id="qsTableWrap"><div style="padding:14px" class="muted">Loading QuantStats 32-strategy risk matrix…</div></div>
 </section>
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 33 纯传统零加密 · Phase 31/32 四冠王与哑铃 · Phase 29/30/25/24 完整实证</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 覆盖纯传统零加密多资产、无杠杆最高夏普(1.669)、加杠杆收益叠加(21.4%年化)、极低回撤(-2.69%)与四冠终极合体</div>
+      <h2>🚀 全权限巅峰实验室：Phase 34/35 新因子与非价量 · Phase 33 纯传统零加密 · Phase 31/32 四冠王与哑铃 · Phase 29/30/25/24</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· 覆盖 11 大新因子双样本挖掘、SEC/VRP 非价量证伪、纯传统零加密、无杠杆最高夏普(1.669)、加杠杆(21.4%年化)与四冠合体</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
       <button type="button" class="ctrl-btn on" data-fp="p35">🏦 Phase 35 · SEC质量×真实VRP×宏观</button>
@@ -309,7 +309,7 @@
       <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
     </div>
   </div>
-  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–33 research lab…</div></div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–35 research lab…</div></div>
 </section>
 <section class="card" id="quantGuardCard">
   <div class="card-h">
@@ -325,15 +325,15 @@
 <div class="note">Full-Torture Benchmark: 20Y (2006-12-07..2026-12-07, 5,030 sessions), real $50K integer-share, 1.0x zero-leverage (except X15_LEV14 which is a read-only 1.0x–1.4x Margin Research Benchmark charged IBKR ^IRX+1.50%/yr financing with zero shorting and never runs on live US-50000-001), T+1 next-open, VIX 20/40/80/100 bps slippage + 30% Non-US Div Tax (-0.55%/yr) + -2.0%/yr survivorship haircut + rf = ^IRX. Clean Date_Added PIT applies 0% haircut with strict S&amp;P 500 admission-date filtering. X7_TRIN_ME is permanently preserved as head-to-head pure-rule anchor. Historical metrics are archived research, not a production guarantee.</div>
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
-<script src="dashboard/lw_charts_bridge.js?v=20261217d"></script>
-<script src="dashboard/ops_health_and_theme.js?v=20261224b"></script>
-<script src="dashboard/cyber_theme.js?v=20261217y"></script>
+<script src="dashboard/lw_charts_bridge.js?v=20261217g"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261224c"></script>
+<script src="dashboard/cyber_theme.js?v=20261224c"></script>
 <script>
 const cls=s=>/ACTIVE/i.test(s)?'active':/BASELINE/i.test(s)?'baseline':/MARGIN|RESEARCH/i.test(s)?'margin':/CHALLENG|CANDIDATE/i.test(s)?'challenger':'archived';
 const pct=(v,d=2)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+(Number(v)*100).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+'%');
 const num=(v,d=3)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'—':Number(v).toFixed(d);
 const usd=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'':' ($'+Number(v).toLocaleString()+')';
-let activeStrategyId='X15_APEX';
+let activeStrategyId='X16_THERM';
 fetch('./strategy_registry.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   const a=d.strategy_archive||[];
   const act=d.active_strategy_id||'X15_APEX';
@@ -375,8 +375,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
 }).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
 
 function initCurveChart(race){
-  const palette={X16_THERM:'#0284c7',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#9333ea',X16_HMM20:'#16a34a',X16_THERM_AR:'#7c3aed',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#0d9488',X12_GROWTH:'#f59e0b',X12_APEX:'#d97706',X12_PIT:'#b45309',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#8b5cf6',X11_DEF:'#6366f1',X11_ACT80:'#14b8a6',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreDefaults=new Set(['X16_THERM','X16_CRYPTO_PEAD','X16_KALMAN20','X16_ENTROPY20','X16_HMM20','X16_THERM_AR','X16_DEF_CTA20','X15_APEX','X15_GROWTH','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',P29_REAL_IS_OPT:'#16a34a',FUSION_D_ELITE_4P:'#9333ea',L3_PORTSTACK_16X:'#dc2626',D2_P29_VOL3_SHIELD:'#0d9488',P32_BARBELL_CPPI:'#2563eb',P34_F11_CONVEX_LONG:'#f59e0b',P34_F4_CONVEX_LS:'#db2777',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_AR:'#6d28d9',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_APEX:'#3b82f6',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X14_APEX:'#6366f1',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#e11d48',X11_PIT:'#8b5cf6',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreDefaults=new Set(['X16_THERM','P29_REAL_IS_OPT','FUSION_D_ELITE_4P','P32_BARBELL_CPPI','P34_F11_CONVEX_LONG','X16_CRYPTO_PEAD','X16_ENTROPY20','X15_APEX','X7_TRIN_ME','SPY']);
   const series=[];
   (race.strategies||[]).forEach(s=>{
     if(s.nav_points&&s.nav_points.length>1){
@@ -1020,8 +1020,8 @@ function initCurveChart(race){
     const wrap=document.getElementById('qsTableWrap');
     if(!wrap||!qsData||!Array.isArray(qsData.strategies)) return;
     const rows=qsData.strategies.slice().sort((a,b)=>{
-      if(sortKey==='ulcer_index_pct') return Number(a.ulcer_index_pct||99)-Number(b.ulcer_index_pct||99);
-      return Number(b[sortKey]||-999)-Number(a[sortKey]||-999);
+      if(sortKey==='ulcer_index_pct') return Number(a.ulcer_index_pct??99)-Number(b.ulcer_index_pct??99);
+      return Number(b[sortKey]??-999)-Number(a[sortKey]??-999);
     });
     const gradeCls=g=>/^S/.test(g)?'active':(/^A/.test(g)?'challenger':'baseline');
     wrap.innerHTML=`<table><thead><tr><th>策略 ID</th><th>综合评级</th><th style="text-align:right">Sharpe</th><th style="text-align:right">Sortino</th><th style="text-align:right">Omega</th><th style="text-align:right">Tail Ratio</th><th style="text-align:right">月CVaR 95%</th><th style="text-align:right">溃疡指数 Ulcer</th><th style="text-align:right">盈利因子 PF</th><th style="text-align:right">月胜率 / 盈亏比</th><th style="text-align:right">最长连亏</th><th style="text-align:right">恢复因子</th></tr></thead><tbody>`
@@ -1257,7 +1257,7 @@ function initCurveChart(race){
     const os=(opt&&opt.summary)||{}, org=(opt&&opt.regime)||{};
     if(mt) mt.textContent=`截至 ${(race&&race.asof_date)||'—'} · 实盘验收进度 ${rh.sessions_tracked||0}/20 交易日 · 未来切入 IBKR 多资产（50% ENTROPY20 + 33% CRYPTO/PEAD + 17% 期权 VRP）零杠杆蓝图`;
     kw.innerHTML=[
-      {k:'① 现役冻结实盘 · X16_THERM',v:`2026 ${fPct(x16.ytd_return_pct)} · SR ${Number(x16.ytd_sharpe||0).toFixed(2)}`,sub:`对账验收 ${rh.sessions_tracked||0}/20天 · 最大漂移 ${rh.max_abs_drift_pct!=null?rh.max_abs_drift_pct+'%':'—'} · 回撤 ${fPct(x16.ytd_mdd_pct)}`},
+      {k:'① 现役冻结实盘 · X16_THERM',v:`2026 ${fPct(x16.ytd_return_pct)} · SR ${Number(x16.ytd_sharpe||0).toFixed(2)}`,sub:`对账验收 ${rh.sessions_tracked||0}/20天 · 最大漂移 ${rh.max_abs_equity_diff_pct!=null?Number(rh.max_abs_equity_diff_pct).toFixed(2)+'%':'—'} · 回撤 ${fPct(x16.ytd_mdd_pct)}`},
       {k:'② 数学核心腿 · X16_ENTROPY20',v:`2026 ${fPct(ent.ytd_return_pct)} · SR ${Number(ent.ytd_sharpe||0).toFixed(2)}`,sub:`10年夏普 1.237 全场 #1 · 2026 回撤 ${fPct(ent.ytd_mdd_pct)}`},
       {k:'③ 多资产现货腿 · X16_CRYPTO_PEAD',v:`2026 ${fPct(cp.ytd_return_pct)} · SR ${Number(cp.ytd_sharpe||0).toFixed(2)}`,sub:`65% ENT20 + 15% IBIT趋势 + 20% SEC财报PEAD · 零杠杆真实证券`},
       {k:'④ 真实盘口期权 · SPY VRP 影子',v:`$${Number(os.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(os.total_return_pct)})`,sub:`${org.entry_gate_open?'🟢 正基差开仓中':'🛡️ 门控关仓吃息'} · 已跟踪 ${os.tracked_sessions||1} 天 · 风险封顶 ≤4%`},
@@ -1270,8 +1270,8 @@ function initCurveChart(race){
     }
     if(ib && ibkr){
       const cs=ibkr.capital_summary||{}, ol=ibkr.options_vrp_leg||{}, tks=ibkr.order_tickets||[], cks=ibkr.pretrade_checks||[], gts=ibkr.ibkr_graduation_gates||[];
-      const chkHtml=cks.map(c=>`<span class="badge ${c.passed?'active':'prior'}" title="${esc(c.detail)}">${c.passed?'✅':'⚠️'} ${esc(c.name)}</span>`).join(' ');
-      const gateHtml=gts.map(g=>`<span class="badge ${g.done?'active':'prior'}">${g.done?'✅':'⏳'} ${esc(g.gate)} (${esc(g.progress)})</span>`).join(' ');
+      const chkHtml=cks.map(c=>`<span class="badge ${c.passed?'active':'challenger'}" title="${esc(c.detail)}">${c.passed?'✅':'⚠️'} ${esc(c.name)}</span>`).join(' ');
+      const gateHtml=gts.map(g=>`<span class="badge ${g.done?'active':'challenger'}">${g.done?'✅':'⏳'} ${esc(g.gate)} (${esc(g.progress)})</span>`).join(' ');
       const rowsHtml=tks.map(t=>`<tr><td><strong>${esc(t.symbol)}</strong></td><td>${esc(t.asset_class)}</td><td class="num"><strong>${esc(t.qty)} 股</strong></td><td class="num">${esc(t.order_type)} $${Number(t.limit_price).toFixed(2)}</td><td class="num">$${Number(t.est_notional_usd).toLocaleString(undefined,{maximumFractionDigits:0})} (${Number(t.actual_weight_pct).toFixed(1)}%)</td><td>${t.stop_price?'$'+Number(t.stop_price).toFixed(2)+' · ':''}${esc(t.stop_label_zh)}</td><td class="small muted">${esc((t.source_sleeves||[]).join(' + '))}</td></tr>`).join('');
       ib.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${chkHtml}</div><div class="small" style="margin-bottom:8px"><strong>期权 VRP 腿（17% 资金）：</strong>${esc(ol.status_zh||'—')} · 订单形态 <code>${esc(ol.ibkr_order_type||'—')}</code> · 参考权益 $${Number(cs.reference_equity_usd||50000).toLocaleString()} · 总仓位 <strong>${cs.gross_exposure_pct}%</strong> · 预留现金 $${Number(cs.cash_reserve_usd||0).toLocaleString()}</div><div class="table-wrap"><table><thead><tr><th>标的</th><th>类别</th><th class="num">IBKR 整股</th><th class="num">限价保护单</th><th class="num">预计市值 / 权重</th><th>配套 GTC 硬止损</th><th>来源策略腿</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted">IBKR 切换验收门禁：</span>${gateHtml}</div>`;
     }

@@ -42,6 +42,8 @@ html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;
 .memo-box h3 .badge{white-space:nowrap;flex-shrink:0}
 .memo-box ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#334155}
 .memo-box li{margin-bottom:4px}
+.memo-body{margin:6px 0 8px;line-height:1.65;color:#1e293b}
+.memo-rebuttal{margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(15,23,42,.04);border-left:3px solid #6366f1;color:#334155}
 .cio-box{margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px 15px}
 .prompt-pre{margin:10px 0 0;padding:12px 14px;background:#0f172a;color:#e2e8f0;border-radius:10px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;border:1px solid #334155}
 .table-wrap{width:100%;overflow-x:auto}
@@ -245,8 +247,8 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   </div>
 </main>
 
-<script src="dashboard/ops_health_and_theme.js?v=20261224b"></script>
-<script src="dashboard/cyber_theme.js?v=20261217x"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261224c"></script>
+<script src="dashboard/cyber_theme.js?v=20261224c"></script>
 <script>
 (function(){
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -532,9 +534,9 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       const memosHtml = `<div class="grid-3">` + comm.memos.map(m => `
         <div class="memo-box">
           <h3><span>${esc(roleMap[m.role] || m.role)}</span><span class="badge ${stanceCls(m.stance)}">${esc(m.stance)} · ${Math.round((m.conviction||0)*100)}%</span></h3>
-          ${m.deep_analysis_zh ? `<div class="small" style="margin:6px 0 8px;line-height:1.65;color:#1e293b">${esc(m.deep_analysis_zh)}</div>` : ''}
+          ${m.deep_analysis_zh ? `<div class="small memo-body">${esc(m.deep_analysis_zh)}</div>` : ''}
           <ul>${(m.key_points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
-          ${m.counter_argument_zh ? `<div class="small" style="margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(15,23,42,.04);border-left:3px solid #6366f1;color:#334155"><strong>⚔️ 辩论交锋：</strong>${esc(m.counter_argument_zh)}</div>` : ''}
+          ${m.counter_argument_zh ? `<div class="small memo-rebuttal"><strong>⚔️ 辩论交锋：</strong>${esc(m.counter_argument_zh)}</div>` : ''}
           ${(m.flagged_tickers && m.flagged_tickers.length) ? `<div class="small muted" style="margin-top:6px">关注标的：<strong>${esc(m.flagged_tickers.join(', '))}</strong></div>` : ''}
         </div>`).join('') + `</div>`;
       const cio = comm.cio_proposal || {};

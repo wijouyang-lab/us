@@ -27,7 +27,22 @@
     html.dark-theme th { background: #1e293b !important; color: #cbd5e1 !important; border-color: #334155 !important; }
     html.dark-theme td { border-color: #1f2937 !important; color: #e2e8f0; }
     html.dark-theme tbody tr:hover td { background: #1e293b !important; }
-    html.dark-theme tr.active td { background: rgba(37,99,235,0.18) !important; }
+    html.dark-theme tr.active td { background: rgba(37,99,235,0.22) !important; }
+    html.dark-theme tr.margin-row td { background: rgba(234,88,12,0.16) !important; }
+    html.dark-theme .memo-box, html.dark-theme .attr-box, html.dark-theme .sub-box {
+      background: #131c31 !important; border-color: #26344d !important; color: #e2e8f0 !important;
+    }
+    html.dark-theme .attr-box h3, html.dark-theme .sub-h { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+    html.dark-theme .sub-h { background: transparent !important; }
+    html.dark-theme .memo-box ul, html.dark-theme .memo-body, html.dark-theme .memo-rebuttal { color: #cbd5e1 !important; }
+    html.dark-theme .memo-rebuttal { background: rgba(99,102,241,0.14) !important; }
+    html.dark-theme .cio-box { background: rgba(30,58,138,0.28) !important; border-color: rgba(59,130,246,0.45) !important; color: #e2e8f0 !important; }
+    html.dark-theme .code-pill { background: #1e293b !important; border-color: #334155 !important; color: #7dd3fc !important; }
+    html.dark-theme .halt-banner.ok { background: rgba(6,95,70,0.28) !important; border-color: rgba(52,211,153,0.45) !important; color: #a7f3d0 !important; }
+    html.dark-theme .halt-banner.halted { background: rgba(127,29,29,0.35) !important; border-color: rgba(248,113,113,0.5) !important; color: #fecaca !important; }
+    html.dark-theme .chaos-item.ok { background: rgba(22,163,74,0.14) !important; border-color: rgba(74,222,128,0.35) !important; color: #e2e8f0 !important; }
+    html.dark-theme .chaos-item.fail { background: rgba(220,38,38,0.18) !important; border-color: rgba(248,113,113,0.45) !important; color: #fecaca !important; }
+    html.dark-theme textarea { background: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
     html.dark-theme .btn, html.dark-theme .back, html.dark-theme .ctrl-btn,
     html.dark-theme .emb-ctrl, html.dark-theme .flt-btn, html.dark-theme .pill, html.dark-theme .emb-pill {
       background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important;

@@ -27,14 +27,14 @@ if(rtStrip){
 
 const bar=document.createElement('nav');
 bar.id='tabbar';
-bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;gap:8px;padding:10px 16px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
+bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 12px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
 const labels={strategy:'⚡ 策略与模拟盘',race:'📈 31 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
   b.textContent=labels[k];
   b.dataset.tab=k;
-  b.style.cssText='padding:9px 16px;border-radius:999px;border:1px solid #31415f;background:transparent;color:#cbd5e1;font-weight:700;white-space:nowrap;cursor:pointer';
+  b.style.cssText='padding:6px 10px;border-radius:999px;border:1px solid #31415f;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer';
   b.onclick=()=>select(k);
   bar.appendChild(b);
   const panel=document.createElement('div');
@@ -199,13 +199,13 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
       const y=Number(s.ytd_return_pct||0), sh=Number(s.ytd_sharpe||0), md=Number(s.ytd_mdd_pct||0);
       const top=(s.top_holdings||[]).slice(0,4).map(h=>`${h.ticker} ${h.weight_pct}%`).join(', ');
       const mTag=s.is_margin_research?' <span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;background:#ffedd5;color:#9a3412;border:1px solid #fdba74;margin-left:4px">1.4x研究</span>':'';
-      return `<tr style="${idx===0?'background:#eff6ff':(s.is_margin_research?'background:#fff7ed':'')}"><td><strong>${idx===0?'🏆 ':''}${s.id}</strong>${mTag}</td><td style="color:#64748b">${s.role||''}</td><td><span class="mom-pill ${/BULL/i.test(s.regime)?'bull':'bear'}">${s.regime||''}</span></td><td style="text-align:right;font-weight:700;color:${y>=0?'#166534':'#b91c1c'}">${y>=0?'+':''}${y.toFixed(2)}%</td><td style="text-align:right;font-weight:700">${sh.toFixed(3)}</td><td style="text-align:right">${md.toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569">${top||'-'}</td></tr>`;
+      return `<tr class="${idx===0?'active':(s.is_margin_research?'margin-row':'')}"><td><strong>${idx===0?'🏆 ':''}${s.id}</strong>${mTag}</td><td style="color:#64748b">${s.role||''}</td><td><span class="mom-pill ${/BULL/i.test(s.regime)?'bull':'bear'}">${s.regime||''}</span></td><td style="text-align:right;font-weight:700;color:${y>=0?'#166534':'#b91c1c'}">${y>=0?'+':''}${y.toFixed(2)}%</td><td style="text-align:right;font-weight:700">${sh.toFixed(3)}</td><td style="text-align:right">${md.toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569">${top||'-'}</td></tr>`;
     }).join('');
   }
-  const palette={X16_THERM:'#0284c7',X16_THERM_IBIT5:'#f59e0b',X16_THERM_AR:'#8b5cf6',X16_DEF_CTA20:'#0d9488',X15_APEX:'#2563eb',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_SHIELD:'#be123c',X14_APEX:'#7c3aed',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#db2777',X11_PIT:'#6366f1',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreSet=new Set(['X16_THERM','X16_THERM_IBIT5','X16_THERM_AR','X16_DEF_CTA20','X15_APEX','X15_GROWTH','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',P29_REAL_IS_OPT:'#16a34a',FUSION_D_ELITE_4P:'#9333ea',L3_PORTSTACK_16X:'#dc2626',D2_P29_VOL3_SHIELD:'#0d9488',P32_BARBELL_CPPI:'#2563eb',P34_F11_CONVEX_LONG:'#f59e0b',P34_F4_CONVEX_LS:'#db2777',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_IBIT5:'#eab308',X16_THERM_AR:'#8b5cf6',X16_DEF_CTA20:'#059669',X15_APEX:'#3b82f6',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_SHIELD:'#be123c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#e11d48',X11_PIT:'#6366f1',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreSet=new Set(['X16_THERM','P29_REAL_IS_OPT','FUSION_D_ELITE_4P','P32_BARBELL_CPPI','P34_F11_CONVEX_LONG','X16_CRYPTO_PEAD','X16_ENTROPY20','X15_APEX','X7_TRIN_ME','SPY']);
   const series=[];
-  r.strategies.forEach(s=>{if(s.nav_points&&s.nav_points.length>1) series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id==='X15_APEX'?3.0:(s.id==='X15_GROWTH'||s.id==='X15_LEV14'?2.2:1.7),ytd:s.ytd_return_pct,pts:s.nav_points});});
+  r.strategies.forEach(s=>{if(s.nav_points&&s.nav_points.length>1) series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id==='X16_THERM'?3.0:(s.id==='P29_REAL_IS_OPT'||s.id==='FUSION_D_ELITE_4P'||s.id==='X15_LEV14'?2.2:1.7),ytd:s.ytd_return_pct,pts:s.nav_points});});
   if(spy.nav_points&&spy.nav_points.length>1) series.push({id:'SPY',label:'SPY (标普500)',color:palette.SPY,dashed:true,width:2.0,ytd:spy.ytd_return_pct,pts:spy.nav_points});
   if(!series.length) return;
   const allDates=[...new Set(series.flatMap(s=>s.pts.map(p=>p.date)))].sort();
