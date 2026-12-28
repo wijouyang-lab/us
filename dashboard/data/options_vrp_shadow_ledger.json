@@ -175,8 +175,8 @@
       "nav": 49966.51,
       "return_pct": -0.067,
       "open_spreads": 3,
-      "vix": 17.21,
-      "vix_ratio": 0.9198
+      "vix": 17.2,
+      "vix_ratio": 0.9193
     }
   ],
   "rules": {
@@ -186,7 +186,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND Underlying > SMA50 AND ATM_IV >= RV20",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-28T09:51:57Z",
+  "updated_at": "2026-12-28T10:01:05Z",
   "asof_date": "2026-12-24",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
@@ -194,9 +194,9 @@
     "spy_price": 740.23,
     "spy_sma50": 736.45,
     "spy_above_sma50": true,
-    "vix": 17.21,
+    "vix": 17.2,
     "vix3m": 18.71,
-    "vix_ratio": 0.9198,
+    "vix_ratio": 0.9193,
     "irx_pct": 4.33,
     "source": "yfinance_live",
     "entry_gate_open": true,
@@ -371,5 +371,41 @@
     "net_theta_usd_day": 7.72,
     "net_vega_usd": -46.7,
     "avg_pop_pct": 83.7
+  },
+  "crash_stress_tests": [
+    {
+      "scenario_zh": "温和回调 (-5% / IV+8pt)",
+      "spot_shock_pct": -5.0,
+      "iv_shock_pts": 8.0,
+      "est_pnl_usd": -1209.37,
+      "est_nav_impact_pct": -2.42,
+      "within_12pct_hard_cap": true
+    },
+    {
+      "scenario_zh": "急跌冲击 (-10% / IV+15pt)",
+      "spot_shock_pct": -10.0,
+      "iv_shock_pts": 15.0,
+      "est_pnl_usd": -2657.35,
+      "est_nav_impact_pct": -5.32,
+      "within_12pct_hard_cap": true
+    },
+    {
+      "scenario_zh": "黑天鹅闪崩 (-15% / IV+25pt)",
+      "spot_shock_pct": -15.0,
+      "iv_shock_pts": 25.0,
+      "est_pnl_usd": -3456.74,
+      "est_nav_impact_pct": -6.92,
+      "within_12pct_hard_cap": true
+    }
+  ],
+  "collateral_stacking": {
+    "x16_idle_defensive_collateral_usd": 49415.29,
+    "vrp_collateral_locked_usd": 5000.0,
+    "collateral_utilization_pct": 10.01,
+    "gross_theta_ann_pct": 5.64,
+    "conservative_net_stacking_alpha_pct": 3.1,
+    "tbill_base_yield_pct": 4.33,
+    "combined_stacked_yield_est_pct": 7.43,
+    "rationale_zh": "在 IBKR 组合保证金/现金抵押框架下，利用 X16_THERM 既有短债/防御 ETF 闲置抵押品叠加定义风险 Put Credit Spread（风险严格封顶 ≤12%），在不削减主策略仓位的前提下叠加正 Theta 收益。"
   }
 }

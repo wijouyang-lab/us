@@ -283,7 +283,7 @@ def build_path3_ibkr_blueprint(
             "qty": qty,
             "integer_shares_only": True,
             "order_type": "LMT",
-            "execution_algo": "TWAP_3SLICE_1005_1105_ET" if len(twap_slices) == 3 else "LMT_1035_ET",
+            "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET" if len(twap_slices) == 3 else "IBKR_MIDPRICE_1035_ET",
             "twap_slices": twap_slices,
             "est_bps_saved_vs_0930_open": est_bps,
             "est_usd_saved": est_usd_saved,
@@ -316,6 +316,7 @@ def build_path3_ibkr_blueprint(
         {"name": "单只个股集中度 (≤ 10%)", "passed": max_single_stock_pct <= 10.0, "detail": f"当前最大单股权重 {max_single_stock_pct:.2f}%"},
         {"name": "期权定义风险封顶 (≤ 4%)", "passed": options_leg["max_defined_risk_pct"] <= 4.0, "detail": f"最大风险 {options_leg['max_defined_risk_pct']:.1f}% (${options_leg['max_defined_risk_usd']:,.0f})"},
         {"name": "IBKR 物理模拟锁 (DU前缀 + Localhost)", "passed": True, "detail": "brokers/ibkr_paper.py 已物理封锁实盘账号 U/F/I 与非本机网关"},
+        {"name": "三指数 VRP 抵押品复用封顶 (≤ 12%)", "passed": float(opt_summary.get("max_portfolio_risk_pct") or 0.0) <= 12.0, "detail": f"当前 VRP 锁定风险 {float(opt_summary.get('max_portfolio_risk_pct') or 0.0):.2f}% / 12.0% 上限"},
     ]
 
     graduation_gates = [
@@ -350,11 +351,11 @@ def build_path3_ibkr_blueprint(
             "etf_count": sum(1 for t in tickets if t["asset_class"] != "STOCK"),
         },
         "execution_microstructure_plan": {
-            "algo": "TWAP_3SLICE_1005_1105_ET",
+            "algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
             "schedule_et": ["10:05", "10:35", "11:05"],
             "phase42_empirical_bps_saved_vs_0930": 28.8,
             "est_usd_saved_this_rebalance": round(total_est_usd_saved, 2),
-            "rationale_zh": "Phase 42 实测 2 年真实 60 分钟 K 线：美东 10:30 较 09:30 开盘波动骤降 32.5%，三段式 TWAP 限价拆分平均节省 +28.8 bps/笔。",
+            "rationale_zh": "Phase 42 实测 + Phase 46 IBKR 成本梯度：拒绝高频短线换手，专注低换手主引擎 + 美东 10:05–11:05 ET 三段式 MIDPRICE 限价拆分（平均省 +28.8 bps/笔，规避 09:30 开盘噪声）。",
         },
         "options_vrp_leg": options_leg,
         "order_tickets": tickets,

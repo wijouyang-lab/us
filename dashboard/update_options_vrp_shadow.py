@@ -635,6 +635,75 @@ def update_options_vrp_shadow(output_path: Path = OUT_PATH) -> Dict[str, Any]:
 
     closed = ledger.get("closed_trades", [])
     wins = sum(1 for t in closed if float(t.get("realized_pnl_usd", 0.0)) > 0)
+    # 4b. Black-Scholes Crash Stress Test (-5%, -10%, -15% COVID shock) & Collateral-Stacking Yield
+    spot_map = {s: float(idx_info[s].get("price") or 0.0) for s in INDEX_SPECS}
+    rf_ann = float(regime.get("irx_pct") or 4.0) / 100.0
+    stress_scenarios = [
+        ("温和回调 (-5% / IV+8pt)", -0.05, 0.08),
+        ("急跌冲击 (-10% / IV+15pt)", -0.10, 0.15),
+        ("黑天鹅闪崩 (-15% / IV+25pt)", -0.15, 0.25),
+    ]
+    crash_stress: List[Dict[str, Any]] = []
+    for label_zh, spot_chg, iv_add in stress_scenarios:
+        scen_pnl = 0.0
+        for sp in ledger["open_spreads"]:
+            sym = str(sp.get("underlying") or "SPY").upper()
+            S0 = spot_map.get(sym) or float(sp.get("entry_spot") or 0.0)
+            if S0 <= 0:
+                continue
+            S1 = S0 * (1.0 + spot_chg)
+            K_s = float(sp.get("short_strike") or 0.0)
+            K_l = float(sp.get("long_strike") or 0.0)
+            dte_now = max(1, int(sp.get("dte_now") or 20))
+            T = dte_now / 365.0
+            sig0 = float((sp.get("greeks") or {}).get("short_iv_pct") or 20.0) / 100.0
+            sig_s = min(1.80, max(0.08, sig0 + iv_add))
+            sig_l = min(1.90, max(sig_s, sig_s + 0.02))
+            shock_debit = max(0.0, _bs_put_price(S1, K_s, T, rf_ann, sig_s) - _bs_put_price(S1, K_l, T, rf_ann, sig_l))
+            width = abs(K_s - K_l)
+            shock_debit = min(width, shock_debit)
+            entry_cr = float(sp.get("entry_credit") or 0.0)
+            contracts = int(sp.get("contracts") or 1)
+            scen_pnl += (entry_cr - shock_debit) * 100.0 * contracts
+        # Cap strictly at hard defined-risk floor
+        scen_pnl = max(-total_max_risk, scen_pnl)
+        crash_stress.append({
+            "scenario_zh": label_zh,
+            "spot_shock_pct": round(spot_chg * 100.0, 1),
+            "iv_shock_pts": round(iv_add * 100.0, 1),
+            "est_pnl_usd": round(scen_pnl, 2),
+            "est_nav_impact_pct": round(100.0 * scen_pnl / max(nav, 1.0), 2),
+            "within_12pct_hard_cap": bool(abs(min(0.0, scen_pnl)) <= nav * (MAX_TOTAL_RISK_PCT / 100.0) + 1.0),
+        })
+
+    # Capital-stacking reuse: check X16_THERM live defensive T-bill/Treasury collateral
+    x16_def_usd = 0.0
+    x16_path = ROOT / "dashboard" / "data" / "mom_stop12_5.json"
+    if x16_path.exists():
+        try:
+            x16_doc = json.loads(x16_path.read_text(encoding="utf-8"))
+            x16_pf = x16_doc.get("portfolio") or {}
+            x16_def_usd = float(x16_pf.get("cash") or 0.0)
+            for p in x16_pf.get("positions") or []:
+                tk = str(p.get("ticker") or "").upper()
+                if tk in ("SHY", "SGOV", "BIL", "UUP", "IEF", "TLT", "GLD"):
+                    x16_def_usd += float(p.get("market_value") or 0.0)
+        except Exception:
+            pass
+    gross_theta_ann_pct = round((p_theta * 365.0) / max(nav, 1.0) * 100.0, 2)
+    # Conservative net stacking yield after 45% allowance for occasional 2x stop-outs & bid/ask rolls
+    net_stacking_est_pct = round(gross_theta_ann_pct * 0.55, 2)
+    collateral_stacking = {
+        "x16_idle_defensive_collateral_usd": round(x16_def_usd, 2),
+        "vrp_collateral_locked_usd": total_collateral,
+        "collateral_utilization_pct": round(100.0 * total_collateral / max(x16_def_usd, nav, 1.0), 2),
+        "gross_theta_ann_pct": gross_theta_ann_pct,
+        "conservative_net_stacking_alpha_pct": net_stacking_est_pct,
+        "tbill_base_yield_pct": round(rf_ann * 100.0, 2),
+        "combined_stacked_yield_est_pct": round(rf_ann * 100.0 + net_stacking_est_pct, 2),
+        "rationale_zh": "在 IBKR 组合保证金/现金抵押框架下，利用 X16_THERM 既有短债/防御 ETF 闲置抵押品叠加定义风险 Put Credit Spread（风险严格封顶 ≤12%），在不削减主策略仓位的前提下叠加正 Theta 收益。",
+    }
+
     ledger["rules"] = {
         "structure": "Multi-Index Put Credit Spread Desk: SPY ($10x2, max 2) + QQQ ($10x1, max 1) + IWM ($5x2, max 1)",
         "max_risk_per_entry_usd": 2000.0,
@@ -654,6 +723,8 @@ def update_options_vrp_shadow(output_path: Path = OUT_PATH) -> Dict[str, Any]:
         "net_vega_usd": p_vega,
         "avg_pop_pct": avg_pop,
     }
+    ledger["crash_stress_tests"] = crash_stress
+    ledger["collateral_stacking"] = collateral_stacking
     ledger["summary"] = {
         "nav": nav,
         "total_return_pct": round((nav / INITIAL_CAPITAL - 1.0) * 100.0, 3),

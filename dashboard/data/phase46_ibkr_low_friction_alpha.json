@@ -1,0 +1,722 @@
+{
+  "schema": "phase46_ibkr_low_friction_alpha.v1",
+  "generated_at": "2026-12-28T09:59:32Z",
+  "elapsed_sec": 3.5,
+  "is_window": "2017-01-03..2021-12-31 00:00:00",
+  "oos_window": "2022-01-03 00:00:00..2026-12-24",
+  "m12_baseline": {
+    "is": {
+      "return_pct": 190.72,
+      "cagr_pct": 23.81,
+      "sharpe": 2.223,
+      "mdd_pct": -8.72,
+      "vol_pct": 9.34,
+      "calmar": 2.732
+    },
+    "oos": {
+      "return_pct": 101.53,
+      "cagr_pct": 15.17,
+      "sharpe": 1.14,
+      "mdd_pct": -8.25,
+      "vol_pct": 9.3,
+      "calmar": 1.839
+    },
+    "full": {
+      "return_pct": 485.91,
+      "cagr_pct": 19.43,
+      "sharpe": 1.684,
+      "mdd_pct": -10.03,
+      "vol_pct": 9.32,
+      "calmar": 1.938
+    }
+  },
+  "cost_ladder": {
+    "2bps": {
+      "engines": {
+        "LF1_IBS_LIMIT_ETF": {
+          "name_zh": "被动限价 IBS+RSI2 14-ETF 均值回归",
+          "is": {
+            "return_pct": 11.36,
+            "cagr_pct": 2.18,
+            "sharpe": 0.201,
+            "mdd_pct": -10.01,
+            "vol_pct": 6.56,
+            "calmar": 0.218
+          },
+          "oos": {
+            "return_pct": 26.97,
+            "cagr_pct": 4.93,
+            "sharpe": 0.162,
+            "mdd_pct": -10.41,
+            "vol_pct": 6.57,
+            "calmar": 0.474
+          },
+          "full": {
+            "return_pct": 41.4,
+            "cagr_pct": 3.54,
+            "sharpe": 0.182,
+            "mdd_pct": -13.21,
+            "vol_pct": 6.57,
+            "calmar": 0.268
+          },
+          "corr_m12_oos": 0.313,
+          "diag": {
+            "ann_turnover_pct": 2769.6,
+            "time_in_market_pct": 47.4
+          }
+        },
+        "LF2_GAP_FADE_INTRADAY": {
+          "name_zh": "开盘恐慌跳空日内回补 (零隔夜风险)",
+          "is": {
+            "return_pct": -6.01,
+            "cagr_pct": -1.23,
+            "sharpe": -0.309,
+            "mdd_pct": -12.01,
+            "vol_pct": 6.69,
+            "calmar": -0.103
+          },
+          "oos": {
+            "return_pct": -2.37,
+            "cagr_pct": -0.48,
+            "sharpe": -0.686,
+            "mdd_pct": -13.95,
+            "vol_pct": 6.21,
+            "calmar": -0.035
+          },
+          "full": {
+            "return_pct": -8.24,
+            "cagr_pct": -0.86,
+            "sharpe": -0.489,
+            "mdd_pct": -18.64,
+            "vol_pct": 6.45,
+            "calmar": -0.046
+          },
+          "corr_m12_oos": 0.213,
+          "diag": {
+            "trade_days": 436,
+            "pct_active_days": 17.4
+          }
+        },
+        "LF3_SECTOR_2D_OU_LS": {
+          "name_zh": "9大行业ETF 2日市场中性均值回归",
+          "is": {
+            "return_pct": -16.47,
+            "cagr_pct": -3.54,
+            "sharpe": -0.462,
+            "mdd_pct": -23.09,
+            "vol_pct": 9.15,
+            "calmar": -0.153
+          },
+          "oos": {
+            "return_pct": -19.7,
+            "cagr_pct": -4.33,
+            "sharpe": -0.846,
+            "mdd_pct": -36.65,
+            "vol_pct": 9.4,
+            "calmar": -0.118
+          },
+          "full": {
+            "return_pct": -32.92,
+            "cagr_pct": -3.93,
+            "sharpe": -0.656,
+            "mdd_pct": -42.39,
+            "vol_pct": 9.27,
+            "calmar": -0.093
+          },
+          "corr_m12_oos": 0.025,
+          "diag": {
+            "ann_turnover_pct": 9313.9
+          }
+        },
+        "LF4_OVERNIGHT_DRIFT_LO": {
+          "name_zh": "JFE 隔夜溢价门控引擎 (Close->Open)",
+          "is": {
+            "return_pct": 27.01,
+            "cagr_pct": 4.9,
+            "sharpe": 0.691,
+            "mdd_pct": -9.79,
+            "vol_pct": 5.64,
+            "calmar": 0.501
+          },
+          "oos": {
+            "return_pct": 22.16,
+            "cagr_pct": 4.12,
+            "sharpe": 0.046,
+            "mdd_pct": -8.63,
+            "vol_pct": 7.2,
+            "calmar": 0.477
+          },
+          "full": {
+            "return_pct": 55.16,
+            "cagr_pct": 4.51,
+            "sharpe": 0.328,
+            "mdd_pct": -16.42,
+            "vol_pct": 6.46,
+            "calmar": 0.275
+          },
+          "corr_m12_oos": 0.285,
+          "diag": {
+            "active_nights": 1806,
+            "pct_active_nights": 72.0
+          }
+        }
+      },
+      "fusion_1x": {
+        "admitted_lf_is_ge_040": [
+          "LF4_OVERNIGHT_DRIFT_LO"
+        ],
+        "is_locked_weights": {
+          "P38_M12_ELITE5_1X": 0.7752,
+          "LF4_OVERNIGHT_DRIFT_LO": 0.2248
+        },
+        "is": {
+          "return_pct": 142.3,
+          "cagr_pct": 19.38,
+          "sharpe": 2.207,
+          "mdd_pct": -6.76,
+          "vol_pct": 7.69,
+          "calmar": 2.867
+        },
+        "oos": {
+          "return_pct": 80.87,
+          "cagr_pct": 12.69,
+          "sharpe": 1.06,
+          "mdd_pct": -6.91,
+          "vol_pct": 7.82,
+          "calmar": 1.837
+        },
+        "full": {
+          "return_pct": 338.25,
+          "cagr_pct": 16.0,
+          "sharpe": 1.63,
+          "mdd_pct": -9.03,
+          "vol_pct": 7.76,
+          "calmar": 1.771
+        },
+        "quantstats": {
+          "sortino": 2.24,
+          "omega": 1.339,
+          "tail_ratio": 1.213,
+          "cvar95_month_pct": -3.18,
+          "ulcer_index": 2.71,
+          "dsr_43trials": 0.9979,
+          "covid_2020_dd_pct": -6.7,
+          "bear_2022_ret_pct": -6.32
+        }
+      }
+    },
+    "5bps": {
+      "engines": {
+        "LF1_IBS_LIMIT_ETF": {
+          "name_zh": "被动限价 IBS+RSI2 14-ETF 均值回归",
+          "is": {
+            "return_pct": 6.92,
+            "cagr_pct": 1.35,
+            "sharpe": 0.077,
+            "mdd_pct": -10.07,
+            "vol_pct": 6.56,
+            "calmar": 0.134
+          },
+          "oos": {
+            "return_pct": 21.75,
+            "cagr_pct": 4.05,
+            "sharpe": 0.033,
+            "mdd_pct": -10.7,
+            "vol_pct": 6.57,
+            "calmar": 0.378
+          },
+          "full": {
+            "return_pct": 30.18,
+            "cagr_pct": 2.68,
+            "sharpe": 0.055,
+            "mdd_pct": -14.82,
+            "vol_pct": 6.56,
+            "calmar": 0.181
+          },
+          "corr_m12_oos": 0.313,
+          "diag": {
+            "ann_turnover_pct": 2769.6,
+            "time_in_market_pct": 47.4
+          }
+        },
+        "LF2_GAP_FADE_INTRADAY": {
+          "name_zh": "开盘恐慌跳空日内回补 (零隔夜风险)",
+          "is": {
+            "return_pct": -11.04,
+            "cagr_pct": -2.31,
+            "sharpe": -0.472,
+            "mdd_pct": -15.29,
+            "vol_pct": 6.7,
+            "calmar": -0.151
+          },
+          "oos": {
+            "return_pct": -9.27,
+            "cagr_pct": -1.94,
+            "sharpe": -0.921,
+            "mdd_pct": -15.06,
+            "vol_pct": 6.22,
+            "calmar": -0.129
+          },
+          "full": {
+            "return_pct": -19.29,
+            "cagr_pct": -2.13,
+            "sharpe": -0.687,
+            "mdd_pct": -23.79,
+            "vol_pct": 6.47,
+            "calmar": -0.089
+          },
+          "corr_m12_oos": 0.218,
+          "diag": {
+            "trade_days": 436,
+            "pct_active_days": 17.4
+          }
+        },
+        "LF3_SECTOR_2D_OU_LS": {
+          "name_zh": "9大行业ETF 2日市场中性均值回归",
+          "is": {
+            "return_pct": -27.38,
+            "cagr_pct": -6.2,
+            "sharpe": -0.768,
+            "mdd_pct": -31.63,
+            "vol_pct": 9.16,
+            "calmar": -0.196
+          },
+          "oos": {
+            "return_pct": -30.07,
+            "cagr_pct": -6.96,
+            "sharpe": -1.142,
+            "mdd_pct": -43.78,
+            "vol_pct": 9.4,
+            "calmar": -0.159
+          },
+          "full": {
+            "return_pct": -49.22,
+            "cagr_pct": -6.58,
+            "sharpe": -0.957,
+            "mdd_pct": -55.71,
+            "vol_pct": 9.28,
+            "calmar": -0.118
+          },
+          "corr_m12_oos": 0.026,
+          "diag": {
+            "ann_turnover_pct": 9313.9
+          }
+        },
+        "LF4_OVERNIGHT_DRIFT_LO": {
+          "name_zh": "JFE 隔夜溢价门控引擎 (Close->Open)",
+          "is": {
+            "return_pct": -3.66,
+            "cagr_pct": -0.74,
+            "sharpe": -0.29,
+            "mdd_pct": -14.84,
+            "vol_pct": 5.64,
+            "calmar": -0.05
+          },
+          "oos": {
+            "return_pct": -5.3,
+            "cagr_pct": -1.09,
+            "sharpe": -0.666,
+            "mdd_pct": -14.28,
+            "vol_pct": 7.21,
+            "calmar": -0.076
+          },
+          "full": {
+            "return_pct": -8.76,
+            "cagr_pct": -0.92,
+            "sharpe": -0.497,
+            "mdd_pct": -27.0,
+            "vol_pct": 6.46,
+            "calmar": -0.034
+          },
+          "corr_m12_oos": 0.285,
+          "diag": {
+            "active_nights": 1806,
+            "pct_active_nights": 72.0
+          }
+        }
+      },
+      "fusion_1x": {
+        "admitted_lf_is_ge_040": [],
+        "is_locked_weights": {
+          "P38_M12_ELITE5_1X": 1.0
+        },
+        "is": {
+          "return_pct": 190.72,
+          "cagr_pct": 23.81,
+          "sharpe": 2.223,
+          "mdd_pct": -8.72,
+          "vol_pct": 9.34,
+          "calmar": 2.732
+        },
+        "oos": {
+          "return_pct": 101.53,
+          "cagr_pct": 15.17,
+          "sharpe": 1.14,
+          "mdd_pct": -8.25,
+          "vol_pct": 9.3,
+          "calmar": 1.839
+        },
+        "full": {
+          "return_pct": 485.91,
+          "cagr_pct": 19.43,
+          "sharpe": 1.684,
+          "mdd_pct": -10.03,
+          "vol_pct": 9.32,
+          "calmar": 1.938
+        },
+        "quantstats": {
+          "sortino": 2.345,
+          "omega": 1.354,
+          "tail_ratio": 1.205,
+          "cvar95_month_pct": -3.86,
+          "ulcer_index": 3.1,
+          "dsr_43trials": 0.9989,
+          "covid_2020_dd_pct": -8.66,
+          "bear_2022_ret_pct": -7.48
+        }
+      }
+    },
+    "10bps": {
+      "engines": {
+        "LF1_IBS_LIMIT_ETF": {
+          "name_zh": "被动限价 IBS+RSI2 14-ETF 均值回归",
+          "is": {
+            "return_pct": -0.1,
+            "cagr_pct": -0.02,
+            "sharpe": -0.13,
+            "mdd_pct": -11.11,
+            "vol_pct": 6.56,
+            "calmar": -0.002
+          },
+          "oos": {
+            "return_pct": 13.52,
+            "cagr_pct": 2.59,
+            "sharpe": -0.182,
+            "mdd_pct": -11.43,
+            "vol_pct": 6.56,
+            "calmar": 0.227
+          },
+          "full": {
+            "return_pct": 13.41,
+            "cagr_pct": 1.27,
+            "sharpe": -0.156,
+            "mdd_pct": -17.65,
+            "vol_pct": 6.56,
+            "calmar": 0.072
+          },
+          "corr_m12_oos": 0.313,
+          "diag": {
+            "ann_turnover_pct": 2769.6,
+            "time_in_market_pct": 47.4
+          }
+        },
+        "LF2_GAP_FADE_INTRADAY": {
+          "name_zh": "开盘恐慌跳空日内回补 (零隔夜风险)",
+          "is": {
+            "return_pct": -18.84,
+            "cagr_pct": -4.09,
+            "sharpe": -0.743,
+            "mdd_pct": -20.49,
+            "vol_pct": 6.73,
+            "calmar": -0.2
+          },
+          "oos": {
+            "return_pct": -19.7,
+            "cagr_pct": -4.33,
+            "sharpe": -1.307,
+            "mdd_pct": -21.08,
+            "vol_pct": 6.27,
+            "calmar": -0.205
+          },
+          "full": {
+            "return_pct": -34.83,
+            "cagr_pct": -4.21,
+            "sharpe": -1.014,
+            "mdd_pct": -36.25,
+            "vol_pct": 6.5,
+            "calmar": -0.116
+          },
+          "corr_m12_oos": 0.228,
+          "diag": {
+            "trade_days": 436,
+            "pct_active_days": 17.4
+          }
+        },
+        "LF3_SECTOR_2D_OU_LS": {
+          "name_zh": "9大行业ETF 2日市场中性均值回归",
+          "is": {
+            "return_pct": -42.5,
+            "cagr_pct": -10.48,
+            "sharpe": -1.276,
+            "mdd_pct": -44.36,
+            "vol_pct": 9.17,
+            "calmar": -0.236
+          },
+          "oos": {
+            "return_pct": -44.47,
+            "cagr_pct": -11.18,
+            "sharpe": -1.633,
+            "mdd_pct": -54.03,
+            "vol_pct": 9.42,
+            "calmar": -0.207
+          },
+          "full": {
+            "return_pct": -68.07,
+            "cagr_pct": -10.83,
+            "sharpe": -1.456,
+            "mdd_pct": -71.5,
+            "vol_pct": 9.29,
+            "calmar": -0.152
+          },
+          "corr_m12_oos": 0.027,
+          "diag": {
+            "ann_turnover_pct": 9313.9
+          }
+        },
+        "LF4_OVERNIGHT_DRIFT_LO": {
+          "name_zh": "JFE 隔夜溢价门控引擎 (Close->Open)",
+          "is": {
+            "return_pct": -39.23,
+            "cagr_pct": -9.49,
+            "sharpe": -1.921,
+            "mdd_pct": -39.59,
+            "vol_pct": 5.65,
+            "calmar": -0.24
+          },
+          "oos": {
+            "return_pct": -38.05,
+            "cagr_pct": -9.2,
+            "sharpe": -1.849,
+            "mdd_pct": -38.16,
+            "vol_pct": 7.22,
+            "calmar": -0.241
+          },
+          "full": {
+            "return_pct": -62.35,
+            "cagr_pct": -9.35,
+            "sharpe": -1.867,
+            "mdd_pct": -62.64,
+            "vol_pct": 6.48,
+            "calmar": -0.149
+          },
+          "corr_m12_oos": 0.283,
+          "diag": {
+            "active_nights": 1806,
+            "pct_active_nights": 72.0
+          }
+        }
+      },
+      "fusion_1x": {
+        "admitted_lf_is_ge_040": [],
+        "is_locked_weights": {
+          "P38_M12_ELITE5_1X": 1.0
+        },
+        "is": {
+          "return_pct": 190.72,
+          "cagr_pct": 23.81,
+          "sharpe": 2.223,
+          "mdd_pct": -8.72,
+          "vol_pct": 9.34,
+          "calmar": 2.732
+        },
+        "oos": {
+          "return_pct": 101.53,
+          "cagr_pct": 15.17,
+          "sharpe": 1.14,
+          "mdd_pct": -8.25,
+          "vol_pct": 9.3,
+          "calmar": 1.839
+        },
+        "full": {
+          "return_pct": 485.91,
+          "cagr_pct": 19.43,
+          "sharpe": 1.684,
+          "mdd_pct": -10.03,
+          "vol_pct": 9.32,
+          "calmar": 1.938
+        },
+        "quantstats": {
+          "sortino": 2.345,
+          "omega": 1.354,
+          "tail_ratio": 1.205,
+          "cvar95_month_pct": -3.86,
+          "ulcer_index": 3.1,
+          "dsr_43trials": 0.9989,
+          "covid_2020_dd_pct": -8.66,
+          "bear_2022_ret_pct": -7.48
+        }
+      }
+    },
+    "20bps": {
+      "engines": {
+        "LF1_IBS_LIMIT_ETF": {
+          "name_zh": "被动限价 IBS+RSI2 14-ETF 均值回归",
+          "is": {
+            "return_pct": -12.79,
+            "cagr_pct": -2.7,
+            "sharpe": -0.544,
+            "mdd_pct": -17.05,
+            "vol_pct": 6.57,
+            "calmar": -0.158
+          },
+          "oos": {
+            "return_pct": -1.3,
+            "cagr_pct": -0.26,
+            "sharpe": -0.612,
+            "mdd_pct": -13.36,
+            "vol_pct": 6.55,
+            "calmar": -0.02
+          },
+          "full": {
+            "return_pct": -13.92,
+            "cagr_pct": -1.49,
+            "sharpe": -0.578,
+            "mdd_pct": -25.41,
+            "vol_pct": 6.56,
+            "calmar": -0.059
+          },
+          "corr_m12_oos": 0.313,
+          "diag": {
+            "ann_turnover_pct": 2769.6,
+            "time_in_market_pct": 47.4
+          }
+        },
+        "LF2_GAP_FADE_INTRADAY": {
+          "name_zh": "开盘恐慌跳空日内回补 (零隔夜风险)",
+          "is": {
+            "return_pct": -32.45,
+            "cagr_pct": -7.55,
+            "sharpe": -1.272,
+            "mdd_pct": -32.93,
+            "vol_pct": 6.81,
+            "calmar": -0.229
+          },
+          "oos": {
+            "return_pct": -37.12,
+            "cagr_pct": -8.93,
+            "sharpe": -2.049,
+            "mdd_pct": -38.08,
+            "vol_pct": 6.4,
+            "calmar": -0.235
+          },
+          "full": {
+            "return_pct": -57.53,
+            "cagr_pct": -8.24,
+            "sharpe": -1.647,
+            "mdd_pct": -57.9,
+            "vol_pct": 6.61,
+            "calmar": -0.142
+          },
+          "corr_m12_oos": 0.244,
+          "diag": {
+            "trade_days": 436,
+            "pct_active_days": 17.4
+          }
+        },
+        "LF3_SECTOR_2D_OU_LS": {
+          "name_zh": "9大行业ETF 2日市场中性均值回归",
+          "is": {
+            "return_pct": -63.95,
+            "cagr_pct": -18.47,
+            "sharpe": -2.278,
+            "mdd_pct": -64.51,
+            "vol_pct": 9.24,
+            "calmar": -0.286
+          },
+          "oos": {
+            "return_pct": -65.0,
+            "cagr_pct": -19.07,
+            "sharpe": -2.602,
+            "mdd_pct": -69.28,
+            "vol_pct": 9.48,
+            "calmar": -0.275
+          },
+          "full": {
+            "return_pct": -87.38,
+            "cagr_pct": -18.77,
+            "sharpe": -2.442,
+            "mdd_pct": -88.21,
+            "vol_pct": 9.36,
+            "calmar": -0.213
+          },
+          "corr_m12_oos": 0.028,
+          "diag": {
+            "ann_turnover_pct": 9313.9
+          }
+        },
+        "LF4_OVERNIGHT_DRIFT_LO": {
+          "name_zh": "JFE 隔夜溢价门控引擎 (Close->Open)",
+          "is": {
+            "return_pct": -75.83,
+            "cagr_pct": -24.74,
+            "sharpe": -5.104,
+            "mdd_pct": -75.94,
+            "vol_pct": 5.74,
+            "calmar": -0.326
+          },
+          "oos": {
+            "return_pct": -73.51,
+            "cagr_pct": -23.5,
+            "sharpe": -4.166,
+            "mdd_pct": -73.53,
+            "vol_pct": 7.31,
+            "calmar": -0.32
+          },
+          "full": {
+            "return_pct": -93.6,
+            "cagr_pct": -24.12,
+            "sharpe": -4.548,
+            "mdd_pct": -93.63,
+            "vol_pct": 6.57,
+            "calmar": -0.258
+          },
+          "corr_m12_oos": 0.279,
+          "diag": {
+            "active_nights": 1806,
+            "pct_active_nights": 72.0
+          }
+        }
+      },
+      "fusion_1x": {
+        "admitted_lf_is_ge_040": [],
+        "is_locked_weights": {
+          "P38_M12_ELITE5_1X": 1.0
+        },
+        "is": {
+          "return_pct": 190.72,
+          "cagr_pct": 23.81,
+          "sharpe": 2.223,
+          "mdd_pct": -8.72,
+          "vol_pct": 9.34,
+          "calmar": 2.732
+        },
+        "oos": {
+          "return_pct": 101.53,
+          "cagr_pct": 15.17,
+          "sharpe": 1.14,
+          "mdd_pct": -8.25,
+          "vol_pct": 9.3,
+          "calmar": 1.839
+        },
+        "full": {
+          "return_pct": 485.91,
+          "cagr_pct": 19.43,
+          "sharpe": 1.684,
+          "mdd_pct": -10.03,
+          "vol_pct": 9.32,
+          "calmar": 1.938
+        },
+        "quantstats": {
+          "sortino": 2.345,
+          "omega": 1.354,
+          "tail_ratio": 1.205,
+          "cvar95_month_pct": -3.86,
+          "ulcer_index": 3.1,
+          "dsr_43trials": 0.9989,
+          "covid_2020_dd_pct": -8.66,
+          "bear_2022_ret_pct": -7.48
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "global_dual_allocator.v1",
+  "generated_at": "2026-12-28T10:02:29Z",
+  "read_only_telemetry": true,
+  "never_mutates_live_ledgers": true,
+  "fx": {
+    "usdcny": 6.6718,
+    "note_zh": "双币自然分散（美元账本 + 人民币账本各自按本币无风险利率考核）"
+  },
+  "us_book": {
+    "strategy_id": "X16_THERM",
+    "portfolio_id": "US-50000-001",
+    "asof_date": "2026-12-24",
+    "regime": "BEAR_DEFENSIVE",
+    "equity_usd": 50238.18,
+    "return_pct": 0.48,
+    "actual_share_pct": 40.2,
+    "positions_count": 2,
+    "monetary_cycle": "Fed 美联储周期"
+  },
+  "cn_book": {
+    "strategy_id": "A_DIVIDEND_DEF",
+    "portfolio_id": "CN-500000-001",
+    "asof_date": "2026-12-25",
+    "regime": "ALL_WEATHER_DEF",
+    "equity_cny": 499333.2,
+    "equity_usd_equiv": 74842.35,
+    "return_pct": -0.13,
+    "actual_share_pct": 59.8,
+    "positions_count": 4,
+    "monetary_cycle": "PBOC 中国央行周期",
+    "data_source": "LIVE_LOCAL_CN_REPO"
+  },
+  "combined_dual_book": {
+    "total_equity_usd_equiv": 125080.53,
+    "oos_corr_fed_vs_pboc": 0.08,
+    "recommended_risk_parity_live": {
+      "us_weight_pct": 29.2,
+      "cn_weight_pct": 70.8,
+      "us_target_usd": 36523.51,
+      "cn_target_cny": 590834.69,
+      "verified_oos_sharpe": 1.623,
+      "verified_mdd_pct": -5.05,
+      "verified_2022_pct": 2.4
+    },
+    "institutional_frontier_wf36": {
+      "model_id": "P45_GLOBAL_DUAL_WF36_H",
+      "verified_is_sharpe": 2.123,
+      "verified_oos_sharpe": 1.674,
+      "verified_full_sharpe": 1.779,
+      "verified_mdd_pct": -2.78,
+      "verified_2022_pct": 0.65
+    },
+    "institutional_frontier_opt": {
+      "model_id": "P45_GLOBAL_DUAL_OPT_H",
+      "verified_full_sharpe": 1.787,
+      "verified_cagr_pct": 12.99,
+      "verified_mdd_pct": -2.9
+    }
+  },
+  "vrp_capital_stacking": {
+    "open_spreads_count": 3,
+    "nav_usd": 49966.51,
+    "max_portfolio_risk_pct": 9.28,
+    "net_theta_usd_day": 7.72,
+    "avg_pop_pct": 83.7,
+    "stacking_metrics": {
+      "x16_idle_defensive_collateral_usd": 49415.29,
+      "vrp_collateral_locked_usd": 5000.0,
+      "collateral_utilization_pct": 10.01,
+      "gross_theta_ann_pct": 5.64,
+      "conservative_net_stacking_alpha_pct": 3.1,
+      "tbill_base_yield_pct": 4.33,
+      "combined_stacked_yield_est_pct": 7.43,
+      "rationale_zh": "在 IBKR 组合保证金/现金抵押框架下，利用 X16_THERM 既有短债/防御 ETF 闲置抵押品叠加定义风险 Put Credit Spread（风险严格封顶 ≤12%），在不削减主策略仓位的前提下叠加正 Theta 收益。"
+    },
+    "crash_stress_tests": [
+      {
+        "scenario_zh": "温和回调 (-5% / IV+8pt)",
+        "spot_shock_pct": -5.0,
+        "iv_shock_pts": 8.0,
+        "est_pnl_usd": -1209.37,
+        "est_nav_impact_pct": -2.42,
+        "within_12pct_hard_cap": true
+      },
+      {
+        "scenario_zh": "急跌冲击 (-10% / IV+15pt)",
+        "spot_shock_pct": -10.0,
+        "iv_shock_pts": 15.0,
+        "est_pnl_usd": -2657.35,
+        "est_nav_impact_pct": -5.32,
+        "within_12pct_hard_cap": true
+      },
+      {
+        "scenario_zh": "黑天鹅闪崩 (-15% / IV+25pt)",
+        "spot_shock_pct": -15.0,
+        "iv_shock_pts": 25.0,
+        "est_pnl_usd": -3456.74,
+        "est_nav_impact_pct": -6.92,
+        "within_12pct_hard_cap": true
+      }
+    ]
+  },
+  "ibkr_execution_edge": {
+    "twap_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
+    "est_usd_saved_rebal": 48.23,
+    "bps_saved_vs_open": 28.8,
+    "lf1_ibs_2bps_sharpe": 0.182,
+    "lf1_ibs_20bps_sharpe": -0.578,
+    "verdict_zh": "Phase 46 实证：即使把执行成本压至 2 bps，公开日线短线反转/跳空仍难胜出低换手主引擎；IBKR MIDPRICE + 10:05–11:05 TWAP 应专注于给低换手主策略省 +28.8 bps/笔滑点，而夏普跃升的核心引擎是『跨货币周期风险平价 + 期权抵押品复用』。"
+  }
+}

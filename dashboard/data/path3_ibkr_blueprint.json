@@ -1,6 +1,6 @@
 {
   "schema": "path3_ibkr_blueprint.v1",
-  "generated_at": "2026-12-28T06:57:01Z",
+  "generated_at": "2026-12-28T10:02:29Z",
   "asof_date": "2026-12-24",
   "dry_run_only": true,
   "never_submits_orders": true,
@@ -35,7 +35,7 @@
     "etf_count": 6
   },
   "execution_microstructure_plan": {
-    "algo": "TWAP_3SLICE_1005_1105_ET",
+    "algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
     "schedule_et": [
       "10:05",
       "10:35",
@@ -43,7 +43,7 @@
     ],
     "phase42_empirical_bps_saved_vs_0930": 28.8,
     "est_usd_saved_this_rebalance": 48.23,
-    "rationale_zh": "Phase 42 实测 2 年真实 60 分钟 K 线：美东 10:30 较 09:30 开盘波动骤降 32.5%，三段式 TWAP 限价拆分平均节省 +28.8 bps/笔。"
+    "rationale_zh": "Phase 42 实测 + Phase 46 IBKR 成本梯度：拒绝高频短线换手，专注低换手主引擎 + 美东 10:05–11:05 ET 三段式 MIDPRICE 限价拆分（平均省 +28.8 bps/笔，规避 09:30 开盘噪声）。"
   },
   "options_vrp_leg": {
     "status": "ACTIVE_SPREAD_READY",
@@ -168,7 +168,7 @@
       "qty": 692,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -206,7 +206,7 @@
       "qty": 233,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -245,7 +245,7 @@
       "qty": 2,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "LMT_1035_ET",
+      "execution_algo": "IBKR_MIDPRICE_1035_ET",
       "twap_slices": [
         {
           "time_et": "10:35",
@@ -275,7 +275,7 @@
       "qty": 1,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "LMT_1035_ET",
+      "execution_algo": "IBKR_MIDPRICE_1035_ET",
       "twap_slices": [
         {
           "time_et": "10:35",
@@ -305,7 +305,7 @@
       "qty": 6,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -342,7 +342,7 @@
       "qty": 7,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -379,7 +379,7 @@
       "qty": 1,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "LMT_1035_ET",
+      "execution_algo": "IBKR_MIDPRICE_1035_ET",
       "twap_slices": [
         {
           "time_et": "10:35",
@@ -408,7 +408,7 @@
       "qty": 5,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -445,7 +445,7 @@
       "qty": 11,
       "integer_shares_only": true,
       "order_type": "LMT",
-      "execution_algo": "TWAP_3SLICE_1005_1105_ET",
+      "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
       "twap_slices": [
         {
           "time_et": "10:05",
@@ -501,6 +501,11 @@
       "name": "IBKR 物理模拟锁 (DU前缀 + Localhost)",
       "passed": true,
       "detail": "brokers/ibkr_paper.py 已物理封锁实盘账号 U/F/I 与非本机网关"
+    },
+    {
+      "name": "三指数 VRP 抵押品复用封顶 (≤ 12%)",
+      "passed": true,
+      "detail": "当前 VRP 锁定风险 9.28% / 12.0% 上限"
     }
   ],
   "all_checks_passed": true,
@@ -523,7 +528,7 @@
     {
       "gate": "所有 Dry-Run 风控预检 100% 通过",
       "done": true,
-      "progress": "5/5 PASS"
+      "progress": "6/6 PASS"
     }
   ]
 }
