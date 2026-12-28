@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-28T13:06:41Z",
+  "generated_at": "2026-12-28T13:21:46Z",
   "asof_date": "2026-12-24",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -139,19 +139,19 @@
         "net_score": -3,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "高利率压制高估值科技久期"
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -159,13 +159,37 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
             "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -182,20 +206,6 @@
             "reason": "利率上行抬升地产融资成本"
           }
         ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
       }
     ],
     "by_sector": {
@@ -207,19 +217,19 @@
         "net_score": -3,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "高利率压制高估值科技久期"
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -275,9 +285,14 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
@@ -289,9 +304,14 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "进口商品关税推高零售成本"
+          },
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
@@ -881,21 +901,26 @@
       "ret_63d_pct": 7.64,
       "rel_spy_63d_pct": 11.67,
       "above_sma200": true,
-      "composite_score": 58.0,
+      "composite_score": 56.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "价强期权警惕（防回调）",
       "pillars": {
         "trend": 85.5,
         "macro": 52.0,
-        "news": 39.0,
+        "news": 28.0,
         "options": 22.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "samples": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "进口商品关税推高零售成本"
+          },
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
@@ -918,7 +943,7 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +11.7%。",
-      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+14.69%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±9.83% (IV 37.56%)。",
+      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+14.69%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±9.83% (IV 37.56%)。",
       "key_levels": {
         "close": 119.01,
         "put_wall": 105.0,
@@ -938,21 +963,26 @@
       "ret_63d_pct": -0.45,
       "rel_spy_63d_pct": 3.58,
       "above_sma200": false,
-      "composite_score": 54.6,
+      "composite_score": 52.8,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "结构分化 · 区间震荡",
       "pillars": {
         "trend": 48.1,
         "macro": 76.0,
-        "news": 39.0,
+        "news": 28.0,
         "options": 57.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "samples": [
+          {
+            "dir": "bearish",
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
@@ -975,7 +1005,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
       "bull_thesis_zh": "短期5日动能 +3.7%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；期权看涨占比占优 (PCR 0.66)。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-1.6%)，趋势资金尚未全面回流；近24h新闻出现 1 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.53% (IV 21.14%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-1.6%)，趋势资金尚未全面回流；近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.53% (IV 21.14%)。",
       "key_levels": {
         "close": 169.66,
         "put_wall": 164.0,
@@ -1119,19 +1149,19 @@
         "net_score": -3,
         "samples": [
           {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
             "dir": "bearish",
             "title": "Dow futures fall 200 points as traders weigh U.S. strike on Cuba; chip",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "高利率压制高估值科技久期"
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1201,13 +1231,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.01,
-      "composite_score": 72.6,
+      "composite_score": 72.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.4,
-        "sector_tailwind": 54.6,
+        "sector_tailwind": 52.8,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -1224,7 +1254,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+12.4%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +25.6%（20日 -2.1%，距200日线 +21.0%），60日年化波动 22.8%；所属 工业 (XLI) 综合评分为 55 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +25.6%（20日 -2.1%，距200日线 +21.0%），60日年化波动 22.8%；所属 工业 (XLI) 综合评分为 53 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±7.29%（ATM IV 32.82%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.01 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1240,13 +1270,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 23.12,
-      "composite_score": 71.2,
+      "composite_score": 70.8,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.5,
-        "sector_tailwind": 58.0,
+        "sector_tailwind": 56.2,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1263,7 +1293,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $28 / Max Pain $29 / Call Wall 阻力 $34"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 58 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 56 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±11.36%（ATM IV 43.4%，PCR 0.18）；筹码墙参考：Put Wall 支撑 $28.0 / Max Pain $29.0 / Call Wall 阻力 $34.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $23.12 或有效击穿 Put Wall $28.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1686,13 +1716,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.01,
-      "composite_score": 72.6,
+      "composite_score": 72.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.4,
-        "sector_tailwind": 54.6,
+        "sector_tailwind": 52.8,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -1709,7 +1739,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+12.4%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +25.6%（20日 -2.1%，距200日线 +21.0%），60日年化波动 22.8%；所属 工业 (XLI) 综合评分为 55 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +25.6%（20日 -2.1%，距200日线 +21.0%），60日年化波动 22.8%；所属 工业 (XLI) 综合评分为 53 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±7.29%（ATM IV 32.82%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.01 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1725,13 +1755,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 23.12,
-      "composite_score": 71.2,
+      "composite_score": 70.8,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.5,
-        "sector_tailwind": 58.0,
+        "sector_tailwind": 56.2,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1748,7 +1778,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $28 / Max Pain $29 / Call Wall 阻力 $34"
       },
-      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 58 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 56 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±11.36%（ATM IV 43.4%，PCR 0.18）；筹码墙参考：Put Wall 支撑 $28.0 / Max Pain $29.0 / Call Wall 阻力 $34.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $23.12 或有效击穿 Put Wall $28.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
