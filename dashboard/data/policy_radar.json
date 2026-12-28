@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T13:36:04Z",
+  "generated_at": "2026-12-28T13:51:18Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 11,
-    "关税贸易": 12,
+    "白宫财政": 10,
+    "关税贸易": 13,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 12
   },
-  "high_impact_count": 22,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -56,21 +56,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统和第一夫人参加 NORAD 圣诞老人召唤 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The New York Times",
-      "title": "Trump’s Ballroom Project Exposed Closely Guarded White House Secrets - The New York Times",
-      "summary": "Trump’s Ballroom Project Exposed Closely Guarded White House Secrets The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVzZ4ZGdrSGd6d0xEcVBYR0laOW1uUjBTdFh3dkdkQVkyTWZtZ2lldE5iSkl1ZlNpYUxVS2Q4UFc0WVlqZ1dWck1idExVQkV5dE5nX25Eb2hHMnBvYTRQUzBac3BibFk5el92OVZjUzNPczBrM3kwemtGVkFFZkpYYkQydnB3bWlNV29DUWxmdElRdTdzVzg5UE1VZ0VRRmJTNEZvTE9DYWVkbkk?oc=5",
-      "published_at": "2026-12-24T10:02:57Z",
-      "date": "2026-12-24",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普的宴会厅项目暴露了白宫严密保守的秘密 - 纽约时报中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -393,6 +378,21 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "WSJ",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear - WSJ",
+      "summary": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX041TkdpSHlpdExTWVVBM3BYN3k4Qlh4SEVkTUJuLW5aLUQ0TDFmdm9WZFZsclFoaW81Q3RxbkhVQzU5dkJ6Y3IxeGxMLWI5N05fZVpMRlBrWXl3cURGS0VJWmthWUFBaUQ4cUlhN2RtUmlUYVBWd2tKemk0U2tMR0hpSHJLT29HNkhDSHJBeDJKd3NETnZYVGlSZDBEMkJKdHkwUGpISGI4UQ?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "美国和印度签署贸易协议，关税细节仍不清楚 - 华尔街日报"
     },
     {
       "category": "sec_regulatory",
