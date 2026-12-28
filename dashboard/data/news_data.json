@@ -1,7 +1,40 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T18:21:58Z",
+  "generated_at": "2026-12-28T18:36:46Z",
   "market_news": [
+    {
+      "headline": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
+      "source": "The Journal Record",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZjdpak5oNEgtVml3N25CRmljMEY0VjRMcGJOYXBzei0zYWdweV9JclIzSmlscU55Q2xiZXdtQS0ySWJDX3R6ZFd0VWZpUl95YWcybjRTWlVLd1VZa2NUUU8tb0E5VmJpcm1DOG4tS3Zick5BLTZ0b0FVM1VRZk5QODJLWVZJdE1MZHRUZWxUc19wTTNJ?oc=5",
+      "datetime": 1798482563,
+      "summary": "Wall Street sees 2027 stock gains but warns of AI, rate risks The Journal Record",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Stocks making the biggest moves Monday: Moderna, Dollar Tree, Coinbase, Norwegian Cruise Line & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1798482119,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
       "source": "CNBC Top News",
@@ -46,16 +79,6 @@
           "reason": "金融/券商利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves midday: Moderna, Dollar Tree, Coinbase, Norwegian Cruise Line & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1798480908,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
     },
     {
       "headline": "Powerful storms bring heavy rain and snow to the U.S. East and West coasts",
@@ -135,16 +158,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks Fall After U.S. Strike on Cuba",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWUpkeFRleENEbUVaajFwcGFHVmo0UndTY0NfREYxLXBOUVBOenRpTmY2aU1aZ092ZEhJWjcyX2stRHRyQzRTYlFiYkpGd0xUQTNzM2YxY2dsS3pZZi1JTDU2alVRWXRuV0NvdU5TMXBiQm9fS05vRjBKQ0U5cmVIXzAyWEtPZ21vYmRoTXVGd0hxei0xVTFtbGV5NA?oc=5",
-      "datetime": 1798476120,
-      "summary": "Stocks Fall After U.S. Strike on Cuba WSJ",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
       "headline": "US attack on Cuba pressures world stocks, lifts dollar",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
@@ -187,16 +200,6 @@
       "url": "https://www.cnbc.com/2026/12/28/josh-brown-marriott-airbnb-travel-stocks-2027.html",
       "datetime": 1798473601,
       "summary": "Josh Brown and Sean Russo revisit Marriott and Airbnb, comparing earnings, chart momentum and the stock levels they’re watching heading into 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 sees an unusually ordinary year despite market swings (SP500)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdGFjZldNZUxvR0hBOFVBWDJpbmpRS1pEdXpnLUgwZWhGVFhiZ1JlMGttbFpSMnlBMVB4RGRhVjFDdE1MYkdka0x3Tnk2ajF4Z0FSMlNsSmctMU1WMm40U2dxOXVTQnBWaHpVZFdHcExmTnJrYS1MZ2o0UUJmeUVXQVVURUZ4cXR2T0JiWFZVOVhmVVpHWWdydzJKOXY5ajA?oc=5",
-      "datetime": 1798472910,
-      "summary": "S&P 500 sees an unusually ordinary year despite market swings (SP500) Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -395,6 +398,23 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED)",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNYzFvZFRtYzRiSjM4Qm9XanVNSVJKdzhXLTZlNFlkU1VkRTRpSjRjQ0c3bkpvd1lUTldoaVl0ZFB5TEZTeWJKaEswUWd5QlVxdmhqbkZ0Z1YwdEhZWVZaUTV1cnJUVDhHb0R5djFNNXNmYWd6c2JHSW1RWU02NXA4RkhLMHVHNkRjY2hnYUUxUkpYQkgzYWVyazROWWVEZVphOTVxc21UU21pT2NqV3FWWWh4QkxuZTVyQTNxcmphQVFRU2VRdWkzMjN5bWRBZnFMSnhmOEZlUnhQWkprcmgzTEJnLUhCa2pudEZfUUJIMTJRckFDaTJoWnBJVzVZZ0tRQjdIR2lFNnd0QnlxMUQ3bFhPSzlqYVU?oc=5",
+      "datetime": 1798454104,
+      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED) NewsBreak: Local News & Alerts",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
@@ -1561,30 +1581,6 @@
     "sectors_covered": 8,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 3,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Wall St falls as China chip bill, Cuba strikes rattle markets",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -1613,16 +1609,16 @@
         ]
       },
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
+        "ticker": "XLP",
+        "name_zh": "必选消费",
         "bullish_count": 1,
         "bearish_count": 0,
         "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
+            "title": "专栏：美国麻疹死灰复燃的隐性经济成本",
+            "reason": "必选消费利好催化"
           }
         ]
       }
@@ -1644,6 +1640,30 @@
             "dir": "bearish",
             "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
             "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 5,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1691,9 +1711,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 3,
-        "net_score": 1,
+        "bearish_count": 5,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bullish",
             "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
@@ -1703,11 +1728,6 @@
             "dir": "bullish",
             "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Wall St falls as China chip bill, Cuba strikes rattle markets",
-            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -1729,9 +1749,14 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
+        "bearish_count": 1,
+        "net_score": 0,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Wall Street sees 2027 stock gains but warns of AI, rate risks",
+            "reason": "金融/券商利空承压"
+          },
           {
             "dir": "bullish",
             "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
