@@ -107,6 +107,7 @@ jobs:
           python scripts/build_sec_edgar_deep.py || true
           python dashboard/build_ai_sector_stock_research.py --with-llm || true
           python ai_pm/run_daily_ai_desk.py --use-live-llm --dispatch-alerts || true
+          python scripts/notify.py --daily-brief || true
           python scripts/notify.py --check-events || true
 
       - name: 更新 $50,000 Portfolio Ledger
