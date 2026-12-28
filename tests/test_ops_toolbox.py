@@ -22,10 +22,11 @@ def test_build_attribution_and_performance_html_contracts():
     res = ba.build_attribution(root=ROOT, out_path=out_p)
     assert out_p.exists()
     assert len(res["months"]) >= 10
-    assert "X15_APEX" in res["monthly_returns_pct"]
+    assert "P63_C1_SEC_APEX_1X" in res["monthly_returns_pct"]
     assert "X16_THERM" in res["monthly_returns_pct"]
     assert "SPY" in res["monthly_returns_pct"]
-    assert len(res["underwater_curves"]["X15_APEX"]) > 5
+    assert len(res["underwater_curves"]["X16_THERM"]) > 5
+    assert len(res["underwater_curves"]["P63_C1_SEC_APEX_1X"]) > 5
 
     perf_html = (ROOT / "performance.html").read_text(encoding="utf-8")
     assert "attribution.json" in perf_html and "underwaterWrap" in perf_html

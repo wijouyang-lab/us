@@ -230,9 +230,10 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
     except Exception:
         asof_d = date.today()
 
-    # 1. Monthly Returns Heatmap
+    # 1. Monthly Returns Heatmap (Elite-30 active champions + Frozen Live X16_THERM)
+    champ_id = "P63_C1_SEC_APEX_1X" if "P63_C1_SEC_APEX_1X" in by_id else ("X15_APEX" if "X15_APEX" in by_id else "X16_THERM_AR")
     monthly_series = {
-        "X15_APEX": _monthly_returns_from_nav((by_id.get("X15_APEX") or {}).get("nav_points") or []),
+        "P63_C1_SEC_APEX_1X": _monthly_returns_from_nav((by_id.get(champ_id) or {}).get("nav_points") or []),
         "X16_THERM": _monthly_returns_from_nav((by_id.get("X16_THERM") or {}).get("nav_points") or []),
         "X16_THERM_IBIT5": _monthly_returns_from_nav((by_id.get("X16_THERM_IBIT5") or {}).get("nav_points") or []),
         "SPY": _monthly_returns_from_nav(spy.get("nav_points") or []),
@@ -241,7 +242,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
 
     # 2. Underwater Drawdown Curves
     underwater = {
-        "X15_APEX": _underwater_from_nav((by_id.get("X15_APEX") or {}).get("nav_points") or []),
+        "P63_C1_SEC_APEX_1X": _underwater_from_nav((by_id.get(champ_id) or {}).get("nav_points") or []),
         "X16_THERM": _underwater_from_nav((by_id.get("X16_THERM") or {}).get("nav_points") or []),
         "X16_THERM_AR": _underwater_from_nav((by_id.get("X16_THERM_AR") or {}).get("nav_points") or []),
         "SPY": _underwater_from_nav(spy.get("nav_points") or []),
@@ -249,7 +250,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
 
     # 2b. Institutional QuantStats Risk Metrics & Correlation Matrix
     spy_rets = _daily_returns_series(spy.get("nav_points") or [])
-    qs_ids = ["X16_THERM", "X16_THERM_AR", "X16_DEF_CTA20", "X15_APEX", "X7_TRIN_ME", "SPY"]
+    qs_ids = ["X16_THERM", "X16_THERM_AR", "P63_C1_SEC_APEX_1X", "P55_C1_APEX_US_1X", "P63_C3B_SEC_CPPI20", "SPY"]
     qs_series_map: Dict[str, List[Dict[str, object]]] = {}
     for qid in qs_ids:
         pts = (spy.get("nav_points") or []) if qid == "SPY" else ((by_id.get(qid) or {}).get("nav_points") or [])
@@ -323,7 +324,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> Dic
         }
 
     summary = [
-        _summary_row("X15_APEX", by_id.get("X15_APEX") or {}, monthly_series["X15_APEX"]),
+        _summary_row("P63_C1_SEC_APEX_1X", by_id.get(champ_id) or {}, monthly_series["P63_C1_SEC_APEX_1X"]),
         _summary_row("X16_THERM", by_id.get("X16_THERM") or {}, monthly_series["X16_THERM"]),
         _summary_row("X16_THERM_IBIT5", by_id.get("X16_THERM_IBIT5") or {}, monthly_series["X16_THERM_IBIT5"]),
         _summary_row("SPY", spy, monthly_series["SPY"]),

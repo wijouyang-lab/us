@@ -229,15 +229,71 @@
   // 2. Collapsed System Telemetry Dock (SCAN + REVIEW + 7 Data Pipelines)
   //    Hidden by default; click to expand; flashing red alert badge on ANY failure!
   // =========================================================================
+  function _nyDayInfo(ms) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'short',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date(ms));
+      const m = {};
+      parts.forEach(p => { m[p.type] = p.value; });
+      return { wd: m.weekday, y: Number(m.year), mo: Number(m.month), d: Number(m.day), md: `${m.month}-${m.day}` };
+    } catch (_) {
+      const dt = new Date(ms - 5 * 3600 * 1000);
+      const wds = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dt.getUTCDate()).padStart(2, '0');
+      return { wd: wds[dt.getUTCDay()], y: dt.getUTCFullYear(), mo: dt.getUTCMonth() + 1, d: dt.getUTCDate(), md: `${mo}-${d}` };
+    }
+  }
+
+  function _isNyMarketClosedDay(info) {
+    if (info.wd === 'Sat' || info.wd === 'Sun') return true;
+    // Major fixed/observed NYSE holidays (New Year's, Juneteenth, July 4th, Christmas)
+    const fixed = new Set(['01-01', '01-02', '06-19', '07-03', '07-04', '07-05', '12-24', '12-25', '12-26']);
+    if (fixed.has(info.md)) return true;
+    // Floating NYSE Monday/Thursday holidays (MLK, Presidents, Memorial, Labor, Thanksgiving)
+    if (info.wd === 'Mon') {
+      if (info.mo === 1 && info.d >= 15 && info.d <= 21) return true;
+      if (info.mo === 2 && info.d >= 15 && info.d <= 21) return true;
+      if (info.mo === 5 && info.d >= 25) return true;
+      if (info.mo === 9 && info.d <= 7) return true;
+    }
+    if (info.wd === 'Thu' && info.mo === 11 && info.d >= 22 && info.d <= 28) return true;
+    return false;
+  }
+
+  function effMarketHours(tsMs, nowMs) {
+    if (!Number.isFinite(tsMs) || nowMs <= tsMs) return 0;
+    const step = 3600 * 1000;
+    const totalH = (nowMs - tsMs) / step;
+    if (totalH <= 24) return totalH;
+    const scanH = Math.min(totalH, 720);
+    let mktH = 0;
+    const wholeH = Math.floor(scanH);
+    for (let h = 0; h < wholeH; h++) {
+      if (!_isNyMarketClosedDay(_nyDayInfo(tsMs + (h + 0.5) * step))) mktH += 1;
+    }
+    const rem = scanH - wholeH;
+    if (rem > 0 && !_isNyMarketClosedDay(_nyDayInfo(nowMs - rem * step * 0.5))) mktH += rem;
+    if (totalH > 720) mktH += (totalH - 720) * (5 / 7);
+    return mktH;
+  }
+
   function fmtAge(tsStr) {
-    if (!tsStr) return { txt: '未知', hours: 999 };
+    if (!tsStr) return { txt: '未知', hours: 999, marketHours: 999 };
     const t = Date.parse(tsStr);
-    if (!Number.isFinite(t)) return { txt: '未知', hours: 999 };
-    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-    if (mins < 60) return { txt: mins + 'm前', hours: mins / 60 };
+    if (!Number.isFinite(t)) return { txt: '未知', hours: 999, marketHours: 999 };
+    const now = Date.now();
+    const mins = Math.max(0, Math.round((now - t) / 60000));
     const hrs = mins / 60;
-    if (hrs < 48) return { txt: hrs.toFixed(1) + 'h前', hours: hrs };
-    return { txt: (hrs / 24).toFixed(1) + '天前', hours: hrs };
+    const marketHours = effMarketHours(t, now);
+    if (mins < 60) return { txt: mins + 'm前', hours: hrs, marketHours };
+    if (hrs < 48) return { txt: hrs.toFixed(1) + 'h前', hours: hrs, marketHours };
+    return { txt: (hrs / 24).toFixed(1) + '天前', hours: hrs, marketHours };
   }
 
   function mountSystemTelemetryDock() {
@@ -247,7 +303,7 @@
     const wrap = document.createElement('span');
     wrap.id = 'sysTelemetryWrap';
     wrap.innerHTML =
-      '<button type="button" id="dailyReportBtn" title="一键汇总实盘净值、在途分红、5因子温度计、33策略赛马与AI投委会决议，可直接复制到微信/飞书">📸 每日战报</button>'
+      '<button type="button" id="dailyReportBtn" title="一键汇总实盘净值、在途分红、5因子温度计、30策略赛马与AI投委会决议，可直接复制到微信/飞书">📸 每日战报</button>'
       + '<button type="button" id="sysDockBtn" title="点击展开/收起全部自动化扫描与数据链路状态">🛰️ 系统状态 · 检测中 ▾</button>'
       + '<span id="sysAlertBeacon" title="检测到自动化链路异常，点击左侧展开排查">🚨 警报</span>';
 
@@ -305,17 +361,17 @@
     if (beacon) { beacon.style.cursor = 'pointer'; beacon.onclick = toggleDrawer; }
     if (closeBtn) closeBtn.onclick = () => { drawer.classList.remove('open'); if (dockBtn) dockBtn.textContent = dockBtn.textContent.replace(/[▾▴]$/, '▾'); };
 
-    // 3) Evaluate BOTH runtime workflows (SCAN / REVIEW) + 7 live JSON pipelines
+    // 3) Evaluate BOTH runtime workflows (SCAN / REVIEW) + 7 live JSON pipelines (NYSE weekend/holiday-aware!)
     const probes = [
-      { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 24, ts: d => d.generated_at || d.updated_at },
-      { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 48, ts: d => d.generated_at,
+      { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 30, marketAware: true, ts: d => d.generated_at || d.updated_at },
+      { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 48, marketAware: true, ts: d => d.generated_at,
         extraErr: d => (d.kill_switch && d.kill_switch.triggered) ? 'Kill Switch 触发' : '' },
-      { id: 'race', name: '33 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, ts: d => d.generated_at },
-      { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, ts: d => d.generated_at },
-      { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 24, ts: d => d.generated_at },
-      { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, ts: d => d.generated_at,
+      { id: 'race', name: '30 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, marketAware: true, ts: d => d.generated_at },
+      { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, marketAware: true, ts: d => d.generated_at },
+      { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 30, marketAware: true, ts: d => d.generated_at },
+      { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, marketAware: true, ts: d => d.generated_at,
         note: d => (d.fed_net_liquidity && d.fed_net_liquidity.status === 'ok') ? 'FRED 正常' : '降级缓存' },
-      { id: 'sm', name: 'SEC 13F/Form4', url: './dashboard/data/sec_smart_money.json', warnH: 72, ts: d => d.generated_at,
+      { id: 'sm', name: 'SEC 13F/Form4', url: './dashboard/data/sec_smart_money.json', warnH: 72, marketAware: true, ts: d => d.generated_at,
         note: d => `${(d.institutions_13f || []).length}家13F · ${(d.form4_insiders || []).length}笔F4` },
     ];
 
@@ -378,13 +434,15 @@
           if (!d) return { id: p.id, name: p.name, ageTxt: '不可达', state: 'err', note: 'HTTP 失败' };
           const a = fmtAge(p.ts(d));
           const extra = p.extraErr ? p.extraErr(d) : '';
-          const stale = a.hours > p.warnH;
+          const effH = p.marketAware ? a.marketHours : a.hours;
+          const stale = effH > p.warnH;
+          const holidayGrace = !stale && p.marketAware && a.hours > p.warnH;
           return {
             id: p.id,
             name: p.name,
             ageTxt: a.txt,
             state: extra ? 'err' : (stale ? 'warn' : 'ok'),
-            note: extra || (p.note ? p.note(d) : (stale ? '超过刷新窗口' : '在线正常')),
+            note: extra || (p.note ? p.note(d) : (stale ? '超过交易日刷新窗口' : (holidayGrace ? '美股休市顺延 · 正常' : '在线正常'))),
           };
         })
         .catch(() => ({ id: p.id, name: p.name, ageTxt: '异常', state: 'err', note: '读取失败' }))
@@ -419,7 +477,7 @@
     modal.innerHTML =
       '<div class="dr-box">'
       + '<div class="dr-head">'
-      + '<div><strong style="font-size:15px">📸 美股量化 · 每日实盘战报卡片</strong><div id="drSubtitle" style="font-size:11.5px;opacity:.75;margin-top:2px">正在拉取 Alpaca 实盘、在途分红、5因子温度计、33策略赛马与 AI 投委会最新数据…</div></div>'
+      + '<div><strong style="font-size:15px">📸 美股量化 · 每日实盘战报卡片</strong><div id="drSubtitle" style="font-size:11.5px;opacity:.75;margin-top:2px">正在拉取 Alpaca 实盘、在途分红、5因子温度计、30策略赛马与 AI 投委会最新数据…</div></div>'
       + '<button type="button" class="dr-act" id="drCloseTop">✕ 关闭</button>'
       + '</div>'
       + '<div class="dr-body">'
@@ -516,7 +574,7 @@
         `  • 综合评分：${thScore} → 档位：【${regime}】`,
         `  • SPY $${sig.spy_close ?? '—'} vs SMA200 $${sig.spy_sma200 ?? '—'} (${fPct(sig.spy_vs_sma200_pct, 2)}) | VIX ${sig.vix_latest ?? '—'} | 3M美债 ${sig.irx_pct ?? '—'}%`,
         ``,
-        `🏁 4. 33 策略每日影子赛马（2026 YTD 夏普前三）`,
+        `🏁 4. 30 策略每日影子赛马（2026 YTD 夏普前三）`,
         top3Lines,
         `  • 现役 X16_THERM：YTD ${x16Race ? fPct(x16Race.ytd_return_pct, 2) : '—'} (SR ${x16Race ? Number(x16Race.ytd_sharpe || 0).toFixed(2) : '—'}) vs 标普 SPY ${fPct(spyRace.ytd_return_pct, 2)}`,
         ``,
