@@ -141,7 +141,8 @@
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
       <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (3)</button>
       <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特实时持仓 (Top 20)</button>
-      <button type="button" class="ctrl-btn" data-sa="dcf">📐 巨头 DCF 估值台 (3)</button>
+      <button type="button" class="ctrl-btn" data-sa="dcf">📐 巨头 DCF 估值台 (7)</button>
+      <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
     </div>
   </div>
   <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
@@ -1734,6 +1735,7 @@ function initCurveChart(race){
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
   let arenaData=null, dcfData=null, curTab='overview';
+  let allocWeights=null, allocCap=50000;
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
   const metaEl=document.getElementById('schoolsArenaMeta');
@@ -1833,16 +1835,16 @@ function initCurveChart(race){
       wrap.innerHTML=banner+`<table><thead><tr>`
         +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">纯巴菲特权重</th><th style="text-align:right">60/40融合权重</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">现金流质量</th><th style="text-align:right">126日波动</th><th style="text-align:right">护城河综合分</th>`
         +`</tr></thead><tbody>${trs||'<tr><td colspan="11" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
-    } else {
+    } else if(curTab==='dcf'){
       const ms=(dcfData&&dcfData.models)||[];
-      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📐 华尔街标准活公式 Excel DCF 估值台（SEC EDGAR 审计 10-K XBRL · 10Y美债 ${dcfData?dcfData.rf_rate_pct:4.25}% · ERP ${dcfData?dcfData.erp_pct:5.0}%）：</strong><br>`
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📐 华尔街标准活公式 Excel DCF 估值台（7 大核心巨头 · SEC EDGAR 审计 10-K XBRL + AI CapEx 稳态收敛 + Blume Beta · 10Y美债 ${dcfData?dcfData.rf_rate_pct:4.25}%）：</strong><br>`
         +`<span class="muted">每份工作簿均含 3 张机构级活公式表（<code>Summary &amp; Sensitivity</code> 实时 5×5 WACC×g 敏感性矩阵 / <code>WACC &amp; Equity Bridge</code> / <code>5Y UFCF Projection</code>），蓝字输入、黑字同表公式、绿字跨表链接，点击最右侧可直接下载编辑。</span></div>`;
       const trs=ms.map(m=>{
         const vCls=m.upside_base_pct>=10?'active':(m.upside_base_pct>=-10?'challenger':'margin');
         return `<tr>`
           +`<td><strong>${esc(m.ticker)}</strong> <span class="muted small">${esc(m.name_zh)}</span><div class="muted small" style="white-space:normal;max-width:210px">${esc(m.moat_zh)}</div></td>`
           +`<td style="text-align:right;font-weight:700">$${fNum(m.current_price,2)}<div class="muted small">市值 $${fNum(m.market_cap_b,0)}B</div></td>`
-          +`<td style="text-align:right">${fNum((m.wacc||0)*100,2)}% / ${fNum((m.terminal_g||0)*100,1)}%<div class="muted small">Beta ${fNum(m.beta,2)}</div></td>`
+          +`<td style="text-align:right">${fNum((m.wacc||0)*100,2)}% / ${fNum((m.terminal_g||0)*100,1)}%<div class="muted small">Blume Beta ${fNum(m.beta,2)}</div></td>`
           +`<td style="text-align:right">$${fNum(m.bear_px,2)}</td>`
           +`<td style="text-align:right;font-weight:800">$${fNum(m.base_px,2)}<div class="muted small">GG $${fNum(m.gordon_px,0)} / Exit $${fNum(m.exit_mult_px,0)}</div></td>`
           +`<td style="text-align:right">$${fNum(m.bull_px,2)}</td>`
@@ -1854,6 +1856,126 @@ function initCurveChart(race){
       wrap.innerHTML=banner+`<table><thead><tr>`
         +`<th>核心巨头与护城河</th><th style="text-align:right">现价 / 市值</th><th style="text-align:right">WACC / 永续g</th><th style="text-align:right">熊市估值</th><th style="text-align:right">基准公允价</th><th style="text-align:right">牛市估值</th><th style="text-align:right">安全边际</th><th style="text-align:left">巴菲特估值结论</th><th style="text-align:right">活公式模型</th>`
         +`</tr></thead><tbody>${trs||'<tr><td colspan="9" class="muted">暂无 DCF 模型数据</td></tr>'}</tbody></table>`;
+    } else {
+      const am=arenaData.allocator_monthly;
+      if(!am||!am.legs||!am.legs.length){
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无多流派月度分配模拟数据。</div>';
+        return;
+      }
+      if(!allocWeights){
+        allocWeights={};
+        am.legs.forEach(l=>{ allocWeights[l.id]=Number(l.default_w||0); });
+      }
+      const presets=[
+        {k:'def', lbl:'🛡️ 极稳防守', w:{OURS_X16_THERM_LIVE:50,OURS_P78_TRAD_4PILLAR:0,SCHOOL_BUFFETT_QUALITY_VAL:0,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:20,SCHOOL_ADAPTIVE_RISK_PARITY:30,SCHOOL_HEDGE_FUND_LS_CORE:0}},
+        {k:'buf', lbl:'💎 巴菲特+量化 60/40', w:{OURS_X16_THERM_LIVE:60,OURS_P78_TRAD_4PILLAR:0,SCHOOL_BUFFETT_QUALITY_VAL:40,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
+        {k:'all', lbl:'🏛️ 全流派大联盟', w:{OURS_X16_THERM_LIVE:0,OURS_P78_TRAD_4PILLAR:50,SCHOOL_BUFFETT_QUALITY_VAL:30,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:20,SCHOOL_HEDGE_FUND_LS_CORE:0}},
+        {k:'grw', lbl:'🚀 进攻复利', w:{OURS_X16_THERM_LIVE:0,OURS_P78_TRAD_4PILLAR:40,SCHOOL_BUFFETT_QUALITY_VAL:30,SCHOOL_LYNCH_GARP_GROWTH:30,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
+      ];
+      wrap.innerHTML=`<div style="padding:12px 16px">`
+        +`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">`
+        +`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted">一键机构预设：</span>${presets.map(p=>`<button type="button" class="ctrl-btn" data-ap="${p.k}">${p.lbl}</button>`).join('')}</div>`
+        +`<div style="display:flex;gap:8px;align-items:center"><label class="small muted" for="allocCapInput">总资金 (USD)：</label><input id="allocCapInput" type="number" min="5000" step="5000" value="${allocCap}" style="width:110px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-weight:700"></div>`
+        +`</div>`
+        +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start">`
+        +`<div id="allocSliders" style="display:flex;flex-direction:column;gap:8px">${am.legs.map(l=>`<div style="display:grid;grid-template-columns:165px 1fr 48px 78px;gap:8px;align-items:center;font-size:12.5px"><span style="font-weight:650"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${l.color};margin-right:5px"></span>${esc(l.short_zh)}</span><input type="range" min="0" max="100" step="5" value="${allocWeights[l.id]||0}" data-al="${esc(l.id)}"><strong style="text-align:right" data-aw="${esc(l.id)}">${allocWeights[l.id]||0}%</strong><span class="muted small" style="text-align:right" data-ad="${esc(l.id)}">$0</span></div>`).join('')}<div id="allocSumNote" class="small muted" style="margin-top:4px"></div></div>`
+        +`<div><div id="allocStats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px"></div><div style="border:1px solid #e4e7ee;border-radius:10px;padding:8px;background:rgba(148,163,184,.05)"><div class="small muted" style="margin-bottom:4px;display:flex;justify-content:space-between"><span>📈 10 年实证净值对比（2017–2026 · 月度复利）</span><span><span style="color:#dc2626;font-weight:700">━ 你的自定义组合</span> · <span style="color:#2563eb">┄ X16_THERM</span> · <span style="color:#64748b">┈ SPY</span></span></div><svg id="allocSvg" viewBox="0 0 560 190" style="width:100%;height:190px;display:block"></svg></div></div>`
+        +`</div></div>`;
+
+      function recalcAlloc(){
+        const rawSum=am.legs.reduce((s,l)=>s+(Number(allocWeights[l.id])||0),0);
+        const norm=rawSum>100?rawSum:100;
+        const cashW=Math.max(0,(100-rawSum)/100);
+        const effW={};
+        am.legs.forEach(l=>{
+          const pctW=rawSum>100?(Number(allocWeights[l.id])||0)/rawSum*100:(Number(allocWeights[l.id])||0);
+          effW[l.id]=pctW/100;
+          const elW=wrap.querySelector(`[data-aw="${l.id}"]`);
+          const elD=wrap.querySelector(`[data-ad="${l.id}"]`);
+          if(elW) elW.textContent=`${pctW.toFixed(0)}%`;
+          if(elD) elD.textContent=fUsd(allocCap*effW[l.id]);
+        });
+        const sn=document.getElementById('allocSumNote');
+        if(sn) sn.innerHTML=rawSum>100
+          ? `<span style="color:#b91c1c">合计滑块 ${rawSum}%（已自动按比例归一化为 100% 满仓 · 零杠杆）</span>`
+          : `已分配 <strong>${rawSum}%</strong> · 剩余国债现金缓冲 <strong>${(100-rawSum).toFixed(0)}%</strong> (${fUsd(allocCap*cashW)})`;
+
+        const M=am.dates.length;
+        const pRets=[], navP=[1], navX=[1], navS=[1];
+        const xLeg=am.legs.find(l=>l.id==='OURS_X16_THERM_LIVE')||am.legs[0];
+        let b22=1, y26=1;
+        for(let i=0;i<M;i++){
+          let r=cashW*(am.rf_monthly[i]||0);
+          am.legs.forEach(l=>{ r+=effW[l.id]*(l.monthly_rets[i]||0); });
+          pRets.push(r);
+          navP.push(navP[navP.length-1]*(1+r));
+          navX.push(navX[navX.length-1]*(1+(xLeg.monthly_rets[i]||0)));
+          navS.push(navS[navS.length-1]*(1+(am.spy[i]||0)));
+          if(am.dates[i].startsWith('2022')) b22*=(1+r);
+          if(am.dates[i].startsWith('2026')) y26*=(1+r);
+        }
+        function mSharpe(startIdx){
+          const ex=[];
+          for(let i=startIdx;i<M;i++) ex.push(pRets[i]-(am.rf_monthly[i]||0));
+          const mu=ex.reduce((a,b)=>a+b,0)/Math.max(1,ex.length);
+          const sd=Math.sqrt(ex.reduce((a,b)=>a+(b-mu)*(b-mu),0)/Math.max(1,ex.length));
+          return sd>1e-9?(mu/sd*Math.sqrt(12)):0;
+        }
+        const oosIdx=am.dates.findIndex(d=>d>='2022-01');
+        const sr10=mSharpe(0), srOos=mSharpe(oosIdx>=0?oosIdx:60);
+        const cagr=(Math.pow(navP[M],12/M)-1)*100;
+        let pk=1, mdd=0;
+        navP.forEach(v=>{ if(v>pk) pk=v; const dd=v/pk-1; if(dd<mdd) mdd=dd; });
+        const endVal=allocCap*navP[M];
+        const stEl=document.getElementById('allocStats');
+        if(stEl){
+          stEl.innerHTML=[
+            {k:'10Y 夏普 / 盲测', v:`${sr10.toFixed(2)} / ${srOos.toFixed(2)}`, c:sr10>=1.1?'#b91c1c':'inherit'},
+            {k:'10Y 年化 CAGR', v:fPct(cagr,1), c:colRet(cagr)},
+            {k:'10Y 最大回撤', v:fPct(mdd*100,1), c:'#15803d'},
+            {k:'2022 熊市', v:fPct((b22-1)*100,1), c:colRet((b22-1)*100)},
+            {k:'2026 YTD', v:fPct((y26-1)*100,1), c:colRet((y26-1)*100)},
+            {k:'10 年模拟终值', v:fUsd(endVal), c:'#b91c1c'},
+          ].map(x=>`<div class="kpi" style="padding:8px 10px"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:14.5px;color:${x.c}">${esc(x.v)}</div></div>`).join('');
+        }
+        const svg=document.getElementById('allocSvg');
+        if(svg){
+          const W=560,H=190,pl=44,pr=12,pt=10,pb=22,pw=W-pl-pr,ph=H-pt-pb;
+          const allV=[...navP,...navX,...navS];
+          const mn=Math.min(...allV)*0.95, mx=Math.max(...allV)*1.04;
+          const xOf=i=>pl+(i/M)*pw, yOf=v=>pt+ph-((v-mn)/Math.max(1e-6,mx-mn))*ph;
+          const pathOf=arr=>arr.map((v,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+          let g='';
+          for(let k=0;k<=4;k++){
+            const v=mn+(mx-mn)*(k/4), y=yOf(v);
+            g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,.25)"/>`
+              +`<text x="${pl-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v.toFixed(1)}x</text>`;
+          }
+          [0,36,60,84,108,M-1].forEach(idx=>{
+            if(idx>=0&&idx<M) g+=`<text x="${xOf(idx+1).toFixed(1)}" y="${H-5}" text-anchor="middle" fill="#64748b" font-size="10">${am.dates[idx].slice(0,4)}</text>`;
+          });
+          g+=`<path d="${pathOf(navS)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+          g+=`<path d="${pathOf(navX)}" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="6 3"/>`;
+          g+=`<path d="${pathOf(navP)}" fill="none" stroke="#dc2626" stroke-width="2.6"/>`;
+          svg.innerHTML=g;
+        }
+      }
+
+      wrap.querySelectorAll('input[data-al]').forEach(inp=>{
+        inp.addEventListener('input',()=>{ allocWeights[inp.dataset.al]=Number(inp.value)||0; recalcAlloc(); });
+      });
+      const capIn=document.getElementById('allocCapInput');
+      if(capIn) capIn.addEventListener('input',()=>{ allocCap=Math.max(1000,Number(capIn.value)||50000); recalcAlloc(); });
+      wrap.querySelectorAll('button[data-ap]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const pr=presets.find(p=>p.k===btn.dataset.ap);
+          if(!pr) return;
+          allocWeights={...pr.w};
+          wrap.querySelectorAll('input[data-al]').forEach(inp=>{ inp.value=allocWeights[inp.dataset.al]||0; });
+          recalcAlloc();
+        });
+      });
+      recalcAlloc();
     }
   }
 

@@ -463,6 +463,35 @@ def main() -> int:
         "verified_2022_pct": -2.2,
     }
 
+    # Compact 10Y monthly return matrix for interactive Multi-School Portfolio Allocator in Strategy Lab
+    def _m_ret(s: pd.Series) -> pd.Series:
+        return (1.0 + s.reindex(idx_s).fillna(0.0)).resample("ME").prod() - 1.0
+
+    m_spy = _m_ret(r_spy)
+    m_rf = _m_ret(rf_s)
+    m_dates = [d.strftime("%Y-%m") for d in m_spy.index]
+    alloc_specs = [
+        ("OURS_X16_THERM_LIVE", "⚔️ X16_THERM 现役实盘", "OUR_QUANT", "#2563eb", 40, r_x16_live),
+        ("OURS_P78_TRAD_4PILLAR", "⚔️ P78 纯传统量化堡垒", "OUR_QUANT", "#7c3aed", 20, r_p78_trad),
+        ("SCHOOL_BUFFETT_QUALITY_VAL", "💎 巴菲特护城河质量价值", "VALUE", "#dc2626", 25, r_buffett),
+        ("SCHOOL_LYNCH_GARP_GROWTH", "🚀 林奇 GARP 成长", "GROWTH", "#ea580c", 0, r_lynch),
+        ("SCHOOL_TURTLE_CTA_TREND", "🌊 海龟跨资产 CTA", "TREND", "#0891b2", 10, r_turtle_cta),
+        ("SCHOOL_ADAPTIVE_RISK_PARITY", "🏛️ 动态全天候风险平价", "MACRO", "#059669", 5, r_adapt_rp),
+        ("SCHOOL_HEDGE_FUND_LS_CORE", "🦅 机构多空对冲核心", "HEDGE", "#ca8a04", 0, r_hf_core),
+    ]
+    allocator_monthly = {
+        "dates": m_dates,
+        "rf_monthly": [round(float(x), 5) for x in m_rf.reindex(m_spy.index).fillna(0.0)],
+        "spy": [round(float(x), 5) for x in m_spy],
+        "legs": [
+            {
+                "id": aid, "short_zh": anm, "group": agrp, "color": acol, "default_w": adef,
+                "monthly_rets": [round(float(x), 5) for x in _m_ret(asr).reindex(m_spy.index).fillna(0.0)],
+            }
+            for aid, anm, agrp, acol, adef, asr in alloc_specs
+        ],
+    }
+
     payload = {
         "schema": "investment_schools_arena.v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -473,6 +502,7 @@ def main() -> int:
         "cross_school_synergies": synergies,
         "buffett_live_holdings": buffett_live_holdings,
         "blend_60_40_live_snapshot": blend_60_40_snapshot,
+        "allocator_monthly": allocator_monthly,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     BUFFETT_LIVE_JSON.write_text(

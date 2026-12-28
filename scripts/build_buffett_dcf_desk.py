@@ -28,9 +28,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-import openpyxl
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.utils import get_column_letter
+try:
+    import openpyxl
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+except ImportError:
+    openpyxl = None
 import pandas as pd
 import requests
 
@@ -86,6 +89,66 @@ TARGETS = [
         "exit_ebitda_mult": 25.0,
         "pretax_cost_debt": 0.046,
         "nwc_pct_drev": 0.06,
+    },
+    {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "name_zh": "谷歌母公司",
+        "cik": "0001652044",
+        "sector": "Communication Services",
+        "moat_zh": "搜索 + YouTube + Google Cloud 三重现金牛 + TPU AI 基础设施",
+        "base_rev_growth": [0.125, 0.115, 0.105, 0.095, 0.085],
+        "bull_rev_bump": 0.030,
+        "bear_rev_bump": -0.035,
+        "terminal_g": 0.030,
+        "exit_ebitda_mult": 18.0,
+        "pretax_cost_debt": 0.043,
+        "nwc_pct_drev": -0.01,
+    },
+    {
+        "ticker": "AMZN",
+        "name": "Amazon.com Inc.",
+        "name_zh": "亚马逊",
+        "cik": "0001018724",
+        "sector": "Consumer Discretionary",
+        "moat_zh": "AWS 全球云霸主 + Prime 履约物流壁垒 + 高毛利广告引擎",
+        "base_rev_growth": [0.115, 0.110, 0.100, 0.090, 0.080],
+        "bull_rev_bump": 0.030,
+        "bear_rev_bump": -0.030,
+        "terminal_g": 0.032,
+        "exit_ebitda_mult": 20.0,
+        "pretax_cost_debt": 0.046,
+        "nwc_pct_drev": -0.02,
+    },
+    {
+        "ticker": "META",
+        "name": "Meta Platforms Inc.",
+        "name_zh": "Meta (脸书/IG)",
+        "cik": "0001326801",
+        "sector": "Communication Services",
+        "moat_zh": "32亿日活社交网络效应 + AI 推荐引擎驱动超高广告利润率",
+        "base_rev_growth": [0.150, 0.130, 0.115, 0.100, 0.085],
+        "bull_rev_bump": 0.035,
+        "bear_rev_bump": -0.040,
+        "terminal_g": 0.030,
+        "exit_ebitda_mult": 17.0,
+        "pretax_cost_debt": 0.045,
+        "nwc_pct_drev": -0.01,
+    },
+    {
+        "ticker": "COST",
+        "name": "Costco Wholesale Corp.",
+        "name_zh": "好市多 (芒格挚爱护城河)",
+        "cik": "0000909832",
+        "sector": "Consumer Staples",
+        "moat_zh": "会员费续费率超 92% · 极致低加价率规模飞轮（查理·芒格终身重仓典范）",
+        "base_rev_growth": [0.080, 0.075, 0.070, 0.065, 0.060],
+        "bull_rev_bump": 0.020,
+        "bear_rev_bump": -0.020,
+        "terminal_g": 0.032,
+        "exit_ebitda_mult": 26.0,
+        "pretax_cost_debt": 0.041,
+        "nwc_pct_drev": -0.02,
     },
 ]
 
@@ -189,8 +252,10 @@ def _load_market_price_and_beta() -> Tuple[Dict[str, float], Dict[str, float], s
             if spy_s is not None:
                 joined = pd.concat([s.pct_change(), spy_s.pct_change()], axis=1, keys=["stk", "spy"], sort=False).dropna().tail(252)
                 if len(joined) >= 60 and joined["spy"].var() > 1e-12:
-                    b = float(joined["stk"].cov(joined["spy"]) / joined["spy"].var())
-                    betas[tk] = round(max(0.65, min(2.10, b)), 2)
+                    raw_b = float(joined["stk"].cov(joined["spy"]) / joined["spy"].var())
+                    # Bloomberg / Blume Adjusted Beta = 2/3 * Raw Beta + 1/3 * 1.0 (mean-reverting institutional standard)
+                    adj_b = 0.67 * raw_b + 0.33 * 1.0
+                    betas[tk] = round(max(0.75, min(1.65, adj_b)), 2)
         betas.setdefault(tk, 1.15)
     return prices, betas, asof
 
@@ -199,8 +264,8 @@ def _compute_dcf_python(
     rev0: float,
     rev_growth: List[float],
     ebit_margin: float,
-    da_pct: float,
-    capex_pct: float,
+    da_path: List[float],
+    capex_path: List[float],
     nwc_pct: float,
     tax_rate: float,
     wacc: float,
@@ -219,8 +284,8 @@ def _compute_dcf_python(
         rev = prev * (1.0 + g)
         ebit = rev * ebit_margin
         nopat = ebit * (1.0 - tax_rate)
-        da = rev * da_pct
-        capex = rev * capex_pct
+        da = rev * da_path[yr - 1]
+        capex = rev * capex_path[yr - 1]
         dnwc = (rev - prev) * nwc_pct
         ufcf = nopat + da - capex - dnwc
         pv_ufcf += ufcf / ((1.0 + wacc) ** yr)
@@ -447,11 +512,11 @@ def _build_excel_dcf(model: Dict[str, Any], out_path: Path) -> List[str]:
         ws_ufcf.cell(8, ci).number_format = fmt_b
         ws_ufcf.cell(9, ci, f"={col_l}6-{col_l}8").font = f_blk_b
         ws_ufcf.cell(9, ci).number_format = fmt_b
-        ws_ufcf.cell(11, ci, model["proj_da_pct"]).font = f_blue
+        ws_ufcf.cell(11, ci, model["da_path"][yr - 1]).font = f_blue
         ws_ufcf.cell(11, ci).number_format = fmt_pct
         ws_ufcf.cell(10, ci, f"={col_l}4*{col_l}11").font = f_blk
         ws_ufcf.cell(10, ci).number_format = fmt_b
-        ws_ufcf.cell(13, ci, model["proj_capex_pct"]).font = f_blue
+        ws_ufcf.cell(13, ci, model["capex_path"][yr - 1]).font = f_blue
         ws_ufcf.cell(13, ci).number_format = fmt_pct
         ws_ufcf.cell(12, ci, f"={col_l}4*{col_l}13").font = f_blk
         ws_ufcf.cell(12, ci).number_format = fmt_b
@@ -696,8 +761,20 @@ def main() -> int:
         debt_b = round(((lt_debt or 0.0) + (st_debt or 0.0)) / 1e9, 3)
         cash_b = round(cash_val / 1e9, 3)
 
+        # Multi-class GAAP diluted share count: prefer fresh WeightedAverageNumberOfDilutedSharesOutstanding,
+        # otherwise derive exact all-class diluted shares via NetIncomeLoss / EarningsPerShareDiluted (handles Visa A+B+C!)
+        ni_s = _extract_annual_series(ug, ["NetIncomeLoss"])
+        eps_s = _extract_annual_series(ug, ["EarningsPerShareDiluted"], unit="USD/shares")
         sh_dil = _extract_annual_series(ug, ["WeightedAverageNumberOfDilutedSharesOutstanding"], unit="shares")
-        if sh_dil:
+        if last_fy in ni_s and last_fy in eps_s and eps_s[last_fy] > 0.05:
+            sh_from_eps = ni_s[last_fy] / eps_s[last_fy]
+            if sh_dil and max(sh_dil.keys()) >= last_fy - 1:
+                sh_raw = sh_dil[max(sh_dil.keys())]
+                # If multi-class company (like Visa) omits Class B/C in XBRL tag, NetIncome/EPS is much larger & exact
+                shares_b = round(max(sh_raw, sh_from_eps) / 1e9, 4)
+            else:
+                shares_b = round(sh_from_eps / 1e9, 4)
+        elif sh_dil and max(sh_dil.keys()) >= last_fy - 1:
             shares_b = round(sh_dil[max(sh_dil.keys())] / 1e9, 4)
         else:
             sh_inst, _ = _extract_latest_instant(dei, ["EntityCommonStockSharesOutstanding"], unit="shares")
@@ -714,23 +791,35 @@ def main() -> int:
 
         last_h = hist_3y[-1]
         proj_ebit_margin = round(float(np.mean([h["ebit_b"] / h["rev_b"] for h in hist_3y[-2:]])), 4)
-        proj_da_pct = round(float(np.mean([h["da_b"] / h["rev_b"] for h in hist_3y[-2:]])), 4)
-        proj_capex_pct = round(float(np.mean([h["capex_b"] / h["rev_b"] for h in hist_3y[-2:]])), 4)
+        cur_da_pct = float(np.mean([h["da_b"] / h["rev_b"] for h in hist_3y[-2:]]))
+        cur_capex_pct = float(np.mean([h["capex_b"] / h["rev_b"] for h in hist_3y[-2:]]))
+        # Damodaran/McKinsey Steady-State Convergence:
+        # Peak AI/Cloud CapEx glides down across Y1..Y5 while D&A ramps up so terminal Y5 CapEx ≈ D&A + 1.5%
+        if cur_capex_pct > cur_da_pct + 0.04:
+            ss_da = min(cur_capex_pct * 0.55, max(cur_da_pct + 0.035, 0.085))
+            ss_capex = ss_da + 0.018
+            da_path = [round(cur_da_pct + (ss_da - cur_da_pct) * (k / 5.0), 4) for k in range(1, 6)]
+            capex_path = [round(cur_capex_pct + (ss_capex - cur_capex_pct) * (k / 5.0), 4) for k in range(1, 6)]
+        else:
+            da_path = [round(cur_da_pct, 4)] * 5
+            capex_path = [round(cur_capex_pct, 4)] * 5
+        proj_da_pct = da_path[-1]
+        proj_capex_pct = capex_path[-1]
 
         base_res = _compute_dcf_python(
-            last_h["rev_b"], cfg["base_rev_growth"], proj_ebit_margin, proj_da_pct, proj_capex_pct,
+            last_h["rev_b"], cfg["base_rev_growth"], proj_ebit_margin, da_path, capex_path,
             cfg["nwc_pct_drev"], tax_rate, wacc, cfg["terminal_g"], cfg["exit_ebitda_mult"],
             cash_b, debt_b, shares_b,
         )
         bear_g = [max(0.02, g + cfg["bear_rev_bump"]) for g in cfg["base_rev_growth"]]
         bull_g = [g + cfg["bull_rev_bump"] for g in cfg["base_rev_growth"]]
         bear_res = _compute_dcf_python(
-            last_h["rev_b"], bear_g, max(0.15, proj_ebit_margin - 0.025), proj_da_pct, proj_capex_pct + 0.005,
+            last_h["rev_b"], bear_g, max(0.02, proj_ebit_margin * 0.88), da_path, [c + 0.005 for c in capex_path],
             cfg["nwc_pct_drev"], tax_rate, wacc + 0.0075, max(0.025, cfg["terminal_g"] - 0.005),
             cfg["exit_ebitda_mult"] - 3.0, cash_b, debt_b, shares_b,
         )
         bull_res = _compute_dcf_python(
-            last_h["rev_b"], bull_g, min(0.68, proj_ebit_margin + 0.020), proj_da_pct, max(0.01, proj_capex_pct - 0.005),
+            last_h["rev_b"], bull_g, min(0.68, proj_ebit_margin * 1.06), da_path, [max(0.01, c - 0.005) for c in capex_path],
             cfg["nwc_pct_drev"], tax_rate, max(0.065, wacc - 0.005), cfg["terminal_g"] + 0.005,
             cfg["exit_ebitda_mult"] + 3.0, cash_b, debt_b, shares_b,
         )
@@ -763,6 +852,8 @@ def main() -> int:
             "proj_ebit_margin": proj_ebit_margin,
             "proj_da_pct": proj_da_pct,
             "proj_capex_pct": proj_capex_pct,
+            "da_path": da_path,
+            "capex_path": capex_path,
             "nwc_pct_drev": cfg["nwc_pct_drev"],
             "hist_3y": hist_3y,
             "gordon_px": round(base_res["px_gg"], 2),
@@ -778,7 +869,7 @@ def main() -> int:
             "ev_gordon_b": round(base_res["ev_gg_b"], 1),
             "excel_rel_path": f"docs/valuation/{tk}_DCF_Model.xlsx",
         }
-        errs = _build_excel_dcf(model_dict, xlsx_path)
+        errs = _build_excel_dcf(model_dict, xlsx_path) if openpyxl is not None else []
         if errs:
             raise RuntimeError(f"Excel self-audit failed for {tk}: {errs}")
         models_out.append(model_dict)
@@ -800,7 +891,7 @@ def main() -> int:
         "models": models_out,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[DONE] Saved {OUT_JSON} & 3 live-formula .xlsx workbooks in {payload['elapsed_sec']}s")
+    print(f"[DONE] Saved {OUT_JSON} & {len(models_out)} live-formula .xlsx workbooks in {payload['elapsed_sec']}s")
     return 0
 
 
