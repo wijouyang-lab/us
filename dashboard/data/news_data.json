@@ -1,16 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T09:51:42Z",
+  "generated_at": "2026-12-28T10:06:44Z",
   "market_news": [
     {
       "headline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
-      "datetime": 1798450531,
+      "datetime": 1798452259,
       "summary": "Trump said a military facility in Cuba was used to build attack drones that could threaten the U.S., and warned of a more severe response if Cuba made offensive moves.",
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "特朗普称美国对古巴发动“精确打击”",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba strike: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "datetime": 1798451946,
+      "summary": "Inflation worries continue to weigh on the U.S. market, while legislation to tighten tech curbs on China could stoke tensions between the top two economies.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于交易员权衡古巴罢工，股票期货在 2026 年最后一个交易周开始下跌：实时更新",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Investors Just Got a $130 Billion Warning About President Trump's Economy",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPR1JqVHFkaEhVNnQ1bWlwWHFYeVFJVk9ubHVqamlVV0RGZEc5UWJMOE5xR1JHcXdPeGdUWktBYlBKWkZPbzkwVFZzTHhIb2NHZWNacjBUOUlnU2V4eHhuTHZ0bndfdHlCMEZ0RmNiR3NVdm5FRWlDMDVpVVBicFUtOVBCSVM3T3AzQUF3UDlJY3BWQ0dOYTZvMnNtYmJ5REhuV05ESQ?oc=5",
+      "datetime": 1798451281,
+      "summary": "Stock Market Investors Just Got a $130 Billion Warning About President Trump's Economy The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -31,17 +52,6 @@
       "summary": "Stock futures fall after U.S. strikes Cuba (SPX) Seeking Alpha",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba strike: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
-      "datetime": 1798448240,
-      "summary": "Inflation worries continue to weigh on the U.S. market, while legislation to tighten tech curbs on China could stoke tensions between the top two economies.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于交易员权衡古巴罢工，股票期货在 2026 年最后一个交易周开始下跌：实时更新",
       "sector_impacts": []
     },
     {
@@ -78,14 +88,20 @@
     },
     {
       "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSHpRLXZBQ0dXQnF2a3kxMEh0NVJZLW9kSXdGbUZnbHh1NWZHNjdTTXY0WDNjcExrQ050Y1ZydEZQWDZOX25SY2dOM3ZmeWVnV0E2RWxBbXc2OVlnMDJhWTdESmlzWjBsTnB6eWpfTjRIdHcwd2FxZ2V3ZmZMUEtXcUtPNHF2bnBIbi1BeTFRdW1IV3Q3dW5GNFBGWGliQlFC?oc=5",
-      "datetime": 1798443602,
-      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 The Motley Fool",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcGJEU21GdVZoSFdRU2VDa2J4MDU3TS03aVR3b0EzZmJydmpYYzNnQjBxQ3dfMHVScEU1aGNIT0l1N1U5Vk1oNFdfc3cyd3BMTjJZSndKM2lCZG5neEhkdXdSLUl5TUNQbHY2NF9mc0Joc0ROYTVMSXNVNVBJS1JSX1ZXWjVVR3M?oc=5",
+      "datetime": 1798444800,
+      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 Nasdaq",
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
       "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
         {
           "ticker": "XLF",
           "name_zh": "金融",
@@ -124,17 +140,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "2027 年世界超级富豪如何投资——以及他们在避免什么",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market Could Start 2027 With Something It Hasn't Faced in 25 Years. History Says How Stocks Tend to Do.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQLWxQYUw5TUhhX0RrcENtT3hjN0FJRlZ6ODBQWjd1ZWpSRGYzOFN6NEZLSjlKeFdDMUVjMTFyU29YaVhvVE5uMmQ1aWpyZ2NvMHhiSG1qYTJ3Y0JINGp6ajJ3SFYzSzEteHNJcElzYmliOEVFaWp5Ym82UThodUlzN3FEeHlJWnMtOTFEYUx0MDNvMHBVem5pN1kwMmJldnpzMWhMeWpndFA4N3dsZEljMHRHMkIzSnUybEpxZWM2MkFQWWQ5TzNJRDJ0RnpSVVZPdTJzNi13alZ6MmRRZHI4R3Fma0E1dE42OGc?oc=5",
-      "datetime": 1798434481,
-      "summary": "The Stock Market Could Start 2027 With Something It Hasn't Faced in 25 Years. History Says How Stocks Tend to Do. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2027 年股市可能会面临 25 年来从未遇到过的情况。历史告诉我们股票的走势。",
       "sector_impacts": []
     },
     {
@@ -320,17 +325,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Pro-Netanyahu protesters clash with Israeli police, set fires",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/27/pro-netanyahu-protesters-clash-with-israeli-police-set-fires.html",
-      "datetime": 1798355461,
-      "summary": "Prime Minister Gadi Eisenkot ​has said he would ensure the right to protest but has vowed to crack down on the ensuing violence.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "支持内塔尼亚胡的抗议者与以色列警察发生冲突并纵火",
-      "sector_impacts": []
-    },
-    {
       "headline": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
@@ -342,14 +336,25 @@
       "sector_impacts": []
     },
     {
-      "headline": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+      "headline": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-      "datetime": 1798319080,
-      "summary": "Cruise passengers spotted a U.S. Navy ship off Cuba on Christmas Eve as U.S. officials weighed possible military options.",
+      "url": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
+      "datetime": 1798315520,
+      "summary": "The first of three planned pauses in fighting for the holidays ended at 2101 GMT on Friday, just over an hour before the attack was reported.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "第一次圣诞节停火结束后不久，俄罗斯用导弹袭击基辅",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Goldman Sachs says these stocks are too attractive to ignore in 2027",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/26/goldmans-attractive-stocks-in-2027.html",
+      "datetime": 1798293392,
+      "summary": "Goldman Sachs named a host of stocks that it said are compelling in 2027.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着对袭击的担忧加剧，美国海军军舰在古巴附近被发现",
+      "headline_cn": "高盛表示，这些股票在 2027 年的吸引力太大，不容忽视",
       "sector_impacts": []
     }
   ],
@@ -1627,6 +1632,30 @@
         ]
       },
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLU",
         "name_zh": "公用事业",
         "bullish_count": 1,
@@ -1675,10 +1704,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bullish",
             "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
