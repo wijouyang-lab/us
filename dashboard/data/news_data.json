@@ -1,7 +1,28 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T17:36:56Z",
+  "generated_at": "2026-12-28T17:51:51Z",
   "market_news": [
+    {
+      "headline": "Powerful storms bring heavy rain and snow to the U.S. East and West coasts",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/noreaster-storms-us-east-west-coast.html",
+      "datetime": 1798480163,
+      "summary": "The flight-tracking service FlightAware reported more than 800 cancellations and more than 1,100 delays in the U.S. on Monday.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1798480074,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等",
+      "sector_impacts": []
+    },
     {
       "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
       "source": "CNBC Finance",
@@ -24,17 +45,6 @@
           "reason": "能源/原油利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1798478625,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等",
-      "sector_impacts": []
     },
     {
       "headline": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
@@ -123,39 +133,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Powerful storms bring heavy rain and snow to the U.S. East and West coasts",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/noreaster-storms-us-east-west-coast.html",
-      "datetime": 1798475563,
-      "summary": "The flight-tracking service FlightAware reported more than 800 cancellations and more than 1,100 delays in the U.S. on Monday.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYmNuZE5BdkZkcWdCa0pjNzNjWDdvTWpOZkNWblV5ZjdpTW0zajl5QjlWYTd2S3FnbEJ0SzBoSlRfc0tIOVQ1QjVuLVVlUzhtci1ROVFfRnI5NFRualpJUnZWSEhoWURweWxFeWQzcGNPdXFhaUVhbmpDay0xOFd2SjFoNVhidjlmZllNY0p6dE1LQQ?oc=5",
-      "datetime": 1798474800,
-      "summary": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bearish",
-          "reason": "原材料/金属利空承压"
-        }
-      ]
-    },
-    {
       "headline": "US attack on Cuba pressures world stocks, lifts dollar",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
@@ -174,6 +151,23 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVENRVEx1T0dLTXQ5VkFXNHhoNG5rVDNtV3RwbUlURk10ZlhfSnVwcGNrc21FdVo4N2VSLVdndDlBSDRBTlExVW9vWG5SbEZYRy1hZ2RLUTNWdHU1cTNhRHF3S0pja1pSRGJoNkpmX21NVUlzcmk0ck8wLUMxeWs2T1BuSWItXy1WVGZkQW0zRWZfU2dvMEtBOUtkc2NlTVliWWR5cmtGeE5idE9BeThnWA?oc=5",
+      "datetime": 1798473603,
+      "summary": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls The Motley Fool",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
+        }
+      ]
     },
     {
       "headline": "Two travel stocks on Josh Brown's list are giving investors a new buying opportunity into 2027",
@@ -405,13 +399,14 @@
       ]
     },
     {
-      "headline": "US Stocks Rode an Earnings Boom in 2026. What’s Next?",
-      "source": "Morningstar",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdDI1OGtUSzlvbC12cE5fVEtmLXpHaU02cHN2WEhfeXZuMjQ5eTBCQUktLVdLSXQ2NDJyX0k0RTlSNHJycWlOOFNjMC1DV0tvbUszVkxBTnhQaWwxTU5RN3lCb1NQdS1iWDJ3MEZEbGxhRTJpSHZfaEtRcDVIWTluWmoydlFCdWFvT2NObFBIc1dXQQ?oc=5",
-      "datetime": 1798455600,
-      "summary": "US Stocks Rode an Earnings Boom in 2026. What’s Next? Morningstar",
+      "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbUc0V0l1bHFwQXpkZWtIdUhOOUFwQndJcUNyMi1RUjhhYTVuc1R4NjBHSXVUMlYxM01EWHJjUE9XcXdQdjhUTXZmVjNTOEpna2hKNGNhUWVoaEJ3V2FQOVo0OVNBRm9XTjQ2M3REbFh5N0xqM192clVjVjMyQmRyZ0Z6MHIwYlJmTWNUZG5aS182aTk1YnM4RnhxSjgwSFUydVVwdTFQa082RGMxOW95QTl3TXpZNlE?oc=5",
+      "datetime": 1798453920,
+      "summary": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027. Nasdaq",
       "sentiment": "neutral",
       "market_relevant": true,
+      "headline_cn": "股市 40 年来第五次发生变化。历史表明这将在 2027 年发生。",
       "sector_impacts": []
     }
   ],
@@ -1568,6 +1563,30 @@
     "sectors_covered": 8,
     "top_bullish": [
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 4,
+        "bearish_count": 3,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Wall St falls as China chip bill, Cuba strikes rattle markets",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLC",
         "name_zh": "通信服务",
         "bullish_count": 1,
@@ -1606,20 +1625,6 @@
             "dir": "bullish",
             "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
             "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "专栏：美国麻疹死灰复燃的隐性经济成本",
-            "reason": "必选消费利好催化"
           }
         ]
       }
@@ -1688,8 +1693,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 4,
-        "bearish_count": 4,
-        "net_score": 0,
+        "bearish_count": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
