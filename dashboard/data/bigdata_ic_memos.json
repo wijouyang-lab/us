@@ -3,15 +3,16 @@
   "generated_at": "2026-12-28T16:30:00Z",
   "asof_date": "2026-12-28",
   "data_sources": [
-    "Bigdata.com / FactSet Company Tearsheets (2026-12-28)",
-    "Quartr Earnings Call Transcripts (Q3/Q4 2026 & Q1 FY27)",
+    "Bigdata.com / FactSet Company Tearsheets (2026-12-28 · 12 Flagship US Stocks)",
+    "Quartr Earnings Call Transcripts & Slides (Q3/Q4 2026 & Q1 FY27)",
     "Zacks Equity Research & Emergen Research (Sep–Dec 2026)",
     "ORTEX Daily Securities-Lending Short Interest",
-    "SEC EDGAR Audited 10-K XBRL & 7-Giant Live-Formula DCF Desk"
+    "SEC EDGAR Audited 10-K XBRL & 12-Stock Live-Formula DCF Desk"
   ],
   "memos": [
     {
       "ticker": "MSFT",
+      "tier": "MAG7",
       "name_zh": "微软公司 (Microsoft Corp.)",
       "rp_entity_id": "228D42",
       "stance": "OVERWEIGHT_ACCUMULATE",
@@ -48,6 +49,7 @@
     },
     {
       "ticker": "NVDA",
+      "tier": "MAG7",
       "name_zh": "英伟达 (NVIDIA Corp.)",
       "rp_entity_id": "E09E2B",
       "stance": "TACTICAL_BUY_WITH_GUARD",
@@ -84,6 +86,7 @@
     },
     {
       "ticker": "GOOGL",
+      "tier": "MAG7",
       "name_zh": "谷歌母公司 (Alphabet Inc.)",
       "rp_entity_id": "4A6F00",
       "stance": "DEEP_VALUE_ACCUMULATE",
@@ -120,6 +123,7 @@
     },
     {
       "ticker": "META",
+      "tier": "MAG7",
       "name_zh": "Meta (脸书 / Instagram)",
       "rp_entity_id": "12E454",
       "stance": "HOLD_WATCH_SPLIT",
@@ -156,6 +160,7 @@
     },
     {
       "ticker": "AMZN",
+      "tier": "MAG7",
       "name_zh": "亚马逊 (Amazon.com Inc.)",
       "rp_entity_id": "0157B1",
       "stance": "HOLD_CAPEX_WATCH",
@@ -192,6 +197,7 @@
     },
     {
       "ticker": "AAPL",
+      "tier": "MAG7",
       "name_zh": "苹果公司 (Apple Inc.)",
       "rp_entity_id": "D8442A",
       "stance": "WAIT_PULLBACK_OVERVALUED",
@@ -228,6 +234,7 @@
     },
     {
       "ticker": "COST",
+      "tier": "MAG7",
       "name_zh": "好市多 (Costco · 芒格挚爱护城河)",
       "rp_entity_id": "B8EF97",
       "stance": "WAIT_PULLBACK_OVERVALUED",
@@ -261,6 +268,191 @@
       "debate_r1_bear": "空头一辩：确定性已经被市场定价到 48.1x P/E（P/FCF 49.4x），远高于历史中枢 33x；在 4.25% 无风险利率环境下，2% 的自由现金流收益率毫无性价比。",
       "debate_r2_rebuttal": "二辩交锋：多头认为好市多享有永久稀缺溢价、很难跌回 30x；空头指出 2022–2023 年利率飙升期好市多也曾经历 -25% 以上估值消化，坚持纪律只在市场系统性恐慌砸出『黄金坑』时买入。",
       "cio_plan_zh": "【CIO 终审】加入永久核心观察池、耐心等黄金坑（WAIT）：$1,060 不追高；理想长期建仓带为 $750–$850（对应 ~35x P/E，若市场系统性回撤 20%+ 则是绝佳买点）；下次财报 2027-03-04 跟踪核心毛利率与同店增速。"
+    },
+    {
+      "ticker": "ADBE",
+      "tier": "HIDDEN_CHAMP",
+      "name_zh": "奥多比 (Adobe · 巴菲特+食人族双共振)",
+      "rp_entity_id": "C9881C",
+      "stance": "DEEP_VALUE_BATTLEGROUND",
+      "stance_zh": "7.9x P/FCF 深度价值 vs AI 颠覆博弈 (WATCH/SCALE)",
+      "last_price": 207.88,
+      "market_cap_b": 80.9,
+      "range_52w": "$190.12 – $356.68 (10.7%低位)",
+      "ttm_pe": 11.32,
+      "gross_margin_pct": 88.8,
+      "op_margin_pct": 35.4,
+      "dcf_base_px": 405.49,
+      "dcf_upside_pct": 93.7,
+      "street_target_mean": 240.39,
+      "street_target_range": "$175 – $300",
+      "street_ratings": "27 Buy / 30 Hold / 7 Sell",
+      "short_interest_pct": 4.72,
+      "next_earnings_date": "2027-03-11",
+      "next_earnings_period": "Q1 FY27 (73天后)",
+      "headline_zh": "同时入选巴菲特与芒格食人族双榜！7.9x P/FCF + 89% 毛利，但 FY27 ARR 增速骤降至 3% 引发 AI 护城河大考",
+      "key_facts": [
+        "财务印钞机成色惊人：毛利率 88.8%、CapEx 占比仅 0.86%、年净回购缩股率 6.35%；TTM P/E 仅 11.32x、P/FCF 仅 7.89x（12.7% 自由现金流收益率！），远低于 5% 温和增速假设下的 DCF 基准价 $405.49。",
+        "暴跌真相（2026-12-09 Q4 业绩指引）：管理层指引 FY27 营收 $27.9–28.1B、Non-GAAP EPS $28.00–$28.20（仅 7.4x 远期市盈率！），但坦承核心 Creativity 订阅收入『基本持平』，期末 ARR 增速从 10.2% 骤降至 ~3%。",
+        "AI 转型进度：AI-first 营收 FY26 破 $4.5 亿（+200%+），指引 FY27 破 $8.5 亿，但相对 $27.5B 总 ARR 体量尚小，需直面 OpenAI / Midjourney / Canva 围剿。"
+      ],
+      "roundtable": {
+        "buffett_zh": "7.9x 自由现金流 + 88.8% 毛利率 + 6.4% 每年注销股本，只要 Creative Cloud 专业用户不发生雪崩式流失，这就是典型『烟蒂价买顶级软件现金牛』；但必须警惕生成式 AI 对护城河的慢侵蚀。",
+        "druckenmiller_zh": "股价跌到 52 周 10.7% 冰点位且 30 位分析师看 Hold，悲观预期已高度拥挤；但左侧接飞刀容易磨时间，建议等 3 月 11 日 Q1 FY27 证实 Creativity 企稳再右侧加仓。",
+        "burry_zh": "核心警示：当一家软件霸主的 ARR 增速从双位数断崖跌至 3%，估值杀往往不是一天结束——4.72% 空头占比说明市场仍在交易『AI 替代座席』叙事，绝不可一次性重仓。"
+      },
+      "debate_r1_bull": "多头一辩：即便按 FY27 仅 3% 增速计算，7.4x Non-GAAP P/E + 12.7% 自由现金流收益率几乎已按『业务萎缩』定价，巨额回购将在低位加速吃掉股本，Acrobat + CXO 仍保持中高个位数至双位数增长。",
+      "debate_r1_bear": "空头一辩：核心创意云占订阅收入超 70%，若 AI 生成工具令个人与中小企业不再续费 Photoshop/Illustrator，『价值股』可能演变为下一个传统软件价值陷阱。",
+      "debate_r2_rebuttal": "二辩交锋：多头强调 GenStudio 与企业合规 Firefly 版权保护在 B 端不可替代；空头坚持在看到净新增 ARR 拐点前，卖方一致目标价 $240（+15%）已反映市场谨慎态度。",
+      "cio_plan_zh": "【CIO 终审】高赔率价值博弈 · 轻仓观察（≤4% 试探仓位）：$190–$210 区间仅以极轻仓位分批配置或通过巴菲特/食人族分散篮子持有；证伪红线：若 2027-03-11 财报 Creativity 订阅转为负增长或收盘有效跌破 $185，立即止损。"
+    },
+    {
+      "ticker": "FICO",
+      "tier": "HIDDEN_CHAMP",
+      "name_zh": "费埃哲 (Fair Isaac · 食人族 #5 信用垄断)",
+      "rp_entity_id": "A247F5",
+      "stance": "CONTRARIAN_BUY_HIGH_SI",
+      "stance_zh": "暴跌 64% 冰点反转 · 高逼空赔率 (CONTRARIAN BUY)",
+      "last_price": 639.02,
+      "market_cap_b": 13.7,
+      "range_52w": "$586.05 – $1,780.00 (4.4%极低位)",
+      "ttm_pe": 17.42,
+      "gross_margin_pct": 86.1,
+      "op_margin_pct": 49.9,
+      "dcf_base_px": 864.29,
+      "dcf_upside_pct": 36.1,
+      "street_target_mean": 964.44,
+      "street_target_range": "$650 – $1,680",
+      "street_ratings": "14 Buy / 7 Hold / 0 Sell",
+      "short_interest_pct": 11.35,
+      "next_earnings_date": "2027-01-27",
+      "next_earnings_period": "Q1 FY27 (30天后)",
+      "headline_zh": "从 $1,780 腰斩再腰斩至 17.4x P/E！FHFA 引入 VantageScore 引发 11.4% 极高做空，但华尔街 0 Sell 看至 $964",
+      "key_facts": [
+        "极端错杀估值：股价从 52 周高点 $1,780 暴跌 -64% 至 $639.02（仅处 4.4% 底部！），TTM P/E 从历史 60–79x 骤降至 17.42x、P/FCF 仅 12.81x；毛利率高达 86.1%、营业利润率 49.9%、年净回购缩股 6.40%。",
+        "暴跌导火索：FHA 自 2027 年 1 月 1 日起允许房贷机构在 Classic FICO 之外选用 VantageScore 4.0，导致 FICO 2027 年被迫冻结批发套餐提价，叠加软件云托管成本上升压低软件分部利润率（32%→28%）。",
+        "多头底牌：新一代 FICO Score 10T 采纳机构同比翻倍至 84 家（覆盖 $684B 房贷发放量），在首次购房者预测精度上领先竞品 10%+；11.35% 的超高空头占比一旦业绩超预期极易触发剧烈逼空！"
+      ],
+      "roundtable": {
+        "buffett_zh": "86% 毛利率 + 50% 营业利润率 + 几乎零 CapEx（0.44%）的信用评分基础设施，过去 60x P/E 买不下手，如今监管恐慌砸到 17.4x P/E（较保守 DCF $864 折价 36%），正是『坏消息降临好公司』的经典击球区。",
+        "druckenmiller_zh": "11.35% 空头比例 + 0 个卖方 Sell 评级 + 1 月 27 日 Q1 财报即将检验 2027 房贷份额，一旦管理层证明银行切换 VantageScore 速度极慢，将上演教科书级逼空反转。",
+        "burry_zh": "高度警惕两点：监管层（FHFA/FHA）已实质性打破独家垄断，过去那种每年提价 20% 的超级红利已成过去式；且负债叠加高做空说明机构在重估长期定价权上限。"
+      },
+      "debate_r1_bull": "多头一辩：银行风控系统切换评分模型涉及极高合规与二级市场 MBS 定价摩擦，Score 10T 反而加速绑定大行；17.4x P/E + 6.4% 净回购即便零提价也能靠量增与缩股提供极强回报，华尔街目标价 $964（+51%）。",
+      "debate_r1_bear": "空头一辩：市场之前给 65x P/E 是按『无限提价垄断』估值，如今价格冻结叠加软件分部利润率连降两年，短期估值中枢可能长期徘徊在 15–20x。",
+      "debate_r2_rebuttal": "二辩交锋：多头指出 12.8x P/FCF 与 0.4% CapEx 已把『提价受限』充分计入价格；空头建议严格等到 1 月 27 日 Q1 FY27 财报确认 1 月 1 日新规落地后的真实市占率再重仓。",
+      "cio_plan_zh": "【CIO 终审】高赔率逆向观察（≤4% 轻仓试水）：$590–$645 区间极轻仓埋伏，等待 2027-01-27 财报催化；证伪红线：若收盘有效跌破 52 周低点 $580 或管理层下调 FY27 评分收入指引，无条件止损。"
+    },
+    {
+      "ticker": "DECK",
+      "tier": "HIDDEN_CHAMP",
+      "name_zh": "德克斯户外 (Deckers · 食人族 #1 · HOKA/UGG)",
+      "rp_entity_id": "4595EF",
+      "stance": "DEEP_VALUE_CANNIBAL",
+      "stance_zh": "10x P/E + 10% 回购收益率 · 黄金食人族 (BUY)",
+      "last_price": 75.63,
+      "market_cap_b": 10.1,
+      "range_52w": "$71.44 – $122.29 (8.3%低位)",
+      "ttm_pe": 10.00,
+      "gross_margin_pct": 58.9,
+      "op_margin_pct": 23.6,
+      "dcf_base_px": 147.62,
+      "dcf_upside_pct": 93.3,
+      "street_target_mean": 97.20,
+      "street_target_range": "$70 – $137",
+      "street_ratings": "26 Buy / 24 Hold / 7 Sell",
+      "short_interest_pct": 6.86,
+      "next_earnings_date": "2027-01-28",
+      "next_earnings_period": "Q3 FY27 (31天后)",
+      "headline_zh": "芒格食人族 #1！仅 10.0x P/E + 58.9% 毛利 + $10 亿回购（占市值 10%！），股价被增速换挡砸出深度折价",
+      "key_facts": [
+        "极罕见低估值高盈利组合：市值仅 $10.1B，毛利率 58.9%、营业利润率 23.6%、TTM P/E 仅 10.00x、P/FCF 仅 9.59x（10.4% 自由现金流收益率），且管理层指引 FY27 实施 $10 亿股票回购（一年直接吃掉 ~10% 流通股！）。",
+        "最新业绩与指引：上季 EPS 大超预期 +13.41%，管理层将 FY27 EPS 指引上调至 $7.80–$7.95（含 $0.52 关税退税，剔除后核心营利率仍 >21.5%），对应远期市盈率仅 9.6x。",
+        "承压原因：管理层将 FY27 营收指引小幅下调至 $5.70–$5.725B（原 $5.86–$5.91B），HOKA 增速由双位数换挡至高个位数，UGG 降至低个位数，引发空头占比升至 6.86%。"
+      ],
+      "roundtable": {
+        "buffett_zh": "零负债账面 + 59% 毛利率 + 23.6% 营业利润率 + 9.6x 远期市盈率，同时公司用自由现金流一年注销 10% 股本——这就是查理·芒格梦寐以求的『低估值超级食人族』！",
+        "druckenmiller_zh": "HOKA 从爆发成长股切换为稳健消费现金牛的杀估值阶段已近尾声（8.3% 低位 + 6.86% 空头），1 月 28 日冬季旺季 Q3 FY27 财报（UGG 主场）是绝佳反转催化剂。",
+        "burry_zh": "需核查两大风险：若剔除 $0.52 一次性关税退税，毛利率将从 58.5% 回落至 57%；且运动鞋服属可选消费品，若 HOKA 面临 On Holding / Nike 强势反扑，品牌生命周期风险不容忽视。"
+      },
+      "debate_r1_bull": "多头一辩：哪怕 HOKA 今后每年只增长 7–8%，10x P/E 叠加每年 8%–10% 净股本注销，仅靠内生 EPS 复利就能实现 15%+ 年化回报，DCF 基准价 $147.62、华尔街目标价 $97.20（+28.5%）。",
+      "debate_r1_bear": "空头一辩：上季营收微幅不及预期 (-1.72%) 且下调全年营收指引，鞋服股一旦失去高成长光环，往往在 9–12x 区间底部横盘数个季度。",
+      "debate_r2_rebuttal": "二辩交锋：多头指出 10% 级别的真实净回购在横盘期反而对长期股东最有利（低价注销更多股份）；空头提醒需紧盯 1 月 28 日 Q3 财报中 HOKA 直营 DTC 增速与库存周转。",
+      "cio_plan_zh": "【CIO 终审】食人族核心深度价值标的（分批布局 ≤5%）：$71–$78 区间具备极佳赔率，静待 2027-01-28 Q3 旺季财报验证；证伪红线：若 HOKA 转为负增长或收盘有效跌破 $68，立刻止损。"
+    },
+    {
+      "ticker": "DHI",
+      "tier": "HIDDEN_CHAMP",
+      "name_zh": "霍顿房屋 (D.R. Horton · 巴菲特实盘+食人族 #9)",
+      "rp_entity_id": "06EF42",
+      "stance": "CYCLICAL_VALUE_RATE_GUARD",
+      "stance_zh": "10% 股东回报率 · 高利率周期逆向观察 (HOLD/WATCH)",
+      "last_price": 131.79,
+      "market_cap_b": 35.2,
+      "range_52w": "$127.78 – $170.79 (9.3%低位)",
+      "ttm_pe": 12.95,
+      "gross_margin_pct": 22.3,
+      "op_margin_pct": 11.4,
+      "dcf_base_px": 194.48,
+      "dcf_upside_pct": 47.9,
+      "street_target_mean": 155.63,
+      "street_target_range": "$130 – $182",
+      "street_ratings": "2 Strong Buy / 23 Buy / 24 Hold / 4 Sell",
+      "short_interest_pct": 4.98,
+      "next_earnings_date": "2027-01-19",
+      "next_earnings_period": "Q1 FY27 (21天后 · 首个财报)",
+      "headline_zh": "FY27 计划回购 $30 亿 + 分红 $5 亿（占市值 10% 股东回报），但美联储鹰派利率预期压低 Q1 毛利率至 18%",
+      "key_facts": [
+        "强悍股东回报：管理层指引 FY27 营收 $30–32B、经营现金流 $3.5B，计划全部回馈股东（$30 亿股票回购 + $5 亿现金分红 = 占 $35.2B 市值约 10% 股东收益率！），P/E 仅 12.95x、P/FCF 10.52x。",
+        "周期逆风明确：受美联储 2026 年 12 月点阵图维持高利率预期影响，房贷利率居高不下；公司被迫加大购房补贴，Q1 FY27 房屋销售毛利率指引从 21.5% 下滑至 18.0%–18.5%，上季 EPS 不及预期 -11.3%。",
+        "催化时间最近：2027 年 1 月 19 日（仅 21 天后）公布 Q1 FY27 财报，是 12 只核心美股中最早开考的利率风向标。"
+      ],
+      "roundtable": {
+        "buffett_zh": "全美最大建商 + 轻资产土地期权模式 + 每年 10% 股东回报率，美国结构性住房短缺决定了其长期价值；但 18% 周期低谷毛利阶段需有耐心熬过利率高点。",
+        "druckenmiller_zh": "房产股是 10 年美债收益率的反向放大器——若 2027 年 PCE 通胀回落超预期带动长债利率下行，DHI 将成为弹性最强的周期反转品种；反之高利率延续则继续承压。",
+        "burry_zh": "毛利率从 25% 一路下滑至指引 18%，土地成本仍在上涨 +6% 而售价承压，若美联储 2027 年真的再加息两次至 4.6%，建商利润将面临二次下修。"
+      },
+      "debate_r1_bull": "多头一辩：股价已跌至 52 周 9.3% 底部，10.5x P/FCF + 10% 现金回报率提供厚实底部缓冲，华尔街最低目标价 $130 几乎就在脚下，向下空间有限、向上看 $156–$194。",
+      "debate_r1_bear": "空头一辩：刚经历 -11.3% 盈利 miss 且管理层对 Q1 毛利率指引悲观（18%–18.5%），在 1 月 19 日 Q1 财报确认毛利率触底前，缺乏上涨催化剂。",
+      "debate_r2_rebuttal": "二辩交锋：多头认为市场已充分消化 Q1 18% 低谷毛利；空头坚持在美联储点阵图转鸽或 10Y 美债跌破 4.0% 前只宜观察不宜重仓。",
+      "cio_plan_zh": "【CIO 终审】利率周期观察标的（HOLD/WATCH）：紧盯 2027-01-19 Q1 财报（21 天后）检验 18% 毛利率是否守住；仅在 10Y 美债回落且站稳 $127 支撑时分批配置；证伪线：若有效跌破 $122 或毛利率跌破 17%，果断回避。"
+    },
+    {
+      "ticker": "VRSN",
+      "tier": "HIDDEN_CHAMP",
+      "name_zh": "威瑞信 (VeriSign · 巴菲特质量榜 #1)",
+      "rp_entity_id": "A5B913",
+      "stance": "QUALITY_MONOPOLY_EXPENSIVE",
+      "stance_zh": "互联网终极垄断过路费 · 52W新高等待回撤 (WAIT)",
+      "last_price": 342.35,
+      "market_cap_b": 30.7,
+      "range_52w": "$208.86 – $343.88 (98.9%极高位)",
+      "ttm_pe": 36.74,
+      "gross_margin_pct": 88.6,
+      "op_margin_pct": 67.6,
+      "dcf_base_px": 231.36,
+      "dcf_upside_pct": -32.4,
+      "street_target_mean": 361.75,
+      "street_target_range": "$345 – $380",
+      "street_ratings": "9 Buy / 5 Hold / 1 Sell",
+      "short_interest_pct": 2.43,
+      "next_earnings_date": "2027-02-04",
+      "next_earnings_period": "Q4 2026 (38天后)",
+      "headline_zh": "巴菲特质量评分全场 #1！67.6% 营业利润率 + .com 域名刚提价 7%，但股价处 98.9% 历史新高（36.7x P/E）",
+      "key_facts": [
+        "堪称『互联网收税官』：独家运营全球 .com / .net 根域名注册局，毛利率 88.6%、营业利润率高达 67.6%（甚至超过英伟达 66.1%！），CapEx 仅 2.2%，是伯克希尔长期重仓典范。",
+        "2026 年基本面强力回暖：AI 建站工具推升新域名注册，2026 域名基数增速上修至 3.1%–4.3%、续费率回升至 76.3%；且自 2026 年 11 月 1 日起已将 .com 批发价上调 7%（$10.26 → $10.97）。",
+        "唯一掣肘：股价年内大涨后位于 52 周区间 98.9% 极高位，TTM P/E 高达 36.74x、P/FCF 30.0x，较 5% 温和增速 DCF 基准价 $231.36 溢价 32%，卖方一致目标价 $361.75 仅剩 +5.7% 空间。"
+      ],
+      "roundtable": {
+        "buffett_zh": "这正是我们自己在伯克希尔真金白银持有的垄断生意：68% 营业利润率 + 合法每两年提价 7%，几乎没有任何竞争对手；但 36.7x P/E 已经把未来三年的提价红利提前透支。",
+        "druckenmiller_zh": "趋势强劲且基本面受益于 AI 建站潮与 11 月 1 日刚生效的提价红利，2 月 4 日 Q4 财报将首次体现提价贡献；但 98.9% 高位盈亏比变窄，适合原有仓位持有而非新资金追高。",
+        "burry_zh": "上季 EPS 微幅不及预期 (-2.03%)，且美国政府与 ICANN 对 .com 垄断定价权的续约审查永远是悬顶之剑——在 37x P/E 处没有任何容错空间。"
+      },
+      "debate_r1_bull": "多头一辩：11 月 1 日 7% 提价几乎 100% 转化为税前利润，将驱动 2027 年 EPS 双位数增长，叠加低波动与稳定回购，是美股极少数真正抗衰退的垄断现金牛。",
+      "debate_r1_bear": "空头一辩：本质上仍是 5%–7% 营收增速的公用事业型垄断，历史上估值中枢在 25–28x P/E，当前 36.7x 处买进未来三年大概率赚业绩、亏估值。",
+      "debate_r2_rebuttal": "二辩交锋：多头认为 AI 网站爆发可能把域名增速推上新台阶；空头坚持在巴菲特质量组合中按 5% 标准等权分散持有即可，单股切忌在 $342 历史高点追买。",
+      "cio_plan_zh": "【CIO 终审】顶级垄断、耐心等回撤（WAIT）：已通过巴菲特 Top-20 组合纳入观察，单股严禁在 $340+（37x P/E）追高；理想买点为回撤至 $250–$275（~28x P/E）；2027-02-04 Q4 财报重点验证 11 月提价后的续费率韧性。"
     }
   ]
 }

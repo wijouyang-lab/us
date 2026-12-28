@@ -141,9 +141,10 @@
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
       <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (5)</button>
       <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特/食人族 &amp; 60/40账本</button>
-      <button type="button" class="ctrl-btn" data-sa="dcf">📐 巨头 DCF 估值台 (7)</button>
+      <button type="button" class="ctrl-btn" data-sa="dcf">📐 12强活公式 DCF 估值台</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
-      <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 7巨头深度投委会</button>
+      <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 12强深度投委会</button>
+      <button type="button" class="ctrl-btn" data-sa="catalyst">📅 财报催化剂与期权雷达</button>
     </div>
   </div>
   <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
@@ -1736,7 +1737,7 @@ function initCurveChart(race){
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, curTab='overview';
+  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, curTab='overview';
   let allocWeights=null, allocCap=50000, holdSubTab='buffett', icFilter='ALL';
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
@@ -1899,7 +1900,7 @@ function initCurveChart(race){
       });
     } else if(curTab==='dcf'){
       const ms=(dcfData&&dcfData.models)||[];
-      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📐 华尔街标准活公式 Excel DCF 估值台（7 大核心巨头 · SEC EDGAR 审计 10-K XBRL + AI CapEx 稳态收敛 + Blume Beta · 10Y美债 ${dcfData?dcfData.rf_rate_pct:4.25}%）：</strong><br>`
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📐 华尔街标准活公式 Excel DCF 估值台（12 强：7 大核心巨头 + 5 大巴菲特/食人族隐形冠军 · SEC EDGAR 审计 10-K XBRL + AI CapEx 稳态收敛 + Blume Beta · 10Y美债 ${dcfData?dcfData.rf_rate_pct:4.25}%）：</strong><br>`
         +`<span class="muted">每份工作簿均含 3 张机构级活公式表（<code>Summary &amp; Sensitivity</code> 实时 5×5 WACC×g 敏感性矩阵 / <code>WACC &amp; Equity Bridge</code> / <code>5Y UFCF Projection</code>），蓝字输入、黑字同表公式、绿字跨表链接，点击最右侧可直接下载编辑。</span></div>`;
       const trs=ms.map(m=>{
         const vCls=m.upside_base_pct>=10?'active':(m.upside_base_pct>=-10?'challenger':'margin');
@@ -1925,15 +1926,22 @@ function initCurveChart(race){
         return;
       }
       const srcStr=(icMemoData.data_sources||[]).join(' · ');
-      const fBtns=['ALL',...ms.map(m=>m.ticker)].map(k=>`<button type="button" class="ctrl-btn ${icFilter===k?'on':''}" data-icf="${esc(k)}">${k==='ALL'?`全部 ${ms.length} 巨头`:esc(k)}</button>`).join('');
+      const grpBtns=[
+        ['ALL',`全部 ${ms.length} 强`],
+        ['MAG7','🌟 七大巨头 (7)'],
+        ['HIDDEN_CHAMP','💎 巴菲特/食人族隐形冠军 (5)'],
+      ].map(([k,lbl])=>`<button type="button" class="ctrl-btn ${icFilter===k?'on':''}" data-icf="${esc(k)}">${esc(lbl)}</button>`).join('');
+      const tkBtns=ms.map(m=>`<button type="button" class="ctrl-btn ${icFilter===m.ticker?'on':''}" data-icf="${esc(m.ticker)}">${esc(m.ticker)}</button>`).join('');
+      const fBtns=grpBtns+' '+tkBtns;
       const ovTrs=ms.map(m=>{
-        const stCls=/BUY|OVERWEIGHT|ACCUMULATE/i.test(m.stance||'')?'active':(/HOLD/i.test(m.stance||'')?'challenger':'margin');
-        return `<tr class="hist-row-click" data-icr="${esc(m.ticker)}"><td><strong>${esc(m.ticker)}</strong> <span class="muted small">${esc(m.name_zh.split(' ')[0])}</span></td><td style="text-align:right">$${fNum(m.last_price,2)}</td><td style="text-align:right;font-weight:700;color:${m.ttm_pe<=25?'#b91c1c':'#15803d'}">${fNum(m.ttm_pe,1)}x</td><td style="text-align:right">$${fNum(m.dcf_base_px,2)} (<span style="color:${colRet(m.dcf_upside_pct)}">${fPct(m.dcf_upside_pct,1)}</span>)</td><td style="text-align:right;font-weight:700">$${fNum(m.street_target_mean,2)}</td><td style="text-align:right">${esc(m.next_earnings_date)}</td><td><span class="badge ${stCls}">${esc(m.stance_zh)}</span></td></tr>`;
+        const stCls=/BUY|OVERWEIGHT|ACCUMULATE|CANNIBAL/i.test(m.stance||'')?'active':(/HOLD|BATTLEGROUND|CYCLICAL/i.test(m.stance||'')?'challenger':'margin');
+        const tBadge=m.tier==='HIDDEN_CHAMP'?'<span class="badge challenger" style="margin-left:4px">隐形冠军</span>':'';
+        return `<tr class="hist-row-click" data-icr="${esc(m.ticker)}"><td><strong>${esc(m.ticker)}</strong> <span class="muted small">${esc(m.name_zh.split(' ')[0])}</span>${tBadge}</td><td style="text-align:right">$${fNum(m.last_price,2)}</td><td style="text-align:right;font-weight:700;color:${m.ttm_pe<=25?'#b91c1c':'#15803d'}">${fNum(m.ttm_pe,1)}x</td><td style="text-align:right">$${fNum(m.dcf_base_px,2)} (<span style="color:${colRet(m.dcf_upside_pct)}">${fPct(m.dcf_upside_pct,1)}</span>)</td><td style="text-align:right;font-weight:700">$${fNum(m.street_target_mean,2)}</td><td style="text-align:right">${esc(m.next_earnings_date)}</td><td><span class="badge ${stCls}">${esc(m.stance_zh)}</span></td></tr>`;
       }).join('');
-      const visMs=icFilter==='ALL'?ms:ms.filter(m=>m.ticker===icFilter);
+      const visMs=icFilter==='ALL'?ms:(icFilter==='MAG7'||icFilter==='HIDDEN_CHAMP'?ms.filter(m=>m.tier===icFilter):ms.filter(m=>m.ticker===icFilter));
       const cards=visMs.map(m=>{
         const rt=m.roundtable||{};
-        const stCls=/BUY|OVERWEIGHT|ACCUMULATE/i.test(m.stance||'')?'active':(/HOLD/i.test(m.stance||'')?'challenger':'margin');
+        const stCls=/BUY|OVERWEIGHT|ACCUMULATE|CANNIBAL/i.test(m.stance||'')?'active':(/HOLD|BATTLEGROUND|CYCLICAL/i.test(m.stance||'')?'challenger':'margin');
         const factsHtml=(m.key_facts||[]).map(f=>`<li style="margin-bottom:3px">${esc(f)}</li>`).join('');
         return `<div style="border:1px solid #e4e7ee;border-radius:12px;padding:14px;background:rgba(148,163,184,.04)">`
           +`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">`
@@ -1962,6 +1970,31 @@ function initCurveChart(race){
         +`<div style="padding:12px 16px;display:flex;flex-direction:column;gap:12px">${cards}<div class="muted small">📚 机构数据来源：${esc(srcStr)}（截面 ${esc(icMemoData.asof_date||'—')}）</div></div>`;
       wrap.querySelectorAll('button[data-icf]').forEach(b=>{ b.addEventListener('click',()=>{ icFilter=b.dataset.icf; render(); }); });
       wrap.querySelectorAll('tr[data-icr]').forEach(r=>{ r.addEventListener('click',()=>{ icFilter=r.dataset.icr; render(); }); });
+    } else if(curTab==='catalyst'){
+      const evs=(catData&&catData.events)||[];
+      if(!evs.length){
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无财报催化剂与期权隐含波雷达数据。</div>';
+        return;
+      }
+      const vr=catData.vix_regime||{};
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📅 Q1 2027 美股 12 强财报季催化剂 &amp; 定义风险期权 VRP 雷达（截至 ${esc(catData.asof_date||'—')}）：</strong><br>`
+        +`<span class="muted">大盘波动率期限：VIX <strong>${vr.vix??'—'}</strong> / VIX3M <strong>${vr.vix3m??'—'}</strong>（比值 <code>${vr.vix_ratio??'—'}</code> · ${vr.entry_gate_open?'🟢 正基差 VRP 开仓窗口':'🛡️ 保护门控观察'}）｜ 铁律：<strong>财报 ≤7 天严禁卖空期权、只做定义风险价差、单策略风险封顶 ≤4%、弱于 SMA50 严禁提前卖 Put！</strong></span></div>`;
+      const trs=evs.map(e=>{
+        const gCls=e.vrp_gate==='DEFINED_RISK_WATCH'?'active':(e.vrp_gate==='BLACKOUT_NO_SHORT_VOL'?'margin':'challenger');
+        return `<tr>`
+          +`<td><strong>${esc(e.earnings_date)}</strong> <span class="muted small">(T-${esc(e.days_to_earnings)}d)</span></td>`
+          +`<td><strong>${esc(e.ticker)}</strong> <span class="muted small">${esc((e.name_zh||'').split(' ')[0])}</span></td>`
+          +`<td style="text-align:right">$${fNum(e.close_usd,2)}</td>`
+          +`<td style="text-align:right;font-weight:700;color:${e.above_sma50?'#b91c1c':'#15803d'}">${fPct(e.dist_sma50_pct,1)}</td>`
+          +`<td style="text-align:right">${fNum(e.rv20_pct,1)}%</td>`
+          +`<td style="text-align:right;font-weight:800;color:#b91c1c">±${fNum(e.est_earnings_move_pct,1)}%</td>`
+          +`<td style="text-align:right">${fNum(e.short_interest_pct,2)}% <span class="small">${esc(e.squeeze_tag_zh)}</span></td>`
+          +`<td style="text-align:left;white-space:normal;min-width:260px"><span class="badge ${gCls}" style="margin-right:4px">${esc(e.vrp_gate)}</span><span class="small">${esc(e.vrp_action_zh)}</span></td>`
+          +`</tr>`;
+      }).join('');
+      wrap.innerHTML=banner+`<table><thead><tr>`
+        +`<th>财报日期 (倒计时)</th><th>标的</th><th style="text-align:right">最新价</th><th style="text-align:right">距 SMA50</th><th style="text-align:right">20日年化波</th><th style="text-align:right">估算财报单日波幅</th><th style="text-align:right">做空比例 / 逼空风险</th><th style="text-align:left">定义风险期权 &amp; VRP 执行铁律</th>`
+        +`</tr></thead><tbody>${trs}</tbody></table>`;
     } else {
       const am=arenaData.allocator_monthly;
       if(!am||!am.legs||!am.legs.length){
@@ -2101,6 +2134,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/buffett_dcf_desk.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/blend6040_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/bigdata_ic_memos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([a,d,l,m])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; render(); }).catch(()=>{ render(); });
+    fetch('./dashboard/data/earnings_catalyst_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d,l,m,c])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>

@@ -150,6 +150,81 @@ TARGETS = [
         "pretax_cost_debt": 0.041,
         "nwc_pct_drev": -0.02,
     },
+    {
+        "ticker": "ADBE",
+        "name": "Adobe Inc.",
+        "name_zh": "奥多比 (巴菲特+食人族双共振)",
+        "cik": "0000796343",
+        "sector": "Information Technology",
+        "moat_zh": "创意软件行业标准 + 89% 毛利订阅现金牛 + 6.4% 年净回购缩股（双流派共振）",
+        "base_rev_growth": [0.050, 0.055, 0.060, 0.060, 0.055],
+        "bull_rev_bump": 0.035,
+        "bear_rev_bump": -0.030,
+        "terminal_g": 0.030,
+        "exit_ebitda_mult": 16.0,
+        "pretax_cost_debt": 0.047,
+        "nwc_pct_drev": -0.02,
+    },
+    {
+        "ticker": "VRSN",
+        "name": "VeriSign Inc.",
+        "name_zh": "威瑞信 (巴菲特质量 #1)",
+        "cik": "0001014473",
+        "sector": "Information Technology",
+        "moat_zh": "全球 .com/.net 域名独家特许注册垄断 · 68% 营业利润率极致过路费印钞机",
+        "base_rev_growth": [0.055, 0.055, 0.050, 0.050, 0.045],
+        "bull_rev_bump": 0.020,
+        "bear_rev_bump": -0.020,
+        "terminal_g": 0.030,
+        "exit_ebitda_mult": 20.0,
+        "pretax_cost_debt": 0.048,
+        "nwc_pct_drev": -0.03,
+    },
+    {
+        "ticker": "FICO",
+        "name": "Fair Isaac Corp.",
+        "name_zh": "费埃哲 (食人族 #5 信用垄断)",
+        "cik": "0000814547",
+        "sector": "Information Technology",
+        "moat_zh": "美国消费信贷评分垄断标准 · 定价权极强 + 6.4% 年净回购缩股",
+        "base_rev_growth": [0.085, 0.085, 0.080, 0.075, 0.070],
+        "bull_rev_bump": 0.040,
+        "bear_rev_bump": -0.045,
+        "terminal_g": 0.028,
+        "exit_ebitda_mult": 18.0,
+        "pretax_cost_debt": 0.052,
+        "nwc_pct_drev": -0.01,
+    },
+    {
+        "ticker": "DHI",
+        "name": "D.R. Horton Inc.",
+        "name_zh": "霍顿房屋 (巴菲特实盘+食人族 #9)",
+        "cik": "0000882184",
+        "sector": "Consumer Discretionary",
+        "moat_zh": "美国最大轻资产土地期权住宅建商 · 7.8% 年净回购 + 8.9% 自由现金流",
+        "base_rev_growth": [0.060, 0.065, 0.060, 0.055, 0.050],
+        "bull_rev_bump": 0.030,
+        "bear_rev_bump": -0.035,
+        "terminal_g": 0.028,
+        "exit_ebitda_mult": 10.0,
+        "pretax_cost_debt": 0.050,
+        "nwc_pct_drev": 0.08,
+    },
+    {
+        "ticker": "DECK",
+        "name": "Deckers Outdoor Corp.",
+        "name_zh": "德克斯户外 (食人族 #1 · HOKA/UGG)",
+        "cik": "0000910521",
+        "sector": "Consumer Discretionary",
+        "moat_zh": "HOKA 跑鞋 + UGG 双高毛利品牌现金牛 · 7.9% 年净回购 + 零负债资产负债表",
+        "base_rev_growth": [0.080, 0.075, 0.070, 0.065, 0.060],
+        "bull_rev_bump": 0.035,
+        "bear_rev_bump": -0.035,
+        "terminal_g": 0.030,
+        "exit_ebitda_mult": 14.0,
+        "pretax_cost_debt": 0.045,
+        "nwc_pct_drev": 0.03,
+    },
 ]
 
 
@@ -171,9 +246,9 @@ def _sec_get_companyfacts(cik10: str, session: requests.Session) -> Dict[str, An
 def _extract_annual_series(
     us_gaap: Dict[str, Any], tags: List[str], unit: str = "USD", max_years: int = 4
 ) -> Dict[int, float]:
-    """Extract strictly standalone ~365d annual 10-K flow facts (FY -> value)."""
-    by_fy: Dict[int, Tuple[str, float]] = {}
-    for tag in tags:
+    """Extract strictly standalone ~365d annual 10-K flow facts (FY -> value), preserving primary tag precedence."""
+    by_fy: Dict[int, Tuple[int, str, float]] = {}
+    for tag_idx, tag in enumerate(tags):
         node = us_gaap.get(tag)
         if not node:
             continue
@@ -196,12 +271,13 @@ def _extract_annual_series(
                     continue
                 fy = d1.year
                 prev = by_fy.get(fy)
-                if prev is None or filed >= prev[0]:
-                    by_fy[fy] = (filed, float(val))
+                # Prefer earlier (higher-priority) tag; within same tag, take latest amended filing
+                if prev is None or (tag_idx < prev[0]) or (tag_idx == prev[0] and filed >= prev[1]):
+                    by_fy[fy] = (tag_idx, filed, float(val))
             except Exception:
                 continue
     years = sorted(by_fy.keys())[-max_years:]
-    return {y: by_fy[y][1] for y in years}
+    return {y: by_fy[y][2] for y in years}
 
 
 def _extract_latest_instant(us_gaap: Dict[str, Any], tags: List[str], unit: str = "USD") -> Tuple[Optional[float], str]:
@@ -709,7 +785,10 @@ def main() -> int:
         rev_s = _extract_annual_series(ug, [
             "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"
         ])
-        ebit_s = _extract_annual_series(ug, ["OperatingIncomeLoss"])
+        ebit_s = _extract_annual_series(ug, [
+            "OperatingIncomeLoss",
+            "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        ])
         da_s = _extract_annual_series(ug, [
             "DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"
         ])
