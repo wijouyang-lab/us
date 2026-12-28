@@ -1,0 +1,114 @@
+{
+  "schema": "phase80_global_sec_acct_apex.v1",
+  "generated_at": "2026-12-28T15:13:42.902875+00:00",
+  "elapsed_sec": 3.54,
+  "n_months_aligned": 113,
+  "global_results": [
+    {
+      "id": "P80_GLOBAL_1X_SEC_ACCT_OPT",
+      "desc_zh": "全球跨周期 1.0x 最高夏普 (美股P78在线 + A18/A17 + VRP)",
+      "gross_cap": 1.0,
+      "weights": {
+        "US_C1_P78": 0.3076,
+        "A18_H": 0.5,
+        "A17_H": 0.1008,
+        "US_VRP": 0.0915
+      },
+      "is_sharpe": 2.109,
+      "oos_sharpe": 1.328,
+      "full_sharpe": 1.721,
+      "full_cagr_pct": 10.79,
+      "oos_cagr_pct": 9.93,
+      "full_mdd_pct": -3.06,
+      "bear_2022_pct": 1.01,
+      "boot_p05_sr": 1.251,
+      "boot_p95_mdd_pct": -4.86,
+      "prob_sr_gt_1_pct": 99.5,
+      "dsr_80": 0.9967
+    },
+    {
+      "id": "P80_GLOBAL_1X_PURE_TRAD_0CRY",
+      "desc_zh": "全球纯传统 1.0x (0加密/0做空/0杠杆: 美股四柱+中国A18/A17)",
+      "gross_cap": 1.0,
+      "weights": {
+        "US_TRAD_P78": 0.45,
+        "CN_A18": 0.35,
+        "CN_A17": 0.2
+      },
+      "is_sharpe": 1.387,
+      "oos_sharpe": 1.457,
+      "full_sharpe": 1.427,
+      "full_cagr_pct": 13.35,
+      "oos_cagr_pct": 15.08,
+      "full_mdd_pct": -4.93,
+      "bear_2022_pct": 1.85,
+      "boot_p05_sr": 0.913,
+      "boot_p95_mdd_pct": -9.27,
+      "prob_sr_gt_1_pct": 92.2,
+      "dsr_80": 0.9733
+    },
+    {
+      "id": "P80_GLOBAL_1X_GROWTH_ACCT",
+      "desc_zh": "全球 1.0x 零杠杆高成长 (55%美股P78复利王 + 45%中国A18/A17)",
+      "gross_cap": 1.0,
+      "weights": {
+        "US_C3A_P78": 0.55,
+        "CN_A18": 0.3,
+        "CN_A17": 0.15
+      },
+      "is_sharpe": 1.982,
+      "oos_sharpe": 1.164,
+      "full_sharpe": 1.562,
+      "full_cagr_pct": 21.9,
+      "oos_cagr_pct": 17.5,
+      "full_mdd_pct": -5.82,
+      "bear_2022_pct": -1.22,
+      "boot_p05_sr": 1.142,
+      "boot_p95_mdd_pct": -9.83,
+      "prob_sr_gt_1_pct": 99.2,
+      "dsr_80": 0.9974
+    },
+    {
+      "id": "P80_GLOBAL_CPPI_20X_ACCT",
+      "desc_zh": "全球 ≤2.0x 因果CPPI (实扣融资息 · 9.5年高复利低回撤)",
+      "gross_cap": 2.0,
+      "weights": {
+        "CAUSAL_CPPI(P80_GR, 2.0x)": 1.0,
+        "avg_gross": 1.79,
+        "max_gross": 2.0
+      },
+      "is_sharpe": 1.817,
+      "oos_sharpe": 1.091,
+      "full_sharpe": 1.449,
+      "full_cagr_pct": 36.59,
+      "oos_cagr_pct": 26.71,
+      "full_mdd_pct": -8.66,
+      "bear_2022_pct": -5.92,
+      "boot_p05_sr": 1.047,
+      "boot_p95_mdd_pct": -19.25,
+      "prob_sr_gt_1_pct": 96.6,
+      "dsr_80": 0.9928
+    },
+    {
+      "id": "P80_GLOBAL_TRAD_CPPI_20X",
+      "desc_zh": "全球纯传统 ≤2.0x CPPI (0加密/0做空 · 实扣融资息)",
+      "gross_cap": 2.0,
+      "weights": {
+        "CAUSAL_CPPI(P80_TRAD, 2.0x)": 1.0,
+        "avg_gross": 1.94,
+        "max_gross": 2.0
+      },
+      "is_sharpe": 1.233,
+      "oos_sharpe": 1.336,
+      "full_sharpe": 1.292,
+      "full_cagr_pct": 21.91,
+      "oos_cagr_pct": 24.3,
+      "full_mdd_pct": -10.39,
+      "bear_2022_pct": 0.08,
+      "boot_p05_sr": 0.779,
+      "boot_p95_mdd_pct": -20.41,
+      "prob_sr_gt_1_pct": 83.6,
+      "dsr_80": 0.9358
+    }
+  ]
+}

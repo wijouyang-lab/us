@@ -42,19 +42,19 @@ RACE_STRATEGIES = [
     ("P40_NO_CRYPTO_FULL_1X", "P40_NO_CRYPTO_FULL_1X", "Elite Zero-Crypto L/S Fusion (零加密含14%右尾中性多空: ENT20 + X16 + F11 + F4 L/S · 10Y SR 1.182 / CAGR +14.7%)"),
     ("P34_F4_CONVEX_LS", "P34_F4_CONVEX_LS", "Elite Pure Market-Neutral L/S Anchor (72期唯一双样本通过纯市场中性多空因子: 大盘右尾凸性MAX5多空 · 1.0x)"),
     # --- 🌐 全资产 / 跨资产精英组 (ALL_ASSET: 7 >= 3) ---
+    ("P78_C3A_1X_ACCT_CRYPTO", "P78_C3A_1X_ACCT_CRYPTO", "Elite 78-Phase 1.0x All-Asset King (20%零动量SEC基本面 + 30%SEC动量 + 50%平滑BTC/IBIT · 10Y SR 1.732 / 盲测 1.185 / +35.5% / MDD -15.0%)"),
     ("P63_C3A_SEC_MDD25_1X", "P63_C3A_SEC_MDD25_1X", "Elite 63-Phase 1.0x All-Asset Max-CAGR (50% SEC CAN-SLIM×Clenow + 50% 平滑BTC/IBIT · 10Y +37.1% / SR 1.700 / MDD -15.1%)"),
     ("P55_C3A_MDD25_1X", "P55_C3A_MDD25_1X", "Elite 55-Phase 1.0x All-Asset Rocket (50% 去Beta/Top8 Clenow + 45% IBIT + 5% 硬通货 · 10Y +38.4% / SR 1.666 / MDD -17.6%)"),
-    ("P50_C3A_MDD25_1X", "P50_C3A_MDD25_1X", "Elite 50-Phase 1.0x All-Asset Trio (45% Clenow R² + 45% IBIT + 10% 硬通货 · 10Y +34.5% / MDD -16.8% / SR 1.607)"),
     ("X16_DEF_CTA20", "X16_DEF_CTA20", "Elite Defensive All-Asset Frontier (80% X16_THERM + 20% 纯宏观商品/黄金/美债/美元CTA · 留出集Calmar 1.99)"),
     ("X16_THERM_IBIT5", "X16_THERM_IBIT5", "Elite Satellite All-Asset Core (95% X16_THERM + 5% IBIT 趋势卫星 · 12Y SR 1.358)"),
     ("P44_APEX_ONLINE_HRP", "P44_APEX_ONLINE_HRP", "Elite 2022-Positive Crisis All-Asset HRP (零拟合在线全资产危机HRP · 2022熊市+1.92% / MDD -7.39%)"),
     ("P38_M12_ELITE5_1X", "P38_M12_ELITE5_1X", "Elite 38-Phase 5-Engine All-Asset Benchmark (ENT20 + IBIT + F4 L/S + X16 + F11 · 10Y SR 1.684 / 盲测 1.140)"),
     # --- 🛡️ 无杠杆纯传统 / 核心单引擎精英组 (ZERO_LEVERAGE: 11 >= 3) ---
+    ("P78_TRAD_4PILLAR_FORT_1X", "P78_TRAD_4PILLAR_FORT_1X", "Elite 78-Phase ALL-TIME #1 Blind-OOS Pure-Trad (0加密0空0杠杆: 25%零动量SEC基本面 + 25%SEC动量 + 25%ENT20 + 25%硬通货 · 盲测 SR 1.354 / 2022仅-0.09%)"),
+    ("P78_C2_TRAD_ONLINE_8POD", "P78_C2_TRAD_ONLINE_8POD", "Elite 78-Phase ALL-TIME #1 10Y Pure-Trad (0加密0空0杠杆: 零动量SEC基本面 + 11行业均衡 + SEC动量 + ENT20 + 硬通货 · 10Y SR 1.342 / 盲测 1.242)"),
     ("P72_TRAD_FORTRESS_1X", "P72_TRAD_FORTRESS_1X", "Elite 72-Phase Pure-Trad Fortress (0加密0空0杠杆: 30% SEC Clenow + 25% 11行业均衡Clenow + 25% ENT20 + 20% 硬通货 · 2022仅-1.77% / 盲测 1.196)"),
-    ("P72_C2_TRAD_PLUS_SECBAL", "P72_C2_TRAD_PLUS_SECBAL", "Elite 72-Phase #1 Pure-Trad Online (0加密0空0杠杆: 纳入11行业均衡Clenow · 10Y SR 1.332 / 盲测 1.163 / 剔最佳年 1.252)"),
+    ("P72_C2_TRAD_PLUS_SECBAL", "P72_C2_TRAD_PLUS_SECBAL", "Elite 72-Phase Pure-Trad Online (0加密0空0杠杆: 纳入11行业均衡Clenow · 10Y SR 1.332 / 盲测 1.163 / 剔最佳年 1.252)"),
     ("P63_C2_TRAD_SEC_1X", "P63_C2_TRAD_SEC_1X", "Elite 63-Phase Pure-Trad SEC Champion (0加密0空0杠杆: SEC CAN-SLIM + Top8防盾 + ENT20 + 硬通货 · 盲测 1.152 / 2022 -0.73%)"),
-    ("P55_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "Elite 55-Phase Pure-Trad Champion (0加密0空0杠杆: 去Beta Clenow + Top8防盾 + ENT20 + 硬通货 · 10Y SR 1.328 / 盲测 1.136)"),
-    ("P50_C2_TRAD_1X_APEX", "P50_C2_TRAD_1X_APEX", "Elite 50-Phase Pure-Trad Champion (0加密0空0杠杆: Clenow R² + ENT20 + 硬通货 + X16 · 2022正收益 / 盲测 1.130)"),
     ("P49_E1_CLENOW_R2_1X", "P49_E1_CLENOW_R2_1X", "Elite Single-Engine Max-Return 1.0x (纯美股 Clenow 90D斜率×R² Top-15 + 智能避险 · 10Y +30.0% / 盲测 +32.1%)"),
     ("X16_ENTROPY20", "X16_ENTROPY20", "Elite Math Core (80% X16_THERM + 20% 香农谱熵下尾Copula · 1.0x无杠杆低回撤高夏普基石)"),
     ("X16_KALMAN20", "X16_KALMAN20", "Elite Math Challenger (80% X16_THERM + 20% 卡尔曼马氏距离 · 留出集Calmar 2.49)"),
@@ -76,18 +76,18 @@ ELITE30_CATEGORY_MAP: Dict[str, str] = {
     "P50_C1_APEX_US_1X": "SHORT_ENABLED",
     "P40_NO_CRYPTO_FULL_1X": "SHORT_ENABLED",
     "P34_F4_CONVEX_LS": "SHORT_ENABLED",
+    "P78_C3A_1X_ACCT_CRYPTO": "ALL_ASSET",
     "P63_C3A_SEC_MDD25_1X": "ALL_ASSET",
     "P55_C3A_MDD25_1X": "ALL_ASSET",
-    "P50_C3A_MDD25_1X": "ALL_ASSET",
     "X16_DEF_CTA20": "ALL_ASSET",
     "X16_THERM_IBIT5": "ALL_ASSET",
     "P44_APEX_ONLINE_HRP": "ALL_ASSET",
     "P38_M12_ELITE5_1X": "ALL_ASSET",
+    "P78_TRAD_4PILLAR_FORT_1X": "ZERO_LEVERAGE",
+    "P78_C2_TRAD_ONLINE_8POD": "ZERO_LEVERAGE",
     "P72_TRAD_FORTRESS_1X": "ZERO_LEVERAGE",
     "P72_C2_TRAD_PLUS_SECBAL": "ZERO_LEVERAGE",
     "P63_C2_TRAD_SEC_1X": "ZERO_LEVERAGE",
-    "P55_C2_TRAD_1X_APEX": "ZERO_LEVERAGE",
-    "P50_C2_TRAD_1X_APEX": "ZERO_LEVERAGE",
     "P49_E1_CLENOW_R2_1X": "ZERO_LEVERAGE",
     "X16_ENTROPY20": "ZERO_LEVERAGE",
     "X16_KALMAN20": "ZERO_LEVERAGE",
@@ -103,13 +103,25 @@ PRUNED_LEGACY_STRATEGIES = [
     "L3_PORTSTACK_16X", "D2_P29_VOL3_SHIELD", "P32_BARBELL_CPPI", "P34_F11_CONVEX_LONG",
     "P38_M8_PURE_LONG_HRP", "P39_PURE_LONG_ERC", "P39_GRAND_1X_IS_OPT", "P44_APEX_1X_IS_OPT",
     "P44_NO_CRYPTO_1X_OPT", "P47_A1_TRAD_1X_MDD25", "P47_A4_ALL_1X_MDD25", "P47_A5_ALL_1X_50_50",
-    "P48_H6_CPPI_M12_25X", "P48_H10_CPPI_M12_28X",
+    "P48_H6_CPPI_M12_25X", "P48_H10_CPPI_M12_28X", "P50_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "P50_C3A_MDD25_1X",
 ]
 
 
 # Declarative registry for all Phase 39–48+ flagship composite & Causal CPPI shadow strategies.
 # Adding ANY future champion requires only 1 entry here (100% causal, auto-wired to IBIT/short/margin flags).
 SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
+    "P78_TRAD_4PILLAR_FORT_1X": {
+        "weights": {"sec_acct": 0.25, "sec_clenow": 0.25, "ent": 0.25, "hm": 0.25},
+        "regime_prefix": "P78_TRAD_4P",
+    },
+    "P78_C2_TRAD_ONLINE_8POD": {
+        "weights": {"sec_acct": 0.22, "ent": 0.22, "sec_clenow": 0.18, "sec_bal": 0.14, "hm": 0.14, "cl5": 0.10},
+        "regime_prefix": "P78_C2_TRAD",
+    },
+    "P78_C3A_1X_ACCT_CRYPTO": {
+        "weights": {"sec_acct": 0.20, "sec_clenow": 0.30, "ibit_smooth": 0.25, "ibit": 0.25},
+        "regime_prefix": "P78_C3A_1X",
+    },
     "P72_TRAD_FORTRESS_1X": {
         "weights": {"sec_clenow": 0.30, "sec_bal": 0.25, "ent": 0.25, "hm": 0.20},
         "regime_prefix": "P72_TRAD_FORT",
@@ -139,10 +151,6 @@ SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
         "weights": {"ent": 0.28, "cl2": 0.14, "cl5": 0.10, "ibit": 0.22, "hm": 0.14, "f4": 0.12},
         "regime_prefix": "P55_C1_APEX",
     },
-    "P55_C2_TRAD_1X_APEX": {
-        "weights": {"ent": 0.30, "cl2": 0.24, "cl5": 0.20, "hm": 0.18, "x16": 0.08},
-        "regime_prefix": "P55_C2_TRAD",
-    },
     "P55_C3A_MDD25_1X": {
         "weights": {"cl2": 0.25, "cl5": 0.25, "ibit": 0.45, "hm": 0.05},
         "regime_prefix": "P55_C3A_1X",
@@ -155,14 +163,6 @@ SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
     "P50_C1_APEX_US_1X": {
         "weights": {"ent": 0.30, "clenow": 0.20, "ibit": 0.22, "hm": 0.16, "f4": 0.12},
         "regime_prefix": "P50_C1_APEX",
-    },
-    "P50_C2_TRAD_1X_APEX": {
-        "weights": {"clenow": 0.35, "ent": 0.35, "hm": 0.20, "x16": 0.10},
-        "regime_prefix": "P50_C2_TRAD",
-    },
-    "P50_C3A_MDD25_1X": {
-        "weights": {"clenow": 0.45, "ibit": 0.45, "hm": 0.10},
-        "regime_prefix": "P50_C3A_1X",
     },
     "P50_C3B_MDD25_CPPI": {
         "weights": {"clenow": 0.45, "ibit": 0.45, "hm": 0.10},
@@ -234,6 +234,7 @@ _P49_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P51_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P60_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P70_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P76_SLEEVE_CACHE: Dict[str, tuple] = {}
 _KAL_HMM_CACHE: Dict[str, tuple] = {}
 _STOP_STAT_CACHE: Dict[str, tuple] = {}
 
@@ -290,6 +291,11 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
                 _P70_SLEEVE_CACHE[ym_key] = ms.compute_p70_sector_balanced_clenow_sleeve(close_stk, etf_close, sector_map, vix_series)
             legs.append((_P70_SLEEVE_CACHE[ym_key][0], float(w_spec["sec_bal"])))
             diag.update(_P70_SLEEVE_CACHE[ym_key][1])
+        if "sec_acct" in w_spec:
+            if ym_key not in _P76_SLEEVE_CACHE:
+                _P76_SLEEVE_CACHE[ym_key] = ms.compute_p76_sec_accounting_sleeve(close_stk, etf_close, vix_series)
+            legs.append((_P76_SLEEVE_CACHE[ym_key][0], float(w_spec["sec_acct"])))
+            diag.update(_P76_SLEEVE_CACHE[ym_key][1])
         if "f4" in w_spec:
             legs.append((f4_ls_w, float(w_spec["f4"])))
         if "f11" in w_spec:
@@ -975,6 +981,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
     _P51_SLEEVE_CACHE.clear()
     _P60_SLEEVE_CACHE.clear()
     _P70_SLEEVE_CACHE.clear()
+    _P76_SLEEVE_CACHE.clear()
     _KAL_HMM_CACHE.clear()
     _STOP_STAT_CACHE.clear()
     df = m.load_prices()
@@ -1131,7 +1138,7 @@ def run_shadow_race(output_path: Path = OUT_PATH, start_date: str = "2026-01-02"
             "target_max_strategies": 30,
             "active_strategies_count": len(entries),
             "pruned_legacy_count": len(PRUNED_LEGACY_STRATEGIES),
-            "promoted_elite_ids": ["P63_C3B_SEC_CPPI20", "P72_TRAD_FORTRESS_1X", "P72_C2_TRAD_PLUS_SECBAL"],
+            "promoted_elite_ids": ["P78_TRAD_4PILLAR_FORT_1X", "P78_C2_TRAD_ONLINE_8POD", "P78_C3A_1X_ACCT_CRYPTO", "P63_C3B_SEC_CPPI20", "P72_TRAD_FORTRESS_1X", "P72_C2_TRAD_PLUS_SECBAL"],
             "category_counts": cat_counts,
             "min_quota_per_pillar": 3,
             "all_quotas_met": all(cat_counts.get(k, 0) >= 3 for k in ("LEVERAGED", "ZERO_LEVERAGE", "SHORT_ENABLED", "ALL_ASSET")),

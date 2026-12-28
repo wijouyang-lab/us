@@ -320,11 +320,12 @@
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 63–78 终极矩阵 (78期大突破 · 零动量SEC基本面盲测1.354 · 纯传统2022仅-0.09%)</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究与只读实盘蓝图（绝不改动冻结主策略 X16_THERM）· Phase 76–78 挖出第 8 大真 Alpha 支柱「零动量 SEC 会计基本面（营业利润率扩张+Sloan应计+CMA）」，单引擎盲测 1.335、纯传统四柱堡垒盲测飙至 1.354（2022 几乎不亏 -0.09%），零杠杆复利王 10Y 夏普推至 1.732！</div>
+      <h2>🚀 全权限巅峰实验室：Phase 63–80 终极矩阵 (80期全突破 · 全球纯传统盲测1.457 · 零动量SEC基本面1.354)</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究与只读实盘蓝图（绝不改动冻结主策略 X16_THERM）· Phase 80 终极合流将全球纯传统（0加密/0做空/0杠杆）盲测夏普推至 1.457（2022 +1.85%、回撤仅 -4.93%），全球 1.0x 抽样夏普>1 胜率达 99.5%！</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
       <button type="button" class="ctrl-btn on" data-fp="p63">🏛️ Phase 63 · 63期SEC封神榜</button>
+      <button type="button" class="ctrl-btn" data-fp="p80">🌐 Phase 80 · 80期全球盲测1.457</button>
       <button type="button" class="ctrl-btn" data-fp="p78">🔥 Phase 78 · 零动量基本面突破</button>
       <button type="button" class="ctrl-btn" data-fp="p76">📑 Phase 76 · SEC会计三异象</button>
       <button type="button" class="ctrl-btn" data-fp="p77">⚡ Phase 77 · Zweig推力证伪</button>
@@ -465,8 +466,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
 }).catch(()=>{document.getElementById('raceRows').innerHTML='<tr><td colspan="8">Shadow race unavailable</td></tr>';});
 
 function initCurveChart(race){
-  const palette={X16_THERM:'#0284c7',P72_TRAD_FORTRESS_1X:'#047857',P72_C2_TRAD_PLUS_SECBAL:'#0d9488',P63_C3B_SEC_CPPI20:'#dc2626',P63_C1_SEC_APEX_1X:'#9f1239',P63_C2_TRAD_SEC_1X:'#065f46',P63_C3A_SEC_MDD25_1X:'#92400e',P55_C1_APEX_US_1X:'#be123c',P55_C2_TRAD_1X_APEX:'#10b981',P55_C3A_MDD25_1X:'#b45309',P55_C3B_MDD25_CPPI175:'#991b1b',P50_C1_APEX_US_1X:'#e11d48',P50_C2_TRAD_1X_APEX:'#059669',P50_C3A_MDD25_1X:'#d97706',P50_C3B_MDD25_CPPI:'#f97316',P49_E1_CLENOW_R2_1X:'#7c3aed',P48_H11_CPPI_TRAD_20X:'#ea580c',P38_M12_ELITE5_1X:'#f43f5e',P34_F4_CONVEX_LS:'#db2777',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_AR:'#6d28d9',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X15_APEX:'#3b82f6',X15_LEV14:'#ea580c',SPY:'#ef4444'};
-  const coreDefaults=new Set(['X16_THERM','P63_C3B_SEC_CPPI20','P63_C1_SEC_APEX_1X','P72_TRAD_FORTRESS_1X','P72_C2_TRAD_PLUS_SECBAL','P49_E1_CLENOW_R2_1X','X16_DEF_CTA20','X15_LEV14','P34_F4_CONVEX_LS','SPY']);
+  const palette={X16_THERM:'#0284c7',P78_TRAD_4PILLAR_FORT_1X:'#059669',P78_C2_TRAD_ONLINE_8POD:'#0f766e',P78_C3A_1X_ACCT_CRYPTO:'#b45309',P72_TRAD_FORTRESS_1X:'#047857',P72_C2_TRAD_PLUS_SECBAL:'#0d9488',P63_C3B_SEC_CPPI20:'#dc2626',P63_C1_SEC_APEX_1X:'#9f1239',P63_C2_TRAD_SEC_1X:'#065f46',P63_C3A_SEC_MDD25_1X:'#92400e',P55_C1_APEX_US_1X:'#be123c',P55_C3A_MDD25_1X:'#d97706',P55_C3B_MDD25_CPPI175:'#991b1b',P50_C1_APEX_US_1X:'#e11d48',P50_C3B_MDD25_CPPI:'#f97316',P49_E1_CLENOW_R2_1X:'#7c3aed',P48_H11_CPPI_TRAD_20X:'#ea580c',P38_M12_ELITE5_1X:'#f43f5e',P34_F4_CONVEX_LS:'#db2777',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_AR:'#6d28d9',X16_DEF_CTA20:'#059669',X16_THERM_IBIT5:'#eab308',X16_SHIELD:'#be123c',X15_LEV14:'#ea580c',SPY:'#ef4444'};
+  const coreDefaults=new Set(['X16_THERM','P78_TRAD_4PILLAR_FORT_1X','P78_C2_TRAD_ONLINE_8POD','P78_C3A_1X_ACCT_CRYPTO','P63_C3B_SEC_CPPI20','P63_C1_SEC_APEX_1X','P49_E1_CLENOW_R2_1X','X16_DEF_CTA20','X15_LEV14','SPY']);
   const series=[];
   (race.strategies||[]).forEach(s=>{
     if(s.nav_points&&s.nav_points.length>1){
@@ -1266,11 +1267,20 @@ function initCurveChart(race){
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let datasets={p78:null,p77:null,p76:null,p75:null,p73:null,p72:null,p71:null,p70:null,p69:null,p68:null,p67:null,p66:null,p65:null,p64:null,p63:null,p62:null,p61:null,p60:null,p58:null,p57:null,p56:null,p55:null,p53:null,p52:null,p51:null,p50:null,p49:null,p48:null,p47:null,p46:null,p45:null,p44:null,p43:null,p42:null,p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p63';
+  let datasets={p80:null,p78:null,p77:null,p76:null,p75:null,p73:null,p72:null,p71:null,p70:null,p69:null,p68:null,p67:null,p66:null,p65:null,p64:null,p63:null,p62:null,p61:null,p60:null,p58:null,p57:null,p56:null,p55:null,p53:null,p52:null,p51:null,p50:null,p49:null,p48:null,p47:null,p46:null,p45:null,p44:null,p43:null,p42:null,p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p63';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
     const d=datasets[cur];
+    if(cur==='p80' && d && Array.isArray(d.global_results)){
+      const rows=d.global_results.map(r=>{
+        const isWin=r.id==='P80_GLOBAL_1X_PURE_TRAD_0CRY'||r.id==='P80_GLOBAL_1X_SEC_ACCT_OPT';
+        return `<tr class="${isWin?'active':''}"><td><span class="badge ${isWin?'active':(r.gross_cap>1?'margin':'challenger')}">${r.gross_cap<=1?'1.0x 零杠杆':'≤2.0x CPPI'}</span></td><td><strong>${esc(r.id)}</strong><div class="muted" style="font-size:11px;white-space:normal">${esc(r.desc_zh||'')}</div></td><td style="text-align:right">${Number(r.is_sharpe||0).toFixed(3)} / <strong style="color:#b91c1c">${Number(r.oos_sharpe||0).toFixed(3)}</strong></td><td style="text-align:right;font-weight:800;color:#b91c1c">${Number(r.full_sharpe||0).toFixed(3)}</td><td style="text-align:right;font-weight:700">${fPct(r.full_cagr_pct,1)} / ${fPct(r.oos_cagr_pct,1)}</td><td style="text-align:right;color:#15803d;font-weight:700">${fPct(r.full_mdd_pct,2)}</td><td style="text-align:right;font-weight:700;color:${Number(r.bear_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(r.bear_2022_pct,2)}</td><td style="text-align:right">${Number(r.boot_p05_sr||0).toFixed(3)} (${Number(r.prob_sr_gt_1_pct||0).toFixed(1)}%)</td><td style="text-align:right">${Number(r.dsr_80||0).toFixed(3)}</td></tr>`;
+      }).join('');
+      w.innerHTML=`<div style="padding:10px 16px 6px" class="muted small"><strong>🌐 Phase 80 全球跨周期终极合流（${Number(d.n_months_aligned||113)} 个真实对齐月 · 美联储 Phase 78 零动量基本面 × 中国央行 A18/A17 × ^PUT VRP）：</strong><strong><code>P80_GLOBAL_1X_PURE_TRAD_0CRY</code>（0加密/0做空/0杠杆）</strong>创全 80 期盲测夏普总冠军 <strong>1.457</strong>（2022 <strong>+1.85%</strong> / 回撤仅 <strong>-4.93%</strong>）；<strong><code>P80_GLOBAL_1X_SEC_ACCT_OPT</code></strong> 1,000 次抽样夏普>1 胜率高达 <strong>99.5%</strong>（2022 +1.01% / 回撤 -3.06%）！</div>`
+        + `<table><thead><tr><th>杠杆</th><th>全球组合 ID</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">9.5年夏普</th><th style="text-align:right">9.5年 / 盲测年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022熊市</th><th style="text-align:right">抽样P5 (SR>1胜率)</th><th style="text-align:right">DSR(80)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      return;
+    }
     if(cur==='p78' && d && Array.isArray(d.daily_results)){
       const rows=d.daily_results.map(r=>{
         const isWin=['P78_TRAD_4PILLAR_FORT_1X','P78_C2_TRAD_ONLINE_8POD','P78_C3A_1X_ACCT_CRYPTO','P78_C1_ONLINE_PLUS_ACCT'].includes(r.id);
@@ -1526,6 +1536,7 @@ function initCurveChart(race){
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase80_global_sec_acct_apex.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase78_sec_fundamental_fusion.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase77_breadth_thrust_intermarket.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase76_sec_accruals_cma_margin.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
@@ -1575,7 +1586,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p78,p77,p76,p75,p73,p72,p71,p70,p69,p68,p67,p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p78,p77,p76,p75,p73,p72,p71,p70,p69,p68,p67,p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p63) cur='p58'; render(); });
+  ]).then(([p80,p78,p77,p76,p75,p73,p72,p71,p70,p69,p68,p67,p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p80,p78,p77,p76,p75,p73,p72,p71,p70,p69,p68,p67,p66,p65,p64,p63,p62,p61,p60,p58,p57,p56,p55,p53,p52,p51,p50,p49,p48,p47,p46,p45,p44,p43,p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p63) cur='p58'; render(); });
 })();
 
 /* ==================== GLOBAL DUAL-CURRENCY + VRP COLLATERAL STACKING COCKPIT ==================== */
