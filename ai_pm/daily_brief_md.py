@@ -46,6 +46,10 @@ def build_live_risk_and_daily_brief(
     cm = _load(data_dir / "ai_committee_latest.json")
     s8k = _load(data_dir / "sec_8k_alerts.json")
     arena = _load(data_dir / "ai_model_arena.json")
+    evo = _load(data_dir / "ai_cio_dynamic.json")
+    pb = _load(data_dir / "ai_playbook_memory.json")
+    vrp = _load(data_dir / "options_vrp_shadow_ledger.json")
+    p3 = _load(data_dir / "path3_ibkr_blueprint.json")
 
     weights: Dict[str, float] = {}
     raw_positions = (mom.get("portfolio") or {}).get("positions") or mom.get("positions") or []
@@ -118,6 +122,31 @@ def build_live_risk_and_daily_brief(
             [f"- 竞技场 #{i+1} **{x['contestant_id']}**：净值 `${x['equity']:,.2f}` (`{x['return_pct']:+.2f}%`) · 合规率 `{x['compliance_rate_pct']}%`" for i, x in enumerate(lb[:5])]
             or ["- 等待竞技场首次排名"]
         ),
+        "",
+        "## 5. AI_CIO_DYNAMIC 自主进化策略引擎（vs 纯机械 X16_THERM）",
+        *(
+            [
+                f"- **当前 Playbook 版本**：`v{evo.get('playbook_version', pb.get('version', 1))}` · 模式 `{(evo.get('latest_decision') or {}).get('mode', '—')}` · 硬风控 `{(evo.get('latest_decision') or {}).get('envelope_checks_passed', 0)}/10 {(evo.get('latest_decision') or {}).get('envelope_status', '—')}`",
+                f"- **独立影子净值**：`${(evo.get('ledger') or {}).get('equity', 50000):,.2f}` (`{(evo.get('ledger') or {}).get('return_pct', 0):+.2f}%`) · **相对 X16 实时 Alpha**：`{(evo.get('vs_x16_comparison') or {}).get('live_alpha_pct', 0):+.2f}%`（主动偏离 `{(evo.get('latest_decision') or {}).get('deviation_vs_x16_pct', 0)}%`）",
+                f"- **自主逻辑**：{(evo.get('latest_decision') or {}).get('thesis_zh', '—')}",
+            ]
+            if evo.get("latest_decision")
+            else ["- 暂未初始化 AI_CIO_DYNAMIC"]
+        ),
+        "",
+        "## 6. 三指数真实期权链 VRP 交易台 & Phase 42 TWAP 执行微结构",
+        *(
+            [
+                f"- **期权影子净值**：`${(vrp.get('summary') or {}).get('nav', 50000):,.2f}` · 在仓 `{(vrp.get('summary') or {}).get('open_spreads_count', 0)}` 组 · 组合 Greeks：`Δ {(vrp.get('portfolio_greeks') or {}).get('net_delta', 0):+.2f}` / `Θ +${(vrp.get('portfolio_greeks') or {}).get('net_theta_usd_day', 0):.2f}/日` / `均胜率 POP {(vrp.get('portfolio_greeks') or {}).get('avg_pop_pct', '—')}%`",
+            ]
+            + [
+                f"- **{ix.get('symbol')}**：现价 `${ix.get('price')}` · ATM IV `{ix.get('atm_iv_pct')}%` vs 20D RV `{ix.get('rv20_pct')}%` (VRP `{ix.get('vrp_spread_pct')}%`) · Put/Call 墙 `${ix.get('put_wall')}/${ix.get('call_wall')}` · `{ix.get('gate_reason')}`"
+                for ix in (vrp.get("index_diagnostics") or [])
+            ]
+            if vrp.get("summary")
+            else ["- 暂无期权 VRP 快照"]
+        ),
+        f"- **Phase 42 TWAP 执行规划**：`{(p3.get('execution_microstructure_plan') or {}).get('algo', 'TWAP_3SLICE_1005_1105_ET')}` · 预计单次调仓较 09:30 开盘省 `${(p3.get('execution_microstructure_plan') or {}).get('est_usd_saved_this_rebalance', 0):.2f}`（`+28.8 bps/笔` 经验基准）",
         "",
     ]
     brief_out.parent.mkdir(parents=True, exist_ok=True)

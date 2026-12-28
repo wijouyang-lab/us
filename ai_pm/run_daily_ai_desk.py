@@ -43,8 +43,24 @@ def _build_endpoint_from_env(prefix: str) -> Optional[ModelEndpoint]:
     if prov and model and (prov == "ollama" or api_key):
         return ModelEndpoint(provider=prov, model=model, api_key=api_key, base_url=base_url)
 
-    # Seamless fallback for primary endpoint: reuse already-configured ClawSocket / DeepSeek secrets
+    # Seamless priority fallback: prefer Gemini -> Claude -> ClawSocket -> DeepSeek
     if prefix == "AI_PM":
+        gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if gem_key:
+            return ModelEndpoint(
+                provider="gemini",
+                model=os.environ.get("GEMINI_MODEL", "gemini-2.5-pro").strip() or "gemini-2.5-pro",
+                api_key=gem_key,
+                timeout_sec=35,
+            )
+        ant_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+        if ant_key:
+            return ModelEndpoint(
+                provider="anthropic",
+                model=os.environ.get("ANTHROPIC_MODEL", "claude-3-7-sonnet-latest").strip() or "claude-3-7-sonnet-latest",
+                api_key=ant_key,
+                timeout_sec=35,
+            )
         cs_key = os.environ.get("CLAWSOCKET_API_KEY", "").strip()
         cs_url = os.environ.get("CLAWSOCKET_BASE_URL", "").strip()
         if cs_key and cs_url:
@@ -62,6 +78,26 @@ def _build_endpoint_from_env(prefix: str) -> Optional[ModelEndpoint]:
             )
         ds_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         if ds_key:
+            return ModelEndpoint(
+                provider="openai_compatible",
+                model=os.environ.get("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat",
+                api_key=ds_key,
+                base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").strip(),
+                timeout_sec=35,
+            )
+    elif prefix == "AI_PM_SECONDARY":
+        # Auto-pair a distinct second brain for Dual-Model Consensus if both keys exist!
+        gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        ant_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+        ds_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        if gem_key and ant_key:
+            return ModelEndpoint(
+                provider="anthropic",
+                model=os.environ.get("ANTHROPIC_MODEL", "claude-3-7-sonnet-latest").strip() or "claude-3-7-sonnet-latest",
+                api_key=ant_key,
+                timeout_sec=35,
+            )
+        if (gem_key or ant_key) and ds_key:
             return ModelEndpoint(
                 provider="openai_compatible",
                 model=os.environ.get("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat",

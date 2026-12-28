@@ -394,16 +394,18 @@
 
   <section class="card sec" id="strategyLabLink">
 
-    <div class="sec-h"><h2>🧪 Strategy Lab · 31 策略对比实验室</h2><span class="sec-sub">每日收盘自动追踪 · 含 X16_THERM（主策略）/ P29_REAL_IS_OPT / FUSION_D_ELITE_4P / P32_BARBELL_CPPI / P34_F11_CONVEX_LONG / P34_F4_CONVEX_LS 与 SPY 基准</span></div>
+    <div class="sec-h"><h2>🧪 Strategy Lab · 33 策略对比实验室 · AI 自进化 &amp; 三指数期权 VRP</h2><span class="sec-sub">每日收盘自动追踪 · 含 X16_THERM / P38_M12_ELITE5_1X (1.684) / P38_M8_PURE_LONG_HRP (1.230) / AI_CIO_DYNAMIC 与 SPY 基准</span></div>
 
-    <p style="color:var(--text-2);margin:0 0 8px">同台对比 X16 / X15 / X14 / X12 / X11 / X7 共 19 套 1.0x 现金策略与影子挑战者（含 <code>X16_THERM</code> 5因子双向温度计主策略、<code>X16_THERM_AR</code> 吸收率减仓影子、<code>X16_DEF_CTA20</code> 防守对照、<code>X16_SHIELD</code> 广度顶背离盾）+ 1 套 <code>X15_LEV14</code>（1.4x 融资研究对照，不参与实盘）的 20 年严苛回测与 2026 年内实时影子赛马。</p>
+    <p style="color:var(--text-2);margin:0 0 8px">同台对比 33 套全历史真价策略（含 <code>X16_THERM</code> 冻结主策略、<code>P38_M12_ELITE5_1X</code> 零杠杆 10Y 夏普 1.684 总冠军、<code>P38_M8_PURE_LONG_HRP</code> 纯多零加密冠军）以及 Phase 42 微创消融×60m 微结构与三指数真实期权 VRP 交易台。</p>
+
+    <div id="aiEvoVrpHomeStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 10px"></div>
 
     <div id="labLivePreview" class="lab-preview-bar"></div>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <a href="strategy_lab.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.18)">打开 Strategy Lab · 查看 31 策略收益曲线 →</a>
+      <a href="strategy_lab.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.18)">打开 Strategy Lab · 查看 33 策略收益曲线 →</a>
       <a href="performance.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;font-weight:700;text-decoration:none">📊 绩效归因与风控透视 →</a>
-      <a href="ai_desk.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#ffffff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,.22)">🤖 AI 操盘指挥塔 →</a>
+      <a href="ai_desk.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#ffffff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,.22)">🤖 AI 操盘指挥塔 (AI_CIO_DYNAMIC) →</a>
     </div>
     <div id="momWeeklyDigestBox"></div>
 
@@ -783,7 +785,36 @@
 <script src="dashboard/ui_polish.js?v=20261217q"></script>
 
 <script src="dashboard/ops_health_and_theme.js?v=20261228p38"></script>
-<script src="dashboard/cyber_theme.js?v=20261228cn"></script>
+<script src="dashboard/cyber_theme.js?v=20261228p39"></script>
+<script>
+(function initHomeAiVrpStrip(){
+  const box = document.getElementById('aiEvoVrpHomeStrip');
+  if(!box) return;
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct = v => (Number.isFinite(Number(v)) ? (Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%' : '—');
+  Promise.all([
+    fetch('./dashboard/data/ai_cio_dynamic.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/path3_ibkr_blueprint.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([evo, vrp, p3])=>{
+    const cards = [];
+    if(evo && evo.latest_decision){
+      const ld=evo.latest_decision, lg=evo.ledger||{}, cmp=evo.vs_x16_comparison||{};
+      const topW=Object.entries(ld.final_weights||{}).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${k} ${(v*100).toFixed(0)}%`).join(' · ');
+      cards.push(`<div class="mom-kpi" style="text-align:left"><div class="mk-lbl">🧠 AI 自进化策略 · AI_CIO_DYNAMIC (Playbook v${evo.playbook_version||1})</div><div class="mk-val" style="font-size:17px">$${Number(lg.equity||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} <span style="font-size:13px;color:${Number(lg.return_pct||0)>=0?'#b91c1c':'#15803d'}">(${fPct(lg.return_pct)})</span></div><div class="mk-sub">模式 <b>${esc(ld.mode)}</b> · 风控 <b>${ld.envelope_checks_passed}/10</b> · 相对 X16 Alpha <b style="color:${Number(cmp.live_alpha_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(cmp.live_alpha_pct)}</b><br>${esc(topW)}</div></div>`);
+    }
+    if(vrp && vrp.summary){
+      const s=vrp.summary, g=vrp.portfolio_greeks||{};
+      cards.push(`<div class="mom-kpi k-indigo" style="text-align:left"><div class="mk-lbl">🎯 三指数期权 VRP 影子台 · SPY / QQQ / IWM</div><div class="mk-val" style="font-size:17px">$${Number(s.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} <span style="font-size:13px">(${s.open_spreads_count||0} 组在仓)</span></div><div class="mk-sub">实时 Greeks：<b>Δ ${Number(g.net_delta||0)>=0?'+':''}${Number(g.net_delta||0).toFixed(1)}</b> · <b>Θ +$${Number(g.net_theta_usd_day||0).toFixed(2)}/日</b> · 均胜率 <b>POP ${g.avg_pop_pct??'—'}%</b><br>封顶风险 $${Number(s.max_portfolio_risk_usd||0).toLocaleString()} (${s.max_portfolio_risk_pct||0}% / ≤12%) · 利息 +$${Number(s.tbill_interest_usd||0).toFixed(2)}</div></div>`);
+    }
+    if(p3 && p3.execution_microstructure_plan){
+      const ex=p3.execution_microstructure_plan, cs=p3.capital_summary||{};
+      cards.push(`<div class="mom-kpi k-green" style="text-align:left"><div class="mk-lbl">⏱️ Path 3 IBKR 执行蓝图 · Phase 42 TWAP</div><div class="mk-val" style="font-size:17px">${esc((ex.schedule_et||[]).join(' / '))} ET</div><div class="mk-sub">较 09:30 开盘省 <b>+${ex.phase42_empirical_bps_saved_vs_0930||28.8} bps/笔</b>（单次调仓省 <b>$${Number(ex.est_usd_saved_this_rebalance||0).toFixed(2)}</b>）<br>整股单 ${cs.ticket_count||0} 笔 · 总仓位 ${cs.gross_exposure_pct||0}% · 预检 ${p3.all_checks_passed?'✅ 全部通过':'⚠️ 关注'}</div></div>`);
+    }
+    box.innerHTML = cards.join('');
+  }).catch(()=>{});
+})();
+</script>
 
 </body>
 

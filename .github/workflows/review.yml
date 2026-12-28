@@ -88,6 +88,8 @@ jobs:
           AI_PM_SECONDARY_MODEL: ${{ secrets.AI_PM_SECONDARY_MODEL }}
           AI_PM_SECONDARY_API_KEY: ${{ secrets.AI_PM_SECONDARY_API_KEY }}
           AI_PM_SECONDARY_BASE_URL: ${{ secrets.AI_PM_SECONDARY_BASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python quant_factor_price.py
           python mom_stop12_5.py --mode execute

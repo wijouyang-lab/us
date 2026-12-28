@@ -375,7 +375,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   }
 
   async function init(){
-    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes, secDeep, evoDyn, evoPb] = await Promise.all([
+    const [halt, exam, sec8k, quad, risk, comm, arena, queue, shadowPm, ledger, ctx, assetRes, secDeep, evoDyn, evoPb, hDiv] = await Promise.all([
       loadJson('dashboard/data/ai_emergency_halt.json', true),
       loadJson('dashboard/data/ai_exam_scorecard.json', true),
       loadJson('dashboard/data/sec_8k_alerts.json', true),
@@ -391,6 +391,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       loadJson('dashboard/data/sec_edgar_deep.json', true),
       loadJson('dashboard/data/ai_cio_dynamic.json', true),
       loadJson('dashboard/data/ai_playbook_memory.json', true),
+      loadJson('dashboard/data/holding_dividends.json', true),
     ]);
 
     const asof = (ctx && ctx.asof_date) || (comm && comm.asof_date) || '—';
@@ -417,8 +418,11 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       sumB.textContent = `${exam.passed_count}/${exam.total_count} PASS`;
     }
 
-    // 2. Top KPI Cards
-    const eqBroker = (ctx && ctx.portfolio && ctx.portfolio.broker_equity) || (risk && risk.equity_usd);
+    // 2. Top KPI Cards (reconcile broker equity with pending/settled holding_dividends so all 4 pages match to the penny!)
+    const eqBrokerRaw = (ctx && ctx.portfolio && ctx.portfolio.broker_equity) || (risk && risk.equity_usd);
+    const pendingDivUsd = (hDiv && Number.isFinite(Number(hDiv.total_pending_usd))) ? Number(hDiv.total_pending_usd) : 0;
+    const eqBroker = eqBrokerRaw != null ? (Number(eqBrokerRaw) + pendingDivUsd) : null;
+    const divNote = pendingDivUsd > 0.01 ? `（含在途股息 +$${pendingDivUsd.toFixed(2)}）` : '';
     const ldgEq = ledger ? ledger.equity : null;
     const ldgRet = ledger ? ledger.return_pct : null;
     const js = (shadowPm && shadowPm.journal_stats) || {};
@@ -427,7 +431,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
     const vd = (comm && comm.risk_verdict) || {};
     const effBaseW = getEffectiveBaselineWeights(ctx, comm);
     document.getElementById('aiDeskKpis').innerHTML = [
-      {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(effBaseW)}`},
+      {lbl:'冻结主策略 X16_THERM 净值', val:usd(eqBroker), sub:`当前基准：${fmtWeights(effBaseW)}${divNote}`},
       {lbl:'AI 自主进化策略 AI_CIO_DYNAMIC', val:evoDyn && evoDyn.ledger ? `${usd(evoDyn.ledger.equity)} (${pct(evoDyn.ledger.return_pct)})` : usd(ldgEq), sub:`Playbook v${(evoDyn && evoDyn.playbook_version) || 1} · 相对 X16 Alpha ${evoDyn && evoDyn.vs_x16_comparison ? pct(evoDyn.vs_x16_comparison.live_alpha_pct) : '—'} · 偏离 ${evoDyn && evoDyn.latest_decision ? evoDyn.latest_decision.deviation_vs_x16_pct + '%' : '—'}`},
       {lbl:'投委会硬风控验收', val:`${vd.checks_passed ?? '—'}/10 ${vd.status || ''}`, sub:`样本外累计记录 ${js.sessions_logged ?? 0} / ${js.readiness_target_sessions ?? 60} 交易日`},
       {lbl:'SEC 8-K 高危预警 / 95% VaR', val:`${crit8k} 严重 · ${high8k} 高危`, sub:`组合 1D 95% VaR ${risk ? usd(risk.var_95_1d_usd) : '—'} · 波动 ${risk ? risk.ann_vol_pct + '%' : '—'}`},
@@ -494,7 +498,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           body.innerHTML = `
             <div class="grid-2" style="margin-bottom:12px">
               <div class="memo-box">
-                <h3>🎚️ 当前生效的 6 项受控自适应参数（v${esc(pb.version || 1)} · 越界自动钳位）</h3>
+                <h3>🎚️ 当前生效的 7 项受控数值杠杆 + 2 项风控开关（v${esc(pb.version || 1)} · 越界自动钳位）</h3>
                 <div class="table-wrap"><table><thead><tr><th>可进化战术杠杆</th><th class="num">当前生效值</th><th class="num">物理安全上下限</th></tr></thead><tbody>${pRows}</tbody></table></div>
               </div>
               <div class="memo-box">
