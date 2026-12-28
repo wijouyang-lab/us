@@ -1,7 +1,34 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T07:36:43Z",
+  "generated_at": "2026-12-28T07:51:37Z",
   "market_news": [
+    {
+      "headline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+      "datetime": 1798444171,
+      "summary": "Trump said a military facility in Cuba was used to build attack drones that could threaten the U.S., and warned of a more severe response if Cuba made offensive moves.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSHpRLXZBQ0dXQnF2a3kxMEh0NVJZLW9kSXdGbUZnbHh1NWZHNjdTTXY0WDNjcExrQ050Y1ZydEZQWDZOX25SY2dOM3ZmeWVnV0E2RWxBbXc2OVlnMDJhWTdESmlzWjBsTnB6eWpfTjRIdHcwd2FxZ2V3ZmZMUEtXcUtPNHF2bnBIbi1BeTFRdW1IV3Q3dW5GNFBGWGliQlFC?oc=5",
+      "datetime": 1798443602,
+      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
     {
       "headline": "Not Micron. Not AMD. The Hottest Stock in the S&P 500 Is a COVID-19 Darling Now Up Roughly 750% This Year",
       "source": "The Motley Fool",
@@ -9,16 +36,6 @@
       "datetime": 1798442882,
       "summary": "Not Micron. Not AMD. The Hottest Stock in the S&P 500 Is a COVID-19 Darling Now Up Roughly 750% This Year The Motley Fool",
       "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
-      "datetime": 1798442485,
-      "summary": "",
-      "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -177,7 +194,7 @@
       "headline": "Dow Jones Industrial Average (^DJI) Charts, Data & News - Yahoo Finance",
       "source": "Yahoo! Finance Canada",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1RVEdEWGZnSFk3ck1majNUcDJLaW5zY01kQWM1QzYySkNYSC1iV0FTbW00UkhKTGlidFJrSlhlaUx0ZU96MzhCWWhLZnp2OENqWUt0Tw?oc=5",
-      "datetime": 1798417144,
+      "datetime": 1798418564,
       "summary": "Dow Jones Industrial Average (^DJI) Charts, Data & News - Yahoo Finance Yahoo! Finance Canada",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -273,28 +290,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Will the S&P 500 End 2026 as a \"Bad\" Year, or a \"Normal\" Year? History Shows 1 Important Lesson for Investors.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQRnVvS0swME9RU0Jza0JyN3owajBacmM0Tm41NkY3X2tsT1JpVGJnTHI0MUdJa3d1VHR3cGllLTNDT2dHRHFnM0lueDFtUkp5Y1dNR3VUMGRjaFlDcHVWMjMwZVJJOVdGSFVUWUEwUUczbVJIYVdUekRwTW1YN0VGZXRIeThwWFpGZVRZcVZIdXBIdGpRVHhWNVJac3dWRFpyTWY2UDRuTWN3MnFJS0o2ZkZlYW5aRmFhQ05iaVI3U0NYM1BPa29JUTFSVFdTV1lVU3RXZHhBNENzNlRseWhRRGpSZWw?oc=5",
-      "datetime": 1798407002,
-      "summary": "Will the S&P 500 End 2026 as a \"Bad\" Year, or a \"Normal\" Year? History Shows 1 Important Lesson for Investors. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标普 500 指数 2026 年将是“糟糕”的一年还是“正常”的一年？历史为投资者提供了一个重要的教训。",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 and Dow Jones Outlook: Top Stock Market News This Week",
-      "source": "NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHl2M2F1SS1MQUpkLVVyNVBuSktmNmpSSDh0NE5Pd1BGeGR6MTNJdFk3NXFEbXZTZExNRlhVMDVMdTIxTzZEOUFYUmpHZFRielVkQmNqY1pLeTNtTHhRZ01xRFBzazVzY1ItX2dKT1dYVDdwNVJ4aDhfUi1saWVBU09rc203bmJYdVFncGtPa0xKMjJKaG9Hc3pfMWtsZ2ZlaFVrT3gyM29OT0E2emR5SEJQYUhFNjVT?oc=5",
-      "datetime": 1798401450,
-      "summary": "S&P 500 and Dow Jones Outlook: Top Stock Market News This Week NewsBreak: Local News & Alerts",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数和道琼斯展望：本周热门股市新闻",
-      "sector_impacts": []
-    },
-    {
       "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
@@ -314,6 +309,17 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "美国和中国延长贸易休战协议后股市上涨",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control?",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPa0xWUWFuQnVVb0gtU3hDRW5WdldSSGQ2T1YwdE9IcW1fcUxVVEJLWGhIRzdMb3NxUUIxbUltdkVOUnR0YUhJTENIWGVLZmIwcW9Ib0dyM1dhVFB0Y1Y0SEJmRi10YnpZS21jNjE1U01NWGVacEpkMWZ6M2VnM3NEQmpLcHhvTmRsRlhyNWViNlJaMU9VYlRZS2x2eUpBR2hFX1ppZ2N2ZVAxT0NNZnBYc0NfZlA0WDVRR0E2Y19nTEQtNnU3ejdPTGk2X1poeFRSX3p3dmFmaTY?oc=5",
+      "datetime": 1798393114,
+      "summary": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? Forex.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "未来一周股市：华尔街复苏势头增强，但多头能否保持控制力？",
       "sector_impacts": []
     },
     {
@@ -1616,6 +1622,30 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 1,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
+            "reason": "金融/券商利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "嘉信理财 (Charles Schwab) 警告股市投资者 2027 年预期降低",
+            "reason": "金融/券商利空承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLU",
         "name_zh": "公用事业",
         "bullish_count": 1,
@@ -1720,10 +1750,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bullish",
             "title": "日本大型银行在印度信贷繁荣上押注数十亿美元",
