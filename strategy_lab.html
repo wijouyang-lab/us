@@ -1290,25 +1290,25 @@ function initCurveChart(race){
     const vrp=d.vrp_capital_stacking||{}, stk=vrp.stacking_metrics||{}, ex=d.ibkr_execution_edge||{};
     if(meta) meta.textContent=`汇率 USD/CNY ${d.fx?.usdcny||'—'} · 美联储(美股) vs 中国央行(A股) 盲测相关性仅 +${cb.oos_corr_fed_vs_pboc??0.08} · 严格只读不改主账本`;
     const stressRows=(vrp.crash_stress_tests||[]).map(s=>`<tr><td><strong>${esc(s.scenario_zh)}</strong></td><td style="text-align:right;color:#15803d;font-weight:700">$${Number(s.est_pnl_usd||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;color:#15803d;font-weight:700">${Number(s.est_nav_impact_pct||0).toFixed(2)}%</td><td><span class="badge ${s.within_12pct_hard_cap?'active':'margin'}">${s.within_12pct_hard_cap?'✅ 严守 ≤12% 硬封顶':'⚠️ 超限'}</span></td></tr>`).join('');
-    el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px">
-      <div style="padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc">
-        <div class="muted small">🇺🇸+🇨🇳 双账本合并净值 (USD等值)</div>
-        <div style="font-size:19px;font-weight:800;margin-top:3px">$${Number(cb.total_equity_usd_equiv||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+    el.innerHTML=`<div class="hist-kpis" style="padding:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="hk">
+        <div class="k">🇺🇸+🇨🇳 双账本合并净值 (USD等值)</div>
+        <div class="v">$${Number(cb.total_equity_usd_equiv||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
         <div class="muted small">当前占比：美股 ${us.actual_share_pct}% ($${Number(us.equity_usd||0).toLocaleString()}) · A股 ${cn.actual_share_pct}% (¥${Number(cn.equity_cny||0).toLocaleString()})</div>
       </div>
-      <div style="padding:10px 12px;border-radius:10px;border:1px solid #fecaca;background:#fff5f5">
-        <div class="muted small">🌐 跨周期风险平价目标 (零杠杆)</div>
-        <div style="font-size:19px;font-weight:800;color:#b91c1c;margin-top:3px">OOS 夏普 ${Number(rp.verified_oos_sharpe||0).toFixed(3)} · WF36 ${Number(wf.verified_oos_sharpe||0).toFixed(3)}</div>
-        <div class="muted small">建议配比：美股 ${rp.us_weight_pct}% / A股 ${rp.cn_weight_pct}% · 最大回撤 ${wf.verified_mdd_pct}% · 2022 ${Number(rp.verified_2022_pct||0)>=0?'+':''}${rp.verified_2022_pct}%</div>
+      <div class="hk">
+        <div class="k">🌐 跨周期风险平价目标 (零杠杆)</div>
+        <div class="v" style="color:#b91c1c">OOS ${Number(rp.verified_oos_sharpe||0).toFixed(3)} · WF36 ${Number(wf.verified_oos_sharpe||0).toFixed(3)}</div>
+        <div class="muted small">建议配比：美股 ${rp.us_weight_pct}% / A股 ${rp.cn_weight_pct}% · 回撤 ${wf.verified_mdd_pct}% · 2022 ${Number(rp.verified_2022_pct||0)>=0?'+':''}${rp.verified_2022_pct}%</div>
       </div>
-      <div style="padding:10px 12px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff">
-        <div class="muted small">🧩 期权抵押品复用 (Track A VRP)</div>
-        <div style="font-size:19px;font-weight:800;color:#1d4ed8;margin-top:3px">叠合估算 +${Number(stk.combined_stacked_yield_est_pct||0).toFixed(2)}%/年</div>
+      <div class="hk">
+        <div class="k">🧩 期权抵押品复用 (Track A VRP)</div>
+        <div class="v" style="color:#b91c1c">叠合 +${Number(stk.combined_stacked_yield_est_pct||0).toFixed(2)}%/年</div>
         <div class="muted small">底仓国债 ${stk.tbill_base_yield_pct}% + 净Theta复用 +${stk.conservative_net_stacking_alpha_pct}% (抵押占用 ${stk.collateral_utilization_pct}% · ${vrp.open_spreads_count} 组持仓)</div>
       </div>
-      <div style="padding:10px 12px;border-radius:10px;border:1px solid #d1fae5;background:#ecfdf5">
-        <div class="muted small">⚡ IBKR 低摩擦执行升级</div>
-        <div style="font-size:16px;font-weight:800;color:#047857;margin-top:5px">${esc(ex.twap_algo||'IBKR_MIDPRICE_TWAP')}</div>
+      <div class="hk">
+        <div class="k">⚡ IBKR 低摩擦执行升级</div>
+        <div class="v" style="font-size:15px;word-break:break-word">MIDPRICE TWAP (10:05–11:05 ET)</div>
         <div class="muted small">单次调仓省 $${Number(ex.est_usd_saved_rebal||0).toFixed(2)} (+${ex.bps_saved_vs_open||28.8} bps) · 拒绝死板高频噪音</div>
       </div>
     </div>
