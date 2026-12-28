@@ -18,7 +18,7 @@
       "entry_date": "2026-12-24",
       "entry_spy": 739.82,
       "entry_credit": 0.72,
-      "current_debit": 0.85,
+      "current_debit": 0.94,
       "max_profit_usd": 144.0,
       "max_risk_usd": 1856.0,
       "collateral_usd": 2000.0,
@@ -26,8 +26,8 @@
       "long_oi": 264,
       "quote_source": "live_bid_ask",
       "dte": 36,
-      "unrealized_pnl_usd": -26.0,
-      "last_quote_source": "live_bid_ask"
+      "unrealized_pnl_usd": -44.0,
+      "last_quote_source": "after_hours_last_est"
     },
     {
       "id": "SPY-2027-01-22-703P/693P",
@@ -49,7 +49,7 @@
       "quote_source": "live_bid_ask",
       "dte": 29,
       "unrealized_pnl_usd": -24.0,
-      "last_quote_source": "live_bid_ask"
+      "last_quote_source": "after_hours_last_est"
     }
   ],
   "closed_trades": [],
@@ -120,8 +120,8 @@
     },
     {
       "date": "2026-12-24",
-      "nav": 50018.51,
-      "return_pct": 0.037,
+      "nav": 50000.51,
+      "return_pct": 0.001,
       "open_spreads": 2,
       "vix": 14.82,
       "vix_ratio": 0.7921
@@ -133,7 +133,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND SPY > SMA50",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-28T01:21:59Z",
+  "updated_at": "2026-12-28T05:37:02Z",
   "asof_date": "2026-12-24",
   "last_action": "MAX_SPREADS_ACTIVE",
   "regime": {
@@ -150,14 +150,14 @@
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 50018.51,
-    "total_return_pct": 0.037,
+    "nav": 50000.51,
+    "total_return_pct": 0.001,
     "realized_pnl_usd": 0.0,
-    "unrealized_pnl_usd": -50.0,
+    "unrealized_pnl_usd": -68.0,
     "tbill_interest_usd": 68.51,
     "collateral_locked_usd": 4000.0,
     "max_portfolio_risk_usd": 3748.0,
-    "max_portfolio_risk_pct": 7.49,
+    "max_portfolio_risk_pct": 7.5,
     "open_spreads_count": 2,
     "closed_trades_count": 0,
     "win_rate_pct": null,
