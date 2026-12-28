@@ -192,6 +192,32 @@ def main() -> int:
                 z_lv = _zscore_cross_sec(np.where(valid & clean_cf, -vol126[t], np.nan))
                 z_cma = _zscore_cross_sec(np.where(valid & clean_cf, m_acct["CMA_NegAssetGr"][t], np.nan))
                 sc = np.where(valid & clean_cf & np.isfinite(z_lv), 0.75 * z_lv + 0.25 * np.nan_to_num(z_cma, nan=0.0), np.nan)
+            elif mode == "EVENT_PEAD_EARNINGS":
+                # Pure Event-Driven Post-Earnings Announcement Drift (SUE + Operating Margin Surprise + Clean Cash Flow)
+                z_sue = _zscore_cross_sec(np.where(valid, m_fund["SUE_YOY"][t], np.nan))
+                z_opm = _zscore_cross_sec(np.where(valid, m_acct["DeltaOpMargin"][t], np.nan))
+                z_cfq = _zscore_cross_sec(np.where(valid, m_fund["CFQ"][t], np.nan))
+                has_e = np.isfinite(z_sue) & np.isfinite(z_opm)
+                sc = np.where(
+                    valid & has_e,
+                    0.50 * np.nan_to_num(z_sue, nan=0.0)
+                    + 0.35 * np.nan_to_num(z_opm, nan=0.0)
+                    + 0.15 * np.nan_to_num(z_cfq, nan=0.0),
+                    np.nan,
+                )
+            elif mode == "SHAREHOLDER_CANNIBAL":
+                # Charlie Munger / Henry Singleton "Cannibals": Aggressive Net Share Buybacks + FCF Yield + Quality
+                z_bb = _zscore_cross_sec(np.where(valid, m_bb["BuybackYoY"][t], np.nan))
+                z_fcf = _zscore_cross_sec(np.where(valid, fcf_yield[t], np.nan))
+                z_gpa = _zscore_cross_sec(np.where(valid, m_fund["GPA"][t], np.nan))
+                pos_bb = np.isfinite(m_bb["BuybackYoY"][t]) & (m_bb["BuybackYoY"][t] > 0.015)
+                sc = np.where(
+                    valid & pos_bb & np.isfinite(z_bb),
+                    0.55 * np.nan_to_num(z_bb, nan=0.0)
+                    + 0.25 * np.nan_to_num(z_fcf, nan=0.0)
+                    + 0.20 * np.nan_to_num(z_gpa, nan=0.0),
+                    np.nan,
+                )
             else:
                 sc = np.full(N, np.nan)
 
@@ -214,6 +240,10 @@ def main() -> int:
     r_lynch = run_stock_school("LYNCH_GARP_GROWTH", rebal_days=21, top_k=15)
     # 4) Low-Volatility Defensive Aristocrat (Quarterly Top-25, 100% long-only)
     r_lowvol = run_stock_school("DIVIDEND_LOWVOL", rebal_days=63, top_k=25)
+    # 4b) Event-Driven PEAD Earnings Drift (Monthly Top-15, zero price-momentum)
+    r_pead_event = run_stock_school("EVENT_PEAD_EARNINGS", rebal_days=21, top_k=15)
+    # 4c) Munger / Singleton Shareholder Cannibals (Quarterly Top-20, Net Buybacks >1.5% + FCF + GPA)
+    r_cannibal = run_stock_school("SHAREHOLDER_CANNIBAL", rebal_days=63, top_k=20)
 
     # 5) Classic Ray Dalio All-Weather (30% SPY, 40% TLT, 15% IEF, 7.5% GLD, 7.5% DBC, Quarterly rebal)
     aw_cols = ["SPY", "TLT", "IEF", "GLD", "DBC"]
@@ -301,6 +331,12 @@ def main() -> int:
         ("SCHOOL_DIVIDEND_LOWVOL", "防御复利 · 红利低波贵族", "DEFENSIVE", r_lowvol,
          "标普500最低126日波动率 × 正现金流质量 × 保守资产负债表 Top-25（季度纯多）",
          "低波省心、2022加息熊市远胜大盘", "极端AI成长牛市跑输纳指与动量策略"),
+        ("SCHOOL_EVENT_PEAD_EARNINGS", "事件驱动 · 财报惊喜 PEAD 漂移", "EVENT", r_pead_event,
+         "SEC PIT 业绩惊喜 SUE + 营业利润率跃升 + 现金流质量 Top-15（0价格动量、月度纯多）",
+         "纯基本面事件驱动，无追高动量、盲测韧性极强", "纯多头无大盘择时，系统性股灾仍有贝塔回撤"),
+        ("SCHOOL_SHAREHOLDER_CANNIBAL", "资本配置 · 芒格回购食人族 (Cannibals)", "VALUE", r_cannibal,
+         "SEC 真实净回购率>1.5% + FCF收益率 + 毛利资产比 Top-20（季度低换手纯多）",
+         "靠持续注销股本内生推高每股价值，换手极低", "重回购行业多偏成熟现金牛，暴涨科技弹性略逊"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -478,6 +514,8 @@ def main() -> int:
         ("SCHOOL_TURTLE_CTA_TREND", "🌊 海龟跨资产 CTA", "TREND", "#0891b2", 10, r_turtle_cta),
         ("SCHOOL_ADAPTIVE_RISK_PARITY", "🏛️ 动态全天候风险平价", "MACRO", "#059669", 5, r_adapt_rp),
         ("SCHOOL_HEDGE_FUND_LS_CORE", "🦅 机构多空对冲核心", "HEDGE", "#ca8a04", 0, r_hf_core),
+        ("SCHOOL_EVENT_PEAD_EARNINGS", "⚡ 事件驱动财报 PEAD", "EVENT", "#9333ea", 0, r_pead_event),
+        ("SCHOOL_SHAREHOLDER_CANNIBAL", "🔥 芒格超级回购食人族", "VALUE", "#be123c", 0, r_cannibal),
     ]
     allocator_monthly = {
         "dates": m_dates,

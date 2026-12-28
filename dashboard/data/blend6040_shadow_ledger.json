@@ -1,0 +1,443 @@
+{
+  "schema": "blend6040_shadow_ledger.v1",
+  "generated_at": "2026-12-28T16:20:01.712946+00:00",
+  "asof_date": "2026-12-24",
+  "start_date": "2026-01-02",
+  "sessions_tracked": 51,
+  "initial_capital_usd": 50000.0,
+  "recipe_zh": "60% 现役冻结实盘 X16_THERM + 40% 巴菲特护城河质量价值 Top-20（季度低换手 · 1.0x 零杠杆）",
+  "summary": {
+    "blend_60_40": {
+      "nav_usd": 56329.6,
+      "return_pct": 12.66,
+      "sharpe": 1.159,
+      "mdd_pct": -2.81,
+      "vol_pct": 7.16
+    },
+    "x16_therm_only": {
+      "nav_usd": 58571.83,
+      "return_pct": 17.14,
+      "sharpe": 1.088,
+      "mdd_pct": -5.06,
+      "vol_pct": 11.71
+    },
+    "buffett_only": {
+      "nav_usd": 52831.06,
+      "return_pct": 5.66,
+      "sharpe": 0.272,
+      "mdd_pct": -4.17,
+      "vol_pct": 6.02
+    },
+    "spy_benchmark": {
+      "nav_usd": 54176.12,
+      "return_pct": 8.35,
+      "sharpe": 0.366,
+      "mdd_pct": -10.65,
+      "vol_pct": 13.53
+    },
+    "excess_vs_x16_pct": -4.48,
+    "excess_vs_spy_pct": 4.31,
+    "buffett_leg_annual_turnover_pct": 137.2
+  },
+  "rebalance_log": [
+    {
+      "date": "2026-01-02",
+      "signal_date": "2025-12-31",
+      "stocks_count": 0,
+      "turnover_pct": 0.0,
+      "top5": []
+    },
+    {
+      "date": "2026-04-08",
+      "signal_date": "2026-04-07",
+      "stocks_count": 0,
+      "turnover_pct": 0.0,
+      "top5": []
+    },
+    {
+      "date": "2026-07-13",
+      "signal_date": "2026-07-10",
+      "stocks_count": 20,
+      "turnover_pct": 98.0,
+      "top5": [
+        "VRSN",
+        "FTNT",
+        "LOW",
+        "ADSK",
+        "P"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "signal_date": "2026-10-12",
+      "stocks_count": 20,
+      "turnover_pct": 39.2,
+      "top5": [
+        "VRSN",
+        "GILD",
+        "LOW",
+        "BKNG",
+        "AAPL"
+      ]
+    }
+  ],
+  "nav_series": [
+    {
+      "date": "2026-01-02",
+      "blend_nav": 50000.0,
+      "x16_nav": 50000.0,
+      "buffett_nav": 50000.0,
+      "spy_nav": 50000.0
+    },
+    {
+      "date": "2026-01-09",
+      "blend_nav": 51145.19,
+      "x16_nav": 51881.82,
+      "buffett_nav": 50040.25,
+      "spy_nav": 50797.75
+    },
+    {
+      "date": "2026-01-16",
+      "blend_nav": 51813.76,
+      "x16_nav": 52984.31,
+      "buffett_nav": 50080.53,
+      "spy_nav": 50621.37
+    },
+    {
+      "date": "2026-01-26",
+      "blend_nav": 52557.44,
+      "x16_nav": 54211.16,
+      "buffett_nav": 50138.11,
+      "spy_nav": 50699.68
+    },
+    {
+      "date": "2026-02-02",
+      "blend_nav": 51772.9,
+      "x16_nav": 52833.36,
+      "buffett_nav": 50178.47,
+      "spy_nav": 50895.82
+    },
+    {
+      "date": "2026-02-09",
+      "blend_nav": 52861.44,
+      "x16_nav": 54656.41,
+      "buffett_nav": 50218.86,
+      "spy_nav": 50788.97
+    },
+    {
+      "date": "2026-02-17",
+      "blend_nav": 52118.98,
+      "x16_nav": 53343.43,
+      "buffett_nav": 50265.06,
+      "spy_nav": 49976.58
+    },
+    {
+      "date": "2026-02-24",
+      "blend_nav": 53277.45,
+      "x16_nav": 55290.95,
+      "buffett_nav": 50305.52,
+      "spy_nav": 50305.93
+    },
+    {
+      "date": "2026-03-03",
+      "blend_nav": 53296.41,
+      "x16_nav": 55294.08,
+      "buffett_nav": 50346.01,
+      "spy_nav": 49792.15
+    },
+    {
+      "date": "2026-03-10",
+      "blend_nav": 53282.1,
+      "x16_nav": 55239.66,
+      "buffett_nav": 50386.53,
+      "spy_nav": 49561.6
+    },
+    {
+      "date": "2026-03-17",
+      "blend_nav": 53461.03,
+      "x16_nav": 55519.19,
+      "buffett_nav": 50427.09,
+      "spy_nav": 49093.93
+    },
+    {
+      "date": "2026-03-24",
+      "blend_nav": 52981.01,
+      "x16_nav": 54658.57,
+      "buffett_nav": 50467.68,
+      "spy_nav": 47805.09
+    },
+    {
+      "date": "2026-03-31",
+      "blend_nav": 53265.0,
+      "x16_nav": 55117.54,
+      "buffett_nav": 50508.31,
+      "spy_nav": 47597.23
+    },
+    {
+      "date": "2026-04-08",
+      "blend_nav": 53097.74,
+      "x16_nav": 54795.28,
+      "buffett_nav": 50554.77,
+      "spy_nav": 49475.97
+    },
+    {
+      "date": "2026-04-15",
+      "blend_nav": 53085.0,
+      "x16_nav": 54743.96,
+      "buffett_nav": 50595.46,
+      "spy_nav": 51227.37
+    },
+    {
+      "date": "2026-04-22",
+      "blend_nav": 53240.35,
+      "x16_nav": 54981.58,
+      "buffett_nav": 50636.19,
+      "spy_nav": 52052.2
+    },
+    {
+      "date": "2026-04-29",
+      "blend_nav": 53378.36,
+      "x16_nav": 55189.62,
+      "buffett_nav": 50676.95,
+      "spy_nav": 52079.28
+    },
+    {
+      "date": "2026-05-06",
+      "blend_nav": 54089.11,
+      "x16_nav": 56384.79,
+      "buffett_nav": 50717.74,
+      "spy_nav": 53707.72
+    },
+    {
+      "date": "2026-05-13",
+      "blend_nav": 54693.42,
+      "x16_nav": 57404.46,
+      "buffett_nav": 50758.56,
+      "spy_nav": 54328.35
+    },
+    {
+      "date": "2026-05-20",
+      "blend_nav": 53681.49,
+      "x16_nav": 55603.51,
+      "buffett_nav": 50799.42,
+      "spy_nav": 54250.77
+    },
+    {
+      "date": "2026-05-28",
+      "blend_nav": 53957.29,
+      "x16_nav": 56045.53,
+      "buffett_nav": 50846.15,
+      "spy_nav": 55227.83
+    },
+    {
+      "date": "2026-06-04",
+      "blend_nav": 54876.9,
+      "x16_nav": 57607.46,
+      "buffett_nav": 50887.08,
+      "spy_nav": 55410.08
+    },
+    {
+      "date": "2026-06-11",
+      "blend_nav": 54941.54,
+      "x16_nav": 57689.63,
+      "buffett_nav": 50928.04,
+      "spy_nav": 53995.35
+    },
+    {
+      "date": "2026-06-18",
+      "blend_nav": 56306.78,
+      "x16_nav": 60047.89,
+      "buffett_nav": 50969.03,
+      "spy_nav": 54652.58
+    },
+    {
+      "date": "2026-06-26",
+      "blend_nav": 55460.43,
+      "x16_nav": 58506.76,
+      "buffett_nav": 51015.92,
+      "spy_nav": 53353.49
+    },
+    {
+      "date": "2026-07-06",
+      "blend_nav": 55882.12,
+      "x16_nav": 59203.33,
+      "buffett_nav": 51074.58,
+      "spy_nav": 54984.85
+    },
+    {
+      "date": "2026-07-13",
+      "blend_nav": 55944.49,
+      "x16_nav": 59351.51,
+      "buffett_nav": 51025.35,
+      "spy_nav": 54830.42
+    },
+    {
+      "date": "2026-07-20",
+      "blend_nav": 55748.4,
+      "x16_nav": 59004.15,
+      "buffett_nav": 51026.17,
+      "spy_nav": 54312.25
+    },
+    {
+      "date": "2026-07-27",
+      "blend_nav": 55850.52,
+      "x16_nav": 59183.65,
+      "buffett_nav": 51026.99,
+      "spy_nav": 54092.69
+    },
+    {
+      "date": "2026-08-03",
+      "blend_nav": 55607.96,
+      "x16_nav": 58754.62,
+      "buffett_nav": 51027.81,
+      "spy_nav": 55452.52
+    },
+    {
+      "date": "2026-08-10",
+      "blend_nav": 55101.65,
+      "x16_nav": 57862.39,
+      "buffett_nav": 51028.64,
+      "spy_nav": 56576.7
+    },
+    {
+      "date": "2026-08-17",
+      "blend_nav": 55036.69,
+      "x16_nav": 57748.07,
+      "buffett_nav": 51029.46,
+      "spy_nav": 56550.35
+    },
+    {
+      "date": "2026-08-24",
+      "blend_nav": 54721.97,
+      "x16_nav": 57197.08,
+      "buffett_nav": 51030.28,
+      "spy_nav": 55877.01
+    },
+    {
+      "date": "2026-08-31",
+      "blend_nav": 54982.32,
+      "x16_nav": 57650.02,
+      "buffett_nav": 51031.1,
+      "spy_nav": 56139.03
+    },
+    {
+      "date": "2026-09-08",
+      "blend_nav": 55122.22,
+      "x16_nav": 57893.79,
+      "buffett_nav": 51032.04,
+      "spy_nav": 56059.26
+    },
+    {
+      "date": "2026-09-15",
+      "blend_nav": 55562.44,
+      "x16_nav": 58663.76,
+      "buffett_nav": 51032.86,
+      "spy_nav": 55432.03
+    },
+    {
+      "date": "2026-09-22",
+      "blend_nav": 55732.24,
+      "x16_nav": 58961.92,
+      "buffett_nav": 51033.68,
+      "spy_nav": 56602.31
+    },
+    {
+      "date": "2026-09-29",
+      "blend_nav": 55865.64,
+      "x16_nav": 59196.5,
+      "buffett_nav": 51034.5,
+      "spy_nav": 55930.44
+    },
+    {
+      "date": "2026-10-06",
+      "blend_nav": 56310.11,
+      "x16_nav": 59980.82,
+      "buffett_nav": 51035.33,
+      "spy_nav": 57020.22
+    },
+    {
+      "date": "2026-10-13",
+      "blend_nav": 56482.78,
+      "x16_nav": 60302.41,
+      "buffett_nav": 51016.14,
+      "spy_nav": 56941.17
+    },
+    {
+      "date": "2026-10-20",
+      "blend_nav": 56273.78,
+      "x16_nav": 59929.86,
+      "buffett_nav": 51016.96,
+      "spy_nav": 56285.41
+    },
+    {
+      "date": "2026-10-27",
+      "blend_nav": 56706.09,
+      "x16_nav": 60728.96,
+      "buffett_nav": 50976.41,
+      "spy_nav": 56330.05
+    },
+    {
+      "date": "2026-11-03",
+      "blend_nav": 55836.61,
+      "x16_nav": 59219.39,
+      "buffett_nav": 50923.05,
+      "spy_nav": 55209.54
+    },
+    {
+      "date": "2026-11-10",
+      "blend_nav": 55809.45,
+      "x16_nav": 58581.37,
+      "buffett_nav": 51684.07,
+      "spy_nav": 54885.31
+    },
+    {
+      "date": "2026-11-17",
+      "blend_nav": 55572.14,
+      "x16_nav": 58396.13,
+      "buffett_nav": 51379.81,
+      "spy_nav": 53605.99
+    },
+    {
+      "date": "2026-11-24",
+      "blend_nav": 55285.8,
+      "x16_nav": 57654.43,
+      "buffett_nav": 51696.83,
+      "spy_nav": 52606.24
+    },
+    {
+      "date": "2026-12-02",
+      "blend_nav": 55800.28,
+      "x16_nav": 57969.3,
+      "buffett_nav": 52476.03,
+      "spy_nav": 54075.85
+    },
+    {
+      "date": "2026-12-09",
+      "blend_nav": 55946.6,
+      "x16_nav": 57961.77,
+      "buffett_nav": 52830.27,
+      "spy_nav": 53043.17
+    },
+    {
+      "date": "2026-12-16",
+      "blend_nav": 55458.41,
+      "x16_nav": 58730.97,
+      "buffett_nav": 50626.12,
+      "spy_nav": 50949.99
+    },
+    {
+      "date": "2026-12-23",
+      "blend_nav": 56175.93,
+      "x16_nav": 58647.33,
+      "buffett_nav": 52371.77,
+      "spy_nav": 53752.36
+    },
+    {
+      "date": "2026-12-24",
+      "blend_nav": 56329.6,
+      "x16_nav": 58571.83,
+      "buffett_nav": 52831.06,
+      "spy_nav": 54176.12
+    }
+  ]
+}

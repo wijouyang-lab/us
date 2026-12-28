@@ -1,0 +1,86 @@
+{
+  "schema": "bigdata_ic_memos.v1",
+  "generated_at": "2026-12-28T16:20:00Z",
+  "asof_date": "2026-12-28",
+  "data_sources": [
+    "Bigdata.com / FactSet Company Tearsheet (2026-12-28)",
+    "Quartr Earnings Call Transcripts (Q3 FY27 NVDA / Q1 FY27 MSFT)",
+    "Zacks Equity Research & Emergen Research (Nov–Dec 2026)",
+    "ORTEX Daily Securities-Lending Short Interest",
+    "SEC EDGAR Audited 10-K XBRL & Live-Formula DCF Desk"
+  ],
+  "memos": [
+    {
+      "ticker": "MSFT",
+      "name_zh": "微软公司 (Microsoft Corp.)",
+      "rp_entity_id": "228D42",
+      "stance": "OVERWEIGHT_ACCUMULATE",
+      "stance_zh": "逢低分批建仓 (OVERWEIGHT)",
+      "last_price": 463.91,
+      "market_cap_b": 3445.1,
+      "range_52w": "$349.20 – $559.15 (54.6%分位)",
+      "ttm_pe": 24.30,
+      "gross_margin_pct": 67.7,
+      "op_margin_pct": 47.1,
+      "dcf_base_px": 555.31,
+      "dcf_upside_pct": 19.0,
+      "street_target_mean": 617.97,
+      "street_target_range": "$440 – $750",
+      "street_ratings": "68 Buy / 15 Hold / 0 Sell",
+      "short_interest_pct": 0.99,
+      "next_earnings_date": "2027-01-27",
+      "next_earnings_period": "Q2 FY27 (30天后)",
+      "headline_zh": "Azure 加速 +48% 与 $677B 积压订单构成十年级护城河，24.3x P/E 已充分折价峰值 AI 资本开支",
+      "key_facts": [
+        "Q1 FY27（截至2026-09-30）总营收 $92.3B (+19% YoY)，营业利润 $45.9B (+21%)，GAAP EPS $4.92 (+32%，超预期 +3.60%)。",
+        "Azure 营收同比暴增 +48% 至 $33.2B，管理层指引 Q2 FY27 固定汇率增速进一步加速至 +49%–50%；商业未履约合同 RPO 暴涨 +73% 至 $677B。",
+        "风险焦点：Q1 FY27 资本开支达 $45.2B（占营收 39.2%），Q2 指引 >$50B；Microsoft Cloud 毛利率从 66% 下探至 ~65%，短期压制自由现金流倍数（P/FCF 57.8x）。"
+      ],
+      "roundtable": {
+        "buffett_zh": "营业利润率 47.1% + $677B 刚性企业合同（近两年锁定营收）是教科书级护城河；当前 24.3x P/E 较我们稳态 CapEx 收敛后的 DCF 公允价 $555.31 折价 19%，具备真实安全边际。",
+        "druckenmiller_zh": "Azure 增速从高位再次加速至 49%–50% 且 Copilot / Foundry 营收翻三倍，AI 货币化已从口号进入利润表；距 52 周高点 $559 仍有空间，静待 1 月 27 日 Q2 财报催化。",
+        "burry_zh": "季度 CapEx 飙升至 $50B+（年化超 $200B），若 GPU/数据中心折旧周期短于会计年限或 OpenAI 商业化不及预期，云毛利率跌破 63% 将触发估值二次杀。"
+      },
+      "debate_r1_bull": "多头一辩：Azure +48% 且指引加速至 49–50%，叠加 $677B 商业 RPO（+73%），证明巨额 CapEx 是有明确企业合同兜底的供给受限型扩张，而非盲目基建；24.3x P/E 远低于历史均值 32x。",
+      "debate_r1_bear": "空头一辩：收入成本同比大涨 +24%（Q2 指引 +26–27%）显著快于营收 +19%，AI 算力折旧与存储涨价正结构性拉低软件巨头毛利率，短期自由现金流收益率不足 1.8%。",
+      "debate_r2_rebuttal": "二辩交锋：多头反驳 CapEx 占比已在 Q1–Q2 接近峰值，一旦机房上线转化为 E5/E7+Copilot 高毛利软件席位，经营杠杆将在 FY28 集中释放；空头警告若 Q2 财报 Azure 低于 48% 且 CapEx 再上修至 $55B+，市场将立即拒绝为高资本密集云业务给软件估值。",
+      "cio_plan_zh": "【CIO 终审】目标建仓带：$440–$470 分 3 批建仓（严守单股 ≤10% 上限、绝不加杠杆）；证伪止损红线：若 2027-01-27 Q2 财报 Azure 增速跌破 45% 或 Cloud 毛利率跌破 63.5%，或股价有效跌破 $415（距现价 -10.5%），立刻触发减仓复审。"
+    },
+    {
+      "ticker": "NVDA",
+      "name_zh": "英伟达 (NVIDIA Corp.)",
+      "rp_entity_id": "E09E2B",
+      "stance": "TACTICAL_BUY_WITH_GUARD",
+      "stance_zh": "高赔率左侧布局 · 严守应收/毛利哨兵 (BUY)",
+      "last_price": 139.92,
+      "market_cap_b": 3358.1,
+      "range_52w": "$118.25 – $243.37 (17.3%低位)",
+      "ttm_pe": 14.93,
+      "gross_margin_pct": 74.9,
+      "op_margin_pct": 66.1,
+      "dcf_base_px": 163.90,
+      "dcf_upside_pct": 15.6,
+      "street_target_mean": 234.34,
+      "street_target_range": "$154 – $350",
+      "street_ratings": "2 Strong Buy / 53 Buy / 24 Hold / 3 Sell",
+      "short_interest_pct": 1.58,
+      "next_earnings_date": "2027-02-24",
+      "next_earnings_period": "Q4 FY27 (58天后)",
+      "headline_zh": "股价回撤 -42.5% 至 14.9x P/E（历史冰点）vs 季度营收冲向 $130B，赔率极佳但必须盯紧毛利与应收账款",
+      "key_facts": [
+        "Q3 FY27 总营收 $115.8B（数据中心 $107.6B），EPS 超预期 +7.63%、营收超预期 +6.01%；管理层指引 14 周 Q4 FY27 营收进一步冲高至 $130.0B ±3%。",
+        "估值为近五年罕见冰点：股价 $139.92 处于 52 周区间底部 17.3% 分位，TTM P/E 仅 14.93x、P/FCF 22.5x，远低于华尔街一致目标价 $234.34（+67.5%）及我们保守 DCF（WACC 12.17%）公允价 $163.90。",
+        "三大财务警戒线：Q4 毛利率指引从 74.9% 回落至 71%–72%（Vera Rubin 爬坡 + 内存涨价）；应收账款升至 $81.03B（DSO 60→64天）；供应链采购承诺高达 $279B、最大担保敞口 $118B，做空分位达近一年 99/100。"
+      ],
+      "roundtable": {
+        "buffett_zh": "66.1% 营业利润率 + 22.5x P/FCF 的顶级垄断芯片公司极其罕见，但 $279B 供应链锁定承诺与 $81B 应收账款意味着一旦下游 AI 资本开支急刹车，营运资本反噬风险远大于轻资产软件。",
+        "druckenmiller_zh": "14.9x P/E 买一个季度营收仍在 $116B→$130B 狂飙的垄断龙头，属于典型『宏观情绪过度悲观』的右尾赔率窗口；但右侧趋势尚未完全修复，需等站稳 50 日均线或以分批/卖 Put 方式介入。",
+        "burry_zh": "红灯预警！毛利率从 74.9% 掉向 71%–72%、非 GAAP 运营费用暴涨 +52%（Q4 指向 $10.7B）、DSO 延长至 64 天叠加 $118B 担保敞口，这是硬件周期顶点最经典的营运资本拉长信号——绝不可满仓硬扛！"
+      },
+      "debate_r1_bull": "多头一辩：DSX POD 整集群交付将千兆瓦 AI 工厂上线时间从数月压缩至数周，Vera Rubin 需求已锁定至 FY28；14.9x P/E 已按『零增长周期股』定价，而下季指引仍有 $130B 营收，上行/下行赔率超 3:1。",
+      "debate_r1_bear": "空头一辩：毛利率连降 300+ bps、应收账款 $81B 叠加 $279B 不可撤销采购承诺，一旦微软/谷歌/Meta 在 2027 下半年放缓 GPU 采购，英伟达将同时面临去库存减值与盈利双杀。",
+      "debate_r2_rebuttal": "二辩交锋：多头指出微软刚指引 Q2 CapEx 破 $50B，大客户需求仍在加速而非见顶，Rubin 爬坡期毛利短暂承压属历史常态（类似 Blackwell 初期）；空头坚持认为 ORTEX 空头分位 99/100 说明聪明钱正在对冲下游 ROI 兑现风险，必须等 Q4 毛利率守住 71% 再加码。",
+      "cio_plan_zh": "【CIO 终审】高赔率左侧分批布局：$125–$142 区间轻仓分批（单股严格 ≤6% 权重，防范高 Beta 波动）；证伪止损红线：若 2027-02-24 Q4 财报毛利率跌破 70.0% 或 DSO 突破 72 天，或收盘有效跌破 52 周低点 $118，立即无条件止损离场。"
+    }
+  ]
+}

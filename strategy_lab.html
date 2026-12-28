@@ -133,16 +133,17 @@
 <section class="card" id="schoolsArenaCard">
   <div class="card-h">
     <div>
-      <h2>🏛️ 全球八大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
-      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特质量价值 / 格雷厄姆深度价值 / 林奇成长 / 海龟CTA / 达里奥全天候 / 机构对冲 / 红利低波 vs 自研量化 10 年同口径对比…</div>
+      <h2>🏛️ 全球十大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特质量价值 / 格雷厄姆深度价值 / 芒格回购食人族 / 林奇成长 / 事件驱动PEAD / 海龟CTA / 达里奥全天候 / 机构对冲 / 红利低波 vs 自研量化 10 年同口径对比…</div>
     </div>
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (14)</button>
+      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (16)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
       <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (3)</button>
-      <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特实时持仓 (Top 20)</button>
+      <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特持仓 &amp; 60/40账本</button>
       <button type="button" class="ctrl-btn" data-sa="dcf">📐 巨头 DCF 估值台 (7)</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
+      <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ MSFT/NVDA 深度投委会</button>
     </div>
   </div>
   <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
@@ -1731,10 +1732,11 @@ function initCurveChart(race){
     MACRO:['宏观全天候','baseline'],
     HEDGE:['对冲基金','challenger'],
     DEFENSIVE:['红利低波','baseline'],
+    EVENT:['事件驱动','margin'],
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, dcfData=null, curTab='overview';
+  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, curTab='overview';
   let allocWeights=null, allocCap=50000;
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
@@ -1817,6 +1819,40 @@ function initCurveChart(race){
         +`</tr></thead><tbody>${trs}</tbody></table>`;
     } else if(curTab==='buffett'){
       const xLegs=(bBlend.x16_live_legs||[]).map(x=>`${esc(x.ticker)} ${(Number(x.weight_pct||0)*0.60).toFixed(1)}%`).join(' + ')||'—';
+      let ledgerHtml='';
+      if(ledgerData&&ledgerData.summary&&ledgerData.nav_series&&ledgerData.nav_series.length){
+        const sm=ledgerData.summary, bl=sm.blend_60_40||{}, x1=sm.x16_therm_only||{}, bf=sm.buffett_only||{}, sp=sm.spy_benchmark||{};
+        const ser=ledgerData.nav_series, M=ser.length;
+        const W=620,H=155,pl=56,pr=12,pt=10,pb=20,pw=W-pl-pr,ph=H-pt-pb;
+        const allV=ser.flatMap(p=>[p.blend_nav,p.x16_nav,p.buffett_nav,p.spy_nav]);
+        const mn=Math.min(...allV)*0.985, mx=Math.max(...allV)*1.015;
+        const xOf=i=>pl+(i/Math.max(1,M-1))*pw, yOf=v=>pt+ph-((v-mn)/Math.max(1,mx-mn))*ph;
+        const mkP=k=>ser.map((p,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(p[k]).toFixed(1)}`).join(' ');
+        let g='';
+        for(let k=0;k<=3;k++){
+          const v=mn+(mx-mn)*(k/3), y=yOf(v);
+          g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,.25)"/>`
+            +`<text x="${pl-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">$${(v/1000).toFixed(1)}k</text>`;
+        }
+        [0,Math.floor(M/3),Math.floor(2*M/3),M-1].forEach(idx=>{
+          g+=`<text x="${xOf(idx).toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#64748b" font-size="10">${esc(ser[idx].date.slice(5))}</text>`;
+        });
+        g+=`<path d="${mkP('spy_nav')}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+        g+=`<path d="${mkP('buffett_nav')}" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+        g+=`<path d="${mkP('x16_nav')}" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 3"/>`;
+        g+=`<path d="${mkP('blend_nav')}" fill="none" stroke="#dc2626" stroke-width="2.5"/>`;
+        const rLogs=(ledgerData.rebalance_log||[]).map(r=>`<code>${esc(r.date)}</code> (换手 ${r.turnover_pct}%, Top5: ${esc((r.top5||[]).join('/'))})`).join(' · ');
+        ledgerHtml=`<div style="padding:10px 16px;border-bottom:1px solid #eef1f6">`
+          +`<div class="small" style="font-weight:700;margin-bottom:6px">📒 2026 前向模拟账本：60% X16_THERM + 40% 巴菲特护城河质量价值（$50,000 起步 · 夜间 CI 自动盯市 · ${ledgerData.sessions_tracked} 期）</div>`
+          +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:center">`
+          +`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">`
+          +`<div class="kpi" style="padding:8px 10px"><div class="k">60/40 融合账本净值</div><div class="v" style="font-size:15px;color:${colRet(bl.return_pct)}">${fUsd(bl.nav_usd)} (${fPct(bl.return_pct,2)})</div><div class="muted small">SR ${fNum(bl.sharpe,2)} · MDD ${fPct(bl.mdd_pct,2)} · 超SPY ${fPct(sm.excess_vs_spy_pct,2)}</div></div>`
+          +`<div class="kpi" style="padding:8px 10px"><div class="k">对比：X16 / 巴菲特 / SPY</div><div class="v" style="font-size:13.5px">X16 ${fPct(x1.return_pct,1)} · 巴 ${fPct(bf.return_pct,1)}</div><div class="muted small">SPY ${fPct(sp.return_pct,2)} · 巴菲特腿年换手 ${sm.buffett_leg_annual_turnover_pct}%</div></div>`
+          +`</div>`
+          +`<div style="border:1px solid #e4e7ee;border-radius:10px;padding:6px 8px;background:rgba(148,163,184,.05)"><div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:2px"><span>2026 实时净值追踪</span><span><span style="color:#dc2626;font-weight:700">━ 60/40</span> · <span style="color:#2563eb">┄ X16</span> · <span style="color:#ea580c">┄ 巴菲特</span> · <span style="color:#64748b">┈ SPY</span></span></div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:150px;display:block">${g}</svg></div>`
+          +`</div>`
+          +`<div class="muted small" style="margin-top:6px">🔄 2026 季度调仓审计记录：${rLogs}</div></div>`;
+      }
       const banner=`<div style="padding:10px 16px 8px" class="small"><strong>💎 60% X16_THERM + 40% 巴菲特质量价值 · 实时目标仓位快照（截至 ${esc(bBlend.asof_date||arenaData.asof_date||'—')} · 仅影子观察，不改动冻结实盘）：</strong><br>`
         +`<span class="muted">量化底盘 60% 腿（当前 <code>${esc(bBlend.x16_regime||'—')}</code>）：<strong>${xLegs}</strong> ｜ 巴菲特护城河 40% 腿：下方 20 只 SEC 官方财报精选股各占 <strong>1.96%</strong>（合计 39.2%）｜ 现金缓冲 ${fNum(bBlend.cash_buffer_pct,1)}%</span></div>`;
       const trs=bHold.map(h=>`<tr>`
@@ -1832,7 +1868,7 @@ function initCurveChart(race){
         +`<td style="text-align:right">${fNum(h.vol126_pct,1)}%</td>`
         +`<td style="text-align:right;font-weight:800;color:#b91c1c">${fNum(h.moat_score,3)}</td>`
         +`</tr>`).join('');
-      wrap.innerHTML=banner+`<table><thead><tr>`
+      wrap.innerHTML=ledgerHtml+banner+`<table><thead><tr>`
         +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">纯巴菲特权重</th><th style="text-align:right">60/40融合权重</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">现金流质量</th><th style="text-align:right">126日波动</th><th style="text-align:right">护城河综合分</th>`
         +`</tr></thead><tbody>${trs||'<tr><td colspan="11" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
     } else if(curTab==='dcf'){
@@ -1856,6 +1892,39 @@ function initCurveChart(race){
       wrap.innerHTML=banner+`<table><thead><tr>`
         +`<th>核心巨头与护城河</th><th style="text-align:right">现价 / 市值</th><th style="text-align:right">WACC / 永续g</th><th style="text-align:right">熊市估值</th><th style="text-align:right">基准公允价</th><th style="text-align:right">牛市估值</th><th style="text-align:right">安全边际</th><th style="text-align:left">巴菲特估值结论</th><th style="text-align:right">活公式模型</th>`
         +`</tr></thead><tbody>${trs||'<tr><td colspan="9" class="muted">暂无 DCF 模型数据</td></tr>'}</tbody></table>`;
+    } else if(curTab==='icmemo'){
+      const ms=(icMemoData&&icMemoData.memos)||[];
+      if(!ms.length){
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无 Bigdata.com 巨头投委会深度备忘录。</div>';
+        return;
+      }
+      const srcStr=(icMemoData.data_sources||[]).join(' · ');
+      const cards=ms.map(m=>{
+        const rt=m.roundtable||{};
+        const factsHtml=(m.key_facts||[]).map(f=>`<li style="margin-bottom:3px">${esc(f)}</li>`).join('');
+        return `<div style="border:1px solid #e4e7ee;border-radius:12px;padding:14px;background:rgba(148,163,184,.04)">`
+          +`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">`
+          +`<div><strong style="font-size:15.5px">${esc(m.ticker)} · ${esc(m.name_zh)}</strong> <span class="badge active">${esc(m.stance_zh)}</span></div>`
+          +`<div class="small muted">下次财报：<strong>${esc(m.next_earnings_date)}</strong> (${esc(m.next_earnings_period)})</div>`
+          +`</div>`
+          +`<div class="small" style="font-weight:700;margin-bottom:8px;color:#b91c1c">📌 ${esc(m.headline_zh)}</div>`
+          +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;margin-bottom:10px">`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">现价 / 52W分位</div><div class="v" style="font-size:13.5px">$${fNum(m.last_price,2)}</div><div class="muted small">${esc(m.range_52w)}</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">TTM P/E · 利润率</div><div class="v" style="font-size:13.5px">${fNum(m.ttm_pe,2)}x</div><div class="muted small">毛利 ${m.gross_margin_pct}% · 营利 ${m.op_margin_pct}%</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">DCF 基准 / 空间</div><div class="v" style="font-size:13.5px;color:#b91c1c">$${fNum(m.dcf_base_px,2)} (${fPct(m.dcf_upside_pct,1)})</div><div class="muted small">SEC 审计 XBRL 活公式</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">华尔街一致目标价</div><div class="v" style="font-size:13.5px;color:#b91c1c">$${fNum(m.street_target_mean,2)}</div><div class="muted small">${esc(m.street_ratings)}</div></div>`
+          +`</div>`
+          +`<ul class="small" style="margin:0 0 10px 18px;padding:0">${factsHtml}</ul>`
+          +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:10px" class="small">`
+          +`<div class="kpi" style="padding:8px 10px;border-top-color:#16a34a"><strong>🏛️ 巴菲特（护城河与安全边际）</strong><div class="muted" style="margin-top:3px">${esc(rt.buffett_zh)}</div></div>`
+          +`<div class="kpi" style="padding:8px 10px;border-top-color:#2563eb"><strong>🌊 德鲁肯米勒（趋势与催化剂）</strong><div class="muted" style="margin-top:3px">${esc(rt.druckenmiller_zh)}</div></div>`
+          +`<div class="kpi" style="padding:8px 10px;border-top-color:#dc2626"><strong>🐻 迈克尔·伯里（财务排雷红灯）</strong><div class="muted" style="margin-top:3px">${esc(rt.burry_zh)}</div></div>`
+          +`</div>`
+          +`<div class="small" style="line-height:1.6;margin-bottom:8px"><div><strong style="color:#b91c1c">⚔️ </strong>${esc(m.debate_r1_bull)}</div><div><strong style="color:#15803d">🛡️ </strong>${esc(m.debate_r1_bear)}</div><div class="muted">${esc(m.debate_r2_rebuttal)}</div></div>`
+          +`<div class="note" style="margin-top:6px;padding:8px 12px 8px 32px;font-weight:650;color:inherit">${esc(m.cio_plan_zh)}</div>`
+          +`</div>`;
+      }).join('');
+      wrap.innerHTML=`<div style="padding:12px 16px;display:flex;flex-direction:column;gap:12px">${cards}<div class="muted small">📚 机构数据来源：${esc(srcStr)}（截面 ${esc(icMemoData.asof_date||'—')}）</div></div>`;
     } else {
       const am=arenaData.allocator_monthly;
       if(!am||!am.legs||!am.legs.length){
@@ -1992,6 +2061,8 @@ function initCurveChart(race){
   Promise.all([
     fetch('./dashboard/data/investment_schools_arena.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/buffett_dcf_desk.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([a,d])=>{ arenaData=a; dcfData=d; render(); }).catch(()=>{ render(); });
+    fetch('./dashboard/data/blend6040_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/bigdata_ic_memos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d,l,m])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>
