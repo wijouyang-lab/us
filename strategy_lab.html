@@ -140,6 +140,8 @@
       <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (14)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
       <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (3)</button>
+      <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特实时持仓 (Top 20)</button>
+      <button type="button" class="ctrl-btn" data-sa="dcf">📐 巨头 DCF 估值台 (3)</button>
     </div>
   </div>
   <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
@@ -1731,7 +1733,7 @@ function initCurveChart(race){
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, curTab='overview';
+  let arenaData=null, dcfData=null, curTab='overview';
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
   const metaEl=document.getElementById('schoolsArenaMeta');
@@ -1745,8 +1747,10 @@ function initCurveChart(race){
     }
     const rows=arenaData.schools||[];
     const syns=arenaData.cross_school_synergies||[];
+    const bHold=arenaData.buffett_live_holdings||[];
+    const bBlend=arenaData.blend_60_40_live_snapshot||{};
     if(metaEl){
-      metaEl.textContent=`同口径 10 年真实行情 (${arenaData.window||'2017–2026'}) · 严格 T+1 + 20bps 滑点 + SEC EDGAR PIT 官方财报 · 1.0x 零杠杆基准对决`;
+      metaEl.textContent=`同口径 10 年真实行情 (${arenaData.window||'2017–2026'}) · 严格 T+1 + 20bps 滑点 + SEC EDGAR PIT 官方财报 · 含巴菲特 Top-20 实时跟踪与 AAPL/MSFT/NVDA 活公式 DCF`;
     }
     if(kpiEl){
       const bestNonQuant=rows.filter(r=>r.group!=='OUR_QUANT'&&r.group!=='BENCHMARK').sort((a,b)=>(b.full_sharpe||0)-(a.full_sharpe||0))[0]||{};
@@ -1795,7 +1799,7 @@ function initCurveChart(race){
       wrap.innerHTML=`<table><thead><tr>`
         +`<th>流派分组</th><th>投资流派</th><th style="text-align:left">核心可复现打法公式</th><th style="text-align:left">核心优势</th><th style="text-align:left">结构性短板 / 痛点</th>`
         +`</tr></thead><tbody>${trs}</tbody></table>`;
-    } else {
+    } else if(curTab==='synergy'){
       const trs=syns.map(s=>`<tr class="active">`
         +`<td style="white-space:normal;min-width:240px"><strong>${esc(s.recipe_zh)}</strong></td>`
         +`<td style="white-space:normal;min-width:240px;text-align:left">${esc(s.desc_zh)}</td>`
@@ -1809,6 +1813,47 @@ function initCurveChart(race){
         +`<table><thead><tr>`
         +`<th>跨流派互补融合配方（1.0x 零杠杆）</th><th style="text-align:left">协同逻辑</th><th style="text-align:right">10Y 夏普</th><th style="text-align:right">盲测夏普</th><th style="text-align:right">10Y 年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022 熊市</th>`
         +`</tr></thead><tbody>${trs}</tbody></table>`;
+    } else if(curTab==='buffett'){
+      const xLegs=(bBlend.x16_live_legs||[]).map(x=>`${esc(x.ticker)} ${(Number(x.weight_pct||0)*0.60).toFixed(1)}%`).join(' + ')||'—';
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>💎 60% X16_THERM + 40% 巴菲特质量价值 · 实时目标仓位快照（截至 ${esc(bBlend.asof_date||arenaData.asof_date||'—')} · 仅影子观察，不改动冻结实盘）：</strong><br>`
+        +`<span class="muted">量化底盘 60% 腿（当前 <code>${esc(bBlend.x16_regime||'—')}</code>）：<strong>${xLegs}</strong> ｜ 巴菲特护城河 40% 腿：下方 20 只 SEC 官方财报精选股各占 <strong>1.96%</strong>（合计 39.2%）｜ 现金缓冲 ${fNum(bBlend.cash_buffer_pct,1)}%</span></div>`;
+      const trs=bHold.map(h=>`<tr>`
+        +`<td><strong>#${esc(h.rank)}</strong></td>`
+        +`<td><strong>${esc(h.ticker)}</strong></td>`
+        +`<td><span class="badge baseline">${esc(h.sector)}</span></td>`
+        +`<td style="text-align:right">$${fNum(h.close_usd,2)}</td>`
+        +`<td style="text-align:right;font-weight:700">${fNum(h.weight_pct,1)}%</td>`
+        +`<td style="text-align:right;font-weight:700;color:#b91c1c">${fNum(h.blend40_weight_pct,2)}%</td>`
+        +`<td style="text-align:right">${h.gpa_pct!=null?fNum(h.gpa_pct,1)+'%':'—'}</td>`
+        +`<td style="text-align:right">${h.fcf_yield_pct!=null?fNum(h.fcf_yield_pct,2)+'%':'—'}</td>`
+        +`<td style="text-align:right">${h.cfq!=null?fNum(h.cfq,2):'—'}</td>`
+        +`<td style="text-align:right">${fNum(h.vol126_pct,1)}%</td>`
+        +`<td style="text-align:right;font-weight:800;color:#b91c1c">${fNum(h.moat_score,3)}</td>`
+        +`</tr>`).join('');
+      wrap.innerHTML=banner+`<table><thead><tr>`
+        +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">纯巴菲特权重</th><th style="text-align:right">60/40融合权重</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">现金流质量</th><th style="text-align:right">126日波动</th><th style="text-align:right">护城河综合分</th>`
+        +`</tr></thead><tbody>${trs||'<tr><td colspan="11" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
+    } else {
+      const ms=(dcfData&&dcfData.models)||[];
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>📐 华尔街标准活公式 Excel DCF 估值台（SEC EDGAR 审计 10-K XBRL · 10Y美债 ${dcfData?dcfData.rf_rate_pct:4.25}% · ERP ${dcfData?dcfData.erp_pct:5.0}%）：</strong><br>`
+        +`<span class="muted">每份工作簿均含 3 张机构级活公式表（<code>Summary &amp; Sensitivity</code> 实时 5×5 WACC×g 敏感性矩阵 / <code>WACC &amp; Equity Bridge</code> / <code>5Y UFCF Projection</code>），蓝字输入、黑字同表公式、绿字跨表链接，点击最右侧可直接下载编辑。</span></div>`;
+      const trs=ms.map(m=>{
+        const vCls=m.upside_base_pct>=10?'active':(m.upside_base_pct>=-10?'challenger':'margin');
+        return `<tr>`
+          +`<td><strong>${esc(m.ticker)}</strong> <span class="muted small">${esc(m.name_zh)}</span><div class="muted small" style="white-space:normal;max-width:210px">${esc(m.moat_zh)}</div></td>`
+          +`<td style="text-align:right;font-weight:700">$${fNum(m.current_price,2)}<div class="muted small">市值 $${fNum(m.market_cap_b,0)}B</div></td>`
+          +`<td style="text-align:right">${fNum((m.wacc||0)*100,2)}% / ${fNum((m.terminal_g||0)*100,1)}%<div class="muted small">Beta ${fNum(m.beta,2)}</div></td>`
+          +`<td style="text-align:right">$${fNum(m.bear_px,2)}</td>`
+          +`<td style="text-align:right;font-weight:800">$${fNum(m.base_px,2)}<div class="muted small">GG $${fNum(m.gordon_px,0)} / Exit $${fNum(m.exit_mult_px,0)}</div></td>`
+          +`<td style="text-align:right">$${fNum(m.bull_px,2)}</td>`
+          +`<td style="text-align:right;font-weight:800;color:${colRet(m.upside_base_pct)}">${fPct(m.upside_base_pct,1)}</td>`
+          +`<td style="text-align:left"><span class="badge ${vCls}">${esc(m.verdict_zh)}</span></td>`
+          +`<td style="text-align:right"><a class="back" style="padding:4px 10px;font-size:11.5px" href="${esc(m.excel_rel_path)}" download>⬇️ 下载 .xlsx</a></td>`
+          +`</tr>`;
+      }).join('');
+      wrap.innerHTML=banner+`<table><thead><tr>`
+        +`<th>核心巨头与护城河</th><th style="text-align:right">现价 / 市值</th><th style="text-align:right">WACC / 永续g</th><th style="text-align:right">熊市估值</th><th style="text-align:right">基准公允价</th><th style="text-align:right">牛市估值</th><th style="text-align:right">安全边际</th><th style="text-align:left">巴菲特估值结论</th><th style="text-align:right">活公式模型</th>`
+        +`</tr></thead><tbody>${trs||'<tr><td colspan="9" class="muted">暂无 DCF 模型数据</td></tr>'}</tbody></table>`;
     }
   }
 
@@ -1822,9 +1867,9 @@ function initCurveChart(race){
     });
   }
 
-  fetch('./dashboard/data/investment_schools_arena.json?t='+Date.now(),{cache:'no-store'})
-    .then(r=>r.ok?r.json():null)
-    .then(d=>{ arenaData=d; render(); })
-    .catch(()=>{ render(); });
+  Promise.all([
+    fetch('./dashboard/data/investment_schools_arena.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/buffett_dcf_desk.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d])=>{ arenaData=a; dcfData=d; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>

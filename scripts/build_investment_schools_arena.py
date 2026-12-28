@@ -47,6 +47,7 @@ from scripts.research_phase50_grand_apex_tournament import blend_series, sim_onl
 SCRATCH = Path(r"C:\Users\ouyan\.gemini\antigravity\brain\fdcd9b92-2ce6-4b38-9184-6d44482fee4f\scratch")
 DATA_DIR = ROOT / "dashboard" / "data"
 OUT_JSON = DATA_DIR / "investment_schools_arena.json"
+BUFFETT_LIVE_JSON = DATA_DIR / "buffett_quality_live.json"
 REPORT_MD = ROOT / "docs" / "INVESTMENT_SCHOOLS_ARENA_REPORT.md"
 
 
@@ -366,15 +367,125 @@ def main() -> int:
             "full_cagr_pct": sf["cagr_pct"], "full_mdd_pct": sf["mdd_pct"], "bear_2022_pct": b22,
         })
 
+    # Extract latest live Buffett Quality-Value Top-20 holdings (strictly causal as of latest close)
+    sp_sec_map: Dict[str, str] = {}
+    sp_csv = ROOT / "sp500_constituents.csv"
+    if sp_csv.exists():
+        sp_df = pd.read_csv(sp_csv)
+        for _, r_sp in sp_df.iterrows():
+            tk_sp = str(r_sp.get("Ticker", "")).strip().upper()
+            if tk_sp:
+                sp_sec_map[tk_sp] = str(r_sp.get("Sector", "Unknown")).strip()
+
+    t_last = len(dates) - 1
+    valid_last = np.isfinite(P[t_last]) & (P[t_last] > 8.0) & np.isfinite(vol126[t_last]) & (vol126[t_last] > 0.06)
+    z_gpa_l = _zscore_cross_sec(np.where(valid_last, m_fund["GPA"][t_last], np.nan))
+    z_cfq_l = _zscore_cross_sec(np.where(valid_last, m_fund["CFQ"][t_last], np.nan))
+    z_acc_l = _zscore_cross_sec(np.where(valid_last, m_acct["SloanAccrual"][t_last], np.nan))
+    z_fcf_l = _zscore_cross_sec(np.where(valid_last, fcf_yield[t_last], np.nan))
+    z_lv_l = _zscore_cross_sec(np.where(valid_last, -vol126[t_last], np.nan))
+    has_f_l = np.isfinite(z_gpa_l) & (np.isfinite(z_fcf_l) | np.isfinite(z_cfq_l))
+    sc_last = np.where(
+        valid_last & has_f_l,
+        0.30 * np.nan_to_num(z_gpa_l, nan=0.0)
+        + 0.25 * np.nan_to_num(z_fcf_l, nan=0.0)
+        + 0.20 * np.nan_to_num(z_cfq_l, nan=0.0)
+        + 0.10 * np.nan_to_num(z_acc_l, nan=0.0)
+        + 0.15 * np.nan_to_num(z_lv_l, nan=0.0),
+        np.nan,
+    )
+    ok_l = np.where(np.isfinite(sc_last))[0]
+    picks_l = ok_l[np.argsort(-sc_last[ok_l])[:20]]
+    buffett_live_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_l, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        def _rv(arr: np.ndarray, mult: float = 1.0, dec: int = 2):
+            v = arr[t_last, j]
+            return round(float(v * mult), dec) if np.isfinite(v) else None
+        buffett_live_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec_map.get(tk, "S&P 500"),
+            "close_usd": round(float(P[t_last, j]), 2),
+            "weight_pct": round(98.0 / len(picks_l), 2),
+            "blend40_weight_pct": round(0.40 * 98.0 / len(picks_l), 2),
+            "moat_score": round(float(sc_last[j]), 3),
+            "gpa_pct": _rv(m_fund["GPA"], 100.0, 1),
+            "fcf_yield_pct": _rv(fcf_yield, 100.0, 2),
+            "cfq": _rv(m_fund["CFQ"], 1.0, 3),
+            "sloan_accrual": _rv(m_acct["SloanAccrual"], 1.0, 3),
+            "buyback_yoy_pct": _rv(m_bb["BuybackYoY"], 100.0, 2),
+            "vol126_pct": round(float(vol126[t_last, j] * 100.0), 1),
+        })
+
+    # Build 60% X16_THERM + 40% Buffett Quality-Value live target portfolio snapshot (strictly read-only!)
+    x16_live_legs: List[Dict[str, Any]] = []
+    x16_regime = "DEFENSIVE"
+    race_json = DATA_DIR / "x11_shadow_race.json"
+    if race_json.exists():
+        try:
+            rj = json.loads(race_json.read_text(encoding="utf-8"))
+            for st_r in rj.get("strategies", []):
+                if st_r.get("id") == "X16_THERM":
+                    x16_regime = str(st_r.get("regime", "DEFENSIVE"))
+                    x16_live_legs = list(st_r.get("top_holdings") or [])
+                    break
+        except Exception:
+            pass
+    blend_positions: Dict[str, Dict[str, Any]] = {}
+    for leg in x16_live_legs:
+        tk = str(leg.get("ticker", "")).upper()
+        w = float(leg.get("weight_pct", 0.0)) * 0.60
+        if tk and w > 0.05:
+            blend_positions[tk] = {"ticker": tk, "source": "X16_THERM (60%腿)", "weight_pct": round(w, 2)}
+    for bh in buffett_live_holdings:
+        tk = bh["ticker"]
+        w = float(bh["blend40_weight_pct"])
+        if tk in blend_positions:
+            blend_positions[tk]["weight_pct"] = round(blend_positions[tk]["weight_pct"] + w, 2)
+            blend_positions[tk]["source"] = "双流派共振 (X16+巴菲特)"
+        else:
+            blend_positions[tk] = {"ticker": tk, "source": f"巴菲特价值 ({bh['sector']})", "weight_pct": round(w, 2)}
+    blend_sorted = sorted(blend_positions.values(), key=lambda x: -x["weight_pct"])
+    blend_invested = round(sum(x["weight_pct"] for x in blend_sorted), 2)
+    blend_60_40_snapshot = {
+        "asof_date": str(dates[t_last].date()),
+        "x16_regime": x16_regime,
+        "x16_live_legs": x16_live_legs,
+        "total_invested_pct": blend_invested,
+        "cash_buffer_pct": round(max(0.0, 100.0 - blend_invested), 2),
+        "positions_count": len(blend_sorted),
+        "top_positions": blend_sorted[:12],
+        "verified_10y_sharpe": 1.301,
+        "verified_oos_sharpe": 1.118,
+        "verified_10y_cagr_pct": 16.97,
+        "verified_2022_pct": -2.2,
+    }
+
     payload = {
         "schema": "investment_schools_arena.v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "elapsed_sec": round(time.time() - t0, 2),
         "window": f"{idx_s[0].date()} .. {idx_s[-1].date()}",
+        "asof_date": str(dates[t_last].date()),
         "schools": rows,
         "cross_school_synergies": synergies,
+        "buffett_live_holdings": buffett_live_holdings,
+        "blend_60_40_live_snapshot": blend_60_40_snapshot,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    BUFFETT_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "buffett_quality_live.v1",
+            "generated_at": payload["generated_at"],
+            "asof_date": payload["asof_date"],
+            "rebalance_cadence": "Quarterly (63 trading days, 0 market timing, 1.0x long-only)",
+            "top20_holdings": buffett_live_holdings,
+            "blend_60_40_x16_buffett": blend_60_40_snapshot,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
     md = [
         "# 全球八大经典投资流派 10 年真实擂台（2017–2026 · 价值 / 成长 / 趋势 / 全天候 / 对冲 / 低波 vs 我们的量化系统）",
