@@ -1,7 +1,7 @@
 {
   "schema": "holding_dividends.v1",
-  "generated_at": "2026-12-27T23:51:08Z",
-  "asof_date": "2026-12-27",
+  "generated_at": "2026-12-28T00:06:13Z",
+  "asof_date": "2026-12-28",
   "has_active_notice": true,
   "events": [
     {
@@ -26,7 +26,7 @@
       "shares_csv": 1057.26,
       "cash_broker_usd": 750.33,
       "cash_csv_usd": 754.08,
-      "status": "PENDING_PAYOUT",
+      "status": "PAID_RECENT",
       "source": "invesco_official_verified",
       "note": "Invesco DB US Dollar Index Bullish Fund 年度大额派息（一年一次）"
     }
@@ -35,13 +35,13 @@
   "summary": {
     "total_recent_div_broker_usd": 806.19,
     "total_recent_div_csv_usd": 810.06,
-    "pending_payout_broker_usd": 750.33,
-    "paid_recent_broker_usd": 55.86,
+    "pending_payout_broker_usd": 0,
+    "paid_recent_broker_usd": 806.19,
     "broker_equity_reported": 49431.99,
     "csv_equity_reported": 49415.29,
-    "broker_equity_with_pending_div": 50182.32,
+    "broker_equity_with_pending_div": 49431.99,
     "csv_equity_with_total_div": 50225.35,
-    "total_return_with_div_pct": 0.36
+    "total_return_with_div_pct": -1.14
   },
   "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；在途现金分红将于派息日（Pay Date）自动入账。"
 }
