@@ -12,12 +12,12 @@
   function heatColor(v) {
     if (v === null || v === undefined || !Number.isFinite(Number(v))) return { bg: '#f8fafc', fg: '#475569', bd: '#e2e8f0' };
     const n = Number(v);
-    if (n >= 6) return { bg: '#bbf7d0', fg: '#14532d', bd: '#4ade80' };
-    if (n >= 2) return { bg: '#dcfce7', fg: '#166534', bd: '#86efac' };
-    if (n > 0) return { bg: '#f0fdf4', fg: '#15803d', bd: '#bbf7d0' };
-    if (n <= -6) return { bg: '#fecaca', fg: '#7f1d1d', bd: '#f87171' };
-    if (n <= -2) return { bg: '#fee2e2', fg: '#991b1b', bd: '#fca5a5' };
-    return { bg: '#fef2f2', fg: '#b91c1c', bd: '#fecaca' };
+    if (n >= 6) return { bg: '#fecaca', fg: '#7f1d1d', bd: '#f87171' };
+    if (n >= 2) return { bg: '#fee2e2', fg: '#991b1b', bd: '#fca5a5' };
+    if (n > 0) return { bg: '#fef2f2', fg: '#b91c1c', bd: '#fecaca' };
+    if (n <= -6) return { bg: '#bbf7d0', fg: '#14532d', bd: '#4ade80' };
+    if (n <= -2) return { bg: '#dcfce7', fg: '#166534', bd: '#86efac' };
+    return { bg: '#f0fdf4', fg: '#15803d', bd: '#bbf7d0' };
   }
 
   // =========================================================================
@@ -61,12 +61,12 @@
       function finvizColor(v) {
         if (v === null || v === undefined || !Number.isFinite(Number(v))) return { bg: '#64748b', fg: '#ffffff' };
         const n = Number(v);
-        if (n >= 8) return { bg: '#15803d', fg: '#ffffff' };
-        if (n >= 3) return { bg: '#16a34a', fg: '#ffffff' };
-        if (n > 0) return { bg: '#22c55e', fg: '#ffffff' };
-        if (n <= -8) return { bg: '#991b1b', fg: '#ffffff' };
-        if (n <= -3) return { bg: '#dc2626', fg: '#ffffff' };
-        return { bg: '#ef4444', fg: '#ffffff' };
+        if (n >= 8) return { bg: '#991b1b', fg: '#ffffff' };
+        if (n >= 3) return { bg: '#dc2626', fg: '#ffffff' };
+        if (n > 0) return { bg: '#ef4444', fg: '#ffffff' };
+        if (n <= -8) return { bg: '#15803d', fg: '#ffffff' };
+        if (n <= -3) return { bg: '#16a34a', fg: '#ffffff' };
+        return { bg: '#22c55e', fg: '#ffffff' };
       }
 
       function renderSector() {
@@ -84,7 +84,7 @@
           const val = s[activeHorizon];
           const hc = heatColor(val);
           const grpBadge = s.group === 'defensive' ? '防御' : '周期';
-          const trIcon = s.above_sma200 ? '🟢 年线上' : '🔻 年线下';
+          const trIcon = s.above_sma200 ? '🔺 年线上' : '🟢 年线下';
           return `<div style="padding:10px 11px;border-radius:10px;border:1px solid ${hc.bd};background:${hc.bg};color:${hc.fg};min-width:0">`
             + `<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;opacity:.9"><strong>${esc(s.ticker)}</strong><span>${grpBadge}</span></div>`
             + `<div style="font-size:12px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name_zh)}</div>`
@@ -110,7 +110,7 @@
           }).join('') + `</div>`;
 
         const rowsHtml = list.map(s => {
-          const cStyle = v => Number(v) >= 0 ? 'color:#166534;font-weight:700' : 'color:#b91c1c;font-weight:700';
+          const cStyle = v => Number(v) >= 0 ? 'color:#b91c1c;font-weight:700' : 'color:#166534;font-weight:700';
           return `<tr>`
             + `<td><strong>${esc(s.ticker)}</strong> <span style="color:#64748b;font-size:11px">${esc(s.name_zh)}</span></td>`
             + `<td><span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:${s.group === 'defensive' ? '#e0f2fe' : '#fef3c7'};color:${s.group === 'defensive' ? '#075985' : '#92400e'}">${s.group === 'defensive' ? '防御' : '周期'}</span></td>`
@@ -121,7 +121,7 @@
             + `<td style="text-align:right;${cStyle(s.ret_63d_pct)}">${fmtPct(s.ret_63d_pct)}</td>`
             + `<td style="text-align:right;${cStyle(s.rel_spy_63d_pct)}">${fmtPct(s.rel_spy_63d_pct)}</td>`
             + `<td style="text-align:right;${cStyle(s.ytd_pct)}">${fmtPct(s.ytd_pct)}</td>`
-            + `<td style="text-align:right;font-size:11px;color:${s.above_sma200 ? '#166534' : '#b91c1c'};font-weight:700">${s.above_sma200 ? '🟢' : '🔴'} ${fmtPct(s.vs_sma200_pct)}</td>`
+            + `<td style="text-align:right;font-size:11px;color:${s.above_sma200 ? '#b91c1c' : '#166534'};font-weight:700">${s.above_sma200 ? '🔴' : '🟢'} ${fmtPct(s.vs_sma200_pct)}</td>`
             + `</tr>`;
         }).join('');
 
@@ -176,7 +176,7 @@
           const nc = s.news_catalyst || {};
           const os = s.options_snapshot || null;
           const newsPill = (nc.bullish_count || nc.bearish_count)
-            ? `<span style="font-size:11px;font-weight:700;color:${nc.net_score > 0 ? '#15803d' : (nc.net_score < 0 ? '#b91c1c' : '#64748b')}">📰 新闻 🟢${nc.bullish_count || 0} / 🔴${nc.bearish_count || 0}</span>`
+            ? `<span style="font-size:11px;font-weight:700;color:${nc.net_score > 0 ? '#b91c1c' : (nc.net_score < 0 ? '#15803d' : '#64748b')}">📰 新闻 🔴${nc.bullish_count || 0} / 🟢${nc.bearish_count || 0}</span>`
             : '<span style="font-size:11px;color:#64748b">📰 新闻中性</span>';
           const optLine = os
             ? `IV ${os.atm_iv_pct ?? '—'}% (±${os.implied_move_pct ?? '—'}%) · PCR ${os.pcr_oi ?? '—'} · Skew ${os.iv_skew_pct != null ? (os.iv_skew_pct >= 0 ? '+' : '') + os.iv_skew_pct + '%' : '—'} · Wall $${os.put_wall ?? '—'}/$${os.call_wall ?? '—'}`
@@ -190,8 +190,8 @@
             + `<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#475569;margin-bottom:5px">`
             + `<span>趋势 ${pl.trend} · 宏观 ${pl.macro} · 期权 ${pl.options} · 新闻 ${pl.news}</span>${newsPill}</div>`
             + `<div style="font-size:11.5px;color:#0369a1;font-weight:600;margin-bottom:4px">🎯 期权结构：${esc(optLine)}</div>`
-            + `<div style="font-size:11.5px;color:#166534;margin-bottom:3px">🟢 <strong>多头逻辑：</strong>${esc(s.bull_thesis_zh)}</div>`
-            + `<div style="font-size:11.5px;color:#991b1b">🔴 <strong>空头与期权风险：</strong>${esc(s.bear_risk_zh)}</div>`
+            + `<div style="font-size:11.5px;color:#991b1b;margin-bottom:3px">🔴 <strong>多头逻辑：</strong>${esc(s.bull_thesis_zh)}</div>`
+            + `<div style="font-size:11.5px;color:#166534">🟢 <strong>空头与期权风险：</strong>${esc(s.bear_risk_zh)}</div>`
             + (s.ai_analyst_note ? `<div style="font-size:11.5px;color:#4338ca;margin-top:4px;font-weight:600">🤖 首席策略师点评：${esc(s.ai_analyst_note)}</div>` : '')
             + `</div>`;
         }).join('');
@@ -290,7 +290,7 @@
           return `<button type="button" data-lt="${id}" style="padding:5px 12px;border-radius:999px;border:1px solid ${on ? '#0f172a' : '#cbd5e1'};background:${on ? '#0f172a' : '#ffffff'};color:${on ? '#ffffff' : '#334155'};font-size:11.5px;font-weight:700;cursor:pointer">${lbl}</button>`;
         };
         const rows = list.map((x, idx) => {
-          const cStyle = v => Number(v) >= 0 ? 'color:#166534;font-weight:700' : 'color:#b91c1c;font-weight:700';
+          const cStyle = v => Number(v) >= 0 ? 'color:#b91c1c;font-weight:700' : 'color:#166534;font-weight:700';
           const passBadge = x.passes_x16_filter
             ? '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#dcfce7;color:#166534">✅ 达标</span>'
             : '<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#f1f5f9;color:#64748b">观察</span>';

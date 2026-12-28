@@ -247,8 +247,8 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
   </div>
 </main>
 
-<script src="dashboard/ops_health_and_theme.js?v=20261228a"></script>
-<script src="dashboard/cyber_theme.js?v=20261228a"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261228cn"></script>
+<script src="dashboard/cyber_theme.js?v=20261228cn"></script>
 <script>
 (function(){
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -466,7 +466,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
         const bw = (Number(baseW[tk] || 0) * 100);
         const pw = (Number(cleanW[tk] || 0) * 100);
         const d = pw - bw;
-        return `<tr><td><strong>${esc(tk)}</strong></td><td class="num">${bw.toFixed(1)}%</td><td class="num">${pw.toFixed(1)}%</td><td class="num" style="font-weight:700;color:${Math.abs(d)<0.1?'#64748b':(d>0?'#15803d':'#b91c1c')}">${d>=0?'+':''}${d.toFixed(1)}%</td></tr>`;
+        return `<tr><td><strong>${esc(tk)}</strong></td><td class="num">${bw.toFixed(1)}%</td><td class="num">${pw.toFixed(1)}%</td><td class="num" style="font-weight:700;color:${Math.abs(d)<0.1?'#64748b':(d>0?'#b91c1c':'#15803d')}">${d>=0?'+':''}${d.toFixed(1)}%</td></tr>`;
       }).join('');
       const compactJson = JSON.stringify({mode:obj.mode||'web_verdict', target_weights:cleanW, confidence:Number.isFinite(conf)?conf:0.75, vetoed_tickers:obj.vetoed_tickers||[], thesis:String(obj.thesis||'').slice(0,120), invalidation:String(obj.invalidation||'').slice(0,80)});
       const cliCmd = `python ai_pm/import_external_verdict.py --contestant ${cid} --enroll-arena --text '${compactJson.replace(/'/g, '')}'`;
@@ -560,7 +560,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
       const rtHtml = roundtable.length ? `<div style="margin-top:12px">
         <div class="small" style="font-weight:800;margin-bottom:8px">🏛️ 传奇投资大师圆桌视角（吸收 <code>virattt/ai-hedge-fund</code> 架构 · 护城河 / 宏观流动性 / 尾部排雷）</div>
         <div class="grid-3" id="legendaryRoundtableGrid">${roundtable.map(p => `
-          <div class="memo-box" style="border-top:3px solid ${p.stance==='BULLISH'?'#16a34a':(p.stance==='BEARISH'?'#dc2626':'#2563eb')}">
+          <div class="memo-box" style="border-top:3px solid ${p.stance==='BULLISH'?'#dc2626':(p.stance==='BEARISH'?'#16a34a':'#2563eb')}">
             <h3><span>${esc(p.name_zh || p.persona_id)}</span><span class="badge ${stanceCls(p.stance)}">${esc(p.stance)} · ${Math.round((p.conviction||0)*100)}%</span></h3>
             <div class="small" style="margin:6px 0 8px;line-height:1.65">${esc(p.verdict_zh || '')}</div>
             <div class="small muted" style="padding:6px 8px;border-radius:8px;background:rgba(15,23,42,.04);border-left:3px solid #0ea5e9"><strong>🎯 纪律准则：</strong>${esc(p.action_rule_zh || '')}</div>
@@ -661,7 +661,7 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           <td><strong>#${i+1}</strong></td>
           <td><strong>${esc(r.contestant_id)}</strong></td>
           <td class="num">${usd(r.equity)}</td>
-          <td class="num" style="font-weight:700;color:${Number(r.return_pct)>=0?'#15803d':'#b91c1c'}">${pct(r.return_pct)}</td>
+          <td class="num" style="font-weight:700;color:${Number(r.return_pct)>=0?'#b91c1c':'#15803d'}">${pct(r.return_pct)}</td>
           <td class="num">${esc(r.sessions_logged)}</td>
           <td class="num"><span class="badge ${Number(r.compliance_rate_pct)>=100?'ok':'warn'}">${Number(r.compliance_rate_pct||0).toFixed(1)}%</span></td>
           <td class="num">${esc(r.latest_checks_passed ?? '—')}/10</td>
@@ -728,9 +728,9 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
           <td><strong>${esc(c.ticker)}</strong><div class="muted small">${esc((c.company_name||'').slice(0,28))}</div></td>
           <td><span class="code-pill">${esc(c.latest_periodic_form)}</span><div class="muted small">${esc(c.period_end)}</div></td>
           <td class="num">${c.revenue_b != null ? '$' + Number(c.revenue_b).toFixed(2) + 'B' : '—'}</td>
-          <td class="num" style="font-weight:800;color:${(c.revenue_yoy_pct||0)>=10?'#15803d':((c.revenue_yoy_pct||0)<0?'#b91c1c':'inherit')}">${c.revenue_yoy_pct != null ? pct(c.revenue_yoy_pct, 1) : '—'}</td>
+          <td class="num" style="font-weight:800;color:${(c.revenue_yoy_pct||0)>=10?'#b91c1c':((c.revenue_yoy_pct||0)<0?'#15803d':'inherit')}">${c.revenue_yoy_pct != null ? pct(c.revenue_yoy_pct, 1) : '—'}</td>
           <td class="num">${c.net_margin_pct != null ? Number(c.net_margin_pct).toFixed(1) + '%' : '—'}</td>
-          <td class="num" style="font-weight:700;color:${(c.fcf_b||0)>=0?'#15803d':'#b91c1c'}">${c.fcf_b != null ? '$' + Number(c.fcf_b).toFixed(2) + 'B' : '—'}</td>
+          <td class="num" style="font-weight:700;color:${(c.fcf_b||0)>=0?'#b91c1c':'#15803d'}">${c.fcf_b != null ? '$' + Number(c.fcf_b).toFixed(2) + 'B' : '—'}</td>
           <td class="num">${c.form4_count_90d ?? 0} 笔</td>
           <td class="small" style="white-space:normal;min-width:170px">${esc(c.latest_8k_date)} · ${esc(c.latest_8k_desc_zh || '')}</td>
           <td><span class="badge ${qBadge(c.quality_score)}">${esc(c.quality_score)}分 · ${esc(c.verdict_zh)}</span></td>

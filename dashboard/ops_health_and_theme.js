@@ -63,10 +63,10 @@
     html.dark-theme summary { background: #1e293b !important; color: #f1f5f9 !important; }
     html.dark-theme #execAuditStrip { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
     html.dark-theme a { color: #60a5fa; }
-    html.dark-theme .hm-pos { background: rgba(22,163,74,0.28) !important; color: #86efac !important; }
-    html.dark-theme .hm-hi { background: rgba(22,163,74,0.45) !important; color: #bbf7d0 !important; }
-    html.dark-theme .hm-neg { background: rgba(220,38,38,0.28) !important; color: #fca5a5 !important; }
-    html.dark-theme .hm-lo { background: rgba(220,38,38,0.45) !important; color: #fecaca !important; }
+    html.dark-theme .hm-pos { background: rgba(239,68,68,0.28) !important; color: #fca5a5 !important; }
+    html.dark-theme .hm-hi { background: rgba(239,68,68,0.45) !important; color: #fecaca !important; }
+    html.dark-theme .hm-neg { background: rgba(22,163,74,0.28) !important; color: #86efac !important; }
+    html.dark-theme .hm-lo { background: rgba(22,163,74,0.45) !important; color: #bbf7d0 !important; }
     html.dark-theme .hm-flat { background: #1e293b !important; color: #94a3b8 !important; }
 
     #themeToggleBtn {
@@ -482,9 +482,9 @@
       if (sub) sub.textContent = `截面日期 ${asof} (纽约时间) · 现役冻结策略 X16_THERM (US-50000-001 · 1.0x 零杠杆)`;
       if (kpis) {
         kpis.innerHTML = [
-          { k: '真实含息总净值', v: `${fUsd(realEq)} (${fPct(realRet, 2)})`, c: realRet >= 0 ? '#16a34a' : '#dc2626' },
+          { k: '真实含息总净值', v: `${fUsd(realEq)} (${fPct(realRet, 2)})`, c: realRet >= 0 ? '#dc2626' : '#16a34a' },
           { k: 'Alpaca 券商 / 在途分红', v: `${fUsd(eqBroker)} / +${fUsd(pendDiv)}`, c: '' },
-          { k: '5因子牛熊温度计', v: `${thScore} · ${regime}`, c: /BULL/i.test(regime) ? '#16a34a' : '#d97706' },
+          { k: '5因子牛熊温度计', v: `${thScore} · ${regime}`, c: /BULL/i.test(regime) ? '#dc2626' : '#16a34a' },
           { k: '模拟→实盘验收门控', v: `${rh.sessions_tracked ?? '—'}/20 日 · ${(rec && rec.health_status) || '—'}`, c: '#0284c7' },
         ].map(x => `<div class="dr-kpi"><div class="k">${esc(x.k)}</div><div class="v" style="${x.c ? 'color:' + x.c : ''}">${esc(x.v)}</div></div>`).join('');
       }

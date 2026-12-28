@@ -52,7 +52,7 @@
     const yOf = v => pt + ((maxV - v) / span) * ph;
     const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(Number(p[1])).toFixed(1)}`).join(' ');
     const up = Number(pts[pts.length - 1][1]) >= Number(pts[0][1]);
-    const col = up ? '#10b981' : '#ef4444';
+    const col = up ? '#ef4444' : '#10b981';
     let stopLine = '';
     if (stopPx && Number.isFinite(stopPx)) {
       const sy = yOf(stopPx);
@@ -111,7 +111,7 @@
       ? f4List.slice(0, 6).map(x => {
           const isBuy = x.action === 'BUY';
           return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.18);font-size:12px">`
-            + `<span>${isBuy ? '🟢 增持' : '🔴 减持'} <strong>${esc(x.insider)}</strong> <span style="opacity:.7">(${esc(x.role || '')})</span></span>`
+            + `<span>${isBuy ? '🔴 增持' : '🟢 减持'} <strong>${esc(x.insider)}</strong> <span style="opacity:.7">(${esc(x.role || '')})</span></span>`
             + `<span style="font-variant-numeric:tabular-nums"><strong>$${Number(x.value_usd || 0).toLocaleString()}</strong> · ${esc(x.filing_date)}</span></div>`;
         }).join('')
       : '<div style="font-size:12px;opacity:.7">近 120 天扫描无公开市场大额 SEC Form 4 高管交易记录。</div>';
@@ -136,8 +136,8 @@
         + `<span style="font-size:12px;font-weight:800">🤖 AI 机构深度个股研报（综合 ${stRes.composite_score} 分 · ${esc(stRes.rating_zh)}）</span>`
         + `<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(37,99,235,0.18)">${esc(stRes.resonance_tag)}</span>`
         + `</div>`
-        + `<div style="font-size:11.5px;margin-bottom:4px">🟢 <strong>多头与行业逻辑：</strong>${esc(stRes.bull_thesis_zh)}</div>`
-        + `<div style="font-size:11.5px;margin-bottom:4px">🔴 <strong>期权与事件风险：</strong>${esc(stRes.bear_options_risk_zh)}</div>`
+        + `<div style="font-size:11.5px;margin-bottom:4px">🔴 <strong>多头与行业逻辑：</strong>${esc(stRes.bull_thesis_zh)}</div>`
+        + `<div style="font-size:11.5px;margin-bottom:4px">🟢 <strong>期权与事件风险：</strong>${esc(stRes.bear_options_risk_zh)}</div>`
         + `<div style="font-size:11.5px;opacity:.85">🛡️ <strong>防守与证伪底线：</strong>${esc(stRes.trigger_and_invalidation_zh)}</div>`
         + `</div>`
       : '';
@@ -189,9 +189,9 @@
       const up = seriesData[seriesData.length - 1].value >= seriesData[0].value;
       window.LWBridge.renderAreaSeries(chHost, {
         height: 175,
-        lineColor: up ? '#10b981' : '#ef4444',
-        topColor: up ? 'rgba(16,185,129,0.22)' : 'rgba(239,68,68,0.22)',
-        bottomColor: 'rgba(16,185,129,0.01)',
+        lineColor: up ? '#ef4444' : '#10b981',
+        topColor: up ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.22)',
+        bottomColor: up ? 'rgba(239,68,68,0.01)' : 'rgba(16,185,129,0.01)',
         hint: `${tk} 30日收盘走势` + (tStop ? ` · 理论止损 $${tStop.toFixed(2)}` : ''),
         valueFormatter: v => '$' + Number(v).toFixed(2),
         data: seriesData,

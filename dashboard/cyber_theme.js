@@ -141,9 +141,9 @@
     padding: 4px 10px; border-radius: 8px; font: 700 11.5px/1.3 "JetBrains Mono",Consolas,monospace;
     background: rgba(12,20,42,.78); border: 1px solid rgba(56,189,248,.26); color: #cbd5e1;
   }
-  .cy-hud-chip b { color: #34d399; }
-  .cy-hud-chip.bear b { color: #fb7185; text-shadow: 0 0 10px rgba(251,113,133,.5); }
-  .cy-hud-chip.ok b { color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,.5); }
+  .cy-hud-chip b { color: #fb7185; }
+  .cy-hud-chip.bear b { color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,.5); }
+  .cy-hud-chip.ok b { color: #fb7185; text-shadow: 0 0 10px rgba(251,113,133,.5); }
 
   .cy-clocks {
     display: flex; flex-direction: column; gap: 6px; padding: 11px 13px; border-radius: 12px;
@@ -285,21 +285,21 @@
     border-color: rgba(251, 113, 133, 0.45) !important;
     color: #fecdd3 !important;
   }
-  /* Crisp US-convention sentiment badges in dark/cyber mode: Bull = Green, Bear = Red */
-  html.dark-theme .sent-badge.s-bull { color: #34d399 !important; background: rgba(16,185,129,.20) !important; border-color: rgba(52,211,153,.48) !important; }
-  html.dark-theme .sent-badge.s-bear { color: #fb7185 !important; background: rgba(244,63,94,.20) !important; border-color: rgba(251,113,133,.48) !important; }
+  /* Crisp CN-convention sentiment badges in dark/cyber mode: Bull = Red, Bear = Green */
+  html.dark-theme .sent-badge.s-bull { color: #fb7185 !important; background: rgba(244,63,94,.20) !important; border-color: rgba(251,113,133,.48) !important; }
+  html.dark-theme .sent-badge.s-bear { color: #34d399 !important; background: rgba(16,185,129,.20) !important; border-color: rgba(52,211,153,.48) !important; }
   html.dark-theme .sent-badge.s-neutral { color: #cbd5e1 !important; background: rgba(148,163,184,.18) !important; border-color: rgba(148,163,184,.38) !important; }
-  html.dark-theme .news-item.sent-bull, html.dark-theme .macro-spk.sent-bull { border-left-color: #34d399 !important; }
-  html.dark-theme .news-item.sent-bear, html.dark-theme .macro-spk.sent-bear { border-left-color: #fb7185 !important; }
+  html.dark-theme .news-item.sent-bull, html.dark-theme .macro-spk.sent-bull { border-left-color: #fb7185 !important; }
+  html.dark-theme .news-item.sent-bear, html.dark-theme .macro-spk.sent-bear { border-left-color: #34d399 !important; }
   html.dark-theme .news-h { color: #f1f5f9 !important; }
   html.dark-theme .news-h:hover { color: #67e8f9 !important; }
   html.dark-theme .news-t, html.dark-theme .news-src { color: #cbd5e1 !important; }
-  /* News sector impact pills & AI Sector/Options Deep Research box in light + dark */
+  /* News sector impact pills & AI Sector/Options Deep Research box in light + dark (CN Red-Up / Green-Down) */
   .news-sec-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-  .news-sec-pill.nsp-bull { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-  .news-sec-pill.nsp-bear { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-  html.dark-theme .news-sec-pill.nsp-bull { background: rgba(16,185,129,.22) !important; color: #6ee7b7 !important; border-color: rgba(52,211,153,.48) !important; }
-  html.dark-theme .news-sec-pill.nsp-bear { background: rgba(244,63,94,.24) !important; color: #fda4af !important; border-color: rgba(251,113,133,.48) !important; }
+  .news-sec-pill.nsp-bull { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .news-sec-pill.nsp-bear { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  html.dark-theme .news-sec-pill.nsp-bull { background: rgba(244,63,94,.24) !important; color: #fda4af !important; border-color: rgba(251,113,133,.48) !important; }
+  html.dark-theme .news-sec-pill.nsp-bear { background: rgba(16,185,129,.22) !important; color: #6ee7b7 !important; border-color: rgba(52,211,153,.48) !important; }
   html.dark-theme .news-sec-bar,
   html.dark-theme #aiSectorResearchBox,
   html.dark-theme #aiSectorResearchBox .ai-sec-card {
@@ -422,11 +422,11 @@
     border-bottom-color: rgba(56, 189, 248, 0.24) !important;
     color: #f8fafc !important;
   }
-  html.dark-theme .w .hm-hi { background: rgba(16,185,129,.34) !important; color: #6ee7b7 !important; }
-  html.dark-theme .w .hm-pos { background: rgba(16,185,129,.18) !important; color: #a7f3d0 !important; }
+  html.dark-theme .w .hm-hi { background: rgba(244,63,94,.36) !important; color: #fecdd3 !important; }
+  html.dark-theme .w .hm-pos { background: rgba(244,63,94,.20) !important; color: #fda4af !important; }
   html.dark-theme .w .hm-flat { background: rgba(148,163,184,.10) !important; color: #cbd5e1 !important; }
-  html.dark-theme .w .hm-neg { background: rgba(244,63,94,.20) !important; color: #fda4af !important; }
-  html.dark-theme .w .hm-lo { background: rgba(244,63,94,.36) !important; color: #fecdd3 !important; }
+  html.dark-theme .w .hm-neg { background: rgba(16,185,129,.18) !important; color: #a7f3d0 !important; }
+  html.dark-theme .w .hm-lo { background: rgba(16,185,129,.34) !important; color: #6ee7b7 !important; }
   html.dark-theme #histDetailCard [style*="color:#15803d"],
   html.dark-theme #histMatrixCard [style*="color:#15803d"] { color: #6ee7b7 !important; }
   html.dark-theme #histDetailCard [style*="color:#b91c1c"],
@@ -674,8 +674,8 @@
   #cyTape .cy-track { display: inline-flex; align-items: center; width: max-content; will-change: transform; padding-left: 88px; }
   #cyTape .cy-i { margin: 0 16px; color: #94a3b8; }
   #cyTape .cy-i b { color: #f1f5f9; margin-right: 5px; }
-  #cyTape .up { color: #34d399; text-shadow: 0 0 9px rgba(52,211,153,.52); }
-  #cyTape .dn { color: #fb7185; text-shadow: 0 0 9px rgba(251,113,133,.52); }
+  #cyTape .up { color: #fb7185; text-shadow: 0 0 9px rgba(251,113,133,.52); }
+  #cyTape .dn { color: #34d399; text-shadow: 0 0 9px rgba(52,211,153,.52); }
   #cyTape .cy-tag { color: #38bdf8; text-shadow: 0 0 9px rgba(56,189,248,.52); }
 
   /* === Mobile 390px Portrait Optimization (smooth 60fps, clean single-row swipeable nav) === */

@@ -6,8 +6,8 @@ function money(v){return (v===null||v===undefined||!isFinite(v))?'-':'$'+Number(
 function pct(v){return (v===null||v===undefined||!isFinite(v))?'-':(Number(v)*100).toFixed(2)+'%';}
 function sideBadge(side){
   var s=String(side||'').toUpperCase();
-  var bg=s==='BUY'?'#dcfce7':(s==='SELL'?'#fee2e2':'#eef2f6');
-  var fg=s==='BUY'?'#166534':(s==='SELL'?'#b91c1c':'#475569');
+  var bg=s==='BUY'?'#fee2e2':(s==='SELL'?'#dcfce7':'#eef2f6');
+  var fg=s==='BUY'?'#b91c1c':(s==='SELL'?'#166534':'#475569');
   return '<span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:'+bg+';color:'+fg+'">'+esc(s||'-')+'</span>';
 }
 function tblShell(title,sub,headers,rowsHtml,subIsHtml){
@@ -37,8 +37,8 @@ function renderSparkline(hist,eq){
   var area=path+' L'+xOf(pts.length-1).toFixed(1)+','+(H-py)+' L'+xOf(0).toFixed(1)+','+(H-py)+' Z';
   var baseY=yOf(50000);
   var up=pts[pts.length-1].v>=50000;
-  var stroke=up?'#2563eb':'#dc2626';
-  var fill=up?'rgba(37,99,235,0.12)':'rgba(220,38,38,0.10)';
+  var stroke=up?'#dc2626':'#16a34a';
+  var fill=up?'rgba(220,38,38,0.12)':'rgba(22,163,74,0.10)';
   var lx=xOf(pts.length-1), ly=yOf(pts[pts.length-1].v);
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:100%;display:block">'
     +'<line x1="'+px+'" y1="'+baseY.toFixed(1)+'" x2="'+(W-px)+'" y2="'+baseY.toFixed(1)+'" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>'
@@ -253,7 +253,7 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
       var CASH_PROXY_ETFS={SHY:1,SGOV:1,BIL:1,SHV:1};
       var posRows=openPos.map(function(x){
         var upnl=Number(x.unrealized_pnl||0);
-        var ucol=upnl>=0?'#166534':'#b91c1c';
+        var ucol=upnl>=0?'#b91c1c':'#166534';
         var tkU=String(x.ticker||'').toUpperCase();
         var stopCell='';
         if(Number(x.stop_price||0)>0){
@@ -292,11 +292,11 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
           if(!evs.length) return;
           var itemsHtml=evs.map(function(e){
             var stLbl=e.status==='PENDING_PAYOUT'?'在途待派息 ('+esc(e.pay_date)+' 到账)':'近期已派息';
-            return '<strong>'+esc(e.ticker)+'</strong>（'+esc(e.ex_date)+' 除息 $'+Number(e.dividend_per_share||0).toFixed(4)+'/股 × '+Number(e.shares_broker||0).toFixed(0)+'股 ≈ <strong style="color:#15803d">+$'+Number(e.cash_broker_usd||0).toFixed(2)+'</strong> · '+stLbl+'）';
+            return '<strong>'+esc(e.ticker)+'</strong>（'+esc(e.ex_date)+' 除息 $'+Number(e.dividend_per_share||0).toFixed(4)+'/股 × '+Number(e.shares_broker||0).toFixed(0)+'股 ≈ <strong style="color:#b91c1c">+$'+Number(e.cash_broker_usd||0).toFixed(2)+'</strong> · '+stLbl+'）';
           }).join(' &nbsp;|&nbsp; ');
           var eqReal=sm.broker_equity_with_pending_div;
           var retReal=sm.total_return_with_div_pct;
-          var realTxt=(eqReal!==null&&eqReal!==undefined)?(' · 含在途分红真实总净值约 <strong style="color:#15803d">$'+Number(eqReal).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' ('+(Number(retReal||0)>=0?'+':'')+Number(retReal||0).toFixed(2)+'%)</strong>'):'';
+          var realTxt=(eqReal!==null&&eqReal!==undefined)?(' · 含在途分红真实总净值约 <strong style="color:'+(Number(retReal||0)>=0?'#b91c1c':'#166534')+'">$'+Number(eqReal).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' ('+(Number(retReal||0)>=0?'+':'')+Number(retReal||0).toFixed(2)+'%)</strong>'):'';
           slot.innerHTML='<div style="margin-bottom:10px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;color:#78350f;font-size:12.5px;line-height:1.6">'
             +'<div style="font-weight:800;margin-bottom:3px">💰 持仓除息与在途现金分红提示（总计 +$'+Number(sm.total_recent_div_broker_usd||0).toFixed(2)+realTxt+'）</div>'
             +'<div>'+itemsHtml+'</div>'
@@ -389,15 +389,15 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     return;
   }
   var ret=Number(acct.return_pct||0);
-  var rcol=ret>=0?'#166534':'#b91c1c';
+  var rcol=ret>=0?'#b91c1c':'#166534';
   var ks=b.kill_switch||{};
   var ksTrig=!!ks.triggered;
   var execPol=b.execution_policy||{};
-  var mktBadge=b.market_open?'<span class="mom-pill bull">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
+  var mktBadge=b.market_open?'<span class="mom-pill" style="background:#dcfce7;color:#166534">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
   var ksBadge=ksTrig
-    ?'<span class="mom-pill bear">🚨 Kill Switch 熔断触发</span>'
-    :'<span class="mom-pill bull">🔒 账户级熔断守卫正常</span>';
-  var shockBadge=grd.macro_shock_active?'<span class="mom-pill bear">🚨 宏观熔断暂停买入</span>':'<span class="mom-pill bull">🛡 4道护栏正常</span>';
+    ?'<span class="mom-pill" style="background:#fee2e2;color:#991b1b">🚨 Kill Switch 熔断触发</span>'
+    :'<span class="mom-pill" style="background:#dcfce7;color:#166534">🔒 账户级熔断守卫正常</span>';
+  var shockBadge=grd.macro_shock_active?'<span class="mom-pill" style="background:#fee2e2;color:#991b1b">🚨 宏观熔断暂停买入</span>':'<span class="mom-pill" style="background:#dcfce7;color:#166534">🛡 4道护栏正常</span>';
   var spyTxt=grd.spy_change_pct!==null&&grd.spy_change_pct!==undefined?((grd.spy_change_pct>=0?'+':'')+Number(grd.spy_change_pct).toFixed(2)+'%'):'—';
   var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
   var execModeTxt=String(execPol.mode||grd.execution_mode||'limit').toUpperCase();
@@ -418,7 +418,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     var CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
     html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th><th>券商 GTC 硬止损 / 安全垫</th></tr></thead><tbody>'
       +pos.map(function(p){
-        var pl=Number(p.unrealized_pl||0), pc=pl>=0?'#166534':'#b91c1c';
+        var pl=Number(p.unrealized_pl||0), pc=pl>=0?'#b91c1c':'#166534';
         var symU=String(p.symbol||'').toUpperCase();
         var stpHtml='';
         if(p.open_stop_price!==null&&p.open_stop_price!==undefined&&Number(p.open_stop_price)>0){
