@@ -1,7 +1,29 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T17:06:57Z",
+  "generated_at": "2026-12-28T17:21:58Z",
   "market_news": [
+    {
+      "headline": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+      "datetime": 1798478205,
+      "summary": "Megaspeed was charged with conspiring to transfer 576 Nvidia-powered servers worth $161.84 million that prosecutors allege were proceeds of crime.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "新加坡指控 Nvidia 前客户 Megaspeed 涉嫌犯罪所得逾 1.62 亿美元",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "datetime": 1798478016,
+      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
+      "sector_impacts": []
+    },
     {
       "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
       "source": "CNBC Top News",
@@ -47,17 +69,6 @@
       "summary": "The flight-tracking service FlightAware reported more than 800 cancellations and more than 1,100 delays in the U.S. on Monday.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "datetime": 1798475079,
-      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
       "sector_impacts": []
     },
     {
@@ -214,23 +225,6 @@
       ]
     },
     {
-      "headline": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout",
-      "source": "NDTV Profit",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY3dRNXJJVE93akZXQ25WRFlMQ0lmN1RROTZzM1A5M09XdFhjaERQSEEtc0lKdGZFSDFSWHBDYzJ6Nk9ZZ2xrTDBoVUVKNXpDT2kzSUVOS2VfMVRiNThJaV8zdm1ZS1hnVndCbzkwVGVDX2hwTFNFOExnd094cmhOcEx3LUI2cXJ4MmEwOEVXN09YZVVlRDhrcUJIQXhJcGFiRDlMNXhxak1SRGNMODhOQkVKNy1TeHlRNGNUSWVuMmZtSnJzeXpkTE5n0gHSAUFVX3lxTFBjek0xNmZPR3JVOVdpWEU3eHlPZ0t3bHhGcUQ3cHBQbGZCNFlnc3NtOWdCQkdnWG51OXdNUlRGUEVPN1lBZkNhVmZqYTJNeDQ0eVJJZ25BbUFkdC1GNHpHOFZUelFGLWhteS1ueXVWNGN2ZzhnUGg0S1FPQ3hnWkNuQ3BiZlR2ZkZmeVhqVVI3VEpEVWNxa0NCbVFPY3k2ZjZYOTNUODU3SUtoV0hKdWhSSXptQUh6RXkza0ViWG5BLU56cER4eDJBN3RqeUswSENYZw?oc=5",
-      "datetime": 1798468756,
-      "summary": "US Stock Market Today: S&P 500, Dow In Red Amid Cuba Tensions, Nasdaq Slides On Chip Rout NDTV Profit",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
@@ -281,17 +275,6 @@
           "reason": "进口商品关税推高零售成本"
         }
       ]
-    },
-    {
-      "headline": "The S&P 500 Just Flashed a Warning Sign Seen Only 8 Times Since 1950. Here's Where History Says the S&P 500 is Headed Next.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPSnN1YUZURlA0SWtvbFp5Q3o5Z0ZrQnFlUWtRbnpvamNWTDRfMG9XeVJlSEM3bjJpYWthTHZ0RW8zTXBxTE1JdnRaMXVtZ0g1S0RpMUhlMzJqajhCLVFVRERzbDgxMk5jc2RfQ0VLOGtWZEluM19IdGVqWmpDRHdiUEZIemcwYk81Nkw1MVJuTFNBaWVuLTZtSFo4VWVDV1dJS3dDMExxeEdkekI1bnMxQ1Ezb0s3cEJ0Y2FlT2lnWHZtQVNWSE5PQlFjZFpiSE5LX3cwU0dMMTZ4Q1pUUGNVU2h6bDhOMVZJRXVEZDhBeGFtU1J2bUdIU3lCejROakV6clE?oc=5",
-      "datetime": 1798464602,
-      "summary": "The S&P 500 Just Flashed a Warning Sign Seen Only 8 Times Since 1950. Here's Where History Says the S&P 500 is Headed Next. The Motley Fool",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数刚刚亮出了自 1950 年以来仅出现过 8 次的警告信号。历史表明，标准普尔 500 指数下一步将走向何方。",
-      "sector_impacts": []
     },
     {
       "headline": "The S&P 500’s Fear Gauge Flashed a Warning We Haven’t Seen Since 2015",
@@ -398,14 +381,23 @@
       ]
     },
     {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPZUxsa2dod29qYmpZemw2UWloZ05jT2ZreXhQSGpjNE8xMnB2c1hnWjU3eUZqZ3RBZmk1cWxvRWlHcmwxS1BCaXhQWkFMY0pQX1ZMVXRHMHhlMjU4Sk1FaXdJOGtBNWRSNVJUWkpJS3ZacGRDUjM1eGY0enFYQmlhOTkycDJZVC1aYmtKN1VaZVRweHdUdTZaTkVUcF9CZkNlR1NhQnctNFRoYWs3RHEzRTF5Ym9uQ2NWNkUwNUhhWFh0MnBoR0MxOVdSOFJvMExBdEctX2pKWW9sUERheGd0YzVrMGlraUF3eFg4dWp5NEhvRUhWd0JUcUNZcnY0X2JfTXc?oc=5",
-      "datetime": 1798452937,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus TradingView",
+      "headline": "US Stocks Rode an Earnings Boom in 2026. What’s Next?",
+      "source": "Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdDI1OGtUSzlvbC12cE5fVEtmLXpHaU02cHN2WEhfeXZuMjQ5eTBCQUktLVdLSXQ2NDJyX0k0RTlSNHJycWlOOFNjMC1DV0tvbUszVkxBTnhQaWwxTU5RN3lCb1NQdS1iWDJ3MEZEbGxhRTJpSHZfaEtRcDVIWTluWmoydlFCdWFvT2NObFBIc1dXQQ?oc=5",
+      "datetime": 1798455600,
+      "summary": "US Stocks Rode an Earnings Boom in 2026. What’s Next? Morningstar",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED)",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNYzFvZFRtYzRiSjM4Qm9XanVNSVJKdzhXLTZlNFlkU1VkRTRpSjRjQ0c3bkpvd1lUTldoaVl0ZFB5TEZTeWJKaEswUWd5QlVxdmhqbkZ0Z1YwdEhZWVZaUTV1cnJUVDhHb0R5djFNNXNmYWd6c2JHSW1RWU02NXA4RkhLMHVHNkRjY2hnYUUxUkpYQkgzYWVyazROWWVEZVphOTVxc21UU21pT2NqV3FWWWh4QkxuZTVyQTNxcmphQVFRU2VRdWkzMjN5bWRBZnFMSnhmOEZlUnhQWkprcmgzTEJnLUhCa2pudEZfUUJIMTJRckFDaTJoWnBJVzVZZ0tRQjdIR2lFNnd0QnlxMUQ3bFhPSzlqYVU?oc=5",
+      "datetime": 1798454104,
+      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus (UPDATED) NewsBreak: Local News & Alerts",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布美国打击古巴后，道琼斯指数、标准普尔 500 指数期货下跌 - SMCI、RKLB、NVDA 成为焦点",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -1646,6 +1638,30 @@
         ]
       },
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 4,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
@@ -1688,9 +1704,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 4,
+        "bullish_count": 3,
         "bearish_count": 4,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bullish",
