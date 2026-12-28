@@ -446,7 +446,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       }).join('')
       +'</tbody></table></div>';
   }
-  html+='<div id="brokerReconcileBar"></div><div id="brokerOosGatesBar"></div><div id="brokerDualCurveBox"></div></div>';
+  html+='<div id="brokerReconcileBar"></div><div id="brokerOosGatesBar"></div><div id="brokerDualCurveBox"></div></div><div id="brokerMultiAccountsBox" style="margin-top:12px"></div>';
   el.innerHTML=html;
   // Fetch live_readiness_gates from reconcile_audit.json for explicit OOS tracking
   fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(aud){
@@ -539,6 +539,48 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       +'<div><strong>📈 双账本历史净值追踪曲线</strong> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#2563eb;vertical-align:middle;margin-right:3px"></i>CSV 理论账本</span> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:3px"></i>Alpaca 真实模拟盘</span></div>'
       +'<div>已连续追踪 <strong>'+pts.length+'</strong> 个交易日 · 最大净值偏差 <strong>'+maxDrift.toFixed(2)+'%</strong>（上线门槛 &lt; 1.0%）</div>'
       +'</div>'+svg+'</div>';
+  }).catch(function(){});
+
+  // Physically-isolated Multi-School 3-Account Alpaca Paper Arena Strip (visible directly on homepage!)
+  fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(ma){
+    var mBox=document.getElementById('brokerMultiAccountsBox');
+    var accts=(ma&&Array.isArray(ma.accounts))?ma.accounts:[];
+    if(!mBox||!accts.length) return;
+    var liveCnt=accts.filter(function(a){return a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK';}).length;
+    var cardsHtml=accts.map(function(a){
+      var isLive=(a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK');
+      var isFrozen=(a.status==='FROZEN_LIVE_BENCHMARK');
+      var retV=Number(a.return_pct||0);
+      var retCol=retV>=0?'#b91c1c':'#166534';
+      var badgeBg=isFrozen?'#fef3c7':(isLive?'#dcfce7':'#f1f5f9');
+      var badgeCol=isFrozen?'#92400e':(isLive?'#166534':'#475569');
+      var eqStr=(a.equity_usd!==null&&a.equity_usd!==undefined)?money(a.equity_usd):'待联机';
+      var posArr=Array.isArray(a.positions)?a.positions:[];
+      var tgtArr=Array.isArray(a.target_top5)?a.target_top5:[];
+      var subLine=posArr.length
+        ? ('当前持仓 ('+posArr.length+'只)：'+posArr.slice(0,4).map(function(p){return esc(p.symbol)+' '+esc(p.qty)+'股';}).join(' · '))
+        : ('全现金待首次建仓 · 前5目标：'+(tgtArr.length?tgtArr.map(esc).join(' · '):'—'));
+      return '<div style="border:1px solid '+(isLive?'#cbd5e1':'#e2e8f0')+';border-radius:10px;padding:10px 12px;background:#f8fafc;display:flex;flex-direction:column;gap:5px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+        +'<strong style="font-size:12.5px;color:#0f172a">账户 #'+esc(a.slot_num)+' · '+esc(a.name_zh)+'</strong>'
+        +'<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:'+badgeBg+';color:'+badgeCol+'">'+esc(a.status_zh||a.status)+'</span>'
+        +'</div>'
+        +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
+        +'<span style="font-size:16px;font-weight:800;color:#0f172a">'+eqStr+' <span style="font-size:12px;font-weight:700;color:'+retCol+'">('+(retV>=0?'+':'')+retV.toFixed(2)+'%)</span></span>'
+        +'<span style="font-size:11px;color:#64748b">账号 '+esc(a.account_id||'待配置')+' · '+esc(a.cadence_zh||'')+'</span>'
+        +'</div>'
+        +'<div style="font-size:11px;color:#475569">'+subLine+'</div>'
+        +'<div style="font-size:10.5px;color:#64748b">10Y 历史年化 +'+Number(a.hist_10y_cagr_pct||0).toFixed(1)+'% · 夏普 '+Number(a.hist_10y_sharpe||0).toFixed(3)+'</div>'
+        +'</div>';
+    }).join('');
+    mBox.innerHTML='<div style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;overflow:hidden">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#f8fafc,#eef2ff);border-bottom:1px solid #e2e8f0">'
+      +'<div><strong style="font-size:13px;color:#0f172a">🏦 多流派 3 账户 Alpaca 纸盘实盘赛马（'+liveCnt+'/'+accts.length+' 户已联机 · 物理隔离）</strong>'
+      +' <span style="font-size:11px;color:#64748b">同步 '+esc((ma.generated_at||'').replace('T',' ').slice(0,16))+' UTC · 2/3号户于下个交易日 09:40 ET 自动首次建仓</span></div>'
+      +'<a href="strategy_lab.html?sa=alpaca3" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff">查看完整3账户明细 &amp; 流派对比 →</a>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:12px 14px">'+cardsHtml+'</div>'
+      +'</div>';
   }).catch(function(){});
 }).catch(function(){});
 

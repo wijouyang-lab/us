@@ -2160,6 +2160,17 @@ function initCurveChart(race){
         render();
       });
     });
+    try{
+      const qSa=new URLSearchParams(window.location.search).get('sa');
+      if(qSa){
+        const matchBtn=tabsEl.querySelector(`button[data-sa="${qSa}"]`);
+        if(matchBtn){
+          curTab=qSa;
+          tabsEl.querySelectorAll('button[data-sa]').forEach(b=>b.classList.toggle('on',b===matchBtn));
+          setTimeout(()=>{ const card=document.getElementById('schoolsArenaCard'); if(card) card.scrollIntoView({behavior:'smooth',block:'start'}); }, 260);
+        }
+      }
+    }catch(_){}
   }
 
   Promise.all([

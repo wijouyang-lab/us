@@ -478,7 +478,7 @@ def _build_acct1_card() -> Tuple[Dict[str, Any], Optional[str]]:
                 "price": round(float(p.get("current_price", 0.0) or 0.0), 2),
                 "market_value": round(float(p.get("market_value", 0.0) or 0.0), 2),
                 "weight_pct": round(float(p.get("market_value", 0.0) or 0.0) / max(eq, 1.0) * 100.0, 1) if eq > 0 else 0.0,
-                "unrealized_plpc_pct": round(float(p.get("unrealized_plpc", 0.0) or 0.0) * 100.0, 2),
+                "unrealized_plpc_pct": round(float(p.get("unrealized_plpc", 0.0) or 0.0), 2),
             }
             for p in pos_raw
         ],
