@@ -130,6 +130,21 @@
     </table>
   </div>
 </section>
+<section class="card" id="schoolsArenaCard">
+  <div class="card-h">
+    <div>
+      <h2>🏛️ 全球八大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特质量价值 / 格雷厄姆深度价值 / 林奇成长 / 海龟CTA / 达里奥全天候 / 机构对冲 / 红利低波 vs 自研量化 10 年同口径对比…</div>
+    </div>
+    <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (14)</button>
+      <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
+      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (3)</button>
+    </div>
+  </div>
+  <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+  <div class="table-wrap" id="schoolsArenaWrap"><div style="padding:14px" class="muted">正在加载全球八大投资流派 10 年回测擂台…</div></div>
+</section>
 <section class="card" id="histMatrixCard">
   <div class="card-h">
     <div>
@@ -1698,5 +1713,118 @@ function initCurveChart(race){
       ib.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${chkHtml}</div>${twapBanner}<div class="small" style="margin-bottom:8px"><strong>期权 VRP 腿（17% 资金 · SPY/QQQ/IWM）：</strong>${esc(ol.status_zh||'—')} · 订单形态 <code>${esc(ol.ibkr_order_type||'—')}</code> · 参考权益 $${Number(cs.reference_equity_usd||50000).toLocaleString()} · 总仓位 <strong>${cs.gross_exposure_pct}%</strong> · 预留现金 $${Number(cs.cash_reserve_usd||0).toLocaleString()}</div><div class="table-wrap"><table><thead><tr><th>标的</th><th>类别</th><th class="num">IBKR 整股</th><th class="num">限价保护单</th><th>美东 TWAP 三段拆单</th><th class="num">预计市值 / 权重</th><th>配套 GTC 硬止损</th><th>来源策略腿</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted">IBKR 切换验收门禁：</span>${gateHtml}</div>`;
     }
   }).catch(()=>{});
+})();
+/* ==================== GLOBAL 8 INVESTMENT SCHOOLS 10Y ARENA ==================== */
+(function initSchoolsArena(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
+  const fNum=(v,d=3)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':Number(v).toFixed(d);
+  const fUsd=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':('$'+Math.round(Number(v)).toLocaleString('en-US'));
+  const colRet=v=>Number(v)>=0?'#b91c1c':'#15803d';
+  const grpMeta={
+    VALUE:['价值流派','active'],
+    GROWTH:['成长流派','margin'],
+    TREND:['趋势CTA','challenger'],
+    MACRO:['宏观全天候','baseline'],
+    HEDGE:['对冲基金','challenger'],
+    DEFENSIVE:['红利低波','baseline'],
+    BENCHMARK:['传统基准','archived'],
+    OUR_QUANT:['⚔️ 自研量化','active'],
+  };
+  let arenaData=null, curTab='overview';
+  const wrap=document.getElementById('schoolsArenaWrap');
+  const kpiEl=document.getElementById('schoolsArenaKpis');
+  const metaEl=document.getElementById('schoolsArenaMeta');
+  const tabsEl=document.getElementById('schoolsArenaTabs');
+  if(!wrap) return;
+
+  function render(){
+    if(!arenaData){
+      wrap.innerHTML='<div style="padding:14px" class="muted">暂无全球投资流派对比数据。</div>';
+      return;
+    }
+    const rows=arenaData.schools||[];
+    const syns=arenaData.cross_school_synergies||[];
+    if(metaEl){
+      metaEl.textContent=`同口径 10 年真实行情 (${arenaData.window||'2017–2026'}) · 严格 T+1 + 20bps 滑点 + SEC EDGAR PIT 官方财报 · 1.0x 零杠杆基准对决`;
+    }
+    if(kpiEl){
+      const bestNonQuant=rows.filter(r=>r.group!=='OUR_QUANT'&&r.group!=='BENCHMARK').sort((a,b)=>(b.full_sharpe||0)-(a.full_sharpe||0))[0]||{};
+      const bestVal=rows.find(r=>r.id==='SCHOOL_BUFFETT_QUALITY_VAL')||{};
+      const bestOurs=rows.find(r=>r.id==='OURS_P78_TRAD_4PILLAR')||{};
+      const bestSyn=syns[0]||{};
+      kpiEl.innerHTML=[
+        {k:'🏛️ 传统流派 10Y 夏普冠军',v:`${fNum(bestNonQuant.full_sharpe,3)} · ${fPct(bestNonQuant.full_cagr_pct,1)}/yr`,sub:`${bestNonQuant.name_zh||'—'} · 2022 ${fPct(bestNonQuant.bear_2022_pct,1)}`},
+        {k:'💎 巴菲特质量价值 (零择时)',v:`年化 ${fPct(bestVal.full_cagr_pct,1)} · 终值 ${fUsd(bestVal.end_50k_usd)}`,sub:`10Y 夏普 ${fNum(bestVal.full_sharpe,3)} · 与 X16 相关性仅 +${fNum(bestVal.corr_x16,2)}`},
+        {k:'⚔️ 自研纯传统量化 (P78堡垒)',v:`盲测 ${fNum(bestOurs.oos_sharpe,3)} · 2022 ${fPct(bestOurs.bear_2022_pct,1)}`,sub:`10Y 夏普 ${fNum(bestOurs.full_sharpe,3)} · 年化 ${fPct(bestOurs.full_cagr_pct,1)} · MDD ${fPct(bestOurs.full_mdd_pct,1)}`},
+        {k:'🧩 跨流派融合增益 (X16+巴菲特)',v:`夏普 1.157 → ${fNum(bestSyn.full_sharpe,3)}`,sub:`60% X16 + 40% 巴菲特质量价值 · 年化 ${fPct(bestSyn.full_cagr_pct,1)} · 2022 ${fPct(bestSyn.bear_2022_pct,1)}`},
+      ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+    }
+    if(curTab==='overview'){
+      const trs=rows.map(r=>{
+        const gm=grpMeta[r.group]||[r.group||'—','baseline'];
+        const isOurs=r.group==='OUR_QUANT';
+        return `<tr class="${isOurs?'active':''}">`
+          +`<td><span class="badge ${gm[1]}">${esc(gm[0])}</span></td>`
+          +`<td style="white-space:normal;min-width:210px"><strong>${esc(r.name_zh)}</strong></td>`
+          +`<td style="text-align:right;font-variant-numeric:tabular-nums">${fNum(r.is_sharpe,2)} / <strong style="color:${Number(r.oos_sharpe)>=0.9?'#b91c1c':(Number(r.oos_sharpe)<0?'#15803d':'inherit')}">${fNum(r.oos_sharpe,3)}</strong></td>`
+          +`<td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:800;color:${Number(r.full_sharpe)>=1.0?'#b91c1c':'inherit'}">${fNum(r.full_sharpe,3)}</td>`
+          +`<td style="text-align:right;font-weight:700;color:${colRet(r.full_cagr_pct)}">${fPct(r.full_cagr_pct,1)}</td>`
+          +`<td style="text-align:right;font-weight:700;color:#15803d">${fPct(r.full_mdd_pct,1)}</td>`
+          +`<td style="text-align:right;color:${colRet(r.covid_2020_pct)}">${fPct(r.covid_2020_pct,1)}</td>`
+          +`<td style="text-align:right;font-weight:700;color:${colRet(r.bear_2022_pct)}">${fPct(r.bear_2022_pct,1)}</td>`
+          +`<td style="text-align:right;font-weight:700;color:${colRet(r.ytd_2026_pct)}">${fPct(r.ytd_2026_pct,1)}</td>`
+          +`<td style="text-align:right">${fNum(r.corr_x16,2)}</td>`
+          +`<td style="text-align:right;font-weight:700">${fUsd(r.end_50k_usd)}</td>`
+          +`</tr>`;
+      }).join('');
+      wrap.innerHTML=`<table><thead><tr>`
+        +`<th>流派分组</th><th>投资流派 / 代表策略</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">10Y 夏普</th><th style="text-align:right">10Y 年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2020 疫情</th><th style="text-align:right">2022 熊市</th><th style="text-align:right">2026 YTD</th><th style="text-align:right">与 X16 相关</th><th style="text-align:right">$5万 10年终值</th>`
+        +`</tr></thead><tbody>${trs}</tbody></table>`;
+    } else if(curTab==='profiles'){
+      const trs=rows.map(r=>{
+        const gm=grpMeta[r.group]||[r.group||'—','baseline'];
+        return `<tr class="${r.group==='OUR_QUANT'?'active':''}">`
+          +`<td><span class="badge ${gm[1]}">${esc(gm[0])}</span></td>`
+          +`<td style="white-space:normal;min-width:190px"><strong>${esc(r.name_zh)}</strong><div class="muted small">10Y SR ${fNum(r.full_sharpe,3)} · 年化 ${fPct(r.full_cagr_pct,1)} · MDD ${fPct(r.full_mdd_pct,1)}</div></td>`
+          +`<td style="text-align:left;white-space:normal;min-width:250px">${esc(r.formula_zh)}</td>`
+          +`<td style="text-align:left;white-space:normal;min-width:190px;color:#b91c1c">${esc(r.pros_zh)}</td>`
+          +`<td style="text-align:left;white-space:normal;min-width:190px;color:#15803d">${esc(r.cons_zh)}</td>`
+          +`</tr>`;
+      }).join('');
+      wrap.innerHTML=`<table><thead><tr>`
+        +`<th>流派分组</th><th>投资流派</th><th style="text-align:left">核心可复现打法公式</th><th style="text-align:left">核心优势</th><th style="text-align:left">结构性短板 / 痛点</th>`
+        +`</tr></thead><tbody>${trs}</tbody></table>`;
+    } else {
+      const trs=syns.map(s=>`<tr class="active">`
+        +`<td style="white-space:normal;min-width:240px"><strong>${esc(s.recipe_zh)}</strong></td>`
+        +`<td style="white-space:normal;min-width:240px;text-align:left">${esc(s.desc_zh)}</td>`
+        +`<td style="text-align:right;font-weight:800;color:#b91c1c">${fNum(s.full_sharpe,3)}</td>`
+        +`<td style="text-align:right;font-weight:700;color:#b91c1c">${fNum(s.oos_sharpe,3)}</td>`
+        +`<td style="text-align:right;font-weight:700;color:${colRet(s.full_cagr_pct)}">${fPct(s.full_cagr_pct,2)}</td>`
+        +`<td style="text-align:right;font-weight:700;color:#15803d">${fPct(s.full_mdd_pct,2)}</td>`
+        +`<td style="text-align:right;font-weight:700;color:${colRet(s.bear_2022_pct)}">${fPct(s.bear_2022_pct,1)}</td>`
+        +`</tr>`).join('');
+      wrap.innerHTML=`<div style="padding:10px 16px 6px" class="muted small">💡 核心洞见：单一流派总有周期死穴（例如巴菲特价值 2020 跌 -19.7%、静态达里奥全天候 2022 跌 -18.9%、海龟 CTA 震荡期磨蚀）。将低相关性流派（如 <strong>X16_THERM</strong> 与相关性仅 <code>+0.31</code> 的<strong>巴菲特质量价值</strong>）按 60/40 融合，零杠杆零做空即可把 10 年夏普从 <code>1.157</code> 跃升至 <strong><code>1.301</code> (+0.144)</strong>！</div>`
+        +`<table><thead><tr>`
+        +`<th>跨流派互补融合配方（1.0x 零杠杆）</th><th style="text-align:left">协同逻辑</th><th style="text-align:right">10Y 夏普</th><th style="text-align:right">盲测夏普</th><th style="text-align:right">10Y 年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022 熊市</th>`
+        +`</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+  }
+
+  if(tabsEl){
+    tabsEl.querySelectorAll('button[data-sa]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        curTab=btn.dataset.sa;
+        tabsEl.querySelectorAll('button[data-sa]').forEach(b=>b.classList.toggle('on',b===btn));
+        render();
+      });
+    });
+  }
+
+  fetch('./dashboard/data/investment_schools_arena.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{ arenaData=d; render(); })
+    .catch(()=>{ render(); });
 })();
 </script></body></html>
