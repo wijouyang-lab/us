@@ -1,7 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T21:21:42Z",
+  "generated_at": "2026-12-28T21:36:38Z",
   "market_news": [
+    {
+      "headline": "Oil prices edge lower, shaking off U.S. strike on Cuba",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+      "datetime": 1798492973,
+      "summary": "Oil prices ‌dropped on Monday despite a brief spike following the U.S. military strike on Cuba.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "摆脱美国对古巴的打击，油价小幅走低",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
     {
       "headline": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
       "source": "CNBC Top News",
@@ -62,24 +80,6 @@
           "name_zh": "可选消费",
           "dir": "bullish",
           "reason": "可选消费/汽车利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Oil prices edge lower, shaking off U.S. strike on Cuba",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
-      "datetime": 1798488780,
-      "summary": "Oil prices ‌dropped on Monday despite a brief spike following the U.S. military strike on Cuba.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "摆脱美国对古巴的打击，油价小幅走低",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
         }
       ]
     },
@@ -224,6 +224,16 @@
           "reason": "金融/券商利好催化"
         }
       ]
+    },
+    {
+      "headline": "Why Goldman isn’t sweating one of the stock market’s biggest hurdles heading into 2027",
+      "source": "Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbU1aSG5PbzNmc1RvcEV6UGxwcmN0MnBCeGkxYk50Rzk0ejRBNFJaRUwyUzM5elNpQU10SF84c3Z4YmxfY2tWdTRfaVQ4endqOG1ScE01TVhoZVFuZm5KMUxZMlRRTUhqYkxqbTRvdjhKeGJCRVFkeEhfeFItdVd5Y1RiQ29aQXY3YXpNLWlLU3hWcm03V1UxYnZOZ3NGUWJfRHFKb1lQMA?oc=5",
+      "datetime": 1798480380,
+      "summary": "Why Goldman isn’t sweating one of the stock market’s biggest hurdles heading into 2027 Business Insider",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
@@ -402,36 +412,6 @@
       "market_relevant": true,
       "headline_cn": "今日美国股市：随着收益率上升抑制风险偏好，标普 500 指数期货下跌",
       "sector_impacts": []
-    },
-    {
-      "headline": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
-      "datetime": 1798462841,
-      "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
     }
   ],
   "ticker_news": {
@@ -1603,73 +1583,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 4,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街预计 2027 年股市将上涨，但警告人工智能和利率风险",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Wolfe Research 表示，迪士尼和通用汽车跻身 2027 年潜在回购赢家之列",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
@@ -1682,6 +1595,34 @@
             "reason": "原材料/金属利空承压"
           }
         ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
+            "reason": "跨境制造与全球贸易成本上升"
+          }
+        ]
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "房地产市场仍在苦苦挣扎，但价格却持续上涨。这就是为什么",
+            "reason": "房地产利空承压"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1689,8 +1630,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 4,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1773,17 +1714,12 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
             "reason": "跨境制造与全球贸易成本上升"
           }
         ]
@@ -1792,8 +1728,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 1,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1803,11 +1739,6 @@
           {
             "dir": "bearish",
             "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
             "reason": "进口商品关税推高零售成本"
           }
         ]
