@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T00:06:08Z",
+  "generated_at": "2026-12-28T00:21:08Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,16 +17,31 @@
   },
   "tag_counts": {
     "白宫财政": 11,
-    "关税贸易": 12,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 13
   },
-  "high_impact_count": 23,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Axios",
+      "title": "Exclusive: Trump warns chip bill could lead to World War III - Axios",
+      "summary": "Exclusive: Trump warns chip bill could lead to World War III Axios",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJR2pDNEdLOGNzbnRBSEpuQUlDcll0Um1STGxaMnpkemZUazJOWXdScER2bzl2WHBPMmZtQlJQS3JyQlVfMWozMmhjWEdxRjJxdm1JWmpLVjQ5eTkxVnczNGlkOHAzYWcwUUM1bw?oc=5",
+      "published_at": "2026-12-27T22:18:07Z",
+      "date": "2026-12-27",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "normal",
+      "title_zh": "独家：特朗普警告芯片法案可能导致第三次世界大战 - Axios"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -56,21 +71,6 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel - The White House (.gov)",
-      "summary": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFA5RzRnNmhhd0FUaG1Lci12NGYtZ2ZRQnVNZHRIaFhHRURDdEpOV1VNS1hBczMwcjh5bWZKQkhjZ0RtODJCUGpPUi02UmhlY1BpU0ZCcFY5Q3RodWNyNzNwQ0FfT2dDOG5NRldQb21Uc041VzFJalFlTVR1WGJsSk5nd0FGN09PelBNVXpOR3I0SFdPcG5WV3lubmJ6TWh0dlp2LVBIb3NkaWVyX2ItTnB6aEpOUFJpaEdlVkhJb0ZJNkczZHhrTw?oc=5",
-      "published_at": "2026-12-22T23:48:31Z",
-      "date": "2026-12-22",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -230,22 +230,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
-      "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
-      "published_at": "2026-12-18T08:00:00Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "U.S. Chamber of Commerce",
       "title": "How to Apply for Small Business Tariff Refunds - U.S. Chamber of Commerce",
       "summary": "How to Apply for Small Business Tariff Refunds U.S. Chamber of Commerce",
@@ -364,6 +348,21 @@
       ],
       "impact": "high",
       "title_zh": "美国与越南、印度完成关税协议谈判 - Supply Chain Dive"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "The Trump Route for International Peace and Prosperity Accords Declaration - The White House (.gov)",
+      "summary": "The Trump Route for International Peace and Prosperity Accords Declaration The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZmdoaWdZbXEyV0d5WW50WlhidTgwZ1lJdDFXQU45NkU5aElZdEctOW9XM05tVVJZNEQ3LUozVk9qcnBZTVZkeEp0cWlIM2MxenBDeEJPWUxPZllSdk03b1IwSXlUeUVFQ1Q0OVNkOUNiOHF4amJrMlBvajdBZ0NJV1d4RHdhM0xuMFg5Vl92cGRFNmZZNkVvWW5jbXdNbUczelQzbzdxdGh5c1hhY3J4cElmamFwcmxkNG5IbHVLR21MSzNLLU5hRERrOA?oc=5",
+      "published_at": "2026-12-15T08:00:00Z",
+      "date": "2026-12-15",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普国际和平与繁荣路线协议宣言 - 白宫 (.gov)"
     },
     {
       "category": "sec_regulatory",
