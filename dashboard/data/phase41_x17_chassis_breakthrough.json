@@ -1,0 +1,809 @@
+{
+  "schema": "phase41_x17_chassis_breakthrough.v1",
+  "generated_at": "2026-12-28T06:16:45Z",
+  "is_window": "2017-01-03..2021-12-31 00:00:00",
+  "holdout_window": "2022-01-03 00:00:00..2026-12-24",
+  "is_admitted_pillars": [
+    "X16_ENTROPY20",
+    "X16_THERM",
+    "X17A_CONVEX_THERM",
+    "X17B_QMJ_CONVEX_THERM",
+    "X17C_GLOBAL_REAL_THERM",
+    "E2_CRYPTO_TREND",
+    "X17D_VOL_MANAGED_BTC",
+    "X17E_STOP_VOL_BTC",
+    "P34_F4_CONVEX_LS",
+    "P34_F11_CONVEX_LONG"
+  ],
+  "p41_omega_1x_weights": {
+    "X16_ENTROPY20": 0.2403,
+    "X17A_CONVEX_THERM": 0.1953,
+    "X17B_QMJ_CONVEX_THERM": 0.0607,
+    "E2_CRYPTO_TREND": 0.0105,
+    "X17D_VOL_MANAGED_BTC": 0.2522,
+    "X17E_STOP_VOL_BTC": 0.0201,
+    "P34_F4_CONVEX_LS": 0.0505,
+    "P34_F11_CONVEX_LONG": 0.167
+  },
+  "p41_no_crypto_weights": {
+    "X16_ENTROPY20": 0.3421,
+    "X17A_CONVEX_THERM": 0.1778,
+    "X17B_QMJ_CONVEX_THERM": 0.2126,
+    "P34_F4_CONVEX_LS": 0.1046,
+    "P34_F11_CONVEX_LONG": 0.1541
+  },
+  "p41_pure_long_weights": {
+    "X16_ENTROPY20": 0.0383,
+    "X16_KALMAN20": 0.4235,
+    "X16_HMM20": 0.2828,
+    "P34_F11_CONVEX_LONG": 0.1647,
+    "X17A_CONVEX_THERM": 0.027,
+    "X17B_QMJ_CONVEX_THERM": 0.0315,
+    "X17C_GLOBAL_REAL_THERM": 0.0235
+  },
+  "tracks": [
+    {
+      "id": "P38_M12_ELITE5_1X",
+      "name_zh": "【原#1 零杠杆纪录】P38 五精锐真Alpha (10Y 1.684 / OOS 1.140 / +19.4%)",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 190.72,
+        "cagr_pct": 23.81,
+        "sharpe": 2.223,
+        "mdd_pct": -8.72,
+        "vol_pct": 9.34,
+        "calmar": 2.732
+      },
+      "oos_2022_2026": {
+        "return_pct": 101.53,
+        "cagr_pct": 15.17,
+        "sharpe": 1.14,
+        "mdd_pct": -8.25,
+        "vol_pct": 9.3,
+        "calmar": 1.839
+      },
+      "full_2017_2026": {
+        "return_pct": 485.91,
+        "cagr_pct": 19.43,
+        "sharpe": 1.684,
+        "mdd_pct": -10.03,
+        "vol_pct": 9.32,
+        "calmar": 1.938
+      },
+      "stress_2022_pct": -7.48,
+      "corr_x16_oos": 0.729,
+      "corr_m12_oos": 1.0,
+      "quantstats": {
+        "sortino": 1.694,
+        "cvar_95_monthly_pct": -3.86,
+        "profit_factor": 4.33,
+        "win_rate_monthly_pct": 70.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "P38_M8_PURE_LONG_HRP",
+      "name_zh": "【原#1 纯多零加密】P38 传统5引擎HRP (10Y 1.230 / OOS 1.003 / +14.1%)",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 96.55,
+        "cagr_pct": 14.48,
+        "sharpe": 1.473,
+        "mdd_pct": -8.62,
+        "vol_pct": 8.73,
+        "calmar": 1.68
+      },
+      "oos_2022_2026": {
+        "return_pct": 89.76,
+        "cagr_pct": 13.79,
+        "sharpe": 1.003,
+        "mdd_pct": -8.76,
+        "vol_pct": 9.36,
+        "calmar": 1.573
+      },
+      "full_2017_2026": {
+        "return_pct": 272.98,
+        "cagr_pct": 14.14,
+        "sharpe": 1.23,
+        "mdd_pct": -8.76,
+        "vol_pct": 9.05,
+        "calmar": 1.613
+      },
+      "stress_2022_pct": -2.24,
+      "corr_x16_oos": 0.982,
+      "corr_m12_oos": 0.763,
+      "quantstats": {
+        "sortino": 1.147,
+        "cvar_95_monthly_pct": -4.41,
+        "profit_factor": 3.26,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役冻结实盘】X16_THERM 1.0x 纯多头",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.5,
+        "cagr_pct": 14.11,
+        "sharpe": 1.012,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.73
+      },
+      "full_2017_2026": {
+        "return_pct": 256.21,
+        "cagr_pct": 13.61,
+        "sharpe": 1.157,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.543
+      },
+      "stress_2022_pct": -0.07,
+      "corr_x16_oos": 1.0,
+      "corr_m12_oos": 0.729,
+      "quantstats": {
+        "sortino": 1.091,
+        "cvar_95_monthly_pct": -4.53,
+        "profit_factor": 2.99,
+        "win_rate_monthly_pct": 65.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "X17A_CONVEX_THERM",
+      "name_zh": "【X17A 凸性温水底盘 纯多】P34右尾凸性+残差FIP 嵌入 X16温度计+CTA护盾 (1.0x零加密)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 75.34,
+        "cagr_pct": 11.9,
+        "sharpe": 1.363,
+        "mdd_pct": -7.95,
+        "vol_pct": 7.7,
+        "calmar": 1.496
+      },
+      "oos_2022_2026": {
+        "return_pct": 17.43,
+        "cagr_pct": 3.29,
+        "sharpe": -0.053,
+        "mdd_pct": -7.4,
+        "vol_pct": 7.83,
+        "calmar": 0.445
+      },
+      "full_2017_2026": {
+        "return_pct": 105.91,
+        "cagr_pct": 7.52,
+        "sharpe": 0.651,
+        "mdd_pct": -7.95,
+        "vol_pct": 7.77,
+        "calmar": 0.946
+      },
+      "stress_2022_pct": 0.23,
+      "corr_x16_oos": 0.833,
+      "corr_m12_oos": 0.608,
+      "quantstats": {
+        "sortino": 0.614,
+        "cvar_95_monthly_pct": -4.47,
+        "profit_factor": 2.08,
+        "win_rate_monthly_pct": 63.3
+      },
+      "diagnostics": {
+        "pillar": "CHASSIS_LO"
+      }
+    },
+    {
+      "id": "X17B_QMJ_CONVEX_THERM",
+      "name_zh": "【X17B SEC质量×凸性底盘 纯多】官方SEC PIT质量+右尾凸性 嵌入 X16温度计护盾 (1.0x零加密)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 77.83,
+        "cagr_pct": 12.21,
+        "sharpe": 1.385,
+        "mdd_pct": -7.6,
+        "vol_pct": 7.78,
+        "calmar": 1.607
+      },
+      "oos_2022_2026": {
+        "return_pct": 21.72,
+        "cagr_pct": 4.04,
+        "sharpe": 0.038,
+        "mdd_pct": -7.65,
+        "vol_pct": 7.75,
+        "calmar": 0.528
+      },
+      "full_2017_2026": {
+        "return_pct": 116.45,
+        "cagr_pct": 8.06,
+        "sharpe": 0.715,
+        "mdd_pct": -7.65,
+        "vol_pct": 7.77,
+        "calmar": 1.054
+      },
+      "stress_2022_pct": 0.77,
+      "corr_x16_oos": 0.812,
+      "corr_m12_oos": 0.592,
+      "quantstats": {
+        "sortino": 0.68,
+        "cvar_95_monthly_pct": -4.37,
+        "profit_factor": 2.17,
+        "win_rate_monthly_pct": 65.0
+      },
+      "diagnostics": {
+        "pillar": "CHASSIS_LO"
+      }
+    },
+    {
+      "id": "X17C_GLOBAL_REAL_THERM",
+      "name_zh": "【X17C 凸性美股+非美实物 纯多】75% X17A凸性底盘 + 25% 黄金/亚太AI/铀双动量 (1.0x零加密)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 64.91,
+        "cagr_pct": 10.53,
+        "sharpe": 1.163,
+        "mdd_pct": -9.57,
+        "vol_pct": 7.98,
+        "calmar": 1.101
+      },
+      "oos_2022_2026": {
+        "return_pct": 35.52,
+        "cagr_pct": 6.32,
+        "sharpe": 0.279,
+        "mdd_pct": -7.14,
+        "vol_pct": 9.34,
+        "calmar": 0.885
+      },
+      "full_2017_2026": {
+        "return_pct": 123.48,
+        "cagr_pct": 8.41,
+        "sharpe": 0.686,
+        "mdd_pct": -9.57,
+        "vol_pct": 8.68,
+        "calmar": 0.879
+      },
+      "stress_2022_pct": -3.88,
+      "corr_x16_oos": 0.797,
+      "corr_m12_oos": 0.621,
+      "quantstats": {
+        "sortino": 0.635,
+        "cvar_95_monthly_pct": -4.96,
+        "profit_factor": 2.17,
+        "win_rate_monthly_pct": 65.8
+      },
+      "diagnostics": {
+        "pillar": "CHASSIS_LO"
+      }
+    },
+    {
+      "id": "X17D_VOL_MANAGED_BTC",
+      "name_zh": "【X17D 动态波动率管理BTC】21日反波动缩放BTC趋势+SHY吃息 (目标波32%·35bps滑点)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 1431.49,
+        "cagr_pct": 72.67,
+        "sharpe": 1.973,
+        "mdd_pct": -24.0,
+        "vol_pct": 29.3,
+        "calmar": 3.027
+      },
+      "oos_2022_2026": {
+        "return_pct": 76.76,
+        "cagr_pct": 12.17,
+        "sharpe": 0.447,
+        "mdd_pct": -33.72,
+        "vol_pct": 22.37,
+        "calmar": 0.361
+      },
+      "full_2017_2026": {
+        "return_pct": 2607.08,
+        "cagr_pct": 39.28,
+        "sharpe": 1.302,
+        "mdd_pct": -38.25,
+        "vol_pct": 26.11,
+        "calmar": 1.027
+      },
+      "stress_2022_pct": -33.44,
+      "corr_x16_oos": 0.109,
+      "corr_m12_oos": 0.644,
+      "quantstats": {
+        "sortino": 1.644,
+        "cvar_95_monthly_pct": -9.28,
+        "profit_factor": 3.14,
+        "win_rate_monthly_pct": 50.8
+      },
+      "diagnostics": {
+        "ann_turnover_pct": 1071.0
+      }
+    },
+    {
+      "id": "X17E_STOP_VOL_BTC",
+      "name_zh": "【X17E 波动缩放+12%止损BTC】21日波动缩放 + -12%移动止损切SHY (35bps滑点)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 1309.81,
+        "cagr_pct": 69.83,
+        "sharpe": 1.87,
+        "mdd_pct": -33.06,
+        "vol_pct": 30.15,
+        "calmar": 2.112
+      },
+      "oos_2022_2026": {
+        "return_pct": 71.92,
+        "cagr_pct": 11.54,
+        "sharpe": 0.411,
+        "mdd_pct": -36.33,
+        "vol_pct": 23.73,
+        "calmar": 0.318
+      },
+      "full_2017_2026": {
+        "return_pct": 2323.79,
+        "cagr_pct": 37.74,
+        "sharpe": 1.22,
+        "mdd_pct": -41.6,
+        "vol_pct": 27.17,
+        "calmar": 0.907
+      },
+      "stress_2022_pct": -36.05,
+      "corr_x16_oos": 0.105,
+      "corr_m12_oos": 0.631,
+      "quantstats": {
+        "sortino": 1.572,
+        "cvar_95_monthly_pct": -11.35,
+        "profit_factor": 2.84,
+        "win_rate_monthly_pct": 48.3
+      },
+      "diagnostics": {
+        "ann_turnover_pct": 1280.3
+      }
+    },
+    {
+      "id": "P38_M12_VM10_1X",
+      "name_zh": "【M12 因果10%波动率目标】Barroso-Santa-Clara 21日策略波动缩放 (<=1.0x零杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 157.46,
+        "cagr_pct": 20.84,
+        "sharpe": 2.202,
+        "mdd_pct": -7.71,
+        "vol_pct": 8.28,
+        "calmar": 2.702
+      },
+      "oos_2022_2026": {
+        "return_pct": 87.49,
+        "cagr_pct": 13.51,
+        "sharpe": 1.072,
+        "mdd_pct": -8.09,
+        "vol_pct": 8.46,
+        "calmar": 1.67
+      },
+      "full_2017_2026": {
+        "return_pct": 382.71,
+        "cagr_pct": 17.13,
+        "sharpe": 1.632,
+        "mdd_pct": -10.01,
+        "vol_pct": 8.37,
+        "calmar": 1.711
+      },
+      "stress_2022_pct": -7.38,
+      "corr_x16_oos": 0.713,
+      "corr_m12_oos": 0.99,
+      "quantstats": {
+        "sortino": 1.633,
+        "cvar_95_monthly_pct": -3.54,
+        "profit_factor": 4.15,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {
+        "pillar": "VOL_TARGET"
+      }
+    },
+    {
+      "id": "P41_X17_OMEGA_1X",
+      "name_zh": "【Phase 41 X17终极合体 1.0x】X17新底盘+波动BTC+精锐腿全融合 (严格IS锁权)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 281.44,
+        "cagr_pct": 30.73,
+        "sharpe": 2.418,
+        "mdd_pct": -9.86,
+        "vol_pct": 10.9,
+        "calmar": 3.118
+      },
+      "oos_2022_2026": {
+        "return_pct": 75.07,
+        "cagr_pct": 11.95,
+        "sharpe": 0.76,
+        "mdd_pct": -14.16,
+        "vol_pct": 10.35,
+        "calmar": 0.844
+      },
+      "full_2017_2026": {
+        "return_pct": 567.77,
+        "cagr_pct": 21.01,
+        "sharpe": 1.612,
+        "mdd_pct": -15.82,
+        "vol_pct": 10.64,
+        "calmar": 1.328
+      },
+      "stress_2022_pct": -13.45,
+      "corr_x16_oos": 0.67,
+      "corr_m12_oos": 0.932,
+      "quantstats": {
+        "sortino": 1.669,
+        "cvar_95_monthly_pct": -4.63,
+        "profit_factor": 3.76,
+        "win_rate_monthly_pct": 69.2
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "is_frozen_weights": {
+          "X16_ENTROPY20": 0.2403,
+          "X17A_CONVEX_THERM": 0.1953,
+          "X17B_QMJ_CONVEX_THERM": 0.0607,
+          "E2_CRYPTO_TREND": 0.0105,
+          "X17D_VOL_MANAGED_BTC": 0.2522,
+          "X17E_STOP_VOL_BTC": 0.0201,
+          "P34_F4_CONVEX_LS": 0.0505,
+          "P34_F11_CONVEX_LONG": 0.167
+        }
+      }
+    },
+    {
+      "id": "P41_X17_OMEGA_VM10",
+      "name_zh": "【Phase 41 X17合体×10%缩波】X17终极合体叠加21日因果波动率目标 (<=1.0x零杠杆)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 209.72,
+        "cagr_pct": 25.39,
+        "sharpe": 2.286,
+        "mdd_pct": -9.18,
+        "vol_pct": 9.65,
+        "calmar": 2.765
+      },
+      "oos_2022_2026": {
+        "return_pct": 56.65,
+        "cagr_pct": 9.47,
+        "sharpe": 0.601,
+        "mdd_pct": -14.08,
+        "vol_pct": 9.16,
+        "calmar": 0.673
+      },
+      "full_2017_2026": {
+        "return_pct": 385.18,
+        "cagr_pct": 17.19,
+        "sharpe": 1.467,
+        "mdd_pct": -15.87,
+        "vol_pct": 9.41,
+        "calmar": 1.083
+      },
+      "stress_2022_pct": -13.41,
+      "corr_x16_oos": 0.652,
+      "corr_m12_oos": 0.912,
+      "quantstats": {
+        "sortino": 1.503,
+        "cvar_95_monthly_pct": -4.43,
+        "profit_factor": 3.45,
+        "win_rate_monthly_pct": 69.2
+      },
+      "diagnostics": {
+        "pillar": "FUSION"
+      }
+    },
+    {
+      "id": "P41_X17_ONLINE_HRP",
+      "name_zh": "【Phase 41 X17 252日在线HRP】零静态权重·严格无前视在线层级风险平价",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 94.53,
+        "cagr_pct": 14.25,
+        "sharpe": 1.74,
+        "mdd_pct": -5.95,
+        "vol_pct": 7.2,
+        "calmar": 2.395
+      },
+      "oos_2022_2026": {
+        "return_pct": 60.99,
+        "cagr_pct": 10.08,
+        "sharpe": 0.743,
+        "mdd_pct": -8.43,
+        "vol_pct": 8.01,
+        "calmar": 1.195
+      },
+      "full_2017_2026": {
+        "return_pct": 213.17,
+        "cagr_pct": 12.15,
+        "sharpe": 1.215,
+        "mdd_pct": -9.18,
+        "vol_pct": 7.62,
+        "calmar": 1.324
+      },
+      "stress_2022_pct": -7.18,
+      "corr_x16_oos": 0.855,
+      "corr_m12_oos": 0.884,
+      "quantstats": {
+        "sortino": 1.166,
+        "cvar_95_monthly_pct": -3.44,
+        "profit_factor": 3.22,
+        "win_rate_monthly_pct": 70.0
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 61.3,
+        "avg_weights_10y": {
+          "X16_ENTROPY20": 0.1322,
+          "X16_THERM": 0.1066,
+          "X17A_CONVEX_THERM": 0.1042,
+          "X17B_QMJ_CONVEX_THERM": 0.1386,
+          "X17C_GLOBAL_REAL_THERM": 0.146,
+          "E2_CRYPTO_TREND": 0.0264,
+          "X17D_VOL_MANAGED_BTC": 0.0266,
+          "X17E_STOP_VOL_BTC": 0.0347,
+          "P34_F4_CONVEX_LS": 0.2455,
+          "P34_F11_CONVEX_LONG": 0.0392
+        },
+        "latest_weights": {
+          "X16_ENTROPY20": 0.1411,
+          "X16_THERM": 0.1132,
+          "X17A_CONVEX_THERM": 0.1159,
+          "X17B_QMJ_CONVEX_THERM": 0.123,
+          "X17C_GLOBAL_REAL_THERM": 0.1125,
+          "E2_CRYPTO_TREND": 0.0571,
+          "X17D_VOL_MANAGED_BTC": 0.0728,
+          "X17E_STOP_VOL_BTC": 0.0972,
+          "P34_F4_CONVEX_LS": 0.1436,
+          "P34_F11_CONVEX_LONG": 0.0237
+        }
+      }
+    },
+    {
+      "id": "P41_X17_ONLINE_ERC",
+      "name_zh": "【Phase 41 X17 252日在线ERC】零静态权重·严格无前视在线等风险贡献",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 136.03,
+        "cagr_pct": 18.75,
+        "sharpe": 2.051,
+        "mdd_pct": -6.49,
+        "vol_pct": 8.03,
+        "calmar": 2.89
+      },
+      "oos_2022_2026": {
+        "return_pct": 63.55,
+        "cagr_pct": 10.43,
+        "sharpe": 0.756,
+        "mdd_pct": -11.21,
+        "vol_pct": 8.34,
+        "calmar": 0.93
+      },
+      "full_2017_2026": {
+        "return_pct": 286.01,
+        "cagr_pct": 14.53,
+        "sharpe": 1.393,
+        "mdd_pct": -12.23,
+        "vol_pct": 8.19,
+        "calmar": 1.188
+      },
+      "stress_2022_pct": -10.32,
+      "corr_x16_oos": 0.773,
+      "corr_m12_oos": 0.944,
+      "quantstats": {
+        "sortino": 1.37,
+        "cvar_95_monthly_pct": -3.74,
+        "profit_factor": 3.47,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 20.1,
+        "avg_weights_10y": {
+          "X16_ENTROPY20": 0.1172,
+          "X16_THERM": 0.1069,
+          "X17A_CONVEX_THERM": 0.1273,
+          "X17B_QMJ_CONVEX_THERM": 0.1265,
+          "X17C_GLOBAL_REAL_THERM": 0.1212,
+          "E2_CRYPTO_TREND": 0.0535,
+          "X17D_VOL_MANAGED_BTC": 0.0542,
+          "X17E_STOP_VOL_BTC": 0.0523,
+          "P34_F4_CONVEX_LS": 0.1775,
+          "P34_F11_CONVEX_LONG": 0.0633
+        },
+        "latest_weights": {
+          "X16_ENTROPY20": 0.1079,
+          "X16_THERM": 0.0991,
+          "X17A_CONVEX_THERM": 0.1316,
+          "X17B_QMJ_CONVEX_THERM": 0.1405,
+          "X17C_GLOBAL_REAL_THERM": 0.0915,
+          "E2_CRYPTO_TREND": 0.0848,
+          "X17D_VOL_MANAGED_BTC": 0.0933,
+          "X17E_STOP_VOL_BTC": 0.0891,
+          "P34_F4_CONVEX_LS": 0.1166,
+          "P34_F11_CONVEX_LONG": 0.0456
+        }
+      }
+    },
+    {
+      "id": "P41_X17_NO_CRYPTO_LS",
+      "name_zh": "【Phase 41 零加密全权限 1.0x】X17新底盘+P34凸性多空 (0加密·strict IS锁权)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 95.65,
+        "cagr_pct": 14.38,
+        "sharpe": 1.504,
+        "mdd_pct": -8.57,
+        "vol_pct": 8.47,
+        "calmar": 1.678
+      },
+      "oos_2022_2026": {
+        "return_pct": 60.79,
+        "cagr_pct": 10.05,
+        "sharpe": 0.666,
+        "mdd_pct": -9.8,
+        "vol_pct": 9.04,
+        "calmar": 1.025
+      },
+      "full_2017_2026": {
+        "return_pct": 214.57,
+        "cagr_pct": 12.2,
+        "sharpe": 1.073,
+        "mdd_pct": -9.8,
+        "vol_pct": 8.76,
+        "calmar": 1.244
+      },
+      "stress_2022_pct": -3.91,
+      "corr_x16_oos": 0.887,
+      "corr_m12_oos": 0.774,
+      "quantstats": {
+        "sortino": 1.0,
+        "cvar_95_monthly_pct": -4.61,
+        "profit_factor": 2.87,
+        "win_rate_monthly_pct": 70.8
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "is_frozen_weights": {
+          "X16_ENTROPY20": 0.3421,
+          "X17A_CONVEX_THERM": 0.1778,
+          "X17B_QMJ_CONVEX_THERM": 0.2126,
+          "P34_F4_CONVEX_LS": 0.1046,
+          "P34_F11_CONVEX_LONG": 0.1541
+        }
+      }
+    },
+    {
+      "id": "P41_X17_PURE_LONG_OPT",
+      "name_zh": "【Phase 41 100%纯多零加密零做空】X16+X17A/B/C全球实物融合 (strict IS锁权)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 107.92,
+        "cagr_pct": 15.78,
+        "sharpe": 1.524,
+        "mdd_pct": -9.48,
+        "vol_pct": 9.2,
+        "calmar": 1.664
+      },
+      "oos_2022_2026": {
+        "return_pct": 84.57,
+        "cagr_pct": 13.15,
+        "sharpe": 0.893,
+        "mdd_pct": -10.41,
+        "vol_pct": 9.95,
+        "calmar": 1.264
+      },
+      "full_2017_2026": {
+        "return_pct": 283.77,
+        "cagr_pct": 14.46,
+        "sharpe": 1.197,
+        "mdd_pct": -10.41,
+        "vol_pct": 9.58,
+        "calmar": 1.39
+      },
+      "stress_2022_pct": -4.01,
+      "corr_x16_oos": 0.934,
+      "corr_m12_oos": 0.772,
+      "quantstats": {
+        "sortino": 1.12,
+        "cvar_95_monthly_pct": -4.93,
+        "profit_factor": 3.13,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "is_frozen_weights": {
+          "X16_ENTROPY20": 0.0383,
+          "X16_KALMAN20": 0.4235,
+          "X16_HMM20": 0.2828,
+          "P34_F11_CONVEX_LONG": 0.1647,
+          "X17A_CONVEX_THERM": 0.027,
+          "X17B_QMJ_CONVEX_THERM": 0.0315,
+          "X17C_GLOBAL_REAL_THERM": 0.0235
+        }
+      }
+    },
+    {
+      "id": "P41_X17_PURE_LONG_HRP",
+      "name_zh": "【Phase 41 纯多零加密 252日在线HRP】零静态权重·零做空零加密在线HRP",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 85.25,
+        "cagr_pct": 13.13,
+        "sharpe": 1.45,
+        "mdd_pct": -8.02,
+        "vol_pct": 8.01,
+        "calmar": 1.637
+      },
+      "oos_2022_2026": {
+        "return_pct": 54.61,
+        "cagr_pct": 9.18,
+        "sharpe": 0.627,
+        "mdd_pct": -7.11,
+        "vol_pct": 8.23,
+        "calmar": 1.292
+      },
+      "full_2017_2026": {
+        "return_pct": 186.43,
+        "cagr_pct": 11.15,
+        "sharpe": 1.034,
+        "mdd_pct": -8.02,
+        "vol_pct": 8.12,
+        "calmar": 1.389
+      },
+      "stress_2022_pct": -1.7,
+      "corr_x16_oos": 0.956,
+      "corr_m12_oos": 0.729,
+      "quantstats": {
+        "sortino": 0.959,
+        "cvar_95_monthly_pct": -4.24,
+        "profit_factor": 2.83,
+        "win_rate_monthly_pct": 69.2
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 19.4,
+        "avg_weights_10y": {
+          "X16_THERM": 0.1146,
+          "X16_ENTROPY20": 0.1339,
+          "X16_KALMAN20": 0.1343,
+          "X16_HMM20": 0.1206,
+          "P34_F11_CONVEX_LONG": 0.0472,
+          "X17A_CONVEX_THERM": 0.148,
+          "X17B_QMJ_CONVEX_THERM": 0.1656,
+          "X17C_GLOBAL_REAL_THERM": 0.1358
+        },
+        "latest_weights": {
+          "X16_THERM": 0.1395,
+          "X16_ENTROPY20": 0.1289,
+          "X16_KALMAN20": 0.1342,
+          "X16_HMM20": 0.1195,
+          "P34_F11_CONVEX_LONG": 0.0246,
+          "X17A_CONVEX_THERM": 0.1706,
+          "X17B_QMJ_CONVEX_THERM": 0.1829,
+          "X17C_GLOBAL_REAL_THERM": 0.0998
+        }
+      }
+    }
+  ]
+}

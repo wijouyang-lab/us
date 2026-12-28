@@ -296,11 +296,13 @@
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 39 全球34标的冲击2.0实证 · Phase 38 在线元分配(1.684) · Phase 24–37 完整实证</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· Phase 39 全球 8 大跨资产真价实证确认：日线 20bps 成本下 1.0x 零杠杆最高真实纪录仍为 Phase 38 的 P38_M12_ELITE5_1X (10Y SR 1.684 / OOS 1.140 / +19.4%)；P39 最高 1.0x 年化达 +28.6%</div>
+      <h2>🚀 全权限巅峰实验室：Phase 41 X17底盘实证 · Phase 40 9大顶级学术引擎 · Phase 38 冠军纪录(1.684) · Phase 24–39 完整实证</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· Phase 40–41 严苛锁死盲测实证：成功拦截样本内高达 IS 2.418 的过拟合幻象，再次确认日线 1.0x 零杠杆真实双样本世界纪录仍为 P38_M12_ELITE5_1X (10Y 1.684 / OOS 1.140)</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="ctrl-btn on" data-fp="p39">🌐 Phase 39 · 全球34标的冲2.0实证</button>
+      <button type="button" class="ctrl-btn on" data-fp="p41">🧪 Phase 41 · X17底盘×缩波BTC</button>
+      <button type="button" class="ctrl-btn" data-fp="p40">📚 Phase 40 · 9大顶级学术引擎</button>
+      <button type="button" class="ctrl-btn" data-fp="p39">🌐 Phase 39 · 全球34标的冲2.0实证</button>
       <button type="button" class="ctrl-btn" data-fp="p38">👑 Phase 38 · 在线元分配 1.684</button>
       <button type="button" class="ctrl-btn" data-fp="p37">🌙 Phase 37 · 日历×缩波</button>
       <button type="button" class="ctrl-btn" data-fp="p36">⚡ Phase 36 · PCA统计套利</button>
@@ -315,7 +317,7 @@
       <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
     </div>
   </div>
-  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–39 research lab…</div></div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–41 research lab…</div></div>
 </section>
 <section class="card" id="quantGuardCard">
   <div class="card-h">
@@ -1167,11 +1169,11 @@ function initCurveChart(race){
     .then(r=>r.ok?r.json():null).then(d=>{ bsData=d; render(); }).catch(()=>{});
 })();
 
-/* ==================== PHASE 24–39 FULL-PERMISSION OFFLINE LAB ==================== */
+/* ==================== PHASE 24–41 FULL-PERMISSION OFFLINE LAB ==================== */
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let datasets={p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p39';
+  let datasets={p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p41';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
@@ -1189,19 +1191,21 @@ function initCurveChart(race){
       + d.tracks.map(t=>{
           const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
           const dg=t.diagnostics||{};
-          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p39'?(dg.pillar==='FUSION'?'<span class="badge active">🌐 全球合体</span>':(dg.leverage?'<span class="badge margin">1.5x研究</span>':'<span class="badge challenger">全球跨资产</span>')):(cur==='p38'?(t.id==='M12_ELITE5_IS_OPT'?'<span class="badge active">👑 新#1总冠</span>':(t.id==='M8_PURE_LONG_HRP_1X'?'<span class="badge active">🌍 新#1纯多</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧠 在线元分配</span>':'<span class="badge challenger">在线元分配</span>'))):(cur==='p37'?'<span class="badge challenger">🌙 日历/缩波</span>':(cur==='p36'?'<span class="badge margin">⚡ PCA统计套利</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬多引擎合体</span>':(cur==='p35'?'<span class="badge challenger">🏦非价量实证</span>':(cur==='p34'?'<span class="badge active">🧬新因子</span>':(cur==='p33'?'<span class="badge active">🌍零加密纯多</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>'))))))))));
-          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || t.id==='P38_M12_ELITE5_1X' || t.id==='P39_GRAND_1X_IS_OPT' || t.id==='P39_PURE_LONG_ERC' || t.id==='M12_ELITE5_IS_OPT' || t.id==='M8_PURE_LONG_HRP_1X' || t.id==='M1_ELITE_HRP_126D' || t.id==='M3_ELITE_ERC_126D' || dg.pillar==='FUSION' || (cur==='p34' && (t.id==='F4_RIGHT_TAIL_CONVEX'||t.id==='F11_IDIO_FROG_LONG')) || (cur==='p33' && !t.is_benchmark && Number(f.sharpe||0)>=1.25)))?'active':'';
+          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p41'?(dg.pillar==='FUSION'?'<span class="badge active">🧪 X17合体</span>':(dg.pillar==='CHASSIS_LO'?'<span class="badge challenger">🛡️ X17新底盘</span>':'<span class="badge challenger">波动缩放</span>')):(cur==='p40'?(dg.pillar==='FUSION'?'<span class="badge active">📚 学术合体</span>':(dg.pure_long_only?'<span class="badge active">纯多引擎</span>':'<span class="badge margin">多空引擎</span>')):(cur==='p39'?(dg.pillar==='FUSION'?'<span class="badge active">🌐 全球合体</span>':(dg.leverage?'<span class="badge margin">1.5x研究</span>':'<span class="badge challenger">全球跨资产</span>')):(cur==='p38'?(t.id==='M12_ELITE5_IS_OPT'?'<span class="badge active">👑 新#1总冠</span>':(t.id==='M8_PURE_LONG_HRP_1X'?'<span class="badge active">🌍 新#1纯多</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧠 在线元分配</span>':'<span class="badge challenger">在线元分配</span>'))):(cur==='p37'?'<span class="badge challenger">🌙 日历/缩波</span>':(cur==='p36'?'<span class="badge margin">⚡ PCA统计套利</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬多引擎合体</span>':(cur==='p35'?'<span class="badge challenger">🏦非价量实证</span>':(cur==='p34'?'<span class="badge active">🧬新因子</span>':(cur==='p33'?'<span class="badge active">🌍零加密纯多</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>'))))))))))));
+          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || t.id==='P38_M12_ELITE5_1X' || t.id==='P39_GRAND_1X_IS_OPT' || t.id==='P39_PURE_LONG_ERC' || t.id==='S1_VM_MOM_LS' || t.id==='S6_NON_US_REAL_TREND_LO' || t.id==='P38_M12_VM10_1X' || t.id==='M12_ELITE5_IS_OPT' || t.id==='M8_PURE_LONG_HRP_1X' || t.id==='M1_ELITE_HRP_126D' || t.id==='M3_ELITE_ERC_126D' || dg.pillar==='FUSION' || (cur==='p34' && (t.id==='F4_RIGHT_TAIL_CONVEX'||t.id==='F11_IDIO_FROG_LONG')) || (cur==='p33' && !t.is_benchmark && Number(f.sharpe||0)>=1.25)))?'active':'';
           return `<tr class="${hi}"><td>${tag}</td><td><strong>${esc(t.id)}</strong></td><td style="white-space:normal;min-width:230px">${esc(t.name_zh)}</td><td style="text-align:right">${Number(t.corr_x16_oos??0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(f.cagr_pct,1)} / ${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right"><span style="color:#15803d;font-weight:700">${fPct(f.mdd_pct,1)}</span> / ${Number(f.calmar||0).toFixed(2)}</td><td style="text-align:right;font-weight:700;color:${(t.stress_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.5?'#b91c1c':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td></tr>`;
         }).join('') + `</tbody></table>`;
   };
   document.querySelectorAll('#fullPermTabs button').forEach(b=>{
     b.onclick=()=>{
-      cur=b.getAttribute('data-fp')||'p39';
+      cur=b.getAttribute('data-fp')||'p41';
       document.querySelectorAll('#fullPermTabs button').forEach(x=>x.classList.toggle('on',x===b));
       render();
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase41_x17_chassis_breakthrough.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase40_deep_alpha_engines.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase39_global_20_sharpe.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase38_online_meta_allocator.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase37_calendar_volscale.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
@@ -1215,7 +1219,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p39) cur='p38'; render(); });
+  ]).then(([p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p41) cur='p40'; render(); });
 })();
 
 /* ==================== PHASE 27 QUANT GUARD AST LOOKAHEAD & FACTOR IC DECAY ==================== */
