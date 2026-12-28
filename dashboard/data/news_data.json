@@ -1,7 +1,24 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T20:51:45Z",
+  "generated_at": "2026-12-28T21:06:49Z",
   "market_news": [
+    {
+      "headline": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
+      "datetime": 1798491709,
+      "summary": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "Disney and General Motors rank among potential buyback winners heading into 2027, says Wolfe Research",
       "source": "CNBC Investing",
@@ -72,29 +89,6 @@
       "market_relevant": true,
       "headline_cn": "美国对古巴的空袭导致航班中断。旅行保险可以承保哪些内容",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
-      "datetime": 1798486506,
-      "summary": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
     },
     {
       "headline": "The biggest winners of the data center backlash are hyperscalers. Here's why",
@@ -1623,7 +1617,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite",
+            "title": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
             "reason": "科技/半导体利空承压"
           },
           {
@@ -1658,30 +1652,6 @@
         ]
       },
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "华尔街预计 2027 年股市将上涨，但警告人工智能和利率风险",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
@@ -1704,6 +1674,20 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
+      },
+      {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
       }
     ],
     "by_sector": {
@@ -1716,7 +1700,7 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite",
+            "title": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
             "reason": "科技/半导体利空承压"
           },
           {
@@ -1749,14 +1733,9 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Wall Street dips as China chip curbs, Cuba attack dampen risk appetite",
-            "reason": "金融/券商利空承压"
-          },
           {
             "dir": "bearish",
             "title": "华尔街预计 2027 年股市将上涨，但警告人工智能和利率风险",
