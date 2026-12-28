@@ -27,14 +27,14 @@ if(rtStrip){
 
 const bar=document.createElement('nav');
 bar.id='tabbar';
-bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 12px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
+bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:7px 10px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
 const labels={strategy:'⚡ 策略与模拟盘',race:'📈 31 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
   b.textContent=labels[k];
   b.dataset.tab=k;
-  b.style.cssText='padding:6px 10px;border-radius:999px;border:1px solid #31415f;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer';
+  b.style.cssText='padding:5px 8px;border-radius:999px;border:1px solid #31415f;background:transparent;color:#cbd5e1;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer';
   b.onclick=()=>select(k);
   bar.appendChild(b);
   const panel=document.createElement('div');

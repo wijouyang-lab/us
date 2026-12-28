@@ -703,10 +703,10 @@
 
   /* === Cyber Toggle Pill === */
   #cyberToggleBtn, html:not(.cyber-theme) #cyberToggleBtn {
-    display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px;
     border: 1px solid rgba(0,229,255,.55) !important; background: #0f172a !important; color: #67e8f9 !important;
     -webkit-text-fill-color: #67e8f9 !important;
-    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
+    font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; margin-left: 6px;
     box-shadow: 0 2px 10px rgba(15,23,42,.22); transition: transform .15s ease, box-shadow .15s ease !important;
   }
   html.cyber-theme select, html.cyber-theme input[type="number"], html.cyber-theme input[type="text"], html.cyber-theme textarea {

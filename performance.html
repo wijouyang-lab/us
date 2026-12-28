@@ -33,6 +33,12 @@ th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transfor
 .chaos-item.ok{border:1px solid #bbf7d0;background:#f0fdf4}
 .chaos-item.fail{border:1px solid #fecaca;background:#fef2f2}
 tr.active td{background:#eff6ff}
+.cm-diag{background:#e2e8f0;color:#1e293b}
+.cm-hi{background:#fee2e2;color:#991b1b}
+.cm-mid{background:#ffedd5;color:#9a3412}
+.cm-lo{background:#e0f2fe;color:#0369a1}
+.cm-div{background:#dcfce7;color:#166534}
+.cm-na{background:#f8fafc;color:#475569}
 </style></head>
 <body><main class="wrap">
   <div class="top">
@@ -158,8 +164,8 @@ tr.active td{background:#eff6ff}
 </main>
 <script src="dashboard/vendor/lightweight-charts.standalone.production.js?v=5.4.0"></script>
 <script src="dashboard/lw_charts_bridge.js?v=20261217g"></script>
-<script src="dashboard/ops_health_and_theme.js?v=20261224c"></script>
-<script src="dashboard/cyber_theme.js?v=20261224c"></script>
+<script src="dashboard/ops_health_and_theme.js?v=20261228a"></script>
+<script src="dashboard/cyber_theme.js?v=20261228a"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%');
@@ -276,25 +282,19 @@ fetch('./dashboard/data/attribution.json?t='+Date.now(),{cache:'no-store'}).then
   const cm=d.correlation_matrix||{};
   const cmWrap=document.getElementById('corrMatrixWrap');
   if(cmWrap && Array.isArray(cm.labels) && cm.labels.length){
-    const corrBg=v=>{
-      if(v===null||v===undefined) return '#f8fafc';
+    const corrCls=v=>{
+      if(v===null||v===undefined) return 'cm-na';
       const n=Number(v);
-      if(n>=0.95) return '#e2e8f0';
-      if(n>=0.75) return '#fee2e2';
-      if(n>=0.50) return '#ffedd5';
-      if(n>=0.25) return '#e0f2fe';
-      return '#dcfce7';
-    };
-    const corrFg=v=>{
-      const n=Number(v);
-      if(n>=0.75&&n<0.95) return '#991b1b';
-      if(n<0.25) return '#166534';
-      return '#1e293b';
+      if(n>=0.95) return 'cm-diag';
+      if(n>=0.75) return 'cm-hi';
+      if(n>=0.50) return 'cm-mid';
+      if(n>=0.25) return 'cm-lo';
+      return 'cm-div';
     };
     let ch='<table><thead><tr><th>策略</th>'+cm.labels.map(l=>`<th style="text-align:center">${esc(l)}</th>`).join('')+'</tr></thead><tbody>';
     cm.labels.forEach((rl,i)=>{
       const row=(cm.matrix||[])[i]||[];
-      ch+=`<tr><td><strong>${esc(rl)}</strong></td>`+row.map(v=>`<td style="text-align:center;font-weight:700;background:${corrBg(v)};color:${corrFg(v)}">${v!=null?Number(v).toFixed(2):'—'}</td>`).join('')+'</tr>';
+      ch+=`<tr><td><strong>${esc(rl)}</strong></td>`+row.map(v=>`<td class="${corrCls(v)}" style="text-align:center;font-weight:700">${v!=null?Number(v).toFixed(2):'—'}</td>`).join('')+'</tr>';
     });
     ch+='</tbody></table>';
     cmWrap.innerHTML=ch;

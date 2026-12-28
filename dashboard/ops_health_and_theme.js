@@ -42,6 +42,12 @@
     html.dark-theme .halt-banner.halted { background: rgba(127,29,29,0.35) !important; border-color: rgba(248,113,113,0.5) !important; color: #fecaca !important; }
     html.dark-theme .chaos-item.ok { background: rgba(22,163,74,0.14) !important; border-color: rgba(74,222,128,0.35) !important; color: #e2e8f0 !important; }
     html.dark-theme .chaos-item.fail { background: rgba(220,38,38,0.18) !important; border-color: rgba(248,113,113,0.45) !important; color: #fecaca !important; }
+    html.dark-theme .cm-diag { background: #334155 !important; color: #f8fafc !important; }
+    html.dark-theme .cm-hi { background: rgba(220,38,38,0.34) !important; color: #fecaca !important; }
+    html.dark-theme .cm-mid { background: rgba(234,88,12,0.30) !important; color: #fed7aa !important; }
+    html.dark-theme .cm-lo { background: rgba(2,132,199,0.30) !important; color: #bae6fd !important; }
+    html.dark-theme .cm-div { background: rgba(22,163,74,0.30) !important; color: #bbf7d0 !important; }
+    html.dark-theme .cm-na { background: #1e293b !important; color: #94a3b8 !important; }
     html.dark-theme textarea { background: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
     html.dark-theme .btn, html.dark-theme .back, html.dark-theme .ctrl-btn,
     html.dark-theme .emb-ctrl, html.dark-theme .flt-btn, html.dark-theme .pill, html.dark-theme .emb-pill {
@@ -64,19 +70,19 @@
     html.dark-theme .hm-flat { background: #1e293b !important; color: #94a3b8 !important; }
 
     #themeToggleBtn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px;
+      display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px;
       border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #f8fafc;
-      font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
       box-shadow: 0 2px 8px rgba(15,23,42,.18);
     }
     html.dark-theme #themeToggleBtn { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 
     /* Collapsed System Telemetry Dock */
-    #sysTelemetryWrap { position: relative; display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; }
+    #sysTelemetryWrap { position: relative; display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
     #sysDockBtn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px;
       border: 1px solid rgba(148,163,184,.38); background: rgba(15,23,42,.86); color: #cbd5e1;
-      font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all .2s;
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all .2s;
     }
     #sysDockBtn:hover { border-color: #38bdf8; color: #ffffff; }
     #sysDockBtn.has-alert {
@@ -115,9 +121,9 @@
 
     /* 1-Click Daily Quant Battle Report Button & Modal */
     #dailyReportBtn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px;
       border: 1px solid rgba(56,189,248,.45); background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      color: #ffffff; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
       box-shadow: 0 2px 10px rgba(37,99,235,.25); transition: transform .15s, box-shadow .15s;
     }
     #dailyReportBtn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(14,165,233,.4); }
@@ -338,13 +344,13 @@
       if (dockBtn) {
         if (errN > 0) {
           dockBtn.classList.add('has-alert');
-          dockBtn.textContent = `🛰️ 系统监控 ${okN}/${totalN} ${arrow}`;
+          dockBtn.textContent = `🛰️ 监控 ${okN}/${totalN} ${arrow}`;
         } else if (warnN > 0) {
           dockBtn.classList.remove('has-alert');
-          dockBtn.textContent = `🟡 系统监控 ${okN}/${totalN} ${arrow}`;
+          dockBtn.textContent = `🟡 监控 ${okN}/${totalN} ${arrow}`;
         } else {
           dockBtn.classList.remove('has-alert');
-          dockBtn.textContent = `🟢 系统监控 ${okN}/${totalN} ${arrow}`;
+          dockBtn.textContent = `🟢 监控 ${okN}/${totalN} ${arrow}`;
         }
       }
       if (beacon) {
