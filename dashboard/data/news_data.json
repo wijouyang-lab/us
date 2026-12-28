@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T13:51:58Z",
+  "generated_at": "2026-12-28T14:06:46Z",
   "market_news": [
+    {
+      "headline": "FAA bars U.S. commercial flights from Cuba airspace after attack",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "datetime": 1798466714,
+      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "袭击发生后，美国联邦航空局禁止美国商业航班飞越古巴领空"
+    },
+    {
+      "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "datetime": 1798466041,
+      "summary": "\"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普称美联储是美国“最危险的敌人”，呼吁降低利率"
+    },
     {
       "headline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
       "source": "CNBC Top News",
@@ -10,8 +30,7 @@
       "summary": "Trump said a military facility in Cuba was used to build attack drones that could threaten the U.S., and warned of a more severe response if Cuba made offensive moves.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称美国对古巴发动“精确打击”",
-      "sector_impacts": []
+      "headline_cn": "特朗普称美国对古巴发动“精确打击”"
     },
     {
       "headline": "Thinking of Buying VOO in 2027? Here Are 5 Questions to Ask First.",
@@ -21,18 +40,7 @@
       "summary": "Thinking of Buying VOO in 2027? Here Are 5 Questions to Ask First. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "datetime": 1798465166,
-      "summary": "\"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美联储是美国“最危险的敌人”，呼吁降低利率",
-      "sector_impacts": []
+      "headline_cn": "考虑在 2027 年购买 VOO？首先要问以下 5 个问题。"
     },
     {
       "headline": "The S&P 500 Just Flashed a Warning Sign Seen Only 8 Times Since 1950. Here's Where History Says the S&P 500 is Headed Next.",
@@ -42,7 +50,7 @@
       "summary": "The S&P 500 Just Flashed a Warning Sign Seen Only 8 Times Since 1950. Here's Where History Says the S&P 500 is Headed Next. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数刚刚亮出了自 1950 年以来仅出现过 8 次的警告信号。历史表明，标准普尔 500 指数下一步将走向何方。"
     },
     {
       "headline": "From AI bets to oil shocks: turbulent 2026 in six charts",
@@ -52,20 +60,7 @@
       "summary": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
+      "headline_cn": "从人工智能押注到石油冲击：六张图表中的动荡 2026 年"
     },
     {
       "headline": "4 S&P 500 Financial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
@@ -75,14 +70,7 @@
       "summary": "4 S&P 500 Financial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027 24/7 Wall St.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "4只标普500金融股息股在2026年表现不佳，但在2027年可能反弹"
     },
     {
       "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
@@ -92,7 +80,7 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "周一涨幅最大的股票：Nvidia、CoreWeave、Coinbase 等"
     },
     {
       "headline": "Here's when it may make sense to reduce your 401(k) contributions",
@@ -102,7 +90,7 @@
       "summary": "While saving as much as you can for retirement is important, there are times when it might be wise to direct some of that money toward other financial goals.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "在这种情况下，减少您的 401(k) 供款可能是有意义的"
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Temper Risk Appetite",
@@ -112,7 +100,7 @@
       "summary": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Temper Risk Appetite Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "今日美国股市：随着收益率上升抑制风险偏好，标普 500 指数期货下跌"
     },
     {
       "headline": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
@@ -122,48 +110,7 @@
       "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
-      "headline": "U.S. closes Cuba airspace to commercial flights after attack",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "datetime": 1798462802,
-      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "袭击后美国对古巴商业航班关闭领空",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 and Dow Jones futures: Top 3 things driving US stocks today",
-      "source": "Cryptonews.net",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9SQVQ0bzgwRVY4djhVdFVHenRWQWF0QzV1V3RidDFTVGM0dXF0LWJnQlBTYkZaV2ZEMjFnNnd3bW1scUNIRkdkN0tFbjhxWnBkbkNhcnRGQ1A?oc=5",
-      "datetime": 1798462725,
-      "summary": "S&P 500 and Dow Jones futures: Top 3 things driving US stocks today Cryptonews.net",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数和道琼斯期货：当今推动美国股市的三大因素",
-      "sector_impacts": []
+      "headline_cn": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%"
     },
     {
       "headline": "This unique fintech software stock lagged the market in 2026. Now it could bounce back, Bank of America says",
@@ -173,21 +120,7 @@
       "summary": "SS&C Technologies has shed roughly 6% in 2026, but the stock could soon rebound, according to Bank of America.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹"
     },
     {
       "headline": "S&P 500 bull market faces slowing profits and Fed hikes heading into 2027",
@@ -197,27 +130,7 @@
       "summary": "S&P 500 bull market faces slowing profits and Fed hikes heading into 2027 PrimeXBT",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题"
     },
     {
       "headline": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
@@ -227,8 +140,7 @@
       "summary": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结",
-      "sector_impacts": []
+      "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结"
     },
     {
       "headline": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
@@ -238,15 +150,7 @@
       "summary": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "专栏：美国麻疹死灰复燃的隐性经济成本",
-      "sector_impacts": [
-        {
-          "ticker": "XLP",
-          "name_zh": "必选消费",
-          "dir": "bullish",
-          "reason": "必选消费利好催化"
-        }
-      ]
+      "headline_cn": "专栏：美国麻疹死灰复燃的隐性经济成本"
     },
     {
       "headline": "US stock futures fall as Cuba strikes, looming chip curbs sap risk appetite",
@@ -256,14 +160,7 @@
       "summary": "US stock futures fall as Cuba strikes, looming chip curbs sap risk appetite Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "古巴罢工，美国股指期货下跌，迫在眉睫的芯片限制削弱了风险偏好"
     },
     {
       "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
@@ -273,8 +170,7 @@
       "summary": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027. Nasdaq",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "股市 40 年来第五次发生变化。历史表明这将在 2027 年发生。",
-      "sector_impacts": []
+      "headline_cn": "股市 40 年来第五次发生变化。历史表明这将在 2027 年发生。"
     },
     {
       "headline": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You.",
@@ -284,7 +180,7 @@
       "summary": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You. The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "2026年股市过得好吗？我的回答可能会让你感到惊讶。"
     },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus",
@@ -294,15 +190,7 @@
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Trump Announces US Strike on Cuba— SMCI, RKLB, NVDA in Focus TradingView",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日股市：特朗普宣布美国打击古巴后，道琼斯指数、标准普尔 500 指数期货下跌 - SMCI、RKLB、NVDA 成为焦点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "今日股市：特朗普宣布美国打击古巴后，道琼斯指数、标准普尔 500 指数期货下跌 - SMCI、RKLB、NVDA 成为焦点"
     },
     {
       "headline": "Stock Market Investors Just Got a $130 Billion Warning About President Trump's Economy",
@@ -312,8 +200,17 @@
       "summary": "Stock Market Investors Just Got a $130 Billion Warning About President Trump's Economy The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "股市投资者刚刚收到有关特朗普总统经济的 1300 亿美元警告",
-      "sector_impacts": []
+      "headline_cn": "股市投资者刚刚收到有关特朗普总统经济的 1300 亿美元警告"
+    },
+    {
+      "headline": "The S&P 500 Value Index Just Changed Its Rules. Here's What Investors Need to Know.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTWFDdFdHM0tMajkxeVFpSXoweXNnQmdoU0l1TGlGWHF5UXlmdWQzb0dCbTR1SVFaRlRzUTJDSG9sQ3VPQkpORVF6cFotUEpwVFV3bWdOc0d5ZFVXajJrZEVPMEVtYVpvVDkwSjRxNHF5U285UkRCWEdQSEttZ3ZuNThiQjliTmlWYTBhbUozd3RmSDNQTEJzMl8yZ3hQT3ZoNGVfWlBteEtyQTA?oc=5",
+      "datetime": 1798449302,
+      "summary": "The S&P 500 Value Index Just Changed Its Rules. Here's What Investors Need to Know. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 价值指数刚刚改变了规则。以下是投资者需要了解的内容。"
     },
     {
       "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
@@ -323,21 +220,7 @@
       "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 Nasdaq",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "富国银行专家：标普 500 指数 2027 年可能上涨 12%-14%"
     },
     {
       "headline": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
@@ -347,8 +230,7 @@
       "summary": "The world’s wealthiest investors are turning selective on AI bets for 2027, while private credit is dividing opinion.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年世界超级富豪如何投资——以及他们在避免什么",
-      "sector_impacts": []
+      "headline_cn": "2027 年世界超级富豪如何投资——以及他们在避免什么"
     },
     {
       "headline": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
@@ -358,8 +240,7 @@
       "summary": "Megaspeed was charged with conspiring to transfer 576 Nvidia-powered servers worth $161.84 million that prosecutors allege were proceeds of crime.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "新加坡指控 Nvidia 前客户 Megaspeed 涉嫌犯罪所得逾 1.62 亿美元",
-      "sector_impacts": []
+      "headline_cn": "新加坡指控 Nvidia 前客户 Megaspeed 涉嫌犯罪所得逾 1.62 亿美元"
     },
     {
       "headline": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
@@ -369,21 +250,7 @@
       "summary": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        }
-      ]
+      "headline_cn": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国"
     },
     {
       "headline": "Japan’s megabanks are betting billions on India’s credit boom",
@@ -393,15 +260,7 @@
       "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元"
     },
     {
       "headline": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
@@ -411,8 +270,7 @@
       "summary": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "华尔街未来一周投资者关注美联储会议纪要以结束今年动荡的美国股市",
-      "sector_impacts": []
+      "headline_cn": "华尔街未来一周投资者关注美联储会议纪要以结束今年动荡的美国股市"
     },
     {
       "headline": "Trump says he will let export-control bill become law without his signature",
@@ -422,27 +280,7 @@
       "summary": "If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律"
     }
   ],
   "ticker_news": {
@@ -1694,323 +1532,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 5,
-        "bearish_count": 0,
-        "net_score": 5,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "4 S&P 500 Financial Dividend Stocks That Struggled in 2026 and Can Reb",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: turbulent 2026 in six charts",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "专栏：美国麻疹死灰复燃的隐性经济成本",
-            "reason": "必选消费利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 4,
-        "bearish_count": 5,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "出口管制/供应链摩擦承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 5,
-        "bearish_count": 0,
-        "net_score": 5,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "4 S&P 500 Financial Dividend Stocks That Struggled in 2026 and Can Reb",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: turbulent 2026 in six charts",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "专栏：美国麻疹死灰复燃的隐性经济成本",
-            "reason": "必选消费利好催化"
-          }
-        ]
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔 500 指数牛市面临利润放缓和美联储在 2027 年加息的问题",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
