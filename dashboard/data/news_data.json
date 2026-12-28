@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T08:06:39Z",
+  "generated_at": "2026-12-28T08:21:50Z",
   "market_news": [
     {
       "headline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
@@ -23,6 +23,29 @@
       "sector_impacts": []
     },
     {
+      "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcGJEU21GdVZoSFdRU2VDa2J4MDU3TS03aVR3b0EzZmJydmpYYzNnQjBxQ3dfMHVScEU1aGNIT0l1N1U5Vk1oNFdfc3cyd3BMTjJZSndKM2lCZG5neEhkdXdSLUl5TUNQbHY2NF9mc0Joc0ROYTVMSXNVNVBJS1JSX1ZXWjVVR3M?oc=5",
+      "datetime": 1798444800,
+      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 Nasdaq",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
+    },
+    {
       "headline": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5",
@@ -34,21 +57,14 @@
       "sector_impacts": []
     },
     {
-      "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSHpRLXZBQ0dXQnF2a3kxMEh0NVJZLW9kSXdGbUZnbHh1NWZHNjdTTXY0WDNjcExrQ050Y1ZydEZQWDZOX25SY2dOM3ZmeWVnV0E2RWxBbXc2OVlnMDJhWTdESmlzWjBsTnB6eWpfTjRIdHcwd2FxZ2V3ZmZMUEtXcUtPNHF2bnBIbi1BeTFRdW1IV3Q3dW5GNFBGWGliQlFC?oc=5",
-      "datetime": 1798443602,
-      "summary": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027 The Motley Fool",
-      "sentiment": "bullish",
+      "headline": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+      "source": "investingLive",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd25NU1ZOa2FjYnNadUtNdWlyazVSWDcxVTVtYkFuX2FmUHBJVXFtUkVKb2x4d0N5MUtaT21xaXAwRXpETG5zSk4yVmZlQVZMZS1pdTVpb2xyeG5WYUlOamNCbUd3Skk3UW5TcTJBNm5tSklMVHV0ZW82Zi13alB2ZGxfemw3YWdQYS11Wk5RUVBLTkhOUFlz?oc=5",
+      "datetime": 1798443455,
+      "summary": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks? investingLive",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "sector_impacts": []
     },
     {
       "headline": "Not Micron. Not AMD. The Hottest Stock in the S&P 500 Is a COVID-19 Darling Now Up Roughly 750% This Year",
@@ -139,17 +155,6 @@
       ]
     },
     {
-      "headline": "S&P 500 Could Rally Again In 2027 Despite Rare Five-Year Winning Streak, Says Carson Group’s Ryan Detrick",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNUkzWV94d3p4S3dHQXYtVGVtSVd2SnJOQ0thQUtFS09lN0tncWRlckh4bktWZFNNZVpEZG9ockhodFlZR196bVlycUcyQ25SWDBrNWRXNlJ0RHF3MVFSNUFUUHhvTjNTRE1kU3lqQk8yb01icEFONVZkdm81cWk0SXJWZ1BfY2ZlNHpBUnB4ejQ0VUthSm9MdVVMa3R3SzY0NTcwb3ZQUm9XRDhEbjlnOFlabDM4T0g2ZGhJNlBhazQ5bzVSWldibWRCZ2syeXZ4a1FJdDhTaTg5Q1VwM1FUd04zODJyRmVPdDU4dk1Yc3VHMjN0NzVCRw?oc=5",
-      "datetime": 1798429860,
-      "summary": "S&P 500 Could Rally Again In 2027 Despite Rare Five-Year Winning Streak, Says Carson Group’s Ryan Detrick TradingView",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "卡森集团 (Carson Group) 的瑞安·德特里克 (Ryan Detrick) 表示，尽管罕见地连续五年上涨，标准普尔 500 指数仍可能在 2027 年再次上涨",
-      "sector_impacts": []
-    },
-    {
       "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
@@ -204,7 +209,7 @@
       "headline": "Dow Jones Industrial Average (^DJI) Charts, Data & News - Yahoo Finance",
       "source": "Yahoo! Finance Canada",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1RVEdEWGZnSFk3ck1majNUcDJLaW5zY01kQWM1QzYySkNYSC1iV0FTbW00UkhKTGlidFJrSlhlaUx0ZU96MzhCWWhLZnp2OENqWUt0Tw?oc=5",
-      "datetime": 1798418564,
+      "datetime": 1798417144,
       "summary": "Dow Jones Industrial Average (^DJI) Charts, Data & News - Yahoo Finance Yahoo! Finance Canada",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -1661,30 +1666,6 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
-            "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bearish",
-            "title": "2027 年股市面临一大明显风险。但历史表明，最大的风险可能难以想象。",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -1717,10 +1698,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 2,
-        "net_score": -1,
+        "net_score": 0,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bullish",
             "title": "从 Kospi 热潮到韩国流行人工智能：该技术如何在 2026 年重塑韩国",
@@ -1730,11 +1716,6 @@
             "dir": "bearish",
             "title": "2027 年股市面临一大明显风险。但历史表明，最大的风险可能难以想象。",
             "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
