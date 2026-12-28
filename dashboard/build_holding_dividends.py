@@ -19,6 +19,7 @@ import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -137,12 +138,13 @@ def _fetch_yf_dividends(ticker: str, since_date: date) -> Tuple[List[Dict[str, A
 
 def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = None, today: Optional[date] = None) -> Dict[str, Any]:
     out_p = output_path or (root / "dashboard" / "data" / "holding_dividends.json")
-    today_d = today or date.today()
+    today_d = today or datetime.now(ZoneInfo("America/New_York")).date()
     lookback_d = today_d - timedelta(days=45)
 
     holdings = _load_open_holdings(root)
     csv_eq: Optional[float] = None
     broker_eq: Optional[float] = None
+    broker_session_d: Optional[date] = None
     meta_p = root / "mom_stop12_5_meta.json"
     if meta_p.exists():
         try:
@@ -152,7 +154,11 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
     br_p = root / "dashboard" / "data" / "broker_paper.json"
     if br_p.exists():
         try:
-            broker_eq = float((json.loads(br_p.read_text(encoding="utf-8")).get("account") or {}).get("equity") or 0.0) or None
+            bp_raw = json.loads(br_p.read_text(encoding="utf-8"))
+            broker_eq = float((bp_raw.get("account") or {}).get("equity") or 0.0) or None
+            s_ny = str(bp_raw.get("session_date_ny") or "").strip()[:10]
+            if s_ny:
+                broker_session_d = date.fromisoformat(s_ny)
         except Exception:
             pass
 
@@ -188,7 +194,23 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
             amt = float(ev["amount"])
             cash_br = round(sh_br * amt, 2)
             cash_csv = round(sh_csv * amt, 2)
-            status = "PENDING_PAYOUT" if today_d < pay_d else "PAID_RECENT"
+            # Determine whether the broker snapshot has actually received this cash payout yet:
+            # 1) Before pay_date (in NY calendar or in broker_paper's session_date_ny) -> still PENDING_PAYOUT
+            # 2) Within [pay_date, pay_date + 5d], if broker_eq hasn't jumped ahead of csv_eq by >=50% of the
+            #    expected payout, Alpaca cash settlement hasn't posted yet -> keep PENDING_PAYOUT (no false drop!)
+            eff_broker_d = min(today_d, broker_session_d) if broker_session_d else today_d
+            if eff_broker_d < pay_d:
+                status = "PENDING_PAYOUT"
+            elif (
+                eff_broker_d <= pay_d + timedelta(days=5)
+                and broker_eq is not None
+                and csv_eq is not None
+                and cash_br >= 25.0
+                and (broker_eq - csv_eq) < (0.50 * cash_br)
+            ):
+                status = "PENDING_PAYOUT"
+            else:
+                status = "PAID_RECENT"
             events_out.append({
                 "ticker": tk,
                 "ex_date": ev["ex_date"],

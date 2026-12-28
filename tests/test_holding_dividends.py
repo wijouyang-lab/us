@@ -96,3 +96,38 @@ def test_shadow_race_ex_div_healing_and_no_double_counting(tmp_path: Path):
     c_adj2, _, applied2 = sr._apply_unadjusted_ex_dividends(c_adj, c_adj.copy(), div_json_path=div_p)
     assert applied2 == []
     assert float(c_adj2["UUP"].iloc[1]) == float(c_adj["UUP"].iloc[1])
+
+
+def test_build_holding_dividends_pay_date_settlement_guard(tmp_path: Path, monkeypatch):
+    """On pay_date before Alpaca credits cash (or when broker_paper is still from prior session),
+    keep PENDING_PAYOUT so total equity never shows a phantom -$806 drop; once cash lands, flip to PAID_RECENT."""
+    (tmp_path / "mom_stop12_5_positions.csv").write_text(
+        "portfolio_id,strategy_id,ticker,shares,entry_price,entry_date,cost_basis,stop_price,last_price,market_value,unrealized_pnl,weight_pct,status,signal_date\n"
+        "US-50000-001,X16_THERM,UUP,1135.75,30.125,2026-12-11,34214.0,0,29.68,33709.0,-505.0,68.0,OPEN,2026-12-10\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "mom_stop12_5_meta.json").write_text(json.dumps({"equity": 49415.29}), encoding="utf-8")
+    dd = tmp_path / "dashboard" / "data"
+    dd.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr("dashboard.build_holding_dividends._fetch_yf_dividends", lambda tk, since_date: ([], None))
+    out_p = dd / "holding_dividends.json"
+
+    # Case 1: Pay date (2026-12-28) but broker_paper is still 2026-12-25 and cash not credited -> PENDING_PAYOUT
+    (dd / "broker_paper.json").write_text(
+        json.dumps({"session_date_ny": "2026-12-25", "account": {"equity": 49431.99}, "positions": [{"symbol": "UUP", "qty": 1130, "avg_entry_price": 30.18, "current_price": 29.7}]}),
+        encoding="utf-8",
+    )
+    res_pre = build_holding_dividends(root=tmp_path, output_path=out_p, today=date(2026, 12, 28))
+    assert res_pre["events"][0]["status"] == "PENDING_PAYOUT"
+    assert res_pre["summary"]["pending_payout_broker_usd"] == 805.96
+    assert res_pre["summary"]["broker_equity_with_pending_div"] == 50237.95
+
+    # Case 2: Pay date (2026-12-28) AFTER Alpaca credits $806 cash (broker equity jumped to $50,238) -> PAID_RECENT (no double count!)
+    (dd / "broker_paper.json").write_text(
+        json.dumps({"session_date_ny": "2026-12-28", "account": {"equity": 50237.95}, "positions": [{"symbol": "UUP", "qty": 1130, "avg_entry_price": 30.18, "current_price": 29.7}]}),
+        encoding="utf-8",
+    )
+    res_post = build_holding_dividends(root=tmp_path, output_path=out_p, today=date(2026, 12, 28))
+    assert res_post["events"][0]["status"] == "PAID_RECENT"
+    assert res_post["summary"]["pending_payout_broker_usd"] == 0.0
+    assert res_post["summary"]["broker_equity_with_pending_div"] == 50237.95
