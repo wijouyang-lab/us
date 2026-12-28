@@ -420,8 +420,11 @@ details.collapse-panel summary::-webkit-details-marker{display:none}
 
     // 2. Top KPI Cards (reconcile broker equity with pending/settled holding_dividends so all 4 pages match to the penny!)
     const eqBrokerRaw = (ctx && ctx.portfolio && ctx.portfolio.broker_equity) || (risk && risk.equity_usd);
-    const pendingDivUsd = (hDiv && Number.isFinite(Number(hDiv.total_pending_usd))) ? Number(hDiv.total_pending_usd) : 0;
-    const eqBroker = eqBrokerRaw != null ? (Number(eqBrokerRaw) + pendingDivUsd) : null;
+    const hSum = (hDiv && hDiv.summary) || {};
+    const pendingDivUsd = Number.isFinite(Number(hSum.pending_payout_broker_usd)) ? Number(hSum.pending_payout_broker_usd) : 0;
+    const eqBroker = Number.isFinite(Number(hSum.broker_equity_with_pending_div))
+      ? Number(hSum.broker_equity_with_pending_div)
+      : (eqBrokerRaw != null ? (Number(eqBrokerRaw) + pendingDivUsd) : null);
     const divNote = pendingDivUsd > 0.01 ? `（含在途股息 +$${pendingDivUsd.toFixed(2)}）` : '';
     const ldgEq = ledger ? ledger.equity : null;
     const ldgRet = ledger ? ledger.return_pct : null;
