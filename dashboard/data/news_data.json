@@ -1,15 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-28T16:21:41Z",
+  "generated_at": "2026-12-28T16:36:51Z",
   "market_news": [
+    {
+      "headline": "Powerful storms bring heavy rain and snow to the U.S. East and West coasts",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/noreaster-storms-us-east-west-coast.html",
+      "datetime": 1798475563,
+      "summary": "The flight-tracking service FlightAware reported more than 800 cancellations and more than 1,100 delays in the U.S. on Monday.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "FAA bars U.S. commercial flights from Cuban airspace after attack, flights rerouted",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "datetime": 1798474852,
+      "datetime": 1798475278,
       "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
       "sentiment": "neutral",
       "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "datetime": 1798475079,
+      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
       "sector_impacts": []
     },
     {
@@ -34,6 +55,16 @@
           "reason": "能源/原油利好催化"
         }
       ]
+    },
+    {
+      "headline": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQOWhUazBGRWhjTl9PdGZndWlDczZxeWtBZWlTTnB2TEtXWjdhVHN5LUNJb2FtRVVwdXBqUnlkczlmbjBrT0VWdnVyTjBjRTNCTG5HNGhndzZKSkowUFVnWG9POHJXaXk2cHhVQnd5WmhLbTVP?oc=5",
+      "datetime": 1798473840,
+      "summary": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027 Investor's Business Daily",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Stocks making the biggest moves Monday: Nvidia, CoreWeave, Coinbase & more",
@@ -74,23 +105,22 @@
       "sector_impacts": []
     },
     {
-      "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "datetime": 1798473298,
-      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
-      "sector_impacts": []
-    },
-    {
       "headline": "S&P 500 sees an unusually ordinary year despite market swings (SP500)",
       "source": "Seeking Alpha",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdGFjZldNZUxvR0hBOFVBWDJpbmpRS1pEdXpnLUgwZWhGVFhiZ1JlMGttbFpSMnlBMVB4RGRhVjFDdE1MYkdka0x3Tnk2ajF4Z0FSMlNsSmctMU1WMm40U2dxOXVTQnBWaHpVZFdHcExmTnJrYS1MZ2o0UUJmeUVXQVVURUZ4cXR2T0JiWFZVOVhmVVpHWWdydzJKOXY5ajA?oc=5",
       "datetime": 1798472910,
       "summary": "S&P 500 sees an unusually ordinary year despite market swings (SP500) Seeking Alpha",
       "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
+      "datetime": 1798472080,
+      "summary": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall Reuters",
+      "sentiment": "bearish",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -141,17 +171,6 @@
       ]
     },
     {
-      "headline": "Our top 10 things to watch in the stock market Monday",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html",
-      "datetime": 1798468410,
-      "summary": "Stock futures are pointing to a lower open after the U.S. launched an airstrike against Cuba.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "周一股市最值得关注的十大事件",
-      "sector_impacts": []
-    },
-    {
       "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
@@ -171,35 +190,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
-    },
-    {
-      "headline": "If the Stock Market Sinks in 2027, Here's the 1 Move I'm Making Without a Second Thought",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOHA1STdNWEgtRVIyUm1jMm9PNUprNFBEeTh6ZDZQb0l6eld6aFdSTG5CSjluQWZEVC0zcnpMUEl6bVg5SDRvczJaa3pUWUdKaExUcVBpa1FxOTBqalZnZnh6LTJ0eVptYmhGUWZJcUwxcTl1d1JsX2MwT3pRY3F6UUJKV1ZBdFdhbmpwR3VhLWNVWDFfTkFXcGFyYlhpNHpLQXVkYk5SMA?oc=5",
-      "datetime": 1798468320,
-      "summary": "If the Stock Market Sinks in 2027, Here's the 1 Move I'm Making Without a Second Thought Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "如果 2027 年股市下跌，这是我不假思索地采取的第一个举措",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "How Moderna stock soared 750% to become the S&P 500's top performer",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcWtPMTZuRERxMDQyMk5ocFdBS1VVMUptRncyRDBXaUNvNG9QdlhKUDNKeWRoYmRjRUVlX1FGMVdCanNtZFM0ai1vQWR3QW1jNHZzT05aWTM0eC13TXZxZkhsVjVTU0ZGSkpLZzNlWEFhd0NIYWR2YzdsRFFpcWs0SUhfdlpyblB2QjU2a1BleEpmdC1teDVHbWhIX2dEakNDaFhQYThUd0JudXFSX3hJU3FvWGRUS3VnWWFzYUtrSkZJMFFhMHpj?oc=5",
-      "datetime": 1798468035,
-      "summary": "How Moderna stock soared 750% to become the S&P 500's top performer Yahoo Finance",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "Moderna 股票如何飙升 750% 成为标准普尔 500 指数中表现最好的股票",
       "sector_impacts": []
     },
     {
@@ -241,6 +231,16 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "标准普尔 500 指数刚刚亮出了自 1950 年以来仅出现过 8 次的警告信号。历史表明，标准普尔 500 指数下一步将走向何方。",
+      "sector_impacts": []
+    },
+    {
+      "headline": "The S&P 500’s Fear Gauge Flashed a Warning We Haven’t Seen Since 2015",
+      "source": "Barron's",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9xdFZFc1NkWFBOZzN2R2VwNlZoOXJDaTdudmNMZFdEZkdSWDEtVjNHOFpGbnBkS0ZRSmhrbDVjb3dzdkFQRms2elVpbDJVSlVkU0RsVVF1N2pfR3dOZ0w2TjZ1T3dleFB3S3NJdWh6OHlJLWhCMklKUg?oc=5",
+      "datetime": 1798464300,
+      "summary": "The S&P 500’s Fear Gauge Flashed a Warning We Haven’t Seen Since 2015 Barron's",
+      "sentiment": "bearish",
+      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -348,17 +348,6 @@
       ]
     },
     {
-      "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbUc0V0l1bHFwQXpkZWtIdUhOOUFwQndJcUNyMi1RUjhhYTVuc1R4NjBHSXVUMlYxM01EWHJjUE9XcXdQdjhUTXZmVjNTOEpna2hKNGNhUWVoaEJ3V2FQOVo0OVNBRm9XTjQ2M3REbFh5N0xqM192clVjVjMyQmRyZ0Z6MHIwYlJmTWNUZG5aS182aTk1YnM4RnhxSjgwSFUydVVwdTFQa082RGMxOW95QTl3TXpZNlE?oc=5",
-      "datetime": 1798453920,
-      "summary": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027. Nasdaq",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "股市 40 年来第五次发生变化。历史表明这将在 2027 年发生。",
-      "sector_impacts": []
-    },
-    {
       "headline": "Did the Stock Market Have a Good Year in 2026? My Answer Might Surprise You.",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYmdiYS1jaW1JMEdtSFowRTctdmhrWnlhT2lZNWVvWVlCQkU5bE54eE1BdlF6M3dNQ0wyRHc3eTdJZFpSVU5oVDNERFA0N0tsNER0R2VUcGUybThsVkN3c2lNN045ZlAxbHVkTC1BNjVCMzNITXJXc21nLVBOUmlJOW1WeXNUc0RsQ2ppMl9pQUlrTk4xQ3RhT2xYNlVOMmVTQ3psSjRqWkIwSGNtTnFfYUZ6T1dxYXQy?oc=5",
@@ -388,6 +377,17 @@
       ]
     },
     {
+      "headline": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027.",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdFQtQV9keXpTM2pPTXpSY2dtazBraklneGkwTGwya1EwN0phRHB2QW9zcjhnN0JXVGwxNDFiWVY3Sm1ONXBDWHIxWmN4bnByeWlZc19SNFotQWdhTEc5T0xvVm5VQkF3WkJaLVk3MURXY0tHZlNhbWt4RW01TUhueHdoQXhzZlNIUFRJMkRiQTRDSFhM?oc=5",
+      "datetime": 1798452722,
+      "summary": "The Stock Market Just Did Something for Only the 5th Time in 40 Years. History Says This Will Happen in 2027. The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "股市 40 年来第五次发生变化。历史表明这将在 2027 年发生。",
+      "sector_impacts": []
+    },
+    {
       "headline": "Wells Fargo Experts: S&P 500 Could Gain 12%-14% in 2027",
       "source": "Nasdaq",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcGJEU21GdVZoSFdRU2VDa2J4MDU3TS03aVR3b0EzZmJydmpYYzNnQjBxQ3dfMHVScEU1aGNIT0l1N1U5Vk1oNFdfc3cyd3BMTjJZSndKM2lCZG5neEhkdXdSLUl5TUNQbHY2NF9mc0Joc0ROYTVMSXNVNVBJS1JSX1ZXWjVVR3M?oc=5",
@@ -410,17 +410,6 @@
           "reason": "金融/券商利好催化"
         }
       ]
-    },
-    {
-      "headline": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
-      "datetime": 1798437601,
-      "summary": "The world’s wealthiest investors are turning selective on AI bets for 2027, while private credit is dividing opinion.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2027 年世界超级富豪如何投资——以及他们在避免什么",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -1658,30 +1647,6 @@
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 4,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果 2027 年股市下跌，这是我不假思索地采取的第一个举措",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
@@ -1725,8 +1690,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 3,
-        "bearish_count": 4,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1735,12 +1700,12 @@
           },
           {
             "dir": "bearish",
-            "title": "如果 2027 年股市下跌，这是我不假思索地采取的第一个举措",
-            "reason": "科技/半导体利空承压"
+            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "特朗普表示，他将让出口管制法案在没有他签字的情况下成为法律",
+            "title": "特朗普可能于 1 月 1 日将对加拿大汽车和汽车零部件的关税提高至 50%",
             "reason": "出口管制/供应链摩擦承压"
           }
         ]
