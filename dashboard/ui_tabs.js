@@ -28,7 +28,7 @@ if(rtStrip){
 const bar=document.createElement('nav');
 bar.id='tabbar';
 bar.style.cssText='position:sticky;top:0;z-index:999;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:7px 10px;background:#0b1220;border-bottom:1px solid #243049;overflow-x:auto';
-const labels={strategy:'⚡ 策略与模拟盘',race:'📈 31 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
+const labels={strategy:'⚡ 策略与模拟盘',race:'📈 33 策略赛马',stocks:'🔎 强股与聪明钱',macro:'🌍 宏观与行业',policy:'🏛️ 政策与央行',news:'📰 新闻与讲话'};
 const panels={};
 for(const k of Object.keys(groups)){
   const b=document.createElement('button');
@@ -173,7 +173,7 @@ const raceSec=document.createElement('section');
 raceSec.className='card sec';
 raceSec.id='embeddedRaceSec';
 raceSec.innerHTML=''
-  +'<div class="sec-h"><div><h2>📈 31 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM（主策略）/ P29_REAL_IS_OPT / FUSION_D_ELITE_4P / P32_BARBELL_CPPI / P34_F11_CONVEX_LONG / P34_F4_CONVEX_LS · 加载中…</div></div>'
+  +'<div class="sec-h"><div><h2>📈 33 策略 2026 年内实时影子赛马</h2><div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日美股收盘自动追踪 · 含 X16_THERM（主策略）/ P38_M12_ELITE5_1X (新#1 1.684) / P38_M8_PURE_LONG_HRP (新#1纯多) / P29 / FUSION_D / P34 · 加载中…</div></div>'
   +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
   +'<button type="button" class="emb-ctrl on" id="embModePct">收益率 %</button>'
   +'<button type="button" class="emb-ctrl" id="embModeNav">净值 $</button>'
@@ -202,8 +202,8 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
       return `<tr class="${idx===0?'active':(s.is_margin_research?'margin-row':'')}"><td><strong>${idx===0?'🏆 ':''}${s.id}</strong>${mTag}</td><td style="color:#64748b">${s.role||''}</td><td><span class="mom-pill ${/BULL/i.test(s.regime)?'bull':'bear'}">${s.regime||''}</span></td><td style="text-align:right;font-weight:700;color:${y>=0?'#b91c1c':'#166534'}">${y>=0?'+':''}${y.toFixed(2)}%</td><td style="text-align:right;font-weight:700">${sh.toFixed(3)}</td><td style="text-align:right">${md.toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569">${top||'-'}</td></tr>`;
     }).join('');
   }
-  const palette={X16_THERM:'#0284c7',P29_REAL_IS_OPT:'#16a34a',FUSION_D_ELITE_4P:'#9333ea',L3_PORTSTACK_16X:'#dc2626',D2_P29_VOL3_SHIELD:'#0d9488',P32_BARBELL_CPPI:'#2563eb',P34_F11_CONVEX_LONG:'#f59e0b',P34_F4_CONVEX_LS:'#db2777',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_IBIT5:'#eab308',X16_THERM_AR:'#8b5cf6',X16_DEF_CTA20:'#059669',X15_APEX:'#3b82f6',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_SHIELD:'#be123c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#e11d48',X11_PIT:'#6366f1',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
-  const coreSet=new Set(['X16_THERM','P29_REAL_IS_OPT','FUSION_D_ELITE_4P','P32_BARBELL_CPPI','P34_F11_CONVEX_LONG','X16_CRYPTO_PEAD','X16_ENTROPY20','X15_APEX','X7_TRIN_ME','SPY']);
+  const palette={X16_THERM:'#0284c7',P38_M12_ELITE5_1X:'#e11d48',P38_M8_PURE_LONG_HRP:'#059669',P29_REAL_IS_OPT:'#16a34a',FUSION_D_ELITE_4P:'#9333ea',L3_PORTSTACK_16X:'#dc2626',D2_P29_VOL3_SHIELD:'#0d9488',P32_BARBELL_CPPI:'#2563eb',P34_F11_CONVEX_LONG:'#f59e0b',P34_F4_CONVEX_LS:'#db2777',X16_CRYPTO_PEAD:'#f97316',X16_KALMAN20:'#0891b2',X16_ENTROPY20:'#7c3aed',X16_HMM20:'#15803d',X16_THERM_IBIT5:'#eab308',X16_THERM_AR:'#8b5cf6',X16_DEF_CTA20:'#059669',X15_APEX:'#3b82f6',X15_GROWTH:'#10b981',X15_LEV14:'#ea580c',X16_SHIELD:'#be123c',X14_APEX:'#6d28d9',X14_GROWTH:'#06b6d4',X14_PIT:'#14b8a6',X12_GROWTH:'#d97706',X12_APEX:'#b45309',X12_PIT:'#92400e',X11_APEX:'#ec4899',X11_R49_SORTINO:'#e11d48',X11_PIT:'#6366f1',X11_DEF:'#4f46e5',X11_ACT80:'#0f766e',X7_TRIN_ME:'#64748b',SPY:'#ef4444'};
+  const coreSet=new Set(['X16_THERM','P38_M12_ELITE5_1X','P38_M8_PURE_LONG_HRP','P29_REAL_IS_OPT','FUSION_D_ELITE_4P','P32_BARBELL_CPPI','P34_F11_CONVEX_LONG','X16_ENTROPY20','X7_TRIN_ME','SPY']);
   const series=[];
   r.strategies.forEach(s=>{if(s.nav_points&&s.nav_points.length>1) series.push({id:s.id,label:s.id==='X15_LEV14'?'X15_LEV14 (1.4x研究)':s.id,color:palette[s.id]||'#475569',dashed:s.id==='X7_TRIN_ME'||s.id==='X15_LEV14',width:s.id==='X16_THERM'?3.0:(s.id==='P29_REAL_IS_OPT'||s.id==='FUSION_D_ELITE_4P'||s.id==='X15_LEV14'?2.2:1.7),ytd:s.ytd_return_pct,pts:s.nav_points});});
   if(spy.nav_points&&spy.nav_points.length>1) series.push({id:'SPY',label:'SPY (标普500)',color:palette.SPY,dashed:true,width:2.0,ytd:spy.ytd_return_pct,pts:spy.nav_points});

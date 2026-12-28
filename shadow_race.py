@@ -28,6 +28,8 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("P38_M12_ELITE5_1X", "P38_M12_ELITE5_1X", "Shadow 1.0x ALL-TIME #1 Champion (P38 剔除负IS现金拖累腿·5精锐真Alpha: 60% ENT20 + 24% IBIT趋势 + 9% 右尾凸性L/S + 4% X16 + 3% F11 · 10Y SR 1.684 / 盲测 1.140 / CAGR +19.4%)"),
+    ("P38_M8_PURE_LONG_HRP", "P38_M8_PURE_LONG_HRP", "Shadow #1 Pure Long-Only Zero-Crypto Champion (P38 传统5引擎纯多HRP: X16+ENT20+KAL20+HMM20+F11 · 10Y SR 1.230 / 盲测 1.003 / CAGR +14.1% · 0做空0加密)"),
     ("P29_REAL_IS_OPT", "P29_REAL_IS_OPT", "Shadow 1.0x Full-Perm Champion (P29 50% ENT20 + 26% 同业统计套利中性 + 18% IBIT趋势 + 4% SEC财报多空 + 2% 危机CTA · 10Y SR 1.666 / 盲考 1.112)"),
     ("FUSION_D_ELITE_4P", "FUSION_D_ELITE_4P", "Shadow 4-Champion Fusion (P31 30% P29无杠杆冠 + 30% 1.6x收益叠加 + 15% IBIT趋势 + 25% 极低回撤盾 · 10Y SR 1.620 / CAGR +18.3% / MDD -9.6%)"),
     ("L3_PORTSTACK_16X", "L3_PORTSTACK_16X", "Shadow Leveraged Champion (P31 1.60x 收益叠加: 100% ENT20 + 35% 统计套利 + 25% IBIT趋势 · 10Y CAGR +21.4% / SR 1.591 · 融资对照)"),
@@ -82,11 +84,62 @@ _P34_SLEEVE_CACHE: Dict[str, tuple] = {}
 
 
 def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map, held, mode: str, pv20=None, ibit_series=None):
+    if mode in ("P38_M12_ELITE5_1X", "P38_M8_PURE_LONG_HRP"):
+        asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
+        ym_key = asof_key[:7]
+        if ym_key not in _P29_MONTHLY_CORE_CACHE:
+            base_tgt, base_diag = x15.compute_x15_targets(
+                close_stk, vol_stk, etf_close, irx_pct, vix_series, sector_map,
+                current_held=(), mode="X16_THERM", portfolio_vol_20d=None,
+            )
+            ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
+            core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
+            _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag), dict(base_tgt))
+        cached_core = _P29_MONTHLY_CORE_CACHE[ym_key]
+        core_ent, diag, ent_diag = cached_core[0], dict(cached_core[1]), cached_core[2]
+        base_tgt = cached_core[3] if len(cached_core) > 3 else core_ent
+        if ym_key not in _P34_SLEEVE_CACHE:
+            _P34_SLEEVE_CACHE[ym_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
+        f4_ls_w, f11_w, p34_diag = _P34_SLEEVE_CACHE[ym_key]
+        if mode == "P38_M12_ELITE5_1X":
+            ib_w, ib_diag = x15.apply_ibit_trend_satellite({x11.SAFE: x15.MAX_TOTAL}, ibit_series, weight=1.0)
+            tgt = ms.blend_signed_sleeves([
+                (core_ent, 0.5991),
+                (ib_w, 0.2432),
+                (f4_ls_w, 0.0904),
+                (base_tgt, 0.0395),
+                (f11_w, 0.0278),
+            ])
+            diag.update(ent_diag)
+            diag.update(ib_diag)
+            diag["mode"] = mode
+            diag["regime"] = f"ELITE5_1X_{diag.get('regime', 'AUTO')}"
+            return tgt, diag
+        else:
+            kal_w, _ = ms.compute_kalman_mahal_sleeve(etf_close, irx_pct, vix_series)
+            hmm_w, _ = ms.compute_hmm_bayes_sleeve(etf_close, irx_pct, vix_series)
+            core_kal = ms.blend_with_x16(base_tgt, kal_w, sleeve_weight=0.20)
+            core_hmm = ms.blend_with_x16(base_tgt, hmm_w, sleeve_weight=0.20)
+            tgt = ms.blend_signed_sleeves([
+                (base_tgt, 0.2743),
+                (core_ent, 0.2333),
+                (core_kal, 0.1920),
+                (core_hmm, 0.2098),
+                (f11_w, 0.0906),
+            ])
+            tgt = {k: v for k, v in tgt.items() if v > 1e-4}
+            tot_w = sum(tgt.values())
+            if tot_w > x15.MAX_TOTAL:
+                tgt = {k: v * (x15.MAX_TOTAL / tot_w) for k, v in tgt.items()}
+            diag["mode"] = mode
+            diag["regime"] = f"PURE_LONG_HRP_{diag.get('regime', 'AUTO')}"
+            return tgt, diag
     if mode in ("P34_F11_CONVEX_LONG", "P34_F4_CONVEX_LS"):
         asof_key = str(etf_close.index[-1].date()) if len(etf_close) else "NA"
-        if asof_key not in _P34_SLEEVE_CACHE:
-            _P34_SLEEVE_CACHE[asof_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
-        f4_ls_w, f11_w, p34_diag = _P34_SLEEVE_CACHE[asof_key]
+        ym_key = asof_key[:7]
+        if ym_key not in _P34_SLEEVE_CACHE:
+            _P34_SLEEVE_CACHE[ym_key] = ms.compute_p34_convex_sleeves(close_stk, etf_close, sector_map)
+        f4_ls_w, f11_w, p34_diag = _P34_SLEEVE_CACHE[ym_key]
         spy_s = etf_close["SPY"].ffill()
         is_bull = bool(len(spy_s) >= 200 and float(spy_s.iloc[-1]) > float(spy_s.tail(200).mean()))
         tgt = f4_ls_w if mode == "P34_F4_CONVEX_LS" else f11_w
@@ -129,8 +182,9 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
             )
             ent_w, ent_diag = ms.compute_entropy_copula_sleeve(etf_close, irx_pct, vix_series)
             core_ent = ms.blend_with_x16(base_tgt, ent_w, sleeve_weight=0.20)
-            _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag))
-        core_ent, diag, ent_diag = _P29_MONTHLY_CORE_CACHE[ym_key]
+            _P29_MONTHLY_CORE_CACHE[ym_key] = (core_ent, dict(base_diag), dict(ent_diag), dict(base_tgt))
+        _mc = _P29_MONTHLY_CORE_CACHE[ym_key]
+        core_ent, diag, ent_diag = _mc[0], _mc[1], _mc[2]
 
         if asof_key not in _P29_DAILY_SLEEVE_CACHE:
             stat_w, stat_diag = ms.compute_p29_statarb_rev_sleeve(close_stk, sector_map)
@@ -347,7 +401,7 @@ def _simulate_shadow_ytd(
         return {"ytd_return_pct": None, "ytd_sharpe": None, "ytd_mdd_pct": None, "nav_points": []}
 
     all_close = pd.concat([close_stk, etf_close], axis=1)
-    ibit_modes = ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    ibit_modes = ("X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X")
     if mode in ibit_modes and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
     all_close = all_close.loc[:, ~all_close.columns.duplicated()]
@@ -360,7 +414,7 @@ def _simulate_shadow_ytd(
     # For Phase 29/31/32 multi-asset/stat-arb shadow challengers ONLY, rebalance every 5 trading days
     # so short-term stat-arb, weekly IBIT trend, and vol-managed shield run at their native cadence
     # (NEVER affects frozen X16_THERM or the classic 24 monthly-rebalance strategies!).
-    p29_native_cadence_modes = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    p29_native_cadence_modes = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X")
     rebal_set = {start_idx - 1}
     if mode in p29_native_cadence_modes:
         for i in range(start_idx, len(dates) - 1):
@@ -382,7 +436,7 @@ def _simulate_shadow_ytd(
     port_rets: List[float] = []
     trades = 0
     bear_streak = 0
-    p29_family = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI")
+    p29_family = ("P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X", "P38_M8_PURE_LONG_HRP")
     is_x15_margin = mode in ("X15_LEV14", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P")
     is_x16_shadow = mode in x15.SHADOW_ONLY_MODES or mode.startswith("X16_") or mode in p29_family
     is_x16_shield = mode == "X16_SHIELD"

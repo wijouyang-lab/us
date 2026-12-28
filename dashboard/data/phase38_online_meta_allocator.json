@@ -1,0 +1,891 @@
+{
+  "schema": "phase38_online_meta_allocator.v2",
+  "generated_at": "2026-12-28T05:03:02Z",
+  "is_window": "2017-01-03..2021-12-31 00:00:00",
+  "holdout_window": "2022-01-03 00:00:00..2026-12-24",
+  "meta_pool_columns": [
+    "X16_THERM",
+    "X16_ENTROPY20",
+    "E2_CRYPTO_TREND",
+    "P34_F4_CONVEX_LS",
+    "P34_F11_CONVEX_LONG"
+  ],
+  "lean_pool_columns": [
+    "X16_ENTROPY20",
+    "X16_THERM",
+    "E2_CRYPTO_TREND",
+    "P34_F4_CONVEX_LS"
+  ],
+  "pillar_summary": [
+    {
+      "id": "X16_ENTROPY20",
+      "is_sharpe": 1.462,
+      "oos_sharpe": 0.986,
+      "full_sharpe": 1.217,
+      "full_cagr_pct": 12.98,
+      "full_mdd_pct": -8.41,
+      "corr_x16_oos": 0.985
+    },
+    {
+      "id": "N3_SECTOR_STATARB",
+      "is_sharpe": -0.484,
+      "oos_sharpe": 0.211,
+      "full_sharpe": -0.106,
+      "full_cagr_pct": 2.46,
+      "full_mdd_pct": -0.92,
+      "corr_x16_oos": 0.045
+    },
+    {
+      "id": "SA7_PCA5_TREND_GATED",
+      "is_sharpe": -0.325,
+      "oos_sharpe": -0.501,
+      "full_sharpe": -0.398,
+      "full_cagr_pct": 2.31,
+      "full_mdd_pct": -1.36,
+      "corr_x16_oos": -0.002
+    },
+    {
+      "id": "E2_CRYPTO_TREND",
+      "is_sharpe": 1.844,
+      "oos_sharpe": 0.726,
+      "full_sharpe": 1.32,
+      "full_cagr_pct": 38.95,
+      "full_mdd_pct": -27.1,
+      "corr_x16_oos": 0.107
+    },
+    {
+      "id": "N2_SEC_PEAD_LS",
+      "is_sharpe": -0.016,
+      "oos_sharpe": -0.492,
+      "full_sharpe": -0.252,
+      "full_cagr_pct": 0.51,
+      "full_mdd_pct": -17.26,
+      "corr_x16_oos": 0.167
+    },
+    {
+      "id": "N4_CRISIS_CTA",
+      "is_sharpe": 0.519,
+      "oos_sharpe": -0.103,
+      "full_sharpe": 0.192,
+      "full_cagr_pct": 3.66,
+      "full_mdd_pct": -11.91,
+      "corr_x16_oos": 0.392
+    },
+    {
+      "id": "P34_F4_CONVEX_LS",
+      "is_sharpe": 0.617,
+      "oos_sharpe": 0.494,
+      "full_sharpe": 0.532,
+      "full_cagr_pct": 7.7,
+      "full_mdd_pct": -22.14,
+      "corr_x16_oos": 0.323
+    },
+    {
+      "id": "P34_F11_CONVEX_LONG",
+      "is_sharpe": 1.366,
+      "oos_sharpe": 0.699,
+      "full_sharpe": 0.997,
+      "full_cagr_pct": 23.7,
+      "full_mdd_pct": -23.77,
+      "corr_x16_oos": 0.609
+    }
+  ],
+  "tracks": [
+    {
+      "id": "P29_REAL_IS_OPT",
+      "name_zh": "【对照冠军】P29 无杠杆100%真价静态锁权 (含N3/N2/N4)",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 118.14,
+        "cagr_pct": 16.9,
+        "sharpe": 2.192,
+        "mdd_pct": -6.18,
+        "vol_pct": 6.75,
+        "calmar": 2.736
+      },
+      "oos_2022_2026": {
+        "return_pct": 71.89,
+        "cagr_pct": 11.54,
+        "sharpe": 1.111,
+        "mdd_pct": -4.57,
+        "vol_pct": 6.45,
+        "calmar": 2.524
+      },
+      "full_2017_2026": {
+        "return_pct": 274.96,
+        "cagr_pct": 14.2,
+        "sharpe": 1.665,
+        "mdd_pct": -6.18,
+        "vol_pct": 6.6,
+        "calmar": 2.299
+      },
+      "stress_2022_pct": -3.84,
+      "corr_x16_oos": 0.735,
+      "corr_p29_oos": 1.0,
+      "quantstats": {
+        "sortino": 1.688,
+        "cvar_95_monthly_pct": -2.78,
+        "profit_factor": 4.78,
+        "win_rate_monthly_pct": 71.7
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "X16_THERM",
+      "name_zh": "【现役实盘】X16_THERM 冻结零杠杆纯多头",
+      "is_benchmark": true,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 85.05,
+        "cagr_pct": 13.11,
+        "sharpe": 1.314,
+        "mdd_pct": -8.13,
+        "vol_pct": 8.87,
+        "calmar": 1.612
+      },
+      "oos_2022_2026": {
+        "return_pct": 92.5,
+        "cagr_pct": 14.11,
+        "sharpe": 1.012,
+        "mdd_pct": -8.16,
+        "vol_pct": 9.59,
+        "calmar": 1.73
+      },
+      "full_2017_2026": {
+        "return_pct": 256.21,
+        "cagr_pct": 13.61,
+        "sharpe": 1.157,
+        "mdd_pct": -8.82,
+        "vol_pct": 9.23,
+        "calmar": 1.543
+      },
+      "stress_2022_pct": -0.07,
+      "corr_x16_oos": 1.0,
+      "corr_p29_oos": 0.735,
+      "quantstats": {
+        "sortino": 1.091,
+        "cvar_95_monthly_pct": -4.53,
+        "profit_factor": 2.99,
+        "win_rate_monthly_pct": 65.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "id": "SA7_PCA5_TREND_GATED",
+      "name_zh": "【Phase 36改良验证】5因子PCA极端偏离+63日趋势护栏(IS=-0.325已诚实淘汰)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 4.41,
+        "cagr_pct": 0.87,
+        "sharpe": -0.325,
+        "mdd_pct": -1.36,
+        "vol_pct": 0.57,
+        "calmar": 0.639
+      },
+      "oos_2022_2026": {
+        "return_pct": 20.28,
+        "cagr_pct": 3.79,
+        "sharpe": -0.501,
+        "mdd_pct": -0.35,
+        "vol_pct": 0.48,
+        "calmar": 10.726
+      },
+      "full_2017_2026": {
+        "return_pct": 25.58,
+        "cagr_pct": 2.31,
+        "sharpe": -0.398,
+        "mdd_pct": -1.36,
+        "vol_pct": 0.54,
+        "calmar": 1.706
+      },
+      "stress_2022_pct": 1.69,
+      "corr_x16_oos": -0.002,
+      "corr_p29_oos": 0.015,
+      "quantstats": {
+        "sortino": -0.393,
+        "cvar_95_monthly_pct": -0.24,
+        "profit_factor": 10.0,
+        "win_rate_monthly_pct": 82.5
+      },
+      "diagnostics": {
+        "avg_gross_pct": 1.3,
+        "max_gross_pct": 24.0,
+        "avg_net_pct": 0.0,
+        "squeeze_stops": 0,
+        "pricing_mode": "100% Real S&P 500 5-Factor PCA 5d Residual Trend-Gated Extreme-Dislocation L/S"
+      }
+    },
+    {
+      "id": "M1_ELITE_HRP_126D",
+      "name_zh": "【精锐在线元分配 M1】IS>0.55五精锐腿 · 126日滚动HRP (无前视)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 79.41,
+        "cagr_pct": 12.41,
+        "sharpe": 1.466,
+        "mdd_pct": -7.05,
+        "vol_pct": 7.46,
+        "calmar": 1.761
+      },
+      "oos_2022_2026": {
+        "return_pct": 98.62,
+        "cagr_pct": 14.84,
+        "sharpe": 1.133,
+        "mdd_pct": -8.24,
+        "vol_pct": 9.08,
+        "calmar": 1.801
+      },
+      "full_2017_2026": {
+        "return_pct": 256.35,
+        "cagr_pct": 13.61,
+        "sharpe": 1.278,
+        "mdd_pct": -8.24,
+        "vol_pct": 8.3,
+        "calmar": 1.653
+      },
+      "stress_2022_pct": -5.83,
+      "corr_x16_oos": 0.815,
+      "corr_p29_oos": 0.834,
+      "quantstats": {
+        "sortino": 1.257,
+        "cvar_95_monthly_pct": -3.39,
+        "profit_factor": 3.5,
+        "win_rate_monthly_pct": 70.0
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 88.7,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2391,
+          "X16_ENTROPY20": 0.2727,
+          "E2_CRYPTO_TREND": 0.0845,
+          "P34_F4_CONVEX_LS": 0.3316,
+          "P34_F11_CONVEX_LONG": 0.072
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2827,
+          "X16_ENTROPY20": 0.3616,
+          "E2_CRYPTO_TREND": 0.1091,
+          "P34_F4_CONVEX_LS": 0.2094,
+          "P34_F11_CONVEX_LONG": 0.0372
+        }
+      }
+    },
+    {
+      "id": "M2_ELITE_HRP_252D",
+      "name_zh": "【精锐在线元分配 M2】IS>0.55五精锐腿 · 252日慢速HRP (极低换手)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 79.86,
+        "cagr_pct": 12.47,
+        "sharpe": 1.524,
+        "mdd_pct": -5.96,
+        "vol_pct": 7.19,
+        "calmar": 2.092
+      },
+      "oos_2022_2026": {
+        "return_pct": 90.95,
+        "cagr_pct": 13.93,
+        "sharpe": 1.062,
+        "mdd_pct": -9.06,
+        "vol_pct": 8.92,
+        "calmar": 1.537
+      },
+      "full_2017_2026": {
+        "return_pct": 243.45,
+        "cagr_pct": 13.19,
+        "sharpe": 1.262,
+        "mdd_pct": -10.22,
+        "vol_pct": 8.1,
+        "calmar": 1.29
+      },
+      "stress_2022_pct": -7.91,
+      "corr_x16_oos": 0.873,
+      "corr_p29_oos": 0.829,
+      "quantstats": {
+        "sortino": 1.216,
+        "cvar_95_monthly_pct": -3.61,
+        "profit_factor": 3.33,
+        "win_rate_monthly_pct": 71.7
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 43.4,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2533,
+          "X16_ENTROPY20": 0.288,
+          "E2_CRYPTO_TREND": 0.0602,
+          "P34_F4_CONVEX_LS": 0.3383,
+          "P34_F11_CONVEX_LONG": 0.0602
+        },
+        "latest_weights": {
+          "X16_THERM": 0.3498,
+          "X16_ENTROPY20": 0.2991,
+          "E2_CRYPTO_TREND": 0.1479,
+          "P34_F4_CONVEX_LS": 0.1744,
+          "P34_F11_CONVEX_LONG": 0.0288
+        }
+      }
+    },
+    {
+      "id": "M3_ELITE_ERC_126D",
+      "name_zh": "【精锐在线元分配 M3】IS>0.55五精锐腿 · 126日等风险贡献ERC",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 114.61,
+        "cagr_pct": 16.52,
+        "sharpe": 1.802,
+        "mdd_pct": -7.4,
+        "vol_pct": 8.08,
+        "calmar": 2.233
+      },
+      "oos_2022_2026": {
+        "return_pct": 104.76,
+        "cagr_pct": 15.54,
+        "sharpe": 1.129,
+        "mdd_pct": -8.71,
+        "vol_pct": 9.71,
+        "calmar": 1.785
+      },
+      "full_2017_2026": {
+        "return_pct": 339.45,
+        "cagr_pct": 16.03,
+        "sharpe": 1.43,
+        "mdd_pct": -10.06,
+        "vol_pct": 8.93,
+        "calmar": 1.594
+      },
+      "stress_2022_pct": -8.01,
+      "corr_x16_oos": 0.749,
+      "corr_p29_oos": 0.879,
+      "quantstats": {
+        "sortino": 1.415,
+        "cvar_95_monthly_pct": -3.89,
+        "profit_factor": 3.65,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 40.5,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2206,
+          "X16_ENTROPY20": 0.2405,
+          "E2_CRYPTO_TREND": 0.1395,
+          "P34_F4_CONVEX_LS": 0.2794,
+          "P34_F11_CONVEX_LONG": 0.12
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2539,
+          "X16_ENTROPY20": 0.2791,
+          "E2_CRYPTO_TREND": 0.1717,
+          "P34_F4_CONVEX_LS": 0.2078,
+          "P34_F11_CONVEX_LONG": 0.0874
+        }
+      }
+    },
+    {
+      "id": "M4_ELITE_MAXDIV_252D",
+      "name_zh": "【精锐在线元分配 M4】IS>0.55五精锐腿 · Choueifaty最大分散化MDP",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 118.79,
+        "cagr_pct": 16.97,
+        "sharpe": 1.871,
+        "mdd_pct": -6.43,
+        "vol_pct": 7.99,
+        "calmar": 2.637
+      },
+      "oos_2022_2026": {
+        "return_pct": 103.26,
+        "cagr_pct": 15.37,
+        "sharpe": 1.11,
+        "mdd_pct": -10.44,
+        "vol_pct": 9.74,
+        "calmar": 1.472
+      },
+      "full_2017_2026": {
+        "return_pct": 344.71,
+        "cagr_pct": 16.17,
+        "sharpe": 1.448,
+        "mdd_pct": -11.93,
+        "vol_pct": 8.9,
+        "calmar": 1.356
+      },
+      "stress_2022_pct": -9.74,
+      "corr_x16_oos": 0.692,
+      "corr_p29_oos": 0.893,
+      "quantstats": {
+        "sortino": 1.442,
+        "cvar_95_monthly_pct": -3.8,
+        "profit_factor": 3.62,
+        "win_rate_monthly_pct": 66.7
+      },
+      "diagnostics": {
+        "pillar": "META",
+        "ann_meta_turnover_pct": 28.6,
+        "avg_weights_10y": {
+          "X16_THERM": 0.22,
+          "X16_ENTROPY20": 0.1949,
+          "E2_CRYPTO_TREND": 0.1671,
+          "P34_F4_CONVEX_LS": 0.3277,
+          "P34_F11_CONVEX_LONG": 0.0903
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2483,
+          "X16_ENTROPY20": 0.2144,
+          "E2_CRYPTO_TREND": 0.2956,
+          "P34_F4_CONVEX_LS": 0.1702,
+          "P34_F11_CONVEX_LONG": 0.0715
+        }
+      }
+    },
+    {
+      "id": "M5_ELITE_MINVAR_252D",
+      "name_zh": "【精锐在线元分配 M5】IS>0.55五精锐腿 · 收缩最小方差元组合",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 85.57,
+        "cagr_pct": 13.17,
+        "sharpe": 1.638,
+        "mdd_pct": -5.35,
+        "vol_pct": 7.07,
+        "calmar": 2.462
+      },
+      "oos_2022_2026": {
+        "return_pct": 86.5,
+        "cagr_pct": 13.39,
+        "sharpe": 1.039,
+        "mdd_pct": -8.8,
+        "vol_pct": 8.64,
+        "calmar": 1.522
+      },
+      "full_2017_2026": {
+        "return_pct": 246.09,
+        "cagr_pct": 13.28,
+        "sharpe": 1.303,
+        "mdd_pct": -9.91,
+        "vol_pct": 7.89,
+        "calmar": 1.34
+      },
+      "stress_2022_pct": -7.72,
+      "corr_x16_oos": 0.829,
+      "corr_p29_oos": 0.808,
+      "quantstats": {
+        "sortino": 1.252,
+        "cvar_95_monthly_pct": -3.5,
+        "profit_factor": 3.38,
+        "win_rate_monthly_pct": 67.5
+      },
+      "diagnostics": {
+        "pillar": "META",
+        "ann_meta_turnover_pct": 30.6,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2739,
+          "X16_ENTROPY20": 0.3055,
+          "E2_CRYPTO_TREND": 0.0578,
+          "P34_F4_CONVEX_LS": 0.3276,
+          "P34_F11_CONVEX_LONG": 0.0352
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2602,
+          "X16_ENTROPY20": 0.3011,
+          "E2_CRYPTO_TREND": 0.161,
+          "P34_F4_CONVEX_LS": 0.2777,
+          "P34_F11_CONVEX_LONG": 0.0
+        }
+      }
+    },
+    {
+      "id": "M6_ELITE_BAYESTAN_252D",
+      "name_zh": "【精锐在线元分配 M6】IS>0.55五精锐腿 · James-Stein贝叶斯收缩切线",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 106.58,
+        "cagr_pct": 15.63,
+        "sharpe": 1.52,
+        "mdd_pct": -9.31,
+        "vol_pct": 9.14,
+        "calmar": 1.679
+      },
+      "oos_2022_2026": {
+        "return_pct": 77.43,
+        "cagr_pct": 12.25,
+        "sharpe": 0.833,
+        "mdd_pct": -7.85,
+        "vol_pct": 9.68,
+        "calmar": 1.562
+      },
+      "full_2017_2026": {
+        "return_pct": 266.54,
+        "cagr_pct": 13.94,
+        "sharpe": 1.167,
+        "mdd_pct": -10.12,
+        "vol_pct": 9.41,
+        "calmar": 1.378
+      },
+      "stress_2022_pct": -6.62,
+      "corr_x16_oos": 0.811,
+      "corr_p29_oos": 0.89,
+      "quantstats": {
+        "sortino": 1.129,
+        "cvar_95_monthly_pct": -4.86,
+        "profit_factor": 2.92,
+        "win_rate_monthly_pct": 63.3
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 95.3,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2249,
+          "X16_ENTROPY20": 0.2813,
+          "E2_CRYPTO_TREND": 0.1734,
+          "P34_F4_CONVEX_LS": 0.1946,
+          "P34_F11_CONVEX_LONG": 0.1258
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2814,
+          "X16_ENTROPY20": 0.3127,
+          "E2_CRYPTO_TREND": 0.1987,
+          "P34_F4_CONVEX_LS": 0.0163,
+          "P34_F11_CONVEX_LONG": 0.1909
+        }
+      }
+    },
+    {
+      "id": "M7_ELITE_IRX_REGIME",
+      "name_zh": "【精锐在线元分配 M7】IS>0.55五精锐腿 · 宏观^IRX利率体制自适应",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 111.03,
+        "cagr_pct": 16.12,
+        "sharpe": 1.668,
+        "mdd_pct": -8.37,
+        "vol_pct": 8.56,
+        "calmar": 1.927
+      },
+      "oos_2022_2026": {
+        "return_pct": 87.51,
+        "cagr_pct": 13.51,
+        "sharpe": 0.993,
+        "mdd_pct": -8.52,
+        "vol_pct": 9.2,
+        "calmar": 1.585
+      },
+      "full_2017_2026": {
+        "return_pct": 295.71,
+        "cagr_pct": 14.82,
+        "sharpe": 1.319,
+        "mdd_pct": -10.43,
+        "vol_pct": 8.88,
+        "calmar": 1.42
+      },
+      "stress_2022_pct": -7.59,
+      "corr_x16_oos": 0.823,
+      "corr_p29_oos": 0.892,
+      "quantstats": {
+        "sortino": 1.272,
+        "cvar_95_monthly_pct": -4.41,
+        "profit_factor": 3.25,
+        "win_rate_monthly_pct": 65.0
+      },
+      "diagnostics": {
+        "pillar": "META",
+        "ann_meta_turnover_pct": 54.1,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2228,
+          "X16_ENTROPY20": 0.2744,
+          "E2_CRYPTO_TREND": 0.146,
+          "P34_F4_CONVEX_LS": 0.2422,
+          "P34_F11_CONVEX_LONG": 0.1146
+        },
+        "latest_weights": {
+          "X16_THERM": 0.2558,
+          "X16_ENTROPY20": 0.2847,
+          "E2_CRYPTO_TREND": 0.193,
+          "P34_F4_CONVEX_LS": 0.1573,
+          "P34_F11_CONVEX_LONG": 0.1092
+        }
+      }
+    },
+    {
+      "id": "M9_CORE4_HRP_252D",
+      "name_zh": "【核心4腿在线HRP · M9】ENT20+X16+CRYPTO+F4右尾凸性 · 252日滚动HRP",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 73.74,
+        "cagr_pct": 11.69,
+        "sharpe": 1.513,
+        "mdd_pct": -5.36,
+        "vol_pct": 6.77,
+        "calmar": 2.183
+      },
+      "oos_2022_2026": {
+        "return_pct": 79.65,
+        "cagr_pct": 12.54,
+        "sharpe": 0.966,
+        "mdd_pct": -9.01,
+        "vol_pct": 8.5,
+        "calmar": 1.391
+      },
+      "full_2017_2026": {
+        "return_pct": 212.12,
+        "cagr_pct": 12.11,
+        "sharpe": 1.202,
+        "mdd_pct": -10.07,
+        "vol_pct": 7.68,
+        "calmar": 1.202
+      },
+      "stress_2022_pct": -7.98,
+      "corr_x16_oos": 0.813,
+      "corr_p29_oos": 0.825,
+      "quantstats": {
+        "sortino": 1.15,
+        "cvar_95_monthly_pct": -3.43,
+        "profit_factor": 3.18,
+        "win_rate_monthly_pct": 69.2
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 34.1,
+        "avg_weights_10y": {
+          "X16_ENTROPY20": 0.2836,
+          "X16_THERM": 0.2265,
+          "E2_CRYPTO_TREND": 0.0641,
+          "P34_F4_CONVEX_LS": 0.4257
+        },
+        "latest_weights": {
+          "X16_ENTROPY20": 0.2811,
+          "X16_THERM": 0.2255,
+          "E2_CRYPTO_TREND": 0.1402,
+          "P34_F4_CONVEX_LS": 0.3532
+        }
+      }
+    },
+    {
+      "id": "M10_CORE4_ERC_252D",
+      "name_zh": "【核心4腿在线ERC · M10】ENT20+X16+CRYPTO+F4右尾凸性 · 252日滚动ERC",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 101.44,
+        "cagr_pct": 15.05,
+        "sharpe": 1.836,
+        "mdd_pct": -5.57,
+        "vol_pct": 7.21,
+        "calmar": 2.702
+      },
+      "oos_2022_2026": {
+        "return_pct": 89.47,
+        "cagr_pct": 13.75,
+        "sharpe": 1.089,
+        "mdd_pct": -8.82,
+        "vol_pct": 8.53,
+        "calmar": 1.558
+      },
+      "full_2017_2026": {
+        "return_pct": 281.66,
+        "cagr_pct": 14.4,
+        "sharpe": 1.427,
+        "mdd_pct": -9.95,
+        "vol_pct": 7.89,
+        "calmar": 1.447
+      },
+      "stress_2022_pct": -8.05,
+      "corr_x16_oos": 0.781,
+      "corr_p29_oos": 0.912,
+      "quantstats": {
+        "sortino": 1.398,
+        "cvar_95_monthly_pct": -3.32,
+        "profit_factor": 3.64,
+        "win_rate_monthly_pct": 67.5
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 18.2,
+        "avg_weights_10y": {
+          "X16_ENTROPY20": 0.2847,
+          "X16_THERM": 0.2592,
+          "E2_CRYPTO_TREND": 0.1291,
+          "P34_F4_CONVEX_LS": 0.3269
+        },
+        "latest_weights": {
+          "X16_ENTROPY20": 0.2732,
+          "X16_THERM": 0.249,
+          "E2_CRYPTO_TREND": 0.213,
+          "P34_F4_CONVEX_LS": 0.2648
+        }
+      }
+    },
+    {
+      "id": "M11_CORE4_BAYESTAN",
+      "name_zh": "【核心4腿在线切线 · M11】ENT20+X16+CRYPTO+F4右尾凸性 · 贝叶斯切线",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 98.53,
+        "cagr_pct": 14.71,
+        "sharpe": 1.618,
+        "mdd_pct": -6.84,
+        "vol_pct": 8.03,
+        "calmar": 2.152
+      },
+      "oos_2022_2026": {
+        "return_pct": 74.9,
+        "cagr_pct": 11.93,
+        "sharpe": 0.903,
+        "mdd_pct": -7.51,
+        "vol_pct": 8.49,
+        "calmar": 1.589
+      },
+      "full_2017_2026": {
+        "return_pct": 247.23,
+        "cagr_pct": 13.32,
+        "sharpe": 1.252,
+        "mdd_pct": -8.64,
+        "vol_pct": 8.27,
+        "calmar": 1.541
+      },
+      "stress_2022_pct": -5.65,
+      "corr_x16_oos": 0.851,
+      "corr_p29_oos": 0.923,
+      "quantstats": {
+        "sortino": 1.219,
+        "cvar_95_monthly_pct": -3.85,
+        "profit_factor": 3.24,
+        "win_rate_monthly_pct": 60.8
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 75.4,
+        "avg_weights_10y": {
+          "X16_ENTROPY20": 0.3375,
+          "X16_THERM": 0.2679,
+          "E2_CRYPTO_TREND": 0.1673,
+          "P34_F4_CONVEX_LS": 0.2273
+        },
+        "latest_weights": {
+          "X16_ENTROPY20": 0.3787,
+          "X16_THERM": 0.3155,
+          "E2_CRYPTO_TREND": 0.2055,
+          "P34_F4_CONVEX_LS": 0.1004
+        }
+      }
+    },
+    {
+      "id": "M12_ELITE5_IS_OPT",
+      "name_zh": "【精锐5腿IS静态锁权 · M12】剔除负IS现金拖累腿(N3/N2)后的纯精锐最优",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 190.73,
+        "cagr_pct": 23.81,
+        "sharpe": 2.223,
+        "mdd_pct": -8.72,
+        "vol_pct": 9.34,
+        "calmar": 2.732
+      },
+      "oos_2022_2026": {
+        "return_pct": 101.53,
+        "cagr_pct": 15.17,
+        "sharpe": 1.14,
+        "mdd_pct": -8.25,
+        "vol_pct": 9.3,
+        "calmar": 1.839
+      },
+      "full_2017_2026": {
+        "return_pct": 485.91,
+        "cagr_pct": 19.43,
+        "sharpe": 1.684,
+        "mdd_pct": -10.03,
+        "vol_pct": 9.32,
+        "calmar": 1.938
+      },
+      "stress_2022_pct": -7.48,
+      "corr_x16_oos": 0.729,
+      "corr_p29_oos": 0.989,
+      "quantstats": {
+        "sortino": 1.694,
+        "cvar_95_monthly_pct": -3.86,
+        "profit_factor": 4.33,
+        "win_rate_monthly_pct": 70.0
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "is_frozen_weights": {
+          "X16_THERM": 0.0395,
+          "X16_ENTROPY20": 0.5991,
+          "E2_CRYPTO_TREND": 0.2432,
+          "P34_F4_CONVEX_LS": 0.0904,
+          "P34_F11_CONVEX_LONG": 0.0278
+        }
+      }
+    },
+    {
+      "id": "M8_PURE_LONG_HRP_1X",
+      "name_zh": "【100%纯多零做空零加密冠军 · M8】传统5引擎 252日在线HRP (纯多头新纪录)",
+      "is_benchmark": false,
+      "all_real_market_prices": true,
+      "is_2017_2021": {
+        "return_pct": 96.55,
+        "cagr_pct": 14.48,
+        "sharpe": 1.473,
+        "mdd_pct": -8.62,
+        "vol_pct": 8.73,
+        "calmar": 1.68
+      },
+      "oos_2022_2026": {
+        "return_pct": 89.76,
+        "cagr_pct": 13.79,
+        "sharpe": 1.003,
+        "mdd_pct": -8.76,
+        "vol_pct": 9.36,
+        "calmar": 1.573
+      },
+      "full_2017_2026": {
+        "return_pct": 272.98,
+        "cagr_pct": 14.14,
+        "sharpe": 1.23,
+        "mdd_pct": -8.76,
+        "vol_pct": 9.05,
+        "calmar": 1.613
+      },
+      "stress_2022_pct": -2.24,
+      "corr_x16_oos": 0.982,
+      "corr_p29_oos": 0.753,
+      "quantstats": {
+        "sortino": 1.147,
+        "cvar_95_monthly_pct": -4.41,
+        "profit_factor": 3.26,
+        "win_rate_monthly_pct": 68.3
+      },
+      "diagnostics": {
+        "pillar": "FUSION",
+        "ann_meta_turnover_pct": 36.1,
+        "avg_weights_10y": {
+          "X16_THERM": 0.2743,
+          "X16_ENTROPY20": 0.2333,
+          "X16_KALMAN20": 0.192,
+          "X16_HMM20": 0.2098,
+          "P34_F11_CONVEX_LONG": 0.0906
+        },
+        "latest_weights": {
+          "X16_THERM": 0.3332,
+          "X16_ENTROPY20": 0.1688,
+          "X16_KALMAN20": 0.1615,
+          "X16_HMM20": 0.2784,
+          "P34_F11_CONVEX_LONG": 0.0582
+        }
+      }
+    }
+  ]
+}
