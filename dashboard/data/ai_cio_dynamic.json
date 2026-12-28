@@ -1,38 +1,38 @@
 {
   "schema": "ai_cio_dynamic.v1",
   "strategy_id": "AI_CIO_DYNAMIC",
-  "generated_at": "2026-12-28T06:50:23Z",
-  "asof_date": "2026-12-24",
+  "generated_at": "2026-12-28T22:27:30Z",
+  "asof_date": "2026-12-28",
   "isolated_shadow_only": true,
   "never_mutates_x16_therm": true,
   "playbook_version": 1,
   "llm_co_reasoned": false,
   "latest_decision": {
-    "asof_date": "2026-12-24",
+    "asof_date": "2026-12-28",
     "mode": "right_side_scout",
     "model_id": "ai_cio_dynamic_v1",
     "confidence": 0.8,
     "decision_tags": [
       "RIGHT_SIDE_AI_SCOUT"
     ],
-    "thesis_zh": "【AI_CIO_DYNAMIC v1 自主决策】触发法则 L001 右侧侦察仓：SPY 站上 SMA50 且 VIX/VIX3M=0.79 温和正基差（叠加 L004 负 VRP 75折降额），部署 15.0% 至强股龙头：VLTO(5.0%/73分)、CCL(5.0%/72分)、GEN(5.0%/66分)",
+    "thesis_zh": "【AI_CIO_DYNAMIC v1 自主决策】触发法则 L001 右侧侦察仓：SPY 站上 SMA50 且 VIX/VIX3M=0.85 温和正基差，部署 20.0% 至强股龙头：VLTO(6.7%/74分)、CCL(6.7%/70分)、CDW(6.7%/67分)",
     "invalidation_zh": "若 SPY 跌破 SMA50、VIX/VIX3M 突破 0.96 倒挂、或任意侦察龙头触及动态止损线（硬底线 -15% 永不撤销），立即平仓回撤至 SHY。",
     "cited_evidence": [
-      "触发法则 L001 右侧侦察仓：SPY 站上 SMA50 且 VIX/VIX3M=0.79 温和正基差（叠加 L004 负 VRP 75折降额），部署 15.0% 至强股龙头：VLTO(5.0%/73分)、CCL(5.0%/72分)、GEN(5.0%/66分)"
+      "触发法则 L001 右侧侦察仓：SPY 站上 SMA50 且 VIX/VIX3M=0.85 温和正基差，部署 20.0% 至强股龙头：VLTO(6.7%/74分)、CCL(6.7%/70分)、CDW(6.7%/67分)"
     ],
     "vetoed_tickers": [],
     "baseline_x16_weights": {
-      "UUP": 0.635,
-      "SHY": 0.3455
+      "UUP": 0.6358,
+      "SHY": 0.3448
     },
     "final_weights": {
-      "UUP": 0.4848,
-      "SHY": 0.3453,
-      "VLTO": 0.05,
-      "CCL": 0.05,
-      "GEN": 0.05
+      "UUP": 0.4354,
+      "SHY": 0.3446,
+      "VLTO": 0.0667,
+      "CCL": 0.0667,
+      "CDW": 0.0667
     },
-    "deviation_vs_x16_pct": 15.02,
+    "deviation_vs_x16_pct": 20.04,
     "envelope_status": "APPROVED",
     "envelope_checks_passed": 10,
     "envelope_violations": []
@@ -41,27 +41,27 @@
     {
       "ticker": "CCL",
       "asset_type": "STOCK",
-      "pnl_pct": 0.0,
+      "pnl_pct": -1.42,
       "action": "CALM_CONTANGO_HOLD",
       "dynamic_stop_pct": -12.5,
-      "dynamic_stop_price": 26.7,
+      "dynamic_stop_price": 26.18,
       "hard_cage_floor_pct": -15.0,
-      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.79 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
+      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.85 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
     },
     {
-      "ticker": "GEN",
+      "ticker": "CDW",
       "asset_type": "STOCK",
-      "pnl_pct": 0.0,
+      "pnl_pct": -0.0,
       "action": "CALM_CONTANGO_HOLD",
       "dynamic_stop_pct": -12.5,
-      "dynamic_stop_price": 28.72,
+      "dynamic_stop_price": 165.09,
       "hard_cage_floor_pct": -15.0,
-      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.79 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
+      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.85 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
     },
     {
       "ticker": "SHY",
       "asset_type": "CASH_ETF",
-      "pnl_pct": -0.0,
+      "pnl_pct": -0.01,
       "action": "CASH_ANCHOR_EXEMPT",
       "dynamic_stop_pct": null,
       "dynamic_stop_price": null,
@@ -71,76 +71,76 @@
     {
       "ticker": "UUP",
       "asset_type": "ETF",
-      "pnl_pct": 0.0,
+      "pnl_pct": 0.34,
       "action": "ETF_BLACKSWAN_GUARD",
       "dynamic_stop_pct": -10.0,
-      "dynamic_stop_price": 26.71,
+      "dynamic_stop_price": 26.8,
       "hard_cage_floor_pct": -10.0,
-      "reason_zh": "宏观防御 ETF 启用黑天鹅 -10% 硬止损保护（20D 年化波动 10.95%）。"
+      "reason_zh": "宏观防御 ETF 启用黑天鹅 -10% 硬止损保护（20D 年化波动 11.0%）。"
     },
     {
       "ticker": "VLTO",
       "asset_type": "STOCK",
-      "pnl_pct": 0.0,
+      "pnl_pct": 0.15,
       "action": "CALM_CONTANGO_HOLD",
       "dynamic_stop_pct": -12.5,
-      "dynamic_stop_price": 102.94,
+      "dynamic_stop_price": 103.14,
       "hard_cage_floor_pct": -15.0,
-      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.79 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
+      "reason_zh": "期限结构温和正基差（VIX/VIX3M=0.85 < 0.86），避免被低波噪声洗盘，维持 -12.5% 标准追踪止损。"
     }
   ],
   "vs_x16_comparison": {
     "tracking_start_date": "2026-12-24",
-    "sessions_tracked": 1,
-    "ai_return_pct": -0.15,
+    "sessions_tracked": 2,
+    "ai_return_pct": -0.14,
     "x16_start_equity": 49415.29,
-    "x16_current_equity": 49415.29,
-    "x16_since_return_pct": 0.0,
-    "live_alpha_pct": -0.15
+    "x16_current_equity": 49518.92,
+    "x16_since_return_pct": 0.21,
+    "live_alpha_pct": -0.35
   },
   "ledger": {
-    "last_asof_date": "2026-12-24",
+    "last_asof_date": "2026-12-28",
     "initial_capital": 50000.0,
-    "equity": 49926.72,
-    "cash": 1072.0,
-    "market_value": 48854.72,
-    "return_pct": -0.15,
+    "equity": 49928.58,
+    "cash": 1132.64,
+    "market_value": 48795.94,
+    "return_pct": -0.14,
     "friction_bps_one_way": 15,
     "positions": {
       "UUP": {
-        "shares": 816,
+        "shares": 731,
         "avg_price": 29.68,
-        "last_price": 29.68,
-        "market_value": 24218.88,
-        "unrealized_pnl_pct": 0.0
+        "last_price": 29.78,
+        "market_value": 21769.18,
+        "unrealized_pnl_pct": 0.34
       },
       "SHY": {
         "shares": 212,
         "avg_price": 81.13,
-        "last_price": 81.13,
-        "market_value": 17199.56,
-        "unrealized_pnl_pct": -0.0
+        "last_price": 81.12,
+        "market_value": 17197.44,
+        "unrealized_pnl_pct": -0.01
       },
       "VLTO": {
-        "shares": 21,
-        "avg_price": 117.65,
-        "last_price": 117.65,
-        "market_value": 2470.65,
-        "unrealized_pnl_pct": 0.0
+        "shares": 28,
+        "avg_price": 117.7075,
+        "last_price": 117.88,
+        "market_value": 3300.64,
+        "unrealized_pnl_pct": 0.15
       },
       "CCL": {
-        "shares": 81,
-        "avg_price": 30.51,
-        "last_price": 30.51,
-        "market_value": 2471.31,
-        "unrealized_pnl_pct": 0.0
+        "shares": 111,
+        "avg_price": 30.3505,
+        "last_price": 29.92,
+        "market_value": 3321.12,
+        "unrealized_pnl_pct": -1.42
       },
-      "GEN": {
-        "shares": 76,
-        "avg_price": 32.82,
-        "last_price": 32.82,
-        "market_value": 2494.32,
-        "unrealized_pnl_pct": 0.0
+      "CDW": {
+        "shares": 17,
+        "avg_price": 188.68,
+        "last_price": 188.68,
+        "market_value": 3207.56,
+        "unrealized_pnl_pct": -0.0
       }
     },
     "nav_history": [
@@ -151,6 +151,15 @@
         "x16_since_return_pct": 0.0,
         "alpha_vs_x16_pct": -0.15,
         "deviation_pct": 15.02,
+        "playbook_version": 1
+      },
+      {
+        "date": "2026-12-28",
+        "equity": 49928.58,
+        "return_pct": -0.14,
+        "x16_since_return_pct": 0.21,
+        "alpha_vs_x16_pct": -0.35,
+        "deviation_pct": 20.04,
         "playbook_version": 1
       }
     ],
@@ -198,6 +207,51 @@
         "shares": 76,
         "price": 32.82,
         "net_usd": -2498.06,
+        "tag": "AI_ALLOC"
+      },
+      {
+        "date": "2026-12-28",
+        "side": "SELL",
+        "ticker": "UUP",
+        "shares": 85,
+        "price": 29.78,
+        "net_usd": 2527.5,
+        "tag": "AI_TRIM"
+      },
+      {
+        "date": "2026-12-28",
+        "side": "SELL",
+        "ticker": "GEN",
+        "shares": 76,
+        "price": 32.56,
+        "net_usd": 2470.85,
+        "tag": "AI_EXIT"
+      },
+      {
+        "date": "2026-12-28",
+        "side": "BUY",
+        "ticker": "VLTO",
+        "shares": 7,
+        "price": 117.88,
+        "net_usd": -826.4,
+        "tag": "AI_ALLOC"
+      },
+      {
+        "date": "2026-12-28",
+        "side": "BUY",
+        "ticker": "CCL",
+        "shares": 30,
+        "price": 29.92,
+        "net_usd": -898.95,
+        "tag": "AI_ALLOC"
+      },
+      {
+        "date": "2026-12-28",
+        "side": "BUY",
+        "ticker": "CDW",
+        "shares": 17,
+        "price": 188.68,
+        "net_usd": -3212.37,
         "tag": "AI_ALLOC"
       }
     ]

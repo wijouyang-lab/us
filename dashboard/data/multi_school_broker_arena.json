@@ -1,6 +1,6 @@
 {
   "schema": "multi_school_broker_arena.v1",
-  "generated_at": "2026-12-28T17:08:25.854493+00:00",
+  "generated_at": "2026-12-28T22:27:17.026843+00:00",
   "asof_date": "2026-12-28",
   "mode": "sync_only",
   "accounts": [
@@ -18,27 +18,27 @@
       "status_zh": "🔒 1号主户冻结运行中",
       "account_id": "PA3FUT9ER",
       "initial_equity_usd": 50000.0,
-      "equity_usd": 49562.44,
+      "equity_usd": 49573.42,
       "cash_usd": 1171.33,
       "cash_pct": 2.4,
-      "return_pct": -0.88,
+      "return_pct": -0.85,
       "positions_count": 2,
       "positions": [
         {
           "symbol": "UUP",
           "qty": 1052,
-          "price": 29.8,
-          "market_value": 31354.86,
+          "price": 29.81,
+          "market_value": 31364.54,
           "weight_pct": 63.3,
-          "unrealized_plpc_pct": -1.24
+          "unrealized_plpc_pct": -1.21
         },
         {
           "symbol": "SHY",
           "qty": 210,
-          "price": 81.12,
-          "market_value": 17036.25,
+          "price": 81.13,
+          "market_value": 17037.55,
           "weight_pct": 34.4,
-          "unrealized_plpc_pct": -0.25
+          "unrealized_plpc_pct": -0.24
         }
       ],
       "target_top5": [
@@ -57,7 +57,7 @@
       "hist_10y_cagr_pct": 23.4,
       "hist_10y_sharpe": 0.851,
       "hist_oos_sharpe": 0.967,
-      "target_asof": "2026-12-24",
+      "target_asof": "2026-12-28",
       "target_count": 15,
       "target_top5": [
         "MRNA",
@@ -72,7 +72,7 @@
       "account_id": "PA38PWKHT",
       "inception_date": "2026-12-28",
       "rebal_reason": "SYNC_ONLY",
-      "market_open": true,
+      "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 50000.0,
       "cash_usd": 50000.0,
@@ -93,7 +93,7 @@
       "hist_10y_cagr_pct": 23.1,
       "hist_10y_sharpe": 0.973,
       "hist_oos_sharpe": 0.726,
-      "target_asof": "2026-12-24",
+      "target_asof": "2026-12-28",
       "target_count": 20,
       "target_top5": [
         "DECK",
@@ -108,7 +108,7 @@
       "account_id": "PA3RA4G25",
       "inception_date": "2026-12-28",
       "rebal_reason": "SYNC_ONLY",
-      "market_open": true,
+      "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 50000.0,
       "cash_usd": 50000.0,

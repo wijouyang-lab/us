@@ -1,36 +1,36 @@
 {
   "schema": "ai_context_packet.v1",
-  "generated_at": "2026-12-28T06:50:23Z",
-  "asof_date": "2026-12-24",
+  "generated_at": "2026-12-28T22:27:30Z",
+  "asof_date": "2026-12-28",
   "strict_pit_no_lookahead": true,
   "frozen_live_strategy": "X16_THERM",
   "portfolio": {
-    "csv_equity": 49415.29,
-    "broker_equity": 49431.99,
+    "csv_equity": 49518.92,
+    "broker_equity": 49573.42,
     "broker_cash": 1171.33,
     "reconcile_health": "HEALTHY_ALIGNED",
     "kill_switch_triggered": false,
     "baseline_x16_weights": {
-      "UUP": 0.635,
-      "SHY": 0.3455
+      "UUP": 0.6358,
+      "SHY": 0.3448
     },
     "open_positions": [
       {
         "ticker": "UUP",
-        "weight": 0.635,
+        "weight": 0.6358,
         "shares": 1057.2614107883817,
         "entry_price": 30.125,
-        "last_price": 29.68,
-        "unrealized_pnl": -502.33132780082815,
+        "last_price": 29.780001,
+        "unrealized_pnl": -396.6041294605784,
         "stop_price": 0.0
       },
       {
         "ticker": "SHY",
-        "weight": 0.3455,
+        "weight": 0.3448,
         "shares": 210.4503318897266,
         "entry_price": 81.440002,
-        "last_price": 81.129997,
-        "unrealized_pnl": -82.37973058747593,
+        "last_price": 81.120003,
+        "unrealized_pnl": -84.48297120438292,
         "stop_price": 0.0
       }
     ],
@@ -38,17 +38,17 @@
       {
         "symbol": "UUP",
         "qty": 1052,
-        "weight_pct": 63.16,
-        "unrealized_plpc": -1.66,
+        "weight_pct": 63.27,
+        "unrealized_plpc": -1.21,
         "stop_policy": "ETF_BLACKSWAN_-10%",
         "open_stop_price": 27.16,
-        "stop_cushion_pct": 8.49
+        "stop_cushion_pct": 8.9
       },
       {
         "symbol": "SHY",
         "qty": 210,
-        "weight_pct": 34.47,
-        "unrealized_plpc": -0.25,
+        "weight_pct": 34.37,
+        "unrealized_plpc": -0.24,
         "stop_policy": "CASH_EXEMPT",
         "open_stop_price": null,
         "stop_cushion_pct": null
@@ -58,23 +58,23 @@
   "macro_and_crisis": {
     "regime": "BEAR_DEFENSIVE",
     "thermometer": {
-      "score_100": 37.0,
+      "score_100": 40.9,
       "gear": "BEAR_DEFENSIVE",
-      "risk_5f": 0.3695,
-      "breadth50": 0.518,
-      "nh_nl_ema10": 0.0134,
-      "cred_r63": -0.0097,
-      "vix_rel60": 0.7332,
-      "def_rot63": 0.115,
-      "dbc_gld63": 0.0267,
-      "implied_corr_10d": 0.3775,
+      "risk_5f": 0.4087,
+      "breadth50": 0.512,
+      "nh_nl_ema10": 0.0186,
+      "cred_r63": -0.0088,
+      "vix_rel60": 0.764,
+      "def_rot63": 0.1056,
+      "dbc_gld63": -0.0077,
+      "implied_corr_10d": 0.3691,
       "corr_gate_active": false
     },
     "crisis_overall_level": "warn",
     "crisis_overall_label": "🟡 宏观警戒状态（需关注信用/波动变化）",
     "hy_oas_pct": 3.85,
     "yield_curve_10y2y_pct": 0.17,
-    "vix_vix3m_ratio": 0.792,
+    "vix_vix3m_ratio": 0.846,
     "kritzman_ar_pct": 76.7,
     "fed_net_liquidity_t": 5.875,
     "fed_net_liq_4w_chg_b": 30.96,
@@ -89,60 +89,69 @@
     "inflation_impulse": 26.3
   },
   "sentiment_and_policy": {
-    "news_bullish_count": 7,
-    "news_bearish_count": 3,
-    "news_net_tilt": 0.4,
+    "news_bullish_count": 5,
+    "news_bearish_count": 9,
+    "news_net_tilt": -0.286,
     "top_directional_news": [
       {
         "sentiment": "bearish",
         "source": "CNBC Top News",
-        "headline": "Stock futures fall ahead of final trading week of 2026: Live updates",
-        "headline_cn": "股票期货在 2026 年最后交易周之前下跌：实时更新"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "Bloomberg.com",
-        "headline": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
-        "headline_cn": "亚洲股市开局谨慎，比特币上涨：市场总结"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "TradingView",
-        "headline": "S&P 500 Could Rally Again In 2027 Despite Rare Five-Year Winning Streak, Says Carson Group’s Ryan Detrick",
-        "headline_cn": "卡森集团 (Carson Group) 的瑞安·德特里克 (Ryan Detrick) 表示，尽管罕见地连续五年上涨，标准普尔 500 指数仍可能在 2027 年再次上涨"
+        "headline": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
+        "headline_cn": "印度监管失败后，美国投资者加倍押注国内预测市场"
       },
       {
         "sentiment": "bearish",
-        "source": "The Motley Fool",
-        "headline": "An Equal-Weight ETF Could Hedge Mega-Cap Risk When Investing in the S&P 500 Index (GSPC). Here's the Catch.",
-        "headline_cn": "等权重 ETF 可以在投资标准普尔 500 指数 (GSPC) 时对冲巨型股风险。这是要抓住的。"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "CNBC Economy",
-        "headline": "Japan’s megabanks are betting billions on India’s credit boom",
-        "headline_cn": "日本大型银行在印度信贷繁荣上押注数十亿美元"
-      },
-      {
-        "sentiment": "bullish",
-        "source": "BeInCrypto",
-        "headline": "S&P 500's Christmas Rally Shares One Uncomfortable Trait With 2008",
-        "headline_cn": "标准普尔 500 指数的圣诞涨势与 2008 年有一个共同的特点"
+        "source": "Yahoo Finance",
+        "headline": "Wall Street ends lower as Cuba attack dampens risk appetite",
+        "headline_cn": "古巴袭击削弱风险偏好，华尔街收低"
       },
       {
         "sentiment": "bearish",
-        "source": "BeInCrypto",
-        "headline": "Charles Schwab Warns Stock Market Investors to Expect Less in 2027",
-        "headline_cn": "嘉信理财 (Charles Schwab) 警告股市投资者 2027 年预期降低"
+        "source": "CNBC Top News",
+        "headline": "Oil prices edge lower, shaking off U.S. strike on Cuba",
+        "headline_cn": "摆脱美国对古巴的打击，油价小幅走低"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CBS News",
+        "headline": "Stock market sinks after U.S. airstrikes against Cuba",
+        "headline_cn": "美国空袭古巴后股市下跌"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "Reuters",
+        "headline": "Nasdaq, S&P 500 end lower as Cuba attack dampens risk appetite",
+        "headline_cn": "古巴袭击削弱风险偏好，纳斯达克和标准普尔 500 指数收低"
       },
       {
         "sentiment": "bullish",
-        "source": "WSJ",
-        "headline": "Stocks Rise After U.S., China Extend Trade Truce",
-        "headline_cn": "美国和中国延长贸易休战协议后股市上涨"
+        "source": "CNBC Investing",
+        "headline": "Disney and General Motors rank among potential buyback winners heading into 2027, says Wolfe Research",
+        "headline_cn": "Wolfe Research 表示，迪士尼和通用汽车跻身 2027 年潜在回购赢家之列"
+      },
+      {
+        "sentiment": "bearish",
+        "source": "CNBC Top News",
+        "headline": "The housing market is still struggling, but prices keep rising. Here's why",
+        "headline_cn": "房地产市场仍在苦苦挣扎，但价格却持续上涨。这就是为什么"
+      },
+      {
+        "sentiment": "bullish",
+        "source": "Reuters",
+        "headline": "US attack on Cuba pressures world stocks, lifts dollar",
+        "headline_cn": "美国对古巴的袭击给世界股市带来压力，提振美元"
       }
     ],
     "high_impact_policy": [
+      {
+        "date": "2026-12-25",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易",
+          "白宫财政"
+        ],
+        "title": "特朗普签署文件对无烟煤征收 100% 关税 - The Hill"
+      },
       {
         "date": "2026-12-23",
         "source": "白宫 / 财政 / 关税政策",
@@ -150,6 +159,14 @@
           "关税贸易"
         ],
         "title": "美国将对无烟煤进口征收100%关税 - S&P Global"
+      },
+      {
+        "date": "2026-12-22",
+        "source": "白宫 / 财政 / 关税政策",
+        "tags": [
+          "关税贸易"
+        ],
+        "title": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
       },
       {
         "date": "2026-12-22",
@@ -177,23 +194,6 @@
           "白宫财政"
         ],
         "title": "索尼击败了寻求分享特朗普关税退款的消费者诉讼 - 路透中文网"
-      },
-      {
-        "date": "2026-12-21",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易"
-        ],
-        "title": "当关税不再是关税：退款预期如何缓解 2025 年美国关税冲击 - CEPR"
-      },
-      {
-        "date": "2026-12-18",
-        "source": "白宫 / 财政 / 关税政策",
-        "tags": [
-          "关税贸易",
-          "白宫财政"
-        ],
-        "title": "美国中期选举与特朗普“产能过剩”关税骗局 - 彼得森国际经济研究所"
       }
     ]
   },
@@ -533,15 +533,15 @@
       "tickers_requested": 27,
       "tickers_available": 26,
       "live_fetched": 26,
-      "spy_atm_iv_pct": 12.77,
-      "spy_pcr_oi": 0.41,
-      "spy_iv_skew_pct": 7.81,
+      "spy_atm_iv_pct": 12.07,
+      "spy_pcr_oi": 0.43,
+      "spy_iv_skew_pct": 7.19,
       "spy_put_wall": 685.0,
       "spy_call_wall": 755.0,
-      "spy_max_pain": 725.0,
-      "qqq_atm_iv_pct": 18.31,
-      "qqq_pcr_oi": 0.89,
-      "hedging_warning_count": 21,
+      "spy_max_pain": 726.0,
+      "qqq_atm_iv_pct": 17.31,
+      "qqq_pcr_oi": 1.06,
+      "hedging_warning_count": 19,
       "top_hedging_alerts": [
         {
           "ticker": "XLY",
@@ -550,164 +550,176 @@
           "signal_zh": "看跌偏斜陡峭 (+14.7%) · 机构抢购尾部保险 · Put Wall 支撑 $105 / Max Pain $125 / Call Wall 阻力 $121"
         },
         {
-          "ticker": "UUP",
-          "iv_skew_pct": 13.62,
-          "pcr_oi": 1.17,
-          "signal_zh": "看跌偏斜陡峭 (+13.6%) · 机构抢购尾部保险 · Put Wall 支撑 $27 / Max Pain $30 / Call Wall 阻力 $30"
+          "ticker": "CCL",
+          "iv_skew_pct": 13.86,
+          "pcr_oi": 0.18,
+          "signal_zh": "看跌偏斜陡峭 (+13.9%) · 机构抢购尾部保险 · Put Wall 支撑 $28 / Max Pain $29 / Call Wall 阻力 $34"
         },
         {
-          "ticker": "VLTO",
-          "iv_skew_pct": 12.4,
-          "pcr_oi": 0.29,
-          "signal_zh": "看跌偏斜陡峭 (+12.4%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
+          "ticker": "APP",
+          "iv_skew_pct": 12.33,
+          "pcr_oi": 0.83,
+          "signal_zh": "看跌偏斜陡峭 (+12.3%) · 机构抢购尾部保险 · Put Wall 支撑 $355 / Max Pain $450 / Call Wall 阻力 $535"
         },
         {
-          "ticker": "CDW",
-          "iv_skew_pct": 11.73,
-          "pcr_oi": 0.46,
-          "signal_zh": "看跌偏斜陡峭 (+11.7%) · 机构抢购尾部保险 · Put Wall 支撑 $170 / Max Pain $185 / Call Wall 阻力 $195"
+          "ticker": "GEN",
+          "iv_skew_pct": 10.29,
+          "pcr_oi": 0.55,
+          "signal_zh": "看跌偏斜陡峭 (+10.3%) · 机构抢购尾部保险 · Put Wall 支撑 $30 / Max Pain $31 / Call Wall 阻力 $33"
         },
         {
-          "ticker": "XLB",
-          "iv_skew_pct": 11.12,
-          "pcr_oi": 1.23,
-          "signal_zh": "看跌偏斜陡峭 (+11.1%) · 机构抢购尾部保险 · Put Wall 支撑 $49 / Max Pain $50 / Call Wall 阻力 $50.5"
+          "ticker": "XLK",
+          "iv_skew_pct": 7.78,
+          "pcr_oi": 0.93,
+          "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $145 / Max Pain $161 / Call Wall 阻力 $175"
         }
       ],
       "top_call_squeeze": [
         {
           "ticker": "PTC",
           "pcr_oi": 0.21,
-          "atm_iv_pct": 5.87,
+          "atm_iv_pct": 8.14,
           "call_wall": 210.0
         },
         {
           "ticker": "VEEV",
           "pcr_oi": 0.36,
-          "atm_iv_pct": 33.85,
+          "atm_iv_pct": 33.53,
           "call_wall": 280.0
+        },
+        {
+          "ticker": "CDW",
+          "pcr_oi": 0.46,
+          "atm_iv_pct": 37.64,
+          "call_wall": 195.0
+        },
+        {
+          "ticker": "ACN",
+          "pcr_oi": 0.62,
+          "atm_iv_pct": 37.39,
+          "call_wall": 240.0
         }
       ]
     },
     "spy_options": {
       "ticker": "SPY",
-      "spot": 740.23,
+      "spot": 738.58,
       "expiry": "2027-01-22",
       "dte": 25,
-      "atm_iv_pct": 12.77,
-      "implied_move_pct": 3.34,
-      "pcr_volume": 0.48,
-      "pcr_oi": 0.41,
-      "call_oi": 206231,
-      "put_oi": 84230,
-      "iv_skew_pct": 7.81,
+      "atm_iv_pct": 12.07,
+      "implied_move_pct": 3.16,
+      "pcr_volume": 0.16,
+      "pcr_oi": 0.43,
+      "call_oi": 209400,
+      "put_oi": 89456,
+      "iv_skew_pct": 7.19,
       "call_wall": 755.0,
       "put_wall": 685.0,
-      "max_pain": 725.0,
+      "max_pain": 726.0,
       "options_regime": "ELEVATED_SKEW_WARN",
-      "signal_zh": "看跌偏斜陡峭 (+7.8%) · 机构抢购尾部保险 · Put Wall 支撑 $685 / Max Pain $725 / Call Wall 阻力 $755",
+      "signal_zh": "看跌偏斜陡峭 (+7.2%) · 机构抢购尾部保险 · Put Wall 支撑 $685 / Max Pain $726 / Call Wall 阻力 $755",
       "stale_cached": false
     }
   },
   "news_sector_catalysts": {},
   "asset_research": {
-    "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.77%、PCR(OI) 0.41、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 63分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 32分)、公用事业(XLU 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+    "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.7%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.07%、PCR(OI) 0.43、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 64分)、医疗健康(XLV 62分)，承压板块为 信息技术 (科技)(XLK 32分)、公用事业(XLU 48分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
     "top_etfs": [
       {
         "ticker": "UUP",
         "name_zh": "美元指数牛市 ETF",
-        "held_weight_pct": 63.5,
+        "held_weight_pct": 63.6,
         "score": 72.4,
         "rating_zh": "超配 / 强势",
-        "ret_20d_pct": 0.27,
-        "ret_63d_pct": 3.7,
+        "ret_20d_pct": 0.2,
+        "ret_63d_pct": 3.76,
         "above_sma200": true,
-        "bull_thesis_zh": "现役 X16_THERM 实盘持仓 63.5%；价格稳居 200 日年线上方，中长期趋势健康；63日动量 +3.7%（相对 SPY +7.7%）",
-        "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 6.87% · PCR(OI) 1.17"
+        "bull_thesis_zh": "现役 X16_THERM 实盘持仓 63.6%；价格稳居 200 日年线上方，中长期趋势健康；63日动量 +3.8%（相对 SPY +7.3%）",
+        "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 16.67% · PCR(OI) 1.23"
       },
       {
         "ticker": "SHY",
         "name_zh": "1-3 年短期美债",
-        "held_weight_pct": 34.6,
+        "held_weight_pct": 34.5,
         "score": 64.0,
         "rating_zh": "避风港 / 吃息底仓",
-        "ret_20d_pct": -0.62,
-        "ret_63d_pct": -0.1,
+        "ret_20d_pct": -0.61,
+        "ret_63d_pct": 0.01,
         "above_sma200": false,
-        "bull_thesis_zh": "现役 X16_THERM 实盘持仓 34.6%",
-        "bear_risk_zh": "近期除息 2026-12-18 ($0.2660/股，派息日 2026-12-25)，注意未复权现价跳空；跌破 200 日均线，下行趋势未解除；期权 ATM IV 5.09% · PCR(OI) 6.57"
+        "bull_thesis_zh": "现役 X16_THERM 实盘持仓 34.5%；63日动量 +0.0%（相对 SPY +3.5%）",
+        "bear_risk_zh": "近期除息 2026-12-18 ($0.2660/股，派息日 2026-12-25)，注意未复权现价跳空；跌破 200 日均线，下行趋势未解除；期权 ATM IV 5.6% · PCR(OI) 6.57"
       },
       {
         "ticker": "SPY",
         "name_zh": "标普 500 指数",
         "held_weight_pct": 0.0,
-        "score": 72.2,
+        "score": 70.1,
         "rating_zh": "超配 / 强势",
-        "ret_20d_pct": 3.28,
-        "ret_63d_pct": -4.03,
+        "ret_20d_pct": 1.41,
+        "ret_63d_pct": -3.53,
         "above_sma200": true,
         "bull_thesis_zh": "命中桥水【再通胀扩张（增长强 + 通胀偏热）】优先武器库；价格稳居 200 日年线上方，中长期趋势健康",
-        "bear_risk_zh": "期权 ATM IV 12.77% · PCR(OI) 0.41"
-      },
-      {
-        "ticker": "QQQ",
-        "name_zh": "纳斯达克 100",
-        "held_weight_pct": 0.0,
-        "score": 41.0,
-        "rating_zh": "低配 / 回避",
-        "ret_20d_pct": 7.4,
-        "ret_63d_pct": -8.55,
-        "above_sma200": false,
-        "bull_thesis_zh": "AI/成长牛市风险偏好晴雨表，当前等待右侧趋势确认",
-        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除；60日年化波动 34.3% 偏高，仅适合作为受控仓位卫星；期权 ATM IV 18.31% · PCR(OI) 0.89"
+        "bear_risk_zh": "期权 ATM IV 12.07% · PCR(OI) 0.43"
       },
       {
         "ticker": "IEF",
         "name_zh": "7-10 年中期美债",
         "held_weight_pct": 0.0,
-        "score": 38.9,
+        "score": 40.0,
         "rating_zh": "低配 / 回避",
-        "ret_20d_pct": -1.44,
-        "ret_63d_pct": 0.81,
+        "ret_20d_pct": -1.03,
+        "ret_63d_pct": 1.33,
         "above_sma200": false,
-        "bull_thesis_zh": "63日动量 +0.8%（相对 SPY +4.8%）",
+        "bull_thesis_zh": "63日动量 +1.3%（相对 SPY +4.9%）",
+        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除"
+      },
+      {
+        "ticker": "TLT",
+        "name_zh": "20+ 年超长美债",
+        "held_weight_pct": 0.0,
+        "score": 38.7,
+        "rating_zh": "低配 / 回避",
+        "ret_20d_pct": -1.97,
+        "ret_63d_pct": 1.34,
+        "above_sma200": false,
+        "bull_thesis_zh": "63日动量 +1.3%（相对 SPY +4.9%）",
         "bear_risk_zh": "跌破 200 日均线，下行趋势未解除"
       },
       {
         "ticker": "TIP",
         "name_zh": "通胀保值国债 TIPS",
         "held_weight_pct": 0.0,
+        "score": 38.1,
+        "rating_zh": "低配 / 回避",
+        "ret_20d_pct": -1.4,
+        "ret_63d_pct": 0.1,
+        "above_sma200": false,
+        "bull_thesis_zh": "63日动量 +0.1%（相对 SPY +3.6%）",
+        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除"
+      },
+      {
+        "ticker": "QQQ",
+        "name_zh": "纳斯达克 100",
+        "held_weight_pct": 0.0,
         "score": 37.3,
         "rating_zh": "低配 / 回避",
-        "ret_20d_pct": -1.63,
-        "ret_63d_pct": -0.4,
+        "ret_20d_pct": 4.25,
+        "ret_63d_pct": -7.86,
         "above_sma200": false,
-        "bull_thesis_zh": "实际利率回落期抗通胀防御腿，当前等待右侧趋势确认",
-        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除"
+        "bull_thesis_zh": "AI/成长牛市风险偏好晴雨表，当前等待右侧趋势确认",
+        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除；60日年化波动 34.3% 偏高，仅适合作为受控仓位卫星；期权 ATM IV 17.31% · PCR(OI) 1.06"
       },
       {
         "ticker": "GLD",
         "name_zh": "实物黄金 ETF",
         "held_weight_pct": 0.0,
-        "score": 37.1,
+        "score": 33.5,
         "rating_zh": "低配 / 回避",
-        "ret_20d_pct": 1.52,
-        "ret_63d_pct": -15.5,
+        "ret_20d_pct": -1.61,
+        "ret_63d_pct": -12.94,
         "above_sma200": false,
         "bull_thesis_zh": "命中桥水【再通胀扩张（增长强 + 通胀偏热）】优先武器库",
         "bear_risk_zh": "跌破 200 日均线，下行趋势未解除；60日年化波动 26.3% 偏高，仅适合作为受控仓位卫星"
-      },
-      {
-        "ticker": "TLT",
-        "name_zh": "20+ 年超长美债",
-        "held_weight_pct": 0.0,
-        "score": 36.1,
-        "rating_zh": "低配 / 回避",
-        "ret_20d_pct": -3.12,
-        "ret_63d_pct": 0.44,
-        "above_sma200": false,
-        "bull_thesis_zh": "63日动量 +0.4%（相对 SPY +4.5%）",
-        "bear_risk_zh": "跌破 200 日均线，下行趋势未解除"
       }
     ],
     "top_sectors": [
@@ -724,12 +736,22 @@
       {
         "ticker": "XLE",
         "name_zh": "能源",
-        "score": 62.8,
+        "score": 64.0,
         "rating_zh": "标配 Neutral",
         "ret_20d_pct": 1.94,
         "rel_spy_63d_pct": 4.09,
         "bull_thesis_zh": "站稳200日年线上方 (+2.8%)，63日相对SPY超额 +4.1%；契合【REFLATION】宏观象限轮动主线。",
-        "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±5.89% (IV 22.52%)。"
+        "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±5.68% (IV 21.7%)。"
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "score": 62.4,
+        "rating_zh": "标配 Neutral",
+        "ret_20d_pct": -1.2,
+        "rel_spy_63d_pct": 10.35,
+        "bull_thesis_zh": "站稳200日年线上方 (+10.9%)，63日相对SPY超额 +10.3%。",
+        "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±4.06% (IV 15.53%)。"
       },
       {
         "ticker": "XLP",
@@ -739,17 +761,7 @@
         "ret_20d_pct": -3.56,
         "rel_spy_63d_pct": 12.5,
         "bull_thesis_zh": "站稳200日年线上方 (+4.3%)，63日相对SPY超额 +12.5%。",
-        "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±3.96% (IV 15.15%)。"
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "score": 60.1,
-        "rating_zh": "标配 Neutral",
-        "ret_20d_pct": -0.73,
-        "rel_spy_63d_pct": 6.33,
-        "bull_thesis_zh": "站稳200日年线上方 (+3.0%)，63日相对SPY超额 +6.3%；契合【REFLATION】宏观象限轮动主线。",
-        "bear_risk_zh": "期权看跌偏斜偏陡 (+8.45%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±4.7% (IV 17.96%)。"
+        "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±4.06% (IV 15.53%)。"
       }
     ],
     "weak_sectors": [
@@ -763,14 +775,14 @@
       {
         "ticker": "XLU",
         "name_zh": "公用事业",
-        "score": 45.3,
+        "score": 48.5,
         "rating_zh": "低配 Underweight",
         "ret_20d_pct": 0.18
       },
       {
         "ticker": "XLB",
         "name_zh": "原材料",
-        "score": 47.4,
+        "score": 50.6,
         "rating_zh": "低配 Underweight",
         "ret_20d_pct": -2.89
       }
@@ -780,7 +792,7 @@
         "ticker": "VLTO",
         "sector": "Industrials",
         "sector_etf": "XLI",
-        "score": 72.9,
+        "score": 74.2,
         "rating_zh": "超配 Overweight",
         "ret_63d_pct": 22.3,
         "passes_x16_filter": true,
@@ -790,51 +802,51 @@
         "ticker": "NDAQ",
         "sector": "Financials",
         "sector_etf": "XLF",
-        "score": 71.8,
+        "score": 72.0,
         "rating_zh": "超配 Overweight",
         "ret_63d_pct": 24.28,
         "passes_x16_filter": true,
-        "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。"
+        "bull_thesis_zh": "63日相对标普超额 +27.6%（20日 +7.5%，距200日线 +21.5%），60日年化波动 26.5%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。"
+      },
+      {
+        "ticker": "CBOE",
+        "sector": "Financials",
+        "sector_etf": "XLF",
+        "score": 70.8,
+        "rating_zh": "超配 Overweight",
+        "ret_63d_pct": 47.43,
+        "passes_x16_filter": true,
+        "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。"
       },
       {
         "ticker": "CCL",
         "sector": "Consumer Discretionary",
         "sector_etf": "XLY",
-        "score": 71.5,
+        "score": 70.3,
         "rating_zh": "超配 Overweight",
         "ret_63d_pct": 37.8,
         "passes_x16_filter": true,
         "bull_thesis_zh": "63日相对标普超额 +41.1%（20日 +9.0%，距200日线 +13.3%），60日年化波动 43.1%；所属 可选消费 (XLY) 综合评分为 60 (标配 Neutral)。"
       },
       {
+        "ticker": "CDW",
+        "sector": "Information Technology",
+        "sector_etf": "XLK",
+        "score": 67.4,
+        "rating_zh": "标配 Neutral",
+        "ret_63d_pct": 44.3,
+        "passes_x16_filter": true,
+        "bull_thesis_zh": "63日相对标普超额 +47.6%（20日 +7.5%，距200日线 +32.4%），60日年化波动 51.8%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。"
+      },
+      {
         "ticker": "VEEV",
         "sector": "Health Care",
         "sector_etf": "XLV",
-        "score": 66.8,
+        "score": 67.4,
         "rating_zh": "标配 Neutral",
         "ret_63d_pct": -1.99,
         "passes_x16_filter": true,
-        "bull_thesis_zh": "63日相对标普超额 +1.3%（20日 +0.9%，距200日线 +21.1%），60日年化波动 30.6%；所属 医疗健康 (XLV) 综合评分为 59 (标配 Neutral)。"
-      },
-      {
-        "ticker": "CBOE",
-        "sector": "Financials",
-        "sector_etf": "XLF",
-        "score": 66.6,
-        "rating_zh": "标配 Neutral",
-        "ret_63d_pct": 47.43,
-        "passes_x16_filter": true,
-        "bull_thesis_zh": "63日相对标普超额 +50.8%（20日 +6.1%，距200日线 +20.8%），60日年化波动 34.1%；所属 金融 (XLF) 综合评分为 60 (标配 Neutral)。"
-      },
-      {
-        "ticker": "GEN",
-        "sector": "Information Technology",
-        "sector_etf": "XLK",
-        "score": 66.3,
-        "rating_zh": "标配 Neutral",
-        "ret_63d_pct": 57.41,
-        "passes_x16_filter": true,
-        "bull_thesis_zh": "63日相对标普超额 +60.7%（20日 +8.8%，距200日线 +27.1%），60日年化波动 45.0%；所属 信息技术 (科技) (XLK) 综合评分为 32 (回避 Avoid)。"
+        "bull_thesis_zh": "63日相对标普超额 +1.3%（20日 +0.9%，距200日线 +21.1%），60日年化波动 30.6%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。"
       }
     ]
   },
@@ -1157,17 +1169,14 @@
   },
   "telemetry_freshness": {
     "feed_ages_hours": {
-      "mom_stop12_5": 56.43,
-      "broker_paper": 56.36,
-      "macro_risk_radar": 0.48,
-      "news_data": 0.48,
-      "policy_radar": 0.49,
-      "sp500_leaders": 0.49
+      "mom_stop12_5": 0.05,
+      "broker_paper": 0.0,
+      "macro_risk_radar": 0.1,
+      "news_data": 0.09,
+      "policy_radar": 0.1,
+      "sp500_leaders": 0.1
     },
-    "stale_feeds": [
-      "mom_stop12_5",
-      "broker_paper"
-    ]
+    "stale_feeds": []
   },
   "prompt_security_audit": {
     "sanitized": true,

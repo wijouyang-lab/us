@@ -1,18 +1,18 @@
 {
   "schema": "sec_edgar_deep.v1",
-  "generated_at": "2026-12-25T22:28:54Z",
-  "asof_date": "2026-12-25",
+  "generated_at": "2026-12-28T22:27:24Z",
+  "asof_date": "2026-12-28",
   "source": "SEC EDGAR Official REST XBRL API (data.sec.gov · $0 Free · edgartools-compatible)",
   "live_fetched_count": 10,
   "live_etf_holdings_exempt": [
     {
       "ticker": "UUP",
-      "weight_pct": "63.2%",
+      "weight_pct": "63.3%",
       "note": "ETF 基金豁免公司 10-Q 财报"
     },
     {
       "ticker": "SHY",
-      "weight_pct": "34.5%",
+      "weight_pct": "34.4%",
       "note": "ETF 基金豁免公司 10-Q 财报"
     }
   ],
@@ -32,7 +32,7 @@
       "cash_to_debt": 0.9,
       "latest_8k_date": "2026-12-09",
       "latest_8k_desc_zh": "高管/董事变动",
-      "form4_count_90d": 16,
+      "form4_count_90d": 18,
       "quality_score": 95,
       "verdict_zh": "卓越护城河 (A+)"
     },
@@ -127,7 +127,7 @@
       "cash_to_debt": 0.14,
       "latest_8k_date": "2026-12-08",
       "latest_8k_desc_zh": "高管/董事变动",
-      "form4_count_90d": 32,
+      "form4_count_90d": 31,
       "quality_score": 83,
       "verdict_zh": "卓越护城河 (A+)"
     },

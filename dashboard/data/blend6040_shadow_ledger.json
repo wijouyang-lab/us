@@ -1,42 +1,42 @@
 {
   "schema": "blend6040_shadow_ledger.v1",
-  "generated_at": "2026-12-28T16:20:01.712946+00:00",
-  "asof_date": "2026-12-24",
+  "generated_at": "2026-12-28T22:27:09.050971+00:00",
+  "asof_date": "2026-12-28",
   "start_date": "2026-01-02",
   "sessions_tracked": 51,
   "initial_capital_usd": 50000.0,
   "recipe_zh": "60% 现役冻结实盘 X16_THERM + 40% 巴菲特护城河质量价值 Top-20（季度低换手 · 1.0x 零杠杆）",
   "summary": {
     "blend_60_40": {
-      "nav_usd": 56329.6,
-      "return_pct": 12.66,
-      "sharpe": 1.159,
+      "nav_usd": 56434.9,
+      "return_pct": 12.87,
+      "sharpe": 1.172,
       "mdd_pct": -2.81,
-      "vol_pct": 7.16
+      "vol_pct": 7.13
     },
     "x16_therm_only": {
-      "nav_usd": 58571.83,
-      "return_pct": 17.14,
-      "sharpe": 1.088,
+      "nav_usd": 58695.07,
+      "return_pct": 17.39,
+      "sharpe": 1.097,
       "mdd_pct": -5.06,
-      "vol_pct": 11.71
+      "vol_pct": 11.64
     },
     "buffett_only": {
-      "nav_usd": 52831.06,
-      "return_pct": 5.66,
-      "sharpe": 0.272,
+      "nav_usd": 52911.43,
+      "return_pct": 5.82,
+      "sharpe": 0.287,
       "mdd_pct": -4.17,
-      "vol_pct": 6.02
+      "vol_pct": 6.01
     },
     "spy_benchmark": {
-      "nav_usd": 54176.12,
-      "return_pct": 8.35,
-      "sharpe": 0.366,
+      "nav_usd": 54055.36,
+      "return_pct": 8.11,
+      "sharpe": 0.343,
       "mdd_pct": -10.65,
-      "vol_pct": 13.53
+      "vol_pct": 13.44
     },
-    "excess_vs_x16_pct": -4.48,
-    "excess_vs_spy_pct": 4.31,
+    "excess_vs_x16_pct": -4.52,
+    "excess_vs_spy_pct": 4.76,
     "buffett_leg_annual_turnover_pct": 137.2
   },
   "rebalance_log": [
@@ -433,11 +433,11 @@
       "spy_nav": 53752.36
     },
     {
-      "date": "2026-12-24",
-      "blend_nav": 56329.6,
-      "x16_nav": 58571.83,
-      "buffett_nav": 52831.06,
-      "spy_nav": 54176.12
+      "date": "2026-12-28",
+      "blend_nav": 56434.9,
+      "x16_nav": 58695.07,
+      "buffett_nav": 52911.43,
+      "spy_nav": 54055.36
     }
   ]
 }
