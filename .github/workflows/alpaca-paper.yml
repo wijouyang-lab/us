@@ -85,6 +85,10 @@ jobs:
         env:
           ALPACA_PAPER_API_KEY: ${{ secrets.ALPACA_PAPER_API_KEY }}
           ALPACA_PAPER_SECRET_KEY: ${{ secrets.ALPACA_PAPER_SECRET_KEY }}
+          ALPACA_PAPER_ACCT2_KEY: ${{ secrets.ALPACA_PAPER_ACCT2_KEY || secrets.ALPACA_PAPER_ACCT2_API_KEY || secrets.ALPACA_PAPER_2_API_KEY }}
+          ALPACA_PAPER_ACCT2_SECRET: ${{ secrets.ALPACA_PAPER_ACCT2_SECRET || secrets.ALPACA_PAPER_ACCT2_SECRET_KEY || secrets.ALPACA_PAPER_2_SECRET_KEY }}
+          ALPACA_PAPER_ACCT3_KEY: ${{ secrets.ALPACA_PAPER_ACCT3_KEY || secrets.ALPACA_PAPER_ACCT3_API_KEY || secrets.ALPACA_PAPER_3_API_KEY }}
+          ALPACA_PAPER_ACCT3_SECRET: ${{ secrets.ALPACA_PAPER_ACCT3_SECRET || secrets.ALPACA_PAPER_ACCT3_SECRET_KEY || secrets.ALPACA_PAPER_3_SECRET_KEY }}
           NOTIFY_TELEGRAM_BOT_TOKEN: ${{ secrets.NOTIFY_TELEGRAM_BOT_TOKEN }}
           NOTIFY_TELEGRAM_CHAT_ID: ${{ secrets.NOTIFY_TELEGRAM_CHAT_ID }}
           NOTIFY_FEISHU_WEBHOOK: ${{ secrets.NOTIFY_FEISHU_WEBHOOK }}
@@ -101,8 +105,10 @@ jobs:
         run: |
           if [ "${{ steps.gate.outputs.mode }}" = "sync_only" ]; then
             python broker_executor.py --broker alpaca_paper --sync-only
+            python scripts/multi_school_alpaca_executor.py --mode sync_only || true
           else
             python broker_executor.py --broker alpaca_paper
+            python scripts/multi_school_alpaca_executor.py --mode execute || true
           fi
           python scripts/reconcile_audit.py --summary || true
           python scripts/execution_audit.py --summary || true
@@ -113,7 +119,7 @@ jobs:
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          for f in dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/execution_audit.json; do
+          for f in dashboard/data/broker_paper.json dashboard/data/broker_paper_history.json dashboard/data/reconcile_audit.json dashboard/data/execution_audit.json dashboard/data/multi_school_broker_arena.json dashboard/data/multi_school_broker_history.json dashboard/data/multi_school_broker_state.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

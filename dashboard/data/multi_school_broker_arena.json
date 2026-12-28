@@ -1,0 +1,122 @@
+{
+  "schema": "multi_school_broker_arena.v1",
+  "generated_at": "2026-12-28T17:02:12.612565+00:00",
+  "asof_date": "2026-12-28",
+  "mode": "sync_only",
+  "accounts": [
+    {
+      "slot": "ACCT1_X16_THERM_LIVE",
+      "slot_num": 1,
+      "school_id": "OURS_X16_THERM_LIVE",
+      "name_zh": "⚔️ 现役冻结量化 · X16_THERM",
+      "role_zh": "1 号主冻结实盘基准（10Y 夏普 1.157 / 最大回撤 -8.8% / 2022 -0.1%）",
+      "cadence_zh": "每日盘后 5 因子风控",
+      "hist_10y_cagr_pct": 13.6,
+      "hist_10y_sharpe": 1.157,
+      "hist_oos_sharpe": 1.012,
+      "status": "FROZEN_LIVE_BENCHMARK",
+      "status_zh": "🔒 1号主户冻结运行中",
+      "account_id": "PA3FUT9ER",
+      "initial_equity_usd": 50000.0,
+      "equity_usd": 49431.99,
+      "cash_usd": 1171.33,
+      "cash_pct": 2.4,
+      "return_pct": -1.14,
+      "positions_count": 2,
+      "positions": [
+        {
+          "symbol": "UUP",
+          "qty": 1052,
+          "price": 29.68,
+          "market_value": 31223.36,
+          "weight_pct": 63.2,
+          "unrealized_plpc_pct": -166.0
+        },
+        {
+          "symbol": "SHY",
+          "qty": 210,
+          "price": 81.13,
+          "market_value": 17037.3,
+          "weight_pct": 34.5,
+          "unrealized_plpc_pct": -25.0
+        }
+      ],
+      "target_top5": [
+        "UUP",
+        "SHY"
+      ],
+      "execution_note_zh": "1 号主账户 PA3FUT9ER 由独立冻结引擎 broker_executor.py 维护，本多账户引擎严格只读绝不干预。"
+    },
+    {
+      "slot": "ACCT2_LYNCH_GARP",
+      "slot_num": 2,
+      "school_id": "SCHOOL_LYNCH_GARP_GROWTH",
+      "name_zh": "🚀 林奇 / 欧奈尔 GARP 成长 Top-15",
+      "role_zh": "全流派最高收益 · 成长进攻户（10Y 年化 +23.4% / 2026 YTD +49.8%）",
+      "cadence_zh": "月度调仓 (≥25天)",
+      "hist_10y_cagr_pct": 23.4,
+      "hist_10y_sharpe": 0.851,
+      "hist_oos_sharpe": 0.967,
+      "target_asof": "2026-12-24",
+      "target_count": 15,
+      "target_top5": [
+        "MRNA",
+        "PLTR",
+        "CRL",
+        "ABBV",
+        "HPE"
+      ],
+      "last_rebalance_date": null,
+      "status": "AWAITING_SECRETS",
+      "status_zh": "⏳ 等待 GitHub Secrets 接入",
+      "expected_secrets": [
+        "ALPACA_PAPER_ACCT2_KEY",
+        "ALPACA_PAPER_ACCT2_SECRET"
+      ],
+      "account_id": "NOT_CONFIGURED",
+      "equity_usd": null,
+      "cash_usd": null,
+      "initial_equity_usd": 50000.0,
+      "return_pct": null,
+      "positions_count": 0,
+      "positions": [],
+      "execution_note_zh": "请在 GitHub Secrets 添加 ALPACA_PAPER_ACCT2_KEY 与 ALPACA_PAPER_ACCT2_SECRET（PK 开头纸盘密钥）即可自动实盘下单。"
+    },
+    {
+      "slot": "ACCT3_MUNGER_CANNIBAL",
+      "slot_num": 3,
+      "school_id": "SCHOOL_SHAREHOLDER_CANNIBAL",
+      "name_zh": "🔥 芒格超级回购食人族 Top-20",
+      "role_zh": "最高收益价值流派 · 超级回购缩股户（10Y 年化 +23.1% / 10Y 夏普 0.973）",
+      "cadence_zh": "季度低换手 (≥65天)",
+      "hist_10y_cagr_pct": 23.1,
+      "hist_10y_sharpe": 0.973,
+      "hist_oos_sharpe": 0.726,
+      "target_asof": "2026-12-24",
+      "target_count": 20,
+      "target_top5": [
+        "DECK",
+        "IT",
+        "ADBE",
+        "DLTR",
+        "FICO"
+      ],
+      "last_rebalance_date": null,
+      "status": "AWAITING_SECRETS",
+      "status_zh": "⏳ 等待 GitHub Secrets 接入",
+      "expected_secrets": [
+        "ALPACA_PAPER_ACCT3_KEY",
+        "ALPACA_PAPER_ACCT3_SECRET"
+      ],
+      "account_id": "NOT_CONFIGURED",
+      "equity_usd": null,
+      "cash_usd": null,
+      "initial_equity_usd": 50000.0,
+      "return_pct": null,
+      "positions_count": 0,
+      "positions": [],
+      "execution_note_zh": "请在 GitHub Secrets 添加 ALPACA_PAPER_ACCT3_KEY 与 ALPACA_PAPER_ACCT3_SECRET（PK 开头纸盘密钥）即可自动实盘下单。"
+    }
+  ],
+  "history_sessions": 1
+}

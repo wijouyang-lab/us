@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "dashboard" / "data"
 ARENA_JSON = DATA_DIR / "investment_schools_arena.json"
 BUFFETT_LIVE_JSON = DATA_DIR / "buffett_quality_live.json"
+LYNCH_LIVE_JSON = DATA_DIR / "lynch_garp_live.json"
+CANNIBAL_LIVE_JSON = DATA_DIR / "munger_cannibals_live.json"
 
 
 def _zscore_cs(arr: np.ndarray) -> np.ndarray:
@@ -82,8 +84,8 @@ def main() -> int:
     last_px = sub_px.iloc[-1].to_numpy(dtype=float)
     vol126 = (sub_px.pct_change().tail(126).std(ddof=0) * math.sqrt(252.0)).to_numpy(dtype=float)
 
-    fund_map = _latest_pit_map(DATA_DIR / "sec_pit_fundamentals.csv", ["GPA", "CFQ"], asof_dt)
-    acct_map = _latest_pit_map(DATA_DIR / "sec_pit_accounting.csv", ["SloanAccrual", "CMA_NegAssetGr"], asof_dt)
+    fund_map = _latest_pit_map(DATA_DIR / "sec_pit_fundamentals.csv", ["GPA", "CFQ", "SUE_YOY"], asof_dt)
+    acct_map = _latest_pit_map(DATA_DIR / "sec_pit_accounting.csv", ["SloanAccrual", "CMA_NegAssetGr", "DeltaOpMargin"], asof_dt)
 
     # Preserve existing FCF Yield / Buyback lookup if already populated in arena JSON
     prev_fcf: Dict[str, float] = {}
@@ -207,7 +209,70 @@ def main() -> int:
         arena["blend_60_40_live_snapshot"] = blend_snap
         ARENA_JSON.write_text(json.dumps(arena, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"[OK] Updated Buffett Top-20 live holdings & 60/40 blend as of {asof_str} ({len(holdings)} stocks)")
+    # Also generate live Lynch/O'Neil GARP Growth Top-15 holdings (10Y CAGR +23.4% #1 Return School -> Alpaca Acct #2)
+    sma50 = sub_px.tail(50).mean().to_numpy(dtype=float)
+    p126_row = sub_px.iloc[max(0, len(sub_px) - 127)].to_numpy(dtype=float)
+    r126 = np.where(np.isfinite(p126_row) & (p126_row > 1.0) & np.isfinite(last_px), last_px / p126_row - 1.0, np.nan)
+    sue = np.array([fund_map.get(c, {}).get("SUE_YOY", np.nan) for c in cols], dtype=float)
+    dopm = np.array([acct_map.get(c, {}).get("DeltaOpMargin", np.nan) for c in cols], dtype=float)
+    up50 = np.isfinite(sma50) & (last_px > sma50)
+    z_sue = _zscore_cs(np.where(valid, sue, np.nan))
+    z_opm = _zscore_cs(np.where(valid, dopm, np.nan))
+    z_rs = _zscore_cs(np.where(valid, r126, np.nan))
+    has_g = np.isfinite(z_sue) | np.isfinite(z_opm)
+    sc_lynch = np.where(
+        valid & up50 & has_g,
+        0.35 * np.nan_to_num(z_sue, nan=0.0)
+        + 0.35 * np.nan_to_num(z_opm, nan=0.0)
+        + 0.30 * np.nan_to_num(z_rs, nan=0.0),
+        np.nan,
+    )
+    ok_ly = np.where(np.isfinite(sc_lynch))[0]
+    picks_ly = ok_ly[np.argsort(-sc_lynch[ok_ly])[:15]]
+    lynch_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_ly, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        lynch_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec.get(tk, "S&P 500"),
+            "close_usd": round(float(last_px[j]), 2),
+            "weight_pct": round(98.0 / len(picks_ly), 2),
+            "garp_score": round(float(sc_lynch[j]), 3),
+            "sue_yoy": round(float(sue[j]), 3) if np.isfinite(sue[j]) else None,
+            "delta_opm_pct": round(float(dopm[j] * 100.0), 2) if np.isfinite(dopm[j]) else None,
+            "ret_6m_pct": round(float(r126[j] * 100.0), 1) if np.isfinite(r126[j]) else None,
+            "vol126_pct": round(float(vol126[j] * 100.0), 1),
+        })
+    LYNCH_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "lynch_garp_live.v1",
+            "generated_at": now_iso,
+            "asof_date": asof_str,
+            "rebalance_cadence": "Monthly (21 trading days, 1.0x long-only, Close > SMA50)",
+            "top15_holdings": lynch_holdings,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    # Refresh close prices in Munger Cannibals Top-20 live list if present
+    if CANNIBAL_LIVE_JSON.exists():
+        try:
+            can_d = json.loads(CANNIBAL_LIVE_JSON.read_text(encoding="utf-8"))
+            px_lookup = {cols[i]: round(float(last_px[i]), 2) for i in range(len(cols)) if np.isfinite(last_px[i])}
+            for it in can_d.get("top20_holdings", []):
+                if it.get("ticker") in px_lookup:
+                    it["close_usd"] = px_lookup[it["ticker"]]
+            can_d["asof_date"] = asof_str
+            can_d["generated_at"] = now_iso
+            CANNIBAL_LIVE_JSON.write_text(json.dumps(can_d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except Exception:
+            pass
+
+    print(
+        f"[OK] Updated Buffett Top-20 ({len(holdings)}) & Lynch GARP Top-15 ({len(lynch_holdings)}) as of {asof_str}"
+    )
     return 0
 
 
