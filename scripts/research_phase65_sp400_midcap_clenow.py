@@ -203,6 +203,11 @@ def main() -> int:
 
     # Blend Combined Mid+Large (after -2.5% haircut!) with Hard Money & Entropy (Zero Crypto, Zero Short, 1.0x!)
     r_trad_mid_hc = 0.55 * r_comb_hc + 0.25 * bdf["X16_ENTROPY20"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
+    pd.DataFrame({
+        "P65_SP500_PLUS_MID_NET_HC250": r_comb_hc,
+        "P65_COMB_BIWK_NET_HC250": r_comb_biwk_hc,
+        "P65_TRAD_COMB_ENT_HM_HC250": r_trad_mid_hc,
+    }).to_csv(SCRATCH / "phase65_midcap_series_cache.csv")
 
     is_m, oos_m = idx_all <= is_cut, idx_all > is_cut
     print(f"\n{'Phase 65 MidCap+Large Strategy':<34} {'IS_SR':>6} {'OOS_SR':>6} {'10Y_SR':>6} {'10Y_CAGR':>8} {'OOS_CAGR':>8} {'MDD':>7} {'2022':>7} {'Haircut':>9}")

@@ -1,0 +1,495 @@
+{
+  "schema": "phase67_vol_term_crisis_shield.v1",
+  "generated_at": "2026-12-28T12:26:03.143384+00:00",
+  "elapsed_sec": 2.9,
+  "signal_coverage": {
+    "^VIX": 2765,
+    "^VIX3M": 2761,
+    "^VIX6M": 2761,
+    "^VVIX": 2753,
+    "^SKEW": 2706,
+    "^MOVE": 2720
+  },
+  "tracks": [
+    {
+      "id": "REF_P63_C1_ONLINE_1X",
+      "name_zh": "基准 · Phase 63 美股1.0x在线冠军 (无波动率刹车)",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.756,
+      "is_2017_2021": {
+        "return_pct": 173.71,
+        "cagr_pct": 22.33,
+        "sharpe": 2.307,
+        "mdd_pct": -5.45,
+        "vol_pct": 8.44,
+        "calmar": 4.096
+      },
+      "oos_2022_2026": {
+        "return_pct": 85.24,
+        "cagr_pct": 13.23,
+        "sharpe": 1.135,
+        "mdd_pct": -7.15,
+        "vol_pct": 7.72,
+        "calmar": 1.85
+      },
+      "full_2017_2026": {
+        "return_pct": 407.04,
+        "cagr_pct": 17.71,
+        "sharpe": 1.747,
+        "mdd_pct": -7.15,
+        "vol_pct": 8.09,
+        "calmar": 2.476
+      },
+      "stress_2022_pct": -2.53,
+      "crisis_windows": {
+        "2018_Q4": -4.45,
+        "2020_COVID": -1.62,
+        "2022_BEAR": -2.53,
+        "2025_TARIFF": -5.28
+      },
+      "sortino": 2.418,
+      "cvar95_month_pct": -3.13,
+      "dsr_67": 0.999
+    },
+    {
+      "id": "REF_P63_C3A_1X_ZERO_LEV",
+      "name_zh": "基准 · Phase 63 1.0x零杠杆复利王 (+37.1% / -15.1%)",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.637,
+      "is_2017_2021": {
+        "return_pct": 651.24,
+        "cagr_pct": 49.73,
+        "sharpe": 2.342,
+        "mdd_pct": -13.99,
+        "vol_pct": 17.45,
+        "calmar": 3.554
+      },
+      "oos_2022_2026": {
+        "return_pct": 207.63,
+        "cagr_pct": 25.43,
+        "sharpe": 1.097,
+        "mdd_pct": -15.12,
+        "vol_pct": 18.62,
+        "calmar": 1.681
+      },
+      "full_2017_2026": {
+        "return_pct": 2211.03,
+        "cagr_pct": 37.08,
+        "sharpe": 1.7,
+        "mdd_pct": -15.12,
+        "vol_pct": 18.05,
+        "calmar": 2.452
+      },
+      "stress_2022_pct": -6.55,
+      "crisis_windows": {
+        "2018_Q4": -6.7,
+        "2020_COVID": -11.54,
+        "2022_BEAR": -6.55,
+        "2025_TARIFF": -12.03
+      },
+      "sortino": 2.408,
+      "cvar95_month_pct": -6.84,
+      "dsr_67": 0.9986
+    },
+    {
+      "id": "REF_P63_C3B_CPPI_200X",
+      "name_zh": "基准 · Phase 63 2.0x因果CPPI (+49.3% / -19.4%)",
+      "is_benchmark": true,
+      "corr_x16_oos": 0.606,
+      "is_2017_2021": {
+        "return_pct": 1452.08,
+        "cagr_pct": 73.13,
+        "sharpe": 2.262,
+        "mdd_pct": -18.99,
+        "vol_pct": 25.22,
+        "calmar": 3.852
+      },
+      "oos_2022_2026": {
+        "return_pct": 248.05,
+        "cagr_pct": 28.59,
+        "sharpe": 1.031,
+        "mdd_pct": -17.08,
+        "vol_pct": 23.15,
+        "calmar": 1.673
+      },
+      "full_2017_2026": {
+        "return_pct": 5302.07,
+        "cagr_pct": 49.28,
+        "sharpe": 1.673,
+        "mdd_pct": -19.39,
+        "vol_pct": 24.23,
+        "calmar": 2.542
+      },
+      "stress_2022_pct": -4.76,
+      "crisis_windows": {
+        "2018_Q4": -12.99,
+        "2020_COVID": -17.99,
+        "2022_BEAR": -4.76,
+        "2025_TARIFF": -15.54
+      },
+      "sortino": 2.286,
+      "cvar95_month_pct": -9.42,
+      "dsr_67": 0.9982
+    },
+    {
+      "id": "P67_A1_VIXM_TAIL_HEDGE",
+      "name_zh": "单腿测试 · 期限结构倒挂/VVIX破位择时买多VIXM (其余现金)",
+      "is_benchmark": false,
+      "corr_x16_oos": -0.08,
+      "is_2017_2021": {
+        "return_pct": 7.4,
+        "cagr_pct": 1.44,
+        "sharpe": 0.132,
+        "mdd_pct": -46.05,
+        "vol_pct": 24.26,
+        "calmar": 0.031
+      },
+      "oos_2022_2026": {
+        "return_pct": -28.37,
+        "cagr_pct": -6.5,
+        "sharpe": -0.495,
+        "mdd_pct": -35.46,
+        "vol_pct": 18.32,
+        "calmar": -0.183
+      },
+      "full_2017_2026": {
+        "return_pct": -23.07,
+        "cagr_pct": -2.6,
+        "sharpe": -0.135,
+        "mdd_pct": -61.38,
+        "vol_pct": 21.5,
+        "calmar": -0.042
+      },
+      "stress_2022_pct": -12.79,
+      "crisis_windows": {
+        "2018_Q4": -0.64,
+        "2020_COVID": 97.64,
+        "2022_BEAR": -12.79,
+        "2025_TARIFF": 8.64
+      },
+      "sortino": -0.091,
+      "cvar95_month_pct": -8.14,
+      "dsr_67": 0.0029
+    },
+    {
+      "id": "P67_A2_CREDIT_MOVE_SHIELD",
+      "name_zh": "单腿测试 · ^MOVE债市恐慌×HYG/IEF信用利差三态轮动",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.194,
+      "is_2017_2021": {
+        "return_pct": 4.86,
+        "cagr_pct": 0.95,
+        "sharpe": 0.004,
+        "mdd_pct": -16.78,
+        "vol_pct": 4.9,
+        "calmar": 0.057
+      },
+      "oos_2022_2026": {
+        "return_pct": -25.03,
+        "cagr_pct": -5.64,
+        "sharpe": -2.26,
+        "mdd_pct": -25.62,
+        "vol_pct": 4.28,
+        "calmar": -0.22
+      },
+      "full_2017_2026": {
+        "return_pct": -21.39,
+        "cagr_pct": -2.39,
+        "sharpe": -1.045,
+        "mdd_pct": -28.61,
+        "vol_pct": 4.61,
+        "calmar": -0.083
+      },
+      "stress_2022_pct": -15.53,
+      "crisis_windows": {
+        "2018_Q4": -0.21,
+        "2020_COVID": 6.78,
+        "2022_BEAR": -15.53,
+        "2025_TARIFF": 2.58
+      },
+      "sortino": -1.427,
+      "cvar95_month_pct": -3.77,
+      "dsr_67": 0.0
+    },
+    {
+      "id": "P67_A3_SVXY_TRIPLE_GATED",
+      "name_zh": "单腿测试 · 三重绿灯(VIX/3M/6M+VVIX+MOVE)半仓SVXY",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.179,
+      "is_2017_2021": {
+        "return_pct": 21.78,
+        "cagr_pct": 4.02,
+        "sharpe": 0.351,
+        "mdd_pct": -17.77,
+        "vol_pct": 9.56,
+        "calmar": 0.226
+      },
+      "oos_2022_2026": {
+        "return_pct": -17.45,
+        "cagr_pct": -3.79,
+        "sharpe": -1.387,
+        "mdd_pct": -20.98,
+        "vol_pct": 5.53,
+        "calmar": -0.181
+      },
+      "full_2017_2026": {
+        "return_pct": 0.53,
+        "cagr_pct": 0.05,
+        "sharpe": -0.273,
+        "mdd_pct": -28.68,
+        "vol_pct": 7.82,
+        "calmar": 0.002
+      },
+      "stress_2022_pct": -3.88,
+      "crisis_windows": {
+        "2018_Q4": 0.02,
+        "2020_COVID": 2.2,
+        "2022_BEAR": -3.88,
+        "2025_TARIFF": 0.12
+      },
+      "sortino": -0.265,
+      "cvar95_month_pct": -6.09,
+      "dsr_67": 0.0004
+    },
+    {
+      "id": "P67_B1_C3A_1X_VOL_SHIELD",
+      "name_zh": "1.0x 波动率曲面护盾 · C3A遇恐慌曲面自动降仓避险",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.632,
+      "is_2017_2021": {
+        "return_pct": 556.86,
+        "cagr_pct": 45.76,
+        "sharpe": 2.274,
+        "mdd_pct": -10.32,
+        "vol_pct": 16.73,
+        "calmar": 4.436
+      },
+      "oos_2022_2026": {
+        "return_pct": 171.4,
+        "cagr_pct": 22.3,
+        "sharpe": 0.986,
+        "mdd_pct": -15.12,
+        "vol_pct": 18.06,
+        "calmar": 1.474
+      },
+      "full_2017_2026": {
+        "return_pct": 1682.73,
+        "cagr_pct": 33.55,
+        "sharpe": 1.606,
+        "mdd_pct": -15.12,
+        "vol_pct": 17.41,
+        "calmar": 2.218
+      },
+      "stress_2022_pct": -7.4,
+      "crisis_windows": {
+        "2018_Q4": -7.36,
+        "2020_COVID": -7.4,
+        "2022_BEAR": -7.4,
+        "2025_TARIFF": -13.0
+      },
+      "sortino": 2.256,
+      "cvar95_month_pct": -7.18,
+      "dsr_67": 0.9965
+    },
+    {
+      "id": "P67_B2_CPPI20_FULL_VOLBRAKE",
+      "name_zh": "2.0x CPPI + 4因子全曲面刹车 (平均杠杆 1.06x)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.561,
+      "is_2017_2021": {
+        "return_pct": 811.45,
+        "cagr_pct": 55.63,
+        "sharpe": 1.934,
+        "mdd_pct": -16.12,
+        "vol_pct": 23.8,
+        "calmar": 3.451
+      },
+      "oos_2022_2026": {
+        "return_pct": 119.21,
+        "cagr_pct": 17.14,
+        "sharpe": 0.695,
+        "mdd_pct": -15.0,
+        "vol_pct": 19.93,
+        "calmar": 1.143
+      },
+      "full_2017_2026": {
+        "return_pct": 1897.97,
+        "cagr_pct": 35.09,
+        "sharpe": 1.365,
+        "mdd_pct": -18.32,
+        "vol_pct": 21.98,
+        "calmar": 1.916
+      },
+      "stress_2022_pct": -6.05,
+      "crisis_windows": {
+        "2018_Q4": -13.21,
+        "2020_COVID": -9.14,
+        "2022_BEAR": -6.05,
+        "2025_TARIFF": -12.78
+      },
+      "sortino": 1.794,
+      "cvar95_month_pct": -8.84,
+      "dsr_67": 0.9739
+    },
+    {
+      "id": "P67_B3_CPPI20_PANIC_BRAKE",
+      "name_zh": "2.0x CPPI + 恐慌极值曲面刹车 (平均杠杆 1.18x)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.582,
+      "is_2017_2021": {
+        "return_pct": 1198.6,
+        "cagr_pct": 67.06,
+        "sharpe": 2.089,
+        "mdd_pct": -16.8,
+        "vol_pct": 25.65,
+        "calmar": 3.992
+      },
+      "oos_2022_2026": {
+        "return_pct": 127.98,
+        "cagr_pct": 18.07,
+        "sharpe": 0.697,
+        "mdd_pct": -16.93,
+        "vol_pct": 21.48,
+        "calmar": 1.067
+      },
+      "full_2017_2026": {
+        "return_pct": 2860.52,
+        "cagr_pct": 40.53,
+        "sharpe": 1.45,
+        "mdd_pct": -18.87,
+        "vol_pct": 23.69,
+        "calmar": 2.148
+      },
+      "stress_2022_pct": -6.16,
+      "crisis_windows": {
+        "2018_Q4": -13.36,
+        "2020_COVID": -11.51,
+        "2022_BEAR": -6.16,
+        "2025_TARIFF": -15.48
+      },
+      "sortino": 1.925,
+      "cvar95_month_pct": -9.39,
+      "dsr_67": 0.9864
+    },
+    {
+      "id": "P67_B4_CPPI20_PANIC_VIXM",
+      "name_zh": "2.0x CPPI + 恐慌刹车 + 12% VIXM凸性尾险对冲",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.574,
+      "is_2017_2021": {
+        "return_pct": 1226.45,
+        "cagr_pct": 67.77,
+        "sharpe": 2.117,
+        "mdd_pct": -16.8,
+        "vol_pct": 25.49,
+        "calmar": 4.034
+      },
+      "oos_2022_2026": {
+        "return_pct": 115.99,
+        "cagr_pct": 16.79,
+        "sharpe": 0.646,
+        "mdd_pct": -17.8,
+        "vol_pct": 21.49,
+        "calmar": 0.944
+      },
+      "full_2017_2026": {
+        "return_pct": 2764.99,
+        "cagr_pct": 40.07,
+        "sharpe": 1.44,
+        "mdd_pct": -20.82,
+        "vol_pct": 23.61,
+        "calmar": 1.925
+      },
+      "stress_2022_pct": -7.85,
+      "crisis_windows": {
+        "2018_Q4": -13.42,
+        "2020_COVID": -3.08,
+        "2022_BEAR": -7.85,
+        "2025_TARIFF": -14.49
+      },
+      "sortino": 1.927,
+      "cvar95_month_pct": -9.54,
+      "dsr_67": 0.9853
+    },
+    {
+      "id": "P67_B5_C1_1X_PANIC_SHIELD",
+      "name_zh": "1.0x 冠军C1 + 波动率曲面恐慌护盾",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.753,
+      "is_2017_2021": {
+        "return_pct": 161.34,
+        "cagr_pct": 21.2,
+        "sharpe": 2.239,
+        "mdd_pct": -5.55,
+        "vol_pct": 8.27,
+        "calmar": 3.823
+      },
+      "oos_2022_2026": {
+        "return_pct": 77.05,
+        "cagr_pct": 12.21,
+        "sharpe": 1.028,
+        "mdd_pct": -7.1,
+        "vol_pct": 7.63,
+        "calmar": 1.72
+      },
+      "full_2017_2026": {
+        "return_pct": 362.7,
+        "cagr_pct": 16.63,
+        "sharpe": 1.658,
+        "mdd_pct": -7.1,
+        "vol_pct": 7.96,
+        "calmar": 2.344
+      },
+      "stress_2022_pct": -2.98,
+      "crisis_windows": {
+        "2018_Q4": -4.75,
+        "2020_COVID": -1.51,
+        "2022_BEAR": -2.98,
+        "2025_TARIFF": -6.28
+      },
+      "sortino": 2.273,
+      "cvar95_month_pct": -3.34,
+      "dsr_67": 0.9976
+    },
+    {
+      "id": "P67_B6_C1_9POD_CREDIT_MOVE",
+      "name_zh": "1.0x 冠军C1 + 纳入MOVE信用盾 (9-Pod在线反波动)",
+      "is_benchmark": false,
+      "corr_x16_oos": 0.744,
+      "is_2017_2021": {
+        "return_pct": 132.95,
+        "cagr_pct": 18.44,
+        "sharpe": 2.269,
+        "mdd_pct": -4.77,
+        "vol_pct": 7.11,
+        "calmar": 3.865
+      },
+      "oos_2022_2026": {
+        "return_pct": 46.83,
+        "cagr_pct": 8.05,
+        "sharpe": 0.661,
+        "mdd_pct": -6.49,
+        "vol_pct": 5.99,
+        "calmar": 1.24
+      },
+      "full_2017_2026": {
+        "return_pct": 242.04,
+        "cagr_pct": 13.15,
+        "sharpe": 1.53,
+        "mdd_pct": -8.18,
+        "vol_pct": 6.58,
+        "calmar": 1.607
+      },
+      "stress_2022_pct": -5.94,
+      "crisis_windows": {
+        "2018_Q4": -3.53,
+        "2020_COVID": 0.12,
+        "2022_BEAR": -5.94,
+        "2025_TARIFF": -3.25
+      },
+      "sortino": 2.128,
+      "cvar95_month_pct": -2.93,
+      "dsr_67": 0.9923
+    }
+  ]
+}

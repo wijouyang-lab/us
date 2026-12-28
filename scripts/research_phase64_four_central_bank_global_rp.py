@@ -134,6 +134,12 @@ def main() -> int:
     rbi_inda = sim_single_cb_trend(px_cb, "INDA", irx_pct, start_idx).reindex(idx_all).fillna(0.0)
     tw_ewt = sim_single_cb_trend(px_cb, "EWT", irx_pct, start_idx).reindex(idx_all).fillna(0.0)
     non_us_4cb = 0.35 * boj_dxj + 0.25 * ecb_hedj + 0.20 * rbi_inda + 0.20 * tw_ewt
+    pd.DataFrame({
+        "BOJ_JAPAN_DXJ_TREND": boj_dxj,
+        "ECB_EUROPE_HEDJ_TREND": ecb_hedj,
+        "RBI_INDIA_INDA_TREND": rbi_inda,
+        "TAIWAN_SEMI_EWT_TREND": tw_ewt,
+    }).to_csv(SCRATCH / "phase64_sovereign_series_cache.csv")
 
     print("\n=== DAILY INDIVIDUAL NON-US FX-HEDGED SOVEREIGN ENGINES (2017–2026) ===")
     cb_daily_rows = []
