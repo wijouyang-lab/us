@@ -168,13 +168,14 @@
 <section class="card" id="optionsVrpShadowCard">
   <div class="card-h">
     <div>
-      <h2>🎯 真实盘口 SPY 期权 VRP 前向影子账本（$50K 现金担保信用价差 · 严控隔离 X16_THERM）</h2>
-      <div class="muted small" id="optVrpMeta">100% 每日真实 yfinance 期权链 Bid/Ask 记账 · 单笔最大封顶风险 $2,000 (4%) · 仅 VIX/VIX3M &lt; 0.96 且 SPY &gt; SMA50 开仓 · 到期前 7 天强平防指派</div>
+      <h2>🎯 真实盘口 SPY + QQQ + IWM 三指数期权 VRP 前向影子交易台（$50K 现金担保 · 实时 Greeks &amp; Put/Call Wall）</h2>
+      <div class="muted small" id="optVrpMeta">100% 每日真实 yfinance 期权链 Bid/Ask 记账 · 组合定义风险封顶 ≤12% · 5信号门控 (VIX/VIX3M&lt;0.96 + 站上SMA50 + ATM_IV≥RV20) · 到期前7天强平防指派 · 绝不触碰 X16_THERM</div>
     </div>
     <span class="badge challenger" id="optVrpGateBadge">LOADING…</span>
   </div>
   <div class="hist-kpis" id="optVrpKpis"></div>
-  <div class="table-wrap" id="optVrpPositionsWrap"><div style="padding:14px" class="muted">Loading live SPY option-chain shadow ledger…</div></div>
+  <div id="optVrpIndexWrap" class="table-wrap" style="border-top:1px solid #eef1f6"></div>
+  <div class="table-wrap" id="optVrpPositionsWrap" style="border-top:1px solid #eef1f6"><div style="padding:14px" class="muted">Loading live SPY/QQQ/IWM option-chain shadow ledger…</div></div>
 </section>
 <section class="card" id="blackSwanStressCard">
   <div class="card-h">
@@ -296,11 +297,12 @@
 <section class="card" id="fullPermLabCard">
   <div class="card-h">
     <div>
-      <h2>🚀 全权限巅峰实验室：Phase 41 X17底盘实证 · Phase 40 9大顶级学术引擎 · Phase 38 冠军纪录(1.684) · Phase 24–39 完整实证</h2>
-      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· Phase 40–41 严苛锁死盲测实证：成功拦截样本内高达 IS 2.418 的过拟合幻象，再次确认日线 1.0x 零杠杆真实双样本世界纪录仍为 P38_M12_ELITE5_1X (10Y 1.684 / OOS 1.140)</div>
+      <h2>🚀 全权限巅峰实验室：Phase 42 微创消融×60分钟微结构 · Phase 40–41 学术与X17底盘 · Phase 38 冠军纪录(1.684)</h2>
+      <div class="muted small" id="fullPermMeta">严格离线研究对照（绝不改动冻结主策略 X16_THERM）· Phase 42 实证：日线信号 + 10:30 ET TWAP 执行平均省 +28.8 bps/笔（60m 信号频繁打脸），且确认 P38_M12_ELITE5_1X (1.684 / OOS 1.140) 为 42 期不败冠军</div>
     </div>
     <div id="fullPermTabs" style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" class="ctrl-btn on" data-fp="p41">🧪 Phase 41 · X17底盘×缩波BTC</button>
+      <button type="button" class="ctrl-btn on" data-fp="p42">⏱️ Phase 42 · 微创消融×60m微结构</button>
+      <button type="button" class="ctrl-btn" data-fp="p41">🧪 Phase 41 · X17底盘×缩波BTC</button>
       <button type="button" class="ctrl-btn" data-fp="p40">📚 Phase 40 · 9大顶级学术引擎</button>
       <button type="button" class="ctrl-btn" data-fp="p39">🌐 Phase 39 · 全球34标的冲2.0实证</button>
       <button type="button" class="ctrl-btn" data-fp="p38">👑 Phase 38 · 在线元分配 1.684</button>
@@ -317,7 +319,7 @@
       <button type="button" class="ctrl-btn" data-fp="p24">Phase 24 · 开放做空 10 策略</button>
     </div>
   </div>
-  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–41 research lab…</div></div>
+  <div class="table-wrap" id="fullPermWrap"><div style="padding:14px" class="muted">Loading Phase 24–42 research lab…</div></div>
 </section>
 <section class="card" id="quantGuardCard">
   <div class="card-h">
@@ -689,34 +691,45 @@ function initCurveChart(race){
     }).catch(()=>{});
 })();
 
-/* ==================== PHASE 26 LIVE REAL-QUOTE SPY OPTIONS VRP SHADOW LEDGER ==================== */
+/* ==================== PHASE 26/42 LIVE REAL-QUOTE SPY+QQQ+IWM OPTIONS VRP DESK ==================== */
 (function initOptionsVrpShadow(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=2)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
   fetch('./dashboard/data/options_vrp_shadow_ledger.json?t='+Date.now(),{cache:'no-store'})
     .then(r=>r.ok?r.json():null)
     .then(d=>{
-      const kw=document.getElementById('optVrpKpis'), pw=document.getElementById('optVrpPositionsWrap'), bd=document.getElementById('optVrpGateBadge'), mt=document.getElementById('optVrpMeta');
+      const kw=document.getElementById('optVrpKpis'), iw=document.getElementById('optVrpIndexWrap'), pw=document.getElementById('optVrpPositionsWrap'), bd=document.getElementById('optVrpGateBadge'), mt=document.getElementById('optVrpMeta');
       if(!d||!d.summary){ if(pw) pw.innerHTML='<div style="padding:14px" class="muted">暂无真实盘口期权影子账本数据。</div>'; return; }
-      const s=d.summary||{}, r=d.regime||{};
+      const s=d.summary||{}, r=d.regime||{}, pg=d.portfolio_greeks||{}, idxs=d.index_diagnostics||[];
+      const anyOpen=idxs.length?idxs.some(x=>x.gate_open):!!r.entry_gate_open;
       if(bd){
-        bd.className='badge '+(r.entry_gate_open?'active':'challenger');
-        bd.textContent=r.entry_gate_open?'🟢 开仓门控开启 (CONTANGO)':'🛡️ 门控关闭 · 100% 现金吃息';
+        bd.className='badge '+(anyOpen?'active':'challenger');
+        bd.textContent=anyOpen?'🟢 多指数 VRP 门控开启':((s.open_spreads_count||0)>0?'🛡️ 在仓管理 · 新开仓门控暂闭':'🛡️ 门控关闭 · 100% 现金吃息');
       }
-      if(mt) mt.textContent=`账本 ${d.account_id} · 截至 ${d.asof_date} · 最近动作：${d.last_action||'—'} · 已跟踪 ${s.tracked_sessions||1} 个交易日 · 绝不触碰 X16_THERM`;
+      if(mt) mt.textContent=`账本 ${d.account_id} · 截至 ${d.asof_date} · 最近动作：${d.last_action||'—'} · 已跟踪 ${s.tracked_sessions||1} 个交易日 · 覆盖 SPY / QQQ / IWM · 绝不触碰 X16_THERM`;
       if(kw) kw.innerHTML=[
-        {k:'影子期权账本净值 ($50K)',v:`$${Number(s.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(s.total_return_pct,2)})`,sub:`已实现 $${Number(s.realized_pnl_usd||0).toFixed(2)} · 浮盈 $${Number(s.unrealized_pnl_usd||0).toFixed(2)}`},
-        {k:'SPY 趋势门控 (需 > SMA50)',v:`$${r.spy_price??'—'} vs SMA50 $${r.spy_sma50??'—'}`,sub:r.spy_above_sma50?'✅ 站上 50 日均线（允许卖 Put 价差）':'🛑 跌破 50 日均线（空仓避险）'},
-        {k:'VIX 期限结构 (需 < 0.96)',v:`VIX ${r.vix??'—'} / VIX3M ${r.vix3m??'—'} (${r.vix_ratio??'—'})`,sub:r.panic_stop_triggered?'🚨 恐慌倒挂触发强平':'✅ 期限结构正基差健康'},
-        {k:'在仓价差 / 封顶最大风险',v:`${s.open_spreads_count||0} 组 · 风险 $${Number(s.max_portfolio_risk_usd||0).toLocaleString()} (${s.max_portfolio_risk_pct||0}%)`,sub:`锁定担保金 $${Number(s.collateral_locked_usd||0).toLocaleString()} · 国债利息 +$${Number(s.tbill_interest_usd||0).toFixed(2)}`},
-      ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:16px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+        {k:'影子期权账本净值 ($50K)',v:`$${Number(s.nav||50000).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} (${fPct(s.total_return_pct,2)})`,sub:`已实现 $${Number(s.realized_pnl_usd||0).toFixed(2)} · 浮盈 $${Number(s.unrealized_pnl_usd||0).toFixed(2)} · 利息 +$${Number(s.tbill_interest_usd||0).toFixed(2)}`},
+        {k:'组合实时 Greeks (BS反解IV)',v:`Δ ${Number(pg.net_delta||0)>=0?'+':''}${Number(pg.net_delta||0).toFixed(1)} · Θ +$${Number(pg.net_theta_usd_day||0).toFixed(2)}/日`,sub:`Vega $${Number(pg.net_vega_usd||0).toFixed(1)} · Gamma ${Number(pg.net_gamma||0).toFixed(3)} · 均胜率 POP ${pg.avg_pop_pct!=null?pg.avg_pop_pct+'%':'—'}`},
+        {k:'VIX 期限结构 (需 < 0.96)',v:`VIX ${r.vix??'—'} / VIX3M ${r.vix3m??'—'} (${r.vix_ratio??'—'})`,sub:r.panic_stop_triggered?'🚨 恐慌倒挂触发强平':'✅ 正基差健康（但仍校验单指数 IV ≥ RV）'},
+        {k:'在仓价差 / 封顶最大风险',v:`${s.open_spreads_count||0} 组 · 风险 $${Number(s.max_portfolio_risk_usd||0).toLocaleString()} (${s.max_portfolio_risk_pct||0}% / ≤12%)`,sub:`现金担保金 $${Number(s.collateral_locked_usd||0).toLocaleString()} · 闲置资金吃 ${r.irx_pct??4.0}% 国债息`},
+      ].map(x=>`<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+      if(iw && idxs.length){
+        iw.innerHTML=`<div style="padding:8px 16px 4px"><strong style="font-size:12.5px">📡 三指数期权链实时波动率曲面 &amp; 做市商持仓墙（Dealer Put/Call OI Wall · 30–45 DTE）</strong></div><table><thead><tr><th>指数</th><th style="text-align:right">现价 / SMA50</th><th style="text-align:right">30–45D ATM IV</th><th style="text-align:right">20D 实际波动 RV</th><th style="text-align:right">VRP 溢价 (IV−RV)</th><th style="text-align:right">Put 支撑墙 / Call 阻力墙</th><th style="text-align:right">P/C OI 比</th><th>新开仓 5 信号门控</th></tr></thead><tbody>`
+          + idxs.map(ix=>{
+              const vrp=ix.vrp_spread_pct;
+              const vCol=vrp==null?'inherit':(Number(vrp)>=0?'#b91c1c':'#15803d');
+              return `<tr><td><strong>${esc(ix.symbol)}</strong> <span class="muted small">${esc(ix.label||'')}</span></td><td style="text-align:right">$${ix.price??'—'} / $${ix.sma50??'—'} ${ix.above_sma50?'✅':'🛑'}</td><td style="text-align:right;font-weight:700">${ix.atm_iv_pct!=null?ix.atm_iv_pct+'%':'—'}</td><td style="text-align:right">${ix.rv20_pct!=null?ix.rv20_pct+'%':'—'}</td><td style="text-align:right;font-weight:800;color:${vCol}">${vrp!=null?(Number(vrp)>=0?'+':'')+Number(vrp).toFixed(2)+'%':'—'}</td><td style="text-align:right">🛡️ $${ix.put_wall??'—'} / 🚧 $${ix.call_wall??'—'}</td><td style="text-align:right">${ix.put_call_oi_ratio??'—'}</td><td><span class="badge ${ix.gate_open?'active':'challenger'}">${esc(ix.gate_reason||'—')}</span></td></tr>`;
+            }).join('') + `</tbody></table>`;
+      }
       const opens=d.open_spreads||[], closed=d.closed_trades||[];
       if(!opens.length && !closed.length){
-        pw.innerHTML=`<div style="padding:14px 16px" class="muted small">当前无在仓 SPY 期权价差（原因：<code>${esc(d.last_action||'GATE_CLOSED')}</code> — 当 SPY 重新站上 50 日均线且 VIX/VIX3M &lt; 0.96 时，系统将自动读取真实 yfinance SPY 30–45 DTE 期权链 Bid/Ask 开出定义风险 $10 宽 Put Credit Spread）。</div>`;
+        pw.innerHTML=`<div style="padding:14px 16px" class="muted small">当前无在仓期权价差（原因：<code>${esc(d.last_action||'GATE_CLOSED')}</code> — 当标的站上 50 日均线、VIX/VIX3M &lt; 0.96 且 ATM IV ≥ RV20 时，系统自动以真实 Bid/Ask 开出定义风险信用价差）。</div>`;
       } else {
-        const allRows=opens.map(sp=>`<tr><td><span class="badge active">在仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)}</td><td>${sp.dte??'—'} 天</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)}</td><td>$${Number(sp.current_debit).toFixed(2)}</td><td style="font-weight:800;color:${(sp.unrealized_pnl_usd||0)>=0?'#b91c1c':'#15803d'}">$${Number(sp.unrealized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td>${esc(sp.quote_source||'live')}</td></tr>`)
-          .concat(closed.slice(-10).reverse().map(sp=>`<tr><td><span class="badge archived">已平仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)} → ${esc(sp.exit_date||'')}</td><td>—</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)}</td><td>$${Number(sp.exit_debit||0).toFixed(2)}</td><td style="font-weight:800;color:${(sp.realized_pnl_usd||0)>=0?'#b91c1c':'#15803d'}">$${Number(sp.realized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td>${esc(sp.exit_reason||'CLOSED')}</td></tr>`));
-        pw.innerHTML=`<table><thead><tr><th>状态</th><th>合约价差</th><th>开仓日期</th><th>剩余 DTE</th><th>张数</th><th>开仓净权利金</th><th>当前平仓价</th><th>盈亏 (USD)</th><th>最大封顶风险</th><th>报价源 / 平仓原因</th></tr></thead><tbody>${allRows.join('')}</tbody></table>`;
+        const allRows=opens.map(sp=>{
+          const g=sp.greeks||{};
+          return `<tr><td><span class="badge active">在仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)}</td><td>${sp.dte??'—'} 天</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)} → $${Number(sp.current_debit).toFixed(2)}</td><td style="font-weight:800;color:${(sp.unrealized_pnl_usd||0)>=0?'#b91c1c':'#15803d'}">$${Number(sp.unrealized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td class="small">Δ${g.net_delta!=null?(Number(g.net_delta)>=0?'+':'')+g.net_delta:'—'} · Θ+$${g.net_theta_usd_day??'—'}/日 · IV ${g.short_iv_pct??'—'}% · POP ${g.pop_pct??'—'}%</td><td>${esc(sp.quote_source||'live')}</td></tr>`;
+        }).concat(closed.slice(-10).reverse().map(sp=>`<tr><td><span class="badge archived">已平仓</span></td><td><strong>${esc(sp.id)}</strong></td><td>${esc(sp.entry_date)} → ${esc(sp.exit_date||'')}</td><td>—</td><td>${sp.contracts} 张</td><td>$${Number(sp.entry_credit).toFixed(2)} → $${Number(sp.exit_debit||0).toFixed(2)}</td><td style="font-weight:800;color:${(sp.realized_pnl_usd||0)>=0?'#b91c1c':'#15803d'}">$${Number(sp.realized_pnl_usd||0).toFixed(2)}</td><td>$${Number(sp.max_risk_usd||0).toLocaleString()}</td><td class="small muted">已结清</td><td>${esc(sp.exit_reason||'CLOSED')}</td></tr>`));
+        pw.innerHTML=`<table><thead><tr><th>状态</th><th>合约价差</th><th>开仓日期</th><th>剩余 DTE</th><th>张数</th><th>开仓净权利金 → 当前平仓</th><th>盈亏 (USD)</th><th>封顶风险</th><th>实时 Greeks (Δ / Θ / IV / 胜率POP)</th><th>报价源 / 平仓原因</th></tr></thead><tbody>${allRows.join('')}</tbody></table>`;
       }
     }).catch(()=>{});
 })();
@@ -1169,11 +1182,11 @@ function initCurveChart(race){
     .then(r=>r.ok?r.json():null).then(d=>{ bsData=d; render(); }).catch(()=>{});
 })();
 
-/* ==================== PHASE 24–41 FULL-PERMISSION OFFLINE LAB ==================== */
+/* ==================== PHASE 24–42 FULL-PERMISSION OFFLINE LAB ==================== */
 (function initFullPermLab(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fPct=(v,d=1)=>(v===null||v===undefined||!Number.isFinite(Number(v)))?'—':((Number(v)>0?'+':'')+Number(v).toFixed(d)+'%');
-  let datasets={p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p41';
+  let datasets={p42:null,p41:null,p40:null,p39:null,p38:null,p37:null,p36:null,p35:null,p34:null,p33:null,p32:null,p31:null,p29:null,p30:null,p25:null,p24:null}, cur='p42';
   const render=()=>{
     const w=document.getElementById('fullPermWrap');
     if(!w) return;
@@ -1187,23 +1200,37 @@ function initCurveChart(race){
         + d.factor_diagnostics.map(f=>`<tr class="${f.verdict_zh.startsWith('✅')?'active':''}"><td><strong>${esc(f.id)}</strong></td><td style="white-space:normal;min-width:220px"><strong>${esc(f.name_zh)}</strong><div class="muted" style="font-size:11px">${esc(f.formula_zh)}</div></td><td style="text-align:right">${Number(f.ic5_is||0)>=0?'+':''}${Number(f.ic5_is||0).toFixed(4)} / <strong>${Number(f.ic5_oos||0)>=0?'+':''}${Number(f.ic5_oos||0).toFixed(4)}</strong></td><td style="text-align:right">${Number(f.ic20_is||0)>=0?'+':''}${Number(f.ic20_is||0).toFixed(4)} / <strong>${Number(f.ic20_oos||0)>=0?'+':''}${Number(f.ic20_oos||0).toFixed(4)}</strong></td><td style="text-align:right">${Number(f.is_sharpe||0).toFixed(2)} / <strong>${Number(f.oos_sharpe||0).toFixed(2)}</strong></td><td style="text-align:right;font-weight:800;color:${Number(f.full_sharpe||0)>=0.4?'#b91c1c':(Number(f.full_sharpe||0)<0?'#15803d':'inherit')}">${Number(f.full_sharpe||0).toFixed(3)}</td><td style="text-align:right">${Number(f.corr_p29_oos||0).toFixed(2)}</td><td><span class="badge ${vCls(f.verdict_zh||'')}">${esc(f.verdict_zh)}</span></td></tr>`).join('')
         + `</tbody></table><div style="padding:4px 16px 6px"><strong style="font-size:13px">📊 新因子组合、F10/F11 纯多引擎与 P29 冠军 10 年实测对照（1.0x 零杠杆）</strong></div>`;
     }
+    let tailHtml='';
+    if(cur==='p42' && d.intraday_60m_audit && d.intraday_60m_audit.available){
+      const ia=d.intraday_60m_audit, hf=ia.headline_findings||{};
+      const hrs=(ia.hourly_market_profile_et||[]).map(h=>`<tr class="${h.hour_et==='10:30'||h.hour_et==='12:30'?'active':''}"><td><strong>ET ${esc(h.hour_et)}</strong></td><td style="text-align:right">${Number(h.bars||0).toLocaleString()}</td><td style="text-align:right;font-weight:700">${h.median_range_bps} bps</td><td style="text-align:right">${h.p90_range_bps} bps</td><td style="text-align:right;font-weight:800;color:${Number(h.median_abs_vs_vwap_bps||0)<=18?'#b91c1c':'#15803d'}">${h.median_abs_vs_vwap_bps} bps</td><td style="text-align:right">${h.volume_share_pct}%</td></tr>`).join('');
+      const brk=(ia.intraday_60m_vs_daily_breakout||[]).map(r=>{
+        const h=r.hourly_60m||{}, dl=r.daily_bar||{};
+        return `<tr><td><strong>${esc(r.ticker)}</strong></td><td style="text-align:right">${r.slippage_bps} bps</td><td style="text-align:right">${Number(h.sharpe||0).toFixed(3)} / ${fPct(h.cagr_pct,1)} / ${fPct(h.mdd_pct,1)} (${h.switches}次)</td><td style="text-align:right;font-weight:700">${Number(dl.sharpe||0).toFixed(3)} / ${fPct(dl.cagr_pct,1)} / ${fPct(dl.mdd_pct,1)} (${dl.switches}次)</td><td style="text-align:right;font-weight:800;color:${Number(r.sharpe_delta_60m_vs_daily||0)>=0?'#b91c1c':'#15803d'}">${Number(r.sharpe_delta_60m_vs_daily||0)>=0?'+':''}${Number(r.sharpe_delta_60m_vs_daily||0).toFixed(3)}</td></tr>`;
+      }).join('');
+      tailHtml=`<div style="padding:14px 16px 6px;border-top:1px solid #eef1f6"><strong style="font-size:13px">⏱️ 真实 60 分钟小时线执行微结构实证（${esc(ia.window_start)} → ${esc(ia.window_end)} · 共 ${Number(ia.total_60m_bars||0).toLocaleString()} 根真实 K 线）</strong><div class="muted small" style="margin-top:3px">${esc(hf.recommendation_zh||'')}</div></div>`
+        + `<table style="margin-bottom:12px"><thead><tr><th>美东交易时段</th><th style="text-align:right">小时K线数</th><th style="text-align:right">中位小时振幅</th><th style="text-align:right">P90 极端振幅</th><th style="text-align:right">相对全日 VWAP 偏差</th><th style="text-align:right">成交量占比</th></tr></thead><tbody>${hrs}</tbody></table>`
+        + `<div style="padding:4px 16px 6px"><strong style="font-size:12.5px">⚡ 60 分钟小时线信号 vs 日线收盘/次日开盘信号实测对照（实证：日线信号 + 10:30 TWAP 执行才是正解）</strong></div>`
+        + `<table><thead><tr><th>标的</th><th style="text-align:right">真实滑点</th><th style="text-align:right">60m 小时线信号 (夏普 / 年化 / 回撤 / 切换)</th><th style="text-align:right">日线信号 (夏普 / 年化 / 回撤 / 切换)</th><th style="text-align:right">60m 夏普增量</th></tr></thead><tbody>${brk}</tbody></table>`;
+    }
     w.innerHTML=icHtml + `<table><thead><tr><th>属性</th><th>策略 ID</th><th>架构说明</th><th style="text-align:right">与 X16 相关性</th><th style="text-align:right">IS 夏普 / 回撤</th><th style="text-align:right">10年年化 / 留出集年化</th><th style="text-align:right">留出集夏普</th><th style="text-align:right">10年回撤 / Calmar</th><th style="text-align:right">2022 熊市</th><th style="text-align:right">10 年夏普</th></tr></thead><tbody>`
       + d.tracks.map(t=>{
           const i=t.is_2017_2021||{}, o=t.oos_2022_2026||{}, f=t.full_2017_2026||{};
           const dg=t.diagnostics||{};
-          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p41'?(dg.pillar==='FUSION'?'<span class="badge active">🧪 X17合体</span>':(dg.pillar==='CHASSIS_LO'?'<span class="badge challenger">🛡️ X17新底盘</span>':'<span class="badge challenger">波动缩放</span>')):(cur==='p40'?(dg.pillar==='FUSION'?'<span class="badge active">📚 学术合体</span>':(dg.pure_long_only?'<span class="badge active">纯多引擎</span>':'<span class="badge margin">多空引擎</span>')):(cur==='p39'?(dg.pillar==='FUSION'?'<span class="badge active">🌐 全球合体</span>':(dg.leverage?'<span class="badge margin">1.5x研究</span>':'<span class="badge challenger">全球跨资产</span>')):(cur==='p38'?(t.id==='M12_ELITE5_IS_OPT'?'<span class="badge active">👑 新#1总冠</span>':(t.id==='M8_PURE_LONG_HRP_1X'?'<span class="badge active">🌍 新#1纯多</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧠 在线元分配</span>':'<span class="badge challenger">在线元分配</span>'))):(cur==='p37'?'<span class="badge challenger">🌙 日历/缩波</span>':(cur==='p36'?'<span class="badge margin">⚡ PCA统计套利</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬多引擎合体</span>':(cur==='p35'?'<span class="badge challenger">🏦非价量实证</span>':(cur==='p34'?'<span class="badge active">🧬新因子</span>':(cur==='p33'?'<span class="badge active">🌍零加密纯多</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>'))))))))))));
-          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || t.id==='P38_M12_ELITE5_1X' || t.id==='P39_GRAND_1X_IS_OPT' || t.id==='P39_PURE_LONG_ERC' || t.id==='S1_VM_MOM_LS' || t.id==='S6_NON_US_REAL_TREND_LO' || t.id==='P38_M12_VM10_1X' || t.id==='M12_ELITE5_IS_OPT' || t.id==='M8_PURE_LONG_HRP_1X' || t.id==='M1_ELITE_HRP_126D' || t.id==='M3_ELITE_ERC_126D' || dg.pillar==='FUSION' || (cur==='p34' && (t.id==='F4_RIGHT_TAIL_CONVEX'||t.id==='F11_IDIO_FROG_LONG')) || (cur==='p33' && !t.is_benchmark && Number(f.sharpe||0)>=1.25)))?'active':'';
+          const tag=t.is_benchmark?'<span class="badge baseline">基准</span>':(cur==='p42'?(dg.pillar==='FUSION'?'<span class="badge active">⏱️ 微创合体</span>':(dg.pillar==='SURGERY_LO'?'<span class="badge challenger">🔬 微创消融</span>':'<span class="badge margin">急跌止损BTC</span>')):(cur==='p41'?(dg.pillar==='FUSION'?'<span class="badge active">🧪 X17合体</span>':(dg.pillar==='CHASSIS_LO'?'<span class="badge challenger">🛡️ X17新底盘</span>':'<span class="badge challenger">波动缩放</span>')):(cur==='p40'?(dg.pillar==='FUSION'?'<span class="badge active">📚 学术合体</span>':(dg.pure_long_only?'<span class="badge active">纯多引擎</span>':'<span class="badge margin">多空引擎</span>')):(cur==='p39'?(dg.pillar==='FUSION'?'<span class="badge active">🌐 全球合体</span>':(dg.leverage?'<span class="badge margin">1.5x研究</span>':'<span class="badge challenger">全球跨资产</span>')):(cur==='p38'?(t.id==='M12_ELITE5_IS_OPT'?'<span class="badge active">👑 新#1总冠</span>':(t.id==='M8_PURE_LONG_HRP_1X'?'<span class="badge active">🌍 新#1纯多</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧠 在线元分配</span>':'<span class="badge challenger">在线元分配</span>'))):(cur==='p37'?'<span class="badge challenger">🌙 日历/缩波</span>':(cur==='p36'?'<span class="badge margin">⚡ PCA统计套利</span>':(dg.pillar==='FUSION'?'<span class="badge active">🧬多引擎合体</span>':(cur==='p35'?'<span class="badge challenger">🏦非价量实证</span>':(cur==='p34'?'<span class="badge active">🧬新因子</span>':(cur==='p33'?'<span class="badge active">🌍零加密纯多</span>':(cur==='p24'?'<span class="badge margin">假设做空</span>':(t.all_real_market_prices?'<span class="badge active">100%真价</span>':'<span class="badge challenger">BS模型</span>')))))))))))));
+          const hi=(cur!=='p24' && (Number(f.sharpe||0)>=1.55 || t.id==='P38_M12_ELITE5_1X' || t.id==='P39_GRAND_1X_IS_OPT' || t.id==='P39_PURE_LONG_ERC' || t.id==='S1_VM_MOM_LS' || t.id==='S6_NON_US_REAL_TREND_LO' || t.id==='P38_M12_VM10_1X' || t.id==='MS6_SURGICAL_ELITE_1X' || t.id==='M12_ELITE5_IS_OPT' || t.id==='M8_PURE_LONG_HRP_1X' || t.id==='M1_ELITE_HRP_126D' || t.id==='M3_ELITE_ERC_126D' || dg.pillar==='FUSION' || (cur==='p34' && (t.id==='F4_RIGHT_TAIL_CONVEX'||t.id==='F11_IDIO_FROG_LONG')) || (cur==='p33' && !t.is_benchmark && Number(f.sharpe||0)>=1.25)))?'active':'';
           return `<tr class="${hi}"><td>${tag}</td><td><strong>${esc(t.id)}</strong></td><td style="white-space:normal;min-width:230px">${esc(t.name_zh)}</td><td style="text-align:right">${Number(t.corr_x16_oos??0).toFixed(2)}</td><td style="text-align:right">${Number(i.sharpe||0).toFixed(3)} / ${fPct(i.mdd_pct,1)}</td><td style="text-align:right;font-weight:700">${fPct(f.cagr_pct,1)} / ${fPct(o.cagr_pct,1)}</td><td style="text-align:right;font-weight:800">${Number(o.sharpe||0).toFixed(3)}</td><td style="text-align:right"><span style="color:#15803d;font-weight:700">${fPct(f.mdd_pct,1)}</span> / ${Number(f.calmar||0).toFixed(2)}</td><td style="text-align:right;font-weight:700;color:${(t.stress_2022_pct||0)>=0?'#b91c1c':'#15803d'}">${fPct(t.stress_2022_pct,1)}</td><td style="text-align:right;font-weight:800;color:${Number(f.sharpe||0)>=1.5?'#b91c1c':'inherit'}">${Number(f.sharpe||0).toFixed(3)}</td></tr>`;
-        }).join('') + `</tbody></table>`;
+        }).join('') + `</tbody></table>` + tailHtml;
   };
   document.querySelectorAll('#fullPermTabs button').forEach(b=>{
     b.onclick=()=>{
-      cur=b.getAttribute('data-fp')||'p41';
+      cur=b.getAttribute('data-fp')||'p42';
       document.querySelectorAll('#fullPermTabs button').forEach(x=>x.classList.toggle('on',x===b));
       render();
     };
   });
   Promise.all([
+    fetch('./dashboard/data/phase42_micro_surgery_intraday.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase41_x17_chassis_breakthrough.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase40_deep_alpha_engines.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase39_global_20_sharpe.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
@@ -1219,7 +1246,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase30_max_sharpe_zero_leverage.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase25_full_permission_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase24_long_short_research.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p41) cur='p40'; render(); });
+  ]).then(([p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24])=>{ datasets={p42,p41,p40,p39,p38,p37,p36,p35,p34,p33,p32,p31,p29,p30,p25,p24}; if(!p42) cur='p41'; render(); });
 })();
 
 /* ==================== PHASE 27 QUANT GUARD AST LOOKAHEAD & FACTOR IC DECAY ==================== */
