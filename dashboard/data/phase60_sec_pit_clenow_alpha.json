@@ -1,0 +1,295 @@
+{
+  "schema": "phase60_sec_pit_clenow_alpha.v1",
+  "generated_at": "2026-12-28T11:51:59.685679+00:00",
+  "elapsed_sec": 4.5,
+  "sec_pit_coverage_pct": 89.6,
+  "tracks": [
+    {
+      "id": "REF_P51_CL2_IDIO_CLENOW",
+      "is_benchmark": true,
+      "is_2017_2021": {
+        "return_pct": 241.53,
+        "cagr_pct": 27.87,
+        "sharpe": 1.335,
+        "mdd_pct": -22.45,
+        "vol_pct": 19.0,
+        "calmar": 1.242
+      },
+      "oos_2022_2026": {
+        "return_pct": 272.04,
+        "cagr_pct": 30.33,
+        "sharpe": 1.0,
+        "mdd_pct": -27.61,
+        "vol_pct": 25.88,
+        "calmar": 1.098
+      },
+      "full_2017_2026": {
+        "return_pct": 1170.65,
+        "cagr_pct": 29.09,
+        "sharpe": 1.129,
+        "mdd_pct": -27.61,
+        "vol_pct": 22.69,
+        "calmar": 1.054
+      },
+      "corr_cl2_oos": 1.0,
+      "stress_2022_pct": -9.04,
+      "dsr_60": 0.8841,
+      "quantstats": {
+        "sortino": 1.413,
+        "omega": 1.236,
+        "tail_ratio": 1.083,
+        "cvar95_month_pct": -12.4,
+        "ulcer_index": 9.51,
+        "dsr_43trials": 0.8841,
+        "covid_2020_dd_pct": -20.22,
+        "bear_2022_ret_pct": -9.04
+      }
+    },
+    {
+      "id": "P60_S1_CLENOW_SEC_QUAL_GATE",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 228.13,
+        "cagr_pct": 26.85,
+        "sharpe": 1.34,
+        "mdd_pct": -25.54,
+        "vol_pct": 18.22,
+        "calmar": 1.051
+      },
+      "oos_2022_2026": {
+        "return_pct": 220.81,
+        "cagr_pct": 26.49,
+        "sharpe": 0.906,
+        "mdd_pct": -26.86,
+        "vol_pct": 25.06,
+        "calmar": 0.986
+      },
+      "full_2017_2026": {
+        "return_pct": 952.68,
+        "cagr_pct": 26.67,
+        "sharpe": 1.076,
+        "mdd_pct": -26.86,
+        "vol_pct": 21.89,
+        "calmar": 0.993
+      },
+      "corr_cl2_oos": 0.978,
+      "stress_2022_pct": -7.87,
+      "dsr_60": 0.8489,
+      "quantstats": {
+        "sortino": 1.337,
+        "omega": 1.226,
+        "tail_ratio": 0.998,
+        "cvar95_month_pct": -12.46,
+        "ulcer_index": 9.02,
+        "dsr_43trials": 0.8489,
+        "covid_2020_dd_pct": -23.78,
+        "bear_2022_ret_pct": -7.87
+      }
+    },
+    {
+      "id": "P60_S2_CANSLIM_SUE_CLENOW",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 188.61,
+        "cagr_pct": 23.63,
+        "sharpe": 1.167,
+        "mdd_pct": -22.06,
+        "vol_pct": 18.81,
+        "calmar": 1.071
+      },
+      "oos_2022_2026": {
+        "return_pct": 290.84,
+        "cagr_pct": 31.63,
+        "sharpe": 1.045,
+        "mdd_pct": -25.46,
+        "vol_pct": 25.69,
+        "calmar": 1.242
+      },
+      "full_2017_2026": {
+        "return_pct": 1027.99,
+        "cagr_pct": 27.55,
+        "sharpe": 1.084,
+        "mdd_pct": -25.46,
+        "vol_pct": 22.5,
+        "calmar": 1.082
+      },
+      "corr_cl2_oos": 0.982,
+      "stress_2022_pct": -10.01,
+      "dsr_60": 0.855,
+      "quantstats": {
+        "sortino": 1.366,
+        "omega": 1.227,
+        "tail_ratio": 1.034,
+        "cvar95_month_pct": -11.46,
+        "ulcer_index": 9.24,
+        "dsr_43trials": 0.855,
+        "covid_2020_dd_pct": -19.99,
+        "bear_2022_ret_pct": -10.01
+      }
+    },
+    {
+      "id": "P60_S3_NOVY_MARX_GPA_CLENOW",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 226.46,
+        "cagr_pct": 26.72,
+        "sharpe": 1.286,
+        "mdd_pct": -23.73,
+        "vol_pct": 19.02,
+        "calmar": 1.126
+      },
+      "oos_2022_2026": {
+        "return_pct": 265.49,
+        "cagr_pct": 29.86,
+        "sharpe": 0.99,
+        "mdd_pct": -27.56,
+        "vol_pct": 25.76,
+        "calmar": 1.084
+      },
+      "full_2017_2026": {
+        "return_pct": 1093.16,
+        "cagr_pct": 28.27,
+        "sharpe": 1.104,
+        "mdd_pct": -27.56,
+        "vol_pct": 22.63,
+        "calmar": 1.026
+      },
+      "corr_cl2_oos": 0.99,
+      "stress_2022_pct": -10.5,
+      "dsr_60": 0.8682,
+      "quantstats": {
+        "sortino": 1.382,
+        "omega": 1.231,
+        "tail_ratio": 1.051,
+        "cvar95_month_pct": -12.11,
+        "ulcer_index": 9.56,
+        "dsr_43trials": 0.8682,
+        "covid_2020_dd_pct": -21.44,
+        "bear_2022_ret_pct": -10.5
+      }
+    },
+    {
+      "id": "P60_S4_FRESH_10Q_PEAD_CLENOW",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 237.16,
+        "cagr_pct": 27.54,
+        "sharpe": 1.327,
+        "mdd_pct": -22.45,
+        "vol_pct": 18.9,
+        "calmar": 1.227
+      },
+      "oos_2022_2026": {
+        "return_pct": 273.93,
+        "cagr_pct": 30.46,
+        "sharpe": 1.016,
+        "mdd_pct": -27.06,
+        "vol_pct": 25.49,
+        "calmar": 1.126
+      },
+      "full_2017_2026": {
+        "return_pct": 1160.76,
+        "cagr_pct": 28.99,
+        "sharpe": 1.137,
+        "mdd_pct": -27.06,
+        "vol_pct": 22.42,
+        "calmar": 1.071
+      },
+      "corr_cl2_oos": 0.993,
+      "stress_2022_pct": -8.0,
+      "dsr_60": 0.8886,
+      "quantstats": {
+        "sortino": 1.427,
+        "omega": 1.237,
+        "tail_ratio": 1.06,
+        "cvar95_month_pct": -11.97,
+        "ulcer_index": 9.23,
+        "dsr_43trials": 0.8886,
+        "covid_2020_dd_pct": -20.22,
+        "bear_2022_ret_pct": -8.0
+      }
+    },
+    {
+      "id": "P60_S5_BIWEEKLY_SEC_TOP12",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 402.78,
+        "cagr_pct": 38.16,
+        "sharpe": 1.586,
+        "mdd_pct": -16.23,
+        "vol_pct": 21.15,
+        "calmar": 2.351
+      },
+      "oos_2022_2026": {
+        "return_pct": 313.06,
+        "cagr_pct": 33.1,
+        "sharpe": 0.946,
+        "mdd_pct": -33.94,
+        "vol_pct": 31.22,
+        "calmar": 0.975
+      },
+      "full_2017_2026": {
+        "return_pct": 1976.77,
+        "cagr_pct": 35.62,
+        "sharpe": 1.184,
+        "mdd_pct": -33.94,
+        "vol_pct": 26.64,
+        "calmar": 1.05
+      },
+      "corr_cl2_oos": 0.921,
+      "stress_2022_pct": -7.66,
+      "dsr_60": 0.9154,
+      "quantstats": {
+        "sortino": 1.492,
+        "omega": 1.256,
+        "tail_ratio": 1.098,
+        "cvar95_month_pct": -13.48,
+        "ulcer_index": 9.2,
+        "dsr_43trials": 0.9154,
+        "covid_2020_dd_pct": -9.41,
+        "bear_2022_ret_pct": -7.66
+      }
+    },
+    {
+      "id": "P60_S6_PURE_SEC_FUND_0MOM",
+      "is_benchmark": false,
+      "is_2017_2021": {
+        "return_pct": 68.57,
+        "cagr_pct": 11.02,
+        "sharpe": 0.726,
+        "mdd_pct": -29.07,
+        "vol_pct": 14.39,
+        "calmar": 0.379
+      },
+      "oos_2022_2026": {
+        "return_pct": 57.33,
+        "cagr_pct": 9.57,
+        "sharpe": 0.462,
+        "mdd_pct": -17.39,
+        "vol_pct": 13.03,
+        "calmar": 0.55
+      },
+      "full_2017_2026": {
+        "return_pct": 165.22,
+        "cagr_pct": 10.29,
+        "sharpe": 0.6,
+        "mdd_pct": -29.07,
+        "vol_pct": 13.73,
+        "calmar": 0.354
+      },
+      "corr_cl2_oos": 0.504,
+      "stress_2022_pct": -4.77,
+      "dsr_60": 0.3282,
+      "quantstats": {
+        "sortino": 0.767,
+        "omega": 1.112,
+        "tail_ratio": 0.938,
+        "cvar95_month_pct": -9.39,
+        "ulcer_index": 8.92,
+        "dsr_43trials": 0.3282,
+        "covid_2020_dd_pct": -22.92,
+        "bear_2022_ret_pct": -4.77
+      }
+    }
+  ]
+}

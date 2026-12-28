@@ -28,6 +28,9 @@ OUT_PATH = ROOT / "dashboard" / "data" / "x11_shadow_race.json"
 
 RACE_STRATEGIES = [
     ("X16_THERM", "X16_THERM", "Primary Live Champion (R85 5因子温度计 + 隐含相关性危机门 · 双十年全胜)"),
+    ("P63_C1_SEC_APEX_1X", "P63_C1_SEC_APEX_1X", "Shadow 63-Phase ALL-TIME #1 US 1.0x Max-Sharpe (P63 SEC官方PIT财报CAN-SLIM×Clenow + 平滑R² BTC + ENT20 + 硬通货 + 右尾L/S · 10Y SR 1.747 / 盲测 1.184无空 / MDD -7.15% / DSR 0.999)"),
+    ("P63_C2_TRAD_SEC_1X", "P63_C2_TRAD_SEC_1X", "Shadow 63-Phase ALL-TIME #1 Pure-Trad 1.0x (P63 零加密零做空SEC基本面总冠: SEC CAN-SLIM + Top8防盾 + ENT20 + 硬通货 · 盲测 SR 1.152 / 2022 -0.73% / 火箭版+27.3%)"),
+    ("P63_C3A_SEC_MDD25_1X", "P63_C3A_SEC_MDD25_1X", "Shadow 63-Phase ALL-TIME #1 1.0x Max-CAGR (P63 零杠杆复利王: 50% SEC CAN-SLIM×Clenow + 50% 平滑BTC/IBIT趋势 · 10Y +37.1% / 盲测 +25.4% / MDD -15.1% / SR 1.700)"),
     ("P55_C1_APEX_US_1X", "P55_C1_APEX_US_1X", "Shadow 55-Phase ALL-TIME Crown #1 US 1.0x Max-Sharpe (P55 零偷看八极正交: ENT20 + 去Beta纯Alpha Clenow R² + IBIT趋势 + 硬通货 + 右尾L/S · 10Y SR 1.726 / 盲测 1.159 / MDD -7.2% / DSR 0.999)"),
     ("P55_C2_TRAD_1X_APEX", "P55_C2_TRAD_1X_APEX", "Shadow 55-Phase ALL-TIME Crown #2 Pure-Trad 1.0x (P55 零加密零做空纯传统总冠: 去Beta Clenow R² + Top8防盾 + ENT20 + 硬通货 · 10Y SR 1.328 / 盲测 1.136 / MDD -8.9%)"),
     ("P55_C3A_MDD25_1X", "P55_C3A_MDD25_1X", "Shadow 55-Phase ALL-TIME Crown #3A 1.0x Max-CAGR (P55 零杠杆复利王: 25% 去Beta Clenow + 25% Top8 Clenow + 45% IBIT趋势 + 5% 硬通货 · 10Y +38.4% / 盲测 +23.9% / MDD -17.6% / SR 1.666)"),
@@ -87,6 +90,18 @@ RACE_STRATEGIES = [
 # Declarative registry for all Phase 39–48+ flagship composite & Causal CPPI shadow strategies.
 # Adding ANY future champion requires only 1 entry here (100% causal, auto-wired to IBIT/short/margin flags).
 SHADOW_COMPOSITE_SPECS: Dict[str, Dict[str, object]] = {
+    "P63_C1_SEC_APEX_1X": {
+        "weights": {"ent": 0.28, "sec_clenow": 0.22, "ibit_smooth": 0.14, "ibit": 0.10, "hm": 0.14, "f4": 0.12},
+        "regime_prefix": "P63_C1_SEC",
+    },
+    "P63_C2_TRAD_SEC_1X": {
+        "weights": {"ent": 0.30, "sec_clenow": 0.30, "cl5": 0.16, "hm": 0.16, "x16": 0.08},
+        "regime_prefix": "P63_C2_TRAD_SEC",
+    },
+    "P63_C3A_SEC_MDD25_1X": {
+        "weights": {"sec_clenow": 0.32, "cl5": 0.18, "ibit_smooth": 0.25, "ibit": 0.25},
+        "regime_prefix": "P63_C3A_SEC",
+    },
     "P55_C1_APEX_US_1X": {
         "weights": {"ent": 0.28, "cl2": 0.14, "cl5": 0.10, "ibit": 0.22, "hm": 0.14, "f4": 0.12},
         "regime_prefix": "P55_C1_APEX",
@@ -222,6 +237,7 @@ _P29_DAILY_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P34_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P49_SLEEVE_CACHE: Dict[str, tuple] = {}
 _P51_SLEEVE_CACHE: Dict[str, tuple] = {}
+_P60_SLEEVE_CACHE: Dict[str, tuple] = {}
 _KAL_HMM_CACHE: Dict[str, tuple] = {}
 _STOP_STAT_CACHE: Dict[str, tuple] = {}
 
@@ -266,6 +282,13 @@ def _compute_targets(close_stk, open_stk, vol_stk, etf_close, irx_pct, vix_serie
             ib_w, ib_diag = x15.apply_ibit_trend_satellite({x11.SAFE: x15.MAX_TOTAL}, ibit_series, weight=1.0)
             legs.append((ib_w, float(w_spec["ibit"])))
             diag.update(ib_diag)
+        if "ibit_smooth" in w_spec:
+            legs.append((ms.compute_p57_smooth_ibit_sleeve(ibit_series, etf_close), float(w_spec["ibit_smooth"])))
+        if "sec_clenow" in w_spec:
+            if ym_key not in _P60_SLEEVE_CACHE:
+                _P60_SLEEVE_CACHE[ym_key] = ms.compute_p60_sec_canslim_clenow_sleeve(close_stk, etf_close, vix_series)
+            legs.append((_P60_SLEEVE_CACHE[ym_key][0], float(w_spec["sec_clenow"])))
+            diag.update(_P60_SLEEVE_CACHE[ym_key][1])
         if "f4" in w_spec:
             legs.append((f4_ls_w, float(w_spec["f4"])))
         if "f11" in w_spec:
@@ -641,7 +664,7 @@ def _simulate_shadow_ytd(
     ibit_modes = (
         "X16_THERM_IBIT5", "X16_CRYPTO_PEAD", "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD",
         "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P", "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X",
-        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if "ibit" in (v.get("weights") or {})],
+        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if ("ibit" in (v.get("weights") or {}) or "ibit_smooth" in (v.get("weights") or {}))],
     )
     if mode in ibit_modes and ibit_series is not None and len(ibit_series.dropna()):
         all_close["IBIT"] = ibit_series.reindex(dates)
@@ -665,7 +688,7 @@ def _simulate_shadow_ytd(
     p29_native_cadence_modes = (
         "P29_REAL_IS_OPT", "D2_P29_VOL3_SHIELD", "L3_PORTSTACK_16X", "FUSION_D_ELITE_4P",
         "P32_BARBELL_CPPI", "P38_M12_ELITE5_1X",
-        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if "ibit" in (v.get("weights") or {})],
+        *[k for k, v in SHADOW_COMPOSITE_SPECS.items() if ("ibit" in (v.get("weights") or {}) or "ibit_smooth" in (v.get("weights") or {}))],
     )
     rebal_set = {start_idx - 1}
     if mode in p29_native_cadence_modes:

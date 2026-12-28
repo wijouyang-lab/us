@@ -14,6 +14,7 @@ Strictly read-only shadow-race research: NEVER modifies frozen X16_THERM or prod
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Dict, Tuple
 
 import numpy as np
@@ -921,5 +922,178 @@ def compute_p51_clenow_hyper_sleeves(
         cl5_w = {cols[i]: eq_budget * v / s_iv for i, v in zip(picks, ivs)}
 
     return _finish(cl2_w), _finish(cl5_w), {"p51_eq_budget": round(eq_budget, 2), "p51_breadth50": round(breadth50, 3)}
+
+
+_SEC_PIT_DF_CACHE: pd.DataFrame | None = None
+
+
+def compute_p60_sec_canslim_clenow_sleeve(
+    close_stk: pd.DataFrame,
+    etf_close: pd.DataFrame,
+    vix_series: pd.Series | None = None,
+) -> Tuple[Dict[str, float], Dict[str, object]]:
+    """Causal Phase 60 P60_S2_CANSLIM_SUE_CLENOW:
+    0.60 * Beta-Neutral Idio Clenow R^2 + 0.22 * SEC PIT SUE_YOY + 0.18 * SEC PIT dGPA
+    strictly anchored to official SEC FiledDate <= asof_date (zero lookahead!) + smart bear shield.
+    """
+    global _SEC_PIT_DF_CACHE
+    if close_stk is None or etf_close is None or "SPY" not in etf_close.columns or len(close_stk) < 205:
+        return {SAFE: MAX_TOTAL}, {"p60_mode": "SAFE"}
+
+    spy = etf_close["SPY"].ffill()
+    asof = pd.Timestamp(etf_close.index[-1])
+    spy_now = float(spy.iloc[-1])
+    above200 = spy_now > float(spy.tail(200).mean())
+    above50 = spy_now > float(spy.tail(50).mean())
+    vix_now = float(vix_series.dropna().iloc[-1]) if (vix_series is not None and len(vix_series.dropna())) else 18.0
+
+    cols = list(close_stk.columns)
+    P91 = close_stk.tail(91).to_numpy(dtype=float)
+    P50 = P91[-50:]
+    valid_b = np.isfinite(P50[-1]) & (np.isfinite(P50).sum(axis=0) >= 35)
+    breadth50 = float(np.mean(P50[-1, valid_b] > np.nanmean(P50[:, valid_b], axis=0))) if valid_b.sum() >= 20 else 0.55
+
+    if above200 and above50 and vix_now < 25.0:
+        eq_budget = 0.96
+    elif above200 and vix_now < 30.0:
+        eq_budget = 0.72
+    elif (not above200) and above50 and vix_now < 22.0 and breadth50 > 0.52:
+        eq_budget = 0.40
+    else:
+        eq_budget = 0.0
+
+    def_park: Dict[str, float] = {}
+    for tk, lb, wt in (("GLD", 100, 0.28), ("UUP", 63, 0.28), ("TLT", 100, 0.22)):
+        if tk in etf_close.columns and len(etf_close[tk].dropna()) >= lb:
+            s = etf_close[tk].ffill().tail(lb).to_numpy(dtype=float)
+            if np.isfinite(s[-1]) and s[-1] > float(np.nanmean(s)):
+                def_park[tk] = wt
+
+    def _finish(picks: Dict[str, float]) -> Dict[str, float]:
+        out = dict(picks)
+        rem = max(0.0, MAX_TOTAL - sum(out.values()))
+        if rem > 0.02:
+            td = sum(def_park.values())
+            if td > 0:
+                sc_d = min(1.0, rem / td) if td > rem else (rem / MAX_TOTAL)
+                for dk, dv in def_park.items():
+                    out[dk] = out.get(dk, 0.0) + dv * sc_d
+            left = max(0.0, MAX_TOTAL - sum(out.values()))
+            if left > 0.005:
+                out[SAFE] = out.get(SAFE, 0.0) + left
+        return out
+
+    if eq_budget <= 0.0 or P91.shape[0] < 91:
+        return _finish({}), {"p60_eq_budget": 0.0}
+
+    # Load cached SEC PIT CSV strictly filtered to FiledDate <= asof
+    if _SEC_PIT_DF_CACHE is None:
+        sec_p = Path(__file__).resolve().parent / "dashboard" / "data" / "sec_pit_fundamentals.csv"
+        if sec_p.exists():
+            df_s = pd.read_csv(sec_p)
+            df_s["FiledDate"] = pd.to_datetime(df_s["FiledDate"], errors="coerce")
+            _SEC_PIT_DF_CACHE = df_s.dropna(subset=["Ticker", "FiledDate"]).sort_values(["Ticker", "FiledDate"])
+        else:
+            _SEC_PIT_DF_CACHE = pd.DataFrame(columns=["Ticker", "FiledDate", "GPA", "SUE_YOY"])
+
+    sue_arr = np.full(len(cols), np.nan)
+    gpa_arr = np.full(len(cols), np.nan)
+    if len(_SEC_PIT_DF_CACHE):
+        sub_sec = _SEC_PIT_DF_CACHE[_SEC_PIT_DF_CACHE["FiledDate"] <= asof]
+        if len(sub_sec):
+            latest = sub_sec.groupby("Ticker", as_index=False).last()
+            sue_map = dict(zip(latest["Ticker"].astype(str).str.upper(), pd.to_numeric(latest["SUE_YOY"], errors="coerce")))
+            gpa_map = dict(zip(latest["Ticker"].astype(str).str.upper(), pd.to_numeric(latest["GPA"], errors="coerce")))
+            for i, tk in enumerate(cols):
+                v_s = sue_map.get(tk.upper())
+                v_g = gpa_map.get(tk.upper())
+                if v_s is not None and math.isfinite(float(v_s)):
+                    sue_arr[i] = float(v_s)
+                if v_g is not None and math.isfinite(float(v_g)):
+                    gpa_arr[i] = float(v_g)
+
+    def _zs(a: np.ndarray) -> np.ndarray:
+        out = np.full_like(a, np.nan)
+        ok = np.isfinite(a)
+        if ok.sum() < 20:
+            return out
+        vals = a[ok]
+        lo, hi = np.percentile(vals, [2, 98])
+        cl = np.clip(vals, lo, hi)
+        sd = float(np.std(cl))
+        if sd > 1e-9:
+            out[ok] = (cl - float(np.mean(cl))) / sd
+        return out
+
+    ok_r = np.isfinite(P91[1:]) & np.isfinite(P91[:-1]) & (P91[:-1] > 1.0)
+    R90 = np.where(ok_r, P91[1:] / np.where(ok_r, P91[:-1], 1.0) - 1.0, np.nan)
+    spy_r90 = spy.pct_change().tail(90).fillna(0.0).to_numpy(dtype=float)
+    ok_id = np.isfinite(R90).sum(axis=0) >= 87
+    picks: Dict[str, float] = {}
+    if len(spy_r90) == 90 and ok_id.sum() >= 25:
+        Rs = np.nan_to_num(R90[:, ok_id], nan=0.0)
+        ms = spy_r90 - spy_r90.mean()
+        beta = np.clip((ms @ (Rs - Rs.mean(axis=0, keepdims=True))) / max(float(np.dot(ms, ms)), 1e-10), -0.5, 3.0)
+        Y = np.cumsum(np.log1p(np.clip(Rs - np.outer(spy_r90, beta), -0.45, 0.80)), axis=0)
+        x = np.arange(90, dtype=float)
+        xm = x - x.mean()
+        ym = Y - Y.mean(axis=0, keepdims=True)
+        sl = (xm @ ym) / max(float(np.dot(xm, xm)), 1e-10)
+        r2 = np.clip(1.0 - np.sum((ym - np.outer(xm, sl)) ** 2, axis=0) / np.maximum(np.sum(ym ** 2, axis=0), 1e-10), 0.0, 1.0)
+        id_full = np.full(len(cols), np.nan)
+        id_full[ok_id] = (np.exp(np.clip(sl * 252.0, -4.0, 4.0)) - 1.0) * r2
+        z_id = _zs(id_full)
+        z_sue = _zs(sue_arr)
+        z_gpa = _zs(gpa_arr)
+        sc = 0.60 * z_id + 0.22 * np.nan_to_num(z_sue, nan=0.0) + 0.18 * np.nan_to_num(z_gpa, nan=0.0)
+        gi = np.where(np.isfinite(z_id))[0]
+        top15 = gi[np.argsort(sc[gi])[-15:]]
+        per = eq_budget / len(top15)
+        picks = {cols[int(i)]: per for i in top15}
+    return _finish(picks), {"p60_eq_budget": round(eq_budget, 2), "p60_sec_valid": int(np.isfinite(sue_arr).sum())}
+
+
+def compute_p57_smooth_ibit_sleeve(
+    ibit_series: pd.Series | None,
+    etf_close: pd.DataFrame,
+) -> Dict[str, float]:
+    """Causal Phase 57 CR1_BTC_CLENOW_R2_SMOOTH:
+    Requires IBIT/BTC > SMA50 AND smooth Clenow R^2 > 0.25 (eliminates choppy crypto-winter whipsaws!),
+    vol-scaled to 26% target vol; idle parks in trending GLD / UUP / SHY.
+    """
+    if ibit_series is None or len(ibit_series.dropna()) < 92:
+        return {SAFE: MAX_TOTAL}
+    s = ibit_series.dropna().tail(95).to_numpy(dtype=float)
+    if len(s) < 90 or not np.all(np.isfinite(s)) or np.any(s <= 0):
+        return {SAFE: MAX_TOTAL}
+    s50 = float(np.mean(s[-50:]))
+    dr20 = s[-21:][1:] / s[-21:][:-1] - 1.0
+    rv20 = max(0.32, float(np.std(dr20, ddof=1)) * math.sqrt(252.0))
+
+    def _sr2(arr: np.ndarray) -> Tuple[float, float]:
+        y = np.log(arr)
+        x = np.arange(len(y), dtype=float)
+        xm = x - x.mean()
+        ym = y - y.mean()
+        sl = float(np.dot(xm, ym)) / max(float(np.dot(xm, xm)), 1e-10)
+        r2 = max(0.0, min(1.0, 1.0 - float(np.sum((ym - xm * sl) ** 2)) / max(float(np.sum(ym ** 2)), 1e-10)))
+        return sl * 252.0, r2
+
+    sl45, r2_45 = _sr2(s[-45:])
+    sl90, r2_90 = _sr2(s[-90:])
+    out: Dict[str, float] = {}
+    if s[-1] > s50 and ((sl45 > 0.15 and r2_45 > 0.25) or (sl90 > 0.15 and r2_90 > 0.30)):
+        out["IBIT"] = min(0.85, 0.26 / rv20)
+    rem = max(0.0, MAX_TOTAL - sum(out.values()))
+    if rem > 0.15 and etf_close is not None:
+        if "GLD" in etf_close.columns and len(etf_close["GLD"].dropna()) >= 100:
+            g = etf_close["GLD"].ffill().tail(100).to_numpy(dtype=float)
+            if np.isfinite(g[-1]) and g[-1] > float(np.nanmean(g)):
+                out["GLD"] = min(0.32, rem * 0.42)
+    left = max(0.0, MAX_TOTAL - sum(out.values()))
+    if left > 0.005:
+        out[SAFE] = out.get(SAFE, 0.0) + left
+    return out
+
 
 
