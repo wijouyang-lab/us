@@ -133,14 +133,14 @@
 <section class="card" id="schoolsArenaCard">
   <div class="card-h">
     <div>
-      <h2>🏛️ 全球十大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
-      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特质量价值 / 格雷厄姆深度价值 / 芒格回购食人族 / 林奇成长 / 事件驱动PEAD / 海龟CTA / 达里奥全天候 / 机构对冲 / 红利低波 vs 自研量化 10 年同口径对比…</div>
+      <h2>🏛️ 全球 20 大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/芒格食人族/米勒维尼VCP/德鲁肯米勒/塔勒布杠铃/都铎·琼斯宏观/皮奥特罗斯基/邓普顿/耶鲁基金/永久组合/林奇中盘 vs 自研量化 10 年同口径对比…</div>
     </div>
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (16)</button>
+      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (26)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
-      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (5)</button>
-      <button type="button" class="ctrl-btn" data-sa="buffett">💎 巴菲特/食人族 &amp; 60/40账本</button>
+      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (9)</button>
+      <button type="button" class="ctrl-btn" data-sa="buffett">💎 四大选股实单 &amp; 60/40账本</button>
       <button type="button" class="ctrl-btn" data-sa="dcf">📐 12强活公式 DCF 估值台</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
       <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 12强深度投委会</button>
@@ -1856,8 +1856,15 @@ function initCurveChart(race){
           +`</div>`
           +`<div class="muted small" style="margin-top:6px">🔄 2026 季度调仓审计记录：${rLogs}</div></div>`;
       }
+      const gHold=arenaData.greenblatt_live_holdings||[];
+      const vHold=arenaData.minervini_live_holdings||[];
       const subBar=`<div style="padding:10px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">`
-        +`<div style="display:flex;gap:6px;flex-wrap:wrap" id="holdSubTabs"><button type="button" class="ctrl-btn ${holdSubTab==='buffett'?'on':''}" data-hs="buffett">🏛️ 巴菲特护城河 Top-20 (10Y +21.0%)</button><button type="button" class="ctrl-btn ${holdSubTab==='cannibal'?'on':''}" data-hs="cannibal">🔥 芒格超级回购食人族 Top-20 (10Y +23.1%)</button></div>`
+        +`<div style="display:flex;gap:6px;flex-wrap:wrap" id="holdSubTabs">`
+        +`<button type="button" class="ctrl-btn ${holdSubTab==='buffett'?'on':''}" data-hs="buffett">🏛️ 巴菲特护城河 Top-20 (10Y +21.0%)</button>`
+        +`<button type="button" class="ctrl-btn ${holdSubTab==='cannibal'?'on':''}" data-hs="cannibal">🔥 芒格食人族 Top-20 (10Y +23.1%)</button>`
+        +`<button type="button" class="ctrl-btn ${holdSubTab==='greenblatt'?'on':''}" data-hs="greenblatt">🪄 格林布拉特神奇公式 Top-20 (10Y +27.0%)</button>`
+        +`<button type="button" class="ctrl-btn ${holdSubTab==='minervini'?'on':''}" data-hs="minervini">📈 米勒维尼 SEPA+VCP (2026 +58.7%)</button>`
+        +`</div>`
         +`<span class="muted small">截至 ${esc(bBlend.asof_date||arenaData.asof_date||'—')} · SEC PIT 实单 · 仅影子观察不改实盘</span></div>`;
       if(holdSubTab==='buffett'){
         const banner=`<div style="padding:2px 16px 8px" class="small"><span class="muted"><strong>60% X16_THERM + 40% 巴菲特实时目标：</strong>量化 60% 腿（<code>${esc(bBlend.x16_regime||'—')}</code>）<strong>${xLegs}</strong> ｜ 巴菲特 40% 腿下方 20 股各占 <strong>1.96%</strong>（合计 39.2%）｜ 现金缓冲 ${fNum(bBlend.cash_buffer_pct,1)}%</span></div>`;
@@ -1877,8 +1884,8 @@ function initCurveChart(race){
         wrap.innerHTML=ledgerHtml+subBar+banner+`<table><thead><tr>`
           +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">纯巴菲特权重</th><th style="text-align:right">60/40融合权重</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">现金流质量</th><th style="text-align:right">126日波动</th><th style="text-align:right">护城河综合分</th>`
           +`</tr></thead><tbody>${trs||'<tr><td colspan="11" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
-      } else {
-        const banner=`<div style="padding:2px 16px 8px" class="small"><span class="muted"><strong>🔥 芒格/辛格尔顿超级回购食人族（10Y 年化 +23.1% · 终值 $397,153 · 与 X16 相关性仅 +0.26）：</strong>严选 SEC 真实净股本缩减 &gt;1.5%/年 + 高自由现金流 + 高毛利资产比 Top-20（右侧三核权重为 <code>50% X16 + 25% 食人族 + 25% 巴菲特</code> 配置比例）</span></div>`;
+      } else if(holdSubTab==='cannibal'){
+        const banner=`<div style="padding:2px 16px 8px" class="small"><span class="muted"><strong>🔥 芒格/辛格尔顿超级回购食人族（10Y 年化 +23.1% · 终值 $397,187 · 与 X16 相关性仅 +0.26）：</strong>严选 SEC 真实净股本缩减 &gt;1.5%/年 + 高自由现金流 + 高毛利资产比 Top-20（右侧三核权重为 <code>50% X16 + 25% 食人族 + 25% 巴菲特</code> 配置比例）</span></div>`;
         const trs=cHold.map(h=>`<tr>`
           +`<td><strong>#${esc(h.rank)}</strong></td>`
           +`<td><strong>${esc(h.ticker)}</strong></td>`
@@ -1895,6 +1902,39 @@ function initCurveChart(race){
         wrap.innerHTML=ledgerHtml+subBar+banner+`<table><thead><tr>`
           +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">年净回购缩股率</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">126日波动</th><th style="text-align:right">纯食人族权重</th><th style="text-align:right">三核25%权重</th><th style="text-align:right">食人族综合分</th>`
           +`</tr></thead><tbody>${trs||'<tr><td colspan="11" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
+      } else if(holdSubTab==='greenblatt'){
+        const banner=`<div style="padding:2px 16px 8px" class="small"><span class="muted"><strong>🪄 乔尔·格林布拉特神奇公式（传统价值流派第 1 名 · 10Y 年化 +27.0% · 夏普 1.123 · 盲测 0.952 · 终值 $541,488 · 与 X16 相关仅 +0.30）：</strong>纯 SEC PIT 资本回报率 (GPA+CFQ) 排名 45% + 自由现金流收益率排名 45% + Sloan 应计防雷 10% · 季度调仓、0择时</span></div>`;
+        const trs=gHold.map(h=>`<tr>`
+          +`<td><strong>#${esc(h.rank)}</strong></td>`
+          +`<td><strong>${esc(h.ticker)}</strong></td>`
+          +`<td><span class="badge baseline">${esc(h.sector)}</span></td>`
+          +`<td style="text-align:right">$${fNum(h.close_usd,2)}</td>`
+          +`<td style="text-align:right;font-weight:700">${fNum(h.weight_pct,1)}%</td>`
+          +`<td style="text-align:right;font-weight:700;color:#b91c1c">${h.gpa_pct!=null?fNum(h.gpa_pct,1)+'%':'—'}</td>`
+          +`<td style="text-align:right;font-weight:700;color:#b91c1c">${h.fcf_yield_pct!=null?fNum(h.fcf_yield_pct,2)+'%':'—'}</td>`
+          +`<td style="text-align:right">${h.sloan_accrual!=null?fNum(h.sloan_accrual,3):'—'}</td>`
+          +`<td style="text-align:right">${h.vol126_pct!=null?fNum(h.vol126_pct,1)+'%':'—'}</td>`
+          +`<td style="text-align:right;font-weight:800;color:#b91c1c">${fNum(h.magic_score,1)}</td>`
+          +`</tr>`).join('');
+        wrap.innerHTML=ledgerHtml+subBar+banner+`<table><thead><tr>`
+          +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">等权权重</th><th style="text-align:right">毛利/资产 GPA</th><th style="text-align:right">FCF 收益率</th><th style="text-align:right">Sloan 应计质量</th><th style="text-align:right">126日波动</th><th style="text-align:right">神奇公式总分</th>`
+          +`</tr></thead><tbody>${trs||'<tr><td colspan="10" class="muted">暂无持仓数据</td></tr>'}</tbody></table>`;
+      } else {
+        const s2n=vHold.length?vHold[0].stage2_breadth_n:0;
+        const banner=`<div style="padding:2px 16px 8px" class="small"><span class="muted"><strong>📈 马克·米勒维尼 SEPA 第二阶段 + VCP 波动率收缩突破（10Y 年化 +26.8% · 盲测夏普 1.022 超越 X16 · 2026 YTD +58.7%）：</strong>当前全市场通过严格第二阶段均线模板 (<code>P&gt;MA50&gt;MA150&gt;MA200向上</code>) 的标的共 <strong>${esc(s2n)}</strong> 只，按 <code>Vol10/Vol50</code> 收缩紧度 + 6M相对强势 + 利润加速精选前 15 强</span></div>`;
+        const trs=vHold.map(h=>`<tr>`
+          +`<td><strong>#${esc(h.rank)}</strong></td>`
+          +`<td><strong>${esc(h.ticker)}</strong></td>`
+          +`<td><span class="badge baseline">${esc(h.sector)}</span></td>`
+          +`<td style="text-align:right">$${fNum(h.close_usd,2)}</td>`
+          +`<td style="text-align:right;font-weight:700">${fNum(h.weight_pct,1)}%</td>`
+          +`<td style="text-align:right;font-weight:800;color:${Number(h.vcp_ratio)<0.8?'#b91c1c':'inherit'}">${fNum(h.vcp_ratio,2)}x</td>`
+          +`<td style="text-align:right;font-weight:700;color:${colRet(h.rs_6m_pct)}">${fPct(h.rs_6m_pct,1)}</td>`
+          +`<td style="text-align:right">${fPct(h.pct_from_52w_hi,1)}</td>`
+          +`</tr>`).join('');
+        wrap.innerHTML=ledgerHtml+subBar+banner+`<table><thead><tr>`
+          +`<th>排名</th><th>代码</th><th>GICS 行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">目标权重</th><th style="text-align:right">VCP 收缩比 (Vol10/50)</th><th style="text-align:right">6M 相对强势</th><th style="text-align:right">距 52 周新高</th>`
+          +`</tr></thead><tbody>${trs||'<tr><td colspan="8" class="muted">当前第二阶段广度不足，米勒维尼纪律自动现金防御</td></tr>'}</tbody></table>`;
       }
       wrap.querySelectorAll('button[data-hs]').forEach(b=>{
         b.addEventListener('click',()=>{ holdSubTab=b.dataset.hs; render(); });
@@ -2101,11 +2141,12 @@ function initCurveChart(race){
         am.legs.forEach(l=>{ allocWeights[l.id]=Number(l.default_w||0); });
       }
       const presets=[
-        {k:'def', lbl:'🛡️ 极稳防守', w:{OURS_X16_THERM_LIVE:50,OURS_P78_TRAD_4PILLAR:0,SCHOOL_BUFFETT_QUALITY_VAL:0,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:20,SCHOOL_ADAPTIVE_RISK_PARITY:30,SCHOOL_HEDGE_FUND_LS_CORE:0}},
-        {k:'buf', lbl:'💎 巴菲特+量化 60/40', w:{OURS_X16_THERM_LIVE:60,OURS_P78_TRAD_4PILLAR:0,SCHOOL_BUFFETT_QUALITY_VAL:40,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
-        {k:'can', lbl:'🔥 食人族+量化三核', w:{OURS_X16_THERM_LIVE:50,OURS_P78_TRAD_4PILLAR:0,SCHOOL_BUFFETT_QUALITY_VAL:25,SCHOOL_SHAREHOLDER_CANNIBAL:25,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
-        {k:'all', lbl:'🏛️ 四流派终极联盟', w:{OURS_X16_THERM_LIVE:0,OURS_P78_TRAD_4PILLAR:45,SCHOOL_SHAREHOLDER_CANNIBAL:25,SCHOOL_BUFFETT_QUALITY_VAL:15,SCHOOL_ADAPTIVE_RISK_PARITY:15,SCHOOL_LYNCH_GARP_GROWTH:0,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
-        {k:'grw', lbl:'🚀 进攻复利', w:{OURS_X16_THERM_LIVE:0,OURS_P78_TRAD_4PILLAR:40,SCHOOL_BUFFETT_QUALITY_VAL:30,SCHOOL_LYNCH_GARP_GROWTH:30,SCHOOL_TURTLE_CTA_TREND:0,SCHOOL_ADAPTIVE_RISK_PARITY:0,SCHOOL_HEDGE_FUND_LS_CORE:0}},
+        {k:'fort', lbl:'🏰 四柱终极堡垒 (SR 1.41)', w:{OURS_X16_THERM_LIVE:40,SCHOOL_GREENBLATT_MAGIC:25,SCHOOL_TALEB_BARBELL_CONVEX:20,SCHOOL_PTJ_GLOBAL_MACRO:15}},
+        {k:'vcp', lbl:'🔥 攻守三核+VCP (OOS 1.30)', w:{OURS_X16_THERM_LIVE:35,SCHOOL_GREENBLATT_MAGIC:30,SCHOOL_TALEB_BARBELL_CONVEX:20,SCHOOL_MINERVINI_SEPA_VCP:15}},
+        {k:'max1x', lbl:'🚀 零杠杆+25.4%大师盟', w:{OURS_X16_THERM_LIVE:25,SCHOOL_GREENBLATT_MAGIC:30,SCHOOL_MINERVINI_SEPA_VCP:25,SCHOOL_MIDCAP_HIDDEN_CHAMPS:20}},
+        {k:'leg', lbl:'🏛️ 纯大师(0%X16)', w:{SCHOOL_GREENBLATT_MAGIC:30,SCHOOL_TALEB_BARBELL_CONVEX:25,SCHOOL_MINERVINI_SEPA_VCP:25,SCHOOL_PTJ_GLOBAL_MACRO:20}},
+        {k:'buf', lbl:'💎 巴菲特+量化 60/40', w:{OURS_X16_THERM_LIVE:60,SCHOOL_BUFFETT_QUALITY_VAL:40}},
+        {k:'can', lbl:'🔥 食人族+量化三核', w:{OURS_X16_THERM_LIVE:50,SCHOOL_BUFFETT_QUALITY_VAL:25,SCHOOL_SHAREHOLDER_CANNIBAL:25}},
       ];
       wrap.innerHTML=`<div style="padding:12px 16px">`
         +`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">`

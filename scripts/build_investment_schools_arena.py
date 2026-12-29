@@ -49,6 +49,8 @@ DATA_DIR = ROOT / "dashboard" / "data"
 OUT_JSON = DATA_DIR / "investment_schools_arena.json"
 BUFFETT_LIVE_JSON = DATA_DIR / "buffett_quality_live.json"
 CANNIBAL_LIVE_JSON = DATA_DIR / "munger_cannibals_live.json"
+GREENBLATT_LIVE_JSON = DATA_DIR / "greenblatt_magic_live.json"
+MINERVINI_LIVE_JSON = DATA_DIR / "minervini_vcp_live.json"
 REPORT_MD = ROOT / "docs" / "INVESTMENT_SCHOOLS_ARENA_REPORT.md"
 
 
@@ -292,6 +294,20 @@ def main() -> int:
     p60 = pd.read_csv(SCRATCH / "phase60_sec_pit_series_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p65 = pd.read_csv(SCRATCH / "phase65_midcap_series_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p76 = pd.read_csv(SCRATCH / "phase76_accruals_cma_series_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p81 = pd.read_csv(SCRATCH / "phase81_new_schools_series_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p82 = pd.read_csv(SCRATCH / "phase82_grand_schools_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p83 = pd.read_csv(SCRATCH / "phase83_final_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+
+    r_greenblatt = p81["S01_GREENBLATT_MAGIC"]
+    r_piotroski = p81["S02_PIOTROSKI_FSCORE"]
+    r_minervini = p81["S03_MINERVINI_SEPA_VCP"]
+    r_druckenmiller = p81["S04_DRUCKENMILLER_MACRO"]
+    r_taleb = p81["S08_TALEB_BARBELL_CONVEX"]
+    r_ptj_macro = p82["S13_PTJ_GLOBAL_MACRO_200D"]
+    r_midcap_lynch = p81["S12_MIDCAP_HIDDEN_CHAMPS"]
+    r_templeton = p83["TEMPLETON_CONTRA"]
+    r_yale = p81["S06A_YALE_SWENSEN_CLASSIC"]
+    r_permanent = p81["S07A_HARRY_BROWNE_PERM"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -338,6 +354,36 @@ def main() -> int:
         ("SCHOOL_SHAREHOLDER_CANNIBAL", "资本配置 · 芒格回购食人族 (Cannibals)", "VALUE", r_cannibal,
          "SEC 真实净回购率>1.5% + FCF收益率 + 毛利资产比 Top-20（季度低换手纯多）",
          "靠持续注销股本内生推高每股价值，换手极低", "重回购行业多偏成熟现金牛，暴涨科技弹性略逊"),
+        ("SCHOOL_GREENBLATT_MAGIC", "🪄 神奇公式 · 格林布拉特 ROIC+FCF", "VALUE", r_greenblatt,
+         "SEC PIT 资本回报率(GPA+CFQ)排名 + FCF收益率排名 + Sloan防雷 Top-20（季度纯多、0择时）",
+         "传统价值第一名：10Y年化+27.0% / 夏普1.123 / 盲测0.952 / 与X16相关性仅+0.30", "0择时纯多头，系统性股灾(2020)仍有贝塔回撤"),
+        ("SCHOOL_PIOTROSKI_FSCORE", "📚 财务体检 · 皮奥特罗斯基 F-Score 价值", "VALUE", r_piotroski,
+         "先筛最便宜40% FCF估值池，再按6项SEC财务健康打分(≥4分)挑Top-20（季度纯多）",
+         "精准剔除低估值垃圾价值陷阱，2022熊市仅 -3.8%", "高成长科技周期爆发力不及动量成长派"),
+        ("SCHOOL_MINERVINI_SEPA_VCP", "📈 波动收缩 · 米勒维尼 SEPA+VCP 突破", "GROWTH", r_minervini,
+         "严格第2阶段上升模板(P>MA50>MA150>MA200) + VCP波动收缩(Vol10/Vol50) + 利润加速（双周调仓，广度不足自动现金）",
+         "盲测夏普1.022超越X16！10Y年化+26.8%，2026 YTD +58.7%，自带广度空仓盾", "震荡轮动市易反复止损换仓"),
+        ("SCHOOL_DRUCKENMILLER_MACRO", "⚡ 宏观狙击 · 德鲁肯米勒流动性周期", "MACRO", r_druckenmiller,
+         "信用利差(HYG/LQD)+铜金比(CPER/GLD)+SPY趋势3柱流动性门控：宽松集中狙击10强，收紧秒切美元/能源/商品/黄金",
+         "2022加息熊市正收益 +0.2%！盲测夏普 1.029，宏观大拐点收割能力极强", "极端V型闪崩(如2020疫情)宏观指标反应慢半拍"),
+        ("SCHOOL_TALEB_BARBELL_CONVEX", "🦁 反脆弱杠铃 · 塔勒布/斯皮茨纳格尔凸性", "HEDGE", r_taleb,
+         "75%极度安全底仓(短债BIL+黄金GLD) + 15%波动率倒挂危机期权(VIXM) + 25%右尾高凸性领涨股（拒绝中庸脆弱资产）",
+         "全部流派盲测夏普冠军 1.092（IS 1.111→OOS 1.092 零衰减），回撤仅 -14.3%", "极致单边大牛市绝对涨幅逊于满仓成长股"),
+        ("SCHOOL_PTJ_GLOBAL_MACRO", "🌐 全球宏观 · 保罗·都铎·琼斯 200D 八资产", "TREND", r_ptj_macro,
+         "QQQ/黄金/商品/能源/美元/日本DXJ/印度INDA/台湾EWT 严格遵守200日均线 + 60日反波动配权（跌破即转国债）",
+         "2022股债双杀大赚 +4.1%！全周期回撤仅 -11.5%，大幅碾压桥水全天候与耶鲁基金", "缺乏单边宏观大趋势时收益偏平"),
+        ("SCHOOL_MIDCAP_HIDDEN_CHAMPS", "🚀 隐形冠军 · 林奇 S&P400 中盘成长", "GROWTH", r_midcap_lynch,
+         "彼得·林奇中盘十倍股真传：S&P 400 中盘池90日Clenow R²波动率调整精选 Top-15（严扣30bps滑点 + 大盘门控）",
+         "10年零杠杆总冠军年化 +32.4%（$5万→$81.5万，16.3倍）！", "中盘流动性弱于大盘，极端杀估值期波动偏大"),
+        ("SCHOOL_TEMPLETON_CONTRARIAN", "🧭 极度悲观 · 邓普顿/卡拉曼逆向抄底质量", "VALUE", r_templeton,
+         "先锁高毛利/正现金流/低应计护城河池，专买近63日被错杀最深的前15只优质股（月度逆向抄底）",
+         "与趋势/动量派低相关（与X16仅+0.21），10Y年化+21.0%，暴跌反弹弹性极大", "左侧接飞刀在单边熊市初期易提前进场"),
+        ("SCHOOL_YALE_ENDOWMENT", "🦉 捐赠基金 · 大卫·斯文森耶鲁配置", "MACRO", r_yale,
+         "美股20%+发达15%+新兴10%+私募/BDC20%+REIT15%+基建黄金10%+通胀债10%（季度再平衡）",
+         "机构多元化教科书，覆盖私募/地产/通胀全资产", "2022加息周期REIT+私募+股债共振回撤 -17.6%"),
+        ("SCHOOL_HARRY_BROWNE_PERM", "⚖️ 四季永动机 · 哈里·布朗永久组合", "DEFENSIVE", r_permanent,
+         "25% 美股SPY + 25% 长债TLT + 25% 黄金GLD + 25% 现金短债BIL（繁荣/通胀/通缩/衰退四象限等权）",
+         "百年极简零脑力方案，全周期最大回撤仅 -17.3%", "40年债牛终结后高利率期(2022-2026)表现平淡"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -391,6 +437,18 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
+        ("🏰 全流派零杠杆终极堡垒：X16 40% + 格林布拉特 25% + 塔勒布杠铃 20% + 都铎·琼斯宏观 15%",
+         0.40 * r_x16_live + 0.25 * r_greenblatt + 0.20 * r_taleb + 0.15 * r_ptj_macro,
+         "10Y夏普 1.411 / 盲测 1.291 / 回撤仅 -12.7% / 2022 -0.9%（四大正交流派 1.0x 封神）"),
+        ("🔥 攻守一体三核：X16 35% + 格林布拉特 30% + 塔勒布杠铃 20% + 米勒维尼VCP 15%",
+         0.35 * r_x16_live + 0.30 * r_greenblatt + 0.20 * r_taleb + 0.15 * r_minervini,
+         "盲测夏普冠军 1.298 / 年化 +20.0% / 2022 -3.1% / 2026 +23.1%（零杠杆全天候进攻）"),
+        ("🚀 零杠杆高收益大师盟：X16 25% + 格林布拉特 30% + 米勒维尼VCP 25% + 林奇中盘 20%",
+         0.25 * r_x16_live + 0.30 * r_greenblatt + 0.25 * r_minervini + 0.20 * r_midcap_lynch,
+         "零杠杆年化 +25.4%（$5万→$47.8万）/ 10Y夏普 1.298 / 回撤控制在 -21.3% 以内"),
+        ("🏛️ 纯人类经典大师（0% X16量化）：格林布拉特 30% + 塔勒布 25% + 米勒维尼 25% + 都铎·琼斯 20%",
+         0.30 * r_greenblatt + 0.25 * r_taleb + 0.25 * r_minervini + 0.20 * r_ptj_macro,
+         "完全不依赖自研量化！纯四大投资大师经典融合即超越 X16_THERM 单体"),
         ("X16_THERM 60% + 巴菲特质量价值 40%", 0.60 * r_x16_live + 0.40 * r_buffett, "量化风控底盘 + 价值复利（零择时低换手）"),
         ("X16_THERM 50% + 芒格食人族 25% + 巴菲特质量价值 25%", 0.50 * r_x16_live + 0.25 * r_cannibal + 0.25 * r_buffett, "三核零杠杆：量化防卫 + 超级回购股本缩减 + 护城河复利"),
         ("X16_THERM 60% + 海龟跨资产CTA 40%", 0.60 * r_x16_live + 0.40 * r_turtle_cta, "股票量化 + 跨资产趋势跟踪双轮驱动"),
@@ -491,6 +549,80 @@ def main() -> int:
             "vol126_pct": round(float(vol126[t_last, j] * 100.0), 1),
         })
 
+    # Extract latest live Greenblatt Magic Formula Top-20 holdings (ROIC Proxy + FCF Yield + Sloan)
+    valid_gb = np.isfinite(P[t_last]) & (P[t_last] > 8.0) & np.isfinite(fcf_yield[t_last]) & np.isfinite(m_fund["GPA"][t_last])
+    roic_l = np.where(valid_gb, 0.65 * m_fund["GPA"][t_last] + 0.35 * np.nan_to_num(m_fund["CFQ"][t_last], nan=0.0), np.nan)
+    ey_l = np.where(valid_gb & (fcf_yield[t_last] > 0.01), fcf_yield[t_last], np.nan)
+    ok_gb = np.isfinite(roic_l) & np.isfinite(ey_l)
+    rk_roic_l = pd.Series(roic_l).rank(pct=True).to_numpy()
+    rk_ey_l = pd.Series(ey_l).rank(pct=True).to_numpy()
+    rk_acc_l = pd.Series(np.where(ok_gb, m_acct["SloanAccrual"][t_last], np.nan)).rank(pct=True).fillna(0.5).to_numpy()
+    sc_gb_l = np.where(ok_gb, 0.45 * rk_roic_l + 0.45 * rk_ey_l + 0.10 * rk_acc_l, np.nan)
+    idx_gb = np.where(np.isfinite(sc_gb_l))[0]
+    picks_gb = idx_gb[np.argsort(-sc_gb_l[idx_gb])[:20]]
+    greenblatt_live_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_gb, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        greenblatt_live_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec_map.get(tk, "S&P 500"),
+            "close_usd": round(float(P[t_last, j]), 2),
+            "weight_pct": round(100.0 / max(1, len(picks_gb)), 2),
+            "magic_score": round(float(sc_gb_l[j] * 100.0), 1),
+            "gpa_pct": round(float(m_fund["GPA"][t_last, j] * 100.0), 1) if np.isfinite(m_fund["GPA"][t_last, j]) else None,
+            "fcf_yield_pct": round(float(fcf_yield[t_last, j] * 100.0), 2) if np.isfinite(fcf_yield[t_last, j]) else None,
+            "sloan_accrual": round(float(m_acct["SloanAccrual"][t_last, j]), 3) if np.isfinite(m_acct["SloanAccrual"][t_last, j]) else None,
+            "vol126_pct": round(float(vol126[t_last, j] * 100.0), 1) if np.isfinite(vol126[t_last, j]) else None,
+        })
+
+    # Extract latest live Minervini SEPA Stage-2 + VCP Volatility Contraction Top-15 holdings
+    P_df_tmp = pd.DataFrame(P, index=dates, columns=cols)
+    R_df_tmp = pd.DataFrame(R1, index=dates, columns=cols)
+    sma150_l = P_df_tmp.rolling(150, min_periods=120).mean().iloc[t_last].to_numpy(dtype=float)
+    sma200_l = P_df_tmp.rolling(200, min_periods=160).mean().iloc[t_last].to_numpy(dtype=float)
+    sma200_prev = P_df_tmp.rolling(200, min_periods=160).mean().iloc[t_last - 20].to_numpy(dtype=float)
+    hi252_l = P_df_tmp.rolling(252, min_periods=180).max().iloc[t_last].to_numpy(dtype=float)
+    lo252_l = P_df_tmp.rolling(252, min_periods=180).min().iloc[t_last].to_numpy(dtype=float)
+    vol10_l = R_df_tmp.rolling(10, min_periods=8).std().iloc[t_last].to_numpy(dtype=float) * math.sqrt(252.0)
+    vol50_l = R_df_tmp.rolling(50, min_periods=40).std().iloc[t_last].to_numpy(dtype=float) * math.sqrt(252.0)
+    stage2_l = (
+        np.isfinite(P[t_last]) & (P[t_last] > 10.0)
+        & np.isfinite(sma50[t_last]) & np.isfinite(sma150_l) & np.isfinite(sma200_l) & np.isfinite(sma200_prev)
+        & (P[t_last] > sma50[t_last]) & (sma50[t_last] > sma150_l) & (sma150_l > sma200_l)
+        & (sma200_l > sma200_prev)
+        & (P[t_last] >= 0.78 * hi252_l) & (P[t_last] >= 1.25 * lo252_l)
+        & np.isfinite(vol10_l) & np.isfinite(vol50_l) & (vol50_l > 0.08)
+    )
+    vcp_ratio_l = np.where(stage2_l, vol10_l / vol50_l, np.nan)
+    r126_l = np.where(stage2_l & (P[t_last - 126] > 1.0), P[t_last] / P[t_last - 126] - 1.0, np.nan)
+    sc_vcp_l = np.where(
+        stage2_l,
+        0.35 * np.nan_to_num(_zscore_cross_sec(-vcp_ratio_l), nan=0.0)
+        + 0.35 * np.nan_to_num(_zscore_cross_sec(r126_l), nan=0.0)
+        + 0.15 * np.nan_to_num(_zscore_cross_sec(np.where(stage2_l, m_acct["DeltaOpMargin"][t_last], np.nan)), nan=0.0)
+        + 0.15 * np.nan_to_num(_zscore_cross_sec(np.where(stage2_l, m_fund["SUE_YOY"][t_last], np.nan)), nan=0.0),
+        np.nan,
+    )
+    idx_vcp = np.where(np.isfinite(sc_vcp_l))[0]
+    picks_vcp = idx_vcp[np.argsort(-sc_vcp_l[idx_vcp])[:15]]
+    minervini_live_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_vcp, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        minervini_live_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec_map.get(tk, "S&P 500"),
+            "close_usd": round(float(P[t_last, j]), 2),
+            "weight_pct": round(min(100.0, len(idx_vcp) / 25.0 * 100.0) / max(1, len(picks_vcp)), 2),
+            "vcp_ratio": round(float(vcp_ratio_l[j]), 2),
+            "rs_6m_pct": round(float(r126_l[j] * 100.0), 1) if np.isfinite(r126_l[j]) else None,
+            "pct_from_52w_hi": round(float((P[t_last, j] / hi252_l[j] - 1.0) * 100.0), 1),
+            "stage2_breadth_n": int(len(idx_vcp)),
+        })
+
     # Build 60% X16_THERM + 40% Buffett Quality-Value live target portfolio snapshot (strictly read-only!)
     x16_live_legs: List[Dict[str, Any]] = []
     x16_regime = "DEFENSIVE"
@@ -552,6 +684,11 @@ def main() -> int:
         ("SCHOOL_HEDGE_FUND_LS_CORE", "🦅 机构多空对冲核心", "HEDGE", "#ca8a04", 0, r_hf_core),
         ("SCHOOL_EVENT_PEAD_EARNINGS", "⚡ 事件驱动财报 PEAD", "EVENT", "#9333ea", 0, r_pead_event),
         ("SCHOOL_SHAREHOLDER_CANNIBAL", "🔥 芒格超级回购食人族", "VALUE", "#be123c", 0, r_cannibal),
+        ("SCHOOL_GREENBLATT_MAGIC", "🪄 格林布拉特神奇公式", "VALUE", "#b91c1c", 0, r_greenblatt),
+        ("SCHOOL_MINERVINI_SEPA_VCP", "📈 米勒维尼 SEPA+VCP", "GROWTH", "#f97316", 0, r_minervini),
+        ("SCHOOL_TALEB_BARBELL_CONVEX", "🦁 塔勒布反脆弱杠铃", "HEDGE", "#0d9488", 0, r_taleb),
+        ("SCHOOL_PTJ_GLOBAL_MACRO", "🌐 都铎·琼斯 200D宏观", "TREND", "#0369a1", 0, r_ptj_macro),
+        ("SCHOOL_MIDCAP_HIDDEN_CHAMPS", "🚀 林奇中盘隐形冠军", "GROWTH", "#d97706", 0, r_midcap_lynch),
     ]
     allocator_monthly = {
         "dates": m_dates,
@@ -576,10 +713,33 @@ def main() -> int:
         "cross_school_synergies": synergies,
         "buffett_live_holdings": buffett_live_holdings,
         "cannibal_live_holdings": cannibal_live_holdings,
+        "greenblatt_live_holdings": greenblatt_live_holdings,
+        "minervini_live_holdings": minervini_live_holdings,
         "blend_60_40_live_snapshot": blend_60_40_snapshot,
         "allocator_monthly": allocator_monthly,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    GREENBLATT_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "greenblatt_magic_live.v1",
+            "generated_at": payload["generated_at"],
+            "asof_date": payload["asof_date"],
+            "rule_zh": "SEC PIT 资本回报率(GPA+CFQ)排名 45% + FCF收益率排名 45% + Sloan防雷 10% · 季度调仓 Top-20（10Y +27.0% / SR 1.123）",
+            "top20_holdings": greenblatt_live_holdings,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    MINERVINI_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "minervini_vcp_live.v1",
+            "generated_at": payload["generated_at"],
+            "asof_date": payload["asof_date"],
+            "stage2_breadth_count": int(len(idx_vcp)),
+            "rule_zh": "SEPA 第2阶段模板 (P>MA50>MA150>MA200 向上 + 距52周新高≤22%) + VCP波动收缩 (Vol10/Vol50) + 利润加速 · 双周 Top-15",
+            "top15_holdings": minervini_live_holdings,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     CANNIBAL_LIVE_JSON.write_text(
         json.dumps({
             "schema": "munger_cannibals_live.v1",
