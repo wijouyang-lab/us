@@ -26,19 +26,17 @@ def _write_fixture(d: Path, scan_ts: str, rev_ts: str, dash_ts: str, broker_ts: 
     }), encoding="utf-8")
 
 
-def test_watchdog_christmas_holiday_no_false_alarm():
-    tmp = Path(tempfile.mkdtemp(dir=ROOT / ".pytest_tmp"))
+def test_watchdog_christmas_holiday_no_false_alarm(tmp_path):
     # Thu Dec 24 -> Mon Dec 28 morning (66h calendar, <10h NYSE trading hours -> MUST stay OK!)
-    _write_fixture(tmp, "2026-12-24T14:10:00Z", "2026-12-24T22:25:00Z", "2026-12-28T13:00:00Z", "2026-12-24T21:15:00Z")
-    res = wd.evaluate_watchdog(tmp, now_dt=datetime(2026, 12, 28, 13, 30, tzinfo=timezone.utc))
+    _write_fixture(tmp_path, "2026-12-24T14:10:00Z", "2026-12-24T22:25:00Z", "2026-12-28T13:00:00Z", "2026-12-24T21:15:00Z")
+    res = wd.evaluate_watchdog(tmp_path, now_dt=datetime(2026, 12, 28, 13, 30, tzinfo=timezone.utc))
     assert res["status"] == "OK" and res["alert_count"] == 0
 
 
-def test_watchdog_catches_broken_external_cron_and_kill_switch():
-    tmp = Path(tempfile.mkdtemp(dir=ROOT / ".pytest_tmp"))
+def test_watchdog_catches_broken_external_cron_and_kill_switch(tmp_path):
     # Missed 2 full weekdays (Mon Dec 14 -> Wed Dec 16 18:00 UTC = 52h > 32h SCAN critH!)
-    _write_fixture(tmp, "2026-12-14T14:10:00Z", "2026-12-15T22:25:00Z", "2026-12-16T17:50:00Z", "2026-12-16T16:00:00Z", ks=True)
-    res = wd.evaluate_watchdog(tmp, now_dt=datetime(2026, 12, 16, 18, 0, tzinfo=timezone.utc))
+    _write_fixture(tmp_path, "2026-12-14T14:10:00Z", "2026-12-15T22:25:00Z", "2026-12-16T17:50:00Z", "2026-12-16T16:00:00Z", ks=True)
+    res = wd.evaluate_watchdog(tmp_path, now_dt=datetime(2026, 12, 16, 18, 0, tzinfo=timezone.utc))
     assert res["status"] == "ALERT" and res["alert_count"] == 2
     by_id = {a["id"]: a["reason"] for a in res["alerts"]}
     assert by_id["scan_cron"] == "deadman_timeout"

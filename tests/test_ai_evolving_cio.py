@@ -41,7 +41,7 @@ def test_playbook_memory_clamps_unsafe_params_and_evolves_with_audit_trail(tmp_p
         encoding="utf-8",
     )
     pb1 = reflect_and_evolve_playbook(
-        asof_date="2026-12-29",
+        asof_date="2099-01-15",
         journal_path=j_path,
         playbook_path=pb_path,
     )
@@ -51,7 +51,7 @@ def test_playbook_memory_clamps_unsafe_params_and_evolves_with_audit_trail(tmp_p
     assert pb1["evolution_history"][0]["version"] == 2
 
     # 3. Verify same-day idempotency (second call on same asof_date must NOT inflate version!)
-    pb2 = reflect_and_evolve_playbook(asof_date="2026-12-29", journal_path=j_path, playbook_path=pb_path)
+    pb2 = reflect_and_evolve_playbook(asof_date="2099-01-15", journal_path=j_path, playbook_path=pb_path)
     assert pb2["version"] == 2
 
 
