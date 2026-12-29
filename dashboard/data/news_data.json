@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T12:51:44Z",
+  "generated_at": "2026-12-29T12:58:49Z",
   "market_news": [
+    {
+      "headline": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
+      "datetime": 1798548828,
+      "summary": "China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Treasury yields rise as investors await Fed Minutes",
       "source": "CNBC Top News",
@@ -64,6 +74,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
+      "datetime": 1798543431,
+      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
@@ -83,24 +111,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
-      "datetime": 1798541067,
-      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
@@ -393,17 +403,6 @@
           "reason": "能源/原油利好催化"
         }
       ]
-    },
-    {
-      "headline": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
-      "datetime": 1798478205,
-      "summary": "Megaspeed was charged with conspiring to transfer 576 Nvidia-powered servers worth $161.84 million that prosecutors allege were proceeds of crime.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "新加坡指控 Nvidia 前客户 Megaspeed 涉嫌犯罪所得逾 1.62 亿美元",
-      "sector_impacts": []
     },
     {
       "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
