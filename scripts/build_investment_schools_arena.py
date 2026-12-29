@@ -316,6 +316,8 @@ def main() -> int:
     p108 = pd.read_csv(SCRATCH / "phase108_antibeta_crisis_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p109 = pd.read_csv(SCRATCH / "phase109_global_carry_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p112 = pd.read_csv(SCRATCH / "phase112_grand_frontier_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p113 = pd.read_csv(SCRATCH / "phase113_midcap_volsurface_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p115 = pd.read_csv(SCRATCH / "phase115_facmom_pca_grand_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
     super13f_live = json.loads(f13_live_path.read_text(encoding="utf-8")) if f13_live_path.exists() else []
 
@@ -373,6 +375,15 @@ def main() -> int:
     r_masters_v2_1x = p112["M112_T2_PURE_MASTERS_1X"]
     r_purealpha_v2_p96a = p112["M112_T3_PURE_ALPHA_V2_P96A"]
     r_purealpha_v2_glac = p112["M112_T3_PURE_ALPHA_V2_GLAC"]
+    r_multicap_0beta = p113["S82D_MULTICAP_0BETA_1X"]
+    r_midcap_resid_mm = p113["S82B_MIDCAP_RESID_MM1X"]
+    r_4d_vix_shield = p113["S83A_4D_COND_LONGVOL_SHIELD"]
+    r_pca_statarb_21d = p115["S85C_PCA_STATARB_21D_LS"]
+    r_erc12_1x = p115["S84D_CAUSAL_ERC12_1X"]
+    r_ew12_1x = p115["S84E_EW12_0PARAM_1X"]
+    r_m115_sharpe_king = p115["M115_1X_P96A70_MC0B30"]
+    r_m115_diamond_v2 = p115["M115_1X_DIAMOND_V2"]
+    r_m115_purealpha_v3 = p115["M115_OV_PURE_ALPHA_V3_DIAM"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -527,6 +538,18 @@ def main() -> int:
         ("SCHOOL_REAL_ASSET_CARRY_MM", "🛢️ 实物套息 · 能源管道MLP+黄金+核电+农产品 (1.0x)", "MACRO", r_real_asset_carry,
          "0%美股大盘！AMLP(能源管道高息)+GLD+DBA+USL+URA+GDX+IGF+DBC 126日趋势前4强反波动配权 + MM-VIX刹车",
          "与美股SPY低相关(+0.25)！盲测夏普 0.704 / 2020新冠仅 -2.1% / 2022熊市正收益 +3.9% / 10年9胜", "商品低通胀周期收益相对温和(+8.3%)"),
+        ("SCHOOL_MULTICAP_0BETA_V3", "⚖️ 大中盘多因子零贝塔 V3 (1.0x 满额扣分红+融券)", "HEDGE", r_multicap_0beta,
+         "50%标普500四因子零贝塔(空SPY) + 50%标普400中盘AHXZ零贝塔(空MDY)，严格1.0x零保证金、满额扣75bps融券与分红",
+         "真零贝塔(cSPY +0.05)单体夏普 1.194 反超X16！年化 +11.0% / 2020新冠 +0.7% / 2022 +1.8% / 连续10年全胜(10/10)！", "需同时融券做空SPY与MDY，大盘单边暴涨期弹性弱于纯多头"),
+        ("SCHOOL_MIDCAP_RESID_MM1X", "🚀 中盘隐形冠军 · 波动率管理 (1.0x)", "GROWTH", r_midcap_resid_mm,
+         "在103只中盘隐形冠军残差最小相关12强上叠加 Moreira-Muir 14%目标波 + VIX倒挂防撞（闲钱吃国债息）",
+         "10Y夏普 1.025 / 年化 +17.7% / 2020新冠股灾从原版 -42.2% 砍至 -6.5%，与标普500大盘互补", "2022加息期中小盘估值收缩下回撤仍达 -12.7%"),
+        ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D波动率曲面危机多波盾 · VIXM+BTAL", "HEDGE", r_4d_vix_shield,
+         "监测^VIX9D/^VIX/^VIX3M/^VVIX四维曲面：仅在期限结构倒挂时做多中期VIX期货(VIXM)+反贝塔(BTAL)，平时全额停泊国债(0流血)",
+         "终极黑天鹅保险！2020新冠暴赚 +26.6% / 2025关税 +6.1% / 与SPY相关 -0.46 / 与EW6相关仅 +0.01 / 十年总收益为正(+1.8%)", "平时吃国债息不适合单独重仓，仅作5%-10%极端尾险护盾"),
+        ("SCHOOL_PCA_STATARB_21D", "🔬 统计套利 · 5因子PCA均值回归 (证伪对照)", "HEDGE", r_pca_statarb_21d,
+         "Avellaneda-Lee(2010 QF) 503只标普500成分股63日滚动5主成分PCA特质残差s-score多空对冲（满额扣20bps滑点+75bps融券）",
+         "与SPY和全天候近零相关(+0.09/-0.07)，2025关税正收益 +3.7%", "实证证伪：5日(-3.04)/10日(-1.70)/21日(-0.06)夏普全被20bps双边滑点吞噬，短周期PCA统套仅适合<1bps做市高频机构"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -580,6 +603,21 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
+        ("🏆 严格 1.0x 零保证金全历史夏普王（10Y夏普 1.575 / 卡玛 2.12 / 10/10全胜！）：70% P96A全天候 + 30% 大中盘零贝塔V3",
+         r_m115_sharpe_king,
+         "严格 ≤1.0x 零保证金！刷新全库非加密1.0x最高夏普 1.575 / 盲测 1.307 / 最大回撤 -5.87% / 2020新冠 +0.21% / 2022 +0.40% / 10年全胜！"),
+        ("💎 严格 1.0x 钻石堡垒 V2（全库卡玛第一 2.54 / 最大回撤 -4.28% / 10/10全胜！）：55% P96A + 30% 大中盘零贝塔 + 10% 负贝塔三联 + 5% VIXM多波盾",
+         r_m115_diamond_v2,
+         "严格 ≤1.0x 零保证金！10Y夏普 1.536 / 盲测 1.331 / 2020新冠逆势 +1.67% / 2022熊市逆势 +1.44% / 2025关税仅 -3.8% / 10年全胜！"),
+        ("👑 桥水 Pure Alpha 3.0 · 钻石叠层（10Y夏普 1.563 / 年化 +16.4% / 10/10全胜！）：钻石底仓 + 55% 大中盘零贝塔V3叠层",
+         r_m115_purealpha_v3,
+         "满额扣SPY/MDY分红与75bps融券！10Y夏普 1.563 / 盲测 1.347 / 卡玛 2.22 / 最大回撤 -7.38% / 2020新冠 +1.80% / 2022 +0.65% / 10年全胜！"),
+        ("🤖 12支柱纯因果等风险平价 ERC12（零人工权重！最大回撤 -4.27% / 卡玛 2.37 / 10/10全胜！）：12大正交1.0x支柱按126日协方差自动配权",
+         r_erc12_1x,
+         "100%纯算法零静态拟合！10Y夏普 1.417 / 盲测 1.212 / 回撤比ERC6砍半至 -4.27% / 2020新冠 +0.94% / 2022 +1.16% / 10年全胜！"),
+        ("🛡️ 零参数 1/12 全流派大一统 (1.0x 零拟合)：12大独立流派严格各占 8.33% 等权",
+         r_ew12_1x,
+         "零参数拟合终极分散验证！10Y夏普 1.437 / 盲测 1.215 / 年化 +12.5% / 最大回撤仅 -6.46% / 卡玛 1.94！"),
         ("👑 桥水 Pure Alpha 2.0 · 冰川叠层冠军（盲测夏普 1.40+ 全库历史第一 / 10/10全胜！）：(85% P96A+15%负贝塔) + 60% 多因子零贝塔V2叠层",
          r_purealpha_v2_glac,
          "全额扣SPY分红与75bps融券！10Y夏普 1.51+ / 盲测夏普突破 1.40 刷新全库纪录 / 年化 +15.0% / 最大回撤仅 -7.4% / 2022 +4.9% / 10年全胜！"),
@@ -1069,6 +1107,9 @@ def main() -> int:
         ("SCHOOL_MM_VIX_AHXZ_QUAL", "🛡️ MM-AHXZ波动率中性(1x)", "GROWTH", "#14b8a6", 0, r_ahxz_mm),
         ("SCHOOL_MF_0BETA_ALPHA_V2", "⚖️ 多因子零贝塔V2(1x)", "HEDGE", "#0284c7", 0, r_mf_0beta_v2),
         ("SCHOOL_REAL_ASSET_CARRY_MM", "🛢️ 实物套息MLP+金+核电", "MACRO", "#d97706", 0, r_real_asset_carry),
+        ("SCHOOL_MULTICAP_0BETA_V3", "⚖️ 大中盘零贝塔V3(1x)", "HEDGE", "#0369a1", 0, r_multicap_0beta),
+        ("SCHOOL_MIDCAP_RESID_MM1X", "🚀 中盘隐形冠军(MM 1x)", "GROWTH", "#e11d48", 0, r_midcap_resid_mm),
+        ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D曲面多波盾(VIXM)", "HEDGE", "#7c2d12", 0, r_4d_vix_shield),
     ]
     allocator_monthly = {
         "dates": m_dates,
