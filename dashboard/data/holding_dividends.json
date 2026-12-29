@@ -1,6 +1,6 @@
 {
   "schema": "holding_dividends.v1",
-  "generated_at": "2026-12-29T22:21:14Z",
+  "generated_at": "2026-12-29T22:36:01Z",
   "asof_date": "2026-12-29",
   "has_active_notice": true,
   "events": [
@@ -37,11 +37,11 @@
     "total_recent_div_csv_usd": 810.06,
     "pending_payout_broker_usd": 806.19,
     "paid_recent_broker_usd": 0,
-    "broker_equity_reported": 49537.19,
-    "csv_equity_reported": 49518.92,
-    "broker_equity_with_pending_div": 50343.38,
-    "csv_equity_with_total_div": 50328.98,
-    "total_return_with_div_pct": 0.69
+    "broker_equity_reported": 49690.79,
+    "csv_equity_reported": 49664.83,
+    "broker_equity_with_pending_div": 50496.98,
+    "csv_equity_with_total_div": 50474.89,
+    "total_return_with_div_pct": 0.99
   },
   "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；在途现金分红将于派息日（Pay Date）自动入账。"
 }
