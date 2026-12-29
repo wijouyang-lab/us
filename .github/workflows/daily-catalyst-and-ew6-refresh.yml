@@ -1,0 +1,85 @@
+name: Daily AI Event Catalyst & EW6 Blueprint Refresh
+
+on:
+  schedule:
+    # Mon-Fri 22:15 UTC (17:15 ET after US market close): refreshes read-only EW6 blueprint & AI Event Dual-Lock Radar
+    - cron: '15 22 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      notify_wechat:
+        description: '仅当事件催化标的触发量化双锁状态切换时推送微信 (true/false)'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-catalyst-ew6-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-shadow-blueprints:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install lightweight dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas yfinance
+
+      - name: Refresh Live 6-Pillar EW6 All-Weather Execution Blueprint (Read-Only Shadow)
+        run: |
+          python scripts/build_ew6_allweather_execution_sheet.py --ci
+
+      - name: Refresh Dual-Locked AI Event-Catalyst Stock Radar & Optional Flip Alert
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          NOTIFY_WECHAT: ${{ inputs.notify_wechat || 'true' }}
+        run: |
+          if [ "$NOTIFY_WECHAT" = "true" ]; then
+            python scripts/build_ai_event_catalyst_radar.py --ci --notify-wechat
+          else
+            python scripts/build_ai_event_catalyst_radar.py --ci
+          fi
+
+      - name: Commit & Push Updated Read-Only Shadow JSONs (Strict 2-File Scope)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json
+          if git diff --cached --quiet; then
+            echo "No changes to shadow blueprint JSONs."
+            exit 0
+          fi
+          # Scope guard: refuse if any unexpected file is staged
+          BAD=$(git diff --cached --name-only | grep -Ev '^dashboard/data/(ew6_allweather_execution_sheet|ai_event_catalyst_radar)\.json$' || true)
+          if [ -n "$BAD" ]; then
+            echo "ERROR: Unexpected staged files: $BAD"
+            exit 1
+          fi
+          git commit -m "chore(lab): daily refresh EW6 6-pillar blueprint & AI event catalyst dual-lock radar [skip ci]"
+          for i in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed cleanly on attempt $i"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "ERROR: Failed to push after 3 retries"
+          exit 1

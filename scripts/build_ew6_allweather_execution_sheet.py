@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""Phase 104: Live Actionable 6-Pillar Zero-Parameter All-Weather Execution Blueprint (M95_EW6_VOLMGD_0PARAM_1X)
-+ Phase 102 After-Tax Efficiency Summary.
+"""Phase 104 (CI-Portable Edition): Live Actionable 6-Pillar Zero-Parameter All-Weather Execution Blueprint
+(M95_EW6_VOLMGD_0PARAM_1X) + Phase 102 After-Tax Efficiency Summary.
 
-Generates a 100% transparent, deduplicated, integer-share execution sheet for a $50,000 pure-cash (1.0x, 0 short, 0 margin)
-account across our 6 verified orthogonal pillars (16.67% each):
-  1. X16_THERM Live Quant (read-only from dashboard/data/x11_shadow_race.json)
-  2. MM-VIX Greenblatt Magic (greenblatt_magic_live.json x live Moreira-Muir 20D Vol-Scale)
-  3. MM-VIX Min-Corr Alpha 15 (min_corr_alpha_live.json x live Moreira-Muir 20D Vol-Scale)
-  4. Hard-Money Debasement (live 90d Clenow R2 x 60d Inv-Vol across GLD/SLV/CPER/URA/XLE/DBC/UUP/IBIT<=22%)
-  5. Taleb Antifragile Barbell (live BIL/GLD safe core + VIXM backwardation trigger + right-tail equity)
-  6. Rates-Curve & Inflation FI Macro (live TLT trend x TIP/IEF breakeven 4-quadrant fixed income)
+Runs identically BOTH locally AND on GitHub Actions ubuntu-latest (auto-fetches live 1-year OHLCV via yfinance
+when local SCRATCH caches are unavailable, with stale-while-revalidate safety).
 
 STRICTLY READ-ONLY SHADOW BLUEPRINT: NEVER modifies frozen live X16_THERM ledgers or broker configs!
 Outputs: dashboard/data/ew6_allweather_execution_sheet.json
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sys
@@ -23,7 +18,7 @@ import time
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -34,11 +29,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.build_strategy_history_tearsheets import load_merged_multiyear_panel
-
 SCRATCH = Path(r"C:\Users\ouyan\.gemini\antigravity\brain\fdcd9b92-2ce6-4b38-9184-6d44482fee4f\scratch")
 DATA_DIR = ROOT / "dashboard" / "data"
 OUT_JSON = DATA_DIR / "ew6_allweather_execution_sheet.json"
+
+MACRO_ETFS = [
+    "BIL", "SHY", "IEF", "TLT", "TIP", "TBF", "GLD", "SLV", "CPER",
+    "XLE", "DBC", "UUP", "QQQ", "VIXM", "IBIT", "BTC-USD", "SPY",
+    "^VIX", "^VIX3M", "^MOVE", "^IRX",
+]
 
 
 def _clenow_r2_slope(series: pd.Series, window: int = 90) -> float:
@@ -57,61 +56,138 @@ def _clenow_r2_slope(series: pd.Series, window: int = 90) -> float:
     y_hat = y.mean() + slope * xm
     ss_res = float(np.sum((y - y_hat) ** 2))
     r2 = max(0.0, 1.0 - ss_res / max(ss_tot, 1e-12))
-    ann_slope = (math.exp(slope * 252.0) - 1.0)
-    return ann_slope * r2
+    return (math.exp(slope * 252.0) - 1.0) * r2
+
+
+def _load_macro_and_stock_prices(extra_tickers: List[str], force_yf: bool = False) -> Tuple[pd.DataFrame, Dict[str, float], float, str]:
+    """Returns (px_macro_df, latest_px_map, irx_now_pct, data_mode)."""
+    if not force_yf and (SCRATCH / "phase44_macro_cache.csv").exists() and (ROOT / "research_price_history_sp500_10y.csv").exists():
+        try:
+            from scripts.build_strategy_history_tearsheets import load_merged_multiyear_panel
+            close_stk, _, _, etf_close, irx_pct, _, _, _ = load_merged_multiyear_panel()
+            dates = etf_close.index
+            px_mac = pd.read_csv(SCRATCH / "phase44_macro_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
+            px_cta = pd.read_csv(SCRATCH / "phase71_macro_cta_etfs_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
+            px_vt = pd.read_csv(SCRATCH / "phase67_vol_term_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
+            px_all = pd.concat([etf_close, px_mac, px_cta, px_vt], axis=1)
+            px_all = px_all.loc[:, ~px_all.columns.duplicated()].reindex(dates).ffill()
+            latest_px: Dict[str, float] = {}
+            for c in px_all.columns:
+                v = px_all[c].iloc[-1]
+                if pd.notna(v) and float(v) > 0:
+                    latest_px[str(c).upper()] = round(float(v), 2)
+            for c in close_stk.columns:
+                v = close_stk[c].iloc[-1]
+                if pd.notna(v) and float(v) > 0:
+                    latest_px[str(c).upper()] = round(float(v), 2)
+            etf_raw_path = ROOT / "research_etf_10y_cache.csv"
+            if etf_raw_path.exists():
+                er = pd.read_csv(etf_raw_path, usecols=["Date", "Ticker", "Close"])
+                for tk, grp in er.groupby("Ticker"):
+                    vv = grp["Close"].dropna()
+                    if len(vv) and float(vv.iloc[-1]) > 0:
+                        latest_px[str(tk).upper()] = round(float(vv.iloc[-1]), 2)
+            return px_all, latest_px, round(float(irx_pct.iloc[-1]), 2), "local_10y_panel"
+        except Exception:
+            pass
+
+    import yfinance as yf
+    need = sorted(set(MACRO_ETFS + [t.upper() for t in extra_tickers if t]))
+    print(f"[CI/LIVE] Fetching 1-year live OHLCV via yfinance for {len(need)} EW6 blueprint tickers...")
+    raw = yf.download(need, period="1y", auto_adjust=True, progress=False, threads=True)
+    if raw is None or len(raw) == 0:
+        raise RuntimeError("yfinance returned empty DataFrame")
+    px = raw["Close"].copy() if isinstance(raw.columns, pd.MultiIndex) else raw.copy()
+    px.index = pd.to_datetime(px.index).tz_localize(None)
+    px = px.sort_index().ffill()
+    px.columns = [str(c).upper() for c in px.columns]
+    latest_px = {c: round(float(px[c].dropna().iloc[-1]), 2) for c in px.columns if len(px[c].dropna()) and float(px[c].dropna().iloc[-1]) > 0}
+    irx_now = round(float(px["^IRX"].dropna().iloc[-1]), 2) if "^IRX" in px.columns and len(px["^IRX"].dropna()) else 4.30
+    return px, latest_px, irx_now, "yfinance_live_1y"
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ci", action="store_true", help="Force lightweight live yfinance fetch (for GitHub Actions CI)")
+    args = ap.parse_args()
+
     t0 = time.time()
     print("=" * 116)
     print("PHASE 104: LIVE 6-PILLAR ZERO-PARAMETER ALL-WEATHER EXECUTION BLUEPRINT (M95_EW6_VOLMGD_0PARAM_1X)")
     print("=" * 116)
 
-    close_stk, _, _, etf_close, irx_pct, _, _, _ = load_merged_multiyear_panel()
-    dates = etf_close.index
-    asof_date = str(dates[-1].date())
-    irx_now = round(float(irx_pct.iloc[-1]), 2)
+    prev_payload: Dict[str, Any] = {}
+    if OUT_JSON.exists():
+        try:
+            prev_payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            prev_payload = {}
 
-    # Load unified latest prices across stocks + ETFs + macro caches
-    px_mac = pd.read_csv(SCRATCH / "phase44_macro_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
-    px_cta = pd.read_csv(SCRATCH / "phase71_macro_cta_etfs_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
-    px_vt = pd.read_csv(SCRATCH / "phase67_vol_term_cache.csv", index_col=0, parse_dates=True).reindex(dates).ffill()
-    px_all = pd.concat([etf_close, px_mac, px_cta, px_vt], axis=1)
-    px_all = px_all.loc[:, ~px_all.columns.duplicated()].reindex(dates).ffill()
-
-    # Load latest close price map (ETF + S&P 500 + IBIT if available in research_etf_10y_cache)
-    latest_px: Dict[str, float] = {}
-    for c in px_all.columns:
-        v = px_all[c].iloc[-1]
-        if pd.notna(v) and float(v) > 0:
-            latest_px[str(c).upper()] = round(float(v), 2)
-    for c in close_stk.columns:
-        v = close_stk[c].iloc[-1]
-        if pd.notna(v) and float(v) > 0:
-            latest_px[str(c).upper()] = round(float(v), 2)
-    etf_raw_path = ROOT / "research_etf_10y_cache.csv"
-    if etf_raw_path.exists():
-        er = pd.read_csv(etf_raw_path, usecols=["Date", "Ticker", "Close"])
-        for tk, grp in er.groupby("Ticker"):
-            v = grp["Close"].dropna().iloc[-1] if len(grp["Close"].dropna()) else np.nan
-            if pd.notna(v) and float(v) > 0:
-                latest_px[str(tk).upper()] = round(float(v), 2)
-    latest_px.setdefault("BIL", 91.50)
-    latest_px.setdefault("CASH_TBILL", 1.00)
-
-    # Read existing verified live JSONs (strictly read-only!)
     arena = json.loads((DATA_DIR / "investment_schools_arena.json").read_text(encoding="utf-8"))
-    vg = arena.get("vol_managed_live_gauge") or {}
-    mm_green_exp = float(vg.get("mm_greenblatt_exposure_pct", 82.4)) / 100.0
-    mm_minc_exp = float(vg.get("mm_mincorr_exposure_pct", 94.5)) / 100.0
-    vix_ratio = float(vg.get("vix_ratio", 0.92))
+    g_holds = arena.get("greenblatt_live_holdings") or []
+    mc_holds = arena.get("min_corr_live_holdings") or []
 
-    # =========================================================================
-    # COMPUTE EXACT LIVE WEIGHTS FOR EACH OF THE 6 ORTHOGONAL PILLARS (16.667% EACH)
-    # =========================================================================
+    # Read LIVE X16_THERM directly from x11_shadow_race.json first (strictly read-only!)
+    x16_legs: List[Dict[str, Any]] = []
+    x16_regime = "DEFENSIVE"
+    race_path = DATA_DIR / "x11_shadow_race.json"
+    if race_path.exists():
+        try:
+            rj = json.loads(race_path.read_text(encoding="utf-8"))
+            for st in rj.get("strategies", []):
+                if st.get("id") == "X16_THERM":
+                    x16_regime = str(st.get("regime", "DEFENSIVE"))
+                    x16_legs = list(st.get("top_holdings") or [])
+                    break
+        except Exception:
+            pass
+    if not x16_legs:
+        b60 = arena.get("blend_60_40_live_snapshot") or {}
+        x16_legs = list(b60.get("x16_live_legs") or [])
+        x16_regime = str(b60.get("x16_regime", x16_regime))
+
+    extra_tks = (
+        [str(h.get("ticker", "")).upper() for h in g_holds]
+        + [str(h.get("ticker", "")).upper() for h in mc_holds]
+        + [str(lg.get("ticker", "")).upper() for lg in x16_legs]
+    )
+
+    try:
+        px_all, latest_px, irx_now, data_mode = _load_macro_and_stock_prices(extra_tks, force_yf=args.ci)
+    except Exception as exc:
+        if prev_payload:
+            print(f"[STALE-WHILE-REVALIDATE] Upstream fetch failed ({exc}); preserving last valid JSON.")
+            prev_payload["degraded_cache_note"] = f"Preserved prior valid snapshot at {datetime.now(timezone.utc).isoformat()}: {exc}"
+            OUT_JSON.write_text(json.dumps(prev_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return 0
+        raise
+
+    asof_date = str(px_all.index[-1].date())
+    latest_px.setdefault("BIL", 91.50)
+
+    # Live VIX/VIX3M & Moreira-Muir 20D Vol-Scale computed dynamically from live prices!
+    vix_now = float(px_all["^VIX"].dropna().iloc[-1]) if "^VIX" in px_all.columns and len(px_all["^VIX"].dropna()) else 17.0
+    vix3m_now = float(px_all["^VIX3M"].dropna().iloc[-1]) if "^VIX3M" in px_all.columns and len(px_all["^VIX3M"].dropna()) else 18.5
+    vix_ratio = vix_now / max(1.0, vix3m_now)
+    vix_damper = 0.50 if vix_ratio > 1.05 else (0.75 if vix_ratio > 1.00 else 1.00)
+
+    def _basket_rv20(tks: List[str], fallback: float) -> float:
+        present = [t for t in tks if t in px_all.columns]
+        if len(present) < 5:
+            return fallback
+        sub_r = px_all[present].pct_change().iloc[-20:].mean(axis=1).dropna()
+        if len(sub_r) < 10:
+            return fallback
+        return max(0.06, float(sub_r.std() * math.sqrt(252.0)))
+
+    vg = arena.get("vol_managed_live_gauge") or {}
+    rv20_g = _basket_rv20([str(h["ticker"]).upper() for h in g_holds], float(vg.get("mm_greenblatt_rv20_pct", 17.0)) / 100.0)
+    rv20_mc = _basket_rv20([str(h["ticker"]).upper() for h in mc_holds], float(vg.get("mm_mincorr_rv20_pct", 14.8)) / 100.0)
+    mm_green_exp = min(1.0, max(0.10, (0.14 / rv20_g) * vix_damper))
+    mm_minc_exp = min(1.0, max(0.10, (0.14 / rv20_mc) * vix_damper))
+
     PILLAR_W = 1.0 / 6.0
     pillars_meta: List[Dict[str, Any]] = []
-    # Consolidated ticker book: ticker -> {weight_pct, asset_class, sources: list}
     book: Dict[str, Dict[str, Any]] = {}
 
     def add_pos(ticker: str, w_total_frac: float, asset_class: str, pillar_tag: str) -> None:
@@ -123,9 +199,7 @@ def main() -> int:
         book[tk]["weight_frac"] += w_total_frac
         book[tk]["sources"].append(f"{pillar_tag} ({w_total_frac * 100.0:.2f}%)")
 
-    # --- PILLAR 1: X16_THERM LIVE QUANT (Read-Only) ---
-    x16_legs = (arena.get("blend_60_40_live_snapshot") or {}).get("x16_live_legs") or []
-    x16_regime = (arena.get("blend_60_40_live_snapshot") or {}).get("x16_regime", "DEFENSIVE")
+    # Pillar 1: X16_THERM
     x16_inv = 0.0
     x16_desc_legs = []
     for lg in x16_legs:
@@ -144,8 +218,7 @@ def main() -> int:
         "regime_zh": f"{x16_regime}（" + (", ".join(x16_desc_legs) if x16_desc_legs else "100% BIL短债") + "）",
     })
 
-    # --- PILLAR 2: MM-VIX GREENBLATT MAGIC (Top-20 x Live Vol-Scale) ---
-    g_holds = arena.get("greenblatt_live_holdings") or []
+    # Pillar 2: MM-VIX Greenblatt
     g_used = 0.0
     for h in g_holds:
         tk = str(h.get("ticker", "")).upper()
@@ -158,11 +231,10 @@ def main() -> int:
     pillars_meta.append({
         "num": 2, "id": "SCHOOL_MM_VIX_GREENBLATT", "name_zh": "② MM-VIX 格林布拉特神奇公式",
         "target_pillar_pct": 16.67, "live_exposure_pct": round(mm_green_exp * 100.0, 1),
-        "regime_zh": f"持股 {mm_green_exp*100:.1f}% (Top-{len(g_holds)} 价值股) + BIL短债 {(1-mm_green_exp)*100:.1f}%",
+        "regime_zh": f"持股 {mm_green_exp*100:.1f}% (Top-{len(g_holds)} 价值股 · 20D波 {rv20_g*100:.1f}%) + BIL短债 {(1-mm_green_exp)*100:.1f}%",
     })
 
-    # --- PILLAR 3: MM-VIX MIN-CORR ALPHA 15 (Top-15 x Live Vol-Scale) ---
-    mc_holds = arena.get("min_corr_live_holdings") or []
+    # Pillar 3: MM-VIX Min-Corr 15
     mc_used = 0.0
     for h in mc_holds:
         tk = str(h.get("ticker", "")).upper()
@@ -175,16 +247,15 @@ def main() -> int:
     pillars_meta.append({
         "num": 3, "id": "SCHOOL_MM_VIX_MIN_CORR", "name_zh": "③ MM-VIX 最小相关 15 强",
         "target_pillar_pct": 16.67, "live_exposure_pct": round(mm_minc_exp * 100.0, 1),
-        "regime_zh": f"持股 {mm_minc_exp*100:.1f}% (Top-{len(mc_holds)} 去相关股) + BIL短债 {(1-mm_minc_exp)*100:.1f}%",
+        "regime_zh": f"持股 {mm_minc_exp*100:.1f}% (Top-{len(mc_holds)} 去相关股 · 20D波 {rv20_mc*100:.1f}%) + BIL短债 {(1-mm_minc_exp)*100:.1f}%",
     })
 
-    # --- PILLAR 4: HARD-MONEY DEBASEMENT (Live 90d Clenow R2 + 60d Inv-Vol, BTC->IBIT <=22%) ---
+    # Pillar 4: Hard-Money Debasement
     hm_univ = [c for c in ["GLD", "SLV", "CPER", "XLE", "DBC", "UUP", "BTC-USD"] if c in px_all.columns]
-    hm_active = []
-    hm_inv_v = {}
+    hm_active, hm_inv_v = [], {}
     for tk in hm_univ:
         s = px_all[tk].dropna()
-        if len(s) < 160:
+        if len(s) < 155:
             continue
         sma150 = float(s.iloc[-150:].mean())
         sl = _clenow_r2_slope(s, 90)
@@ -198,7 +269,6 @@ def main() -> int:
         scale = min(1.0, len(hm_active) / 4.0)
         for tk in hm_active:
             hm_w[tk] = (hm_inv_v[tk] / tot_iv) * scale
-        # Enforce strict <= 22% crypto cap and map BTC-USD -> IBIT ETF for brokerage execution
         if "BTC-USD" in hm_w and hm_w["BTC-USD"] > 0.22:
             excess = hm_w["BTC-USD"] - 0.22
             hm_w["BTC-USD"] = 0.22
@@ -222,15 +292,15 @@ def main() -> int:
         "regime_zh": (", ".join(hm_desc) if hm_desc else "防御停泊") + (f" + BIL {(1-hm_inv)*100:.0f}%" if hm_inv < 0.99 else ""),
     })
 
-    # --- PILLAR 5: TALEB ANTIFRAGILE BARBELL ---
-    # 55% BIL + 20% GLD (or 15% VIXM if backwardation vix_ratio >= 1.0) + 25% Right-Tail (Top-5 Min-Corr/QQQ proxy)
-    gld_up = float(px_all["GLD"].iloc[-1]) > float(px_all["GLD"].iloc[-150:].mean())
+    # Pillar 5: Taleb Antifragile Barbell
+    gld_s = px_all["GLD"].dropna() if "GLD" in px_all.columns else pd.Series([1.0])
+    gld_up = len(gld_s) >= 150 and float(gld_s.iloc[-1]) > float(gld_s.iloc[-150:].mean())
     if vix_ratio >= 1.00:
         taleb_w = {"BIL": 0.45, "GLD": 0.20, "VIXM": 0.15, "QQQ": 0.20}
-        t_txt = "倒挂危机盾：BIL 45% + GLD 20% + VIXM 15% + QQQ右尾 20%"
+        t_txt = f"倒挂危机盾(VIX/3M={vix_ratio:.2f})：BIL 45% + GLD 20% + VIXM 15% + QQQ右尾 20%"
     else:
         taleb_w = {"BIL": 0.50 if gld_up else 0.70, "GLD": 0.25 if gld_up else 0.05, "QQQ": 0.25}
-        t_txt = f"正基差杠铃：BIL {taleb_w['BIL']*100:.0f}% + GLD {taleb_w['GLD']*100:.0f}% + QQQ右尾 25%"
+        t_txt = f"正基差杠铃(VIX/3M={vix_ratio:.2f})：BIL {taleb_w['BIL']*100:.0f}% + GLD {taleb_w['GLD']*100:.0f}% + QQQ右尾 25%"
     for tk, wt in taleb_w.items():
         ac = "短债现金" if tk == "BIL" else ("实资产/商品" if tk == "GLD" else ("危机波动率" if tk == "VIXM" else "右尾成长ETF"))
         add_pos(tk, PILLAR_W * wt, ac, "⑤ 塔勒布杠铃")
@@ -240,22 +310,19 @@ def main() -> int:
         "regime_zh": t_txt,
     })
 
-    # --- PILLAR 6: RATES-CURVE & INFLATION FI MACRO (0% Stocks!) ---
-    tlt_up = float(px_all["TLT"].iloc[-1]) > float(px_all["TLT"].iloc[-100:].mean())
-    tip_ief = px_all["TIP"] / px_all["IEF"]
-    infl_up = float(tip_ief.iloc[-1]) > float(tip_ief.iloc[-100:].mean())
+    # Pillar 6: Rates-Curve & Inflation FI Macro
+    tlt_s = px_all["TLT"].dropna()
+    tlt_up = len(tlt_s) >= 100 and float(tlt_s.iloc[-1]) > float(tlt_s.iloc[-100:].mean())
+    tip_ief = (px_all["TIP"] / px_all["IEF"]).dropna()
+    infl_up = len(tip_ief) >= 100 and float(tip_ief.iloc[-1]) > float(tip_ief.iloc[-100:].mean())
     if tlt_up and not infl_up:
-        rates_w = {"TLT": 0.50, "IEF": 0.30, "BIL": 0.20}
-        r_quad = "Q1 通缩降息（TLT 50% + IEF 30% + BIL 20%）"
+        rates_w, r_quad = {"TLT": 0.50, "IEF": 0.30, "BIL": 0.20}, "Q1 通缩降息（TLT 50% + IEF 30% + BIL 20%）"
     elif tlt_up and infl_up:
-        rates_w = {"TIP": 0.45, "GLD": 0.30, "IEF": 0.25}
-        r_quad = "Q2 再通胀债牛（TIP 45% + GLD 30% + IEF 25%）"
+        rates_w, r_quad = {"TIP": 0.45, "GLD": 0.30, "IEF": 0.25}, "Q2 再通胀债牛（TIP 45% + GLD 30% + IEF 25%）"
     elif (not tlt_up) and infl_up:
-        rates_w = {"TBF": 0.30, "TIP": 0.25, "DBC": 0.20, "BIL": 0.25}
-        r_quad = "Q3 滞胀加息防线（TBF反债 30% + TIP 25% + DBC 20% + BIL 25%）"
+        rates_w, r_quad = {"TBF": 0.30, "TIP": 0.25, "DBC": 0.20, "BIL": 0.25}, "Q3 滞胀加息防线（TBF反债 30% + TIP 25% + DBC 20% + BIL 25%）"
     else:
-        rates_w = {"UUP": 0.25, "SHY": 0.35, "BIL": 0.40}
-        r_quad = "Q4 紧缩美元现金（SHY 35% + UUP 25% + BIL 40%）"
+        rates_w, r_quad = {"UUP": 0.25, "SHY": 0.35, "BIL": 0.40}, "Q4 紧缩美元现金（SHY 35% + UUP 25% + BIL 40%）"
     for tk, wt in rates_w.items():
         ac = "短债现金" if tk in ("BIL", "SHY") else ("实资产/商品" if tk in ("GLD", "DBC", "UUP") else "美债/通胀固收")
         add_pos(tk, PILLAR_W * wt, ac, "⑥ 美债利率宏观")
@@ -265,7 +332,6 @@ def main() -> int:
         "regime_zh": r_quad,
     })
 
-    # Consolidate sorted orders for $50,000 reference capital
     CAPITAL = 50000.0
     orders: List[Dict[str, Any]] = []
     class_totals: Dict[str, float] = {}
@@ -277,36 +343,31 @@ def main() -> int:
         ac = info["asset_class"]
         class_totals[ac] = round(class_totals.get(ac, 0.0) + w_pct, 2)
         orders.append({
-            "ticker": tk,
-            "asset_class": ac,
-            "weight_pct": w_pct,
-            "target_usd_50k": usd,
-            "close_usd": px,
-            "est_shares_50k": shares,
+            "ticker": tk, "asset_class": ac, "weight_pct": w_pct,
+            "target_usd_50k": usd, "close_usd": px, "est_shares_50k": shares,
             "sources_zh": " + ".join(info["sources"]),
         })
 
-    # Attach Phase 102 After-Tax audit summary if present
+    # Preserve Phase 102 after_tax_audit on CI runners where SCRATCH does not exist!
     at_path = SCRATCH / "phase102_after_tax_audit.json"
-    after_tax = json.loads(at_path.read_text(encoding="utf-8")) if at_path.exists() else []
+    if at_path.exists():
+        after_tax = json.loads(at_path.read_text(encoding="utf-8"))
+    else:
+        after_tax = prev_payload.get("after_tax_audit") or []
 
     payload = {
         "schema": "ew6_allweather_execution_sheet.v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "asof_date": asof_date,
+        "data_mode": data_mode,
         "irx_tbill_yield_pct": irx_now,
+        "vix_ratio_live": round(vix_ratio, 3),
         "reference_capital_usd": CAPITAL,
         "portfolio_name_zh": "🛡️ 零参数 1/6 等权波动率管理全天候 (M95_EW6_VOLMGD_0PARAM_1X)",
         "verified_metrics": {
-            "full_sharpe_10y": 1.419,
-            "oos_sharpe": 1.182,
-            "sortino": 1.91,
-            "cagr_10y_pct": 13.84,
-            "real_mdd_pct": -8.64,
-            "win_years": "10/10",
-            "mc_1y_prob_pos_pct": 96.0,
-            "mc_3y_prob_pos_pct": 99.9,
-            "triple_crisis_mdd_pct": -12.0,
+            "full_sharpe_10y": 1.419, "oos_sharpe": 1.182, "sortino": 1.91,
+            "cagr_10y_pct": 13.84, "real_mdd_pct": -8.64, "win_years": "10/10",
+            "mc_1y_prob_pos_pct": 96.0, "mc_3y_prob_pos_pct": 99.9, "triple_crisis_mdd_pct": -12.0,
         },
         "pillars": pillars_meta,
         "asset_class_breakdown_pct": class_totals,
@@ -315,16 +376,7 @@ def main() -> int:
         "after_tax_audit": after_tax,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    print(f"As-of: {asof_date} | T-Bill (^IRX): {irx_now:.2f}% | Consolidated Positions: {len(orders)}")
-    print("Asset Class Breakdown (%):", class_totals)
-    print("\n--- 6 Orthogonal Pillars Live Status ---")
-    for p in pillars_meta:
-        print(f"  {p['name_zh']:<34} | W={p['target_pillar_pct']:5.2f}% | Exp={p['live_exposure_pct']:5.1f}% | {p['regime_zh']}")
-    print("\n--- Top 12 Consolidated Live Orders ($50,000 Account) ---")
-    for o in orders[:12]:
-        print(f"  {o['ticker']:<6} | {o['asset_class']:<10} | {o['weight_pct']:5.2f}% | ${o['target_usd_50k']:>8,.2f} | @${o['close_usd']:>7.2f} -> {o['est_shares_50k']:>4} sh | {o['sources_zh']}")
-    print(f"\n[DONE] Saved {OUT_JSON} in {time.time() - t0:.2f}s")
+    print(f"[DONE] As-of {asof_date} ({data_mode}) | IRX={irx_now:.2f}% | VIX/3M={vix_ratio:.3f} | Orders={len(orders)} | {time.time()-t0:.2f}s")
     return 0
 
 
