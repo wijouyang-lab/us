@@ -1741,8 +1741,8 @@ function initCurveChart(race){
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], bsData=null, ew6Data=null, aiEvData=null, curTab='overview';
-  let allocWeights=null, allocCap=50000, ew6Cap=50000, holdSubTab='buffett', icFilter='ALL', evFilter='ALL';
+  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], bsData=null, ew6Data=null, aiEvData=null, mmData=null, curTab='overview';
+  let allocWeights=null, allocCap=50000, ew6Cap=50000, bpMode='ew8', holdSubTab='buffett', icFilter='ALL', evFilter='ALL', mmFilter='ALL';
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
   const metaEl=document.getElementById('schoolsArenaMeta');
@@ -2369,12 +2369,13 @@ function initCurveChart(race){
         +`</tr></thead><tbody>${trs}</tbody></table>`;
     } else if(curTab==='blueprint'){
       if(!ew6Data||!ew6Data.consolidated_orders){
-        wrap.innerHTML='<div style="padding:14px" class="muted">暂无全天候 6 支柱实盘执行指令单数据。</div>';
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无全天候实盘执行指令单数据。</div>';
         return;
       }
-      const vm=ew6Data.verified_metrics||{};
-      const pls=ew6Data.pillars||[];
-      const ac=ew6Data.asset_class_breakdown_pct||{};
+      const activeBp=(bpMode==='ew8'&&ew6Data.ew8_upgrade)?ew6Data.ew8_upgrade:ew6Data;
+      const vm=activeBp.verified_metrics||{};
+      const pls=activeBp.pillars||[];
+      const ac=activeBp.asset_class_breakdown_pct||{};
       const acPills=Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="badge baseline" style="margin-right:6px">${esc(k)} <strong>${fNum(v,1)}%</strong></span>`).join('');
       const pilCards=pls.map(p=>`<div class="kpi" style="padding:8px 10px"><div class="k">${esc(p.name_zh)}</div><div class="v" style="font-size:13.5px">支柱权重 ${fNum(p.target_pillar_pct,1)}% · 活跃 ${fNum(p.live_exposure_pct,0)}%</div><div class="muted small" style="margin-top:3px;white-space:normal">${esc(p.regime_zh)}</div></div>`).join('');
       const atRows=(ew6Data.after_tax_audit||[]).map(r=>`<tr>`
@@ -2389,15 +2390,19 @@ function initCurveChart(race){
         +`</tr>`).join('');
 
       wrap.innerHTML=`<div style="padding:12px 16px">`
+        +`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">`
+        +`<button type="button" class="ctrl-btn ${bpMode==='ew8'?'on':''}" data-bpm="ew8">🚀 EW8 纯现金升级 8 支柱（含 BTAL+AHXZ · 盲测 1.275 / MDD -7.4%）</button>`
+        +`<button type="button" class="ctrl-btn ${bpMode==='ew6'?'on':''}" data-bpm="ew6">🛡️ EW6 现役 4 号户 6 支柱（盲测 1.186 / MDD -8.6%）</button>`
+        +`</div>`
         +`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">`
-        +`<div class="small"><strong>${esc(ew6Data.portfolio_name_zh)}</strong>（截至 <code>${esc(ew6Data.asof_date)}</code> · 短债息 <strong>${fNum(ew6Data.irx_tbill_yield_pct,2)}%</strong> · 10Y SR <strong>${fNum(vm.full_sharpe_10y,3)}</strong> / 胜年 <strong>${esc(vm.win_years)}</strong> / 1年赚钱概率 <strong>${fNum(vm.mc_1y_prob_pos_pct,1)}%</strong> / 仅影子参考不改主户）</div>`
+        +`<div class="small"><strong>${esc(activeBp.portfolio_name_zh)}</strong>（截至 <code>${esc(activeBp.asof_date)}</code> · 短债息 <strong>${fNum(activeBp.irx_tbill_yield_pct,2)}%</strong> · 10Y SR <strong>${fNum(vm.full_sharpe_10y,3)}</strong> / 盲测 <strong>${fNum(vm.oos_sharpe,3)}</strong> / 胜年 <strong>${esc(vm.win_years)}</strong> / 1年赚钱概率 <strong>${fNum(vm.mc_1y_prob_pos_pct,1)}%</strong>）</div>`
         +`<div style="display:flex;gap:6px;align-items:center"><span class="small muted">模拟资金(USD)：</span>`
         +`<button type="button" class="ctrl-btn" data-ecap="50000">$50K</button><button type="button" class="ctrl-btn" data-ecap="100000">$100K</button><button type="button" class="ctrl-btn" data-ecap="250000">$250K</button>`
         +`<input id="ew6CapInput" type="number" min="10000" step="10000" value="${ew6Cap}" style="width:100px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-weight:700"></div>`
         +`</div>`
         +`<div style="margin-bottom:10px">${acPills}</div>`
         +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px;margin-bottom:12px">${pilCards}</div>`
-        +`<div class="small" style="font-weight:800;margin-bottom:6px">📦 合并去重后的今日实盘目标执行指令单（共 ${ew6Data.positions_count} 只标的 · 支持小数股券商与整数股券商双口径）：</div>`
+        +`<div class="small" style="font-weight:800;margin-bottom:6px">📦 合并去重后的今日实盘目标执行指令单（共 ${activeBp.positions_count} 只标的 · 100% 纯现金 0 做空 0 保证金 · 支持小数股/整数股双口径）：</div>`
         +`<div id="ew6OrdersTbl" style="margin-bottom:16px"></div>`
         +`<div class="small" style="font-weight:800;margin:10px 0 6px">🧾 Phase 102 真实税后与换手损耗终极对比（$50,000 十年 2017–2026：非美居民中美10%协定 vs 30%标准预扣 vs 美国高税率应税账户 37%短期/20%长期）：</div>`
         +`<table><thead><tr><th>投资流派 / 母组合</th><th style="text-align:right">年双边换手</th><th style="text-align:right">税前年化</th><th style="text-align:right">税前终值</th><th style="text-align:right">非美(中美10%股息)</th><th style="text-align:right">非美(30%股息)</th><th style="text-align:right">美国应税账户(年化/终值)</th><th style="text-align:right">美税留存率</th></tr></thead><tbody>${atRows}</tbody></table>`
@@ -2406,7 +2411,7 @@ function initCurveChart(race){
       function renderEw6Orders(){
         const box=document.getElementById('ew6OrdersTbl');
         if(!box) return;
-        const rowsHtml=(ew6Data.consolidated_orders||[]).map((o,idx)=>{
+        const rowsHtml=(activeBp.consolidated_orders||[]).map((o,idx)=>{
           const usd=ew6Cap*(Number(o.weight_pct||0)/100);
           const px=Number(o.close_usd||0);
           const fracSh=px>0?(usd/px):0;
@@ -2425,6 +2430,9 @@ function initCurveChart(race){
         box.innerHTML=`<table><thead><tr><th>#</th><th>标的</th><th>资产类别</th><th style="text-align:right">合并权重</th><th style="text-align:right">目标金额</th><th style="text-align:right">参考现价</th><th style="text-align:right">建议下单股数</th><th>来自哪些正交支柱</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
       }
       renderEw6Orders();
+      wrap.querySelectorAll('button[data-bpm]').forEach(b=>{
+        b.addEventListener('click',()=>{ bpMode=b.dataset.bpm; render(); });
+      });
       const capIn=document.getElementById('ew6CapInput');
       if(capIn) capIn.addEventListener('input',()=>{ ew6Cap=Math.max(5000,Number(capIn.value)||50000); renderEw6Orders(); });
       wrap.querySelectorAll('button[data-ecap]').forEach(b=>{
@@ -2474,7 +2482,44 @@ function initCurveChart(race){
           +`</div></div>`;
       }).join('');
 
+      let mmHtml='';
+      if(mmData&&mmData.records&&mmData.records.length){
+        const mc=mmData.counts||{};
+        const mmBtns=[
+          ['ALL',`全部量化领袖 (${mc.total||16})`],
+          ['MULTIMODAL_RESONANCE',`🔥 双模态共振 (${mc.resonance||0})`],
+          ['FORENSIC_TRAP_ALERT',`🚨 法医陷阱拦截 (${mc.forensic_trap||0})`],
+          ['SPILLOVER_NOISE_PASS',`⚖️ 共现噪音澄清 (${mc.spillover_pass||0})`],
+          ['EVENT_DIVERGENCE_WAIT',`⏳ 政策分歧观望 (${mc.event_wait||0})`],
+        ].map(([k,lbl])=>`<button type="button" class="ctrl-btn ${mmFilter===k?'on':''}" data-mmf="${esc(k)}">${esc(lbl)}</button>`).join('');
+        const mmVis=mmFilter==='ALL'?mmData.records:mmData.records.filter(r=>r.verdict_code===mmFilter);
+        const mmTrs=mmVis.map(r=>{
+          const vCls=r.verdict_code==='MULTIMODAL_RESONANCE'?'active':(r.verdict_code==='FORENSIC_TRAP_ALERT'?'margin':(r.verdict_code==='SPILLOVER_NOISE_PASS'?'challenger':'baseline'));
+          const sCol=r.bigdata_sentiment>=0.20?'#b91c1c':(r.bigdata_sentiment<=-0.25?'#059669':'inherit');
+          const srcLink=r.source_url?` <a href="${esc(r.source_url)}" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline">原文 ↗</a>`:'';
+          return `<tr>`
+            +`<td><strong>${esc(r.ticker)}</strong><div class="muted small">${esc(r.company)}</div><div style="margin-top:2px">${(r.quant_schools||[]).map(s=>`<span class="badge baseline" style="margin:1px 2px">${esc(s)}</span>`).join('')}</div></td>`
+            +`<td style="text-align:right"><strong>$${fNum(r.price_usd,2)}</strong><div class="small" style="color:${colRet(r.chg_1d_pct)}">${fPct(r.chg_1d_pct,2)}</div></td>`
+            +`<td style="text-align:right;font-weight:700;color:${colRet(r.eps_surprise_pct)}">${fPct(r.eps_surprise_pct,1)}<div class="muted small">${esc(r.eps_period)}</div></td>`
+            +`<td style="text-align:right"><strong>$${fNum(r.price_target_usd,2)}</strong><div class="small" style="color:${colRet(r.pt_upside_pct)}">${fPct(r.pt_upside_pct,1)}</div></td>`
+            +`<td style="text-align:right;font-weight:800;color:${sCol}">${r.bigdata_sentiment>0?'+':''}${fNum(r.bigdata_sentiment,2)} ${esc(r.sentiment_dir)}</td>`
+            +`<td><span class="badge ${vCls}">${esc(r.verdict_zh)}</span><div class="small" style="margin-top:4px;white-space:normal;line-height:1.45">${esc(r.evidence_zh)}${srcLink}</div></td>`
+            +`</tr>`;
+        }).join('');
+        mmHtml=`<div style="border:1px solid rgba(37,99,235,.32);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:rgba(37,99,235,.04)">`
+          +`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">`
+          +`<div style="font-weight:800;font-size:14px">🧠 Phase 126 多模态 Alpha 拦截台：${esc(mmData.headline_zh)}</div>`
+          +`<div class="small muted">Bigdata 快照：<code>${esc(mmData.bigdata_snapshot_utc)}</code></div>`
+          +`</div>`
+          +`<div class="small" style="margin-bottom:8px;line-height:1.5">${esc(mmData.executive_summary_zh)}</div>`
+          +`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${mmBtns}</div>`
+          +`<div style="overflow-x:auto"><table><thead><tr><th>量化共识标的 &amp; 入选流派</th><th style="text-align:right">现价 / 1D</th><th style="text-align:right">最新财报惊喜</th><th style="text-align:right">卖方目标价</th><th style="text-align:right">Bigdata 情绪</th><th>多模态判定 &amp; 电话会/新闻实证</th></tr></thead><tbody>${mmTrs}</tbody></table></div>`
+          +`<div class="muted small" style="margin-top:6px">📡 ${esc(mmData.attribution)}</div>`
+          +`</div>`;
+      }
+
       wrap.innerHTML=`<div style="padding:12px 16px">`
+        +mmHtml
         +`<div class="note" style="margin:0 0 10px;padding:8px 12px 8px 32px;font-size:12.5px"><strong>🧪 科学定位：事件催化板块到底有没有用？</strong> ${esc(aiEvData.empirical_backtest_verdict_zh||'')}</div>`
         +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:12px">${btCards}</div>`
         +`<div class="small" style="font-weight:800;margin-bottom:6px">📅 未来 30 天高冲击美国宏观硬日期事件（FXStreet / Bigdata.com 实时抓取）：</div>`
@@ -2484,6 +2529,7 @@ function initCurveChart(race){
         +`<div class="muted small" style="margin-top:10px">📚 数据源：${esc((aiEvData.data_sources||[]).join(' · '))}（截面 ${esc(aiEvData.asof_date||'—')} · 仅研究与卫星参考，不改冻结主户 X16_THERM）</div>`
         +`</div>`;
       wrap.querySelectorAll('button[data-evf]').forEach(b=>{ b.addEventListener('click',()=>{ evFilter=b.dataset.evf; render(); }); });
+      wrap.querySelectorAll('button[data-mmf]').forEach(b=>{ b.addEventListener('click',()=>{ mmFilter=b.dataset.mmf; render(); }); });
     }
   }
 
@@ -2519,6 +2565,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/blackswan_stress_lab.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ew6_allweather_execution_sheet.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ai_event_catalyst_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([a,d,l,m,c,ap,ah,bs,ew6,aiev])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; bsData=bs; ew6Data=ew6; aiEvData=aiev; render(); }).catch(()=>{ render(); });
+    fetch('./dashboard/data/bigdata_multimodal_alpha_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d,l,m,c,ap,ah,bs,ew6,aiev,mm])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; bsData=bs; ew6Data=ew6; aiEvData=aiev; mmData=mm; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>
