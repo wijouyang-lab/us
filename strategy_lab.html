@@ -139,10 +139,11 @@
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (44)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
-      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (17)</button>
-      <button type="button" class="ctrl-btn" data-sa="buffett">💎 六大选股/13F实单 &amp; 60/40</button>
+      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (23)</button>
+      <button type="button" class="ctrl-btn" data-sa="buffett">💎 八大选股/13F实单 &amp; 60/40</button>
       <button type="button" class="ctrl-btn" data-sa="dcf">📐 12强活公式 DCF 估值台</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
+      <button type="button" class="ctrl-btn" data-sa="blackswan">🌪️ 黑天鹅压力测试 (1万次)</button>
       <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 12强深度投委会</button>
       <button type="button" class="ctrl-btn" data-sa="catalyst">📅 财报催化剂与期权雷达</button>
       <button type="button" class="ctrl-btn" data-sa="alpaca3">🏦 Alpaca 3账户实盘赛马</button>
@@ -1738,7 +1739,7 @@ function initCurveChart(race){
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], curTab='overview';
+  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], bsData=null, curTab='overview';
   let allocWeights=null, allocCap=50000, holdSubTab='buffett', icFilter='ALL';
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
@@ -2201,7 +2202,7 @@ function initCurveChart(race){
           +`</div>`;
       }).join('');
       wrap.innerHTML=banner+compTbl+chartBox+`<div style="padding:8px 16px 14px;display:flex;flex-direction:column;gap:10px">${cards}</div>`;
-    } else {
+    } else if(curTab==='allocator'){
       const am=arenaData.allocator_monthly;
       if(!am||!am.legs||!am.legs.length){
         wrap.innerHTML='<div style="padding:14px" class="muted">暂无多流派月度分配模拟数据。</div>';
@@ -2334,6 +2335,33 @@ function initCurveChart(race){
         });
       });
       recalcAlloc();
+    } else if(curTab==='blackswan'){
+      const ps=(bsData&&bsData.portfolios)||[];
+      if(!ps.length){
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无黑天鹅蒙特卡洛压力测试数据。</div>';
+        return;
+      }
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>🌪️ 终极母组合黑天鹅压力实验室（10,000 次 21 日块状自举蒙特卡洛模拟 + 三连超级危机无间断拼接 · 截至 ${esc(bsData.asof_date||'—')}）：</strong><br>`
+        +`<span class="muted">${esc(bsData.methodology_zh||'')} ｜ 起步本金 <strong>$50,000</strong>，保留真实波动率聚集与崩盘自相关，不做正态分布美化。</span></div>`;
+      const trs=ps.map(p=>{
+        const m1=p.mc_1y||{}, m3=p.mc_3y||{}, m5=p.mc_5y||{}, tc=p.triple_crisis||{};
+        const isBench=/BENCH/.test(p.id);
+        const rowBg=isBench?'background:rgba(148,163,184,.08)':(/P96A|M95_EW6|P96D/.test(p.id)?'background:rgba(220,38,38,.04)':'');
+        const tBadge=isBench?'archived':(/冻结/.test(p.tier_zh)?'challenger':(/纯现金|无保证金|无自研/.test(p.tier_zh)?'active':'margin'));
+        return `<tr style="${rowBg}">`
+          +`<td><strong>${esc(p.name_zh)}</strong> <span class="badge ${tBadge}">${esc(p.tier_zh)}</span><div class="muted small" style="white-space:normal;max-width:260px">${esc(p.desc_zh)}</div></td>`
+          +`<td style="text-align:right;font-weight:800">${fNum(p.full_sharpe,2)}<div class="muted small">OOS ${fNum(p.oos_sharpe,2)}</div></td>`
+          +`<td style="text-align:right;color:${colRet(p.cagr_pct)};font-weight:700">${fPct(p.cagr_pct,1)}<div class="muted small">胜年 ${esc(p.win_years)}</div></td>`
+          +`<td style="text-align:right;font-weight:800;color:${Number(m1.prob_pos_pct)>=94?'#b91c1c':'inherit'}">${fNum(m1.prob_pos_pct,1)}%<div class="muted small">3Y ${fNum(m3.prob_pos_pct,1)}%</div></td>`
+          +`<td style="text-align:right;color:${Number(m1.mdd_p95_pct)>-11?'#b91c1c':'#15803d'};font-weight:700">${fPct(m1.mdd_p95_pct,1)}<div class="muted small">99% ${fPct(m1.mdd_p99_pct,1)}</div></td>`
+          +`<td style="text-align:right;font-weight:700">${fUsd(m5.p5_wealth_50k)}<div class="muted small">最差5%尾部</div></td>`
+          +`<td style="text-align:right;font-weight:800;color:#b91c1c">${fUsd(m5.p50_wealth_50k)}<div class="muted small">P95 ${fUsd(m5.p95_wealth_50k)}</div></td>`
+          +`<td style="text-align:right;font-weight:800;color:${colRet(tc.cum_ret_pct)}">${fPct(tc.cum_ret_pct,1)}<div class="muted small">最大撤 ${fPct(tc.max_dd_pct,1)}</div></td>`
+          +`</tr>`;
+      }).join('');
+      wrap.innerHTML=banner+`<table><thead><tr>`
+        +`<th>母组合方案 &amp; 账户要求</th><th style="text-align:right">10Y/OOS 夏普</th><th style="text-align:right">10Y 年化</th><th style="text-align:right">1年/3年赚钱概率</th><th style="text-align:right">1年 95%/99% 最坏回撤</th><th style="text-align:right">5年最差5%终值</th><th style="text-align:right">5年中位终值($5万起)</th><th style="text-align:right">三连危机拼接(累计/MDD)</th>`
+        +`</tr></thead><tbody>${trs}</tbody></table>`;
     }
   }
 
@@ -2366,6 +2394,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/earnings_catalyst_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/multi_school_broker_history.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),
-  ]).then(([a,d,l,m,c,ap,ah])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; render(); }).catch(()=>{ render(); });
+    fetch('./dashboard/data/blackswan_stress_lab.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d,l,m,c,ap,ah,bs])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; bsData=bs; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>
