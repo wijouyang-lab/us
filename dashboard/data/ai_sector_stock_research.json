@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-29T13:36:51Z",
+  "generated_at": "2026-12-29T13:51:57Z",
   "asof_date": "2026-12-28",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -87,7 +87,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 7,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLC",
@@ -168,20 +168,6 @@
             "dir": "bearish",
             "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
             "reason": "燃油成本上涨挤压航空/物流利润"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "房地产市场仍在苦苦挣扎，但价格却持续上涨。这就是为什么",
-            "reason": "房地产利空承压"
           }
         ]
       }
@@ -322,15 +308,9 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "房地产市场仍在苦苦挣扎，但价格却持续上涨。这就是为什么",
-            "reason": "房地产利空承压"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       }
     }
   },
