@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
 DATA_DIR = ROOT / "dashboard" / "data"
 OUT_JSON = DATA_DIR / "m132_apex_execution_sheet.json"
 
-CORE_TICKERS = ["SPY", "MDY", "IBIT", "BTC-USD", "GLD", "BIL", "SHY", "BTAL", "^VIX", "^VIX3M", "^IRX"]
+CORE_TICKERS = ["SPY", "MDY", "IBIT", "BTC-USD", "GLD", "IEF", "TLT", "BIL", "SHY", "BTAL", "^VIX", "^VIX3M", "^IRX", "^GVZ", "^MOVE"]
 
 
 def _load_json(path: Path) -> Dict[str, Any]:
@@ -278,6 +278,31 @@ def main() -> int:
 
     ibit_sig = _compute_ibit_smooth_signal(px)
 
+    # Live Phase 136D Safe-Haven Sovereign-Treasury & Gold VRP Gate (GLD/IEF/TLT Close > SMA100 & ^GVZ/^MOVE)
+    gvz_now = round(float(px["^GVZ"].dropna().iloc[-1]), 2) if "^GVZ" in px.columns and len(px["^GVZ"].dropna()) else None
+    move_now = round(float(px["^MOVE"].dropna().iloc[-1]), 1) if "^MOVE" in px.columns and len(px["^MOVE"].dropna()) else None
+    haven_legs = {}
+    for htk in ("GLD", "IEF", "TLT"):
+        if htk in px.columns and len(px[htk].dropna()) >= 60:
+            hs = px[htk].dropna()
+            p_h = float(hs.iloc[-1])
+            sm_h = float(hs.rolling(min(100, len(hs))).mean().iloc[-1])
+            hi63_h = float(hs.iloc[-min(63, len(hs)):].max())
+            gate_open = bool((p_h > sm_h) and (p_h >= hi63_h * 0.93))
+            haven_legs[htk] = {
+                "close_usd": round(p_h, 2),
+                "sma100_usd": round(sm_h, 2),
+                "gate_open": gate_open,
+                "status_zh": "🟢 趋势达标·可卖Put价差" if gate_open else "🛡️ 低于SMA100·停泊短债BIL",
+            }
+    haven_open_cnt = sum(1 for v in haven_legs.values() if v["gate_open"])
+    haven_vrp_gate = {
+        "gvz_gold_iv": gvz_now,
+        "move_bond_iv": move_now,
+        "active_legs": f"{haven_open_cnt}/{len(haven_legs) or 3}",
+        "legs": haven_legs,
+    }
+
     # Estimate live 63d rolling beta of our Dual 0-Beta Long basket vs SPY (strictly causal)
     dual_long_mom = list(dict.fromkeys(mincorr_tks[:6] + blitz_tks[:6] + minervini_tks[:6] + ahxz_tks[:6]))[:16]
     dual_long_0mom = list(dict.fromkeys(buffett_tks[:6] + greenblatt_tks[:6] + cannibal_tks[:6]))[:14]
@@ -513,6 +538,7 @@ def main() -> int:
             "vix_ratio": vr_now,
             "irx_pct": irx_now,
             "ibit_signal": ibit_sig,
+            "haven_vrp_gate": haven_vrp_gate,
             "live_beta_mom": live_beta_mom,
             "live_beta_0mom": live_beta_0mom,
         },

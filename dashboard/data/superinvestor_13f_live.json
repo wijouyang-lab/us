@@ -1,176 +1,1134 @@
 {
-  "schema": "superinvestor_13f_live.v1",
-  "generated_at": "2026-12-29T13:58:30.267158+00:00",
+  "schema": "superinvestor_13f_live.v2",
+  "generated_at": "2026-12-29T14:34:30.995503+00:00",
   "asof_date": "2026-12-28",
+  "masters_count": 12,
   "masters": [
-    "伯克希尔(巴菲特)",
-    "潘兴广场(阿克曼)",
-    "杜肯(德鲁肯米勒)",
     "阿帕卢萨(大卫·泰珀)",
-    "H&H(段永平)"
+    "Baupost(塞斯·卡拉曼)",
+    "伯克希尔(巴菲特)",
+    "Coatue(科图)",
+    "杜肯(德鲁肯米勒)",
+    "H&H(段永平)",
+    "喜马拉雅(李录)",
+    "Lone Pine(孤松)",
+    "潘兴广场(阿克曼)",
+    "TCI(克里斯·霍恩)",
+    "Third Point(丹·勒布)",
+    "Viking Global(维京)"
   ],
-  "filings_parsed_10y": 193,
+  "filings_parsed_10y": 475,
   "consensus_top15": [
     {
-      "rank": 1,
       "ticker": "GOOGL",
+      "masters_count": 10,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "BERKSHIRE_BUFFETT",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "伯克希尔(巴菲特)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 9.36,
+      "consensus_score": 13.36,
+      "close_usd": 290.16,
+      "rank": 1
+    },
+    {
+      "ticker": "AMZN",
+      "masters_count": 6,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 9.79,
+      "consensus_score": 8.69,
+      "close_usd": 274.04,
+      "rank": 2
+    },
+    {
+      "ticker": "META",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "avg_weight_pct": 6.3,
+      "consensus_score": 7.44,
+      "close_usd": 729.11,
+      "rank": 3
+    },
+    {
+      "ticker": "V",
+      "masters_count": 5,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 8.12,
+      "consensus_score": 6.96,
+      "close_usd": 447.08,
+      "rank": 4
+    },
+    {
+      "ticker": "TSM",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 6.88,
+      "consensus_score": 6.91,
+      "close_usd": null,
+      "rank": 5
+    },
+    {
+      "ticker": "SPCX",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER",
+        "THIRDPOINT_LOEB"
+      ],
+      "avg_weight_pct": 3.55,
+      "consensus_score": 6.29,
+      "close_usd": null,
+      "rank": 6
+    },
+    {
+      "ticker": "NVDA",
       "masters_count": 4,
       "masters": [
         "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN",
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
       ],
-      "consensus_score": 4.45,
-      "close_usd": 290.16
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "avg_weight_pct": 5.0,
+      "consensus_score": 5.55,
+      "close_usd": 141.85,
+      "rank": 7
     },
     {
-      "rank": 2,
-      "ticker": "AMZN",
+      "ticker": "MSFT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING"
+      ],
+      "avg_weight_pct": 4.49,
+      "consensus_score": 4.42,
+      "close_usd": 463.73,
+      "rank": 8
+    },
+    {
+      "ticker": "AAPL",
+      "masters_count": 3,
+      "masters": [
+        "BERKSHIRE_BUFFETT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "伯克希尔(巴菲特)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 22.44,
+      "consensus_score": 4.05,
+      "close_usd": 343.76,
+      "rank": 9
+    },
+    {
+      "ticker": "SE",
+      "masters_count": 3,
+      "masters": [
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 2.72,
+      "consensus_score": 3.96,
+      "close_usd": null,
+      "rank": 10
+    },
+    {
+      "ticker": "AMAT",
       "masters_count": 3,
       "masters": [
         "APPALOOSA_TEPPER",
-        "DUQUESNE_DRUCKENMILLER",
-        "PERSHING_ACKMAN"
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL"
       ],
-      "consensus_score": 3.62,
-      "close_usd": 274.04
-    },
-    {
-      "rank": 3,
-      "ticker": "AAPL",
-      "masters_count": 2,
-      "masters": [
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)"
       ],
-      "consensus_score": 2.5,
-      "close_usd": 343.76
-    },
-    {
-      "rank": 4,
-      "ticker": "UBER",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN"
-      ],
-      "consensus_score": 2.43,
-      "close_usd": 60.86
-    },
-    {
-      "rank": 5,
-      "ticker": "META",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN"
-      ],
-      "consensus_score": 2.39,
-      "close_usd": 729.11
-    },
-    {
-      "rank": 6,
-      "ticker": "MSFT",
-      "masters_count": 2,
-      "masters": [
-        "PERSHING_ACKMAN",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.3,
-      "close_usd": 463.73
-    },
-    {
-      "rank": 7,
-      "ticker": "NVDA",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.24,
-      "close_usd": 141.85
-    },
-    {
-      "rank": 8,
-      "ticker": "OXY",
-      "masters_count": 2,
-      "masters": [
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.2,
-      "close_usd": 53.06
-    },
-    {
-      "rank": 9,
-      "ticker": "MU",
-      "masters_count": 1,
-      "masters": [
+      "new_entry_masters": [
         "APPALOOSA_TEPPER"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 746.26
+      "big_add_masters": [],
+      "avg_weight_pct": 2.11,
+      "consensus_score": 3.67,
+      "close_usd": 303.99,
+      "rank": 11
     },
     {
-      "rank": 10,
-      "ticker": "AXP",
-      "masters_count": 1,
+      "ticker": "HUT",
+      "masters_count": 3,
       "masters": [
-        "BERKSHIRE_BUFFETT"
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 306.86
+      "masters_zh": [
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 1.73,
+      "consensus_score": 3.26,
+      "close_usd": null,
+      "rank": 12
     },
     {
-      "rank": 11,
-      "ticker": "KO",
-      "masters_count": 1,
-      "masters": [
-        "BERKSHIRE_BUFFETT"
-      ],
-      "consensus_score": 1.25,
-      "close_usd": 94.86
-    },
-    {
-      "rank": 12,
       "ticker": "BRK-B",
-      "masters_count": 1,
+      "masters_count": 2,
       "masters": [
-        "HH_DUANYONGPING"
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 589.19
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 19.4,
+      "consensus_score": 3.0,
+      "close_usd": 589.19,
+      "rank": 13
     },
     {
-      "rank": 13,
-      "ticker": "TSLA",
-      "masters_count": 1,
+      "ticker": "PDD",
+      "masters_count": 2,
       "masters": [
-        "HH_DUANYONGPING"
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
       ],
-      "consensus_score": 1.21,
-      "close_usd": 385.83
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 18.47,
+      "consensus_score": 3.0,
+      "close_usd": null,
+      "rank": 14
     },
     {
-      "rank": 14,
-      "ticker": "BAC",
-      "masters_count": 1,
+      "ticker": "HONA",
+      "masters_count": 2,
       "masters": [
-        "BERKSHIRE_BUFFETT"
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
       ],
-      "consensus_score": 1.21,
-      "close_usd": 47.23
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.93,
+      "consensus_score": 2.99,
+      "close_usd": 174.31,
+      "rank": 15
+    }
+  ],
+  "consensus_top20": [
+    {
+      "ticker": "GOOGL",
+      "masters_count": 10,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "BERKSHIRE_BUFFETT",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "伯克希尔(巴菲特)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 9.36,
+      "consensus_score": 13.36,
+      "close_usd": 290.16,
+      "rank": 1
     },
     {
-      "rank": 15,
-      "ticker": "STX",
-      "masters_count": 1,
+      "ticker": "AMZN",
+      "masters_count": 6,
       "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
         "DUQUESNE_DRUCKENMILLER"
       ],
-      "consensus_score": 1.2,
-      "close_usd": 606.51
+      "avg_weight_pct": 9.79,
+      "consensus_score": 8.69,
+      "close_usd": 274.04,
+      "rank": 2
+    },
+    {
+      "ticker": "META",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "avg_weight_pct": 6.3,
+      "consensus_score": 7.44,
+      "close_usd": 729.11,
+      "rank": 3
+    },
+    {
+      "ticker": "V",
+      "masters_count": 5,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 8.12,
+      "consensus_score": 6.96,
+      "close_usd": 447.08,
+      "rank": 4
+    },
+    {
+      "ticker": "TSM",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 6.88,
+      "consensus_score": 6.91,
+      "close_usd": null,
+      "rank": 5
+    },
+    {
+      "ticker": "SPCX",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER",
+        "THIRDPOINT_LOEB"
+      ],
+      "avg_weight_pct": 3.55,
+      "consensus_score": 6.29,
+      "close_usd": null,
+      "rank": 6
+    },
+    {
+      "ticker": "NVDA",
+      "masters_count": 4,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "avg_weight_pct": 5.0,
+      "consensus_score": 5.55,
+      "close_usd": 141.85,
+      "rank": 7
+    },
+    {
+      "ticker": "MSFT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING"
+      ],
+      "avg_weight_pct": 4.49,
+      "consensus_score": 4.42,
+      "close_usd": 463.73,
+      "rank": 8
+    },
+    {
+      "ticker": "AAPL",
+      "masters_count": 3,
+      "masters": [
+        "BERKSHIRE_BUFFETT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "伯克希尔(巴菲特)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 22.44,
+      "consensus_score": 4.05,
+      "close_usd": 343.76,
+      "rank": 9
+    },
+    {
+      "ticker": "SE",
+      "masters_count": 3,
+      "masters": [
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 2.72,
+      "consensus_score": 3.96,
+      "close_usd": null,
+      "rank": 10
+    },
+    {
+      "ticker": "AMAT",
+      "masters_count": 3,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)"
+      ],
+      "new_entry_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.11,
+      "consensus_score": 3.67,
+      "close_usd": 303.99,
+      "rank": 11
+    },
+    {
+      "ticker": "HUT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 1.73,
+      "consensus_score": 3.26,
+      "close_usd": null,
+      "rank": 12
+    },
+    {
+      "ticker": "BRK-B",
+      "masters_count": 2,
+      "masters": [
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 19.4,
+      "consensus_score": 3.0,
+      "close_usd": 589.19,
+      "rank": 13
+    },
+    {
+      "ticker": "PDD",
+      "masters_count": 2,
+      "masters": [
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 18.47,
+      "consensus_score": 3.0,
+      "close_usd": null,
+      "rank": 14
+    },
+    {
+      "ticker": "HONA",
+      "masters_count": 2,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.93,
+      "consensus_score": 2.99,
+      "close_usd": 174.31,
+      "rank": 15
+    },
+    {
+      "ticker": "MA",
+      "masters_count": 2,
+      "masters": [
+        "COATUE_LAFFONT",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.19,
+      "consensus_score": 2.92,
+      "close_usd": 682.01,
+      "rank": 16
+    },
+    {
+      "ticker": "TSLA",
+      "masters_count": 2,
+      "masters": [
+        "HH_DUANYONGPING",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "H&H(段永平)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 5.59,
+      "consensus_score": 2.91,
+      "close_usd": 385.83,
+      "rank": 17
+    },
+    {
+      "ticker": "BAC",
+      "masters_count": 2,
+      "masters": [
+        "BERKSHIRE_BUFFETT",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "伯克希尔(巴菲特)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 5.36,
+      "consensus_score": 2.89,
+      "close_usd": 47.23,
+      "rank": 18
+    },
+    {
+      "ticker": "MU",
+      "masters_count": 2,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 12.77,
+      "consensus_score": 2.83,
+      "close_usd": 746.26,
+      "rank": 19
+    },
+    {
+      "ticker": "INTC",
+      "masters_count": 2,
+      "masters": [
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "Lone Pine(孤松)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 4.53,
+      "consensus_score": 2.8,
+      "close_usd": 58.44,
+      "rank": 20
+    }
+  ],
+  "fresh_new_entries_top10": [
+    {
+      "ticker": "META",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "avg_weight_pct": 6.3,
+      "consensus_score": 7.44,
+      "close_usd": 729.11,
+      "rank": 3
+    },
+    {
+      "ticker": "HONA",
+      "masters_count": 2,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.93,
+      "consensus_score": 2.99,
+      "close_usd": 174.31,
+      "rank": 15
+    },
+    {
+      "ticker": "MA",
+      "masters_count": 2,
+      "masters": [
+        "COATUE_LAFFONT",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.19,
+      "consensus_score": 2.92,
+      "close_usd": 682.01,
+      "rank": 16
+    },
+    {
+      "ticker": "GOOGL",
+      "masters_count": 10,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "BERKSHIRE_BUFFETT",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "伯克希尔(巴菲特)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 9.36,
+      "consensus_score": 13.36,
+      "close_usd": 290.16,
+      "rank": 1
+    },
+    {
+      "ticker": "AMZN",
+      "masters_count": 6,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 9.79,
+      "consensus_score": 8.69,
+      "close_usd": 274.04,
+      "rank": 2
+    },
+    {
+      "ticker": "V",
+      "masters_count": 5,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 8.12,
+      "consensus_score": 6.96,
+      "close_usd": 447.08,
+      "rank": 4
+    },
+    {
+      "ticker": "NVDA",
+      "masters_count": 4,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "avg_weight_pct": 5.0,
+      "consensus_score": 5.55,
+      "close_usd": 141.85,
+      "rank": 7
+    },
+    {
+      "ticker": "MSFT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING"
+      ],
+      "avg_weight_pct": 4.49,
+      "consensus_score": 4.42,
+      "close_usd": 463.73,
+      "rank": 8
+    },
+    {
+      "ticker": "SE",
+      "masters_count": 3,
+      "masters": [
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 2.72,
+      "consensus_score": 3.96,
+      "close_usd": null,
+      "rank": 10
+    },
+    {
+      "ticker": "AMAT",
+      "masters_count": 3,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)"
+      ],
+      "new_entry_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.11,
+      "consensus_score": 3.67,
+      "close_usd": 303.99,
+      "rank": 11
     }
   ]
 }

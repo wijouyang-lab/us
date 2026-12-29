@@ -96,6 +96,11 @@ def build_daily_warroom_digest(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
         lines.append(
             f"• 零贝塔对冲 β: 动量 {mr.get('live_beta_mom', '—')} / 零动量 {mr.get('live_beta_0mom', '—')}"
         )
+        hv = mr.get("haven_vrp_gate") or {}
+        if hv:
+            lines.append(
+                f"• 避险实波VRP: 激活 {hv.get('active_legs', '—')} 腿 · ^GVZ {hv.get('gvz_gold_iv', '—')} / ^MOVE {hv.get('move_bond_iv', '—')}"
+            )
 
     # 3. Multimodal Quant x Bigdata.com NLP Traps & Resonance
     mm_rows = mm.get("records") or mm.get("holdings") or []

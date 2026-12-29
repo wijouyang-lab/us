@@ -1,7 +1,7 @@
 {
   "schema": "investment_schools_arena.v1",
-  "generated_at": "2026-12-29T13:58:30.267158+00:00",
-  "elapsed_sec": 6.86,
+  "generated_at": "2026-12-29T14:36:43.060479+00:00",
+  "elapsed_sec": 6.81,
   "window": "2017-01-03 .. 2026-12-28",
   "asof_date": "2026-12-28",
   "schools": [
@@ -1182,6 +1182,54 @@
       "end_50k_usd": 110765.0
     },
     {
+      "id": "SCHOOL_REALIV_HAVEN_VRP_TRIAD",
+      "name_zh": "🛡️ 避险三资产实波VRP (GLD+IEF+TLT · ^GVZ/^MOVE)",
+      "group": "HEDGE",
+      "formula_zh": "100%以真实历史隐含波动率(CBOE ^GVZ黄金 + ICE ^MOVE美债)定价、T+1入场并叠加SMA100趋势门控的21-DTE定义风险Put价差(100%短债抵押、扣15%期权滑点)",
+      "pros_zh": "盲测反向跃升(IS 0.641→OOS 0.817)！10Y夏普 0.734 / 回撤仅 -3.8% / 与SPY相关仅+0.11 / 与E9美股VRP相关仅+0.01(真正正交！) / 10年9胜",
+      "cons_zh": "仅作组合正交保险与收益增厚腿，单独年化温和(+4.5%)",
+      "is_sharpe": 0.641,
+      "oos_sharpe": 0.816,
+      "full_sharpe": 0.732,
+      "full_cagr_pct": 4.52,
+      "oos_cagr_pct": 6.6,
+      "full_mdd_pct": -3.83,
+      "full_vol_pct": 2.67,
+      "calmar": 1.181,
+      "sortino": 0.634,
+      "covid_2020_pct": 1.0,
+      "bear_2022_pct": 2.4,
+      "tariff_2025_pct": 2.2,
+      "ytd_2026_pct": 3.0,
+      "corr_spy": 0.11,
+      "corr_x16": 0.22,
+      "end_50k_usd": 77693.0
+    },
+    {
+      "id": "SCHOOL_12MASTERS_13F_CONSENSUS",
+      "name_zh": "🏛️ 12大传奇超投官方13F共识 (475期 · 含李录/卡拉曼/TCI)",
+      "group": "EVENT",
+      "formula_zh": "官方SEC EDGAR 13F-HR严格FilingDate+1实盘滞后克隆全球12大传奇(巴菲特/阿克曼/德鲁肯米勒/泰珀/段永平/李录/霍恩/卡拉曼/勒布/维京/科图/孤松)共识Top-15",
+      "pros_zh": "穿透45天披露滞后仍录得10Y年化 +17.7% / 夏普 0.758 / 实时追踪12大超投一致重仓与季度新开仓信号",
+      "cons_zh": "满仓多头含大盘贝塔(cSPY +0.93)，适合与零贝塔或量化多策略搭配观察",
+      "is_sharpe": 0.971,
+      "oos_sharpe": 0.51,
+      "full_sharpe": 0.758,
+      "full_cagr_pct": 17.72,
+      "oos_cagr_pct": 12.73,
+      "full_mdd_pct": -32.85,
+      "full_vol_pct": 21.21,
+      "calmar": 0.54,
+      "sortino": 0.934,
+      "covid_2020_pct": -22.6,
+      "bear_2022_pct": -24.6,
+      "tariff_2025_pct": -7.1,
+      "ytd_2026_pct": 7.8,
+      "corr_spy": 0.93,
+      "corr_x16": 0.33,
+      "end_50k_usd": 253948.0
+    },
+    {
       "id": "BENCH_CLASSIC_60_40",
       "name_zh": "传统基准 · 经典 60/40 股债组合",
       "group": "BENCHMARK",
@@ -1328,31 +1376,40 @@
   ],
   "cross_school_synergies": [
     {
-      "recipe_zh": "🌟 严格 1.0x 全资产夏普破 2.0 总冠军（10Y夏普 2.007 / 盲测 1.494 / DSR 100% / 10/10全胜！）：55% 双极零贝塔V5 + 25% P96A + 10% E9期权VRP + 10% 平滑BTC趋势",
-      "desc_zh": "历史首次严格 ≤1.0x 零保证金突破 2.00 夏普大关！仅4大正交支柱（含10%平滑加密），3x滑点+2x融券拷打仍达1.729 / 最大回撤仅 -4.2% / 1Y胜率 99.5% / 2022 +2.8% / 10年全胜！",
+      "recipe_zh": "🌟 M137 严格 1.0x 全资产夏普 2.027 / 卡玛 3.17 新总冠军（真实^GVZ/^MOVE实波VRP加持 · 10/10全胜！）：38%双极零贝塔V5 + 22%避险实波VRP + 16%P96A + 9%E9 + 5%SEC + 10%BTC",
+      "desc_zh": "严格 ≤1.0x 零保证金再破纪录！加入真实CBOE ^GVZ/ICE ^MOVE定价的黄金+美债VRP正交腿后，10Y夏普升至 2.027（IS冻结 2.028）/ 盲测跃升 1.539 / 最大回撤压至 -3.4% / 卡玛破 3.17 / 3x滑点+30%期权滑点拷打仍达 1.721 / DSR 100%！",
+      "full_sharpe": 2.028,
+      "oos_sharpe": 1.537,
+      "full_cagr_pct": 10.81,
+      "full_mdd_pct": -3.41,
+      "bear_2022_pct": 2.6
+    },
+    {
+      "recipe_zh": "👑 M137 全资产 Pure Alpha 7.0 叠层（夏普 2.039 / 盲测 1.590 / 年化 +19.1% / 10/10全胜！）：M137 1.0x底座 + 70%双极零贝塔 + 35%避险实波VRP + 15%E9 + 8%BTC",
+      "desc_zh": "满额扣^IRX+1.5%融资息与75bps融券！10Y夏普 2.039 / 盲测夏普 1.590 历史新高 / 年化 +19.1% / 最大回撤仅 -7.0% / Sortino 2.91 / 2020+3.2% / 2022+4.3% / 2025-0.2% / 10年全胜！",
+      "full_sharpe": 2.04,
+      "oos_sharpe": 1.589,
+      "full_cagr_pct": 19.13,
+      "full_mdd_pct": -6.98,
+      "bear_2022_pct": 4.3
+    },
+    {
+      "recipe_zh": "🏆 M137 严格 1.0x 纯传统 0加密新夏普王（10Y夏普 1.756 / 盲测 1.556 / 卡玛 3.20 / 回撤 -2.6%！）：40%双极零贝塔V5 + 25%避险实波VRP + 18%P96A + 10%E9 + 7%SEC",
+      "desc_zh": "0%加密货币、严格 ≤1.0x 零保证金！真实^GVZ/^MOVE黄金美债VRP将纯传统盲测夏普从1.456推高至 1.556 (+0.100)、10Y夏普升至 1.756（IS冻结 1.760）、回撤砍至 -2.6%、卡玛破 3.20！2020+2.9% / 2022+2.7% / 2025-0.6% / 10年全胜！",
+      "full_sharpe": 1.756,
+      "oos_sharpe": 1.554,
+      "full_cagr_pct": 8.25,
+      "full_mdd_pct": -2.58,
+      "bear_2022_pct": 2.7
+    },
+    {
+      "recipe_zh": "🌟 M132 严格 1.0x 经典4柱夏普破 2.0 标杆（10Y夏普 2.007 / 盲测 1.494 / DSR 100% / 10/10全胜！）：55% 双极零贝塔V5 + 25% P96A + 10% E9期权VRP + 10% 平滑BTC趋势",
+      "desc_zh": "极简4柱零保证金突破 2.00 夏普标杆！3x滑点+2x融券拷打仍达1.729 / 最大回撤仅 -4.2% / 1Y胜率 99.5% / 2022 +2.8% / 10年全胜！",
       "full_sharpe": 2.007,
       "oos_sharpe": 1.494,
       "full_cagr_pct": 11.97,
       "full_mdd_pct": -4.21,
       "bear_2022_pct": 2.8
-    },
-    {
-      "recipe_zh": "👑 全资产桥水 Pure Alpha 6.0 · 夏普 2.000 高复利叠层（年化 +21.1% / 盲测 1.488 / 10/10全胜！）：4柱1.0x底座 + 80%双极零贝塔 + 20%VRP + 10%BTC叠层",
-      "desc_zh": "满额扣^IRX+1.5%融资息与75bps融券！10Y夏普 2.000 / 年化 +21.1% ($5万→$34万) / 回撤仅 -8.1% / Sortino 2.91 / 三连黑天鹅连续拼接 +6.5% / 最差年份 2022 +4.3%！",
-      "full_sharpe": 2.0,
-      "oos_sharpe": 1.488,
-      "full_cagr_pct": 21.09,
-      "full_mdd_pct": -8.07,
-      "bear_2022_pct": 4.3
-    },
-    {
-      "recipe_zh": "🏆 严格 1.0x 纯传统 0加密终极夏普王（IS冻结零偷看 · 10Y夏普 1.720 / 盲测 1.455 / 回撤 -3.6%！）：54.6% 双极零贝塔V5 + 31.4% P96A + 11.6% VRP + 2.4% 财报零贝塔",
-      "desc_zh": "0%加密货币、严格 ≤1.0x 零保证金、权重100%锁死在2017-2021样本内！刷新纯传统1.0x最高夏普 1.720 / 盲测 1.455 / 最大回撤仅 -3.6% / 卡玛 2.69 / 2020+3.1% / 2022+2.6% / 10年全胜！",
-      "full_sharpe": 1.72,
-      "oos_sharpe": 1.455,
-      "full_cagr_pct": 9.79,
-      "full_mdd_pct": -3.63,
-      "bear_2022_pct": 2.6
     },
     {
       "recipe_zh": "💎 严格 1.0x 钻石堡垒 V4 Apex（纯传统0加密卡玛王 3.04 / 回撤仅 -3.1% / 10/10全胜！）：40% P96A + 45% 双极零贝塔V5 + 10% 负贝塔 + 5% VIXM",
@@ -3023,165 +3080,376 @@
   ],
   "superinvestor_13f_live": [
     {
-      "rank": 1,
       "ticker": "GOOGL",
+      "masters_count": 10,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "BERKSHIRE_BUFFETT",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "伯克希尔(巴菲特)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 9.36,
+      "consensus_score": 13.36,
+      "close_usd": 290.16,
+      "rank": 1
+    },
+    {
+      "ticker": "AMZN",
+      "masters_count": 6,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 9.79,
+      "consensus_score": 8.69,
+      "close_usd": 274.04,
+      "rank": 2
+    },
+    {
+      "ticker": "META",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "avg_weight_pct": 6.3,
+      "consensus_score": 7.44,
+      "close_usd": 729.11,
+      "rank": 3
+    },
+    {
+      "ticker": "V",
+      "masters_count": 5,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "TCI(克里斯·霍恩)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 8.12,
+      "consensus_score": 6.96,
+      "close_usd": 447.08,
+      "rank": 4
+    },
+    {
+      "ticker": "TSM",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 6.88,
+      "consensus_score": 6.91,
+      "close_usd": null,
+      "rank": 5
+    },
+    {
+      "ticker": "SPCX",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "杜肯(德鲁肯米勒)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER",
+        "THIRDPOINT_LOEB"
+      ],
+      "avg_weight_pct": 3.55,
+      "consensus_score": 6.29,
+      "close_usd": null,
+      "rank": 6
+    },
+    {
+      "ticker": "NVDA",
       "masters_count": 4,
       "masters": [
         "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN",
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
       ],
-      "consensus_score": 4.45,
-      "close_usd": 290.16
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "avg_weight_pct": 5.0,
+      "consensus_score": 5.55,
+      "close_usd": 141.85,
+      "rank": 7
     },
     {
-      "rank": 2,
-      "ticker": "AMZN",
+      "ticker": "MSFT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(科图)",
+        "H&H(段永平)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING"
+      ],
+      "avg_weight_pct": 4.49,
+      "consensus_score": 4.42,
+      "close_usd": 463.73,
+      "rank": 8
+    },
+    {
+      "ticker": "AAPL",
+      "masters_count": 3,
+      "masters": [
+        "BERKSHIRE_BUFFETT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "伯克希尔(巴菲特)",
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 22.44,
+      "consensus_score": 4.05,
+      "close_usd": 343.76,
+      "rank": 9
+    },
+    {
+      "ticker": "SE",
+      "masters_count": 3,
+      "masters": [
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "杜肯(德鲁肯米勒)",
+        "Lone Pine(孤松)",
+        "Viking Global(维京)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 2.72,
+      "consensus_score": 3.96,
+      "close_usd": null,
+      "rank": 10
+    },
+    {
+      "ticker": "AMAT",
       "masters_count": 3,
       "masters": [
         "APPALOOSA_TEPPER",
-        "DUQUESNE_DRUCKENMILLER",
-        "PERSHING_ACKMAN"
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL"
       ],
-      "consensus_score": 3.62,
-      "close_usd": 274.04
-    },
-    {
-      "rank": 3,
-      "ticker": "AAPL",
-      "masters_count": 2,
-      "masters": [
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
+      "masters_zh": [
+        "阿帕卢萨(大卫·泰珀)",
+        "Coatue(科图)",
+        "Lone Pine(孤松)"
       ],
-      "consensus_score": 2.5,
-      "close_usd": 343.76
-    },
-    {
-      "rank": 4,
-      "ticker": "UBER",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN"
-      ],
-      "consensus_score": 2.43,
-      "close_usd": 60.86
-    },
-    {
-      "rank": 5,
-      "ticker": "META",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "PERSHING_ACKMAN"
-      ],
-      "consensus_score": 2.39,
-      "close_usd": 729.11
-    },
-    {
-      "rank": 6,
-      "ticker": "MSFT",
-      "masters_count": 2,
-      "masters": [
-        "PERSHING_ACKMAN",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.3,
-      "close_usd": 463.73
-    },
-    {
-      "rank": 7,
-      "ticker": "NVDA",
-      "masters_count": 2,
-      "masters": [
-        "APPALOOSA_TEPPER",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.24,
-      "close_usd": 141.85
-    },
-    {
-      "rank": 8,
-      "ticker": "OXY",
-      "masters_count": 2,
-      "masters": [
-        "BERKSHIRE_BUFFETT",
-        "HH_DUANYONGPING"
-      ],
-      "consensus_score": 2.2,
-      "close_usd": 53.06
-    },
-    {
-      "rank": 9,
-      "ticker": "MU",
-      "masters_count": 1,
-      "masters": [
+      "new_entry_masters": [
         "APPALOOSA_TEPPER"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 746.26
+      "big_add_masters": [],
+      "avg_weight_pct": 2.11,
+      "consensus_score": 3.67,
+      "close_usd": 303.99,
+      "rank": 11
     },
     {
-      "rank": 10,
-      "ticker": "AXP",
-      "masters_count": 1,
+      "ticker": "HUT",
+      "masters_count": 3,
       "masters": [
-        "BERKSHIRE_BUFFETT"
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 306.86
+      "masters_zh": [
+        "Coatue(科图)",
+        "Lone Pine(孤松)",
+        "Third Point(丹·勒布)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 1.73,
+      "consensus_score": 3.26,
+      "close_usd": null,
+      "rank": 12
     },
     {
-      "rank": 11,
-      "ticker": "KO",
-      "masters_count": 1,
-      "masters": [
-        "BERKSHIRE_BUFFETT"
-      ],
-      "consensus_score": 1.25,
-      "close_usd": 94.86
-    },
-    {
-      "rank": 12,
       "ticker": "BRK-B",
-      "masters_count": 1,
+      "masters_count": 2,
       "masters": [
-        "HH_DUANYONGPING"
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
       ],
-      "consensus_score": 1.25,
-      "close_usd": 589.19
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 19.4,
+      "consensus_score": 3.0,
+      "close_usd": 589.19,
+      "rank": 13
     },
     {
-      "rank": 13,
-      "ticker": "TSLA",
-      "masters_count": 1,
+      "ticker": "PDD",
+      "masters_count": 2,
       "masters": [
-        "HH_DUANYONGPING"
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
       ],
-      "consensus_score": 1.21,
-      "close_usd": 385.83
+      "masters_zh": [
+        "H&H(段永平)",
+        "喜马拉雅(李录)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 18.47,
+      "consensus_score": 3.0,
+      "close_usd": null,
+      "rank": 14
     },
     {
-      "rank": 14,
-      "ticker": "BAC",
-      "masters_count": 1,
+      "ticker": "HONA",
+      "masters_count": 2,
       "masters": [
-        "BERKSHIRE_BUFFETT"
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
       ],
-      "consensus_score": 1.21,
-      "close_usd": 47.23
-    },
-    {
-      "rank": 15,
-      "ticker": "STX",
-      "masters_count": 1,
-      "masters": [
-        "DUQUESNE_DRUCKENMILLER"
+      "masters_zh": [
+        "Baupost(塞斯·卡拉曼)",
+        "Viking Global(维京)"
       ],
-      "consensus_score": 1.2,
-      "close_usd": 606.51
+      "new_entry_masters": [
+        "BAUPOST_KLARMAN",
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [],
+      "avg_weight_pct": 2.93,
+      "consensus_score": 2.99,
+      "close_usd": 174.31,
+      "rank": 15
     }
   ],
   "vol_managed_live_gauge": {
@@ -8815,6 +9083,264 @@
           0.03031,
           -0.00621,
           -0.00199
+        ]
+      },
+      {
+        "id": "SCHOOL_REALIV_HAVEN_VRP_TRIAD",
+        "short_zh": "🛡️ 避险三资产实波VRP(^GVZ/^MOVE)",
+        "group": "HEDGE",
+        "color": "#0f766e",
+        "default_w": 0,
+        "monthly_rets": [
+          0.00039,
+          0.0024,
+          0.00179,
+          0.00184,
+          0.00373,
+          -0.00028,
+          0.00336,
+          0.00244,
+          0.00127,
+          0.00207,
+          0.00175,
+          0.00133,
+          0.00159,
+          0.00229,
+          0.00231,
+          0.00218,
+          0.00134,
+          0.0023,
+          0.00188,
+          0.00197,
+          0.00171,
+          0.00169,
+          0.00377,
+          0.0029,
+          0.00356,
+          0.00234,
+          0.00261,
+          0.00246,
+          0.00268,
+          0.00342,
+          0.0038,
+          0.00611,
+          0.00268,
+          0.00716,
+          0.00183,
+          0.00189,
+          0.00215,
+          0.00276,
+          0.0084,
+          0.00974,
+          0.0073,
+          0.00352,
+          0.00324,
+          -0.0043,
+          -0.00512,
+          0.00335,
+          0.00573,
+          6e-05,
+          -0.00736,
+          -0.00081,
+          2e-05,
+          1e-05,
+          0.00258,
+          -0.01539,
+          0.01748,
+          -0.00136,
+          -0.00947,
+          0.00646,
+          0.0043,
+          0.00232,
+          -0.00309,
+          0.00451,
+          0.00376,
+          0.00662,
+          0.00078,
+          0.0012,
+          0.00255,
+          0.00102,
+          0.00257,
+          0.00304,
+          0.00562,
+          -0.00444,
+          0.02351,
+          -0.0023,
+          0.02419,
+          0.00973,
+          0.01002,
+          0.01053,
+          0.00664,
+          0.00494,
+          0.00422,
+          0.00665,
+          0.00573,
+          0.00845,
+          0.00911,
+          0.00799,
+          0.00702,
+          0.00077,
+          0.00813,
+          0.00878,
+          0.00901,
+          0.00998,
+          0.00761,
+          0.00391,
+          0.00897,
+          -0.00843,
+          -0.00836,
+          0.00391,
+          0.01034,
+          0.01069,
+          0.01091,
+          0.00381,
+          0.00303,
+          0.01565,
+          0.00697,
+          0.0022,
+          0.01502,
+          0.00594,
+          0.00963,
+          0.01637,
+          -0.0216,
+          -0.00392,
+          0.00367,
+          0.00342,
+          0.0036,
+          0.00742,
+          -0.00792,
+          0.00886,
+          0.00581,
+          0.00481
+        ]
+      },
+      {
+        "id": "SCHOOL_12MASTERS_13F_CONSENSUS",
+        "short_zh": "🏛️ 12大传奇超投13F共识",
+        "group": "EVENT",
+        "color": "#6d28d9",
+        "default_w": 0,
+        "monthly_rets": [
+          0.02146,
+          0.03148,
+          0.01243,
+          0.02309,
+          0.02807,
+          -0.01541,
+          0.04112,
+          0.02536,
+          -0.00102,
+          0.06199,
+          0.01381,
+          0.00344,
+          0.10583,
+          -0.01902,
+          -0.04913,
+          0.00142,
+          0.05556,
+          -0.01684,
+          0.01111,
+          0.04775,
+          -0.01725,
+          -0.09494,
+          0.01527,
+          -0.08168,
+          0.09978,
+          0.03925,
+          0.03122,
+          0.07104,
+          -0.04914,
+          0.06002,
+          0.02194,
+          -0.02575,
+          -0.0372,
+          0.04599,
+          0.05335,
+          0.03055,
+          0.0604,
+          -0.07205,
+          -0.11698,
+          0.15294,
+          0.04193,
+          0.03869,
+          0.05852,
+          0.10676,
+          -0.05758,
+          -0.04668,
+          0.14231,
+          0.05447,
+          -0.04265,
+          0.05373,
+          0.03381,
+          0.07083,
+          -0.01351,
+          0.03566,
+          0.01043,
+          0.02017,
+          -0.03431,
+          0.03959,
+          -0.00391,
+          0.04416,
+          -0.05092,
+          -0.02078,
+          0.03182,
+          -0.0851,
+          -0.03089,
+          -0.10951,
+          0.12753,
+          -0.035,
+          -0.11499,
+          0.07643,
+          0.03746,
+          -0.07347,
+          0.08574,
+          -0.03131,
+          0.0687,
+          0.01797,
+          0.02283,
+          0.04211,
+          0.0311,
+          -0.00171,
+          -0.04201,
+          -0.02316,
+          0.10751,
+          0.0286,
+          0.03535,
+          0.08696,
+          0.02078,
+          -0.02061,
+          0.04648,
+          0.02154,
+          0.00648,
+          0.03776,
+          0.02367,
+          0.00282,
+          0.04896,
+          0.00362,
+          0.05135,
+          0.02064,
+          -0.06126,
+          -0.00893,
+          0.06424,
+          0.05147,
+          0.01915,
+          0.02003,
+          0.02846,
+          -0.00133,
+          0.01649,
+          0.01164,
+          -0.02485,
+          -0.01069,
+          -0.05772,
+          0.10886,
+          0.02503,
+          -0.0265,
+          0.04281,
+          0.03866,
+          -0.0018,
+          -0.0104,
+          -0.00922,
+          0.01116
         ]
       }
     ]

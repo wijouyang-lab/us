@@ -1,21 +1,46 @@
 {
   "schema": "m132_apex_execution_sheet.v1",
-  "generated_at": "2026-12-29T14:17:33.774768+00:00",
+  "generated_at": "2026-12-29T14:36:59.732263+00:00",
   "asof_date": "2026-12-29",
   "data_mode": "yfinance_live_1y",
   "market_regime": {
-    "vix": 15.73,
+    "vix": 15.65,
     "vix3m": 18.25,
-    "vix_ratio": 0.862,
+    "vix_ratio": 0.858,
     "irx_pct": 4.35,
     "ibit_signal": {
       "ticker": "IBIT",
-      "close_usd": 27.52,
+      "close_usd": 27.39,
       "scale": 0.0,
       "clenow_r2": -0.802,
       "rv20_pct": 44.1,
       "trend_votes": 1,
       "regime_zh": "🛡️ 趋势走弱停泊短债 (Clenow R² -0.80 · 均线 1/3)"
+    },
+    "haven_vrp_gate": {
+      "gvz_gold_iv": 26.65,
+      "move_bond_iv": 88.7,
+      "active_legs": "1/3",
+      "legs": {
+        "GLD": {
+          "close_usd": 327.86,
+          "sma100_usd": 358.26,
+          "gate_open": false,
+          "status_zh": "🛡️ 低于SMA100·停泊短债BIL"
+        },
+        "IEF": {
+          "close_usd": 90.52,
+          "sma100_usd": 90.07,
+          "gate_open": true,
+          "status_zh": "🟢 趋势达标·可卖Put价差"
+        },
+        "TLT": {
+          "close_usd": 79.36,
+          "sma100_usd": 79.6,
+          "gate_open": false,
+          "status_zh": "🛡️ 低于SMA100·停泊短债BIL"
+        }
+      }
     },
     "live_beta_mom": 0.7,
     "live_beta_0mom": 1.07
@@ -55,7 +80,7 @@
         "name_zh": "🛡️ P96A 波动率管理全天候底盘",
         "target_pillar_pct": 25.0,
         "live_exposure_pct": 68.2,
-        "regime_zh": "VIX 15.7 / VIX3M 18.2 (比值 0.862) · 自动联动 EW6/P96A 实时仓位"
+        "regime_zh": "VIX 15.7 / VIX3M 18.2 (比值 0.858) · 自动联动 EW6/P96A 实时仓位"
       },
       {
         "id": "E9_OPTIONS_VRP",
@@ -78,7 +103,7 @@
         "side": "LONG",
         "asset_class": "防御/大宗/债",
         "weight_pct": 3.69,
-        "close_usd": 29.78,
+        "close_usd": 29.77,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -86,7 +111,7 @@
         "side": "LONG",
         "asset_class": "美债/通胀固收",
         "weight_pct": 2.08,
-        "close_usd": 79.67,
+        "close_usd": 79.36,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -94,7 +119,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.96,
-        "close_usd": 153.48,
+        "close_usd": 153.4,
         "sources_zh": "双极零贝塔·动量腿 + 双极零贝塔·零动量四大师"
       },
       {
@@ -110,7 +135,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 321.86,
+        "close_usd": 321.82,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -118,7 +143,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 727.25,
+        "close_usd": 725.59,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -126,7 +151,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 206.82,
+        "close_usd": 207.32,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -134,7 +159,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 1040.0,
+        "close_usd": 1041.2,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -142,7 +167,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 569.8,
+        "close_usd": 569.37,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -150,7 +175,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.29,
-        "close_usd": 365.38,
+        "close_usd": 365.72,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -158,7 +183,7 @@
         "side": "LONG",
         "asset_class": "美债/通胀固收",
         "weight_pct": 1.25,
-        "close_usd": 90.72,
+        "close_usd": 90.52,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -166,7 +191,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.23,
-        "close_usd": 343.37,
+        "close_usd": 343.05,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -174,7 +199,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 87.7,
+        "close_usd": 87.86,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -182,7 +207,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 640.4,
+        "close_usd": 634.26,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -190,7 +215,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 185.93,
+        "close_usd": 184.93,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -198,7 +223,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 102.49,
+        "close_usd": 101.89,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -206,7 +231,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 3055.01,
+        "close_usd": 3064.11,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -214,7 +239,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.11,
-        "close_usd": 746.26,
+        "close_usd": 744.35,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -222,7 +247,7 @@
         "side": "LONG",
         "asset_class": "右尾成长ETF",
         "weight_pct": 1.04,
-        "close_usd": 678.67,
+        "close_usd": 678.65,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -230,7 +255,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 234.82,
+        "close_usd": 0.0,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -238,7 +263,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 361.4,
+        "close_usd": 361.5,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -246,7 +271,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 293.21,
+        "close_usd": 293.85,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -254,7 +279,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 375.5,
+        "close_usd": 376.86,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -262,7 +287,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 26.3,
+        "close_usd": 26.11,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -270,7 +295,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 366.07,
+        "close_usd": 367.11,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -278,7 +303,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 682.01,
+        "close_usd": 682.96,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -286,7 +311,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 53.06,
+        "close_usd": 53.51,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -294,7 +319,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.01,
-        "close_usd": 200.73,
+        "close_usd": 201.74,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -302,7 +327,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 1423.18,
+        "close_usd": 1420.02,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -310,7 +335,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 52.52,
+        "close_usd": 52.19,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -318,7 +343,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 95.72,
+        "close_usd": 95.01,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -326,7 +351,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 343.76,
+        "close_usd": 344.62,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -334,7 +359,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 74.92,
+        "close_usd": 74.52,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -342,7 +367,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.95,
-        "close_usd": 174.64,
+        "close_usd": 175.14,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -350,7 +375,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 1098.5,
+        "close_usd": 1098.58,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -358,7 +383,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 196.95,
+        "close_usd": 196.88,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -366,7 +391,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 137.63,
+        "close_usd": 138.93,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -374,7 +399,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 203.71,
+        "close_usd": 203.96,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -382,7 +407,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 382.61,
+        "close_usd": 381.84,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -390,7 +415,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 65.86,
+        "close_usd": 65.89,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -398,7 +423,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.28,
-        "close_usd": 182.16,
+        "close_usd": 182.17,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -406,7 +431,7 @@
         "side": "LONG",
         "asset_class": "实资产/商品",
         "weight_pct": 0.21,
-        "close_usd": 329.02,
+        "close_usd": 327.86,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -414,7 +439,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 32.7,
+        "close_usd": 32.78,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -422,7 +447,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 112.08,
+        "close_usd": 110.21,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -430,7 +455,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 180.25,
+        "close_usd": 180.02,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -438,7 +463,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 225.33,
+        "close_usd": 226.19,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -446,7 +471,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 221.27,
+        "close_usd": 220.1,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -454,7 +479,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 171.25,
+        "close_usd": 170.58,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -462,7 +487,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 18.93,
+        "close_usd": 18.77,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -470,7 +495,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 64.08,
+        "close_usd": 63.97,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -478,7 +503,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 279.77,
+        "close_usd": 279.62,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -486,7 +511,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 241.24,
+        "close_usd": 239.82,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -494,7 +519,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 43.41,
+        "close_usd": 43.88,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -502,7 +527,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 312.78,
+        "close_usd": 311.93,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -510,7 +535,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 156.03,
+        "close_usd": 156.37,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -518,7 +543,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.16,
-        "close_usd": 606.51,
+        "close_usd": 608.0,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -526,7 +551,7 @@
         "side": "SHORT",
         "asset_class": "指数融券对冲",
         "weight_pct": -22.14,
-        "close_usd": 738.58,
+        "close_usd": 738.44,
         "sources_zh": "双极零贝塔·动量空头(β=0.7) + 双极零贝塔·零动量空头(β=1.07)"
       },
       {
@@ -534,7 +559,7 @@
         "side": "SHORT",
         "asset_class": "中盘指数对冲",
         "weight_pct": -3.4,
-        "close_usd": 656.94,
+        "close_usd": 653.68,
         "sources_zh": "双极零贝塔·中盘空头"
       },
       {
@@ -549,41 +574,41 @@
     "integer_share_feasibility": [
       {
         "capital_usd": 50000,
-        "filled_legs": "35/59",
-        "integer_fill_pct": 84.7,
-        "ibkr_comm_drag_pct": 0.94,
-        "est_net_pretax_cagr_pct": 10.83,
-        "est_net_sharpe": 1.76,
-        "nra_cn10_cagr_pct": 10.68,
-        "us_taxable_cagr_pct": 8.01,
+        "filled_legs": "34/58",
+        "integer_fill_pct": 84.9,
+        "ibkr_comm_drag_pct": 0.93,
+        "est_net_pretax_cagr_pct": 10.84,
+        "est_net_sharpe": 1.762,
+        "nra_cn10_cagr_pct": 10.69,
+        "us_taxable_cagr_pct": 8.02,
         "verdict_zh": "🟡 建议小数股"
       },
       {
         "capital_usd": 100000,
-        "filled_legs": "46/59",
+        "filled_legs": "45/58",
         "integer_fill_pct": 91.7,
-        "ibkr_comm_drag_pct": 0.47,
-        "est_net_pretax_cagr_pct": 11.4,
-        "est_net_sharpe": 1.88,
-        "nra_cn10_cagr_pct": 11.25,
-        "us_taxable_cagr_pct": 8.44,
+        "ibkr_comm_drag_pct": 0.46,
+        "est_net_pretax_cagr_pct": 11.42,
+        "est_net_sharpe": 1.884,
+        "nra_cn10_cagr_pct": 11.27,
+        "us_taxable_cagr_pct": 8.45,
         "verdict_zh": "🟡 建议小数股"
       },
       {
         "capital_usd": 250000,
-        "filled_legs": "56/59",
-        "integer_fill_pct": 95.6,
+        "filled_legs": "55/58",
+        "integer_fill_pct": 95.8,
         "ibkr_comm_drag_pct": 0.19,
-        "est_net_pretax_cagr_pct": 11.74,
-        "est_net_sharpe": 1.952,
-        "nra_cn10_cagr_pct": 11.59,
-        "us_taxable_cagr_pct": 8.69,
+        "est_net_pretax_cagr_pct": 11.75,
+        "est_net_sharpe": 1.954,
+        "nra_cn10_cagr_pct": 11.6,
+        "us_taxable_cagr_pct": 8.7,
         "verdict_zh": "✅ 整股全覆盖"
       },
       {
         "capital_usd": 500000,
-        "filled_legs": "59/59",
-        "integer_fill_pct": 98.2,
+        "filled_legs": "58/58",
+        "integer_fill_pct": 98.3,
         "ibkr_comm_drag_pct": 0.09,
         "est_net_pretax_cagr_pct": 11.86,
         "est_net_sharpe": 1.977,
@@ -628,7 +653,7 @@
         "name_zh": "🛡️ P96A 波动率管理全天候底盘",
         "target_pillar_pct": 33.8,
         "live_exposure_pct": 68.2,
-        "regime_zh": "VIX 15.7 / VIX3M 18.2 (比值 0.862) · 自动联动 EW6/P96A 实时仓位"
+        "regime_zh": "VIX 15.7 / VIX3M 18.2 (比值 0.858) · 自动联动 EW6/P96A 实时仓位"
       },
       {
         "id": "E9_OPTIONS_VRP",
@@ -644,7 +669,7 @@
         "side": "LONG",
         "asset_class": "防御/大宗/债",
         "weight_pct": 5.0,
-        "close_usd": 29.78,
+        "close_usd": 29.77,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -652,7 +677,7 @@
         "side": "LONG",
         "asset_class": "美债/通胀固收",
         "weight_pct": 2.82,
-        "close_usd": 79.67,
+        "close_usd": 79.36,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -660,7 +685,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.95,
-        "close_usd": 153.48,
+        "close_usd": 153.4,
         "sources_zh": "双极零贝塔·动量腿 + 双极零贝塔·零动量四大师"
       },
       {
@@ -676,7 +701,7 @@
         "side": "LONG",
         "asset_class": "美债/通胀固收",
         "weight_pct": 1.69,
-        "close_usd": 90.72,
+        "close_usd": 90.52,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -684,7 +709,7 @@
         "side": "LONG",
         "asset_class": "右尾成长ETF",
         "weight_pct": 1.41,
-        "close_usd": 678.67,
+        "close_usd": 678.65,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -692,7 +717,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 321.86,
+        "close_usd": 321.82,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -700,7 +725,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 727.25,
+        "close_usd": 725.59,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -708,7 +733,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 206.82,
+        "close_usd": 207.32,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -716,7 +741,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 1040.0,
+        "close_usd": 1041.2,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -724,7 +749,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 569.8,
+        "close_usd": 569.37,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -732,7 +757,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.38,
-        "close_usd": 365.38,
+        "close_usd": 365.72,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·动量腿"
       },
       {
@@ -740,7 +765,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.32,
-        "close_usd": 343.37,
+        "close_usd": 343.05,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -748,7 +773,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 87.7,
+        "close_usd": 87.86,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -756,7 +781,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 640.4,
+        "close_usd": 634.26,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -764,7 +789,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 185.93,
+        "close_usd": 184.93,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -772,7 +797,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 102.49,
+        "close_usd": 101.89,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -780,7 +805,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 3055.01,
+        "close_usd": 3064.11,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -788,7 +813,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 1.16,
-        "close_usd": 746.26,
+        "close_usd": 744.35,
         "sources_zh": "P96A 全天候底盘 + 双极零贝塔·零动量四大师"
       },
       {
@@ -796,7 +821,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 234.82,
+        "close_usd": 0.0,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -804,7 +829,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 361.4,
+        "close_usd": 361.5,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -812,7 +837,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 293.21,
+        "close_usd": 293.85,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -820,7 +845,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 375.5,
+        "close_usd": 376.86,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -828,7 +853,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 26.3,
+        "close_usd": 26.11,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -836,7 +861,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 366.07,
+        "close_usd": 367.11,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -844,7 +869,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 682.01,
+        "close_usd": 682.96,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -852,7 +877,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 53.06,
+        "close_usd": 53.51,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -860,7 +885,7 @@
         "side": "LONG",
         "asset_class": "美股动量多头(零贝塔)",
         "weight_pct": 1.0,
-        "close_usd": 200.73,
+        "close_usd": 201.74,
         "sources_zh": "双极零贝塔·动量腿"
       },
       {
@@ -868,7 +893,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 1423.18,
+        "close_usd": 1420.02,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -876,7 +901,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 52.52,
+        "close_usd": 52.19,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -884,7 +909,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 95.72,
+        "close_usd": 95.01,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -892,7 +917,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 343.76,
+        "close_usd": 344.62,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -900,7 +925,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 74.92,
+        "close_usd": 74.52,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -908,7 +933,7 @@
         "side": "LONG",
         "asset_class": "美股零动量价值会计(零贝塔)",
         "weight_pct": 0.94,
-        "close_usd": 174.64,
+        "close_usd": 175.14,
         "sources_zh": "双极零贝塔·零动量四大师"
       },
       {
@@ -916,7 +941,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 1098.5,
+        "close_usd": 1098.58,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -924,7 +949,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 196.95,
+        "close_usd": 196.88,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -932,7 +957,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 137.63,
+        "close_usd": 138.93,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -940,7 +965,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 203.71,
+        "close_usd": 203.96,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -948,7 +973,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 382.61,
+        "close_usd": 381.84,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -956,7 +981,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 65.86,
+        "close_usd": 65.89,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -964,7 +989,7 @@
         "side": "LONG",
         "asset_class": "去相关残差股",
         "weight_pct": 0.38,
-        "close_usd": 182.16,
+        "close_usd": 182.17,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -972,7 +997,7 @@
         "side": "LONG",
         "asset_class": "实资产/商品",
         "weight_pct": 0.28,
-        "close_usd": 329.02,
+        "close_usd": 327.86,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -980,7 +1005,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 32.7,
+        "close_usd": 32.78,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -988,7 +1013,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 112.08,
+        "close_usd": 110.21,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -996,7 +1021,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 180.25,
+        "close_usd": 180.02,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1004,7 +1029,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 225.33,
+        "close_usd": 226.19,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1012,7 +1037,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 221.27,
+        "close_usd": 220.1,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1020,7 +1045,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 171.25,
+        "close_usd": 170.58,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1028,7 +1053,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 18.93,
+        "close_usd": 18.77,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1036,7 +1061,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 64.08,
+        "close_usd": 63.97,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1044,7 +1069,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 279.77,
+        "close_usd": 279.62,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1052,7 +1077,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 241.24,
+        "close_usd": 239.82,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1060,7 +1085,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 43.41,
+        "close_usd": 43.88,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1068,7 +1093,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 312.78,
+        "close_usd": 311.93,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1076,7 +1101,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 156.03,
+        "close_usd": 156.37,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1084,7 +1109,7 @@
         "side": "LONG",
         "asset_class": "价值护城河股",
         "weight_pct": 0.22,
-        "close_usd": 606.51,
+        "close_usd": 608.0,
         "sources_zh": "P96A 全天候底盘"
       },
       {
@@ -1092,7 +1117,7 @@
         "side": "SHORT",
         "asset_class": "指数融券对冲",
         "weight_pct": -21.98,
-        "close_usd": 738.58,
+        "close_usd": 738.44,
         "sources_zh": "双极零贝塔·动量空头(β=0.7) + 双极零贝塔·零动量空头(β=1.07)"
       },
       {
@@ -1100,7 +1125,7 @@
         "side": "SHORT",
         "asset_class": "中盘指数对冲",
         "weight_pct": -3.37,
-        "close_usd": 656.94,
+        "close_usd": 653.68,
         "sources_zh": "双极零贝塔·中盘空头"
       },
       {
@@ -1115,29 +1140,29 @@
     "integer_share_feasibility": [
       {
         "capital_usd": 50000,
-        "filled_legs": "37/59",
+        "filled_legs": "36/58",
         "integer_fill_pct": 84.4,
-        "ibkr_comm_drag_pct": 0.94,
-        "est_net_pretax_cagr_pct": 8.63,
-        "est_net_sharpe": 1.444,
-        "nra_cn10_cagr_pct": 8.48,
+        "ibkr_comm_drag_pct": 0.93,
+        "est_net_pretax_cagr_pct": 8.64,
+        "est_net_sharpe": 1.447,
+        "nra_cn10_cagr_pct": 8.49,
         "us_taxable_cagr_pct": 6.39,
         "verdict_zh": "🟡 建议小数股"
       },
       {
         "capital_usd": 100000,
-        "filled_legs": "48/59",
+        "filled_legs": "47/58",
         "integer_fill_pct": 90.9,
-        "ibkr_comm_drag_pct": 0.47,
-        "est_net_pretax_cagr_pct": 9.19,
-        "est_net_sharpe": 1.576,
-        "nra_cn10_cagr_pct": 9.04,
-        "us_taxable_cagr_pct": 6.8,
+        "ibkr_comm_drag_pct": 0.46,
+        "est_net_pretax_cagr_pct": 9.2,
+        "est_net_sharpe": 1.579,
+        "nra_cn10_cagr_pct": 9.05,
+        "us_taxable_cagr_pct": 6.81,
         "verdict_zh": "🟡 建议小数股"
       },
       {
         "capital_usd": 250000,
-        "filled_legs": "56/59",
+        "filled_legs": "55/58",
         "integer_fill_pct": 95.7,
         "ibkr_comm_drag_pct": 0.19,
         "est_net_pretax_cagr_pct": 9.55,
@@ -1148,8 +1173,8 @@
       },
       {
         "capital_usd": 500000,
-        "filled_legs": "59/59",
-        "integer_fill_pct": 98.1,
+        "filled_legs": "58/58",
+        "integer_fill_pct": 98.0,
         "ibkr_comm_drag_pct": 0.09,
         "est_net_pretax_cagr_pct": 9.66,
         "est_net_sharpe": 1.687,
@@ -1173,79 +1198,80 @@
     }
   ],
   "last_price_snapshot": {
-    "AAPL": 343.76,
-    "ABBV": 293.21,
-    "ADBE": 207.25,
-    "ADP": 319.25,
-    "ALLE": 182.16,
-    "AZO": 3055.01,
-    "BAX": 26.3,
-    "BIIB": 303.62,
+    "AAPL": 344.62,
+    "ABBV": 293.85,
+    "ADBE": 205.49,
+    "ADP": 319.32,
+    "ALLE": 182.17,
+    "AZO": 3064.11,
+    "BAX": 26.11,
+    "BIIB": 303.14,
     "BIL": 91.34,
-    "BTAL": 13.18,
-    "BTC-USD": 48218.14,
-    "CAH": 279.77,
-    "CBOE": 375.5,
-    "CL": 95.72,
-    "CME": 321.86,
-    "COP": 137.63,
-    "CRL": 361.4,
-    "CRM": 156.03,
-    "DD": 153.48,
-    "DECK": 74.92,
-    "DLTR": 153.58,
-    "DPZ": 380.4,
-    "DVN": 43.41,
-    "EXPD": 203.71,
-    "FAST": 52.52,
-    "FDS": 312.78,
-    "FICO": 640.4,
-    "FOX": 65.86,
-    "GLD": 329.02,
-    "GWW": 1423.18,
-    "HPQ": 32.7,
-    "HRL": 18.93,
-    "HSY": 180.25,
-    "IBIT": 27.52,
-    "IDXX": 730.1,
-    "IEF": 90.72,
-    "IT": 174.64,
-    "LH": 382.61,
-    "LRCX": 185.93,
-    "LULU": 99.08,
-    "MA": 682.01,
-    "MCK": 1098.5,
-    "MDY": 656.94,
-    "MPC": 365.38,
-    "MRNA": 234.82,
-    "MSI": 569.8,
-    "MU": 746.26,
-    "NTAP": 200.73,
-    "OXY": 53.06,
-    "P": 137.76,
-    "PLTR": 206.82,
-    "PTC": 196.95,
-    "QQQ": 678.67,
-    "RDDT": 112.08,
-    "REGN": 1040.0,
-    "RMD": 241.24,
+    "BTAL": 13.2,
+    "BTC-USD": 48399.08,
+    "CAH": 279.62,
+    "CBOE": 376.86,
+    "CL": 95.01,
+    "CME": 321.82,
+    "COP": 138.93,
+    "CRL": 361.5,
+    "CRM": 156.37,
+    "DD": 153.4,
+    "DECK": 74.52,
+    "DLTR": 152.76,
+    "DPZ": 381.69,
+    "DVN": 43.88,
+    "EXPD": 203.96,
+    "FAST": 52.19,
+    "FDS": 311.93,
+    "FICO": 634.26,
+    "FOX": 65.89,
+    "GLD": 327.86,
+    "GWW": 1420.02,
+    "HPQ": 32.78,
+    "HRL": 18.77,
+    "HSY": 180.02,
+    "IBIT": 27.39,
+    "IDXX": 727.66,
+    "IEF": 90.52,
+    "IT": 175.14,
+    "LH": 381.84,
+    "LRCX": 184.93,
+    "LULU": 99.21,
+    "MA": 682.96,
+    "MCK": 1098.58,
+    "MDY": 653.68,
+    "MPC": 365.72,
+    "MSI": 569.37,
+    "MU": 744.35,
+    "NTAP": 201.74,
+    "OXY": 53.51,
+    "P": 138.51,
+    "PLTR": 207.32,
+    "PTC": 196.88,
+    "QQQ": 678.65,
+    "RDDT": 110.21,
+    "REGN": 1041.2,
+    "RMD": 239.82,
     "SHY": 81.12,
-    "SNDK": 87.7,
-    "SPY": 738.58,
-    "STLD": 225.33,
-    "STX": 606.51,
-    "SWK": 102.49,
-    "TEL": 221.27,
-    "TLT": 79.67,
-    "TMO": 727.25,
-    "TMUS": 171.25,
-    "TPR": 130.84,
-    "TSN": 64.08,
-    "UUP": 29.78,
-    "VLO": 366.07,
-    "VRSN": 343.37,
+    "SNDK": 87.86,
+    "SPY": 738.44,
+    "STLD": 226.19,
+    "STX": 608.0,
+    "SWK": 101.89,
+    "TEL": 220.1,
+    "TLT": 79.36,
+    "TMO": 725.59,
+    "TMUS": 170.58,
+    "TPR": 132.63,
+    "TSN": 63.97,
+    "UUP": 29.77,
+    "VLO": 367.11,
+    "VRSN": 343.05,
+    "^GVZ": 26.65,
     "^IRX": 4.35,
-    "^VIX": 15.73,
+    "^MOVE": 88.69,
+    "^VIX": 15.65,
     "^VIX3M": 18.25
   }
 }
