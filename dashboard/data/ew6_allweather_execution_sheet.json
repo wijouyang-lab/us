@@ -1,0 +1,806 @@
+{
+  "schema": "ew6_allweather_execution_sheet.v1",
+  "generated_at": "2026-12-29T08:55:32.697375+00:00",
+  "asof_date": "2026-12-28",
+  "irx_tbill_yield_pct": 4.31,
+  "reference_capital_usd": 50000.0,
+  "portfolio_name_zh": "🛡️ 零参数 1/6 等权波动率管理全天候 (M95_EW6_VOLMGD_0PARAM_1X)",
+  "verified_metrics": {
+    "full_sharpe_10y": 1.419,
+    "oos_sharpe": 1.182,
+    "sortino": 1.91,
+    "cagr_10y_pct": 13.84,
+    "real_mdd_pct": -8.64,
+    "win_years": "10/10",
+    "mc_1y_prob_pos_pct": 96.0,
+    "mc_3y_prob_pos_pct": 99.9,
+    "triple_crisis_mdd_pct": -12.0
+  },
+  "pillars": [
+    {
+      "num": 1,
+      "id": "OURS_X16_THERM_LIVE",
+      "name_zh": "① X16_THERM 现役量化",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 98.0,
+      "regime_zh": "BEAR_DEFENSIVE（UUP 64%, SHY 34%）"
+    },
+    {
+      "num": 2,
+      "id": "SCHOOL_MM_VIX_GREENBLATT",
+      "name_zh": "② MM-VIX 格林布拉特神奇公式",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 82.4,
+      "regime_zh": "持股 82.4% (Top-20 价值股) + BIL短债 17.6%"
+    },
+    {
+      "num": 3,
+      "id": "SCHOOL_MM_VIX_MIN_CORR",
+      "name_zh": "③ MM-VIX 最小相关 15 强",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 94.5,
+      "regime_zh": "持股 94.5% (Top-15 去相关股) + BIL短债 5.5%"
+    },
+    {
+      "num": 4,
+      "id": "SCHOOL_HARD_MONEY_DEBASE",
+      "name_zh": "④ 实资产防贬值 (黄金/铜/商品/数字金)",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 25.0,
+      "regime_zh": "UUP 25% + BIL 75%"
+    },
+    {
+      "num": 5,
+      "id": "SCHOOL_TALEB_BARBELL_CONVEX",
+      "name_zh": "⑤ 塔勒布反脆弱杠铃",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 30.0,
+      "regime_zh": "正基差杠铃：BIL 70% + GLD 5% + QQQ右尾 25%"
+    },
+    {
+      "num": 6,
+      "id": "SCHOOL_RATES_CURVE_MACRO",
+      "name_zh": "⑥ 美债利率曲线固收宏观 (0%股票)",
+      "target_pillar_pct": 16.67,
+      "live_exposure_pct": 60.0,
+      "regime_zh": "Q4 紧缩美元现金（SHY 35% + UUP 25% + BIL 40%）"
+    }
+  ],
+  "asset_class_breakdown_pct": {
+    "短债现金": 35.01,
+    "防御/大宗/债": 30.5,
+    "右尾成长ETF": 4.17,
+    "去相关残差股": 15.75,
+    "实资产/商品": 0.83,
+    "价值护城河股": 13.8
+  },
+  "positions_count": 40,
+  "consolidated_orders": [
+    {
+      "ticker": "BIL",
+      "asset_class": "短债现金",
+      "weight_pct": 35.01,
+      "target_usd_50k": 17504.4,
+      "close_usd": 91.32,
+      "est_shares_50k": 191,
+      "sources_zh": "① X16_THERM (0.33%) + ② MM格林布拉特 (2.93%) + ③ MM最小相关 (0.91%) + ④ 实资产防贬值 (12.50%) + ⑤ 塔勒布杠铃 (11.67%) + ⑥ 美债利率宏观 (6.67%)"
+    },
+    {
+      "ticker": "UUP",
+      "asset_class": "防御/大宗/债",
+      "weight_pct": 18.95,
+      "target_usd_50k": 9475.0,
+      "close_usd": 29.75,
+      "est_shares_50k": 318,
+      "sources_zh": "① X16_THERM (10.62%) + ④ 实资产防贬值 (4.17%) + ⑥ 美债利率宏观 (4.17%)"
+    },
+    {
+      "ticker": "SHY",
+      "asset_class": "防御/大宗/债",
+      "weight_pct": 11.55,
+      "target_usd_50k": 5775.0,
+      "close_usd": 81.08,
+      "est_shares_50k": 71,
+      "sources_zh": "① X16_THERM (5.72%) + ⑥ 美债利率宏观 (5.83%)"
+    },
+    {
+      "ticker": "QQQ",
+      "asset_class": "右尾成长ETF",
+      "weight_pct": 4.17,
+      "target_usd_50k": 2083.33,
+      "close_usd": 674.03,
+      "est_shares_50k": 3,
+      "sources_zh": "⑤ 塔勒布杠铃 (4.17%)"
+    },
+    {
+      "ticker": "CME",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 321.86,
+      "est_shares_50k": 1,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "TMO",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 727.25,
+      "est_shares_50k": 0,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "PLTR",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 206.82,
+      "est_shares_50k": 2,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "REGN",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 1040.0,
+      "est_shares_50k": 0,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "MSI",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 569.8,
+      "est_shares_50k": 0,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "MPC",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 365.38,
+      "est_shares_50k": 1,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "MCK",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 1098.5,
+      "est_shares_50k": 0,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "PTC",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 196.95,
+      "est_shares_50k": 2,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "COP",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 137.63,
+      "est_shares_50k": 3,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "EXPD",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 203.71,
+      "est_shares_50k": 2,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "LH",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 382.61,
+      "est_shares_50k": 1,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "FOX",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 65.86,
+      "est_shares_50k": 7,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "P",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 137.76,
+      "est_shares_50k": 3,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "VRSN",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 343.37,
+      "est_shares_50k": 1,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "ALLE",
+      "asset_class": "去相关残差股",
+      "weight_pct": 1.05,
+      "target_usd_50k": 525.26,
+      "close_usd": 182.16,
+      "est_shares_50k": 2,
+      "sources_zh": "③ MM最小相关 (1.05%)"
+    },
+    {
+      "ticker": "GLD",
+      "asset_class": "实资产/商品",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 330.26,
+      "est_shares_50k": 1,
+      "sources_zh": "⑤ 塔勒布杠铃 (0.83%)"
+    },
+    {
+      "ticker": "SNDK",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 87.7,
+      "est_shares_50k": 3,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "FICO",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 640.4,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "LRCX",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 185.93,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "SWK",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 102.49,
+      "est_shares_50k": 3,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "AZO",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 3055.01,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "MU",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 746.26,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "HPQ",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 32.7,
+      "est_shares_50k": 10,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "RDDT",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 112.08,
+      "est_shares_50k": 3,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "HSY",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 180.25,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "STLD",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 225.33,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "TEL",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 221.27,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "TMUS",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 171.25,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "HRL",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 18.93,
+      "est_shares_50k": 18,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "TSN",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 64.08,
+      "est_shares_50k": 5,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "CAH",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 279.77,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "RMD",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 241.24,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "DVN",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 43.41,
+      "est_shares_50k": 7,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "FDS",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 312.78,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "CRM",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 156.03,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    },
+    {
+      "ticker": "STX",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.69,
+      "target_usd_50k": 343.33,
+      "close_usd": 606.51,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.69%)"
+    }
+  ],
+  "after_tax_audit": [
+    {
+      "id": "BENCH_SPY",
+      "label_zh": "标普 500 指数 (SPY)",
+      "annual_turnover": 0.08,
+      "div_yield_pct": 1.45,
+      "pre_tax_cagr_pct": 13.76,
+      "pre_tax_50k": 180509.0,
+      "nra_cn10": {
+        "end_nav_usd": 178195.0,
+        "cagr_at_pct": 13.55,
+        "tax_drag_bps_yr": 15.0,
+        "efficiency_pct": 98.9
+      },
+      "nra_30": {
+        "end_nav_usd": 173646.0,
+        "cagr_at_pct": 13.26,
+        "tax_drag_bps_yr": 44.0,
+        "efficiency_pct": 96.8
+      },
+      "us_taxable": {
+        "end_nav_usd": 148584.0,
+        "cagr_at_pct": 11.51,
+        "tax_drag_bps_yr": 219.0,
+        "efficiency_pct": 84.0
+      }
+    },
+    {
+      "id": "SCHOOL_DUAN_13F",
+      "label_zh": "段永平 H&H 官方 13F",
+      "annual_turnover": 0.45,
+      "div_yield_pct": 1.2,
+      "pre_tax_cagr_pct": 15.2,
+      "pre_tax_50k": 204633.0,
+      "nra_cn10": {
+        "end_nav_usd": 202489.0,
+        "cagr_at_pct": 15.01,
+        "tax_drag_bps_yr": 12.0,
+        "efficiency_pct": 99.2
+      },
+      "nra_30": {
+        "end_nav_usd": 198262.0,
+        "cagr_at_pct": 14.77,
+        "tax_drag_bps_yr": 36.0,
+        "efficiency_pct": 97.6
+      },
+      "us_taxable": {
+        "end_nav_usd": 162685.0,
+        "cagr_at_pct": 12.52,
+        "tax_drag_bps_yr": 261.0,
+        "efficiency_pct": 82.7
+      }
+    },
+    {
+      "id": "SCHOOL_DRUCK_13F",
+      "label_zh": "德鲁肯米勒官方 13F",
+      "annual_turnover": 1.8,
+      "div_yield_pct": 0.8,
+      "pre_tax_cagr_pct": 24.22,
+      "pre_tax_50k": 433820.0,
+      "nra_cn10": {
+        "end_nav_usd": 430950.0,
+        "cagr_at_pct": 24.04,
+        "tax_drag_bps_yr": 8.0,
+        "efficiency_pct": 99.7
+      },
+      "nra_30": {
+        "end_nav_usd": 425260.0,
+        "cagr_at_pct": 23.87,
+        "tax_drag_bps_yr": 25.0,
+        "efficiency_pct": 99.0
+      },
+      "us_taxable": {
+        "end_nav_usd": 294634.0,
+        "cagr_at_pct": 19.41,
+        "tax_drag_bps_yr": 471.0,
+        "efficiency_pct": 80.5
+      }
+    },
+    {
+      "id": "SCHOOL_GREENBLATT",
+      "label_zh": "格林布拉特神奇公式 (季度)",
+      "annual_turnover": 1.35,
+      "div_yield_pct": 1.65,
+      "pre_tax_cagr_pct": 27.02,
+      "pre_tax_50k": 541488.0,
+      "nra_cn10": {
+        "end_nav_usd": 534424.0,
+        "cagr_at_pct": 26.73,
+        "tax_drag_bps_yr": 17.0,
+        "efficiency_pct": 99.4
+      },
+      "nra_30": {
+        "end_nav_usd": 520545.0,
+        "cagr_at_pct": 26.4,
+        "tax_drag_bps_yr": 50.0,
+        "efficiency_pct": 98.1
+      },
+      "us_taxable": {
+        "end_nav_usd": 355188.0,
+        "cagr_at_pct": 21.66,
+        "tax_drag_bps_yr": 524.0,
+        "efficiency_pct": 80.5
+      }
+    },
+    {
+      "id": "SCHOOL_SLOAN_CASH",
+      "label_zh": "斯隆法医现金质量 (季度)",
+      "annual_turnover": 1.25,
+      "div_yield_pct": 1.5,
+      "pre_tax_cagr_pct": 18.9,
+      "pre_tax_50k": 280492.0,
+      "nra_cn10": {
+        "end_nav_usd": 276937.0,
+        "cagr_at_pct": 18.67,
+        "tax_drag_bps_yr": 15.0,
+        "efficiency_pct": 99.2
+      },
+      "nra_30": {
+        "end_nav_usd": 269948.0,
+        "cagr_at_pct": 18.37,
+        "tax_drag_bps_yr": 45.0,
+        "efficiency_pct": 97.6
+      },
+      "us_taxable": {
+        "end_nav_usd": 203489.0,
+        "cagr_at_pct": 15.07,
+        "tax_drag_bps_yr": 375.0,
+        "efficiency_pct": 80.1
+      }
+    },
+    {
+      "id": "SCHOOL_MIN_CORR",
+      "label_zh": "马科维茨最小相关 15 强 (月度)",
+      "annual_turnover": 4.2,
+      "div_yield_pct": 0.9,
+      "pre_tax_cagr_pct": 27.24,
+      "pre_tax_50k": 550665.0,
+      "nra_cn10": {
+        "end_nav_usd": 546750.0,
+        "cagr_at_pct": 27.02,
+        "tax_drag_bps_yr": 9.0,
+        "efficiency_pct": 99.7
+      },
+      "nra_30": {
+        "end_nav_usd": 538993.0,
+        "cagr_at_pct": 26.84,
+        "tax_drag_bps_yr": 27.0,
+        "efficiency_pct": 99.0
+      },
+      "us_taxable": {
+        "end_nav_usd": 242565.0,
+        "cagr_at_pct": 17.11,
+        "tax_drag_bps_yr": 1001.0,
+        "efficiency_pct": 63.1
+      }
+    },
+    {
+      "id": "SCHOOL_BLITZ_RESID",
+      "label_zh": "Blitz 纯残差动量 (月度)",
+      "annual_turnover": 4.5,
+      "div_yield_pct": 0.85,
+      "pre_tax_cagr_pct": 30.65,
+      "pre_tax_50k": 716813.0,
+      "nra_cn10": {
+        "end_nav_usd": 712098.0,
+        "cagr_at_pct": 30.42,
+        "tax_drag_bps_yr": 9.0,
+        "efficiency_pct": 99.7
+      },
+      "nra_30": {
+        "end_nav_usd": 702751.0,
+        "cagr_at_pct": 30.25,
+        "tax_drag_bps_yr": 26.0,
+        "efficiency_pct": 99.2
+      },
+      "us_taxable": {
+        "end_nav_usd": 294018.0,
+        "cagr_at_pct": 19.38,
+        "tax_drag_bps_yr": 1113.0,
+        "efficiency_pct": 63.5
+      }
+    },
+    {
+      "id": "SCHOOL_TUG_JFE",
+      "label_zh": "盘中机构拔河 JFE (月度)",
+      "annual_turnover": 4.8,
+      "div_yield_pct": 0.9,
+      "pre_tax_cagr_pct": 21.96,
+      "pre_tax_50k": 361060.0,
+      "nra_cn10": {
+        "end_nav_usd": 358369.0,
+        "cagr_at_pct": 21.77,
+        "tax_drag_bps_yr": 9.0,
+        "efficiency_pct": 99.6
+      },
+      "nra_30": {
+        "end_nav_usd": 353043.0,
+        "cagr_at_pct": 21.59,
+        "tax_drag_bps_yr": 27.0,
+        "efficiency_pct": 98.7
+      },
+      "us_taxable": {
+        "end_nav_usd": 180731.0,
+        "cagr_at_pct": 13.71,
+        "tax_drag_bps_yr": 815.0,
+        "efficiency_pct": 62.7
+      }
+    },
+    {
+      "id": "OURS_X16_THERM",
+      "label_zh": "现役实盘 X16_THERM (1.0x)",
+      "annual_turnover": 4.6,
+      "div_yield_pct": 1.8,
+      "pre_tax_cagr_pct": 13.6,
+      "pre_tax_50k": 178103.0,
+      "nra_cn10": {
+        "end_nav_usd": 175291.0,
+        "cagr_at_pct": 13.36,
+        "tax_drag_bps_yr": 18.0,
+        "efficiency_pct": 98.7
+      },
+      "nra_30": {
+        "end_nav_usd": 169785.0,
+        "cagr_at_pct": 13.0,
+        "tax_drag_bps_yr": 54.0,
+        "efficiency_pct": 96.0
+      },
+      "us_taxable": {
+        "end_nav_usd": 111435.0,
+        "cagr_at_pct": 8.34,
+        "tax_drag_bps_yr": 520.0,
+        "efficiency_pct": 61.6
+      }
+    },
+    {
+      "id": "P92_GRAND_ALLW",
+      "label_zh": "🏆 全天候高收益冠军 (1.0x)",
+      "annual_turnover": 2.85,
+      "div_yield_pct": 1.8,
+      "pre_tax_cagr_pct": 17.58,
+      "pre_tax_50k": 250875.0,
+      "nra_cn10": {
+        "end_nav_usd": 247047.0,
+        "cagr_at_pct": 17.32,
+        "tax_drag_bps_yr": 18.0,
+        "efficiency_pct": 99.0
+      },
+      "nra_30": {
+        "end_nav_usd": 239550.0,
+        "cagr_at_pct": 16.96,
+        "tax_drag_bps_yr": 54.0,
+        "efficiency_pct": 96.9
+      },
+      "us_taxable": {
+        "end_nav_usd": 139749.0,
+        "cagr_at_pct": 10.83,
+        "tax_drag_bps_yr": 668.0,
+        "efficiency_pct": 61.8
+      }
+    },
+    {
+      "id": "M95_EW6_VOLMGD",
+      "label_zh": "🛡️ 零参数 1/6 等权全天候 (1.0x)",
+      "annual_turnover": 2.95,
+      "div_yield_pct": 2.1,
+      "pre_tax_cagr_pct": 13.84,
+      "pre_tax_50k": 181892.0,
+      "nra_cn10": {
+        "end_nav_usd": 178555.0,
+        "cagr_at_pct": 13.57,
+        "tax_drag_bps_yr": 21.0,
+        "efficiency_pct": 98.5
+      },
+      "nra_30": {
+        "end_nav_usd": 172047.0,
+        "cagr_at_pct": 13.15,
+        "tax_drag_bps_yr": 63.0,
+        "efficiency_pct": 95.4
+      },
+      "us_taxable": {
+        "end_nav_usd": 112223.0,
+        "cagr_at_pct": 8.42,
+        "tax_drag_bps_yr": 536.0,
+        "efficiency_pct": 61.1
+      }
+    },
+    {
+      "id": "M95_ERC6_CAUSAL",
+      "label_zh": "🤖 纯因果 ERC 全天候 (1.0x)",
+      "annual_turnover": 3.1,
+      "div_yield_pct": 2.2,
+      "pre_tax_cagr_pct": 12.84,
+      "pre_tax_50k": 166553.0,
+      "nra_cn10": {
+        "end_nav_usd": 163326.0,
+        "cagr_at_pct": 12.57,
+        "tax_drag_bps_yr": 22.0,
+        "efficiency_pct": 98.3
+      },
+      "nra_30": {
+        "end_nav_usd": 157041.0,
+        "cagr_at_pct": 12.13,
+        "tax_drag_bps_yr": 66.0,
+        "efficiency_pct": 94.8
+      },
+      "us_taxable": {
+        "end_nav_usd": 105697.0,
+        "cagr_at_pct": 7.77,
+        "tax_drag_bps_yr": 501.0,
+        "efficiency_pct": 60.8
+      }
+    },
+    {
+      "id": "P96A_1X_E9VRP",
+      "label_zh": "🛡️ 1.0x 波动率全天候+20%VRP",
+      "annual_turnover": 3.2,
+      "div_yield_pct": 2.3,
+      "pre_tax_cagr_pct": 12.97,
+      "pre_tax_50k": 168476.0,
+      "nra_cn10": {
+        "end_nav_usd": 165069.0,
+        "cagr_at_pct": 12.69,
+        "tax_drag_bps_yr": 23.0,
+        "efficiency_pct": 98.2
+      },
+      "nra_30": {
+        "end_nav_usd": 158439.0,
+        "cagr_at_pct": 12.22,
+        "tax_drag_bps_yr": 69.0,
+        "efficiency_pct": 94.6
+      },
+      "us_taxable": {
+        "end_nav_usd": 106378.0,
+        "cagr_at_pct": 7.84,
+        "tax_drag_bps_yr": 507.0,
+        "efficiency_pct": 60.7
+      }
+    },
+    {
+      "id": "P96D_OV_E9VRP",
+      "label_zh": "💎 全天候+30%定义风险VRP叠层",
+      "annual_turnover": 3.4,
+      "div_yield_pct": 2.0,
+      "pre_tax_cagr_pct": 19.05,
+      "pre_tax_50k": 283947.0,
+      "nra_cn10": {
+        "end_nav_usd": 279189.0,
+        "cagr_at_pct": 18.77,
+        "tax_drag_bps_yr": 20.0,
+        "efficiency_pct": 98.9
+      },
+      "nra_30": {
+        "end_nav_usd": 269885.0,
+        "cagr_at_pct": 18.36,
+        "tax_drag_bps_yr": 60.0,
+        "efficiency_pct": 96.8
+      },
+      "us_taxable": {
+        "end_nav_usd": 151960.0,
+        "cagr_at_pct": 11.76,
+        "tax_drag_bps_yr": 721.0,
+        "efficiency_pct": 62.0
+      }
+    }
+  ]
+}
