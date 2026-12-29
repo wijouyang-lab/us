@@ -330,14 +330,29 @@
       + '<strong style="font-size:13px">🛰️ 自动化扫描 &amp; 数据链路诊断（Scan · Review · Alpaca · 宏观 · 政策 · SEC）</strong>'
       + '<button type="button" id="sysDrawerClose" style="border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer">收起 ▴</button>'
       + '</div>'
+      + '<div id="sysWatchdogBar" style="margin-bottom:8px;padding:7px 10px;border-radius:8px;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.08);font-size:11.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>💓 外部触发心跳看门狗（Dead-Man\'s Switch）正在校时…</span></div>'
       + '<div id="sysRuntimeHost"></div>'
       + '<div id="sysProbesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:8px"></div>';
 
+    // 2b) Auto-visible Top Dead-Man's Switch Emergency Strip (hidden when 0 errors; pops at top if external cron breaks OR any scan fails!)
+    const deadmanStrip = document.createElement('div');
+    deadmanStrip.id = 'sysDeadmanStrip';
+    deadmanStrip.setAttribute('role', 'alert');
+    deadmanStrip.style.cssText = 'display:none;max-width:1360px;margin:8px auto 0;padding:10px 14px;border-radius:11px;border:1px solid #f43f5e;background:linear-gradient(90deg,rgba(244,63,94,.16),rgba(239,68,68,.10));color:inherit;font-size:12.5px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(244,63,94,.18)';
+    deadmanStrip.innerHTML =
+      '<div id="sysDeadmanMsg" style="font-weight:700;line-height:1.45"></div>'
+      + '<div style="display:flex;gap:6px;flex-shrink:0">'
+      + '<button type="button" id="sysDeadmanOpen" style="border:1px solid #f43f5e;background:#e11d48;color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;cursor:pointer">🔎 展开排查</button>'
+      + '<button type="button" id="sysDeadmanHide" style="border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer">暂时收起</button>'
+      + '</div>';
+
     const anchor = document.getElementById('tabbar') || document.querySelector('header.top') || document.querySelector('.top');
     if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(drawer, anchor.nextSibling);
+      anchor.parentNode.insertBefore(deadmanStrip, anchor.nextSibling);
+      anchor.parentNode.insertBefore(drawer, deadmanStrip.nextSibling);
     } else {
       document.body.insertBefore(drawer, document.body.firstChild);
+      document.body.insertBefore(deadmanStrip, drawer);
     }
 
     // Move existing #runtimeStrip (SCAN & REVIEW) into the collapsed drawer so it stays hidden until clicked,
@@ -360,18 +375,47 @@
     if (dockBtn) dockBtn.onclick = toggleDrawer;
     if (beacon) { beacon.style.cursor = 'pointer'; beacon.onclick = toggleDrawer; }
     if (closeBtn) closeBtn.onclick = () => { drawer.classList.remove('open'); if (dockBtn) dockBtn.textContent = dockBtn.textContent.replace(/[▾▴]$/, '▾'); };
+    let deadmanDismissed = false;
+    const dmOpen = document.getElementById('sysDeadmanOpen');
+    const dmHide = document.getElementById('sysDeadmanHide');
+    if (dmOpen) dmOpen.onclick = () => { if (!drawer.classList.contains('open')) toggleDrawer(); };
+    if (dmHide) dmHide.onclick = () => { deadmanDismissed = true; deadmanStrip.style.display = 'none'; };
 
-    // 3) Evaluate BOTH runtime workflows (SCAN / REVIEW) + 7 live JSON pipelines (NYSE weekend/holiday-aware!)
+    // 3) Evaluate External-Cron Dead-Man's Switch (SCAN / REVIEW) + 7 live JSON pipelines (NYSE weekend/holiday-aware!)
+    //    warnH = yellow caution (effective NYSE trading-day hours), critH = FLASHING RED TOP-BAR DEAD-MAN'S SWITCH!
+    const _rtErr = (obj, label) => {
+      const lat = obj && obj.latest;
+      if (!lat) return label + '无运行记录';
+      const st = String(lat.status || '').toLowerCase();
+      const conc = String(lat.conclusion || '').toLowerCase();
+      if (st !== 'in_progress' && st !== 'queued' && conc && conc !== 'success') {
+        return `${label}失败 (${conc.toUpperCase()})`;
+      }
+      return '';
+    };
+    const _rtTs = obj => {
+      const lat = obj && obj.latest;
+      const suc = obj && obj.last_success;
+      return (lat && (lat.updated_at || lat.completed_at || lat.created_at)) || (suc && suc.completed_at) || null;
+    };
     const probes = [
-      { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 30, marketAware: true, ts: d => d.generated_at || d.updated_at },
-      { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 48, marketAware: true, ts: d => d.generated_at,
+      { id: 'scan_cron', name: 'SCAN 定时扫描', url: './dashboard/data/last_run.json', warnH: 26, critH: 32, marketAware: true, deadman: true,
+        ts: d => _rtTs(d.runtimes && d.runtimes.scan),
+        extraErr: d => _rtErr(d.runtimes && d.runtimes.scan, 'SCAN 扫描') },
+      { id: 'review_cron', name: 'REVIEW 盘后复盘', url: './dashboard/data/last_run.json', warnH: 30, critH: 38, marketAware: true, deadman: true,
+        ts: d => _rtTs(d.runtimes && d.runtimes.review),
+        extraErr: d => _rtErr(d.runtimes && d.runtimes.review, 'REVIEW 复盘') },
+      { id: 'dash', name: '行情与看板', url: './dashboard/data/dashboard_data.json', warnH: 6, critH: 18, marketAware: true, deadman: true,
+        ts: d => d.generated_at || d.updated_at },
+      { id: 'broker', name: 'Alpaca 模拟盘', url: './dashboard/data/broker_paper.json', warnH: 36, critH: 52, marketAware: true, deadman: true,
+        ts: d => d.generated_at,
         extraErr: d => (d.kill_switch && d.kill_switch.triggered) ? 'Kill Switch 触发' : '' },
-      { id: 'race', name: '30 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, marketAware: true, ts: d => d.generated_at },
-      { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, marketAware: true, ts: d => d.generated_at },
-      { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 30, marketAware: true, ts: d => d.generated_at },
-      { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, marketAware: true, ts: d => d.generated_at,
+      { id: 'race', name: '30 策略赛马', url: './dashboard/data/x11_shadow_race.json', warnH: 48, critH: 72, marketAware: true, ts: d => d.generated_at },
+      { id: 'sec', name: '行业与吸收率', url: './dashboard/data/sector_rotation.json', warnH: 48, critH: 72, marketAware: true, ts: d => d.generated_at },
+      { id: 'pol', name: '政策双语雷达', url: './dashboard/data/policy_radar.json', warnH: 30, critH: 52, marketAware: true, ts: d => d.generated_at },
+      { id: 'macro', name: '宏观与净流动性', url: './dashboard/data/macro_indicators.json', warnH: 48, critH: 72, marketAware: true, ts: d => d.generated_at,
         note: d => (d.fed_net_liquidity && d.fed_net_liquidity.status === 'ok') ? 'FRED 正常' : '降级缓存' },
-      { id: 'sm', name: 'SEC 13F/Form4', url: './dashboard/data/sec_smart_money.json', warnH: 72, marketAware: true, ts: d => d.generated_at,
+      { id: 'sm', name: 'SEC 13F/Form4', url: './dashboard/data/sec_smart_money.json', warnH: 72, critH: 120, marketAware: true, ts: d => d.generated_at,
         note: d => `${(d.institutions_13f || []).length}家13F · ${(d.form4_insiders || []).length}笔F4` },
     ];
 
@@ -390,7 +434,9 @@
         }
       });
 
-      const errN = probeResults.filter(r => r.state === 'err').length + rtFailed;
+      const errList = probeResults.filter(r => r.state === 'err');
+      const silentErrs = errList.filter(r => r.reason === 'deadman_timeout');
+      const errN = errList.length + rtFailed;
       const warnN = probeResults.filter(r => r.state === 'warn').length;
       const totalN = probeResults.length + rtTotal;
       const okN = Math.max(0, totalN - errN - warnN);
@@ -400,7 +446,7 @@
       if (dockBtn) {
         if (errN > 0) {
           dockBtn.classList.add('has-alert');
-          dockBtn.textContent = `🛰️ 监控 ${okN}/${totalN} ${arrow}`;
+          dockBtn.textContent = `🚨 监控 ${okN}/${totalN} ${arrow}`;
         } else if (warnN > 0) {
           dockBtn.classList.remove('has-alert');
           dockBtn.textContent = `🟡 监控 ${okN}/${totalN} ${arrow}`;
@@ -411,11 +457,30 @@
       }
       if (beacon) {
         if (errN > 0) {
-          beacon.textContent = `🚨 ${errN} 项失败警报`;
+          beacon.textContent = silentErrs.length > 0
+            ? `🚨 外部触发断连/超时 (${errN})`
+            : `🚨 ${errN} 项失败警报`;
           beacon.classList.add('show');
         } else {
           beacon.classList.remove('show');
         }
+      }
+
+      // Auto-pop top-of-page Dead-Man's Switch Emergency Banner on ANY failure or stale-scan disconnect
+      const dmMsg = document.getElementById('sysDeadmanMsg');
+      if (errN > 0 && !deadmanDismissed) {
+        const items = errList.map(r => `${r.name}（${r.ageTxt} · ${r.note}）`);
+        if (rtFailed > 0 && !items.length) items.push('扫描/复盘工作流返回失败状态');
+        if (dmMsg) {
+          dmMsg.innerHTML =
+            `<span style="color:#f43f5e">🚨 扫描警报器触发（${silentErrs.length > 0 ? '检测到外部定时触发断连 / 超时无新数据' : '检测到自动化链路失败'}）：</span>`
+            + esc(items.join(' ｜ '))
+            + '<div style="font-size:11.5px;font-weight:500;opacity:.85;margin-top:2px">请检查外部定时触发器（cron-job.org / GitHub PAT 令牌）或 GitHub Actions 运行日志。已自动排除美股周末与法定休市日，非休市误报。</div>';
+        }
+        deadmanStrip.style.display = 'flex';
+      } else if (errN === 0) {
+        deadmanDismissed = false;
+        deadmanStrip.style.display = 'none';
       }
     }
 
@@ -427,41 +492,80 @@
       });
     }
 
-    Promise.all(probes.map(p =>
-      fetch(p.url + '?t=' + Date.now(), { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => {
-          if (!d) return { id: p.id, name: p.name, ageTxt: '不可达', state: 'err', note: 'HTTP 失败' };
-          const a = fmtAge(p.ts(d));
-          const extra = p.extraErr ? p.extraErr(d) : '';
-          const effH = p.marketAware ? a.marketHours : a.hours;
-          const stale = effH > p.warnH;
-          const holidayGrace = !stale && p.marketAware && a.hours > p.warnH;
-          return {
-            id: p.id,
-            name: p.name,
-            ageTxt: a.txt,
-            state: extra ? 'err' : (stale ? 'warn' : 'ok'),
-            note: extra || (p.note ? p.note(d) : (stale ? '超过交易日刷新窗口' : (holidayGrace ? '美股休市顺延 · 正常' : '在线正常'))),
-          };
-        })
-        .catch(() => ({ id: p.id, name: p.name, ageTxt: '异常', state: 'err', note: '读取失败' }))
-    )).then(results => {
-      probeResults = results;
-      const grid = document.getElementById('sysProbesGrid');
-      if (grid) {
-        grid.innerHTML = results.map(r => {
-          const col = r.state === 'ok' ? '#10b981' : (r.state === 'warn' ? '#f59e0b' : '#f43f5e');
-          const bg = r.state === 'ok' ? 'rgba(16,185,129,0.10)' : (r.state === 'warn' ? 'rgba(245,158,11,0.12)' : 'rgba(244,63,94,0.18)');
-          const icon = r.state === 'ok' ? '●' : (r.state === 'warn' ? '▲' : '🚨');
-          return `<div style="border:1px solid ${col}55;background:${bg};border-radius:9px;padding:8px 10px">`
-            + `<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11.5px">`
-            + `<span>${icon} ${esc(r.name)}</span><span style="color:${col}">${esc(r.ageTxt)}</span></div>`
-            + `<div style="font-size:10.5px;opacity:.82;margin-top:2px">${esc(r.note)}</div></div>`;
-        }).join('');
-      }
-      refreshDockBadge();
-    });
+    function runProbes() {
+      const jsonCache = {};
+      const fetchOnce = url => {
+        if (!jsonCache[url]) {
+          jsonCache[url] = fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
+        }
+        return jsonCache[url];
+      };
+      Promise.all(probes.map(p =>
+        fetchOnce(p.url)
+          .then(d => {
+            if (!d) return { id: p.id, name: p.name, ageTxt: '不可达', state: 'err', reason: 'http_fail', note: 'HTTP 读取失败' };
+            const a = fmtAge(p.ts(d));
+            const extra = p.extraErr ? p.extraErr(d) : '';
+            const effH = p.marketAware ? a.marketHours : a.hours;
+            const critStale = p.critH != null && effH > p.critH;
+            const warnStale = !critStale && effH > p.warnH;
+            const holidayGrace = !critStale && !warnStale && p.marketAware && a.hours > p.warnH;
+            const remH = p.critH != null ? Math.max(0, p.critH - effH) : null;
+            let state = 'ok';
+            let reason = 'ok';
+            let note = p.note ? p.note(d) : (holidayGrace ? '美股休市顺延 · 正常' : '在线正常');
+            if (extra) {
+              state = 'err';
+              reason = 'workflow_err';
+              note = extra;
+            } else if (critStale) {
+              state = 'err';
+              reason = 'deadman_timeout';
+              note = `外部触发疑断连 · 已超 ${p.critH}h 交易日红线`;
+            } else if (warnStale) {
+              state = 'warn';
+              reason = 'warn_stale';
+              note = `接近断连红线 (剩余 ${remH != null ? remH.toFixed(1) : '—'}h)`;
+            }
+            return { id: p.id, name: p.name, ageTxt: a.txt, effH, critH: p.critH, remH, deadman: !!p.deadman, state, reason, note };
+          })
+          .catch(() => ({ id: p.id, name: p.name, ageTxt: '异常', state: 'err', reason: 'exception', note: '解析异常' }))
+      )).then(results => {
+        probeResults = results;
+        const wdBar = document.getElementById('sysWatchdogBar');
+        if (wdBar) {
+          const dmList = results.filter(r => r.deadman);
+          const anyErr = dmList.some(r => r.state === 'err');
+          wdBar.style.borderColor = anyErr ? 'rgba(244,63,94,.55)' : 'rgba(16,185,129,.35)';
+          wdBar.style.background = anyErr ? 'rgba(244,63,94,.12)' : 'rgba(16,185,129,.08)';
+          const parts = dmList.map(r => {
+            const stIco = r.state === 'ok' ? '🟢' : (r.state === 'warn' ? '🟡' : '🚨');
+            const remTxt = r.remH != null ? (r.state === 'err' ? '已超时断连' : `余 ${r.remH.toFixed(0)}h 交易窗`) : '';
+            return `${stIco} <strong>${esc(r.name)}</strong> ${esc(r.ageTxt)}${remTxt ? ' (' + esc(remTxt) + ')' : ''}`;
+          }).join(' ｜ ');
+          wdBar.innerHTML =
+            `<span>${anyErr ? '🚨' : '💓'} <strong>心跳看门狗（断连自动顶栏红警）：</strong>${parts}</span>`
+            + '<span style="opacity:.75;font-size:10.5px">每 5 分钟自动巡检 · 自动剔除美股周末/节假日</span>';
+        }
+        const grid = document.getElementById('sysProbesGrid');
+        if (grid) {
+          grid.innerHTML = results.map(r => {
+            const col = r.state === 'ok' ? '#10b981' : (r.state === 'warn' ? '#f59e0b' : '#f43f5e');
+            const bg = r.state === 'ok' ? 'rgba(16,185,129,0.10)' : (r.state === 'warn' ? 'rgba(245,158,11,0.12)' : 'rgba(244,63,94,0.18)');
+            const icon = r.state === 'ok' ? '●' : (r.state === 'warn' ? '▲' : '🚨');
+            return `<div style="border:1px solid ${col}55;background:${bg};border-radius:9px;padding:8px 10px">`
+              + `<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11.5px">`
+              + `<span>${icon} ${esc(r.name)}</span><span style="color:${col}">${esc(r.ageTxt)}</span></div>`
+              + `<div style="font-size:10.5px;opacity:.82;margin-top:2px">${esc(r.note)}</div></div>`;
+          }).join('');
+        }
+        refreshDockBadge();
+      });
+    }
+    runProbes();
+    setInterval(runProbes, 300000);
   }
 
   // =========================================================================

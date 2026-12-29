@@ -51,6 +51,7 @@ BUFFETT_LIVE_JSON = DATA_DIR / "buffett_quality_live.json"
 CANNIBAL_LIVE_JSON = DATA_DIR / "munger_cannibals_live.json"
 GREENBLATT_LIVE_JSON = DATA_DIR / "greenblatt_magic_live.json"
 MINERVINI_LIVE_JSON = DATA_DIR / "minervini_vcp_live.json"
+BLITZ_RESID_LIVE_JSON = DATA_DIR / "blitz_residual_mom_live.json"
 REPORT_MD = ROOT / "docs" / "INVESTMENT_SCHOOLS_ARENA_REPORT.md"
 
 
@@ -297,6 +298,7 @@ def main() -> int:
     p81 = pd.read_csv(SCRATCH / "phase81_new_schools_series_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p82 = pd.read_csv(SCRATCH / "phase82_grand_schools_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p83 = pd.read_csv(SCRATCH / "phase83_final_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p84 = pd.read_csv(SCRATCH / "phase84_behavioral_macro_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
 
     r_greenblatt = p81["S01_GREENBLATT_MAGIC"]
     r_piotroski = p81["S02_PIOTROSKI_FSCORE"]
@@ -308,6 +310,10 @@ def main() -> int:
     r_templeton = p83["TEMPLETON_CONTRA"]
     r_yale = p81["S06A_YALE_SWENSEN_CLASSIC"]
     r_permanent = p81["S07A_HARRY_BROWNE_PERM"]
+    r_blitz_resid = p84["S24_BLITZ_RESIDUAL_MOM"]
+    r_aqr_qmj_bab = p84["S23_AQR_QMJ_BAB_CORE"]
+    r_fip_drift = p84["S22_FROG_IN_THE_PAN_FIP"]
+    r_zero_eq_macro = p84["S26_ZERO_EQUITY_MACRO"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -384,6 +390,18 @@ def main() -> int:
         ("SCHOOL_HARRY_BROWNE_PERM", "⚖️ 四季永动机 · 哈里·布朗永久组合", "DEFENSIVE", r_permanent,
          "25% 美股SPY + 25% 长债TLT + 25% 黄金GLD + 25% 现金短债BIL（繁荣/通胀/通缩/衰退四象限等权）",
          "百年极简零脑力方案，全周期最大回撤仅 -17.3%", "40年债牛终结后高利率期(2022-2026)表现平淡"),
+        ("SCHOOL_BLITZ_RESIDUAL_MOM", "⚡ 残差动量 · Blitz 剥离大盘特质阿尔法", "GROWTH", r_blitz_resid,
+         "126日滚动回归剥离SPY贝塔后的纯残差信息比(mean/std) 75% + SEC营业利润率改善 25% Top-20（月度纯多、0择时）",
+         "全流派盲测夏普冠军 1.163（IS 1.140→OOS 1.163 零衰减），10Y年化+30.7% / 2026 +63.2% / 2022仅-5.6%", "0择时满仓股票，极端系统性股灾仍有贝塔波动"),
+        ("SCHOOL_AQR_QMJ_BAB", "🏦 机构因子 · AQR 质量 × 低贝塔 (QMJ+BAB)", "VALUE", r_aqr_qmj_bab,
+         "Frazzini-Pedersen Vasicek收缩低贝塔 35% + SEC质量(GPA+FCF+CFQ+Sloan) 65% Top-20（季度纯多、0择时）",
+         "2022熊市纯多美股逆势正收益 +4.3%！与X16相关性仅+0.25、与塔勒布仅+0.20", "极致高贝塔科技暴涨期弹性略逊"),
+        ("SCHOOL_FROG_IN_THE_PAN", "🐸 行为金融 · 温水煮青蛙连续慢牛 (FIP)", "GROWTH", r_fip_drift,
+         "Da-Gurun-Warachka 信息离散度：正收益池中精选上涨天数占比最高、波动最平滑的连续慢牛 Top-20（月度纯多）",
+         "避开彩票暴涨暴跌股，10Y年化+26.4% / 盲测0.907 几乎零衰减 / 2026 +50.5%", "单边暴跌市无大盘空仓保护"),
+        ("SCHOOL_ZERO_EQUITY_MACRO", "🌍 零股票宏观 · 纯商品/G7外汇/利率趋势", "MACRO", r_zero_eq_macro,
+         "0%股票！纯18只商品(金/银/铜/农/能源/铀)+G7外汇+美债利率 90日Clenow R²+反波动配权（其余停泊国债）",
+         "与SPY相关性仅+0.10！2020疫情 +0.03% / 2022通胀危机狂赚 +18.0%，绝佳危机保险腿", "低通胀股票单边大牛市期间收益偏平"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -437,18 +455,24 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
-        ("🏰 全流派零杠杆终极堡垒：X16 40% + 格林布拉特 25% + 塔勒布杠铃 20% + 都铎·琼斯宏观 15%",
+        ("🏰 全流派零杠杆终极堡垒 V1：X16 40% + 格林布拉特 25% + 塔勒布杠铃 20% + 都铎·琼斯宏观 15%",
          0.40 * r_x16_live + 0.25 * r_greenblatt + 0.20 * r_taleb + 0.15 * r_ptj_macro,
-         "10Y夏普 1.411 / 盲测 1.291 / 回撤仅 -12.7% / 2022 -0.9%（四大正交流派 1.0x 封神）"),
+         "10Y夏普总冠军 1.411 / 盲测 1.291 / 回撤仅 -12.7% / 2022 -0.9%（四大正交流派 1.0x 封神）"),
+        ("⚡ 全流派零杠杆终极堡垒 V2：X16 35% + Blitz残差动量 20% + 格林布拉特 15% + 塔勒布 15% + 都铎·琼斯 15%",
+         0.35 * r_x16_live + 0.20 * r_blitz_resid + 0.15 * r_greenblatt + 0.15 * r_taleb + 0.15 * r_ptj_macro,
+         "盲测夏普总冠军 1.303 / 10Y年化 +18.8% / 2026 +24.3% / 2022 -1.3%（引入剥离大盘残差动量）"),
+        ("🚀 零杠杆高收益猛兽：X16 25% + Blitz残差动量 30% + 格林布拉特 25% + 林奇中盘 20%",
+         0.25 * r_x16_live + 0.30 * r_blitz_resid + 0.25 * r_greenblatt + 0.20 * r_midcap_lynch,
+         "10Y零杠杆年化 +26.5%（$5万→$51.8万，10.4倍！）/ 10Y夏普 1.357 / 回撤严格控在 -21.7%"),
+        ("🏛️ 纯大师无量化联盟（0% X16！）：Blitz残差 25% + 格林布拉特 20% + 塔勒布 25% + 都铎·琼斯 15% + AQR低波质量 15%",
+         0.25 * r_blitz_resid + 0.20 * r_greenblatt + 0.25 * r_taleb + 0.15 * r_ptj_macro + 0.15 * r_aqr_qmj_bab,
+         "完全零自研量化！10Y夏普 1.303 / 盲测 1.256 / 年化 +21.0% / 2022仅 -1.7%，大幅超越 X16 单体"),
+        ("🎓 纯学术0择时股票三因子（100%满仓股）：Blitz残差 40% + 格林布拉特 35% + AQR QMJ+BAB 25%",
+         0.40 * r_blitz_resid + 0.35 * r_greenblatt + 0.25 * r_aqr_qmj_bab,
+         "不做任何大盘择时！10Y年化 +26.4% / 夏普 1.228 / 盲测 1.187 / 2022仅 -2.4% / 2026 +41.2%"),
         ("🔥 攻守一体三核：X16 35% + 格林布拉特 30% + 塔勒布杠铃 20% + 米勒维尼VCP 15%",
          0.35 * r_x16_live + 0.30 * r_greenblatt + 0.20 * r_taleb + 0.15 * r_minervini,
-         "盲测夏普冠军 1.298 / 年化 +20.0% / 2022 -3.1% / 2026 +23.1%（零杠杆全天候进攻）"),
-        ("🚀 零杠杆高收益大师盟：X16 25% + 格林布拉特 30% + 米勒维尼VCP 25% + 林奇中盘 20%",
-         0.25 * r_x16_live + 0.30 * r_greenblatt + 0.25 * r_minervini + 0.20 * r_midcap_lynch,
-         "零杠杆年化 +25.4%（$5万→$47.8万）/ 10Y夏普 1.298 / 回撤控制在 -21.3% 以内"),
-        ("🏛️ 纯人类经典大师（0% X16量化）：格林布拉特 30% + 塔勒布 25% + 米勒维尼 25% + 都铎·琼斯 20%",
-         0.30 * r_greenblatt + 0.25 * r_taleb + 0.25 * r_minervini + 0.20 * r_ptj_macro,
-         "完全不依赖自研量化！纯四大投资大师经典融合即超越 X16_THERM 单体"),
+         "盲测夏普 1.298 / 年化 +20.0% / 2022 -3.1% / 2026 +23.1%（零杠杆全天候进攻）"),
         ("X16_THERM 60% + 巴菲特质量价值 40%", 0.60 * r_x16_live + 0.40 * r_buffett, "量化风控底盘 + 价值复利（零择时低换手）"),
         ("X16_THERM 50% + 芒格食人族 25% + 巴菲特质量价值 25%", 0.50 * r_x16_live + 0.25 * r_cannibal + 0.25 * r_buffett, "三核零杠杆：量化防卫 + 超级回购股本缩减 + 护城河复利"),
         ("X16_THERM 60% + 海龟跨资产CTA 40%", 0.60 * r_x16_live + 0.40 * r_turtle_cta, "股票量化 + 跨资产趋势跟踪双轮驱动"),
@@ -623,6 +647,48 @@ def main() -> int:
             "stage2_breadth_n": int(len(idx_vcp)),
         })
 
+    # Extract latest live Blitz Residual Idiosyncratic Momentum Top-20 (#1 Blind-OOS Stock School: 1.163 OOS / +30.7% CAGR!)
+    spy_full_r = etf_full["SPY"].pct_change().fillna(0.0).to_numpy(dtype=float)
+    win_s_l = R1[t_last - 125 : t_last + 1]
+    win_m_l = spy_full_r[t_last - 125 : t_last + 1]
+    idio_ir_l = np.full(N, np.nan)
+    betas_l = np.full(N, np.nan)
+    for j in np.where(np.isfinite(P[t_last]) & (P[t_last] > 8.0))[0]:
+        y = win_s_l[:, j]
+        ok = np.isfinite(y)
+        if np.sum(ok) >= 100:
+            yv = y[ok]
+            mv = win_m_l[ok]
+            mvc = mv - mv.mean()
+            b = float(np.dot(yv - yv.mean(), mvc) / max(float(np.dot(mvc, mvc)), 1e-10))
+            resid = yv - b * mv
+            sd = float(np.std(resid))
+            if sd > 1e-6:
+                idio_ir_l[j] = float(np.mean(resid) / sd)
+                betas_l[j] = b
+    z_ir_l = _zscore_cross_sec(idio_ir_l)
+    z_opm_l = _zscore_cross_sec(np.where(np.isfinite(P[t_last]) & (P[t_last] > 8.0), m_acct["DeltaOpMargin"][t_last], np.nan))
+    sc_blitz_l = np.where(np.isfinite(z_ir_l), 0.75 * z_ir_l + 0.25 * np.nan_to_num(z_opm_l, nan=0.0), np.nan)
+    idx_bl = np.where(np.isfinite(sc_blitz_l))[0]
+    picks_bl = idx_bl[np.argsort(-sc_blitz_l[idx_bl])[:20]]
+    blitz_live_holdings: List[Dict[str, Any]] = []
+    for rk, idx_i in enumerate(picks_bl, 1):
+        j = int(idx_i)
+        tk = cols[j]
+        r6m = (P[t_last, j] / P[t_last - 126, j] - 1.0) * 100.0 if np.isfinite(P[t_last - 126, j]) and P[t_last - 126, j] > 1.0 else None
+        blitz_live_holdings.append({
+            "rank": rk,
+            "ticker": tk,
+            "sector": sp_sec_map.get(tk, "S&P 500"),
+            "close_usd": round(float(P[t_last, j]), 2),
+            "weight_pct": round(100.0 / max(1, len(picks_bl)), 2),
+            "resid_ir_ann": round(float(idio_ir_l[j] * math.sqrt(252.0)), 2),
+            "capm_beta": round(float(betas_l[j]), 2),
+            "delta_opm_pct": round(float(m_acct["DeltaOpMargin"][t_last, j] * 100.0), 2) if np.isfinite(m_acct["DeltaOpMargin"][t_last, j]) else None,
+            "rs_6m_pct": round(float(r6m), 1) if r6m is not None else None,
+            "blitz_score": round(float(sc_blitz_l[j]), 3),
+        })
+
     # Build 60% X16_THERM + 40% Buffett Quality-Value live target portfolio snapshot (strictly read-only!)
     x16_live_legs: List[Dict[str, Any]] = []
     x16_regime = "DEFENSIVE"
@@ -689,6 +755,9 @@ def main() -> int:
         ("SCHOOL_TALEB_BARBELL_CONVEX", "🦁 塔勒布反脆弱杠铃", "HEDGE", "#0d9488", 0, r_taleb),
         ("SCHOOL_PTJ_GLOBAL_MACRO", "🌐 都铎·琼斯 200D宏观", "TREND", "#0369a1", 0, r_ptj_macro),
         ("SCHOOL_MIDCAP_HIDDEN_CHAMPS", "🚀 林奇中盘隐形冠军", "GROWTH", "#d97706", 0, r_midcap_lynch),
+        ("SCHOOL_BLITZ_RESIDUAL_MOM", "⚡ Blitz 纯残差动量", "GROWTH", "#e11d48", 0, r_blitz_resid),
+        ("SCHOOL_AQR_QMJ_BAB", "🏦 AQR 质量×低贝塔", "VALUE", "#15803d", 0, r_aqr_qmj_bab),
+        ("SCHOOL_ZERO_EQUITY_MACRO", "🌍 零股票纯宏观对冲", "MACRO", "#4f46e5", 0, r_zero_eq_macro),
     ]
     allocator_monthly = {
         "dates": m_dates,
@@ -715,10 +784,21 @@ def main() -> int:
         "cannibal_live_holdings": cannibal_live_holdings,
         "greenblatt_live_holdings": greenblatt_live_holdings,
         "minervini_live_holdings": minervini_live_holdings,
+        "blitz_live_holdings": blitz_live_holdings,
         "blend_60_40_live_snapshot": blend_60_40_snapshot,
         "allocator_monthly": allocator_monthly,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    BLITZ_RESID_LIVE_JSON.write_text(
+        json.dumps({
+            "schema": "blitz_residual_mom_live.v1",
+            "generated_at": payload["generated_at"],
+            "asof_date": payload["asof_date"],
+            "rule_zh": "126日滚动CAPM回归剥离SPY贝塔后的纯残差信息比 75% + SEC营业利润率改善 25% · 月度Top-20（盲测夏普 1.163 / 10Y +30.7%）",
+            "top20_holdings": blitz_live_holdings,
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     GREENBLATT_LIVE_JSON.write_text(
         json.dumps({
             "schema": "greenblatt_magic_live.v1",
