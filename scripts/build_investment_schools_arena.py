@@ -300,6 +300,8 @@ def main() -> int:
     p83 = pd.read_csv(SCRATCH / "phase83_final_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p84 = pd.read_csv(SCRATCH / "phase84_behavioral_macro_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p88 = pd.read_csv(SCRATCH / "phase88_true_beta_neutral_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p89 = pd.read_csv(SCRATCH / "phase89_90_deep_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p91 = pd.read_csv(SCRATCH / "phase91_pure_sleeve_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
 
     r_greenblatt = p81["S01_GREENBLATT_MAGIC"]
     r_piotroski = p81["S02_PIOTROSKI_FSCORE"]
@@ -317,6 +319,9 @@ def main() -> int:
     r_zero_eq_macro = p84["S26_ZERO_EQUITY_MACRO"]
     r_true_0beta = p88["BN1_TRUE_0BETA_PURE_ALPHA"]
     r_port_fort_bn = p88["BN4_PORTABLE_FORTRESS_BN"]
+    r_hard_debase = p89["S34B_HARD_MONEY_PLUS_BTC"]
+    r_p91a_10of10 = p91["P91A_ALL_ASSET_1X_0MARGIN"]
+    r_p91e_masters = p91["P91E_PURE_MASTERS_DEBASE"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -408,6 +413,9 @@ def main() -> int:
         ("SCHOOL_TRUE_0BETA_ALPHA", "⚖️ 零贝塔纯阿尔法 · 50%精选多/50%×β空SPY", "HEDGE", r_true_0beta,
          "50%做多(Blitz残差+格林布拉特+回购 Top-25) + 动态空(50%×Beta) SPY指数对冲 + 50%吃国债息（1.0x总敞口，30bps融券）",
          "与SPY相关性 -0.02（真·零贝塔）！10年最大回撤仅 -6.1% / 2020 +2.0% / 2022 +10.9% / 9/10年正收益", "纯市场中性绝对年化约 +5.4%，适合做叠层/底仓"),
+        ("SCHOOL_HARD_MONEY_DEBASE", "🪙 实资产防贬值 · 黄金/铜/铀/能源/美元+数字金", "MACRO", r_hard_debase,
+         "GLD/SLV/CPER/URA/XLE/DBC/UUP + BTC-USD(严格封顶≤22%) 90日Clenow R² + 60日反波动配权（跌破MA150停泊国债）",
+         "与美股SPY相关性仅 +0.21！2022通胀大熊市狂赚 +9.7% / 10年9胜 / 回撤仅 -13.9%，完胜传统商品", "通缩科技单边牛市涨幅温和"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -461,9 +469,15 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
+        ("🌟 零做空零杠杆 10年全胜终极版（10/10 胜年！）：X16 30% + 实资产防贬值 25% + 格林布拉特 20% + Blitz残差 15% + 塔勒布 10%",
+         r_p91a_10of10,
+         "0 做空、0 保证金！10Y夏普 1.396 / 盲测 1.276 / 年化 +18.7% / 2022 +0.8% / 2017-2026 连续10年零亏损！"),
         ("👑 桥水 Pure Alpha 终极叠层（10/10 十年全胜！）：残差堡垒V2 + 60% 真·零贝塔纯阿尔法叠层",
          r_port_fort_bn,
          "盲测夏普历史第一 1.371（IS 1.341→OOS 1.371 反向增强）/ 年化 +21.0% / 2022 +3.9% / 2017-2026 连续10年零亏损年份！"),
+        ("🏛️ 纯大师 0做空 0X16 十年全胜（10/10 胜年！）：实资产防贬值 30% + Blitz残差 25% + 格林布拉特 20% + 塔勒布 15% + AQR 10%",
+         r_p91e_masters,
+         "完全零自研量化、零做空、零杠杆！10Y年化 +20.8% / 夏普 1.329 / 2022 +0.9% / 10年全正收益"),
         ("🛡️ 极端低撤 1.0x 零杠杆全胜组合（10/10 胜年！）：X16 50% + 真·零贝塔纯阿尔法 50%",
          0.50 * r_x16_live + 0.50 * r_true_0beta,
          "严格 ≤1.0x 无保证金！全10年最大回撤仅 -6.65% / 2022 大赚 +5.4% / 盲测夏普 1.124 / 10年全正收益"),
@@ -771,6 +785,7 @@ def main() -> int:
         ("SCHOOL_AQR_QMJ_BAB", "🏦 AQR 质量×低贝塔", "VALUE", "#15803d", 0, r_aqr_qmj_bab),
         ("SCHOOL_ZERO_EQUITY_MACRO", "🌍 零股票纯宏观对冲", "MACRO", "#4f46e5", 0, r_zero_eq_macro),
         ("SCHOOL_TRUE_0BETA_ALPHA", "⚖️ 真·零贝塔纯阿尔法", "HEDGE", "#0f766e", 0, r_true_0beta),
+        ("SCHOOL_HARD_MONEY_DEBASE", "🪙 实资产防贬值(含数字金)", "MACRO", "#b45309", 0, r_hard_debase),
     ]
     allocator_monthly = {
         "dates": m_dates,

@@ -201,14 +201,25 @@ def send_mobile_alerts(title: str, body: str, env: Optional[Dict[str, str]] = No
         ok, msg = (True, "DRY_RUN") if dry_run else _http_post(bark, payload, {"Content-Type": "application/json; charset=utf-8"})
         results.append({"channel": "Bark (iPhone)", "ok": ok, "detail": msg})
 
-    # 2) PushPlus (WeChat instant push)
+    # 2) PushPlus (WeChat instant push - verifies JSON code == 200, since PushPlus returns HTTP 200 on token errors!)
     pp = (e.get("PUSHPLUS_TOKEN") or "").strip()
     if pp:
         payload = json.dumps({
             "token": pp, "title": title, "content": body.replace("\n", "<br/>") + f'<br/><a href="{dashboard_url}">打开看板</a>',
             "template": "html",
         }).encode("utf-8")
-        ok, msg = (True, "DRY_RUN") if dry_run else _http_post("https://www.pushplus.plus/send", payload, {"Content-Type": "application/json"})
+        if dry_run:
+            ok, msg = True, "DRY_RUN"
+        else:
+            req = urllib.request.Request("https://www.pushplus.plus/send", data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    raw = resp.read().decode("utf-8", errors="replace")
+                    j = json.loads(raw) if raw.strip().startswith("{") else {}
+                    ok = (200 <= resp.status < 300) and (int(j.get("code", 200)) == 200)
+                    msg = f"HTTP {resp.status} code={j.get('code')} msg={j.get('msg', 'ok')}"
+            except Exception as exc:
+                ok, msg = False, str(exc)
         results.append({"channel": "PushPlus (微信)", "ok": ok, "detail": msg})
 
     # 3) ServerChan Turbo (WeChat instant push)
