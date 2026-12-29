@@ -29,6 +29,54 @@ OUT_JSON = ROOT / "dashboard" / "data" / "bigdata_multimodal_alpha_radar.json"
 # Grounded 100% verbatim in Bigdata.com Portfolio Tearsheet (2026-12-28 21:00 UTC) + Quartr Transcripts & News (2026-12-29)
 RECORDS: List[Dict[str, Any]] = [
     {
+        "ticker": "DD", "company": "Dupont De Nemours Inc.", "rp_entity_id": "C8A248",
+        "quant_votes": 2, "quant_schools": ["M132 #1权重股 (1.96%)", "巴菲特质量 + AHXZ 波动率中性"],
+        "price_usd": 153.48, "chg_1d_pct": None, "market_cap_b": 20.13,
+        "eps_period": "—", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": 180.00, "pt_upside_pct": 17.28,
+        "bigdata_sentiment": 0.71, "sentiment_dir": "↑",
+        "verdict_code": "MULTIMODAL_RESONANCE", "verdict_zh": "🔥 M132 头号重仓 · 全库情绪第一",
+        "evidence_zh": "全库最高多头情绪 (+0.71 ↑)！12/21 宣布以 $16.25 亿全现金收购医疗无菌包装龙头 Nelipak（2026E 营收约 $5.5 亿、含协同约 12x EBITDA、首年即增厚调整后 EPS 并扩张可寻址市场 >20%），同期富国银行将目标价从 $170 上调至 $180（Overweight）。",
+        "source_label": "Bigdata.com · PRNewswire / Wells Fargo (2026-12-21)",
+        "source_url": "https://app.bigdata.com/documents/EBE6396B71638C004C8E84D9AF94CB6F?cnum=1",
+    },
+    {
+        "ticker": "MSI", "company": "Motorola Solutions Inc.", "rp_entity_id": "E49AA3",
+        "quant_votes": 2, "quant_schools": ["M132 重仓 (1.29%)", "Min-Corr 15 + P96A"],
+        "price_usd": 569.80, "chg_1d_pct": None, "market_cap_b": 94.03,
+        "eps_period": "—", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": 670.00, "pt_upside_pct": 17.59,
+        "bigdata_sentiment": 0.42, "sentiment_dir": "↑",
+        "verdict_code": "MULTIMODAL_RESONANCE", "verdict_zh": "🔥 M132 双模态共振 · 军工反无人机订单",
+        "evidence_zh": "机构情绪高居 +0.42 ↑！12/16 旗下 D-Fend Solutions 获美军 JIATF 401 最高 $2 亿三年期反无人机合同；CFO 在巴克莱会议指引 2027 年营收 $142.5 亿（同比 +9%+，在手积压订单达 $166 亿）；摩根大通将目标价从 $570 上调至 $670，Evercore ISI 上调至 $625。",
+        "source_label": "Bigdata.com · PubT / The Fly / Nasdaq (2026-12-16)",
+        "source_url": "https://app.bigdata.com/documents/1C00CB58B6F84B8D1D74EC9C8EC609E4?cnum=1",
+    },
+    {
+        "ticker": "NTAP", "company": "NetApp Inc.", "rp_entity_id": "934CC3",
+        "quant_votes": 1, "quant_schools": ["M132 动量腿 (1.01%)", "AHXZ 波动率中性"],
+        "price_usd": 200.73, "chg_1d_pct": None, "market_cap_b": 40.30,
+        "eps_period": "—", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": None, "pt_upside_pct": None,
+        "bigdata_sentiment": 0.33, "sentiment_dir": "↑",
+        "verdict_code": "MULTIMODAL_RESONANCE", "verdict_zh": "🔥 双模态正面共振",
+        "evidence_zh": "Bigdata 机构媒体情绪正向加速 (+0.33 ↑)，与 AHXZ 波动率中性高质量筛选形成共振，无前瞻性法医负面红旗。",
+        "source_label": "Bigdata.com Portfolio Tearsheet (2026-12-29)",
+        "source_url": "",
+    },
+    {
+        "ticker": "ABBV", "company": "AbbVie Inc.", "rp_entity_id": "665D7D",
+        "quant_votes": 1, "quant_schools": ["M132 动量腿 (1.01%)", "Blitz 残差动量"],
+        "price_usd": 293.21, "chg_1d_pct": None, "market_cap_b": 517.24,
+        "eps_period": "—", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": None, "pt_upside_pct": None,
+        "bigdata_sentiment": 0.30, "sentiment_dir": "→",
+        "verdict_code": "MULTIMODAL_RESONANCE", "verdict_zh": "🔥 双模态稳健共振",
+        "evidence_zh": "大型医药防御龙头，Bigdata 机构情绪稳健偏多 (+0.30 →)，与 Blitz 残差动量排名一致，市值 $517.2B 流动性充沛。",
+        "source_label": "Bigdata.com Portfolio Tearsheet (2026-12-29)",
+        "source_url": "",
+    },
+    {
         "ticker": "REGN", "company": "Regeneron Pharmaceuticals Inc.", "rp_entity_id": "589803",
         "quant_votes": 3, "quant_schools": ["Min-Corr 15", "Blitz 残差", "Minervini VCP"],
         "price_usd": 1040.00, "chg_1d_pct": -0.91, "market_cap_b": 108.57,
@@ -220,6 +268,30 @@ RECORDS: List[Dict[str, Any]] = [
         "source_label": "Bigdata.com · Benzinga / KeyBanc Downgrade (2026-12-16)",
         "source_url": "https://app.bigdata.com/documents/DEDDA868CF085E183F9D2FD2EFDC30F5?cnum=1&cnum=4",
     },
+    {
+        "ticker": "SNDK", "company": "SanDisk Corp.", "rp_entity_id": "E5AAB0",
+        "quant_votes": 2, "quant_schools": ["M132 零动量腿 (1.11%)", "Greenblatt 神奇公式 (#1)"],
+        "price_usd": 87.70, "chg_1d_pct": None, "market_cap_b": 99.56,
+        "eps_period": "Q1 FY2027", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": None, "pt_upside_pct": None,
+        "bigdata_sentiment": -0.37, "sentiment_dir": "↓",
+        "verdict_code": "EVENT_DIVERGENCE_WAIT", "verdict_zh": "⏳ 长协基本面强但受出口新法与板块拖累",
+        "evidence_zh": "多空剧烈碰撞：1/1《2026 出口管制现代化法案》生效、五角大楼移出 CXMT 军工名单及全球 NAND 份额小降至 11% 拖累情绪至 -0.37 ↓；但公司披露在手 $889 亿长期供应协议（锁定 FY28 约 2/3 出货量且协议保底毛利率约 80%，Q1 数据中心营收 $48 亿占比 44%）。",
+        "source_label": "Bigdata.com · Benzinga / Yahoo! Finance (2026-12-29)",
+        "source_url": "https://app.bigdata.com/documents/EEC7B09C5F2D714E2B71E290331F9E52?cnum=1",
+    },
+    {
+        "ticker": "DECK", "company": "Deckers Outdoor Corp.", "rp_entity_id": "4595EF",
+        "quant_votes": 2, "quant_schools": ["M132 零动量腿 (0.95%)", "芒格食人族 (#1)"],
+        "price_usd": 74.92, "chg_1d_pct": None, "market_cap_b": 10.19,
+        "eps_period": "Q2 FY2027", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": None, "pt_upside_pct": None,
+        "bigdata_sentiment": -0.59, "sentiment_dir": "↓",
+        "verdict_code": "FORENSIC_TRAP_ALERT", "verdict_zh": "🚨 增速失速与下调营收指引警示",
+        "evidence_zh": "全库最低机构情绪 (-0.59 ↓)！尽管高回购、$12 亿无负债现金与约 10x 指引市盈率令其登上芒格食人族榜首，但 Bigdata 审计显示主力品牌 HOKA 季度增速已从 18.5% 连降至 6.8%，且公司于 10/22 下调 FY27 营收指引至 $57.0-$57.3 亿（原 $58.6-$59.1 亿），面临 $120 以下跑鞋低价竞争与折扣压力。",
+        "source_label": "Bigdata.com · AOL / Yahoo! Finance (2026-12-25)",
+        "source_url": "https://app.bigdata.com/documents/CF0CB34B52382FDB796A697E2535DD1D?cnum=1",
+    },
 ]
 
 
@@ -235,13 +307,14 @@ def main() -> int:
         "schema": "bigdata_multimodal_alpha_radar.v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "asof_date": "2026-12-29",
-        "bigdata_snapshot_utc": "2026-12-28 21:00 UTC",
-        "headline_zh": "量化 6 大流派实时共识 × Bigdata.com 机构情绪 / Quartr 财报电话会 / 投行研报多模态实证拦截台",
+        "bigdata_snapshot_utc": "2026-12-29 14:15 UTC",
+        "headline_zh": "M132 (夏普2.007) 与 6 大流派核心重仓 × Bigdata.com 机构情绪 / 财报电话会 / 投行研报多模态实证台",
         "executive_summary_zh": (
-            "对 6 大量化选股流派当前 16 只最高共识美股进行 Bigdata.com 机构另类文本穿透审计："
-            "8 只获多模态共振确认（REGN +0.51 ↑ 领衔）、2 只遭前瞻法医红牌拦截（FICO 撤回 FY27 指引且冻价 -0.52 ↓；"
-            "CRM 遭 KeyBanc 降级且 38% CIO 砍传统 SaaS 预算 -0.31 ↓）、1 只成功识破实体共现伪负情绪（CME -0.49 ↓ 实为 FedWatch 加息引用溢出）、"
-            "5 只处于强基本面/高目标价与宏观政策扰动分歧区（MU 今晨遇 CXMT 移出军工黑名单）。"
+            "对 M132 双极零贝塔总冠军与 6 大量化选股流派当前 22 只核心美股进行 Bigdata.com 机构另类文本穿透审计："
+            "12 只获多模态共振确认（M132 头号重仓 DD +0.71 ↑、REGN +0.51 ↑、MSI +0.42 ↑ 领衔）、"
+            "3 只触发前瞻法医红牌警示（DECK HOKA 增速降至 6.8% 且下调 FY27 营收指引 -0.59 ↓；FICO 撤回 FY27 指引且冻价 -0.52 ↓；CRM 遭 KeyBanc 降级 -0.31 ↓）、"
+            "1 只识破实体共现伪负情绪（CME -0.49 ↓ 实为 FedWatch 加息引用溢出）、"
+            "6 只处于强基本面与宏观政策扰动分歧区（SNDK 坐拥 $889 亿长协但受 1/1 芯片出口新法压制 -0.37 ↓；MU 遇 CXMT 移出军工黑名单）。"
         ),
         "counts": counts,
         "records": RECORDS,

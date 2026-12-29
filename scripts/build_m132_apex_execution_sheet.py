@@ -63,12 +63,26 @@ def _clenow_r2_slope(series: pd.Series, window: int = 90) -> float:
 
 def _extract_top_tickers(path: Path, key: str, top_n: int = 10) -> List[str]:
     d = _load_json(path)
-    arr = d.get(key) or d.get("holdings") or d.get("top_holdings") or []
+    arr: List[Any] = []
+    for cand in (key, "top20_holdings", "top15_holdings", "holdings", "top_holdings", "stocks"):
+        val = d.get(cand)
+        if isinstance(val, list) and val:
+            arr = val
+            break
+    if not arr:
+        for val in d.values():
+            if isinstance(val, list) and val and isinstance(val[0], dict) and "ticker" in val[0]:
+                arr = val
+                break
     out: List[str] = []
-    for row in arr[:top_n]:
+    for row in arr:
+        if not isinstance(row, dict):
+            continue
         tk = str(row.get("ticker", "")).strip().upper()
-        if tk and tk not in {"P", "Q"}:
+        if tk and tk not in {"P", "Q"} and len(tk) >= 2:
             out.append(tk)
+            if len(out) >= top_n:
+                break
     return out
 
 
@@ -328,11 +342,11 @@ def main() -> int:
             add_long(tk, lz_pct / max(1, len(dual_long_0mom)), "美股零动量价值会计(零贝塔)", "双极零贝塔·零动量四大师")
         add_short("SPY", sz_pct, "指数融券对冲", f"双极零贝塔·零动量空头(β={live_beta_0mom})")
 
-        # 2. P96A All-Weather sleeve (scale from live EW6 consolidated orders excluding BIL cash)
+        # 2. P96A All-Weather sleeve (scale from live EW6 consolidated orders excluding BIL cash & delisted/bad symbols)
         for o in ew6_doc.get("consolidated_orders", []):
             tk = str(o.get("ticker", "")).upper()
             ow = float(o.get("weight_pct", 0.0))
-            if tk and tk != "BIL" and ow > 0:
+            if tk and tk not in {"BIL", "P", "Q"} and ow > 0:
                 add_long(tk, ow * w_p96a, str(o.get("asset_class", "全天候核心")), "P96A 全天候底盘")
 
         # 3. IBIT Smooth Crypto Trend sleeve (0% to w_ibit_max depending on Clenow R2 + SMA gate)

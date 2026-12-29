@@ -101,12 +101,21 @@ def build_daily_warroom_digest(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
     mm_rows = mm.get("records") or mm.get("holdings") or []
     traps = [
         r for r in mm_rows
-        if "TRAP" in str(r.get("verdict_code", "")).upper() or float(r.get("bigdata_sentiment") or 0) <= -0.30
+        if "TRAP" in str(r.get("verdict_code", "")).upper()
     ]
+    if len(traps) < 4:
+        traps += [
+            r for r in mm_rows
+            if r not in traps
+            and "SPILLOVER" not in str(r.get("verdict_code", "")).upper()
+            and float(r.get("bigdata_sentiment") or 0) <= -0.30
+        ]
+    traps.sort(key=lambda r: float(r.get("bigdata_sentiment") or 0))
     res = [
         r for r in mm_rows
         if "RESONANCE" in str(r.get("verdict_code", "")).upper() or float(r.get("bigdata_sentiment") or 0) >= 0.35
     ]
+    res.sort(key=lambda r: float(r.get("bigdata_sentiment") or 0), reverse=True)
     if traps or res:
         lines.append("")
         lines.append("【3. Bigdata 多模态 NLP 排雷/共振】")
@@ -148,7 +157,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         pushed = send_mobile_alerts(
             title=digest["title"],
             body=digest["body"],
-            dashboard_url="https://wijouyang-lab.github.io/us/strategy_lab.html",
             dry_run=False,
         )
         print(f"[WECHAT_DIGEST] Sent to {len(pushed)} channel(s): {pushed}")

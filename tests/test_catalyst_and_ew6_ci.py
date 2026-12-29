@@ -69,3 +69,22 @@ def test_m132_feasibility_and_daily_wechat_digest():
     assert "M132" in dig["body"]
     assert dig["accounts_count"] == 6
     assert dig["trap_count"] >= 1 and dig["resonance_count"] >= 1
+
+    # Verify daily_wechat_digest --send calls send_mobile_alerts with exact valid kwargs
+    import inspect
+    from scripts.watchdog_mobile_alert import send_mobile_alerts
+    sig = inspect.signature(send_mobile_alerts)
+    assert "title" in sig.parameters and "body" in sig.parameters and "dry_run" in sig.parameters
+    from scripts import daily_wechat_digest as dwd
+    captured = {}
+    orig = dwd.send_mobile_alerts
+    try:
+        def _fake_send(*args, **kwargs):
+            sig.bind(*args, **kwargs)
+            captured["kwargs"] = kwargs
+            return [{"channel": "PushPlus (微信)", "ok": True, "detail": "MOCK_200"}]
+        dwd.send_mobile_alerts = _fake_send
+        assert dwd.main(["--send"]) == 0
+        assert captured["kwargs"]["dry_run"] is False
+    finally:
+        dwd.send_mobile_alerts = orig
