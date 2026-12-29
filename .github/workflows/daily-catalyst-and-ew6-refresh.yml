@@ -41,37 +41,40 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy pandas yfinance
 
-      - name: Refresh Live 6-Pillar EW6 All-Weather Execution Blueprint (Read-Only Shadow)
+      - name: Refresh Live EW6+EW8 & M132 (SR 2.007) Execution Blueprints (Read-Only Shadow)
         run: |
           python scripts/build_ew6_allweather_execution_sheet.py --ci
+          python scripts/build_m132_apex_execution_sheet.py --ci
 
-      - name: Refresh Dual-Locked AI Event-Catalyst Stock Radar & Optional Flip Alert
+      - name: Refresh Dual-Locked AI Event-Catalyst Stock Radar & Daily WeChat War-Room Digest
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           NOTIFY_WECHAT: ${{ inputs.notify_wechat || 'true' }}
         run: |
           if [ "$NOTIFY_WECHAT" = "true" ]; then
             python scripts/build_ai_event_catalyst_radar.py --ci --notify-wechat
+            python scripts/daily_wechat_digest.py --send
           else
             python scripts/build_ai_event_catalyst_radar.py --ci
+            python scripts/daily_wechat_digest.py --dry-run
           fi
 
-      - name: Commit & Push Updated Read-Only Shadow JSONs (Strict 3-File Scope)
+      - name: Commit & Push Updated Read-Only Shadow JSONs (Strict 4-File Scope)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ew8_purecash_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json
+          git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ew8_purecash_execution_sheet.json dashboard/data/m132_apex_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json
           if git diff --cached --quiet; then
             echo "No changes to shadow blueprint JSONs."
             exit 0
           fi
           # Scope guard: refuse if any unexpected file is staged
-          BAD=$(git diff --cached --name-only | grep -Ev '^dashboard/data/(ew6_allweather_execution_sheet|ew8_purecash_execution_sheet|ai_event_catalyst_radar)\.json$' || true)
+          BAD=$(git diff --cached --name-only | grep -Ev '^dashboard/data/(ew6_allweather_execution_sheet|ew8_purecash_execution_sheet|m132_apex_execution_sheet|ai_event_catalyst_radar)\.json$' || true)
           if [ -n "$BAD" ]; then
             echo "ERROR: Unexpected staged files: $BAD"
             exit 1
           fi
-          git commit -m "chore(lab): daily refresh EW6+EW8 blueprints & AI event catalyst dual-lock radar [skip ci]"
+          git commit -m "chore(lab): daily refresh EW6+EW8+M132 blueprints & AI event catalyst radar [skip ci]"
           for i in 1 2 3; do
             git fetch origin main
             if git rebase origin/main && git push origin HEAD:main; then

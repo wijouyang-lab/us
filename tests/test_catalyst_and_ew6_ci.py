@@ -43,9 +43,29 @@ def test_daily_catalyst_workflow_safety_rails():
     wf = (ROOT / ".github" / "workflows" / "daily-catalyst-and-ew6-refresh.yml").read_text(encoding="utf-8")
     assert "group: daily-catalyst-ew6-refresh" in wf
     assert "cancel-in-progress: false" in wf
-    assert "git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ew8_purecash_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json" in wf
+    assert "git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ew8_purecash_execution_sheet.json dashboard/data/m132_apex_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json" in wf
     assert "git add ." not in wf
     assert "git add -A" not in wf
     assert "--force" not in wf
     assert "smtp" not in wf.lower()
     assert "X16_THERM" not in wf
+
+
+def test_m132_feasibility_and_daily_wechat_digest():
+    from scripts.build_m132_apex_execution_sheet import _integer_share_feasibility
+    from scripts.daily_wechat_digest import build_daily_warroom_digest
+
+    orders = [
+        {"ticker": "SPY", "side": "SHORT", "weight_pct": -20.0, "close_usd": 580.0},
+        {"ticker": "REGN", "side": "LONG", "weight_pct": 10.0, "close_usd": 1000.0},
+        {"ticker": "BIL", "side": "LONG", "weight_pct": 70.0, "close_usd": 91.5},
+    ]
+    feas = _integer_share_feasibility(orders, pre_tax_cagr_pct=12.0, pre_tax_sr=2.007, annual_turnover=3.2, short_gross_pct=20.0)
+    assert len(feas) == 4 and feas[-1]["integer_fill_pct"] >= 95.0
+
+    dig = build_daily_warroom_digest()
+    assert "美股量化盘后战报" in dig["title"]
+    assert "Alpaca 6账户" in dig["body"]
+    assert "M132" in dig["body"]
+    assert dig["accounts_count"] == 6
+    assert dig["trap_count"] >= 1 and dig["resonance_count"] >= 1
