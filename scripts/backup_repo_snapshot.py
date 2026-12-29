@@ -72,17 +72,37 @@ def main() -> int:
     snap_dir = out_parent / f"us_backup_{ts}"
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Create & verify git bundle
-    bundle_path = snap_dir / "repo_full.bundle"
-    print(f"[1/3] Creating Git bundle -> {bundle_path}")
+    # 1. Create & verify 100% offline Git source archive + Git history bundle
+    head_sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True).strip()
+    source_zip = snap_dir / "repo_head_source.zip"
+    print(f"[1/4] Archiving full HEAD tracked repository (100% offline) -> {source_zip.name}")
     subprocess.run(
-        ["git", "-C", str(ROOT), "bundle", "create", str(bundle_path), "HEAD", "--branches", "--tags"],
+        ["git", "-C", str(ROOT), "archive", "--format=zip", f"--output={source_zip}", "HEAD"],
         check=True,
     )
-    subprocess.run(["git", "-C", str(ROOT), "bundle", "verify", str(bundle_path)], check=True)
-    head_sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True).strip()
+    with zipfile.ZipFile(source_zip, "r") as zf:
+        bad = zf.testzip()
+        if bad is not None:
+            raise RuntimeError(f"Corrupted member in {source_zip.name}: {bad}")
 
-    # 2. Archive critical production ledgers, configs & dashboard JSONs (zero secrets!)
+    bundle_path = snap_dir / "repo_history.bundle"
+    is_partial = (
+        subprocess.run(
+            ["git", "-C", str(ROOT), "config", "--bool", "--get", "remote.origin.promisor"],
+            capture_output=True,
+            text=True,
+        ).stdout.strip().lower()
+        == "true"
+    )
+    bundle_cmd = ["git", "-C", str(ROOT), "bundle", "create", str(bundle_path)]
+    if is_partial:
+        bundle_cmd.append("--filter=blob:none")
+    bundle_cmd.extend(["HEAD", "--branches", "--tags"])
+    print(f"[2/4] Creating Git history bundle ({'partial-clone safe' if is_partial else 'full'}) -> {bundle_path.name}")
+    subprocess.run(bundle_cmd, check=True)
+    subprocess.run(["git", "-C", str(ROOT), "bundle", "verify", str(bundle_path)], check=True)
+
+    # 3. Archive critical production ledgers, configs & dashboard JSONs (zero secrets!)
     ledgers_zip = snap_dir / "ledgers_and_configs.zip"
     critical_files: List[Path] = []
     for pat in ("*.csv", "strategy_params.json", "strategy_registry.json", "mom_stop12_5_*.json", "scan_version.txt"):
@@ -96,20 +116,21 @@ def main() -> int:
         for fp in dd.glob("*.csv"):
             critical_files.append(fp)
     n_crit = _zip_files(ledgers_zip, sorted(set(critical_files)), ROOT)
-    print(f"[2/3] Archived {n_crit} ledger/config/dashboard files -> {ledgers_zip.name}")
+    print(f"[3/4] Archived {n_crit} ledger/config/dashboard files -> {ledgers_zip.name}")
 
-    # 3. Optional archive of local 10Y research caches (so you don't have to re-download if disk fails)
+    # 4. Optional archive of local 10Y research caches (so you don't have to re-download if disk fails)
     cache_zip = snap_dir / "local_research_caches.zip"
     n_cache = 0
     if not args.no_caches:
         cache_files = [fp for fp in ROOT.glob("research_*10y*.csv")]
         cache_files += [fp for fp in ROOT.glob("research_phase*.csv")]
         n_cache = _zip_files(cache_zip, sorted(set(cache_files)), ROOT)
-        print(f"[3/3] Archived {n_cache} local 10Y research cache files -> {cache_zip.name}")
+        print(f"[4/4] Archived {n_cache} local 10Y research cache files -> {cache_zip.name}")
     else:
-        print("[3/3] Skipped local research caches (--no-caches)")
+        print("[4/4] Skipped local research caches (--no-caches)")
 
     artifacts = [
+        {"file": source_zip.name, "size_mb": round(source_zip.stat().st_size / 1e6, 2), "sha256": _sha256(source_zip)},
         {"file": bundle_path.name, "size_mb": round(bundle_path.stat().st_size / 1e6, 2), "sha256": _sha256(bundle_path)},
         {"file": ledgers_zip.name, "size_mb": round(ledgers_zip.stat().st_size / 1e6, 2), "sha256": _sha256(ledgers_zip)},
     ]
@@ -120,6 +141,7 @@ def main() -> int:
         "schema": "repo_cold_backup.v1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "head_commit": head_sha,
+        "partial_clone_repo": is_partial,
         "repo_path": str(ROOT),
         "secrets_excluded": True,
         "artifacts": artifacts,
@@ -129,11 +151,13 @@ def main() -> int:
         "=== US Quant Repo Disaster-Recovery Restore Guide ===\n"
         f"Snapshot UTC : {manifest['created_at_utc']}\n"
         f"Git HEAD     : {head_sha}\n\n"
-        "1. Restore full Git repository from bundle:\n"
-        "     git clone repo_full.bundle us-restored\n"
-        "2. Re-attach GitHub remote if needed:\n"
-        "     cd us-restored && git remote set-url origin https://github.com/wijouyang-lab/us.git\n"
-        "3. Re-add GitHub Secrets from your offline password manager (secrets are NEVER stored in backups).\n",
+        "1. Offline instant code + ledger restore (zero internet required):\n"
+        "     Expand-Archive repo_head_source.zip -DestinationPath us-restored\n"
+        "2. Restore Git commit/tag history from verified bundle:\n"
+        "     git clone repo_history.bundle us-history\n"
+        "3. Re-attach GitHub remote if needed:\n"
+        "     cd us-history && git remote set-url origin https://github.com/wijouyang-lab/us.git\n"
+        "4. Re-add GitHub Secrets from your offline password manager (secrets are NEVER stored in backups).\n",
         encoding="utf-8",
     )
 
