@@ -1,7 +1,7 @@
 {
   "schema": "multi_school_broker_arena.v1",
-  "generated_at": "2026-12-28T22:27:17.026843+00:00",
-  "asof_date": "2026-12-28",
+  "generated_at": "2026-12-29T09:24:08.398353+00:00",
+  "asof_date": "2026-12-29",
   "mode": "sync_only",
   "accounts": [
     {
@@ -18,27 +18,27 @@
       "status_zh": "🔒 1号主户冻结运行中",
       "account_id": "PA3FUT9ER",
       "initial_equity_usd": 50000.0,
-      "equity_usd": 49573.42,
+      "equity_usd": 49537.19,
       "cash_usd": 1171.33,
       "cash_pct": 2.4,
-      "return_pct": -0.85,
+      "return_pct": -0.93,
       "positions_count": 2,
       "positions": [
         {
           "symbol": "UUP",
           "qty": 1052,
-          "price": 29.81,
-          "market_value": 31364.54,
-          "weight_pct": 63.3,
-          "unrealized_plpc_pct": -1.21
+          "price": 29.78,
+          "market_value": 31328.56,
+          "weight_pct": 63.2,
+          "unrealized_plpc_pct": -1.32
         },
         {
           "symbol": "SHY",
           "qty": 210,
           "price": 81.13,
-          "market_value": 17037.55,
+          "market_value": 17037.3,
           "weight_pct": 34.4,
-          "unrealized_plpc_pct": -0.24
+          "unrealized_plpc_pct": -0.25
         }
       ],
       "target_top5": [
@@ -118,7 +118,115 @@
       "positions": [],
       "recent_actions": [],
       "execution_note_zh": "独立纸盘账户 PA3RA4G25 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
+    },
+    {
+      "slot": "ACCT4_EW6_ALLWEATHER",
+      "slot_num": 4,
+      "school_id": "M95_EW6_VOLMGD_0PARAM_1X",
+      "name_zh": "🛡️ 零参数 1/6 波动率全天候",
+      "role_zh": "全天候防弹母组合（10Y 夏普 1.419 / 10/10 胜年 / 最大回撤 -8.6% / 三连危机 -12.0%）",
+      "cadence_zh": "月度全天候再平衡 (≥25天)",
+      "hist_10y_cagr_pct": 13.8,
+      "hist_10y_sharpe": 1.419,
+      "hist_oos_sharpe": 1.182,
+      "target_asof": "2026-12-29",
+      "target_count": 42,
+      "target_top5": [
+        "BIL",
+        "UUP",
+        "TLT",
+        "SHY",
+        "IEF"
+      ],
+      "last_rebalance_date": null,
+      "status": "CONNECTED_LIVE",
+      "status_zh": "🟢 Alpaca 纸盘实盘联机",
+      "account_id": "PA39TISZ9",
+      "inception_date": "2026-12-29",
+      "rebal_reason": "SYNC_ONLY",
+      "market_open": false,
+      "initial_equity_usd": 50000.0,
+      "equity_usd": 50000.0,
+      "cash_usd": 50000.0,
+      "cash_pct": 100.0,
+      "return_pct": 0.0,
+      "positions_count": 0,
+      "positions": [],
+      "recent_actions": [],
+      "execution_note_zh": "独立纸盘账户 PA39TISZ9 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
+    },
+    {
+      "slot": "ACCT5_MIN_CORR_ALPHA",
+      "slot_num": 5,
+      "school_id": "SCHOOL_MIN_CORR_ALPHA",
+      "name_zh": "🧬 马科维茨最小相关 15 强",
+      "role_zh": "纯股票 0 择时 10Y 夏普总冠军（10Y 夏普 1.192 / 年化 +27.2% / 2022 仅 -4.8%）",
+      "cadence_zh": "月度去相关调仓 (≥25天)",
+      "hist_10y_cagr_pct": 27.2,
+      "hist_10y_sharpe": 1.192,
+      "hist_oos_sharpe": 0.98,
+      "target_asof": "2026-12-28",
+      "target_count": 15,
+      "target_top5": [
+        "CME",
+        "TMO",
+        "PLTR",
+        "REGN",
+        "MSI"
+      ],
+      "last_rebalance_date": null,
+      "status": "CONNECTED_LIVE",
+      "status_zh": "🟢 Alpaca 纸盘实盘联机",
+      "account_id": "PA3TN7JFL",
+      "inception_date": "2026-12-29",
+      "rebal_reason": "SYNC_ONLY",
+      "market_open": false,
+      "initial_equity_usd": 50000.0,
+      "equity_usd": 50000.0,
+      "cash_usd": 50000.0,
+      "cash_pct": 100.0,
+      "return_pct": 0.0,
+      "positions_count": 0,
+      "positions": [],
+      "recent_actions": [],
+      "execution_note_zh": "独立纸盘账户 PA3TN7JFL · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
+    },
+    {
+      "slot": "ACCT6_GREENBLATT_MAGIC",
+      "slot_num": 6,
+      "school_id": "SCHOOL_GREENBLATT_MAGIC",
+      "name_zh": "🪄 格林布拉特神奇公式 Top-20",
+      "role_zh": "传统价值总冠军 · 税后第一（10Y 年化 +27.0% / 夏普 1.123 / 与 X16 相关仅 +0.30）",
+      "cadence_zh": "季度低换手 (≥65天)",
+      "hist_10y_cagr_pct": 27.0,
+      "hist_10y_sharpe": 1.123,
+      "hist_oos_sharpe": 0.952,
+      "target_asof": "2026-12-28",
+      "target_count": 20,
+      "target_top5": [
+        "SNDK",
+        "FICO",
+        "LRCX",
+        "SWK",
+        "AZO"
+      ],
+      "last_rebalance_date": null,
+      "status": "CONNECTED_LIVE",
+      "status_zh": "🟢 Alpaca 纸盘实盘联机",
+      "account_id": "PA3AS6E8R",
+      "inception_date": "2026-12-29",
+      "rebal_reason": "SYNC_ONLY",
+      "market_open": false,
+      "initial_equity_usd": 50000.0,
+      "equity_usd": 50000.0,
+      "cash_usd": 50000.0,
+      "cash_pct": 100.0,
+      "return_pct": 0.0,
+      "positions_count": 0,
+      "positions": [],
+      "recent_actions": [],
+      "execution_note_zh": "独立纸盘账户 PA3AS6E8R · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     }
   ],
-  "history_sessions": 1
+  "history_sessions": 2
 }
