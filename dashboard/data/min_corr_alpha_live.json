@@ -1,0 +1,173 @@
+{
+  "schema": "min_corr_alpha_live.v1",
+  "generated_at": "2026-12-29T04:54:16.818491+00:00",
+  "asof_date": "2026-12-28",
+  "rule_zh": "从前50只Blitz残差赢家中贪心筛选126日两两相关性最低的15强（纯股票0择时10Y夏普冠军 1.192 / 年化 +27.2%）",
+  "top15_holdings": [
+    {
+      "rank": 1,
+      "ticker": "CME",
+      "sector": "Financials",
+      "close_usd": 321.86,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 3.52,
+      "avg_peer_corr": 0.13,
+      "capm_beta": -0.15,
+      "rs_6m_pct": 47.3
+    },
+    {
+      "rank": 2,
+      "ticker": "TMO",
+      "sector": "Health Care",
+      "close_usd": 727.25,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.72,
+      "avg_peer_corr": 0.14,
+      "capm_beta": 0.55,
+      "rs_6m_pct": 43.6
+    },
+    {
+      "rank": 3,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "close_usd": 206.82,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.4,
+      "avg_peer_corr": 0.12,
+      "capm_beta": 2.19,
+      "rs_6m_pct": 78.8
+    },
+    {
+      "rank": 4,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "close_usd": 1040.0,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 3.03,
+      "avg_peer_corr": 0.1,
+      "capm_beta": 0.24,
+      "rs_6m_pct": 64.6
+    },
+    {
+      "rank": 5,
+      "ticker": "MSI",
+      "sector": "Information Technology",
+      "close_usd": 569.8,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.99,
+      "avg_peer_corr": 0.13,
+      "capm_beta": 0.12,
+      "rs_6m_pct": 38.1
+    },
+    {
+      "rank": 6,
+      "ticker": "MPC",
+      "sector": "Energy",
+      "close_usd": 365.38,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 1.94,
+      "avg_peer_corr": 0.09,
+      "capm_beta": 0.24,
+      "rs_6m_pct": 41.0
+    },
+    {
+      "rank": 7,
+      "ticker": "MCK",
+      "sector": "Health Care",
+      "close_usd": 1098.5,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.83,
+      "avg_peer_corr": 0.09,
+      "capm_beta": -0.16,
+      "rs_6m_pct": 47.0
+    },
+    {
+      "rank": 8,
+      "ticker": "PTC",
+      "sector": "Information Technology",
+      "close_usd": 196.95,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.19,
+      "avg_peer_corr": 0.12,
+      "capm_beta": 0.35,
+      "rs_6m_pct": 72.9
+    },
+    {
+      "rank": 9,
+      "ticker": "COP",
+      "sector": "Energy",
+      "close_usd": 137.63,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.02,
+      "avg_peer_corr": 0.06,
+      "capm_beta": -0.27,
+      "rs_6m_pct": 32.1
+    },
+    {
+      "rank": 10,
+      "ticker": "EXPD",
+      "sector": "Industrials",
+      "close_usd": 203.71,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.14,
+      "avg_peer_corr": 0.14,
+      "capm_beta": 0.5,
+      "rs_6m_pct": 25.8
+    },
+    {
+      "rank": 11,
+      "ticker": "LH",
+      "sector": "Health Care",
+      "close_usd": 382.61,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.7,
+      "avg_peer_corr": 0.14,
+      "capm_beta": 0.33,
+      "rs_6m_pct": 36.9
+    },
+    {
+      "rank": 12,
+      "ticker": "FOX",
+      "sector": "Communication Services",
+      "close_usd": 65.86,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.44,
+      "avg_peer_corr": 0.13,
+      "capm_beta": 0.35,
+      "rs_6m_pct": 44.1
+    },
+    {
+      "rank": 13,
+      "ticker": "P",
+      "sector": "Information Technology",
+      "close_usd": 137.76,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.45,
+      "avg_peer_corr": 0.02,
+      "capm_beta": 2.76,
+      "rs_6m_pct": 90.5
+    },
+    {
+      "rank": 14,
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "close_usd": 343.37,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 2.58,
+      "avg_peer_corr": 0.14,
+      "capm_beta": 0.28,
+      "rs_6m_pct": 36.0
+    },
+    {
+      "rank": 15,
+      "ticker": "ALLE",
+      "sector": "Industrials",
+      "close_usd": 182.16,
+      "weight_pct": 6.67,
+      "resid_ir_ann": 1.89,
+      "avg_peer_corr": 0.1,
+      "capm_beta": 0.37,
+      "rs_6m_pct": 30.4
+    }
+  ]
+}

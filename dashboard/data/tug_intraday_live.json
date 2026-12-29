@@ -1,0 +1,173 @@
+{
+  "schema": "tug_intraday_live.v1",
+  "generated_at": "2026-12-29T04:54:16.818491+00:00",
+  "asof_date": "2026-12-28",
+  "rule_zh": "Lou-Polk-Skouras(2019 JFE) 盘中机构吸筹(Close/Open)减隔夜散户追高(Open/PrevClose) 126日拔河差 Top-15（10Y +22.0% / 盲测0.754）",
+  "top15_holdings": [
+    {
+      "rank": 1,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "close_usd": 234.82,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 221.6,
+      "overnight_ann_pct": 1.2,
+      "tug_spread_ann_pct": 220.4,
+      "rs_6m_pct": 236.9
+    },
+    {
+      "rank": 2,
+      "ticker": "GDDY",
+      "sector": "Information Technology",
+      "close_usd": 104.37,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 137.2,
+      "overnight_ann_pct": -67.3,
+      "tug_spread_ann_pct": 204.4,
+      "rs_6m_pct": 22.4
+    },
+    {
+      "rank": 3,
+      "ticker": "FICO",
+      "sector": "Information Technology",
+      "close_usd": 640.4,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 55.4,
+      "overnight_ann_pct": -140.4,
+      "tug_spread_ann_pct": 195.8,
+      "rs_6m_pct": -45.6
+    },
+    {
+      "rank": 4,
+      "ticker": "PYPL",
+      "sector": "Financials",
+      "close_usd": 56.81,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 104.3,
+      "overnight_ann_pct": -46.6,
+      "tug_spread_ann_pct": 150.9,
+      "rs_6m_pct": 28.0
+    },
+    {
+      "rank": 5,
+      "ticker": "SWKS",
+      "sector": "Information Technology",
+      "close_usd": 79.02,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 91.2,
+      "overnight_ann_pct": -53.9,
+      "tug_spread_ann_pct": 145.1,
+      "rs_6m_pct": 16.7
+    },
+    {
+      "rank": 6,
+      "ticker": "LULU",
+      "sector": "Consumer Discretionary",
+      "close_usd": 99.08,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 56.2,
+      "overnight_ann_pct": -80.8,
+      "tug_spread_ann_pct": 137.0,
+      "rs_6m_pct": -13.3
+    },
+    {
+      "rank": 7,
+      "ticker": "ILMN",
+      "sector": "Health Care",
+      "close_usd": 234.18,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 111.3,
+      "overnight_ann_pct": -24.0,
+      "tug_spread_ann_pct": 135.3,
+      "rs_6m_pct": 29.3
+    },
+    {
+      "rank": 8,
+      "ticker": "WDAY",
+      "sector": "Information Technology",
+      "close_usd": 166.35,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 108.7,
+      "overnight_ann_pct": -26.4,
+      "tug_spread_ann_pct": 135.1,
+      "rs_6m_pct": 34.6
+    },
+    {
+      "rank": 9,
+      "ticker": "ADBE",
+      "sector": "Information Technology",
+      "close_usd": 207.25,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 75.7,
+      "overnight_ann_pct": -58.5,
+      "tug_spread_ann_pct": 134.2,
+      "rs_6m_pct": 0.4
+    },
+    {
+      "rank": 10,
+      "ticker": "PODD",
+      "sector": "Health Care",
+      "close_usd": 143.86,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 70.1,
+      "overnight_ann_pct": -57.8,
+      "tug_spread_ann_pct": 127.9,
+      "rs_6m_pct": -8.8
+    },
+    {
+      "rank": 11,
+      "ticker": "HPQ",
+      "sector": "Information Technology",
+      "close_usd": 32.7,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 91.3,
+      "overnight_ann_pct": -35.0,
+      "tug_spread_ann_pct": 126.4,
+      "rs_6m_pct": 44.4
+    },
+    {
+      "rank": 12,
+      "ticker": "RMD",
+      "sector": "Health Care",
+      "close_usd": 241.24,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 88.9,
+      "overnight_ann_pct": -37.1,
+      "tug_spread_ann_pct": 126.0,
+      "rs_6m_pct": 21.6
+    },
+    {
+      "rank": 13,
+      "ticker": "IBM",
+      "sector": "Information Technology",
+      "close_usd": 281.79,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 76.1,
+      "overnight_ann_pct": -45.8,
+      "tug_spread_ann_pct": 122.0,
+      "rs_6m_pct": 1.4
+    },
+    {
+      "rank": 14,
+      "ticker": "LH",
+      "sector": "Health Care",
+      "close_usd": 382.61,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 102.6,
+      "overnight_ann_pct": -17.8,
+      "tug_spread_ann_pct": 120.4,
+      "rs_6m_pct": 36.9
+    },
+    {
+      "rank": 15,
+      "ticker": "NOW",
+      "sector": "Information Technology",
+      "close_usd": 79.62,
+      "weight_pct": 6.67,
+      "intraday_ann_pct": 49.4,
+      "overnight_ann_pct": -64.9,
+      "tug_spread_ann_pct": 114.3,
+      "rs_6m_pct": -20.4
+    }
+  ]
+}
