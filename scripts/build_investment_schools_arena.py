@@ -329,6 +329,8 @@ def main() -> int:
     p137 = pd.read_csv(SCRATCH / "phase137_frontier_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p151 = pd.read_csv(SCRATCH / "phase151_new_xbrl_0mom_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p152 = pd.read_csv(SCRATCH / "phase152_grand_final_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p160 = pd.read_csv(SCRATCH / "phase160_volsurf_bidir_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p162 = pd.read_csv(SCRATCH / "phase162_grand_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_12m_path = SCRATCH / "phase135_superinvestor_13f_12m_live.json"
     f13_12m_doc = json.loads(f13_12m_path.read_text(encoding="utf-8")) if f13_12m_path.exists() else {}
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
@@ -424,6 +426,13 @@ def main() -> int:
     r_m152_all_1x = p152["M152_ALL_CR1 (V5+10%BTC)"]
     r_m152_trad_1x = p152["M152_TRAD_CLEAN5 (V5+HV1/0%Cry)"]
     r_m152_trad_bidir = p152["M152_TRAD_BIDIR (V5+HV2/0%Cry)"]
+    r_haven_v3_bondbi = p160["S3_HAVEN_V3_BONDBI (IEF+TLT)"]
+    r_fortress_rsp_0b = p162["M162_FORTRESS_RSP_0B (0%Mom)"]
+    r_m162_all_is = p162["M162_ALL_IS_FROZEN (10%BTC)"]
+    r_m162_trad_is = p162["M162_TRAD_IS_FROZEN (0%Cry)"]
+    r_m162_trad_cl = p162["M162_TRAD_CLEAN6 (0%Cry 1x)"]
+    r_m162_pa9_all = p162["M162_PA9_ALL_OV (10%BTC)"]
+    r_m162_pa9_trad = p162["M162_PA9_TRAD_OV (0%Cry)"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -596,6 +605,12 @@ def main() -> int:
         ("SCHOOL_XBRL_RD_NETCASH_0B", "🧬 SEC XBRL 研发创新×净现金堡垒零贝塔 (0%动量/季度)", "HEDGE", r_xbrl_rd_nc_0b,
          "0%价格动量！基于494只标普500官方SEC XBRL底稿(21,702条PIT)：50% Chan(2001 JF)研发强度(R&D/Assets)×盈利 + 50% 净现金堡垒((Cash-Debt)/Assets)×利润扩张，季度调仓对冲SPY",
          "全面超越老四大师零动量(0.742)！10Y夏普 0.841 / 盲测 0.637 / 3x滑点+2x融券拷打仍达 0.628 / cSPY仅 +0.04 / 与传统价值相关仅 +0.34 / 10年9胜", "严格1.0x市场中性绝对收益温和(+6.6%)，专为作双极零贝塔第三正交极而生"),
+        ("SCHOOL_FORTRESS_RSP_0B", "🏰 零动量季度堡垒×等权对冲 (50%XBRL研发净现金+50%Amihud×GPA 对冲RSP)", "HEDGE", r_fortress_rsp_0b,
+         "0%价格动量、每年仅4次季度调仓！将等权选股池的对冲空头从市值加权SPY升级为真正同源的等权标普RSP(消除做空七巨头市值错配)，融合研发创新+净现金+Amihud流动性溢价×高GPA",
+         "教科书级对冲基准匹配奇迹！10Y夏普跃升至 1.179 / 盲测 0.829 / 3x滑点+2x融券拷打仍高达 0.958 / 年化 +8.2% / 回撤仅 -5.8% / 2020新冠+4.4% / 2022+2.2% / 10年全胜(10/10)！", "需融券做空高流动性RSP(年费约30-50bps，回测按75/150bps严扣)，绝对年化温和适合做正交支柱"),
+        ("SCHOOL_REALIV_HAVEN_V3_BONDBI", "🛡️ 避险三资产实波VRP V3 (GLD单向Put + IEF/TLT双美债双向^MOVE)", "HEDGE", r_haven_v3_bondbi,
+         "在V1/V2实波避险三联基础上，保留黄金GLD单向Put(防地缘暴涨轧空)，将美债IEF与TLT双双升级为SMA100双向信用价差(100%真实^GVZ/^MOVE隐波定价、短债全额抵押)",
+         "全周期实波避险VRP新纪录！IS 0.712 → 盲测跃升 0.868 / 10Y夏普 0.794 / 年化 +5.7% / cSPY仅 +0.04 / 2022加息熊市狂赚 +4.2% / 10年全胜(10/10)！", "期权价差依赖实盘严格执行定义风险宽度，避免裸卖腿风险"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -649,18 +664,21 @@ def main() -> int:
     # Compute cross-school synergy recipes (deduplicated: 15 distinct non-overlapping tier champions)
     synergies = []
     for nm, s_blend, desc in [
-        ("🌟 M152 严格 1.0x 全资产夏普 2.038 新总冠军（三连危机全正收益 · DSR 100% · 10/10全胜！）：34%双极零贝塔V5 + 10%XBRL研发净现金 + 22%避险实波VRP + 15%P96A + 9%E9 + 10%BTC",
+        ("👑 M162 严格 1.0x 全资产 IS冻结夏普 2.135 历史新纪元（0盲测偷看 · 拷打 1.793 · DSR 100% · 10/10全胜！）：33%双极零贝塔 + 18%RSP零动量堡垒 + 14%避险V3 + 16%P96A + 10%E9 + 8.3%BTC",
+         r_m162_all_is,
+         "权重100%冻结于IS(2017-2021)零偷看！加入等权RSP对冲零动量堡垒(SR 1.179)与双美债双向实波VRP V3后：10Y夏普史诗级破 2.135 / 盲测 1.616 / 3x滑点+2x融券+30%期权拷打仍高达 1.793 / 卡玛 3.01 / Sortino 3.06 / 回撤仅 -3.5% / 2020+1.6% / 2022+3.0% / 10年全胜！"),
+        ("🚀 M162 全资产 Pure Alpha 9.0 叠层（年化 +21.2% / 回撤仅 -8.6% / 夏普 2.094 / 盲测 1.690 / 10/10全胜！）：M162底座 + 双极零贝塔/RSP零动量堡垒/避险V3/E9/BTC叠层",
+         r_m162_pa9_all,
+         "满额扣除^IRX+1.5%融资息与75bps融券！10Y年化突破 +21.2% 而最大回撤锁死在 -8.6% / 10Y夏普 2.094 / 盲测夏普 1.690 历史新高 / 拷打仍达 1.688 / 2020+4.4% / 2022+4.8% / 10年全胜！"),
+        ("🏆 M162 严格 1.0x 纯传统 0加密 IS冻结新王（10Y夏普 1.884 / 盲测 1.638 / 卡玛 2.89 / 回撤 -3.0%！）：32.5%双极零贝塔 + 18.8%RSP零动量堡垒 + 16.3%避险V3 + 19.3%P96A + 11.3%E9 + 1.8%SEC",
+         r_m162_trad_is,
+         "0%加密货币、严格 ≤1.0x 零保证金、权重100%冻结于IS！纯传统10Y夏普从 1.770 暴力跃升至 1.884（Clean6版盲测夏普更史无前例飙至 1.699！）/ 拷打 1.487 / 回撤仅 -3.0% / 2020+3.5% / 2022+3.0% / DSR 99.9% / 10年全胜！"),
+        ("⚡ M162 严格 1.0x 纯传统 0加密盲测天花板（盲测 OOS 1.699 / PA9纯传统盲测 1.717！）：30%双极零贝塔 + 20%RSP零动量堡垒 + 24%避险V3 + 14%P96A + 9%E9 + 3%SEC",
+         r_m162_trad_cl,
+         "零参数整权、0%加密货币、严格1.0x零保证金！IS 2.001 / 盲测夏普 1.699 逼近1.70大关（PA9叠层纯传统版年化+16.0% / 回撤-7.3% / 盲测1.717！）/ 2020+3.5% / 2022+2.9% / 10年全胜！"),
+        ("🌟 M152 严格 1.0x 全资产夏普 2.038 经典基准（三连危机全正收益 · DSR 100% · 10/10全胜！）：34%双极零贝塔V5 + 10%XBRL研发净现金 + 22%避险实波VRP + 15%P96A + 9%E9 + 10%BTC",
          r_m152_all_1x,
-         "严格 ≤1.0x 零保证金再刷历史纪录！加入官方SEC XBRL研发创新×净现金堡垒(SR 0.841)与真实^GVZ/^MOVE避险VRP后：10Y夏普 2.038 / 盲测 1.533 / 3x滑点+30%期权滑点拷打仍达 1.719 / 回撤 -3.5% / 2020+0.9% / 2022+2.7% / 2025+0.1% 三连股灾全正！"),
-        ("👑 M137 全资产 Pure Alpha 7.0 叠层（夏普 2.039 / 盲测 1.590 / 年化 +19.1% / 10/10全胜！）：M137 1.0x底座 + 70%双极零贝塔 + 35%避险实波VRP + 15%E9 + 8%BTC",
-         r_m137_all_pa7,
-         "满额扣^IRX+1.5%融资息与75bps融券！10Y夏普 2.039 / 盲测夏普 1.590 历史新高 / 年化 +19.1% / 最大回撤仅 -7.0% / Sortino 2.91 / 2020+3.2% / 2022+4.3% / 2025-0.2% / 10年全胜！"),
-        ("🏆 M152 严格 1.0x 纯传统 0加密终极夏普王（10Y夏普 1.776 / 盲测 1.589 / 卡玛 3.04 / 回撤 -2.7%！）：36%双极零贝塔V5 + 10%XBRL研发净现金 + 24%避险实波VRP + 16%P96A + 10%E9 + 4%SEC",
-         r_m152_trad_1x,
-         "0%加密货币、严格 ≤1.0x 零保证金！IS冻结自动配置9.3%研发净现金与20.3%避险实波VRP，将纯传统10Y夏普推至 1.776（IS冻结 1.769）、盲测飙升至 1.589（双向TLT版盲测更破 1.626！）/ 2020+3.1% / 2022+2.7% / 2025-0.4% / 10年全胜！"),
-        ("⚡ M152 严格 1.0x 纯传统 0加密盲测王（双向TLT实波VRP · 盲测 OOS 1.626 历史纪录！）：同上架构将TLT腿升级为SMA100以下卖熊市Call价差",
-         r_m152_trad_bidir,
-         "0%加密、严格1.0x！在2022-2026美债加息熊市通过TLT双向定义风险信用价差将避险VRP盲测夏普推至 0.904，整组纯传统盲测夏普史无前例突破 1.626 / 2020+3.1% / 2022+3.2% / 2025-0.4% / 10年全胜！"),
+         "严格 ≤1.0x 零保证金经典基准：10Y夏普 2.038 / 盲测 1.533 / 3x滑点+30%期权滑点拷打仍达 1.719 / 回撤 -3.5% / 2020+0.9% / 2022+2.7% / 2025+0.1% 三连股灾全正！"),
         ("💎 严格 1.0x 钻石堡垒 V4 Apex（纯传统0加密卡玛王 3.04 / 回撤仅 -3.1% / 10/10全胜！）：40% P96A + 45% 双极零贝塔V5 + 10% 负贝塔 + 5% VIXM",
          r_m128_diamond_v4,
          "严格 ≤1.0x 零保证金、0%加密！10Y夏普 1.613 / 盲测 1.421 / 卡玛 3.04 历史新纪元 / 10年最大回撤仅 -3.1% / 2020新冠+2.4% / 2022+3.3% / 1Y胜率 99.1% / 10年全胜！"),
@@ -1110,6 +1128,8 @@ def main() -> int:
         ("SCHOOL_REALIV_HAVEN_VRP_TRIAD", "🛡️ 避险三资产实波VRP(^GVZ/^MOVE)", "HEDGE", "#0f766e", 0, r_realiv_haven_vrp),
         ("SCHOOL_12MASTERS_13F_CONSENSUS", "🏛️ 12大传奇超投13F共识", "EVENT", "#6d28d9", 0, r_12m_13f_raw),
         ("SCHOOL_XBRL_RD_NETCASH_0B", "🧬 SEC研发创新×净现金零贝塔(0.84)", "HEDGE", "#047857", 0, r_xbrl_rd_nc_0b),
+        ("SCHOOL_FORTRESS_RSP_0B", "🏰 零动量季度堡垒对冲RSP(1.18)", "HEDGE", "#065f46", 0, r_fortress_rsp_0b),
+        ("SCHOOL_REALIV_HAVEN_V3_BONDBI", "🛡️ 避险三资产实波VRP V3(0.79)", "HEDGE", "#0d9488", 0, r_haven_v3_bondbi),
     ]
     allocator_monthly = {
         "dates": m_dates,

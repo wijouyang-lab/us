@@ -1,0 +1,1330 @@
+{
+  "schema_version": "1.0",
+  "school_id": "SCHOOL_FORTRESS_RSP_0B",
+  "name": "0%-Momentum Quarterly Fortress Compounders (50% SEC XBRL R&D+NetCash + 50% Amihud×GPA) hedged vs Equal-Weight RSP",
+  "as_of_date": "2026-12-28",
+  "generated_at_utc": "2026-12-29T15:20:17Z",
+  "rebalance_cadence": "Quarterly (Jan/Apr/Jul/Oct)",
+  "short_hedge_etf": "RSP",
+  "live_126d_beta_vs_rsp": 1.231,
+  "allocation_1x": {
+    "long_stocks_pct": 44.82,
+    "short_rsp_pct": 55.18
+  },
+  "backtest_10y": {
+    "is_sharpe": 1.461,
+    "oos_sharpe": 0.829,
+    "full_sharpe": 1.179,
+    "torture_3xtc_sharpe": 0.958,
+    "cagr_pct": 8.2,
+    "mdd_pct": -5.8,
+    "calmar": 1.42,
+    "sortino": 1.65,
+    "win_years": "10/10"
+  },
+  "triple_sleeve_crown_jewels": [
+    {
+      "ticker": "VRSN",
+      "long_basket_weight_pct": 8.19,
+      "net_1x_weight_pct": 3.67,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 343.37,
+      "gpa_pct": 91.45,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "rv63_pct": 20.3
+    },
+    {
+      "ticker": "PODD",
+      "long_basket_weight_pct": 4.24,
+      "net_1x_weight_pct": 1.9,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 143.86,
+      "gpa_pct": 65.41,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 39.3
+    },
+    {
+      "ticker": "P",
+      "long_basket_weight_pct": 1.96,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 137.76,
+      "gpa_pct": 56.5,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "rv63_pct": 85.1
+    }
+  ],
+  "multi_sleeve_holdings": [
+    {
+      "ticker": "VRSN",
+      "long_basket_weight_pct": 8.19,
+      "net_1x_weight_pct": 3.67,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 343.37,
+      "gpa_pct": 91.45,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "rv63_pct": 20.3
+    },
+    {
+      "ticker": "PODD",
+      "long_basket_weight_pct": 4.24,
+      "net_1x_weight_pct": 1.9,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 143.86,
+      "gpa_pct": 65.41,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 39.3
+    },
+    {
+      "ticker": "DD",
+      "long_basket_weight_pct": 3.68,
+      "net_1x_weight_pct": 1.65,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 153.48,
+      "gpa_pct": 99.21,
+      "rd_to_assets_pct": 0.81,
+      "netcash_to_assets_pct": 7.94,
+      "rv63_pct": 33.0
+    },
+    {
+      "ticker": "RL",
+      "long_basket_weight_pct": 3.48,
+      "net_1x_weight_pct": 1.56,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 383.96,
+      "gpa_pct": 79.36,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "rv63_pct": 34.9
+    },
+    {
+      "ticker": "ALGN",
+      "long_basket_weight_pct": 3.38,
+      "net_1x_weight_pct": 1.51,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 145.93,
+      "gpa_pct": 43.41,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "rv63_pct": 36.0
+    },
+    {
+      "ticker": "DECK",
+      "long_basket_weight_pct": 3.01,
+      "net_1x_weight_pct": 1.35,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 74.92,
+      "gpa_pct": 87.26,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "rv63_pct": 40.4
+    },
+    {
+      "ticker": "WSM",
+      "long_basket_weight_pct": 2.61,
+      "net_1x_weight_pct": 1.17,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 175.39,
+      "gpa_pct": 63.69,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 17.44,
+      "rv63_pct": 46.6
+    },
+    {
+      "ticker": "IT",
+      "long_basket_weight_pct": 2.5,
+      "net_1x_weight_pct": 1.12,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 174.64,
+      "gpa_pct": 61.76,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -18.84,
+      "rv63_pct": 48.7
+    },
+    {
+      "ticker": "TRMB",
+      "long_basket_weight_pct": 2.42,
+      "net_1x_weight_pct": 1.08,
+      "sleeves": [
+        "RD_INNOV",
+        "AMIHUD_GPA"
+      ],
+      "price": 57.76,
+      "gpa_pct": 30.48,
+      "rd_to_assets_pct": 7.63,
+      "netcash_to_assets_pct": -14.4,
+      "rv63_pct": 47.2
+    },
+    {
+      "ticker": "P",
+      "long_basket_weight_pct": 1.96,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 137.76,
+      "gpa_pct": 56.5,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "rv63_pct": 85.1
+    },
+    {
+      "ticker": "DXCM",
+      "long_basket_weight_pct": 1.95,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 81.76,
+      "gpa_pct": 50.91,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "rv63_pct": 49.8
+    },
+    {
+      "ticker": "NTAP",
+      "long_basket_weight_pct": 1.84,
+      "net_1x_weight_pct": 0.82,
+      "sleeves": [
+        "RD_INNOV",
+        "AMIHUD_GPA"
+      ],
+      "price": 200.73,
+      "gpa_pct": 47.85,
+      "rd_to_assets_pct": 10.87,
+      "netcash_to_assets_pct": -0.74,
+      "rv63_pct": 62.1
+    },
+    {
+      "ticker": "CRWD",
+      "long_basket_weight_pct": 1.47,
+      "net_1x_weight_pct": 0.66,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 259.28,
+      "gpa_pct": 32.54,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "rv63_pct": 66.1
+    },
+    {
+      "ticker": "FTNT",
+      "long_basket_weight_pct": 1.38,
+      "net_1x_weight_pct": 0.62,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 202.79,
+      "gpa_pct": 51.6,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "rv63_pct": 70.8
+    },
+    {
+      "ticker": "DDOG",
+      "long_basket_weight_pct": 1.29,
+      "net_1x_weight_pct": 0.58,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 194.53,
+      "gpa_pct": 42.7,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "rv63_pct": 75.2
+    },
+    {
+      "ticker": "RDDT",
+      "long_basket_weight_pct": 1.23,
+      "net_1x_weight_pct": 0.55,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 112.08,
+      "gpa_pct": 20.56,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "rv63_pct": 79.2
+    },
+    {
+      "ticker": "LRCX",
+      "long_basket_weight_pct": 1.16,
+      "net_1x_weight_pct": 0.52,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 185.93,
+      "gpa_pct": 47.61,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "rv63_pct": 83.8
+    },
+    {
+      "ticker": "MPWR",
+      "long_basket_weight_pct": 1.07,
+      "net_1x_weight_pct": 0.48,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 1444.68,
+      "gpa_pct": 44.04,
+      "rd_to_assets_pct": 12.04,
+      "netcash_to_assets_pct": 12.0,
+      "rv63_pct": 90.9
+    }
+  ],
+  "top20_holdings": [
+    {
+      "ticker": "VRSN",
+      "long_basket_weight_pct": 8.19,
+      "net_1x_weight_pct": 3.67,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 343.37,
+      "gpa_pct": 91.45,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "rv63_pct": 20.3
+    },
+    {
+      "ticker": "PODD",
+      "long_basket_weight_pct": 4.24,
+      "net_1x_weight_pct": 1.9,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 143.86,
+      "gpa_pct": 65.41,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 39.3
+    },
+    {
+      "ticker": "DD",
+      "long_basket_weight_pct": 3.68,
+      "net_1x_weight_pct": 1.65,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 153.48,
+      "gpa_pct": 99.21,
+      "rd_to_assets_pct": 0.81,
+      "netcash_to_assets_pct": 7.94,
+      "rv63_pct": 33.0
+    },
+    {
+      "ticker": "RL",
+      "long_basket_weight_pct": 3.48,
+      "net_1x_weight_pct": 1.56,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 383.96,
+      "gpa_pct": 79.36,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "rv63_pct": 34.9
+    },
+    {
+      "ticker": "ALGN",
+      "long_basket_weight_pct": 3.38,
+      "net_1x_weight_pct": 1.51,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 145.93,
+      "gpa_pct": 43.41,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "rv63_pct": 36.0
+    },
+    {
+      "ticker": "FAST",
+      "long_basket_weight_pct": 3.06,
+      "net_1x_weight_pct": 1.37,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 52.52,
+      "gpa_pct": 74.93,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.95,
+      "rv63_pct": 22.6
+    },
+    {
+      "ticker": "CL",
+      "long_basket_weight_pct": 3.03,
+      "net_1x_weight_pct": 1.36,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 95.72,
+      "gpa_pct": 76.48,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -33.79,
+      "rv63_pct": 22.9
+    },
+    {
+      "ticker": "DECK",
+      "long_basket_weight_pct": 3.01,
+      "net_1x_weight_pct": 1.35,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 74.92,
+      "gpa_pct": 87.26,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "rv63_pct": 40.4
+    },
+    {
+      "ticker": "GWW",
+      "long_basket_weight_pct": 2.82,
+      "net_1x_weight_pct": 1.26,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 1423.18,
+      "gpa_pct": 75.92,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -16.69,
+      "rv63_pct": 24.6
+    },
+    {
+      "ticker": "MTD",
+      "long_basket_weight_pct": 2.78,
+      "net_1x_weight_pct": 1.25,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 1686.86,
+      "gpa_pct": 66.83,
+      "rd_to_assets_pct": 5.8,
+      "netcash_to_assets_pct": -51.72,
+      "rv63_pct": 24.9
+    },
+    {
+      "ticker": "DPZ",
+      "long_basket_weight_pct": 2.71,
+      "net_1x_weight_pct": 1.22,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 380.4,
+      "gpa_pct": 106.38,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -100.0,
+      "rv63_pct": 25.5
+    },
+    {
+      "ticker": "WSM",
+      "long_basket_weight_pct": 2.61,
+      "net_1x_weight_pct": 1.17,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 175.39,
+      "gpa_pct": 63.69,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 17.44,
+      "rv63_pct": 46.6
+    },
+    {
+      "ticker": "IT",
+      "long_basket_weight_pct": 2.5,
+      "net_1x_weight_pct": 1.12,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 174.64,
+      "gpa_pct": 61.76,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -18.84,
+      "rv63_pct": 48.7
+    },
+    {
+      "ticker": "GPC",
+      "long_basket_weight_pct": 2.49,
+      "net_1x_weight_pct": 1.12,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 118.69,
+      "gpa_pct": 44.82,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -20.8,
+      "rv63_pct": 27.8
+    },
+    {
+      "ticker": "TRMB",
+      "long_basket_weight_pct": 2.42,
+      "net_1x_weight_pct": 1.08,
+      "sleeves": [
+        "RD_INNOV",
+        "AMIHUD_GPA"
+      ],
+      "price": 57.76,
+      "gpa_pct": 30.48,
+      "rd_to_assets_pct": 7.63,
+      "netcash_to_assets_pct": -14.4,
+      "rv63_pct": 47.2
+    },
+    {
+      "ticker": "AOS",
+      "long_basket_weight_pct": 2.35,
+      "net_1x_weight_pct": 1.05,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 61.66,
+      "gpa_pct": 40.57,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -10.88,
+      "rv63_pct": 29.5
+    },
+    {
+      "ticker": "ULTA",
+      "long_basket_weight_pct": 2.06,
+      "net_1x_weight_pct": 0.92,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 604.03,
+      "gpa_pct": 64.81,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 3.19,
+      "rv63_pct": 33.6
+    },
+    {
+      "ticker": "AAPL",
+      "long_basket_weight_pct": 2.03,
+      "net_1x_weight_pct": 0.91,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 343.76,
+      "gpa_pct": 55.0,
+      "rd_to_assets_pct": 11.31,
+      "netcash_to_assets_pct": -7.89,
+      "rv63_pct": 22.1
+    },
+    {
+      "ticker": "P",
+      "long_basket_weight_pct": 1.96,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 137.76,
+      "gpa_pct": 56.5,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "rv63_pct": 85.1
+    },
+    {
+      "ticker": "DXCM",
+      "long_basket_weight_pct": 1.95,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 81.76,
+      "gpa_pct": 50.91,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "rv63_pct": 49.8
+    }
+  ],
+  "all_holdings": [
+    {
+      "ticker": "VRSN",
+      "long_basket_weight_pct": 8.19,
+      "net_1x_weight_pct": 3.67,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 343.37,
+      "gpa_pct": 91.45,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "rv63_pct": 20.3
+    },
+    {
+      "ticker": "PODD",
+      "long_basket_weight_pct": 4.24,
+      "net_1x_weight_pct": 1.9,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 143.86,
+      "gpa_pct": 65.41,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 39.3
+    },
+    {
+      "ticker": "DD",
+      "long_basket_weight_pct": 3.68,
+      "net_1x_weight_pct": 1.65,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 153.48,
+      "gpa_pct": 99.21,
+      "rd_to_assets_pct": 0.81,
+      "netcash_to_assets_pct": 7.94,
+      "rv63_pct": 33.0
+    },
+    {
+      "ticker": "RL",
+      "long_basket_weight_pct": 3.48,
+      "net_1x_weight_pct": 1.56,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 383.96,
+      "gpa_pct": 79.36,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "rv63_pct": 34.9
+    },
+    {
+      "ticker": "ALGN",
+      "long_basket_weight_pct": 3.38,
+      "net_1x_weight_pct": 1.51,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 145.93,
+      "gpa_pct": 43.41,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "rv63_pct": 36.0
+    },
+    {
+      "ticker": "FAST",
+      "long_basket_weight_pct": 3.06,
+      "net_1x_weight_pct": 1.37,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 52.52,
+      "gpa_pct": 74.93,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.95,
+      "rv63_pct": 22.6
+    },
+    {
+      "ticker": "CL",
+      "long_basket_weight_pct": 3.03,
+      "net_1x_weight_pct": 1.36,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 95.72,
+      "gpa_pct": 76.48,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -33.79,
+      "rv63_pct": 22.9
+    },
+    {
+      "ticker": "DECK",
+      "long_basket_weight_pct": 3.01,
+      "net_1x_weight_pct": 1.35,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 74.92,
+      "gpa_pct": 87.26,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "rv63_pct": 40.4
+    },
+    {
+      "ticker": "GWW",
+      "long_basket_weight_pct": 2.82,
+      "net_1x_weight_pct": 1.26,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 1423.18,
+      "gpa_pct": 75.92,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -16.69,
+      "rv63_pct": 24.6
+    },
+    {
+      "ticker": "MTD",
+      "long_basket_weight_pct": 2.78,
+      "net_1x_weight_pct": 1.25,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 1686.86,
+      "gpa_pct": 66.83,
+      "rd_to_assets_pct": 5.8,
+      "netcash_to_assets_pct": -51.72,
+      "rv63_pct": 24.9
+    },
+    {
+      "ticker": "DPZ",
+      "long_basket_weight_pct": 2.71,
+      "net_1x_weight_pct": 1.22,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 380.4,
+      "gpa_pct": 106.38,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -100.0,
+      "rv63_pct": 25.5
+    },
+    {
+      "ticker": "WSM",
+      "long_basket_weight_pct": 2.61,
+      "net_1x_weight_pct": 1.17,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 175.39,
+      "gpa_pct": 63.69,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 17.44,
+      "rv63_pct": 46.6
+    },
+    {
+      "ticker": "IT",
+      "long_basket_weight_pct": 2.5,
+      "net_1x_weight_pct": 1.12,
+      "sleeves": [
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 174.64,
+      "gpa_pct": 61.76,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -18.84,
+      "rv63_pct": 48.7
+    },
+    {
+      "ticker": "GPC",
+      "long_basket_weight_pct": 2.49,
+      "net_1x_weight_pct": 1.12,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 118.69,
+      "gpa_pct": 44.82,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -20.8,
+      "rv63_pct": 27.8
+    },
+    {
+      "ticker": "TRMB",
+      "long_basket_weight_pct": 2.42,
+      "net_1x_weight_pct": 1.08,
+      "sleeves": [
+        "RD_INNOV",
+        "AMIHUD_GPA"
+      ],
+      "price": 57.76,
+      "gpa_pct": 30.48,
+      "rd_to_assets_pct": 7.63,
+      "netcash_to_assets_pct": -14.4,
+      "rv63_pct": 47.2
+    },
+    {
+      "ticker": "AOS",
+      "long_basket_weight_pct": 2.35,
+      "net_1x_weight_pct": 1.05,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 61.66,
+      "gpa_pct": 40.57,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -10.88,
+      "rv63_pct": 29.5
+    },
+    {
+      "ticker": "ULTA",
+      "long_basket_weight_pct": 2.06,
+      "net_1x_weight_pct": 0.92,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 604.03,
+      "gpa_pct": 64.81,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 3.19,
+      "rv63_pct": 33.6
+    },
+    {
+      "ticker": "AAPL",
+      "long_basket_weight_pct": 2.03,
+      "net_1x_weight_pct": 0.91,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 343.76,
+      "gpa_pct": 55.0,
+      "rd_to_assets_pct": 11.31,
+      "netcash_to_assets_pct": -7.89,
+      "rv63_pct": 22.1
+    },
+    {
+      "ticker": "P",
+      "long_basket_weight_pct": 1.96,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH",
+        "AMIHUD_GPA"
+      ],
+      "price": 137.76,
+      "gpa_pct": 56.5,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "rv63_pct": 85.1
+    },
+    {
+      "ticker": "DXCM",
+      "long_basket_weight_pct": 1.95,
+      "net_1x_weight_pct": 0.88,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 81.76,
+      "gpa_pct": 50.91,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "rv63_pct": 49.8
+    },
+    {
+      "ticker": "ADBE",
+      "long_basket_weight_pct": 1.91,
+      "net_1x_weight_pct": 0.86,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 207.25,
+      "gpa_pct": 76.65,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -1.36,
+      "rv63_pct": 36.3
+    },
+    {
+      "ticker": "NTAP",
+      "long_basket_weight_pct": 1.84,
+      "net_1x_weight_pct": 0.82,
+      "sleeves": [
+        "RD_INNOV",
+        "AMIHUD_GPA"
+      ],
+      "price": 200.73,
+      "gpa_pct": 47.85,
+      "rd_to_assets_pct": 10.87,
+      "netcash_to_assets_pct": -0.74,
+      "rv63_pct": 62.1
+    },
+    {
+      "ticker": "TPR",
+      "long_basket_weight_pct": 1.77,
+      "net_1x_weight_pct": 0.79,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 130.84,
+      "gpa_pct": 93.02,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -21.18,
+      "rv63_pct": 39.2
+    },
+    {
+      "ticker": "GRMN",
+      "long_basket_weight_pct": 1.73,
+      "net_1x_weight_pct": 0.77,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 286.43,
+      "gpa_pct": 38.42,
+      "rd_to_assets_pct": 10.44,
+      "netcash_to_assets_pct": 17.01,
+      "rv63_pct": 30.4
+    },
+    {
+      "ticker": "TPL",
+      "long_basket_weight_pct": 1.53,
+      "net_1x_weight_pct": 0.69,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 282.13,
+      "gpa_pct": 36.77,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 18.59,
+      "rv63_pct": 45.2
+    },
+    {
+      "ticker": "LULU",
+      "long_basket_weight_pct": 1.52,
+      "net_1x_weight_pct": 0.68,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 99.08,
+      "gpa_pct": 64.07,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 45.6
+    },
+    {
+      "ticker": "VEEV",
+      "long_basket_weight_pct": 1.48,
+      "net_1x_weight_pct": 0.66,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 277.66,
+      "gpa_pct": 28.57,
+      "rd_to_assets_pct": 9.68,
+      "netcash_to_assets_pct": 19.86,
+      "rv63_pct": 30.5
+    },
+    {
+      "ticker": "CRWD",
+      "long_basket_weight_pct": 1.47,
+      "net_1x_weight_pct": 0.66,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 259.28,
+      "gpa_pct": 32.54,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "rv63_pct": 66.1
+    },
+    {
+      "ticker": "DLTR",
+      "long_basket_weight_pct": 1.44,
+      "net_1x_weight_pct": 0.65,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 153.58,
+      "gpa_pct": 46.95,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -13.59,
+      "rv63_pct": 48.1
+    },
+    {
+      "ticker": "WDAY",
+      "long_basket_weight_pct": 1.38,
+      "net_1x_weight_pct": 0.62,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 166.35,
+      "gpa_pct": 6.83,
+      "rd_to_assets_pct": 15.75,
+      "netcash_to_assets_pct": -10.83,
+      "rv63_pct": 32.6
+    },
+    {
+      "ticker": "FTNT",
+      "long_basket_weight_pct": 1.38,
+      "net_1x_weight_pct": 0.62,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 202.79,
+      "gpa_pct": 51.6,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "rv63_pct": 70.8
+    },
+    {
+      "ticker": "EBAY",
+      "long_basket_weight_pct": 1.37,
+      "net_1x_weight_pct": 0.61,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 97.47,
+      "gpa_pct": 49.47,
+      "rd_to_assets_pct": 11.48,
+      "netcash_to_assets_pct": 6.48,
+      "rv63_pct": 32.8
+    },
+    {
+      "ticker": "IDXX",
+      "long_basket_weight_pct": 1.35,
+      "net_1x_weight_pct": 0.61,
+      "sleeves": [
+        "AMIHUD_GPA"
+      ],
+      "price": 730.1,
+      "gpa_pct": 79.56,
+      "rd_to_assets_pct": 7.42,
+      "netcash_to_assets_pct": -2.76,
+      "rv63_pct": 51.2
+    },
+    {
+      "ticker": "INCY",
+      "long_basket_weight_pct": 1.33,
+      "net_1x_weight_pct": 0.6,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 114.06,
+      "gpa_pct": 10.07,
+      "rd_to_assets_pct": 60.0,
+      "netcash_to_assets_pct": 44.95,
+      "rv63_pct": 33.7
+    },
+    {
+      "ticker": "DDOG",
+      "long_basket_weight_pct": 1.29,
+      "net_1x_weight_pct": 0.58,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 194.53,
+      "gpa_pct": 42.7,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "rv63_pct": 75.2
+    },
+    {
+      "ticker": "BBY",
+      "long_basket_weight_pct": 1.27,
+      "net_1x_weight_pct": 0.57,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 94.98,
+      "gpa_pct": 49.03,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 10.68,
+      "rv63_pct": 41.2
+    },
+    {
+      "ticker": "RDDT",
+      "long_basket_weight_pct": 1.23,
+      "net_1x_weight_pct": 0.55,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 112.08,
+      "gpa_pct": 20.56,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "rv63_pct": 79.2
+    },
+    {
+      "ticker": "REGN",
+      "long_basket_weight_pct": 1.18,
+      "net_1x_weight_pct": 0.53,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 1040.0,
+      "gpa_pct": 11.29,
+      "rd_to_assets_pct": 16.17,
+      "netcash_to_assets_pct": 3.77,
+      "rv63_pct": 38.2
+    },
+    {
+      "ticker": "LRCX",
+      "long_basket_weight_pct": 1.16,
+      "net_1x_weight_pct": 0.52,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 185.93,
+      "gpa_pct": 47.61,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "rv63_pct": 83.8
+    },
+    {
+      "ticker": "ADSK",
+      "long_basket_weight_pct": 1.14,
+      "net_1x_weight_pct": 0.51,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 216.89,
+      "gpa_pct": 50.02,
+      "rd_to_assets_pct": 13.73,
+      "netcash_to_assets_pct": -12.37,
+      "rv63_pct": 39.6
+    },
+    {
+      "ticker": "ABNB",
+      "long_basket_weight_pct": 1.13,
+      "net_1x_weight_pct": 0.51,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 182.44,
+      "gpa_pct": 18.43,
+      "rd_to_assets_pct": 10.9,
+      "netcash_to_assets_pct": 20.11,
+      "rv63_pct": 39.8
+    },
+    {
+      "ticker": "MPWR",
+      "long_basket_weight_pct": 1.07,
+      "net_1x_weight_pct": 0.48,
+      "sleeves": [
+        "RD_INNOV",
+        "NETCASH"
+      ],
+      "price": 1444.68,
+      "gpa_pct": 44.04,
+      "rd_to_assets_pct": 12.04,
+      "netcash_to_assets_pct": 12.0,
+      "rv63_pct": 90.9
+    },
+    {
+      "ticker": "META",
+      "long_basket_weight_pct": 1.07,
+      "net_1x_weight_pct": 0.48,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 729.11,
+      "gpa_pct": 15.7,
+      "rd_to_assets_pct": 16.75,
+      "netcash_to_assets_pct": -14.56,
+      "rv63_pct": 42.0
+    },
+    {
+      "ticker": "PLTR",
+      "long_basket_weight_pct": 0.94,
+      "net_1x_weight_pct": 0.42,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 206.82,
+      "gpa_pct": 44.43,
+      "rd_to_assets_pct": 6.55,
+      "netcash_to_assets_pct": 26.98,
+      "rv63_pct": 55.9
+    },
+    {
+      "ticker": "CDNS",
+      "long_basket_weight_pct": 0.82,
+      "net_1x_weight_pct": 0.37,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 278.42,
+      "gpa_pct": 14.2,
+      "rd_to_assets_pct": 17.59,
+      "netcash_to_assets_pct": -4.35,
+      "rv63_pct": 54.6
+    },
+    {
+      "ticker": "QCOM",
+      "long_basket_weight_pct": 0.76,
+      "net_1x_weight_pct": 0.34,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 164.41,
+      "gpa_pct": 16.54,
+      "rd_to_assets_pct": 16.78,
+      "netcash_to_assets_pct": -13.12,
+      "rv63_pct": 59.1
+    },
+    {
+      "ticker": "ILMN",
+      "long_basket_weight_pct": 0.69,
+      "net_1x_weight_pct": 0.31,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 234.18,
+      "gpa_pct": 44.83,
+      "rd_to_assets_pct": 14.33,
+      "netcash_to_assets_pct": 0.0,
+      "rv63_pct": 65.0
+    },
+    {
+      "ticker": "NOW",
+      "long_basket_weight_pct": 0.66,
+      "net_1x_weight_pct": 0.29,
+      "sleeves": [
+        "RD_INNOV"
+      ],
+      "price": 79.62,
+      "gpa_pct": 35.11,
+      "rd_to_assets_pct": 12.01,
+      "netcash_to_assets_pct": -9.57,
+      "rv63_pct": 68.4
+    },
+    {
+      "ticker": "NVDA",
+      "long_basket_weight_pct": 0.6,
+      "net_1x_weight_pct": 0.27,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 141.85,
+      "gpa_pct": 70.35,
+      "rd_to_assets_pct": 8.01,
+      "netcash_to_assets_pct": -0.88,
+      "rv63_pct": 87.9
+    },
+    {
+      "ticker": "TER",
+      "long_basket_weight_pct": 0.58,
+      "net_1x_weight_pct": 0.26,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 228.06,
+      "gpa_pct": 51.31,
+      "rd_to_assets_pct": 11.97,
+      "netcash_to_assets_pct": 8.46,
+      "rv63_pct": 90.9
+    },
+    {
+      "ticker": "WDC",
+      "long_basket_weight_pct": 0.56,
+      "net_1x_weight_pct": 0.25,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 358.47,
+      "gpa_pct": 47.88,
+      "rd_to_assets_pct": 7.95,
+      "netcash_to_assets_pct": 9.23,
+      "rv63_pct": 93.6
+    },
+    {
+      "ticker": "STX",
+      "long_basket_weight_pct": 0.55,
+      "net_1x_weight_pct": 0.25,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 606.51,
+      "gpa_pct": 44.54,
+      "rd_to_assets_pct": 7.75,
+      "netcash_to_assets_pct": -10.59,
+      "rv63_pct": 94.8
+    },
+    {
+      "ticker": "MU",
+      "long_basket_weight_pct": 0.55,
+      "net_1x_weight_pct": 0.24,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 746.26,
+      "gpa_pct": 32.65,
+      "rd_to_assets_pct": 2.8,
+      "netcash_to_assets_pct": 23.56,
+      "rv63_pct": 96.0
+    },
+    {
+      "ticker": "SNDK",
+      "long_basket_weight_pct": 0.52,
+      "net_1x_weight_pct": 0.23,
+      "sleeves": [
+        "NETCASH"
+      ],
+      "price": 87.7,
+      "gpa_pct": 63.07,
+      "rd_to_assets_pct": 5.96,
+      "netcash_to_assets_pct": 19.91,
+      "rv63_pct": 205.1
+    }
+  ]
+}
