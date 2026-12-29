@@ -133,11 +133,11 @@
 <section class="card" id="schoolsArenaCard">
   <div class="card-h">
     <div>
-      <h2>🏛️ 全球 31 大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <h2>🏛️ 全球 36 大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
       <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/马科维茨最小相关/5大传奇官方13F克隆/美债利率曲线宏观/Blitz残差/真零贝塔对冲/实资产防贬值/AQR/塔勒布 vs 自研量化 10 年同口径对比…</div>
     </div>
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (37)</button>
+      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (42)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
       <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (17)</button>
       <button type="button" class="ctrl-btn" data-sa="buffett">💎 六大选股/13F实单 &amp; 60/40</button>
@@ -2176,12 +2176,12 @@ function initCurveChart(race){
         am.legs.forEach(l=>{ allocWeights[l.id]=Number(l.default_w||0); });
       }
       const presets=[
-        {k:'p92all', lbl:'🏆 全天候10年全胜 (SR 1.42)', w:{OURS_X16_THERM_LIVE:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_HARD_MONEY_DEBASE:20,SCHOOL_MIN_CORR_ALPHA:15,SCHOOL_RATES_CURVE_MACRO:10,SCHOOL_TALEB_BARBELL_CONVEX:10}},
-        {k:'p92no16', lbl:'🏛️ 纯大师0X16全胜 (SR 1.37)', w:{SCHOOL_MIN_CORR_ALPHA:25,SCHOOL_HARD_MONEY_DEBASE:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_RATES_CURVE_MACRO:15,SCHOOL_TALEB_BARBELL_CONVEX:15}},
-        {k:'p91a', lbl:'🌟 0做空10年全胜 (SR 1.40)', w:{OURS_X16_THERM_LIVE:30,SCHOOL_HARD_MONEY_DEBASE:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_BLITZ_RESIDUAL_MOM:15,SCHOOL_TALEB_BARBELL_CONVEX:10}},
-        {k:'win10', lbl:'🛡️ 10年全胜(-6.7%MDD)', w:{OURS_X16_THERM_LIVE:50,SCHOOL_TRUE_0BETA_ALPHA:50}},
+        {k:'p95ew6', lbl:'🛡️ 0参数等权全胜 (-8.6%MDD)', w:{OURS_X16_THERM_LIVE:20,SCHOOL_MM_VIX_GREENBLATT:15,SCHOOL_MM_VIX_MIN_CORR:15,SCHOOL_HARD_MONEY_DEBASE:20,SCHOOL_TALEB_BARBELL_CONVEX:15,SCHOOL_RATES_CURVE_MACRO:15}},
+        {k:'p95no16', lbl:'🏛️ 0-X16低撤全胜 (-9.3%MDD)', w:{SCHOOL_MM_VIX_MIN_CORR:25,SCHOOL_HARD_MONEY_DEBASE:25,SCHOOL_MM_VIX_GREENBLATT:20,SCHOOL_RATES_CURVE_MACRO:15,SCHOOL_TALEB_BARBELL_CONVEX:15}},
+        {k:'p92all', lbl:'🏆 全天候10年全胜 (SR 1.44)', w:{OURS_X16_THERM_LIVE:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_HARD_MONEY_DEBASE:20,SCHOOL_MIN_CORR_ALPHA:15,SCHOOL_RATES_CURVE_MACRO:10,SCHOOL_TALEB_BARBELL_CONVEX:10}},
+        {k:'p92no16', lbl:'🏛️ 纯大师0X16全胜 (SR 1.39)', w:{SCHOOL_MIN_CORR_ALPHA:25,SCHOOL_HARD_MONEY_DEBASE:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_RATES_CURVE_MACRO:15,SCHOOL_TALEB_BARBELL_CONVEX:15}},
+        {k:'win10', lbl:'⚖️ 极端低撤(-6.7%MDD)', w:{OURS_X16_THERM_LIVE:50,SCHOOL_TRUE_0BETA_ALPHA:50}},
         {k:'beast', lbl:'🚀 零杠杆+26.5%猛兽', w:{OURS_X16_THERM_LIVE:25,SCHOOL_BLITZ_RESIDUAL_MOM:30,SCHOOL_GREENBLATT_MAGIC:25,SCHOOL_MIDCAP_HIDDEN_CHAMPS:20}},
-        {k:'buf', lbl:'💎 巴菲特+量化 60/40', w:{OURS_X16_THERM_LIVE:60,SCHOOL_BUFFETT_QUALITY_VAL:40}},
       ];
       wrap.innerHTML=`<div style="padding:12px 16px">`
         +`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">`

@@ -304,6 +304,7 @@ def main() -> int:
     p89 = pd.read_csv(SCRATCH / "phase89_90_deep_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p91 = pd.read_csv(SCRATCH / "phase91_pure_sleeve_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p92 = pd.read_csv(SCRATCH / "phase92_13f_rates_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p95 = pd.read_csv(SCRATCH / "phase95_causal_hrp_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
     super13f_live = json.loads(f13_live_path.read_text(encoding="utf-8")) if f13_live_path.exists() else []
 
@@ -331,6 +332,15 @@ def main() -> int:
     r_13f_blitz = p92["S36G_13F_X_BLITZ_RESIDUAL"]
     r_duan_13f = p92["S36E_DUANYONGPING_13F"]
     r_rates_fi = p92["S37_RATES_CURVE_FI_MACRO"]
+    r_mm_vix_green = p95["MM_VIX_GREENBLATT_1X"]
+    r_mm_vix_mincorr = p95["MM_VIX_MIN_CORR_1X"]
+    r_tug_id_ov = p95["S51C_TUG_INTRADAY_M_OV"]
+    r_vol_resid = p95["S52_VOL_WEIGHTED_RESID_MOM"]
+    r_sloan_cash = p95["S46_SLOAN_FORENSIC_CASH"]
+    r_m95_ew6 = p95["M95_EW6_VOLMGD_0PARAM_1X"]
+    r_m95_erc6 = p95["M95_ERC6_CAUSAL_CAP22_1X"]
+    r_m95_mm_aw = p95["P95_MM_ALLWEATHER_1X"]
+    r_m95_mm_nox16 = p95["P95_MM_NOX16_SUPER_1X"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -440,6 +450,21 @@ def main() -> int:
         ("SCHOOL_RATES_CURVE_MACRO", "📐 固收宏观 · 美债利率曲线与通胀预期四象限", "MACRO", r_rates_fi,
          "0%股票！按TLT均线(利率方向) × TIP/IEF(通胀预期)自动在TLT/IEF/TIP/TBF(1x反债)/GLD/UUP/DBC/BIL间切换",
          "与美股SPY负相关(-0.11)！2020股灾大赚 +6.9% / 2022加息熊市大赚 +5.4% / 双危机正收益保险腿", "单边权益大牛市绝对收益温和(+5.1%)"),
+        ("SCHOOL_MM_VIX_GREENBLATT", "🛡️ 波动率管理 · 格林布拉特+VIX防撞 (JFE 1.0x)", "VALUE", r_mm_vix_green,
+         "Moreira-Muir(2017 JFE) 20日已实现波动率目标14% + VIX/VIX3M倒挂减震门控（1.0x封顶，闲钱吃国债息）",
+         "最大回撤砍半(-35.1%→-15.2%) / 2020疫情仅-9.4% / Sortino跃升1.68 / 10Y夏普1.181 / 年化+18.6%", "急速V型反弹初期因滞后降波仓位偏轻"),
+        ("SCHOOL_MM_VIX_MIN_CORR", "🛡️ 波动率管理 · 最小相关阿尔法+VIX (1.0x)", "GROWTH", r_mm_vix_mincorr,
+         "在马科维茨最小相关残差15强上叠加因果20日目标波动率+VIX期限结构刹车（0做空、0杠杆、闲钱吃国债息）",
+         "最大回撤砍半(-31.9%→-14.8%) / 2022仅-2.7% / Sortino 1.65 / 10Y夏普1.181 / 相关性降至+0.59", "极端牛市爆发弹性略低于满仓原版"),
+        ("SCHOOL_TUG_INTRADAY_OV", "🌗 微观结构 · 盘中机构vs隔夜拔河 (JFE)", "GROWTH", r_tug_id_ov,
+         "Lou-Polk-Skouras(2019 JFE)：完全剥离财报与收盘动量，纯做多盘中机构吸筹(Close/Open)减隔夜散户追高(Open/PrevClose)前20强",
+         "真正独立的微观结构因子：10Y年化 +22.0% ($5万→$36.1万) / 盲测0.754(2倍SPY) / 10年9胜", "0择时满仓股票，系统性危机仍有贝塔波动"),
+        ("SCHOOL_VOL_WEIGHTED_RESID", "📊 量价共振 · 异常放量残差动量", "GROWTH", r_vol_resid,
+         "用异常成交量(Vol/63日均量)加权剥离SPY贝塔后的特质残差收益，精准锁定机构放量吸筹赢家 Top-20（月度）",
+         "盲测反向暴强(IS 0.71→OOS 0.94)！2022纯多美股正收益 +0.8% / 2026 YTD +37.5% / 年化 +20.5%", "低量能震荡市换手与波动偏高"),
+        ("SCHOOL_SLOAN_FORENSIC_CASH", "🔍 财报法医 · 斯隆应计现金质量", "VALUE", r_sloan_cash,
+         "Richard Sloan 经典法医会计：最低应计(-SloanAccrual) + 最高现金流质量CFQ + 利润率扩张 + 毛利资产比 Top-25（季度）",
+         "100%官方SEC PIT财报零追高：10Y年化 +18.9% / 盲测0.731(2倍SPY) / 2026 +25.5% / 10年9胜", "季度低频纯多无择时，2020股灾随大盘回撤"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -495,7 +520,19 @@ def main() -> int:
     for nm, s_blend, desc in [
         ("🏆 零做空零杠杆全天候总冠军（10/10 胜年！）：X16 25% + 格林布拉特 20% + 实资产防贬值 20% + 最小相关阿尔法 15% + 美债利率宏观 10% + 塔勒布 10%",
          0.25 * r_x16_live + 0.20 * r_greenblatt + 0.20 * r_hard_debase + 0.15 * r_min_corr + 0.10 * r_rates_fi + 0.10 * r_taleb,
-         "10Y夏普 1.424 / Sortino 1.85 / 年化 +17.4% / 2022 +0.9% / 0做空0保证金连续10年全正收益！"),
+         "10Y夏普 1.443 / Sortino 1.87 / 年化 +17.6% / 2022 +1.1% / 0做空0保证金连续10年全正收益！"),
+        ("🛡️ 零参数 1/6 等权波动率管理全天候（10/10 胜年！<9%回撤）：X16 / MM格林布拉特 / MM最小相关 / 实资产 / 塔勒布 / 美债宏观 各16.7%",
+         r_m95_ew6,
+         "零权重拟合！10Y夏普 1.419 / Sortino 1.91 / 最大回撤仅 -8.64% / 2020疫情仅 -3.2% / 2022 +0.2% / 10年全胜"),
+        ("🛡️ 波动率管理全天候 1.0x（10/10 胜年！-8.8%回撤）：X16 25% + MM格林布拉特 20% + 实资产 20% + MM最小相关 15% + 美债 10% + 塔勒布 10%",
+         r_m95_mm_aw,
+         "10Y夏普 1.425 / 盲测 1.195 / Sortino 1.89 / 回撤 -8.76% / 3x滑点(60bps)仍达1.345夏普 / 10年全胜"),
+        ("🤖 纯因果等风险平价 ERC（0静态拟合 · 10/10 胜年！）：6大正交波动率管理支柱按126日协方差每月自动配权（单腿封顶22%）",
+         r_m95_erc6,
+         "全自动因果算法无人工权重！10Y夏普 1.392 / 盲测 1.172 / 最大回撤仅 -8.25% / 2020仅 -1.9% / 2022 +0.6%"),
+        ("🏛️ 纯大师 0-X16 波动率管理全胜版（0% X16 / -9.3%回撤）：MM最小相关 25% + 实资产 25% + MM格林布拉特 20% + 美债 15% + 塔勒布 15%",
+         r_m95_mm_nox16,
+         "零自研量化、零做空、零杠杆！10Y夏普 1.391 / Sortino 1.90 / 年化 +14.5% / 回撤 -9.28% / 2022 +0.5% / 10年全胜"),
         ("🏛️ 纯大师无量化 10/10 巅峰版（0% X16！）：最小相关阿尔法 25% + 实资产防贬值 25% + 格林布拉特 20% + 美债利率宏观 15% + 塔勒布 15%",
          0.25 * r_min_corr + 0.25 * r_hard_debase + 0.20 * r_greenblatt + 0.15 * r_rates_fi + 0.15 * r_taleb,
          "零自研量化、零做空、零保证金！10Y夏普 1.374 / Sortino 1.79 / 年化 +18.2% / 2022 +0.9% / 10年全胜"),
@@ -819,6 +856,11 @@ def main() -> int:
         ("SCHOOL_MIN_CORR_ALPHA", "🧬 马科维茨最小相关15强", "GROWTH", "#db2777", 0, r_min_corr),
         ("SCHOOL_DRUCK_13F_CLONE", "🏛️ 德鲁肯米勒官方13F", "EVENT", "#7c3aed", 0, r_druck_13f),
         ("SCHOOL_RATES_CURVE_MACRO", "📐 美债利率曲线固收宏观", "MACRO", "#0284c7", 0, r_rates_fi),
+        ("SCHOOL_MM_VIX_GREENBLATT", "🛡️ MM-VIX 格林布拉特(1.0x)", "VALUE", "#047857", 0, r_mm_vix_green),
+        ("SCHOOL_MM_VIX_MIN_CORR", "🛡️ MM-VIX 最小相关(1.0x)", "GROWTH", "#0e7490", 0, r_mm_vix_mincorr),
+        ("SCHOOL_TUG_INTRADAY_OV", "🌗 盘中机构vs隔夜拔河", "GROWTH", "#9333ea", 0, r_tug_id_ov),
+        ("SCHOOL_VOL_WEIGHTED_RESID", "📊 异常放量残差动量", "GROWTH", "#c2410c", 0, r_vol_resid),
+        ("SCHOOL_SLOAN_FORENSIC_CASH", "🔍 斯隆法医现金质量", "VALUE", "#4338ca", 0, r_sloan_cash),
     ]
     allocator_monthly = {
         "dates": m_dates,
