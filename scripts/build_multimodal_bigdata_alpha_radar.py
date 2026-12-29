@@ -281,6 +281,18 @@ RECORDS: List[Dict[str, Any]] = [
         "source_url": "https://app.bigdata.com/documents/EEC7B09C5F2D714E2B71E290331F9E52?cnum=1",
     },
     {
+        "ticker": "AAPL", "company": "Apple Inc.", "rp_entity_id": "D8442A",
+        "quant_votes": 2, "quant_schools": ["M132 零动量腿 (0.95%)", "巴菲特护城河 + 12大超投共识"],
+        "price_usd": 343.76, "chg_1d_pct": None, "market_cap_b": 5020.00,
+        "eps_period": "Q1 FY2027 (01-28)", "eps_actual": None, "eps_est": None, "eps_surprise_pct": None,
+        "price_target_usd": None, "pt_upside_pct": None,
+        "bigdata_sentiment": -0.44, "sentiment_dir": "↓",
+        "verdict_code": "EVENT_DIVERGENCE_WAIT", "verdict_zh": "⏳ 对华关税/反制新闻承压 · 基本面现金流强劲",
+        "evidence_zh": "情绪跌至 -0.44 ↓ 主要源于 1/1 美方芯片出口新法引发的大中华区 ($820亿/占营收17%) 反制担忧与 Epic 诉讼节点；但底层基本面强劲：智能手机营收 +20%（ASP +30%）、FY26 回购高达 $860 亿且资本开支反降 30% 至 $90 亿。1/28 盘后公布 Q1 FY2027 财报。",
+        "source_label": "Bigdata.com · Yahoo! Finance / Benzinga (2026-12-29)",
+        "source_url": "https://app.bigdata.com/documents/CFC67C97544CB7DE7BE7927F00899EE3?cnum=1",
+    },
+    {
         "ticker": "DECK", "company": "Deckers Outdoor Corp.", "rp_entity_id": "4595EF",
         "quant_votes": 2, "quant_schools": ["M132 零动量腿 (0.95%)", "芒格食人族 (#1)"],
         "price_usd": 74.92, "chg_1d_pct": None, "market_cap_b": 10.19,
@@ -310,12 +322,36 @@ def main() -> int:
         "bigdata_snapshot_utc": "2026-12-29 14:15 UTC",
         "headline_zh": "M132 (夏普2.007) 与 6 大流派核心重仓 × Bigdata.com 机构情绪 / 财报电话会 / 投行研报多模态实证台",
         "executive_summary_zh": (
-            "对 M132 双极零贝塔总冠军与 6 大量化选股流派当前 22 只核心美股进行 Bigdata.com 机构另类文本穿透审计："
+            "对 M132 双极零贝塔总冠军与 6 大量化选股流派当前 23 只核心美股进行 Bigdata.com 机构另类文本穿透审计："
             "12 只获多模态共振确认（M132 头号重仓 DD +0.71 ↑、REGN +0.51 ↑、MSI +0.42 ↑ 领衔）、"
             "3 只触发前瞻法医红牌警示（DECK HOKA 增速降至 6.8% 且下调 FY27 营收指引 -0.59 ↓；FICO 撤回 FY27 指引且冻价 -0.52 ↓；CRM 遭 KeyBanc 降级 -0.31 ↓）、"
             "1 只识破实体共现伪负情绪（CME -0.49 ↓ 实为 FedWatch 加息引用溢出）、"
-            "6 只处于强基本面与宏观政策扰动分歧区（SNDK 坐拥 $889 亿长协但受 1/1 芯片出口新法压制 -0.37 ↓；MU 遇 CXMT 移出军工黑名单）。"
+            "7 只处于强基本面与宏观政策扰动分歧区（AAPL 遇对华反制新闻 -0.44 ↓ 但 FY26 回购 $860 亿；SNDK 坐拥 $889 亿长协但受 1/1 芯片出口新法压制 -0.37 ↓；MU 遇 CXMT 移出军工黑名单）。"
         ),
+        "upcoming_jan2027_event_cluster": {
+            "source": "Bigdata.com Events Calendar (Quartr & FXStreet, as of 2026-12-29)",
+            "macro_high_impact_utc": [
+                {"date": "2026-12-30", "event": "FOMC Minutes (19:00 UTC)"},
+                {"date": "2027-01-08", "event": "US Nonfarm Payrolls Dec 2026 (Prev -6K)"},
+                {"date": "2027-01-13", "event": "US CPI Dec 2026 (Prev YoY 3.70% / Core 2.90%)"},
+                {"date": "2027-01-27", "event": "Fed Interest Rate Decision (Prev 4.25%) & FOMC Presser"},
+                {"date": "2027-01-28", "event": "US GDP Preliminary (Prev 4.30%)"},
+                {"date": "2027-01-29", "event": "US Core PCE Dec 2026 (Prev YoY 3.40%)"},
+            ],
+            "m132_core_earnings": [
+                {"date": "2027-01-19", "tickers": ["FAST"]},
+                {"date": "2027-01-27", "tickers": ["LRCX", "FICO"]},
+                {"date": "2027-01-28", "tickers": ["AAPL", "MA", "TMO", "VLO", "DECK", "SNDK"]},
+                {"date": "2027-01-29", "tickers": ["REGN", "CL"]},
+                {"date": "2027-02-01", "tickers": ["PLTR"]},
+                {"date": "2027-02-02", "tickers": ["IT", "GWW"]},
+                {"date": "2027-02-03", "tickers": ["CME", "ABBV"]},
+                {"date": "2027-02-04", "tickers": ["SWK", "VRSN"]},
+                {"date": "2027-02-09", "tickers": ["DD"]},
+                {"date": "2027-02-10", "tickers": ["MSI"]},
+                {"date": "2027-02-11", "tickers": ["BAX", "MRNA"]},
+            ],
+        },
         "counts": counts,
         "records": RECORDS,
         "attribution": "Powered by Bigdata.com — For informational and quantitative research purposes only; not investment advice.",

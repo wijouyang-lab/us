@@ -293,7 +293,11 @@ def main() -> int:
                 "close_usd": round(p_h, 2),
                 "sma100_usd": round(sm_h, 2),
                 "gate_open": gate_open,
-                "status_zh": "🟢 趋势达标·可卖Put价差" if gate_open else "🛡️ 低于SMA100·停泊短债BIL",
+                "status_zh": (
+                    "🟢 趋势达标·可卖Put价差"
+                    if gate_open
+                    else ("🛡️ 低于SMA100·停泊BIL(进阶可卖TLT熊市Call价差)" if htk == "TLT" else "🛡️ 低于SMA100·停泊短债BIL")
+                ),
             }
     haven_open_cnt = sum(1 for v in haven_legs.values() if v["gate_open"])
     haven_vrp_gate = {
