@@ -183,8 +183,8 @@
       "nav": 50074.09,
       "return_pct": 0.148,
       "open_spreads": 3,
-      "vix": 15.43,
-      "vix_ratio": 0.8455
+      "vix": 15.87,
+      "vix_ratio": 0.8696
     }
   ],
   "rules": {
@@ -194,7 +194,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND Underlying > SMA50 AND ATM_IV >= RV20",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-29T06:51:58Z",
+  "updated_at": "2026-12-29T11:06:37Z",
   "asof_date": "2026-12-28",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
@@ -202,9 +202,9 @@
     "spy_price": 738.58,
     "spy_sma50": 735.83,
     "spy_above_sma50": true,
-    "vix": 15.43,
+    "vix": 15.87,
     "vix3m": 18.25,
-    "vix_ratio": 0.8455,
+    "vix_ratio": 0.8696,
     "irx_pct": 4.31,
     "source": "yfinance_live",
     "entry_gate_open": true,
