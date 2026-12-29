@@ -1,0 +1,127 @@
+{
+  "schema": "ahxz_vix_resid_live.v1",
+  "asof_date": "2026-12-28",
+  "rule_zh": "Ang-Hodrick-Xing-Zhang(2006 JF) dVIX波动率中性残差IR x Novy-Marx现金盈利质量 x 126日最小相关贪心15强（纯多0择时10Y +28.1% / 盲测 1.104）",
+  "top15_holdings": [
+    {
+      "rank": 1,
+      "ticker": "MA",
+      "price": 682.01,
+      "vix_resid_ir": 0.207,
+      "quality_z": 1.07,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 2,
+      "ticker": "P",
+      "price": 137.76,
+      "vix_resid_ir": 0.149,
+      "quality_z": 0.66,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 3,
+      "ticker": "CBOE",
+      "price": 375.5,
+      "vix_resid_ir": 0.168,
+      "quality_z": 0.04,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 4,
+      "ticker": "RVTY",
+      "price": 158.08,
+      "vix_resid_ir": 0.18,
+      "quality_z": 0.19,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 5,
+      "ticker": "MDLZ",
+      "price": 64.32,
+      "vix_resid_ir": 0.072,
+      "quality_z": 0.58,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 6,
+      "ticker": "COP",
+      "price": 137.63,
+      "vix_resid_ir": 0.127,
+      "quality_z": 0.09,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 7,
+      "ticker": "PLTR",
+      "price": 206.82,
+      "vix_resid_ir": 0.14,
+      "quality_z": 0.34,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 8,
+      "ticker": "CNC",
+      "price": 64.35,
+      "vix_resid_ir": 0.032,
+      "quality_z": 1.31,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 9,
+      "ticker": "BAX",
+      "price": 26.3,
+      "vix_resid_ir": 0.116,
+      "quality_z": 0.08,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 10,
+      "ticker": "MPC",
+      "price": 365.38,
+      "vix_resid_ir": 0.128,
+      "quality_z": 0.06,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 11,
+      "ticker": "ALLE",
+      "price": 182.16,
+      "vix_resid_ir": 0.175,
+      "quality_z": 0.19,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 12,
+      "ticker": "AAPL",
+      "price": 343.76,
+      "vix_resid_ir": 0.172,
+      "quality_z": 0.66,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 13,
+      "ticker": "OXY",
+      "price": 53.06,
+      "vix_resid_ir": 0.048,
+      "quality_z": 0.78,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 14,
+      "ticker": "HAS",
+      "price": 108.33,
+      "vix_resid_ir": 0.155,
+      "quality_z": -0.08,
+      "weight_pct": 6.67
+    },
+    {
+      "rank": 15,
+      "ticker": "NTAP",
+      "price": 200.73,
+      "vix_resid_ir": 0.101,
+      "quality_z": 0.5,
+      "weight_pct": 6.67
+    }
+  ]
+}

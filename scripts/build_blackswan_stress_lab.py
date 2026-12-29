@@ -124,6 +124,7 @@ def main() -> int:
     p96 = lc("phase96_options_vrp_returns_cache.csv")
     p107 = lc("phase107_pead_arb_conv_volarb_returns_cache.csv")
     p108 = lc("phase108_antibeta_crisis_returns_cache.csv")
+    p112 = lc("phase112_grand_frontier_returns_cache.csv")
 
     r_spy = etf_close["SPY"].pct_change().reindex(idx_s).fillna(0.0)
     r_ief = etf_close["IEF"].pct_change().reindex(idx_s).fillna(0.0)
@@ -138,6 +139,14 @@ def main() -> int:
     r_p92_aw = 0.25 * r_x16 + 0.20 * r_green + 0.20 * r_hard + 0.15 * r_mincorr + 0.10 * r_rates + 0.10 * r_taleb
 
     flagships = [
+        ("M112_T2_GLACIER_V2_1X", "🧊 1.0x 冰川堡垒 V2 · 0保证金极限防御", "1.0x 零保证金", p112["M112_T2_GLACIER_V2_1X"],
+         "55% P96A + 30% 多因子零贝塔V2 + 15% 负贝塔三联（10年最大回撤仅 -4.2% / 盲测夏普 1.38 / 10/10全胜）"),
+        ("M112_T2_P96A_70_0BETA30_1X", "🏆 1.0x 零保证金夏普王 · P96A+30%零贝塔V2", "1.0x 零保证金", p112["M112_T2_P96A_70_0BETA30_1X"],
+         "70% P96A全天候 + 30% 多因子零贝塔V2（首个零保证金破 1.52 夏普 / 盲测 1.31 / 回撤 -5.9% / 10/10全胜）"),
+        ("M112_T1_EW8_PURECASH_1X", "🛡️ 零参数 1/8 纯现金全天候 (0空/0期权)", "1.0x 纯现金", p112["M112_T1_EW8_PURECASH_1X"],
+         "6/8 EW6 + 1/8 AHXZ波动率中性 + 1/8 负贝塔三联（零参数拟合、纯现金盲测夏普 1.275 新高、10/10全胜）"),
+        ("M112_T3_PURE_ALPHA_V2_GLAC", "👑 桥水 Pure Alpha 2.0 · 冰川叠层", "融券叠层", p112["M112_T3_PURE_ALPHA_V2_GLAC"],
+         "冰川全天候 + 60% 多因子零贝塔V2叠层（盲测夏普 1.40+ 历史第一 / 2022 +4.9% / 10/10全胜）"),
         ("M107_P107D_1X_P96A_80_AB20", "🧊 1.0x 冰川堡垒 · P96A+20%负贝塔盾", "1.0x 极低回撤", p107["M107_P107D_1X_P96A_80_AB20"],
          "80% P96A(全天候+VRP) + 20% BTAL反贝塔+黄金+并购盾（10年最大回撤仅 -4.78% / 卡玛 2.36 / 10/10全胜）"),
         ("M108_P108A_1X_P96A85_TRIAD15", "🏰 1.0x 双盾堡垒 · P96A+15%危机三联", "1.0x 零保证金", p108["M108_P108A_1X_P96A85_TRIAD15"],
