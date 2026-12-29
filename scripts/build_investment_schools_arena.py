@@ -318,6 +318,10 @@ def main() -> int:
     p112 = pd.read_csv(SCRATCH / "phase112_grand_frontier_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p113 = pd.read_csv(SCRATCH / "phase113_midcap_volsurface_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p115 = pd.read_csv(SCRATCH / "phase115_facmom_pca_grand_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p117 = pd.read_csv(SCRATCH / "phase117_calendar_overnight_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p118 = pd.read_csv(SCRATCH / "phase118_preearn_2ndderiv_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p121 = pd.read_csv(SCRATCH / "phase121_global_ls_cta_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p124 = pd.read_csv(SCRATCH / "phase124_9school_0beta_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
     super13f_live = json.loads(f13_live_path.read_text(encoding="utf-8")) if f13_live_path.exists() else []
 
@@ -384,6 +388,14 @@ def main() -> int:
     r_m115_sharpe_king = p115["M115_1X_P96A70_MC0B30"]
     r_m115_diamond_v2 = p115["M115_1X_DIAMOND_V2"]
     r_m115_purealpha_v3 = p115["M115_OV_PURE_ALPHA_V3_DIAM"]
+    r_9sc_0beta_v4 = p124["S94C_9SCHOOL_MULTICAP_0B"]
+    r_2nd_deriv_fund = p118["S88A_2ND_DERIV_FUND_0MOM"]
+    r_tom_fomc_5bps = p117["S86D_FLOW_COMBO_VIX_5BPS"]
+    r_etf_cta_ls = p121["S92A_MAN_AHL_4ASSET_CTA_LS"]
+    r_m124_sharpe_apex = p124["M124_1X_P96A65_9SC0B_35"]
+    r_m124_diamond_v3 = p124["M124_1X_DIAMOND_V3_APEX"]
+    r_m124_pure_0x16 = p124["M124_1X_PURE_0X16_9SC"]
+    r_m124_purealpha_v4 = p124["M124_OV_PURE_ALPHA_V4"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -550,6 +562,18 @@ def main() -> int:
         ("SCHOOL_PCA_STATARB_21D", "🔬 统计套利 · 5因子PCA均值回归 (证伪对照)", "HEDGE", r_pca_statarb_21d,
          "Avellaneda-Lee(2010 QF) 503只标普500成分股63日滚动5主成分PCA特质残差s-score多空对冲（满额扣20bps滑点+75bps融券）",
          "与SPY和全天候近零相关(+0.09/-0.07)，2025关税正收益 +3.7%", "实证证伪：5日(-3.04)/10日(-1.70)/21日(-0.06)夏普全被20bps双边滑点吞噬，短周期PCA统套仅适合<1bps做市高频机构"),
+        ("SCHOOL_9SCHOOL_0BETA_V4", "⚖️ 九流派大中盘真·零贝塔 V4 (1.0x 满额扣分红+融券)", "HEDGE", r_9sc_0beta_v4,
+         "零参数等权汇聚6大标普500冠军(格林布拉特/米勒维尼/Blitz/最小相关/量价/AHXZ)空SPY + 3大中盘冠军空MDY（严格1.0x零保证金）",
+         "真负向零贝塔(cSPY -0.04)单体夏普飙升至 1.246（盲测 1.177 全面超越X16！）/ 2020新冠 +2.9% / 2022 +3.0% / 10年全胜(10/10)！", "需融券做空SPY与MDY，大牛市单边弹性温和(+11.0%)"),
+        ("SCHOOL_2ND_DERIV_FUND_0MOM", "📐 二阶基本面拐点 · SEC 财报加速度 (0动量)", "VALUE", r_2nd_deriv_fund,
+         "纯基本面二阶导数(ΔGPA+ΔCFQ+ΔSUE+ΔOpM-ΔSloan) Top-20季度低换手，完全不用价格动量，专抓基本面向上拐点",
+         "纯基本面零动量 10Y年化 +17.9% / 盲测夏普 0.594 超越SPY(0.447) / 搭配质量层级2022熊市仅 -0.8%", "满仓股票无择时，2020新冠随大盘回撤"),
+        ("SCHOOL_CALENDAR_TOM_FOMC", "📅 日历结构资金流 · 月初养老金+FOMC前漂移 (5bps)", "EVENT", r_tom_fomc_5bps,
+         "Lakonishok-Smidt月初401k养老金流入 + 美联储80次官方FOMC议息前2日漂移（仅30%时间持仓，70%停泊国债，VIX门控）",
+         "2022熊市神奇逆势大赚 +13.1% / 2020新冠 +0.1% / 仅30%暴露窗口（但20bps滑点会吞光收益，仅适合SPY/QQQ超低点差账户）", "2022-2026单FOMC与隔夜漂移在20bps滑点下已证伪失效"),
+        ("SCHOOL_ETF_4ASSET_CTA_LS", "🌐 四资产多空CTA · ETF复制版 (证伪对照)", "TREND", r_etf_cta_ls,
+         "Man AHL风格32个全球股/债/G7汇/商品ETF多空趋势跟踪（满额扣75bps融券+50bps保证金息差+20bps滑点）",
+         "2020新冠 +1.6% / 纯非股版2022 +4.3% / 与SPY负相关(-0.10)", "重要实证证伪：用ETF融券复制多空CTA受2.5%-4%/年结构摩擦拖累(SR -0.49)；真期货CTA需直接买期货原生ETF如DBMF(2022 +11.8%)"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -603,6 +627,18 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
+        ("🏆 严格 1.0x 零保证金终极夏普王 V4（10Y夏普 1.592 / 盲测 1.342 / 10/10全胜！）：65% P96A全天候 + 35% 九流派大中盘零贝塔V4",
+         r_m124_sharpe_apex,
+         "严格 ≤1.0x 零保证金！逼近 1.60 历史天花板（10Y夏普 1.592 / 卡玛 2.30 / 最大回撤 -5.37% / 2020新冠 +0.98% / 2022 +0.91% / 10年全胜！）"),
+        ("💎 严格 1.0x 钻石堡垒 V3 Apex（全库卡玛王 2.60 / 最大回撤 -4.16% / 10/10全胜！）：50% P96A + 35% 九流派零贝塔V4 + 10% 负贝塔 + 5% VIXM",
+         r_m124_diamond_v3,
+         "严格 ≤1.0x 零保证金！10Y夏普 1.538 / 盲测 1.356 / 卡玛 2.60 历史第一 / 2020新冠 +2.45% / 2022 +1.95% / 2025关税仅 -3.05% / 10年全胜！"),
+        ("🏛️ 纯大师 0-X16 终极突破 1.0x（0%自研量化破 1.518 夏普 / 盲测 1.387 / 卡玛 2.55！）：45% 纯大师全天候 + 40% 九流派零贝塔 + 15% 负贝塔",
+         r_m124_pure_0x16,
+         "完全零X16自研量化、零保证金、零加密！10Y夏普 1.518 / 盲测 1.387 / 最大回撤仅 -4.50% / 2022 +3.05% / 10年全胜！"),
+        ("👑 桥水 Pure Alpha 4.0 · 终极钻石叠层（10Y夏普 1.570 / 盲测 1.367 / 年化 +16.8% / 10/10全胜！）：钻石底仓 + 60% 九流派零贝塔V4叠层",
+         r_m124_purealpha_v4,
+         "满额扣SPY/MDY分红与75bps融券！10Y夏普 1.570 / 年化 +16.8% / 卡玛 2.28 / Sortino 1.50 / 2020新冠 +3.11% / 2022 +1.31% / 10年全胜！"),
         ("🏆 严格 1.0x 零保证金全历史夏普王（10Y夏普 1.575 / 卡玛 2.12 / 10/10全胜！）：70% P96A全天候 + 30% 大中盘零贝塔V3",
          r_m115_sharpe_king,
          "严格 ≤1.0x 零保证金！刷新全库非加密1.0x最高夏普 1.575 / 盲测 1.307 / 最大回撤 -5.87% / 2020新冠 +0.21% / 2022 +0.40% / 10年全胜！"),
@@ -1110,6 +1146,8 @@ def main() -> int:
         ("SCHOOL_MULTICAP_0BETA_V3", "⚖️ 大中盘零贝塔V3(1x)", "HEDGE", "#0369a1", 0, r_multicap_0beta),
         ("SCHOOL_MIDCAP_RESID_MM1X", "🚀 中盘隐形冠军(MM 1x)", "GROWTH", "#e11d48", 0, r_midcap_resid_mm),
         ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D曲面多波盾(VIXM)", "HEDGE", "#7c2d12", 0, r_4d_vix_shield),
+        ("SCHOOL_9SCHOOL_0BETA_V4", "⚖️ 九流派零贝塔V4(1x)", "HEDGE", "#0c4a6e", 0, r_9sc_0beta_v4),
+        ("SCHOOL_2ND_DERIV_FUND_0MOM", "📐 二阶财报拐点(0动量)", "VALUE", "#166534", 0, r_2nd_deriv_fund),
     ]
     allocator_monthly = {
         "dates": m_dates,

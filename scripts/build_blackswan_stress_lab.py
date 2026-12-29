@@ -126,6 +126,7 @@ def main() -> int:
     p108 = lc("phase108_antibeta_crisis_returns_cache.csv")
     p112 = lc("phase112_grand_frontier_returns_cache.csv")
     p115 = lc("phase115_facmom_pca_grand_returns_cache.csv")
+    p124 = lc("phase124_9school_0beta_returns_cache.csv")
 
     r_spy = etf_close["SPY"].pct_change().reindex(idx_s).fillna(0.0)
     r_ief = etf_close["IEF"].pct_change().reindex(idx_s).fillna(0.0)
@@ -140,6 +141,14 @@ def main() -> int:
     r_p92_aw = 0.25 * r_x16 + 0.20 * r_green + 0.20 * r_hard + 0.15 * r_mincorr + 0.10 * r_rates + 0.10 * r_taleb
 
     flagships = [
+        ("M124_1X_DIAMOND_V3_APEX", "💎 1.0x 钻石堡垒 V3 Apex · 卡玛 2.60", "1.0x 零保证金", p124["M124_1X_DIAMOND_V3_APEX"],
+         "50% P96A + 35% 九流派零贝塔V4 + 10% 负贝塔三联 + 5% VIXM多波盾（回撤 -4.16% / 卡玛 2.60 / 2020+2022双正 / 10/10全胜）"),
+        ("M124_1X_P96A65_9SC0B_35", "🏆 1.0x 终极夏普王 V4 · 夏普 1.592", "1.0x 零保证金", p124["M124_1X_P96A65_9SC0B_35"],
+         "65% P96A + 35% 九流派大中盘零贝塔V4（全库1.0x最高夏普 1.592 / 盲测 1.342 / 卡玛 2.30 / 回撤 -5.37% / 10/10全胜）"),
+        ("M124_1X_PURE_0X16_9SC", "🏛️ 纯大师 0-X16 终极 1.0x (零自研量化)", "1.0x 无自研量化", p124["M124_1X_PURE_0X16_9SC"],
+         "0% X16！45%纯大师全天候 + 40%九流派零贝塔 + 15%负贝塔（夏普 1.518 / 盲测 1.387 / 回撤 -4.50% / 10/10全胜）"),
+        ("M124_OV_PURE_ALPHA_V4", "👑 桥水 Pure Alpha 4.0 · 终极叠层", "融券叠层", p124["M124_OV_PURE_ALPHA_V4"],
+         "钻石底仓 + 60% 九流派零贝塔V4叠层（夏普 1.570 / 盲测 1.367 / 年化 +16.8% / 2020+2022双正 / 10/10全胜）"),
         ("M115_1X_DIAMOND_V2", "💎 1.0x 钻石堡垒 V2 · 全库卡玛王 (2.54)", "1.0x 零保证金", p115["M115_1X_DIAMOND_V2"],
          "55% P96A + 30% 大中盘零贝塔V3 + 10% 负贝塔三联 + 5% VIXM多波盾（夏普 1.536 / 回撤 -4.28% / 2020新冠+2022双正 / 10/10全胜）"),
         ("M115_1X_P96A70_MC0B30", "🏆 1.0x 全历史夏普王 · P96A+30%大中盘零贝塔", "1.0x 零保证金", p115["M115_1X_P96A70_MC0B30"],
