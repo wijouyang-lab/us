@@ -133,13 +133,13 @@
 <section class="card" id="schoolsArenaCard">
   <div class="card-h">
     <div>
-      <h2>🏛️ 全球 24 大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
-      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/Blitz残差动量/AQR质量低贝塔/芒格食人族/米勒维尼VCP/塔勒布杠铃/都铎·琼斯/温水煮青蛙/零股票宏观 vs 自研量化 10 年同口径对比…</div>
+      <h2>🏛️ 全球 25 大经典投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/Blitz残差动量/真零贝塔对冲/AQR质量低贝塔/芒格食人族/米勒维尼VCP/塔勒布杠铃/都铎·琼斯/零股票宏观 vs 自研量化 10 年同口径对比…</div>
     </div>
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (30)</button>
+      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (31)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
-      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (11)</button>
+      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派互补融合 (13)</button>
       <button type="button" class="ctrl-btn" data-sa="buffett">💎 五大选股实单 &amp; 60/40账本</button>
       <button type="button" class="ctrl-btn" data-sa="dcf">📐 12强活公式 DCF 估值台</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
@@ -2161,6 +2161,7 @@ function initCurveChart(race){
       }
       const presets=[
         {k:'fort', lbl:'🏰 四柱终极堡垒 (SR 1.41)', w:{OURS_X16_THERM_LIVE:40,SCHOOL_GREENBLATT_MAGIC:25,SCHOOL_TALEB_BARBELL_CONVEX:20,SCHOOL_PTJ_GLOBAL_MACRO:15}},
+        {k:'win10', lbl:'🛡️ 10年全胜(-6.7%MDD)', w:{OURS_X16_THERM_LIVE:50,SCHOOL_TRUE_0BETA_ALPHA:50}},
         {k:'fort2', lbl:'⚡ 残差堡垒 V2 (OOS 1.30)', w:{OURS_X16_THERM_LIVE:35,SCHOOL_BLITZ_RESIDUAL_MOM:20,SCHOOL_GREENBLATT_MAGIC:15,SCHOOL_TALEB_BARBELL_CONVEX:15,SCHOOL_PTJ_GLOBAL_MACRO:15}},
         {k:'beast', lbl:'🚀 零杠杆+26.5%猛兽', w:{OURS_X16_THERM_LIVE:25,SCHOOL_BLITZ_RESIDUAL_MOM:30,SCHOOL_GREENBLATT_MAGIC:25,SCHOOL_MIDCAP_HIDDEN_CHAMPS:20}},
         {k:'leg', lbl:'🏛️ 纯大师(0%X16 · SR 1.30)', w:{SCHOOL_BLITZ_RESIDUAL_MOM:25,SCHOOL_GREENBLATT_MAGIC:20,SCHOOL_TALEB_BARBELL_CONVEX:25,SCHOOL_PTJ_GLOBAL_MACRO:15,SCHOOL_AQR_QMJ_BAB:15}},

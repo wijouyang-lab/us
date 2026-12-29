@@ -1,0 +1,94 @@
+name: Watchdog Mobile Dead-Man Alert
+
+on:
+  schedule:
+    # Independent of cron-job.org! Runs every 4 hours Mon-Fri UTC so broken external crons still ring your phone.
+    - cron: '15 */4 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: '发送测试推送到已配置的手机渠道 (true/false)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watchdog-mobile-alert
+  cancel-in-progress: true
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Dead-Man's Switch Watchdog & Mobile Push Fan-out
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TEST_PUSH: ${{ inputs.test_push || 'false' }}
+        run: |
+          if [ "$TEST_PUSH" = "true" ]; then
+            python scripts/watchdog_mobile_alert.py --test-push --json-out watchdog_result.json
+          else
+            python scripts/watchdog_mobile_alert.py --json-out watchdog_result.json
+          fi
+
+      - name: Fallback GitHub Issue Alert (rings GitHub Mobile App even with 0 extra secrets)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('watchdog_result.json')) return;
+            const res = JSON.parse(fs.readFileSync('watchdog_result.json', 'utf8'));
+            if (!res.alert_count || res.alert_count <= 0) return;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'watchdog-alert',
+              per_page: 5,
+            });
+            const lines = (res.alerts || []).map(a => `- **${a.name}**: ${a.detail}`).join('\n');
+            const body = [
+              `🚨 **看门狗检测到 ${res.alert_count} 项扫描断连/异常**（检测时间 \`${res.checked_at_utc}\`）`,
+              '',
+              lines,
+              '',
+              '请检查外部定时服务（`cron-job.org`）、GitHub PAT 令牌或 GitHub Actions 运行日志。',
+              '看板直达：https://wijouyang-lab.github.io/us/',
+            ].join('\n');
+            if (existing.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `[Watchdog Alert] 外部扫描断连或链路异常 (${res.alert_count} 项)`,
+                body,
+                labels: ['watchdog-alert'],
+              });
+            }
