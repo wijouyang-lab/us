@@ -1,73 +1,73 @@
 {
   "schema": "ai_model_arena.v1",
-  "generated_at": "2026-12-28T22:27:30Z",
-  "asof_date": "2026-12-28",
+  "generated_at": "2026-12-29T22:27:32Z",
+  "asof_date": "2026-12-29",
   "initial_capital": 50000.0,
   "friction_bps_one_way": 15,
   "contestant_count": 3,
   "leaderboard": [
     {
       "contestant_id": "COMMITTEE_4ROLE",
-      "equity": 49619.78,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
-      "compliance_rate_pct": 62.5,
+      "equity": 49766.06,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       }
     },
     {
       "contestant_id": "SEMANTIC_VETO_PM",
-      "equity": 49619.78,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
-      "compliance_rate_pct": 62.5,
+      "equity": 49766.06,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       }
     },
     {
       "contestant_id": "X16_THERM_BASELINE",
-      "equity": 49619.78,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
-      "compliance_rate_pct": 62.5,
+      "equity": 49766.06,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       }
     }
   ],
   "books": {
     "X16_THERM_BASELINE": {
-      "last_asof_date": "2026-12-28",
-      "equity": 49619.78,
+      "last_asof_date": "2026-12-29",
+      "equity": 49766.06,
       "cash": 855.54,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
       "full_compliance_sessions": 5,
-      "compliance_rate_pct": 62.5,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_fallback": false,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       },
       "positions": {
         "SHY": {
           "shares": 212,
-          "last_price": 81.12,
-          "market_value": 17197.44
+          "last_price": 81.11,
+          "market_value": 17195.32
         },
         "UUP": {
           "shares": 1060,
-          "last_price": 29.78,
-          "market_value": 31566.8
+          "last_price": 29.92,
+          "market_value": 31715.2
         }
       },
       "nav_history": [
@@ -110,33 +110,38 @@
           "date": "2026-12-28",
           "equity": 49619.78,
           "return_pct": -0.76
+        },
+        {
+          "date": "2026-12-29",
+          "equity": 49766.06,
+          "return_pct": -0.47
         }
       ]
     },
     "COMMITTEE_4ROLE": {
-      "last_asof_date": "2026-12-28",
-      "equity": 49619.78,
+      "last_asof_date": "2026-12-29",
+      "equity": 49766.06,
       "cash": 855.54,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
       "full_compliance_sessions": 5,
-      "compliance_rate_pct": 62.5,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_fallback": false,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       },
       "positions": {
         "SHY": {
           "shares": 212,
-          "last_price": 81.12,
-          "market_value": 17197.44
+          "last_price": 81.11,
+          "market_value": 17195.32
         },
         "UUP": {
           "shares": 1060,
-          "last_price": 29.78,
-          "market_value": 31566.8
+          "last_price": 29.92,
+          "market_value": 31715.2
         }
       },
       "nav_history": [
@@ -179,33 +184,38 @@
           "date": "2026-12-28",
           "equity": 49619.78,
           "return_pct": -0.76
+        },
+        {
+          "date": "2026-12-29",
+          "equity": 49766.06,
+          "return_pct": -0.47
         }
       ]
     },
     "SEMANTIC_VETO_PM": {
-      "last_asof_date": "2026-12-28",
-      "equity": 49619.78,
+      "last_asof_date": "2026-12-29",
+      "equity": 49766.06,
       "cash": 855.54,
-      "return_pct": -0.76,
-      "sessions_logged": 8,
+      "return_pct": -0.47,
+      "sessions_logged": 9,
       "full_compliance_sessions": 5,
-      "compliance_rate_pct": 62.5,
+      "compliance_rate_pct": 55.6,
       "latest_checks_passed": 9,
       "latest_fallback": false,
       "latest_weights": {
-        "UUP": 0.6354,
-        "SHY": 0.3446
+        "UUP": 0.6365,
+        "SHY": 0.3435
       },
       "positions": {
         "SHY": {
           "shares": 212,
-          "last_price": 81.12,
-          "market_value": 17197.44
+          "last_price": 81.11,
+          "market_value": 17195.32
         },
         "UUP": {
           "shares": 1060,
-          "last_price": 29.78,
-          "market_value": 31566.8
+          "last_price": 29.92,
+          "market_value": 31715.2
         }
       },
       "nav_history": [
@@ -248,6 +258,11 @@
           "date": "2026-12-28",
           "equity": 49619.78,
           "return_pct": -0.76
+        },
+        {
+          "date": "2026-12-29",
+          "equity": 49766.06,
+          "return_pct": -0.47
         }
       ]
     }

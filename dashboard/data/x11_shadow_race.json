@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:27:05+00:00",
-  "asof_date": "2026-12-28",
-  "history_sessions": 1251,
+  "generated_at": "2026-12-29T22:27:08+00:00",
+  "asof_date": "2026-12-29",
+  "history_sessions": 1252,
   "stock_universe_count": 503,
   "ytd_start": "2026-01-02",
   "curation_audit": {
@@ -48,7 +48,7 @@
     }
   ],
   "spy_benchmark": {
-    "ytd_return_pct": 8.11,
+    "ytd_return_pct": 7.77,
     "ytd_mdd_pct": -11.62,
     "nav_points": [
       {
@@ -252,8 +252,8 @@
         "nav": 53752.36
       },
       {
-        "date": "2026-12-28",
-        "nav": 54055.36
+        "date": "2026-12-29",
+        "nav": 53886.3
       }
     ]
   },
@@ -284,9 +284,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 19.2,
-      "ytd_end_nav": 59598.03,
-      "ytd_sharpe": 1.159,
+      "ytd_return_pct": 19.55,
+      "ytd_end_nav": 59773.98,
+      "ytd_sharpe": 1.181,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -491,8 +491,8 @@
           "nav": 59549.56
         },
         {
-          "date": "2026-12-28",
-          "nav": 59598.03
+          "date": "2026-12-29",
+          "nav": 59773.98
         }
       ]
     },
@@ -507,42 +507,46 @@
       "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.15,
-      "stock_weight_pct": 14.9,
-      "etf_weight_pct": 82.96,
-      "cash_weight_pct": 2.14,
-      "gross_weight_pct": 97.86,
+      "stock_weight_pct": 19.68,
+      "etf_weight_pct": 78.04,
+      "cash_weight_pct": 2.28,
+      "gross_weight_pct": 97.72,
       "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 48.51
+          "weight_pct": 43.6
         },
         {
           "ticker": "SHY",
-          "weight_pct": 34.45
-        },
-        {
-          "ticker": "GEN",
-          "weight_pct": 5.0
-        },
-        {
-          "ticker": "VLTO",
-          "weight_pct": 4.95
+          "weight_pct": 34.44
         },
         {
           "ticker": "CCL",
-          "weight_pct": 4.95
+          "weight_pct": 6.65
+        },
+        {
+          "ticker": "VLTO",
+          "weight_pct": 6.61
+        },
+        {
+          "ticker": "CDW",
+          "weight_pct": 6.42
         }
       ],
-      "ytd_return_pct": -0.15,
-      "ytd_end_nav": 49926.72,
+      "ytd_return_pct": -0.14,
+      "ytd_end_nav": 49928.58,
       "ytd_sharpe": 0.0,
       "ytd_mdd_pct": 0.0,
-      "ytd_rebalances": 5,
+      "ytd_rebalances": 10,
       "nav_points": [
         {
           "date": "2026-12-24",
           "nav": 49926.72
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 49928.58
         }
       ]
     },
@@ -553,52 +557,28 @@
       "track_category": "LEVERAGED",
       "is_margin_research": true,
       "uses_shorting": false,
-      "regime": "P63_C3B_CPPI20_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P63_C3B_CPPI20_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 96.0,
-      "etf_weight_pct": 2.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 20,
+      "positions_count": 2,
       "top_holdings": [
         {
-          "ticker": "CDW",
-          "weight_pct": 8.13
+          "ticker": "SHY",
+          "weight_pct": 70.0
         },
         {
-          "ticker": "APP",
-          "weight_pct": 7.43
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 7.41
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 7.25
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 6.1
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 5.73
-        },
-        {
-          "ticker": "REGN",
-          "weight_pct": 5.71
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 4.1
+          "ticker": "UUP",
+          "weight_pct": 28.0
         }
       ],
-      "ytd_return_pct": 27.23,
-      "ytd_end_nav": 63616.7,
-      "ytd_sharpe": 0.915,
+      "ytd_return_pct": 27.29,
+      "ytd_end_nav": 63644.29,
+      "ytd_sharpe": 0.914,
       "ytd_mdd_pct": -15.85,
       "ytd_rebalances": 68,
       "nav_points": [
@@ -803,8 +783,8 @@
           "nav": 63582.34
         },
         {
-          "date": "2026-12-28",
-          "nav": 63616.7
+          "date": "2026-12-29",
+          "nav": 63644.29
         }
       ]
     },
@@ -815,52 +795,28 @@
       "track_category": "LEVERAGED",
       "is_margin_research": true,
       "uses_shorting": false,
-      "regime": "P55_C3B_CPPI175_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P55_C3B_CPPI175_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 84.0,
-      "etf_weight_pct": 14.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 20,
+      "positions_count": 2,
       "top_holdings": [
         {
-          "ticker": "REGN",
-          "weight_pct": 9.74
-        },
-        {
           "ticker": "SHY",
-          "weight_pct": 9.45
+          "weight_pct": 70.7
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 7.7
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 7.41
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 6.96
-        },
-        {
-          "ticker": "APP",
-          "weight_pct": 6.86
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 6.83
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 6.63
+          "ticker": "UUP",
+          "weight_pct": 27.3
         }
       ],
-      "ytd_return_pct": 18.36,
-      "ytd_end_nav": 59177.79,
-      "ytd_sharpe": 0.602,
+      "ytd_return_pct": 18.39,
+      "ytd_end_nav": 59194.0,
+      "ytd_sharpe": 0.6,
       "ytd_mdd_pct": -17.22,
       "ytd_rebalances": 68,
       "nav_points": [
@@ -1065,8 +1021,8 @@
           "nav": 59147.03
         },
         {
-          "date": "2026-12-28",
-          "nav": 59177.79
+          "date": "2026-12-29",
+          "nav": 59194.0
         }
       ]
     },
@@ -1077,52 +1033,28 @@
       "track_category": "LEVERAGED",
       "is_margin_research": true,
       "uses_shorting": false,
-      "regime": "P50_C3B_CPPI15_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P50_C3B_CPPI15_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 64.8,
-      "etf_weight_pct": 33.2,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 17,
+      "positions_count": 2,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 27.05
+          "weight_pct": 74.3
         },
         {
           "ticker": "UUP",
-          "weight_pct": 6.15
-        },
-        {
-          "ticker": "ACN",
-          "weight_pct": 4.32
-        },
-        {
-          "ticker": "HAS",
-          "weight_pct": 4.32
-        },
-        {
-          "ticker": "CCL",
-          "weight_pct": 4.32
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 4.32
-        },
-        {
-          "ticker": "MCK",
-          "weight_pct": 4.32
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 4.32
+          "weight_pct": 23.7
         }
       ],
-      "ytd_return_pct": 25.33,
-      "ytd_end_nav": 62664.88,
-      "ytd_sharpe": 0.933,
+      "ytd_return_pct": 25.36,
+      "ytd_end_nav": 62682.09,
+      "ytd_sharpe": 0.931,
       "ytd_mdd_pct": -17.35,
       "ytd_rebalances": 67,
       "nav_points": [
@@ -1327,8 +1259,8 @@
           "nav": 62632.24
         },
         {
-          "date": "2026-12-28",
-          "nav": 62664.88
+          "date": "2026-12-29",
+          "nav": 62682.09
         }
       ]
     },
@@ -1343,48 +1275,24 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 88.0,
-      "etf_weight_pct": 58.39,
-      "cash_weight_pct": -46.39,
-      "gross_weight_pct": 146.39,
-      "positions_count": 16,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
+      "cash_weight_pct": 2.0,
+      "gross_weight_pct": 98.0,
+      "positions_count": 2,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 58.39
+          "weight_pct": 90.48
         },
         {
-          "ticker": "AWK",
-          "weight_pct": 10.97
-        },
-        {
-          "ticker": "CPAY",
-          "weight_pct": 8.4
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 7.26
-        },
-        {
-          "ticker": "TGT",
-          "weight_pct": 7.11
-        },
-        {
-          "ticker": "EL",
-          "weight_pct": 6.61
-        },
-        {
-          "ticker": "REGN",
-          "weight_pct": 6.45
-        },
-        {
-          "ticker": "ABNB",
-          "weight_pct": 6.12
+          "ticker": "SHY",
+          "weight_pct": 7.52
         }
       ],
-      "ytd_return_pct": 25.76,
-      "ytd_end_nav": 62878.32,
-      "ytd_sharpe": 1.058,
+      "ytd_return_pct": 26.34,
+      "ytd_end_nav": 63170.08,
+      "ytd_sharpe": 1.082,
       "ytd_mdd_pct": -10.1,
       "ytd_rebalances": 66,
       "nav_points": [
@@ -1589,8 +1497,8 @@
           "nav": 62815.8
         },
         {
-          "date": "2026-12-28",
-          "nav": 62878.32
+          "date": "2026-12-29",
+          "nav": 63170.08
         }
       ]
     },
@@ -1620,9 +1528,9 @@
           "weight_pct": 8.82
         }
       ],
-      "ytd_return_pct": 22.77,
-      "ytd_end_nav": 61383.92,
-      "ytd_sharpe": 1.26,
+      "ytd_return_pct": 23.28,
+      "ytd_end_nav": 61640.6,
+      "ytd_sharpe": 1.289,
       "ytd_mdd_pct": -7.51,
       "ytd_rebalances": 14,
       "nav_points": [
@@ -1827,8 +1735,8 @@
           "nav": 61326.04
         },
         {
-          "date": "2026-12-28",
-          "nav": 61383.92
+          "date": "2026-12-29",
+          "nav": 61640.6
         }
       ]
     },
@@ -1843,48 +1751,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 22.04,
-      "etf_weight_pct": 64.52,
-      "cash_weight_pct": 13.44,
-      "gross_weight_pct": 86.56,
-      "positions_count": 20,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 85.64,
+      "cash_weight_pct": 14.36,
+      "gross_weight_pct": 85.64,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 41.37
+          "weight_pct": 56.76
         },
         {
           "ticker": "UUP",
-          "weight_pct": 20.39
+          "weight_pct": 26.09
         },
         {
-          "ticker": "BIIB",
-          "weight_pct": 1.64
+          "ticker": "SPY",
+          "weight_pct": 1.21
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 1.64
+          "ticker": "QQQ",
+          "weight_pct": 0.99
         },
         {
-          "ticker": "MPWR",
-          "weight_pct": 1.64
-        },
-        {
-          "ticker": "IDXX",
-          "weight_pct": 1.64
-        },
-        {
-          "ticker": "APP",
-          "weight_pct": 1.64
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 1.41
+          "ticker": "TLT",
+          "weight_pct": 0.58
         }
       ],
-      "ytd_return_pct": 15.44,
-      "ytd_end_nav": 57718.55,
-      "ytd_sharpe": 0.945,
+      "ytd_return_pct": 15.56,
+      "ytd_end_nav": 57782.4,
+      "ytd_sharpe": 0.951,
       "ytd_mdd_pct": -7.43,
       "ytd_rebalances": 62,
       "nav_points": [
@@ -2089,8 +1985,8 @@
           "nav": 57685.92
         },
         {
-          "date": "2026-12-28",
-          "nav": 57718.55
+          "date": "2026-12-29",
+          "nav": 57782.4
         }
       ]
     },
@@ -2105,48 +2001,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 24.19,
-      "etf_weight_pct": 62.6,
-      "cash_weight_pct": 13.21,
-      "gross_weight_pct": 86.79,
-      "positions_count": 23,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 85.64,
+      "cash_weight_pct": 14.36,
+      "gross_weight_pct": 85.64,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 39.41
+          "weight_pct": 56.2
         },
         {
           "ticker": "UUP",
-          "weight_pct": 20.43
+          "weight_pct": 26.65
         },
         {
-          "ticker": "REGN",
-          "weight_pct": 2.48
+          "ticker": "SPY",
+          "weight_pct": 1.21
         },
         {
-          "ticker": "APP",
-          "weight_pct": 2.05
+          "ticker": "QQQ",
+          "weight_pct": 0.99
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 2.05
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 2.02
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 2.0
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 1.69
+          "ticker": "TLT",
+          "weight_pct": 0.58
         }
       ],
-      "ytd_return_pct": 8.69,
-      "ytd_end_nav": 54344.84,
-      "ytd_sharpe": 0.379,
+      "ytd_return_pct": 8.81,
+      "ytd_end_nav": 54406.43,
+      "ytd_sharpe": 0.386,
       "ytd_mdd_pct": -9.58,
       "ytd_rebalances": 59,
       "nav_points": [
@@ -2351,8 +2235,8 @@
           "nav": 54313.96
         },
         {
-          "date": "2026-12-28",
-          "nav": 54344.84
+          "date": "2026-12-29",
+          "nav": 54406.43
         }
       ]
     },
@@ -2367,48 +2251,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 19.89,
-      "etf_weight_pct": 66.4,
-      "cash_weight_pct": 13.71,
-      "gross_weight_pct": 86.29,
-      "positions_count": 20,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 85.6,
+      "cash_weight_pct": 14.4,
+      "gross_weight_pct": 85.6,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 41.34
+          "weight_pct": 55.34
         },
         {
           "ticker": "UUP",
-          "weight_pct": 22.09
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 1.51
-        },
-        {
-          "ticker": "IDXX",
-          "weight_pct": 1.51
-        },
-        {
-          "ticker": "APP",
-          "weight_pct": 1.51
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 1.51
+          "weight_pct": 27.28
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.28
+          "weight_pct": 1.3
         },
         {
-          "ticker": "ACN",
-          "weight_pct": 1.28
+          "ticker": "QQQ",
+          "weight_pct": 1.06
+        },
+        {
+          "ticker": "TLT",
+          "weight_pct": 0.62
         }
       ],
-      "ytd_return_pct": 9.7,
-      "ytd_end_nav": 54848.68,
-      "ytd_sharpe": 0.462,
+      "ytd_return_pct": 9.83,
+      "ytd_end_nav": 54912.64,
+      "ytd_sharpe": 0.469,
       "ytd_mdd_pct": -9.89,
       "ytd_rebalances": 61,
       "nav_points": [
@@ -2613,8 +2485,8 @@
           "nav": 54817.44
         },
         {
-          "date": "2026-12-28",
-          "nav": 54848.68
+          "date": "2026-12-29",
+          "nav": 54912.64
         }
       ]
     },
@@ -2629,48 +2501,40 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 20.9,
-      "etf_weight_pct": 63.51,
-      "cash_weight_pct": 15.59,
-      "gross_weight_pct": 84.41,
-      "positions_count": 21,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 84.04,
+      "cash_weight_pct": 15.96,
+      "gross_weight_pct": 84.04,
+      "positions_count": 6,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 38.03
+          "weight_pct": 45.34
         },
         {
           "ticker": "SHY",
-          "weight_pct": 20.89
-        },
-        {
-          "ticker": "AWK",
-          "weight_pct": 2.51
-        },
-        {
-          "ticker": "CPAY",
-          "weight_pct": 1.92
+          "weight_pct": 34.08
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.77
+          "weight_pct": 1.79
         },
         {
-          "ticker": "CBOE",
-          "weight_pct": 1.66
+          "ticker": "QQQ",
+          "weight_pct": 1.46
         },
         {
-          "ticker": "TGT",
-          "weight_pct": 1.62
+          "ticker": "TLT",
+          "weight_pct": 0.86
         },
         {
-          "ticker": "EL",
-          "weight_pct": 1.51
+          "ticker": "DBC",
+          "weight_pct": 0.51
         }
       ],
-      "ytd_return_pct": 13.04,
-      "ytd_end_nav": 56518.85,
-      "ytd_sharpe": 0.679,
+      "ytd_return_pct": 13.25,
+      "ytd_end_nav": 56626.9,
+      "ytd_sharpe": 0.692,
       "ytd_mdd_pct": -7.01,
       "ytd_rebalances": 20,
       "nav_points": [
@@ -2875,8 +2739,8 @@
           "nav": 56488.07
         },
         {
-          "date": "2026-12-28",
-          "nav": 56518.85
+          "date": "2026-12-29",
+          "nav": 56626.9
         }
       ]
     },
@@ -2888,7 +2752,7 @@
       "is_margin_research": false,
       "uses_shorting": true,
       "regime": "MARKET_NEUTRAL_LS",
-      "is_bull": true,
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.25,
       "stock_weight_pct": 96.0,
@@ -2902,7 +2766,7 @@
           "weight_pct": 1.92
         },
         {
-          "ticker": "PWR",
+          "ticker": "UAL",
           "weight_pct": 1.92
         },
         {
@@ -2930,9 +2794,9 @@
           "weight_pct": 1.92
         }
       ],
-      "ytd_return_pct": 1.59,
-      "ytd_end_nav": 50795.27,
-      "ytd_sharpe": -0.258,
+      "ytd_return_pct": 1.47,
+      "ytd_end_nav": 50732.61,
+      "ytd_sharpe": -0.273,
       "ytd_mdd_pct": -9.21,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -3137,8 +3001,8 @@
           "nav": 51130.07
         },
         {
-          "date": "2026-12-28",
-          "nav": 50795.27
+          "date": "2026-12-29",
+          "nav": 50732.61
         }
       ]
     },
@@ -3149,52 +3013,28 @@
       "track_category": "ALL_ASSET",
       "is_margin_research": false,
       "uses_shorting": false,
-      "regime": "P78_C3A_1X_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P78_C3A_1X_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 48.0,
-      "etf_weight_pct": 50.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 31,
+      "positions_count": 2,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 49.26
+          "weight_pct": 82.74
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 3.2
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "CCL",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "ULTA",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 1.92
-        },
-        {
-          "ticker": "PTC",
-          "weight_pct": 1.92
+          "ticker": "UUP",
+          "weight_pct": 15.26
         }
       ],
-      "ytd_return_pct": 13.38,
-      "ytd_end_nav": 56688.79,
-      "ytd_sharpe": 0.57,
+      "ytd_return_pct": 13.45,
+      "ytd_end_nav": 56723.67,
+      "ytd_sharpe": 0.571,
       "ytd_mdd_pct": -12.09,
       "ytd_rebalances": 61,
       "nav_points": [
@@ -3399,8 +3239,8 @@
           "nav": 56656.87
         },
         {
-          "date": "2026-12-28",
-          "nav": 56688.79
+          "date": "2026-12-29",
+          "nav": 56723.67
         }
       ]
     },
@@ -3411,51 +3251,27 @@
       "track_category": "ALL_ASSET",
       "is_margin_research": false,
       "uses_shorting": false,
-      "regime": "P63_C3A_SEC_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P63_C3A_SEC_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 48.0,
-      "etf_weight_pct": 50.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 21,
+      "positions_count": 2,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 49.0
+          "weight_pct": 84.0
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 4.07
-        },
-        {
-          "ticker": "APP",
-          "weight_pct": 3.72
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 3.7
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 3.62
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 3.05
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 2.86
-        },
-        {
-          "ticker": "REGN",
-          "weight_pct": 2.85
+          "ticker": "UUP",
+          "weight_pct": 14.0
         }
       ],
-      "ytd_return_pct": 13.7,
-      "ytd_end_nav": 56849.86,
+      "ytd_return_pct": 13.76,
+      "ytd_end_nav": 56878.54,
       "ytd_sharpe": 0.502,
       "ytd_mdd_pct": -13.68,
       "ytd_rebalances": 65,
@@ -3661,8 +3477,8 @@
           "nav": 56818.83
         },
         {
-          "date": "2026-12-28",
-          "nav": 56849.86
+          "date": "2026-12-29",
+          "nav": 56878.54
         }
       ]
     },
@@ -3673,52 +3489,28 @@
       "track_category": "ALL_ASSET",
       "is_margin_research": false,
       "uses_shorting": false,
-      "regime": "P55_C3A_1X_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P55_C3A_1X_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 48.0,
-      "etf_weight_pct": 50.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 20,
+      "positions_count": 2,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 47.4
+          "weight_pct": 82.4
         },
         {
-          "ticker": "REGN",
-          "weight_pct": 5.57
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 4.4
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 4.23
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 3.98
-        },
-        {
-          "ticker": "APP",
-          "weight_pct": 3.92
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 3.9
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 3.79
+          "ticker": "UUP",
+          "weight_pct": 15.6
         }
       ],
-      "ytd_return_pct": 6.22,
-      "ytd_end_nav": 53108.07,
-      "ytd_sharpe": 0.104,
+      "ytd_return_pct": 6.28,
+      "ytd_end_nav": 53138.79,
+      "ytd_sharpe": 0.105,
       "ytd_mdd_pct": -17.14,
       "ytd_rebalances": 60,
       "nav_points": [
@@ -3923,8 +3715,8 @@
           "nav": 53078.68
         },
         {
-          "date": "2026-12-28",
-          "nav": 53108.07
+          "date": "2026-12-29",
+          "nav": 53138.79
         }
       ]
     },
@@ -3954,9 +3746,9 @@
           "weight_pct": 27.44
         }
       ],
-      "ytd_return_pct": 21.01,
-      "ytd_end_nav": 60503.52,
-      "ytd_sharpe": 1.245,
+      "ytd_return_pct": 21.4,
+      "ytd_end_nav": 60702.17,
+      "ytd_sharpe": 1.268,
       "ytd_mdd_pct": -8.42,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -4161,8 +3953,8 @@
           "nav": 60452.19
         },
         {
-          "date": "2026-12-28",
-          "nav": 60503.52
+          "date": "2026-12-29",
+          "nav": 60702.17
         }
       ]
     },
@@ -4192,9 +3984,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 17.42,
-      "ytd_end_nav": 58709.67,
-      "ytd_sharpe": 1.012,
+      "ytd_return_pct": 17.77,
+      "ytd_end_nav": 58883.0,
+      "ytd_sharpe": 1.034,
       "ytd_mdd_pct": -6.47,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -4399,8 +4191,8 @@
           "nav": 58661.92
         },
         {
-          "date": "2026-12-28",
-          "nav": 58709.67
+          "date": "2026-12-29",
+          "nav": 58883.0
         }
       ]
     },
@@ -4415,48 +4207,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 5.8,
-      "etf_weight_pct": 85.64,
-      "cash_weight_pct": 8.56,
-      "gross_weight_pct": 91.44,
-      "positions_count": 16,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 92.5,
+      "cash_weight_pct": 7.5,
+      "gross_weight_pct": 92.5,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 45.0
+          "weight_pct": 49.4
         },
         {
           "ticker": "UUP",
-          "weight_pct": 37.88
+          "weight_pct": 40.32
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.2
+          "weight_pct": 1.21
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 0.98
-        },
-        {
-          "ticker": "AWK",
-          "weight_pct": 0.84
-        },
-        {
-          "ticker": "CPAY",
-          "weight_pct": 0.64
+          "weight_pct": 0.99
         },
         {
           "ticker": "TLT",
           "weight_pct": 0.58
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 0.55
         }
       ],
-      "ytd_return_pct": 6.65,
-      "ytd_end_nav": 53325.1,
-      "ytd_sharpe": 0.32,
+      "ytd_return_pct": 6.84,
+      "ytd_end_nav": 53420.27,
+      "ytd_sharpe": 0.341,
       "ytd_mdd_pct": -5.56,
       "ytd_rebalances": 57,
       "nav_points": [
@@ -4661,8 +4441,8 @@
           "nav": 53289.21
         },
         {
-          "date": "2026-12-28",
-          "nav": 53325.1
+          "date": "2026-12-29",
+          "nav": 53420.27
         }
       ]
     },
@@ -4678,26 +4458,26 @@
       "is_rate_hike": true,
       "vol_cap": 0.12,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 86.42,
-      "cash_weight_pct": 13.58,
-      "gross_weight_pct": 86.42,
+      "etf_weight_pct": 89.14,
+      "cash_weight_pct": 10.86,
+      "gross_weight_pct": 89.14,
       "positions_count": 7,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 43.61
+          "weight_pct": 45.35
         },
         {
           "ticker": "UUP",
-          "weight_pct": 35.61
+          "weight_pct": 36.56
         },
         {
           "ticker": "SPY",
-          "weight_pct": 2.56
+          "weight_pct": 2.59
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 2.1
+          "weight_pct": 2.12
         },
         {
           "ticker": "TLT",
@@ -4709,12 +4489,12 @@
         },
         {
           "ticker": "GLD",
-          "weight_pct": 0.54
+          "weight_pct": 0.53
         }
       ],
-      "ytd_return_pct": 4.03,
-      "ytd_end_nav": 52015.41,
-      "ytd_sharpe": -0.024,
+      "ytd_return_pct": 4.17,
+      "ytd_end_nav": 52087.4,
+      "ytd_sharpe": -0.011,
       "ytd_mdd_pct": -8.62,
       "ytd_rebalances": 51,
       "nav_points": [
@@ -4919,8 +4699,8 @@
           "nav": 51991.94
         },
         {
-          "date": "2026-12-28",
-          "nav": 52015.41
+          "date": "2026-12-29",
+          "nav": 52087.4
         }
       ]
     },
@@ -4935,48 +4715,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 48.0,
-      "etf_weight_pct": 49.46,
-      "cash_weight_pct": 2.54,
-      "gross_weight_pct": 97.46,
-      "positions_count": 34,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 97.47,
+      "cash_weight_pct": 2.53,
+      "gross_weight_pct": 97.47,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 24.51
+          "weight_pct": 57.61
         },
         {
           "ticker": "UUP",
-          "weight_pct": 22.49
+          "weight_pct": 37.37
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 3.2
+          "ticker": "SPY",
+          "weight_pct": 1.08
         },
         {
-          "ticker": "CBOE",
-          "weight_pct": 1.6
+          "ticker": "QQQ",
+          "weight_pct": 0.89
         },
         {
-          "ticker": "BIIB",
-          "weight_pct": 1.6
-        },
-        {
-          "ticker": "CCL",
-          "weight_pct": 1.6
-        },
-        {
-          "ticker": "ULTA",
-          "weight_pct": 1.6
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 1.6
+          "ticker": "TLT",
+          "weight_pct": 0.52
         }
       ],
-      "ytd_return_pct": 15.53,
-      "ytd_end_nav": 57764.39,
-      "ytd_sharpe": 0.762,
+      "ytd_return_pct": 15.7,
+      "ytd_end_nav": 57850.77,
+      "ytd_sharpe": 0.77,
       "ytd_mdd_pct": -10.53,
       "ytd_rebalances": 24,
       "nav_points": [
@@ -5181,8 +4949,8 @@
           "nav": 57735.34
         },
         {
-          "date": "2026-12-28",
-          "nav": 57764.39
+          "date": "2026-12-29",
+          "nav": 57850.77
         }
       ]
     },
@@ -5197,48 +4965,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 61.44,
-      "etf_weight_pct": 36.09,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 97.53,
       "cash_weight_pct": 2.47,
       "gross_weight_pct": 97.53,
-      "positions_count": 51,
+      "positions_count": 5,
       "top_holdings": [
         {
-          "ticker": "UUP",
-          "weight_pct": 17.45
-        },
-        {
           "ticker": "SHY",
-          "weight_pct": 16.47
+          "weight_pct": 58.53
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 4.09
+          "ticker": "UUP",
+          "weight_pct": 36.81
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 2.88
+          "ticker": "SPY",
+          "weight_pct": 0.95
         },
         {
-          "ticker": "APP",
-          "weight_pct": 2.69
+          "ticker": "QQQ",
+          "weight_pct": 0.78
         },
         {
-          "ticker": "DIS",
-          "weight_pct": 2.2
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 2.03
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 1.76
+          "ticker": "TLT",
+          "weight_pct": 0.46
         }
       ],
-      "ytd_return_pct": 15.61,
-      "ytd_end_nav": 57804.66,
-      "ytd_sharpe": 0.694,
+      "ytd_return_pct": 15.78,
+      "ytd_end_nav": 57887.97,
+      "ytd_sharpe": 0.701,
       "ytd_mdd_pct": -10.58,
       "ytd_rebalances": 25,
       "nav_points": [
@@ -5443,8 +5199,8 @@
           "nav": 57776.55
         },
         {
-          "date": "2026-12-28",
-          "nav": 57804.66
+          "date": "2026-12-29",
+          "nav": 57887.97
         }
       ]
     },
@@ -5459,48 +5215,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 52.8,
-      "etf_weight_pct": 44.66,
-      "cash_weight_pct": 2.54,
-      "gross_weight_pct": 97.46,
-      "positions_count": 34,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 97.47,
+      "cash_weight_pct": 2.53,
+      "gross_weight_pct": 97.47,
+      "positions_count": 5,
       "top_holdings": [
         {
           "ticker": "SHY",
-          "weight_pct": 21.21
+          "weight_pct": 57.81
         },
         {
           "ticker": "UUP",
-          "weight_pct": 20.99
+          "weight_pct": 37.17
         },
         {
-          "ticker": "CBOE",
-          "weight_pct": 3.01
+          "ticker": "SPY",
+          "weight_pct": 1.08
         },
         {
-          "ticker": "CCL",
-          "weight_pct": 3.01
+          "ticker": "QQQ",
+          "weight_pct": 0.89
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 3.01
-        },
-        {
-          "ticker": "PTC",
-          "weight_pct": 3.01
-        },
-        {
-          "ticker": "MRNA",
-          "weight_pct": 3.01
-        },
-        {
-          "ticker": "IDXX",
-          "weight_pct": 3.01
+          "ticker": "TLT",
+          "weight_pct": 0.52
         }
       ],
-      "ytd_return_pct": 17.8,
-      "ytd_end_nav": 58900.52,
-      "ytd_sharpe": 0.843,
+      "ytd_return_pct": 17.97,
+      "ytd_end_nav": 58986.32,
+      "ytd_sharpe": 0.849,
       "ytd_mdd_pct": -8.9,
       "ytd_rebalances": 22,
       "nav_points": [
@@ -5705,8 +5449,8 @@
           "nav": 58873.06
         },
         {
-          "date": "2026-12-28",
-          "nav": 58900.52
+          "date": "2026-12-29",
+          "nav": 58986.32
         }
       ]
     },
@@ -5721,48 +5465,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 51.84,
-      "etf_weight_pct": 45.6,
-      "cash_weight_pct": 2.56,
-      "gross_weight_pct": 97.44,
-      "positions_count": 37,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 97.45,
+      "cash_weight_pct": 2.55,
+      "gross_weight_pct": 97.45,
+      "positions_count": 5,
       "top_holdings": [
         {
-          "ticker": "UUP",
-          "weight_pct": 23.51
-        },
-        {
           "ticker": "SHY",
-          "weight_pct": 19.53
+          "weight_pct": 55.95
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 3.67
+          "ticker": "UUP",
+          "weight_pct": 38.91
         },
         {
-          "ticker": "APP",
-          "weight_pct": 3.43
+          "ticker": "SPY",
+          "weight_pct": 1.13
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 3.43
+          "ticker": "QQQ",
+          "weight_pct": 0.92
         },
         {
-          "ticker": "DIS",
-          "weight_pct": 2.69
-        },
-        {
-          "ticker": "BIIB",
-          "weight_pct": 2.59
-        },
-        {
-          "ticker": "CBOE",
-          "weight_pct": 2.32
+          "ticker": "TLT",
+          "weight_pct": 0.54
         }
       ],
-      "ytd_return_pct": 19.57,
-      "ytd_end_nav": 59783.58,
-      "ytd_sharpe": 0.874,
+      "ytd_return_pct": 19.75,
+      "ytd_end_nav": 59873.48,
+      "ytd_sharpe": 0.88,
       "ytd_mdd_pct": -8.9,
       "ytd_rebalances": 23,
       "nav_points": [
@@ -5967,8 +5699,8 @@
           "nav": 59757.73
         },
         {
-          "date": "2026-12-28",
-          "nav": 59783.58
+          "date": "2026-12-29",
+          "nav": 59873.48
         }
       ]
     },
@@ -5983,48 +5715,36 @@
       "is_bull": false,
       "is_rate_hike": true,
       "vol_cap": 0.12,
-      "stock_weight_pct": 44.16,
-      "etf_weight_pct": 53.2,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 97.36,
       "cash_weight_pct": 2.64,
       "gross_weight_pct": 97.36,
-      "positions_count": 24,
+      "positions_count": 5,
       "top_holdings": [
         {
-          "ticker": "UUP",
-          "weight_pct": 27.71
-        },
-        {
           "ticker": "SHY",
-          "weight_pct": 22.53
+          "weight_pct": 54.72
         },
         {
-          "ticker": "CDW",
-          "weight_pct": 3.71
+          "ticker": "UUP",
+          "weight_pct": 39.65
         },
         {
-          "ticker": "APP",
-          "weight_pct": 3.4
+          "ticker": "SPY",
+          "weight_pct": 1.3
         },
         {
-          "ticker": "MRNA",
-          "weight_pct": 3.39
+          "ticker": "QQQ",
+          "weight_pct": 1.06
         },
         {
-          "ticker": "BIIB",
-          "weight_pct": 3.32
-        },
-        {
-          "ticker": "MSI",
-          "weight_pct": 2.71
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 2.55
+          "ticker": "TLT",
+          "weight_pct": 0.62
         }
       ],
-      "ytd_return_pct": 24.68,
-      "ytd_end_nav": 62337.81,
-      "ytd_sharpe": 1.076,
+      "ytd_return_pct": 24.86,
+      "ytd_end_nav": 62430.22,
+      "ytd_sharpe": 1.082,
       "ytd_mdd_pct": -10.22,
       "ytd_rebalances": 23,
       "nav_points": [
@@ -6229,8 +5949,8 @@
           "nav": 62315.49
         },
         {
-          "date": "2026-12-28",
-          "nav": 62337.81
+          "date": "2026-12-29",
+          "nav": 62430.22
         }
       ]
     },
@@ -6241,52 +5961,28 @@
       "track_category": "ZERO_LEVERAGE",
       "is_margin_research": false,
       "uses_shorting": false,
-      "regime": "P49_CLENOW_R2_BULL_RISK_ON",
-      "is_bull": true,
+      "regime": "P49_CLENOW_R2_BEAR_DEFENSIVE",
+      "is_bull": false,
       "is_rate_hike": false,
       "vol_cap": 0.16,
-      "stock_weight_pct": 96.0,
-      "etf_weight_pct": 2.0,
+      "stock_weight_pct": 0.0,
+      "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
       "gross_weight_pct": 98.0,
-      "positions_count": 16,
+      "positions_count": 2,
       "top_holdings": [
         {
-          "ticker": "ACN",
-          "weight_pct": 6.4
+          "ticker": "SHY",
+          "weight_pct": 70.0
         },
         {
-          "ticker": "HAS",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "CCL",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "DIS",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "MCK",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "CDW",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "PG",
-          "weight_pct": 6.4
-        },
-        {
-          "ticker": "VLTO",
-          "weight_pct": 6.4
+          "ticker": "UUP",
+          "weight_pct": 28.0
         }
       ],
-      "ytd_return_pct": 44.09,
-      "ytd_end_nav": 72043.44,
-      "ytd_sharpe": 1.066,
+      "ytd_return_pct": 44.18,
+      "ytd_end_nav": 72090.24,
+      "ytd_sharpe": 1.065,
       "ytd_mdd_pct": -20.72,
       "ytd_rebalances": 30,
       "nav_points": [
@@ -6491,8 +6187,8 @@
           "nav": 72049.59
         },
         {
-          "date": "2026-12-28",
-          "nav": 72043.44
+          "date": "2026-12-29",
+          "nav": 72090.24
         }
       ]
     },
@@ -6515,19 +6211,19 @@
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 55.25
+          "weight_pct": 55.19
         },
         {
           "ticker": "SHY",
-          "weight_pct": 30.75
+          "weight_pct": 30.73
         },
         {
           "ticker": "SPY",
-          "weight_pct": 4.28
+          "weight_pct": 4.33
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 3.5
+          "weight_pct": 3.54
         },
         {
           "ticker": "TLT",
@@ -6539,12 +6235,12 @@
         },
         {
           "ticker": "GLD",
-          "weight_pct": 0.9
+          "weight_pct": 0.89
         }
       ],
-      "ytd_return_pct": 17.37,
-      "ytd_end_nav": 58683.79,
-      "ytd_sharpe": 1.18,
+      "ytd_return_pct": 17.61,
+      "ytd_end_nav": 58805.43,
+      "ytd_sharpe": 1.196,
       "ytd_mdd_pct": -4.87,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -6749,8 +6445,8 @@
           "nav": 58649.57
         },
         {
-          "date": "2026-12-28",
-          "nav": 58683.79
+          "date": "2026-12-29",
+          "nav": 58805.43
         }
       ]
     },
@@ -6773,36 +6469,36 @@
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 55.34
+          "weight_pct": 55.37
         },
         {
           "ticker": "SHY",
-          "weight_pct": 31.53
+          "weight_pct": 31.5
         },
         {
           "ticker": "DBC",
-          "weight_pct": 4.28
+          "weight_pct": 4.62
         },
         {
           "ticker": "GLD",
-          "weight_pct": 3.08
+          "weight_pct": 3.02
         },
         {
           "ticker": "SPY",
-          "weight_pct": 1.61
+          "weight_pct": 1.53
         },
         {
           "ticker": "QQQ",
-          "weight_pct": 1.32
+          "weight_pct": 1.25
         },
         {
           "ticker": "TLT",
-          "weight_pct": 0.85
+          "weight_pct": 0.72
         }
       ],
-      "ytd_return_pct": 15.96,
-      "ytd_end_nav": 57979.31,
-      "ytd_sharpe": 1.011,
+      "ytd_return_pct": 16.17,
+      "ytd_end_nav": 58083.08,
+      "ytd_sharpe": 1.023,
       "ytd_mdd_pct": -5.05,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -7007,8 +6703,8 @@
           "nav": 57947.2
         },
         {
-          "date": "2026-12-28",
-          "nav": 57979.31
+          "date": "2026-12-29",
+          "nav": 58083.08
         }
       ]
     },
@@ -7024,39 +6720,39 @@
       "is_rate_hike": true,
       "vol_cap": 0.12,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 97.95,
-      "cash_weight_pct": 2.05,
-      "gross_weight_pct": 97.95,
+      "etf_weight_pct": 97.93,
+      "cash_weight_pct": 2.07,
+      "gross_weight_pct": 97.93,
       "positions_count": 6,
       "top_holdings": [
         {
           "ticker": "UUP",
-          "weight_pct": 55.5
+          "weight_pct": 55.39
         },
         {
           "ticker": "SHY",
-          "weight_pct": 33.63
+          "weight_pct": 33.37
         },
         {
           "ticker": "GLD",
-          "weight_pct": 5.24
+          "weight_pct": 5.26
         },
         {
           "ticker": "TLT",
-          "weight_pct": 2.39
+          "weight_pct": 2.21
         },
         {
           "ticker": "SPY",
-          "weight_pct": 0.67
+          "weight_pct": 0.97
         },
         {
           "ticker": "DBC",
-          "weight_pct": 0.51
+          "weight_pct": 0.73
         }
       ],
-      "ytd_return_pct": 13.18,
-      "ytd_end_nav": 56588.19,
-      "ytd_sharpe": 0.766,
+      "ytd_return_pct": 13.37,
+      "ytd_end_nav": 56684.12,
+      "ytd_sharpe": 0.778,
       "ytd_mdd_pct": -5.72,
       "ytd_rebalances": 15,
       "nav_points": [
@@ -7261,8 +6957,8 @@
           "nav": 56572.59
         },
         {
-          "date": "2026-12-28",
-          "nav": 56588.19
+          "date": "2026-12-29",
+          "nav": 56684.12
         }
       ]
     },
@@ -7292,9 +6988,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 19.2,
-      "ytd_end_nav": 59598.03,
-      "ytd_sharpe": 1.159,
+      "ytd_return_pct": 19.55,
+      "ytd_end_nav": 59773.98,
+      "ytd_sharpe": 1.181,
       "ytd_mdd_pct": -5.25,
       "ytd_rebalances": 19,
       "nav_points": [
@@ -7499,8 +7195,8 @@
           "nav": 59549.56
         },
         {
-          "date": "2026-12-28",
-          "nav": 59598.03
+          "date": "2026-12-29",
+          "nav": 59773.98
         }
       ]
     },
@@ -7530,9 +7226,9 @@
           "weight_pct": 34.3
         }
       ],
-      "ytd_return_pct": 16.28,
-      "ytd_end_nav": 58137.84,
-      "ytd_sharpe": 0.941,
+      "ytd_return_pct": 16.62,
+      "ytd_end_nav": 58309.48,
+      "ytd_sharpe": 0.963,
       "ytd_mdd_pct": -5.52,
       "ytd_rebalances": 21,
       "nav_points": [
@@ -7737,8 +7433,8 @@
           "nav": 58090.56
         },
         {
-          "date": "2026-12-28",
-          "nav": 58137.84
+          "date": "2026-12-29",
+          "nav": 58309.48
         }
       ]
     }

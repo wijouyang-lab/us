@@ -1,6 +1,6 @@
 {
   "schema": "global_dual_allocator.v1",
-  "generated_at": "2026-12-28T22:27:08Z",
+  "generated_at": "2026-12-29T22:27:10Z",
   "read_only_telemetry": true,
   "never_mutates_live_ledgers": true,
   "fx": {
@@ -10,10 +10,10 @@
   "us_book": {
     "strategy_id": "X16_THERM",
     "portfolio_id": "US-50000-001",
-    "asof_date": "2026-12-28",
+    "asof_date": "2026-12-29",
     "regime": "BEAR_DEFENSIVE",
-    "equity_usd": 50312.77,
-    "return_pct": 0.63,
+    "equity_usd": 50343.38,
+    "return_pct": 0.69,
     "actual_share_pct": 40.2,
     "positions_count": 2,
     "monetary_cycle": "Fed 美联储周期"
@@ -32,13 +32,13 @@
     "data_source": "CACHED_CN_SNAPSHOT"
   },
   "combined_dual_book": {
-    "total_equity_usd_equiv": 125155.12,
+    "total_equity_usd_equiv": 125185.73,
     "oos_corr_fed_vs_pboc": 0.08,
     "recommended_risk_parity_live": {
       "us_weight_pct": 29.2,
       "cn_weight_pct": 70.8,
-      "us_target_usd": 36545.3,
-      "cn_target_cny": 591187.03,
+      "us_target_usd": 36554.23,
+      "cn_target_cny": 591331.62,
       "verified_oos_sharpe": 1.623,
       "verified_mdd_pct": -5.05,
       "verified_2022_pct": 2.4
@@ -60,18 +60,18 @@
   },
   "vrp_capital_stacking": {
     "open_spreads_count": 3,
-    "nav_usd": 50058.09,
+    "nav_usd": 50022.71,
     "max_portfolio_risk_pct": 9.27,
-    "net_theta_usd_day": 7.76,
-    "avg_pop_pct": 84.4,
+    "net_theta_usd_day": 8.5,
+    "avg_pop_pct": 82.9,
     "stacking_metrics": {
-      "x16_idle_defensive_collateral_usd": 49518.92,
+      "x16_idle_defensive_collateral_usd": 49664.83,
       "vrp_collateral_locked_usd": 5000.0,
-      "collateral_utilization_pct": 9.99,
-      "gross_theta_ann_pct": 5.66,
-      "conservative_net_stacking_alpha_pct": 3.11,
-      "tbill_base_yield_pct": 4.31,
-      "combined_stacked_yield_est_pct": 7.42,
+      "collateral_utilization_pct": 10.0,
+      "gross_theta_ann_pct": 6.2,
+      "conservative_net_stacking_alpha_pct": 3.41,
+      "tbill_base_yield_pct": 4.32,
+      "combined_stacked_yield_est_pct": 7.73,
       "rationale_zh": "在 IBKR 组合保证金/现金抵押框架下，利用 X16_THERM 既有短债/防御 ETF 闲置抵押品叠加定义风险 Put Credit Spread（风险严格封顶 ≤12%），在不削减主策略仓位的前提下叠加正 Theta 收益。"
     },
     "crash_stress_tests": [
@@ -79,31 +79,31 @@
         "scenario_zh": "温和回调 (-5% / IV+8pt)",
         "spot_shock_pct": -5.0,
         "iv_shock_pts": 8.0,
-        "est_pnl_usd": -1276.83,
-        "est_nav_impact_pct": -2.55,
+        "est_pnl_usd": -1385.41,
+        "est_nav_impact_pct": -2.77,
         "within_12pct_hard_cap": true
       },
       {
         "scenario_zh": "急跌冲击 (-10% / IV+15pt)",
         "spot_shock_pct": -10.0,
         "iv_shock_pts": 15.0,
-        "est_pnl_usd": -2724.45,
-        "est_nav_impact_pct": -5.44,
+        "est_pnl_usd": -2814.57,
+        "est_nav_impact_pct": -5.63,
         "within_12pct_hard_cap": true
       },
       {
         "scenario_zh": "黑天鹅闪崩 (-15% / IV+25pt)",
         "spot_shock_pct": -15.0,
         "iv_shock_pts": 25.0,
-        "est_pnl_usd": -3501.8,
-        "est_nav_impact_pct": -7.0,
+        "est_pnl_usd": -3556.82,
+        "est_nav_impact_pct": -7.11,
         "within_12pct_hard_cap": true
       }
     ]
   },
   "ibkr_execution_edge": {
     "twap_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
-    "est_usd_saved_rebal": 30.96,
+    "est_usd_saved_rebal": 30.95,
     "bps_saved_vs_open": 28.8,
     "lf1_ibs_2bps_sharpe": 0.182,
     "lf1_ibs_20bps_sharpe": -0.578,

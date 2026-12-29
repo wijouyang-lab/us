@@ -1,30 +1,30 @@
 {
   "schema": "ai_portfolio_risk_analysis.v1",
   "lookback_days": 60,
-  "equity_usd": 49573.42,
+  "equity_usd": 49690.79,
   "gross_exposure_pct": 98.06,
-  "ann_vol_pct": 5.0,
+  "ann_vol_pct": 5.01,
   "var_95_1d_pct": -0.323,
-  "var_95_1d_usd": -159.9,
-  "cvar_95_1d_pct": -0.818,
-  "cvar_95_1d_usd": -405.28,
-  "beta_vs_spy": -0.028,
+  "var_95_1d_usd": -160.55,
+  "cvar_95_1d_pct": -0.819,
+  "cvar_95_1d_usd": -406.86,
+  "beta_vs_spy": -0.027,
   "high_correlation_warnings": [],
   "euler_risk_contributions": [
     {
       "ticker": "UUP",
-      "weight_pct": 63.58,
-      "risk_contrib_pct": 100.04,
-      "asset_vol_ann_pct": 7.94
+      "weight_pct": 63.69,
+      "risk_contrib_pct": 100.15,
+      "asset_vol_ann_pct": 7.97
     },
     {
       "ticker": "SHY",
-      "weight_pct": 34.48,
-      "risk_contrib_pct": -0.04,
-      "asset_vol_ann_pct": 2.11
+      "weight_pct": 34.37,
+      "risk_contrib_pct": -0.15,
+      "asset_vol_ann_pct": 2.1
     }
   ],
   "missing_tickers": [],
-  "generated_at": "2026-12-28T22:27:31Z",
-  "asof_date": "2026-12-28"
+  "generated_at": "2026-12-29T22:27:32Z",
+  "asof_date": "2026-12-29"
 }

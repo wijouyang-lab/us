@@ -1,35 +1,35 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:27:18+00:00",
-  "asof_date": "2026-12-28",
+  "generated_at": "2026-12-29T22:27:20+00:00",
+  "asof_date": "2026-12-29",
   "regime": "BEAR_DEFENSIVE",
-  "thermometer_score_100": 40.9,
-  "implied_corr_10d": 0.3691,
-  "headline_zh": "截至 2026-12-28，主策略 X16_THERM 处于 BEAR_DEFENSIVE 状态（5因子温度计 40.9/100），2026 YTD 收益 +19.20%（跑赢大盘 SPY +11.09%）。 双账本对账状态 HEALTHY_ALIGNED（已连续追踪 14 交易日，最大偏差 0.60%）。 影子挑战者 X16_THERM_IBIT5 已观察第 19/90 天。",
+  "thermometer_score_100": 36.0,
+  "implied_corr_10d": 0.3616,
+  "headline_zh": "截至 2026-12-29，主策略 X16_THERM 处于 BEAR_DEFENSIVE 状态（5因子温度计 36.0/100），2026 YTD 收益 +19.55%（跑赢大盘 SPY +11.78%）。 双账本对账状态 HEALTHY_ALIGNED（已连续追踪 15 交易日，最大偏差 0.60%）。 影子挑战者 X16_THERM_IBIT5 已观察第 20/90 天。",
   "standings": {
     "active_id": "X16_THERM",
-    "active_ytd_pct": 19.2,
+    "active_ytd_pct": 19.55,
     "x15_ytd_pct": null,
-    "x16_therm_ytd_pct": 19.2,
-    "x16_ibit5_ytd_pct": 17.42,
-    "spy_ytd_pct": 8.11,
-    "alpha_vs_spy_pct": 11.09
+    "x16_therm_ytd_pct": 19.55,
+    "x16_ibit5_ytd_pct": 17.77,
+    "spy_ytd_pct": 7.77,
+    "alpha_vs_spy_pct": 11.78
   },
   "promotion_gate": {
     "candidate_id": "X16_THERM_IBIT5",
     "inception_date": "2026-12-10",
-    "days_observed": 19,
+    "days_observed": 20,
     "min_days_required": 90,
-    "days_remaining": 71,
+    "days_remaining": 70,
     "ytd_edge_pct": -1.78,
     "eligible_for_review": false
   },
   "reconcile": {
     "health_status": "HEALTHY_ALIGNED",
-    "csv_equity": 49518.92,
-    "broker_equity": 49573.42,
-    "diff_pct": 0.11,
-    "sessions_tracked": 14,
+    "csv_equity": 49664.83,
+    "broker_equity": 49690.79,
+    "diff_pct": 0.052,
+    "sessions_tracked": 15,
     "max_abs_diff_pct": 0.596,
     "weighted_slippage_bps": 7.1
   }

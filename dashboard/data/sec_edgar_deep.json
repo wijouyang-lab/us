@@ -1,18 +1,18 @@
 {
   "schema": "sec_edgar_deep.v1",
-  "generated_at": "2026-12-28T22:27:24Z",
-  "asof_date": "2026-12-28",
+  "generated_at": "2026-12-29T22:27:26Z",
+  "asof_date": "2026-12-29",
   "source": "SEC EDGAR Official REST XBRL API (data.sec.gov · $0 Free · edgartools-compatible)",
   "live_fetched_count": 10,
   "live_etf_holdings_exempt": [
     {
       "ticker": "UUP",
-      "weight_pct": "63.3%",
+      "weight_pct": "63.4%",
       "note": "ETF 基金豁免公司 10-Q 财报"
     },
     {
       "ticker": "SHY",
-      "weight_pct": "34.4%",
+      "weight_pct": "34.3%",
       "note": "ETF 基金豁免公司 10-Q 财报"
     }
   ],
@@ -49,9 +49,9 @@
       "net_margin_pct": 20.7,
       "fcf_b": 21.66,
       "cash_to_debt": 2.12,
-      "latest_8k_date": "2026-11-24",
-      "latest_8k_desc_zh": "其他重大事项 / 财务报表与附件",
-      "form4_count_90d": 39,
+      "latest_8k_date": "2026-12-29",
+      "latest_8k_desc_zh": "1.05",
+      "form4_count_90d": 33,
       "quality_score": 93,
       "verdict_zh": "卓越护城河 (A+)"
     },
@@ -108,7 +108,7 @@
       "cash_to_debt": 0.46,
       "latest_8k_date": "2026-11-09",
       "latest_8k_desc_zh": "其他重大事项 / 财务报表与附件",
-      "form4_count_90d": 28,
+      "form4_count_90d": 22,
       "quality_score": 87,
       "verdict_zh": "卓越护城河 (A+)"
     },
@@ -189,23 +189,23 @@
       "verdict_zh": "稳健优质 (A)"
     },
     {
-      "ticker": "CCL",
-      "cik": "0000815097",
-      "company_name": "Carnival Corp Ltd.",
-      "latest_periodic_form": "10-Q",
-      "latest_periodic_date": "2026-09-29",
-      "period_end": "2026-08-31",
+      "ticker": "BDX",
+      "cik": "0000010795",
+      "company_name": "BECTON DICKINSON & CO",
+      "latest_periodic_form": "10-K",
+      "latest_periodic_date": "2026-11-24",
+      "period_end": "2026-06-30",
       "period_freq": "Q",
-      "revenue_b": 8.44,
-      "revenue_yoy_pct": 3.5,
-      "net_margin_pct": 22.8,
-      "fcf_b": 0.7,
+      "revenue_b": 4.98,
+      "revenue_yoy_pct": 5.4,
+      "net_margin_pct": 7.6,
+      "fcf_b": 0.55,
       "cash_to_debt": 0.05,
-      "latest_8k_date": "2026-12-18",
-      "latest_8k_desc_zh": "业绩/财报发布 / 财务报表与附件",
-      "form4_count_90d": 3,
-      "quality_score": 67,
-      "verdict_zh": "稳健优质 (A)"
+      "latest_8k_date": "2026-12-09",
+      "latest_8k_desc_zh": "直接财务义务/融资 / 财务报表与附件",
+      "form4_count_90d": 16,
+      "quality_score": 59,
+      "verdict_zh": "中性观察 (B)"
     }
   ]
 }
