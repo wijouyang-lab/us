@@ -1,7 +1,24 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T13:21:39Z",
+  "generated_at": "2026-12-29T13:36:50Z",
   "market_news": [
+    {
+      "headline": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeDNlYXFIZDBXMEtSak1vNVkyV0dzbnF1Q3pMM0JpcjRsMGR4cFJDaE0welk1OFA4eUhuUGhOcWVzbHlBNmFjcDcwbi11VUgtbmFNcVlBamZ1elUyVHY5RVlpY25lckY1WEtVbkMyb3FkUURuLXJMYU1JbE5Oa1VTdkg1SWtjdTVWb0tWbjREYkJDOV9hVjRCd3B0XzRxekd4dlVVQ3Q4LVpGcDdKQmRnR0x3?oc=5",
+      "datetime": 1798550441,
+      "summary": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers FXEmpire",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
     {
       "headline": "Blackstone's global co-head of real estate David Levine on what he's buying now",
       "source": "CNBC Top News",
@@ -29,6 +46,16 @@
       "datetime": 1798549784,
       "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
       "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQXNLZ3hyTG9NZnRFZ2xiUzVxTlpHYl9zUHktcHotY2ZLS0ZEQ3F2WWpMb3A2RTYtanBaQTYzSkpCeFBrMVZ5UTl2STJoRkN1UDEzdXY0RWFReXQxWUNiV2ZEZDFZSjFYcXZIT3Q3RktkSXI0TFdyX296TUFvYVNiMW5oRnQ5UWg1a0tSbTBHaDdmZw?oc=5",
+      "datetime": 1798549646,
+      "summary": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws Yahoo Finance",
+      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -123,24 +150,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
-      "datetime": 1798543431,
-      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
@@ -162,6 +171,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
+      "datetime": 1798541067,
+      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
       "headline": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
@@ -173,22 +200,22 @@
       "sector_impacts": []
     },
     {
+      "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQVFhNmVDMk1XSEd3cmw0cnRRUnFZNDd3VkFMWm9oNkFjN2h3R182QUc5d0tGY051VUczZk43elhUNDFmaTVGc0x4c05fRGwzdEJYMFpFQW9QUjJDamZPM2h3NEFkSzlhWHRZYlNsb0dHY1lvc0NXSVllZFRpb3ZlWHFnQl82dmZ1Z3lvTTRPRzdoRXZaejFnTHpWRzZCaW1VRDh0TnhUOFJHQQ?oc=5",
+      "datetime": 1798539661,
+      "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus",
       "source": "TradingView",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOejlteWs2UWJvV19YX3YyZy1DT195VDZYMWZBdGNyaVhSWnFDdXcxMDlwSjBaZ3UzT3pucWtJTXJfUS16YjRiSHRkMW5lWXVkTlRRaURqNUZ0U0RWM0d4ZWNvZXlHRjB4ZEliMXI2V0pjZk05S2ZFNHpiWGFJZG16Vm9vaGhySGhkT0pUbkJjVHRxWjlMaE50c3RMQ0hER0k2ajV3ZG8zTFJ2Skdnc3BrQTZZR2dmYURvYUdTM0tLMWRyUVM0d3FqNW9LOGZYVlNpMFVLRFJJLVBVZ0NTaUJyb09Ed0tIUVRWd0NrTk9lemdlTmFtZFZGajFBdkRfcFNH?oc=5",
       "datetime": 1798539499,
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus TradingView",
       "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPbERQXzFfdC1hcm0teEduak9oX2lfMmtibjZ0VG0yV0FmYmtiLXJnU09BUUdIa2NGX3QtR29HYjZRdUZyTUZqVVliZGF6UWhMZGNFT20tN01lZWVpM3BQQU9UMFFRM2k1WlhYc1I2aV9NUktLOEtZQVFldE16M05mMkdrZ2FKYXg0cGtSTmx5djU2dFRJM3hfcnZLWEtGQnpyVHk1UGdqTkR1Mk4zSmtvVlIxNVhuczJUT1pTaEVmekE1M212S1pNWWVtTWlzTnViU0FySw?oc=5",
-      "datetime": 1798538461,
-      "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) The Motley Fool",
-      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -218,17 +245,6 @@
       "summary": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ0VFQmU3cHB0SEVBeXdTOXZEYlpOWFFIRWxOalVOS0hkZDF2c2k5amFZekpSa19fSFViNTNwRzRXZ01ZWExHUnJJalJZbTNQNVlwNnMwcUYzcXNMcHFXNnJOTmE2eHdZdUQ2NmUtZURBN21kekV0MHhObzVjd19TYXA1VkE5dEg5eVJTZkdhT1Ryb3V5TzFmUmVQU19JeXZFcVJBM3I3b1FtYjNRNktacUV2a2I?oc=5",
-      "datetime": 1798534562,
-      "summary": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "亚马逊在 2026 年击败了标准普尔 500 指数。2027 年它会如何重演",
       "sector_impacts": []
     },
     {
@@ -309,17 +325,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结",
-      "sector_impacts": []
-    },
-    {
-      "headline": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQOWhUazBGRWhjTl9PdGZndWlDczZxeWtBZWlTTnB2TEtXWjdhVHN5LUNJb2FtRVVwdXBqUnlkczlmbjBrT0VWdnVyTjBjRTNCTG5HNGhndzZKSkowUFVnWG9POHJXaXk2cHhVQnd5WmhLbTVP?oc=5",
-      "datetime": 1798491840,
-      "summary": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027 Investor's Business Daily",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "这些是 2027 年分析师最喜欢的 10 只标准普尔 500 指数股票",
       "sector_impacts": []
     },
     {
@@ -1551,9 +1556,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
@@ -1562,11 +1572,6 @@
           {
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1619,9 +1624,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
@@ -1630,11 +1640,6 @@
           {
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
             "reason": "科技/半导体利空承压"
           }
         ]
