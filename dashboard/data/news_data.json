@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T14:36:54Z",
+  "generated_at": "2026-12-29T14:51:34Z",
   "market_news": [
+    {
+      "headline": "Blackstone’s new real estate co-chief explains how to make data centers a safe bet",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
+      "datetime": 1798555683,
+      "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "Blackstone 新任房地产联席首席执行官解释如何使数据中心成为安全选择"
+    },
+    {
+      "headline": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+      "datetime": 1798555552,
+      "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "投资者期待美联储会议纪要，美国国债收益率上升，10年期国债收益率突破5%"
+    },
     {
       "headline": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
       "source": "24/7 Wall St.",
@@ -10,7 +30,7 @@
       "summary": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "今日标普 500 指数：投资者在股市开市前需要了解什么"
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
@@ -20,8 +40,7 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
+      "headline_cn": "今日股市：开盘时关注道琼斯指数、标准普尔 500 指数和纳斯达克指数"
     },
     {
       "headline": "Our top 10 things to watch in the stock market Tuesday",
@@ -31,7 +50,7 @@
       "summary": "Stock futures are muted this morning as Wall Street heads into the final few trading days of the year.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "周二股市最值得关注的 10 件事"
     },
     {
       "headline": "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
@@ -41,7 +60,7 @@
       "summary": "Grantor-retained annuity trusts let investors pass stock gains to heirs with little or no gift tax.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "研究发现，企业内部人士利用信托规避赠与税，并将至少 1780 亿美元转移给继承人"
     },
     {
       "headline": "Starbucks to test new food items in 2027 as turnaround gains steam",
@@ -51,24 +70,7 @@
       "summary": "Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Blackstone’s new real estate co-chief explains how to make data centers a safe bet",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
-      "datetime": 1798552692,
-      "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "随着扭亏为盈，星巴克将于 2027 年测试新食品"
     },
     {
       "headline": "BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices",
@@ -78,7 +80,17 @@
       "summary": "BTIG blamed weaker cryptocurrency prices and a recent security incident involving corporate funds for its reduced share price forecast.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "BTIG 将 Coinbase 股价目标下调 29%，理由是安全担忧和加密货币价格疲软"
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNTVU5RHlzcmpSTEFlNzV5Mzgta1BzOWR4NGFUcFNEeUg2b1FtMXM3a2dySEZFSGdoZ3RYbDVwWGIwNXVrZWpFWV9DQnJsUG40OFFmUENlZnpxNGd4VG5sWjdXdmgzVk5iUS1FejhMdHJWNi1ETFdGS1VTRVVaMDhkTGVRbUJjcHgzRk5PRUtBYmg0TS1DNHV4ZmVZXzBfbEJBVUpUV3g5aGpwZE95ekhMNmljdDM5VWNEaEltVkJrOFhsZXJRa3N4SjRpQkNiUURLb3NPRUhTUUVyMTh3dmswYVp6eWxZbVJna1hQeXY1aTA0XzNyTndnM2Z6RHg?oc=5",
+      "datetime": 1798551420,
+      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks Benzinga",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数、纳斯达克 100 指数期货下跌，因特朗普面临古巴袭击事件的强烈抵制"
     },
     {
       "headline": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
@@ -88,14 +100,7 @@
       "summary": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers FXEmpire",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "标准普尔 500 指数和纳斯达克 100 指数：科技疲软考验股市买家"
     },
     {
       "headline": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
@@ -105,17 +110,7 @@
       "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-      "datetime": 1798549784,
-      "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国袭击岛屿后，特朗普表示古巴对我们的祖国构成了“直接威胁”"
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws",
@@ -125,7 +120,7 @@
       "summary": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "今日美国股市：随着利率上升，标准普尔 500 指数期货小幅走低"
     },
     {
       "headline": "Stocks making the biggest moves premarket: IonQ, Coinbase, Broadcom & more",
@@ -135,7 +130,7 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "盘前涨幅最大的股票：IonQ、Coinbase、Broadcom 等"
     },
     {
       "headline": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again",
@@ -145,7 +140,7 @@
       "summary": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again Hungarian Conservative",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "2026 年是股市波动的一年，但道琼斯指数将再次收盘上涨"
     },
     {
       "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
@@ -155,27 +150,7 @@
       "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "油价上行直接增厚油企盈利"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "燃油成本上涨挤压航空/物流利润"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "高油价挤压居民可选消费预算"
-        }
-      ]
+      "headline_cn": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺"
     },
     {
       "headline": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
@@ -185,7 +160,7 @@
       "summary": "China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "据报道中国采购美国大豆接近2500万吨采购目标"
     },
     {
       "headline": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
@@ -195,25 +170,17 @@
       "summary": "Amazon, Meta, Navan and Shopify are among Wall Street analysts' top stock picks for 2027.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "亚马逊、Meta、Shopify：进入 2027 年华尔街分析师最喜欢的一些股票"
     },
     {
-      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
-      "datetime": 1798543431,
-      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg",
-      "sentiment": "bullish",
+      "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "datetime": 1798543170,
+      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "在美国联邦航空管理局 (FAA) 实施袭击禁令后，美国航空 (American Airlines) 暂停飞往古巴的航班至少到 1 月 2 日"
     },
     {
       "headline": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
@@ -223,18 +190,7 @@
       "summary": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-      "datetime": 1798539833,
-      "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国对古巴的空袭导致航班中断。旅行保险可以承保哪些内容",
-      "sector_impacts": []
+      "headline_cn": "摩根士丹利预计标普 500 指数将触及 8,700 点，牛市将进入下一阶段"
     },
     {
       "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
@@ -242,9 +198,9 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQVFhNmVDMk1XSEd3cmw0cnRRUnFZNDd3VkFMWm9oNkFjN2h3R182QUc5d0tGY051VUczZk43elhUNDFmaTVGc0x4c05fRGwzdEJYMFpFQW9QUjJDamZPM2h3NEFkSzlhWHRZYlNsb0dHY1lvc0NXSVllZFRpb3ZlWHFnQl82dmZ1Z3lvTTRPRzdoRXZaejFnTHpWRzZCaW1VRDh0TnhUOFJHQQ?oc=5",
       "datetime": 1798539661,
       "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) Yahoo Finance",
-      "sentiment": "neutral",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "股市最悲观的策略师预计标准普尔 500 指数将在 2027 年暴跌 33%（历史表明他可能是对的！）"
     },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus",
@@ -254,7 +210,7 @@
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus TradingView",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数期货下跌，因特朗普面临古巴袭击事件的强烈抵制 — IONQ 和 SKHY 成为焦点"
     },
     {
       "headline": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets",
@@ -264,15 +220,7 @@
       "summary": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets Nasdaq",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕"
     },
     {
       "headline": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027.",
@@ -282,7 +230,7 @@
       "summary": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "让开，唐纳德·特朗普！ 2027 年将有一位新的股市警长。"
     },
     {
       "headline": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
@@ -292,15 +240,7 @@
       "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "伊朗战争考验了加密货币。迪拜和比特币的表现如下",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        }
-      ]
+      "headline_cn": "伊朗战争考验了加密货币。迪拜和比特币的表现如下"
     },
     {
       "headline": "Wall Street ends lower as Cuba attack dampens risk appetite",
@@ -310,15 +250,7 @@
       "summary": "Wall Street ends lower as Cuba attack dampens risk appetite Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "古巴袭击削弱风险偏好，华尔街收低",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "古巴袭击削弱风险偏好，华尔街收低"
     },
     {
       "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
@@ -328,8 +260,7 @@
       "summary": "Stocks began the holiday-shortened week on a losing note, with tech heavy-hitters like Apple and Microsoft ending the day lower.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
-      "sector_impacts": []
+      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "US stock bull market under pressure as 2027 kicks off",
@@ -339,8 +270,7 @@
       "summary": "US stock bull market under pressure as 2027 kicks off Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027年伊始，美股牛市承压",
-      "sector_impacts": []
+      "headline_cn": "2027年伊始，美股牛市承压"
     },
     {
       "headline": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
@@ -350,8 +280,7 @@
       "summary": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结",
-      "sector_impacts": []
+      "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结"
     }
   ],
   "ticker_news": {
@@ -377,7 +306,8 @@
             "dir": "bullish",
             "reason": "公用事业/电力利好催化"
           }
-        ]
+        ],
+        "headline_cn": "太阳能股的选择性反弹将领先地位转向电网设备、发电和基础设施融资"
       }
     ],
     "VST": [
@@ -396,7 +326,8 @@
             "dir": "bullish",
             "reason": "公用事业/电力利好催化"
           }
-        ]
+        ],
+        "headline_cn": "2027 年 7 只具有较高上涨潜力的美国公用事业股"
       },
       {
         "headline": "3 Power Companies Caused Over Half Of Utility Fund XLU's Loss When Stocks Fell In 2025",
@@ -413,7 +344,8 @@
             "dir": "bearish",
             "reason": "公用事业/电力利空承压"
           }
-        ]
+        ],
+        "headline_cn": "2025 年股市下跌时，公用事业基金 XLU 一半以上的损失是由 3 家电力公司造成的"
       },
       {
         "headline": "Bloom Energy vs. Vistra: Which Energy Stock Is a Better Buy for 2027?",
@@ -436,7 +368,8 @@
             "dir": "bullish",
             "reason": "数据中心用电拉动电力公用事业"
           }
-        ]
+        ],
+        "headline_cn": "Bloom Energy 与 Vistra：2027 年哪只能源股更值得买入？"
       },
       {
         "headline": "Prediction: Vistra's Amazon Deal Could Start Changing the Story in 2027.",
@@ -446,7 +379,8 @@
         "summary": "A long-term customer that helps finance new reactors could change how Wall Street values this power producer's nuclear assets.",
         "sentiment": "neutral",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "预测：瑞致达与亚马逊的交易可能会在 2027 年开始改变局面。"
       },
       {
         "headline": "New Era Energy & Digital: Gaining Momentum But High Risk For A Rental Model (Rating Upgrade)",
@@ -456,7 +390,8 @@
         "summary": "New Era Energy & Digital secured 207 MW of power and a 180 MW, 15-year lease averaging $348 million annually, against $720 million in IT obligations.",
         "sentiment": "bullish",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "新时代能源与数字化：租赁模式势头强劲但风险较高（评级上调）"
       },
       {
         "headline": "MarketBeat Week in Review - 12/21 - 12/25",
@@ -485,7 +420,8 @@
             "dir": "bullish",
             "reason": "可选消费/汽车利好催化"
           }
-        ]
+        ],
+        "headline_cn": "MarketBeat 一周回顾 - 12/21 - 12/25"
       },
       {
         "headline": "Investors Heavily Search Vistra Corp. (VST): Here is What You Need to Know",
@@ -495,7 +431,8 @@
         "summary": "Vistra (VST) has received quite a bit of attention from Zacks.com users lately. Therefore, it is wise to be aware of the facts that can impact the stock's prospects.",
         "sentiment": "neutral",
         "market_relevant": true,
-        "sector_impacts": []
+        "sector_impacts": [],
+        "headline_cn": "投资者热衷于搜索瑞致达公司（VST）：以下是您需要了解的内容"
       },
       {
         "headline": "X-Energy (XE) Catches the Santa Claus Rally Wave",
@@ -1153,204 +1090,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
-    "top_bullish": [],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "古巴袭击削弱风险偏好，华尔街收低",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "古巴袭击削弱风险偏好，华尔街收低",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "油价上行直接增厚油企盈利"
-          },
-          {
-            "dir": "bearish",
-            "title": "伊朗战争考验了加密货币。迪拜和比特币的表现如下",
-            "reason": "能源/原油利空承压"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "燃油成本上涨挤压航空/物流利润"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Starbucks to test new food items in 2027 as turnaround gains steam",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "高油价挤压居民可选消费预算"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }
