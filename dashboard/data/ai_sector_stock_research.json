@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-29T09:06:45Z",
+  "generated_at": "2026-12-29T09:13:47Z",
   "asof_date": "2026-12-28",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -87,7 +87,7 @@
   },
   "news_sector_catalysts": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 9,
+    "sectors_covered": 8,
     "top_bullish": [
       {
         "ticker": "XLK",
@@ -97,6 +97,11 @@
         "net_score": 3,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+            "reason": "科技/半导体利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
@@ -105,11 +110,6 @@
             "dir": "bullish",
             "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
             "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bullish",
-            "title": "道琼斯指数、标准普尔 500 指数期货下跌，纳斯达克期货因古巴袭击而隔夜上涨 — DIA、IONQ、USAR、AZN 成为焦点",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -168,20 +168,6 @@
         ]
       },
       {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      },
-      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -219,6 +205,11 @@
         "net_score": 3,
         "sample_headlines": [
           {
+            "dir": "bearish",
+            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+            "reason": "科技/半导体利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
@@ -227,11 +218,6 @@
             "dir": "bullish",
             "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
             "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bullish",
-            "title": "道琼斯指数、标准普尔 500 指数期货下跌，纳斯达克期货因古巴袭击而隔夜上涨 — DIA、IONQ、USAR、AZN 成为焦点",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -364,15 +350,9 @@
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLRE": {
         "ticker": "XLRE",
@@ -390,7 +370,7 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.82%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.43、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 62分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 36分)、原材料(XLB 45分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 76.82%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 12.39%、PCR(OI) 0.43、Put/Call Wall 位于 $685.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 66分)、能源(XLE 62分)、必选消费(XLP 62分)，承压板块为 信息技术 (科技)(XLK 36分)、原材料(XLB 47分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -1106,27 +1086,21 @@
       "ret_63d_pct": 0.81,
       "rel_spy_63d_pct": 4.34,
       "above_sma200": false,
-      "composite_score": 45.3,
+      "composite_score": 47.1,
       "rating": "UNDERWEIGHT",
       "rating_zh": "低配 Underweight",
       "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 39.4,
         "macro": 76.0,
-        "news": 39.0,
+        "news": 50.0,
         "options": 29.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "samples": [
-          {
-            "dir": "bearish",
-            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
+        "bearish_count": 0,
+        "net_score": 0,
+        "samples": []
       },
       "options_snapshot": {
         "expiry": "2027-01-22",
@@ -1143,7 +1117,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 原材料",
       "bull_thesis_zh": "短期5日动能 +1.9%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.2%)，趋势资金尚未全面回流；近24h新闻出现 1 条行业利空线索；期权看跌偏斜偏陡 (+9.61%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±4.65% (IV 18.13%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.2%)，趋势资金尚未全面回流；期权看跌偏斜偏陡 (+9.61%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±4.65% (IV 18.13%)。",
       "key_levels": {
         "close": 49.87,
         "put_wall": 49.0,
@@ -1179,6 +1153,11 @@
         "net_score": 3,
         "samples": [
           {
+            "dir": "bearish",
+            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+            "reason": "科技/半导体利空承压"
+          },
+          {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
@@ -1187,11 +1166,6 @@
             "dir": "bullish",
             "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
             "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bullish",
-            "title": "道琼斯指数、标准普尔 500 指数期货下跌，纳斯达克期货因古巴袭击而隔夜上涨 — DIA、IONQ、USAR、AZN 成为焦点",
-            "reason": "科技/半导体利好催化"
           }
         ]
       },
