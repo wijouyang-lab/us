@@ -145,6 +145,7 @@
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
       <button type="button" class="ctrl-btn" data-sa="blackswan">🌪️ 黑天鹅压力测试 (1万次)</button>
       <button type="button" class="ctrl-btn" data-sa="blueprint">📋 全天候实盘指令单 &amp; 税后</button>
+      <button type="button" class="ctrl-btn" data-sa="aievent">⚡ AI事件催化选股 (双锁)</button>
       <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 12强深度投委会</button>
       <button type="button" class="ctrl-btn" data-sa="catalyst">📅 财报催化剂与期权雷达</button>
       <button type="button" class="ctrl-btn" data-sa="alpaca3">🏦 Alpaca 3账户实盘赛马</button>
@@ -1740,8 +1741,8 @@ function initCurveChart(race){
     BENCHMARK:['传统基准','archived'],
     OUR_QUANT:['⚔️ 自研量化','active'],
   };
-  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], bsData=null, ew6Data=null, curTab='overview';
-  let allocWeights=null, allocCap=50000, ew6Cap=50000, holdSubTab='buffett', icFilter='ALL';
+  let arenaData=null, dcfData=null, ledgerData=null, icMemoData=null, catData=null, alpaca3Data=null, alpaca3Hist=[], bsData=null, ew6Data=null, aiEvData=null, curTab='overview';
+  let allocWeights=null, allocCap=50000, ew6Cap=50000, holdSubTab='buffett', icFilter='ALL', evFilter='ALL';
   const wrap=document.getElementById('schoolsArenaWrap');
   const kpiEl=document.getElementById('schoolsArenaKpis');
   const metaEl=document.getElementById('schoolsArenaMeta');
@@ -2426,6 +2427,60 @@ function initCurveChart(race){
       wrap.querySelectorAll('button[data-ecap]').forEach(b=>{
         b.addEventListener('click',()=>{ ew6Cap=Number(b.dataset.ecap)||50000; if(capIn) capIn.value=ew6Cap; renderEw6Orders(); });
       });
+    } else if(curTab==='aievent'){
+      if(!aiEvData||!aiEvData.catalysts){
+        wrap.innerHTML='<div style="padding:14px" class="muted">暂无 AI 事件催化选股雷达数据。</div>';
+        return;
+      }
+      const cats=aiEvData.catalysts||[];
+      const macs=aiEvData.macro_calendar||[];
+      const bt=aiEvData.phase105_backtest_summary||[];
+      const fDefs=[
+        ['ALL',`全部事件标的 (${cats.length})`],
+        ['RESONANCE','🟢 双锁共振/趋势健康'],
+        ['AI_POWER','⚡ AI电力/算力'],
+        ['DEFENSE_AI','🛡️ 军工/国防'],
+        ['FDA_BIOTECH','🧬 FDA/医药'],
+        ['SPINOFF_AI','🏢 分拆/并购/宏观'],
+      ];
+      const fBtns=fDefs.map(([k,lbl])=>`<button type="button" class="ctrl-btn ${evFilter===k?'on':''}" data-evf="${esc(k)}">${esc(lbl)}</button>`).join('');
+      const vis=evFilter==='ALL'?cats:(evFilter==='RESONANCE'?cats.filter(c=>c.verdict_code==='DUAL_LOCK_RESONANCE'||c.verdict_code==='CATALYST_TREND_OK'):(evFilter==='SPINOFF_AI'?cats.filter(c=>c.category==='SPINOFF_AI'||c.category==='MA_FINANCE'||c.category==='MACRO_VOL'):cats.filter(c=>c.category===evFilter)));
+
+      const btCards=bt.map(b=>`<div class="kpi" style="padding:7px 9px"><div class="k">${esc(b.name_zh)}</div><div class="v" style="font-size:13.5px">盲测 SR ${fNum(b.oos_sr,3)} · 2026 ${fPct(b.y2026_pct,1)}</div><div class="muted small">10Y年化 ${fPct(b.cagr_pct,1)} · 最大回撤 ${fPct(b.mdd_pct,1)}</div></div>`).join('');
+      const macTrs=macs.map(m=>`<tr><td><strong>${esc(m.date)}</strong></td><td><strong>${esc(m.event_zh)}</strong></td><td class="muted">${esc(m.prev)}</td><td style="white-space:normal">${esc(m.impact_zh)}</td><td>${(m.beneficiaries||[]).map(t=>`<span class="badge baseline" style="margin-right:3px">${esc(t)}</span>`).join('')}</td></tr>`).join('');
+      const evCards=vis.map(c=>{
+        const vCls=c.verdict_code==='DUAL_LOCK_RESONANCE'?'active':(c.verdict_code==='CATALYST_TREND_OK'?'challenger':(c.verdict_code==='OVEREXTENDED_WAIT_DIP'?'margin':'baseline'));
+        const rTags=(c.resonance_tags||[]).map(t=>`<span class="badge active" style="margin-left:4px">${esc(t)}</span>`).join('');
+        return `<div style="border:1px solid rgba(148,163,184,.30);border-radius:12px;padding:12px 14px;background:rgba(148,163,184,.04)">`
+          +`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">`
+          +`<div><strong style="font-size:15px">${esc(c.ticker)} · ${esc(c.name_zh)}</strong> <span class="badge ${vCls}">${esc(c.verdict_zh)}</span> <span class="badge baseline">${esc(c.category_zh)}</span>${rTags}</div>`
+          +`<div class="small muted">📅 催化窗口：<strong>${esc(c.catalyst_date)}</strong>（${esc(c.status_zh)}）</div>`
+          +`</div>`
+          +`<div class="small" style="font-weight:750;margin-bottom:6px;color:#b91c1c">⚡ ${esc(c.event_title_zh)}</div>`
+          +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-bottom:8px">`
+          +`<div class="kpi" style="padding:6px 8px"><div class="k">最新收盘</div><div class="v" style="font-size:13px">${c.close_usd!=null?'$'+fNum(c.close_usd,2):'—'}</div></div>`
+          +`<div class="kpi" style="padding:6px 8px"><div class="k">6M 涨跌</div><div class="v" style="font-size:13px;color:${colRet(c.rs_6m_pct)}">${fPct(c.rs_6m_pct,1)}</div></div>`
+          +`<div class="kpi" style="padding:6px 8px"><div class="k">距 MA200 (趋势锁)</div><div class="v" style="font-size:13px;color:${colRet(c.dist_sma200_pct)}">${fPct(c.dist_sma200_pct,1)}</div></div>`
+          +`<div class="kpi" style="padding:6px 8px"><div class="k">年化残差 IR</div><div class="v" style="font-size:13px;color:${colRet(c.resid_ir_ann)}">${c.resid_ir_ann!=null?fNum(c.resid_ir_ann,2):'—'}</div></div>`
+          +`<div class="kpi" style="padding:6px 8px"><div class="k">SEC 毛利/资产</div><div class="v" style="font-size:13px">${c.sec_gpa_pct!=null?fNum(c.sec_gpa_pct,1)+'%':'—'}</div></div>`
+          +`</div>`
+          +`<div class="small" style="line-height:1.55">`
+          +`<div><strong>🔗 传导机制：</strong>${esc(c.mechanism_zh)}</div>`
+          +`<div class="muted"><strong>⚖️ 定价评估：</strong>${esc(c.priced_in_zh)}</div>`
+          +`<div style="color:#b91c1c;margin-top:3px"><strong>🛑 证伪红线 (Kill Criteria)：</strong>${esc(c.kill_criteria_zh)} <span class="muted">｜ 来源：${esc(c.source_zh)}</span></div>`
+          +`</div></div>`;
+      }).join('');
+
+      wrap.innerHTML=`<div style="padding:12px 16px">`
+        +`<div class="note" style="margin:0 0 10px;padding:8px 12px 8px 32px;font-size:12.5px"><strong>🧪 科学定位：事件催化板块到底有没有用？</strong> ${esc(aiEvData.empirical_backtest_verdict_zh||'')}</div>`
+        +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:12px">${btCards}</div>`
+        +`<div class="small" style="font-weight:800;margin-bottom:6px">📅 未来 30 天高冲击美国宏观硬日期事件（FXStreet / Bigdata.com 实时抓取）：</div>`
+        +`<div style="margin-bottom:12px;overflow-x:auto"><table><thead><tr><th>日期</th><th>高冲击宏观事件</th><th>前值参考</th><th>传导逻辑</th><th>直接受益标的</th></tr></thead><tbody>${macTrs}</tbody></table></div>`
+        +`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="small muted">筛选事件催化方向：</span>${fBtns}</div>`
+        +`<div style="display:flex;flex-direction:column;gap:10px">${evCards}</div>`
+        +`<div class="muted small" style="margin-top:10px">📚 数据源：${esc((aiEvData.data_sources||[]).join(' · '))}（截面 ${esc(aiEvData.asof_date||'—')} · 仅研究与卫星参考，不改冻结主户 X16_THERM）</div>`
+        +`</div>`;
+      wrap.querySelectorAll('button[data-evf]').forEach(b=>{ b.addEventListener('click',()=>{ evFilter=b.dataset.evf; render(); }); });
     }
   }
 
@@ -2460,6 +2515,7 @@ function initCurveChart(race){
     fetch('./dashboard/data/multi_school_broker_history.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),
     fetch('./dashboard/data/blackswan_stress_lab.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ew6_allweather_execution_sheet.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([a,d,l,m,c,ap,ah,bs,ew6])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; bsData=bs; ew6Data=ew6; render(); }).catch(()=>{ render(); });
+    fetch('./dashboard/data/ai_event_catalyst_radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([a,d,l,m,c,ap,ah,bs,ew6,aiev])=>{ arenaData=a; dcfData=d; ledgerData=l; icMemoData=m; catData=c; alpaca3Data=ap; alpaca3Hist=Array.isArray(ah)?ah:[]; bsData=bs; ew6Data=ew6; aiEvData=aiev; render(); }).catch(()=>{ render(); });
 })();
 </script></body></html>
