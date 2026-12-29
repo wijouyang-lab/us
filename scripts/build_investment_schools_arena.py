@@ -322,6 +322,7 @@ def main() -> int:
     p118 = pd.read_csv(SCRATCH / "phase118_preearn_2ndderiv_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p121 = pd.read_csv(SCRATCH / "phase121_global_ls_cta_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p124 = pd.read_csv(SCRATCH / "phase124_9school_0beta_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p128 = pd.read_csv(SCRATCH / "phase128_final_winners_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
     super13f_live = json.loads(f13_live_path.read_text(encoding="utf-8")) if f13_live_path.exists() else []
 
@@ -396,6 +397,13 @@ def main() -> int:
     r_m124_diamond_v3 = p124["M124_1X_DIAMOND_V3_APEX"]
     r_m124_pure_0x16 = p124["M124_1X_PURE_0X16_9SC"]
     r_m124_purealpha_v4 = p124["M124_OV_PURE_ALPHA_V4"]
+    r_0mom_4master_0b = p128["S128_0MOM_4MASTER_0BETA"]
+    r_0mom_secn_pod = p128["S128_0MOM_SECN_POD"]
+    r_dual_ortho_0b_v5 = p128["S128_DUAL_ORTHO_0BETA_V5"]
+    r_m128_sharpe_v5 = p128["M128_1X_SHARPE_KING_V5"]
+    r_m128_diamond_v4 = p128["M128_1X_DIAMOND_V4_APEX"]
+    r_m128_pure_0x16_v5 = p128["M128_1X_PURE_0X16_V5"]
+    r_m128_purealpha_v5 = p128["M128_OV_PURE_ALPHA_V5"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -550,6 +558,15 @@ def main() -> int:
         ("SCHOOL_2ND_DERIV_FUND_0MOM", "📐 二阶基本面拐点 · SEC 财报加速度 (0动量)", "VALUE", r_2nd_deriv_fund,
          "纯基本面二阶导数(ΔGPA+ΔCFQ+ΔSUE+ΔOpM-ΔSloan) Top-20季度低换手，完全不用价格动量，专抓基本面向上拐点",
          "纯基本面零动量 10Y年化 +17.9% / 盲测夏普 0.594 超越SPY(0.447) / 搭配质量层级2022熊市仅 -0.8%", "满仓股票无择时，2020新冠随大盘回撤"),
+        ("SCHOOL_0MOM_4MASTER_0BETA", "⚖️ 零动量四大师价值会计零贝塔 (0%动量/1.0x)", "HEDGE", r_0mom_4master_0b,
+         "0%价格动量！25%巴菲特护城河+25%格林布拉特+25%芒格回购食人族+25%Fama-French×Novy-Marx×Sloan五因子，季度调仓对冲63日动态贝塔SPY（满额扣分红+75bps融券）",
+         "与动量零贝塔V4呈负相关(c=-0.06)且与X16零相关(+0.01)！2020新冠+1.2% / 2022熊市+7.7% / 2025关税+1.4%三连危机全正收益 / 10年全胜(10/10)！", "严格1.0x纯市场中性，绝对年化(+5.5%)温和，专为与动量零贝塔双极正交而生"),
+        ("SCHOOL_0MOM_SECN_POD", "🏛️ Citadel式零动量行业中性会计 Pod (0市场/0行业贝塔)", "HEDGE", r_0mom_secn_pod,
+         "11大GICS行业内各自做多前3强纯SEC会计/质量/保守投资龙头，1:1对冲对应行业ETF(XLK/XLF/XLE等)，彻底剥离大盘与行业贝塔（季度超低换手）",
+         "样本内外零衰减(IS 0.517→OOS 0.488)！2020新冠+1.9% / 2022+0.6% / 2025关税+1.1%三连黑天鹅全正收益 / 回撤仅 -5.0% / 与X16相关性仅+0.07", "单条Pod收益波动均偏低(+4.0%/yr)，机构多经理模式下作为极低相关底座"),
+        ("SCHOOL_DUAL_ORTHO_0BETA_V5", "⚡ 双极正交真·零贝塔 V5 (50%动量零贝塔 + 50%零动量四大师)", "HEDGE", r_dual_ortho_0b_v5,
+         "零参数50/50等权融合两大负相关(c=-0.06)零贝塔体系：50%九流派动量零贝塔V4 + 50%四大师零动量价值会计零贝塔（严格1.0x零保证金、满额扣分红+融券）",
+         "教科书级马科维茨正交奇迹！单体10Y夏普从1.245飙升至 1.489（盲测1.379）/ 最大回撤砍半至 -4.3% / 卡玛1.91 / Sortino 2.18 / cSPY -0.01 / 2020+1.3% / 2022+5.4% / 2025+0.6% / 10年全胜！", "需融券做空SPY与MDY，大牛市单边弹性温和(+8.3%)"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -603,18 +620,18 @@ def main() -> int:
     # Compute cross-school synergy recipes (deduplicated: 14 distinct non-overlapping tier champions)
     synergies = []
     for nm, s_blend, desc in [
-        ("🏆 严格 1.0x 零保证金终极夏普王 V4（10Y夏普 1.592 / 盲测 1.342 / 10/10全胜！）：65% P96A全天候 + 35% 九流派大中盘零贝塔V4",
-         r_m124_sharpe_apex,
-         "严格 ≤1.0x 零保证金！逼近 1.60 历史天花板（10Y夏普 1.592 / 卡玛 2.30 / 最大回撤 -5.37% / 2020新冠 +0.98% / 2022 +0.91% / 10年全胜！）"),
-        ("💎 严格 1.0x 钻石堡垒 V3 Apex（全库卡玛王 2.60 / 最大回撤 -4.16% / 10/10全胜！）：50% P96A + 35% 九流派零贝塔V4 + 10% 负贝塔 + 5% VIXM",
-         r_m124_diamond_v3,
-         "严格 ≤1.0x 零保证金！10Y夏普 1.538 / 盲测 1.356 / 卡玛 2.60 历史第一 / 2020新冠 +2.45% / 2022 +1.95% / 2025关税仅 -3.05% / 10年全胜！"),
-        ("🏛️ 纯大师 0-X16 终极突破 1.0x（0%自研量化破 1.518 夏普 / 盲测 1.387 / 卡玛 2.55！）：45% 纯大师全天候 + 40% 九流派零贝塔 + 15% 负贝塔",
-         r_m124_pure_0x16,
-         "完全零X16自研量化、零保证金、零加密！10Y夏普 1.518 / 盲测 1.387 / 最大回撤仅 -4.50% / 2022 +3.05% / 10年全胜！"),
-        ("👑 桥水 Pure Alpha 4.0 · 终极钻石叠层（10Y夏普 1.570 / 盲测 1.367 / 年化 +16.8% / 10/10全胜！）：钻石底仓 + 60% 九流派零贝塔V4叠层",
-         r_m124_purealpha_v4,
-         "满额扣SPY/MDY分红与75bps融券！10Y夏普 1.570 / 年化 +16.8% / 卡玛 2.28 / Sortino 1.50 / 2020新冠 +3.11% / 2022 +1.31% / 10年全胜！"),
+        ("🏆 严格 1.0x 零保证金终极夏普王 V5（10Y夏普 1.690 / 盲测 1.431 / 10/10全胜！）：50% P96A全天候 + 50% 双极正交零贝塔V5",
+         r_m128_sharpe_v5,
+         "严格 ≤1.0x 零保证金！动量+零动量双极正交将1.0x夏普从1.592推至 1.690 / 盲测 1.431 / 3x滑点+2x融券拷打仍达1.434 / 最大回撤仅 -4.2% / 卡玛2.51 / 2020+1.1% / 2022+2.6% / 10年全胜！"),
+        ("💎 严格 1.0x 钻石堡垒 V4 Apex（历史首次突破 3.0 卡玛 3.04 / 回撤仅 -3.1% / 10/10全胜！）：40% P96A + 45% 双极零贝塔V5 + 10% 负贝塔 + 5% VIXM",
+         r_m128_diamond_v4,
+         "严格 ≤1.0x 零保证金！10Y夏普 1.613 / 盲测 1.421 / 卡玛 3.04 历史新纪元 / 10年最大回撤击穿4%仅 -3.1% / 2020新冠+2.4% / 2022+3.3% / 2025关税仅-0.7% / 10年全胜！"),
+        ("🏛️ 纯大师 0-X16 终极突破 V5 1.0x（0%自研量化破 1.622 夏普 / 盲测 1.444 / 卡玛 2.73！）：40% 纯大师全天候 + 50% 双极零贝塔V5 + 10% 负贝塔",
+         r_m128_pure_0x16_v5,
+         "完全零X16自研量化、零保证金、零加密！10Y夏普 1.622 / 盲测 1.444 / 最大回撤仅 -3.8% / 2022 +4.0% / 3x滑点拷打仍达1.382 / 10年全胜！"),
+        ("👑 桥水 Pure Alpha 5.0 · 双极正交叠层（历史首次盲测破 1.502 / 10Y夏普 1.666 / 10/10全胜！）：钻石V4底仓 + 60% 双极零贝塔V5叠层",
+         r_m128_purealpha_v5,
+         "满额扣SPY/MDY分红与75bps融券！盲测夏普 1.502 历史首次破1.50大关 / 年化+13.0% / 回撤仅-5.1% / Sortino 2.31 / 2020+3.1% / 2022+5.3% / 2025-0.9% / 10年全胜！"),
         ("🤖 12支柱纯因果等风险平价 ERC12（零人工权重！最大回撤 -4.27% / 卡玛 2.37 / 10/10全胜！）：12大正交1.0x支柱按126日协方差自动配权",
          r_erc12_1x,
          "100%纯算法零静态拟合！10Y夏普 1.417 / 盲测 1.212 / 回撤仅 -4.27% / 2020新冠 +0.94% / 2022 +1.16% / 10年全胜！"),
@@ -1049,6 +1066,9 @@ def main() -> int:
         ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D曲面多波盾(VIXM)", "HEDGE", "#7c2d12", 0, r_4d_vix_shield),
         ("SCHOOL_9SCHOOL_0BETA_V4", "⚖️ 九流派零贝塔V4(1x)", "HEDGE", "#0c4a6e", 0, r_9sc_0beta_v4),
         ("SCHOOL_2ND_DERIV_FUND_0MOM", "📐 二阶财报拐点(0动量)", "VALUE", "#166534", 0, r_2nd_deriv_fund),
+        ("SCHOOL_0MOM_4MASTER_0BETA", "⚖️ 零动量四大师零贝塔", "HEDGE", "#065f46", 0, r_0mom_4master_0b),
+        ("SCHOOL_0MOM_SECN_POD", "🏛️ 零动量行业中性Pod", "HEDGE", "#1e3a8a", 0, r_0mom_secn_pod),
+        ("SCHOOL_DUAL_ORTHO_0BETA_V5", "⚡ 双极正交零贝塔V5(1.49)", "HEDGE", "#7c2d12", 0, r_dual_ortho_0b_v5),
     ]
     allocator_monthly = {
         "dates": m_dates,
