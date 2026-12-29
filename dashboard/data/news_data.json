@@ -1,7 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T09:13:44Z",
+  "generated_at": "2026-12-29T09:22:40Z",
   "market_news": [
+    {
+      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
+      "datetime": 1798535667,
+      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
     {
       "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
       "source": "CNBC Top News",
@@ -11,16 +29,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ0VFQmU3cHB0SEVBeXdTOXZEYlpOWFFIRWxOalVOS0hkZDF2c2k5amFZekpSa19fSFViNTNwRzRXZ01ZWExHUnJJalJZbTNQNVlwNnMwcUYzcXNMcHFXNnJOTmE2eHdZdUQ2NmUtZURBN21kekV0MHhObzVjd19TYXA1VkE5dEg5eVJTZkdhT1Ryb3V5TzFmUmVQU19JeXZFcVJBM3I3b1FtYjNRNktacUV2a2I?oc=5",
-      "datetime": 1798534562,
-      "summary": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
       "sector_impacts": []
     },
     {
@@ -48,24 +56,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
-      "datetime": 1798532572,
-      "summary": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     },
@@ -426,6 +416,30 @@
           "name_zh": "能源",
           "dir": "bullish",
           "reason": "能源/原油利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYmNuZE5BdkZkcWdCa0pjNzNjWDdvTWpOZkNWblV5ZjdpTW0zajl5QjlWYTd2S3FnbEJ0SzBoSlRfc0tIOVQ1QjVuLVVlUzhtci1ROVFfRnI5NFRualpJUnZWSEhoWURweWxFeWQzcGNPdXFhaUVhbmpDay0xOFd2SjFoNVhidjlmZllNY0p6dE1LQQ?oc=5",
+      "datetime": 1798474800,
+      "summary": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls Nasdaq",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
         }
       ]
     },
@@ -1591,24 +1605,24 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
+    "sectors_covered": 9,
     "top_bullish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 2,
-        "net_score": 3,
+        "bearish_count": 3,
+        "net_score": 2,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
-            "reason": "科技/半导体利空承压"
-          },
           {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+            "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bullish",
@@ -1672,6 +1686,20 @@
         ]
       },
       {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 0,
@@ -1705,18 +1733,18 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 5,
-        "bearish_count": 2,
-        "net_score": 3,
+        "bearish_count": 3,
+        "net_score": 2,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
-            "reason": "科技/半导体利空承压"
-          },
           {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+            "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bullish",
@@ -1854,9 +1882,15 @@
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "为什么今天美国稀土股票上涨而标准普尔 500 指数下跌",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
       },
       "XLRE": {
         "ticker": "XLRE",
