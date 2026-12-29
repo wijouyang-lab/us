@@ -43,7 +43,7 @@ def test_daily_catalyst_workflow_safety_rails():
     wf = (ROOT / ".github" / "workflows" / "daily-catalyst-and-ew6-refresh.yml").read_text(encoding="utf-8")
     assert "group: daily-catalyst-ew6-refresh" in wf
     assert "cancel-in-progress: false" in wf
-    assert "git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json" in wf
+    assert "git add dashboard/data/ew6_allweather_execution_sheet.json dashboard/data/ew8_purecash_execution_sheet.json dashboard/data/ai_event_catalyst_radar.json" in wf
     assert "git add ." not in wf
     assert "git add -A" not in wf
     assert "--force" not in wf
