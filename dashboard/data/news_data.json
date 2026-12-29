@@ -1,7 +1,77 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T12:58:49Z",
+  "generated_at": "2026-12-29T13:06:49Z",
   "market_news": [
+    {
+      "headline": "Treasury yields rise as investors look ahead to Fed minutes",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+      "datetime": 1798549573,
+      "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again",
+      "source": "Hungarian Conservative",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0SkFKc2pxSklKMkZEX3BtS1pIemlfUFFZbi1fZmpaWDNrOTNJNHh6eDVlOE9qM243SVB4UjluVk5wdU4zOHVoTWk0SmJkUXp3N0FLUTJXUUw4Z2daMTdJdjhHRWVudmNjRzNFNUQtOEtzdEhVOUxwVUFLWQ?oc=5",
+      "datetime": 1798549333,
+      "summary": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again Hungarian Conservative",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Blackstone's global co-head of real estate David Levine on what he's buying now",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
+      "datetime": 1798549332,
+      "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+      "datetime": 1798549211,
+      "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "油价上行直接增厚油企盈利"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "燃油成本上涨挤压航空/物流利润"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "高油价挤压居民可选消费预算"
+        }
+      ]
+    },
+    {
+      "headline": "BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
+      "datetime": 1798549199,
+      "summary": "BTIG cited weaker cryptocurrency prices and a recent security incident involving corporate funds.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
       "source": "CNBC Top News",
@@ -10,17 +80,6 @@
       "summary": "China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Treasury yields rise as investors await Fed Minutes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-      "datetime": 1798548403,
-      "summary": "",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "投资者等待美联储会议纪要，国债收益率上升",
       "sector_impacts": []
     },
     {
@@ -183,17 +242,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ0VFQmU3cHB0SEVBeXdTOXZEYlpOWFFIRWxOalVOS0hkZDF2c2k5amFZekpSa19fSFViNTNwRzRXZ01ZWExHUnJJalJZbTNQNVlwNnMwcUYzcXNMcHFXNnJOTmE2eHdZdUQ2NmUtZURBN21kekV0MHhObzVjd19TYXA1VkE5dEg5eVJTZkdhT1Ryb3V5TzFmUmVQU19JeXZFcVJBM3I3b1FtYjNRNktacUV2a2I?oc=5",
-      "datetime": 1798534562,
-      "summary": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027 The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "亚马逊在 2026 年击败了标准普尔 500 指数。2027 年它会如何重演",
-      "sector_impacts": []
-    },
-    {
       "headline": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
       "source": "Nasdaq",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPX0tuMWdJZndYSUlsSjE4NTBVZ2d2WE1zaGo1ZEtHV0hIUFhDV1pPd0lmX3RtT1VZQm1nVE1QR1ljWTlxVWVlY3lZcGg3R2k5UDZQSExrbF9hTXQzVExFelZUY2VXenlYd1B2T0xYV09KX2hFelZuWHVxSVFXWU9lckdWaTQ?oc=5",
@@ -208,36 +256,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-      "datetime": 1798521451,
-      "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "油价上行直接增厚油企盈利"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "燃油成本上涨挤压航空/物流利润"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "高油价挤压居民可选消费预算"
         }
       ]
     },
@@ -377,48 +395,6 @@
           "name_zh": "金融",
           "dir": "bullish",
           "reason": "金融/券商利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-      "source": "CNBC Finance",
-      "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-      "datetime": 1798479071,
-      "summary": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "从人工智能押注到石油冲击：六张图表中的动荡 2026 年",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/nvidia-may-be-a-coiled-spring-heres-how-mike-khouw-is-trading-it.html",
-      "datetime": 1798477161,
-      "summary": "Nvidia could be the surprise 'contrarian' pick of 2027",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "Nvidia 可能是一个螺旋弹簧。以下是 Mike Khouw 的交易方式",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
         }
       ]
     }
@@ -1578,9 +1554,9 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1596,30 +1572,6 @@
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
             "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "能源/原油利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "油价上行直接增厚油企盈利"
-          },
-          {
-            "dir": "bullish",
-            "title": "从人工智能押注到石油冲击：六张图表中的动荡 2026 年",
-            "reason": "能源/原油利好催化"
           }
         ]
       },
@@ -1686,9 +1638,9 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 3,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1743,24 +1695,19 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 2,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "能源/原油利空承压"
-          },
           {
             "dir": "bullish",
             "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
             "reason": "油价上行直接增厚油企盈利"
           },
           {
-            "dir": "bullish",
-            "title": "从人工智能押注到石油冲击：六张图表中的动荡 2026 年",
-            "reason": "能源/原油利好催化"
+            "dir": "bearish",
+            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
+            "reason": "能源/原油利空承压"
           }
         ]
       },
