@@ -1,306 +1,202 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T14:06:51Z",
+  "generated_at": "2026-12-29T14:10:19Z",
   "market_news": [
     {
-      "headline": "Starbucks to test new food items in 2027 as turnaround gains steam",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
-      "datetime": 1798552985,
-      "summary": "Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Blackstone’s new real estate co-chief explains how to make data centers a safe bet",
-      "source": "CNBC Top News",
+      "headline": "Blackstone's global co-head of real estate David Levine on what he's buying now",
+      "source": "CNBC",
       "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
-      "datetime": 1798552692,
+      "datetime": 1798549332,
       "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
     {
-      "headline": "BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
-      "datetime": 1798551611,
-      "summary": "BTIG blamed weaker cryptocurrency prices and a recent security incident involving corporate funds for its reduced share price forecast.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNTVU5RHlzcmpSTEFlNzV5Mzgta1BzOWR4NGFUcFNEeUg2b1FtMXM3a2dySEZFSGdoZ3RYbDVwWGIwNXVrZWpFWV9DQnJsUG40OFFmUENlZnpxNGd4VG5sWjdXdmgzVk5iUS1FejhMdHJWNi1ETFdGS1VTRVVaMDhkTGVRbUJjcHgzRk5PRUtBYmg0TS1DNHV4ZmVZXzBfbEJBVUpUV3g5aGpwZE95ekhMNmljdDM5VWNEaEltVkJrOFhsZXJRa3N4SjRpQkNiUURLb3NPRUhTUUVyMTh3dmswYVp6eWxZbVJna1hQeXY1aTA0XzNyTndnM2Z6RHg?oc=5",
-      "datetime": 1798551420,
-      "summary": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks Benzinga",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeDNlYXFIZDBXMEtSak1vNVkyV0dzbnF1Q3pMM0JpcjRsMGR4cFJDaE0welk1OFA4eUhuUGhOcWVzbHlBNmFjcDcwbi11VUgtbmFNcVlBamZ1elUyVHY5RVlpY25lckY1WEtVbkMyb3FkUURuLXJMYU1JbE5Oa1VTdkg1SWtjdTVWb0tWbjREYkJDOV9hVjRCd3B0XzRxekd4dlVVQ3Q4LVpGcDdKQmRnR0x3?oc=5",
-      "datetime": 1798550441,
-      "summary": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers FXEmpire",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "datetime": 1798549910,
-      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-      "datetime": 1798549784,
-      "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQXNLZ3hyTG9NZnRFZ2xiUzVxTlpHYl9zUHktcHotY2ZLS0ZEQ3F2WWpMb3A2RTYtanBaQTYzSkpCeFBrMVZ5UTl2STJoRkN1UDEzdXY0RWFReXQxWUNiV2ZEZDFZSjFYcXZIT3Q3RktkSXI0TFdyX296TUFvYVNiMW5oRnQ5UWg1a0tSbTBHaDdmZw?oc=5",
-      "datetime": 1798549646,
-      "summary": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks making the biggest moves premarket: IonQ, Coinbase, Broadcom & more",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/stocks-moving-the-most-today-live-updates.html",
-      "datetime": 1798549643,
-      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again",
-      "source": "Hungarian Conservative",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0SkFKc2pxSklKMkZEX3BtS1pIemlfUFFZbi1fZmpaWDNrOTNJNHh6eDVlOE9qM243SVB4UjluVk5wdU4zOHVoTWk0SmJkUXp3N0FLUTJXUUw4Z2daMTdJdjhHRWVudmNjRzNFNUQtOEtzdEhVOUxwVUFLWQ?oc=5",
-      "datetime": 1798549294,
-      "summary": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again Hungarian Conservative",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-      "datetime": 1798549211,
-      "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "油价上行直接增厚油企盈利"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "燃油成本上涨挤压航空/物流利润"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "高油价挤压居民可选消费预算"
-        }
-      ]
-    },
-    {
-      "headline": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
-      "datetime": 1798548828,
-      "summary": "China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough (SPX)",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRDVBZ0hpdXRVd0xoWEgwNXg1c2RYbmxlZENmVnV0V3dwS3FlQUNiTHJyM01ENGpJemFBTDRMSENseTdVN21aeHFJMENXelpuS0c1Y1VFRlBSazR2ak1oWm1meVA4ZGQ4LXpUb05pc3VabGNKUzZmdHZFaEJzQkM2VnBjQl80N2NKZWpwd1VqZDhPSTZwTjNwVUdIUHFCRFF0TWs4MFgxYTdXUQ?oc=5",
-      "datetime": 1798547849,
-      "summary": "2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough (SPX) Seeking Alpha",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/29/2027-stock-picks-amazon-meta-navan-and-shopify.html",
-      "datetime": 1798544521,
-      "summary": "Amazon, Meta, Navan and Shopify are among Wall Street analysts' top stock picks for 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "datetime": 1798543170,
-      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "在美国联邦航空管理局 (FAA) 实施袭击禁令后，美国航空 (American Airlines) 暂停飞往古巴的航班至少到 1 月 2 日",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWElDN0tqNGtyWU9TSnJzVnRmQmZ1YlAweGtXTVBDYWVOZW90TDRLZEg3cWxQdk5STEc3VVVEemE1VHkyQUcweXltLWlINmd4RTJHWmMzTVphV01WUlpnTUl0SF9HemhLUmVnMWIxaW0xa2NkREVobnRjaVFvazVrczQ4aHkwNWhvM1Q3ZUgzOHVDa0JiYmJwZEFXVVRIdDZpMGhSMnJ3SEZqbXVoSXdpX2lZT09qMHJKSlpBQTJXX2JxTmdlenc0?oc=5",
-      "datetime": 1798543020,
-      "summary": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase 24/7 Wall St.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-      "datetime": 1798539833,
-      "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国对古巴的空袭导致航班中断。旅行保险可以承保哪些内容",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQVFhNmVDMk1XSEd3cmw0cnRRUnFZNDd3VkFMWm9oNkFjN2h3R182QUc5d0tGY051VUczZk43elhUNDFmaTVGc0x4c05fRGwzdEJYMFpFQW9QUjJDamZPM2h3NEFkSzlhWHRZYlNsb0dHY1lvc0NXSVllZFRpb3ZlWHFnQl82dmZ1Z3lvTTRPRzdoRXZaejFnTHpWRzZCaW1VRDh0TnhUOFJHQQ?oc=5",
-      "datetime": 1798539661,
-      "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOejlteWs2UWJvV19YX3YyZy1DT195VDZYMWZBdGNyaVhSWnFDdXcxMDlwSjBaZ3UzT3pucWtJTXJfUS16YjRiSHRkMW5lWXVkTlRRaURqNUZ0U0RWM0d4ZWNvZXlHRjB4ZEliMXI2V0pjZk05S2ZFNHpiWGFJZG16Vm9vaGhySGhkT0pUbkJjVHRxWjlMaE50c3RMQ0hER0k2ajV3ZG8zTFJ2Skdnc3BrQTZZR2dmYURvYUdTM0tLMWRyUVM0d3FqNW9LOGZYVlNpMFVLRFJJLVBVZ0NTaUJyb09Ed0tIUVRWd0NrTk9lemdlTmFtZFZGajFBdkRfcFNH?oc=5",
-      "datetime": 1798539499,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus TradingView",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnJ6ZDBzSXFMbGZXY1BhUG5xRFZFM0hENkpVM0dzaVlEdUdLcnhoSENCcnRtZVQ5UEtPZzVBclFSYUY3cUlpOENJX3hPRTltTHFaRm5IbmZsOGdGbW96OTFzOS1PTlF1bDJhOHJ4cURTZ195Nl9yX3M0UGlGcWpBN2FKdWdYclEwc1hlbjdicWpNX2Q2dDROUEk2MzA2cE9HcG4xVE4xa2dUN3ZJRFo4?oc=5",
-      "datetime": 1798537800,
-      "summary": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWGJsMTBPYjlHeTNqdkh5QWE3ZGk0ZnFiUW5EdjhyTFg4UnJIM1AtUzdKa1FGRUZCZjNrbmsyOFJtXzctam8zNVFPcVh4dC01V3ZJMzNzRkNTYTB0clRyYlRpSk9mZ3NhOHhSSEhKa3p5Q3FvX281OXFzSE1MQTU5Y3hFNUJGQjY2TGtVaVNUOVVFdHMxQ3cwcTBNU25iZ25LZmtOUl9KUVRXTnM?oc=5",
-      "datetime": 1798535162,
-      "summary": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027. The Motley Fool",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPX0tuMWdJZndYSUlsSjE4NTBVZ2d2WE1zaGo1ZEtHV0hIUFhDV1pPd0lmX3RtT1VZQm1nVE1QR1ljWTlxVWVlY3lZcGg3R2k5UDZQSExrbF9hTXQzVExFelZUY2VXenlYd1B2T0xYV09KX2hFelZuWHVxSVFXWU9lckdWaTQ?oc=5",
-      "datetime": 1798533600,
-      "summary": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy Nasdaq",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "如果股票再下跌 10%，我会继续购买这只 ETF",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-      "datetime": 1798515883,
-      "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "伊朗战争考验了加密货币。迪拜和比特币的表现如下",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Wall Street ends lower as Cuba attack dampens risk appetite",
+      "headline": "Dollar pauses after rally as investors take Cuba strike in stride - Reuters",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5",
-      "datetime": 1798508769,
-      "summary": "Wall Street ends lower as Cuba attack dampens risk appetite Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
+      "datetime": 1798547634,
+      "summary": "Dollar pauses after rally as investors take Cuba strike in stride  Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeDBIR3BzcDJpdlFiMHN0dHdPUlRXU2VhTE5fWjEtQUtlUjBycjNIRnVGdTBIMUxCQU9KLVU5ZmdmaXJnVDh4TmIzU2pWVENLN3l1Nm8wTjM3RHN5U0V1bExKc2E3dUc3TWFackZRQ0JUMzdOX1c3SGNfMlpSUk1pb3JldUpuUkxvZnE0VGdnNzJYX3J0QXdtX0NJOWF1clNoMmtDa1prZmVnMDJaUWF5LWhQTWRPS2I3WmVnV3I2aDVudjVxbVNtdQ?oc=5",
+      "datetime": 1798545845,
+      "summary": "Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups  Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump's Cuba strikes defy voters' midterm rebuke - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWG53Nnd5c1M2V2IzdDRzVTQ2NFZGTlhrVnRzbWx4S1NETHEydlBPOVRGZ1RGWUhJUUdqQW1LY3YxeDFGMjg0a0RXTHJVUTNvczBJdWt3djRuLTgtYUJIT3lIMEtldmhJUXhwcDhPbkNzaTlrek0xTTBpdGZiZTRFeUZKS1FpQ3kyd29wc1l3T05YcFRDYWw1SHp5VFpPZw?oc=5",
+      "datetime": 1798545397,
+      "summary": "Trump's Cuba strikes defy voters' midterm rebuke  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+      "datetime": 1798545333,
+      "summary": "Oil prices steady, though Hormuz tanker attacks revive some supply concerns  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Britain says it cannot support US strike on Cuba, citing lack of evidence - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQjluTHFFMFBpRTV5NWEwcmRIc3d6cTFPYmw3X054OTg1WEVmLTBZVE0yUHZjUWo3SENoY3d2LUNfN1dxdGpVSXZiMWlvSHRZYThfd0xDTXhCQjJFaTBEbk1BaFpkVENtWWZWbERqYmdfZHpZZEc1UkxIT3phQ1I0TFlJSHFJdjFtUC1ucHpkY2xtbTBaQl93d2VVMmpiSXp3cXVZY19wOWRXY2lfNE5ZMQ?oc=5",
+      "datetime": 1798543591,
+      "summary": "Britain says it cannot support US strike on Cuba, citing lack of evidence  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNmo1a2RXU2x3aUo3UHhTYzB4ZVZUeFMxYUVZTDZ6X1NkRnl3TlBId2tkaXZxSVVGWUVWUVk4VHdFRkd5Z1VkQTA2U1BEcGJIYWZJVl9SaGVFYTQ0Y0ZKZ21GWGhkZWFPcnFhSURTeFYxYlZnOHlTb05GQ29xTDRPdHNlWTlncWpxcG51WE1SaHowTlN5WnI1eHJ2cjNBekJja190VlpGUXAza3BZS0NLNWJkdWc?oc=5",
+      "datetime": 1798543586,
+      "summary": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5",
+      "datetime": 1798542685,
+      "summary": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "COMMENTARY: Which key trends will define energy markets in 2027? - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQ2tjNWtlTlhWaEt5ekRKdVhxeUZNZ2txbTVPV0lTZmNuZDRDZkVrWUtnVl9sNndOYkdaN3ZQc1ZuWVA5V0lNRFBBYTJqSVVlWjVoY09WcUlxcUlKX0dDX0RjT3cwTGwzX1JHNHdZbEtHUllYMzNjZi1uclJ3X2s5eGhVZ21yazNpekdVR3lWY2tYaG5SMUdaT3lPMnk4VERMTEhXSFQ2MG0xcTZNcFNfdmhlWUs1Wmp0?oc=5",
+      "datetime": 1798542138,
+      "summary": "COMMENTARY: Which key trends will define energy markets in 2027?  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Slovakia says EU statement on Cuba not strong enough - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZU9SdnFDSXhLUThydlAxeGZFekxJTHd6ckcyTlZQVDU1a0dsY3g3dTJDRjg2aGVOckxqUjNEUC14dkZWWXcyLXkyeTI1U25vX1c4MWZvckFyMm44LVNBRGt4QU9UY211dXlMRXd3ekJVU19ZMm9tRkhtby1Ob3lrZ2Vfa3hTbmpXU21VZzZqUFBOaVJqZHphQlczc3YxVVVoRnc?oc=5",
+      "datetime": 1798541530,
+      "summary": "Slovakia says EU statement on Cuba not strong enough  Reuters",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "German rescuers search for six people in rubble of collapsed building - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbzNKWlVrSEpqZkFxcTB5QTdpR0hGX2Q3OUMtLTJISmF2dk42VU1NRjhuaVhkT2FDbEkzMWYtNC1hdVZSTWktekp6NWlpY0VDN1c5a1pFdlNWeTRpZjkybkhnZTNPVFlFQlZ4bm9fZ0JLcEdSUDlabkhsS0YyaTFHVjV5TGtFYTMwY05ZTm1vUlJvZG9uV0FGRUhjbW9URm0tZU83VThIZ3h3MmRFWVQ4QjlNSWk?oc=5",
+      "datetime": 1798541490,
+      "summary": "German rescuers search for six people in rubble of collapsed building  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Is the US attack on Cuba legal? - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE04czV2eDNlSk9JRURDdGdtSVhFQ1YtQ1Zsd2tDVzRjQm01N3pYM3IyNTV5eTBRUTg4bzRZaHdoN0RRUmU4S3ozVUppbUg3Wk5DY0VlMTYyelN4bGliY2VuMTZwN19SSmJWQzZQRXlNN0lzenI4bUQ2aFpsckNUbE0?oc=5",
+      "datetime": 1798540347,
+      "summary": "Is the US attack on Cuba legal?  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Rupee hits over one-month low, recovers to end little changed - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPckRQaHNFSXU1dFptVXpWTDcxV3VYcGNKOHpGNmVJeDBRRVNBbm5oZ016N1VjdW5FcnNPbkxZZGx5elZ1R3M4R1hGUExTQzNIMXZDTHM0TWVuY3JSM19DcVk0d0RWVzduMXlBUXk5c19wNG1OUTZ4RlUxQjR5OXcxcHZUc2doVGdza0RFZTNhUEx0a29OVkxnRG5PcDNwZThjQ2kxTmE5SV9DRzQzMEZGdU9Xcw?oc=5",
+      "datetime": 1798538669,
+      "summary": "Rupee hits over one-month low, recovers to end little changed  Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "古巴袭击削弱风险偏好，华尔街收低",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Indonesian mining shares drop after new 60% government levy ruling - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVFZT0EyanRXZ2Npd3Z4bTlNY0ppUzdmc0duYjVDU01pTmFmU0lNR2RUTFZia25DTzlScXFEajF0UVZ2R2JWQ2drRU1kbm5wY3VxaFhBd2gzMjExYWRZTndiT3JqVXRFUWs5amNSYmhyaGM5Z05nWUhLbFVqaGtxYUlxdk9XT1duckZoYndackZYeUJNLV9rcmUxajN0WHJmcjNFTGZ2NGIzY3hOMHlfNGJsSDM?oc=5",
+      "datetime": 1798538549,
+      "summary": "Indonesian mining shares drop after new 60% government levy ruling  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLB",
+          "name_zh": "原材料",
+          "dir": "bearish",
+          "reason": "原材料/金属利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Sheikh Hasina's failed return threatens India's Bangladesh reset - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTWFiNHpKRW9VZ3JXSHBVY05JQ0dYRlJLaDhINXpQWmNQRGF1eHIya0JSS0xBWnlqcDFFZFVBUlFMVEllSFd1d0dwdmVyM1p3WmdsMGJDSFp5aGg4clZnWjNqMWJ2WEZOM0ZUT2JIUW9ycXBIZ0RBQkdac3RRbWRIYkxkQlFDUjdxZW4wODExZS1YRVdHcHV2VmJpZktSRS12cEJsY0prcEQxSG5jbTFF?oc=5",
+      "datetime": 1798536423,
+      "summary": "Sheikh Hasina's failed return threatens India's Bangladesh reset  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "China urges Mongolia to heed its views on Dalai Lama - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb1lGOWRNeDNkbldaOHpqV25OQzRjR2hnQlFLenlpcDVpT3N1SFhlT0FCampJSVBPcURRYzJxOTZnUmF3SEdWRlMwUUoza01LeVlvYXFzRXlqS09NcWRLWGNzTTJNXzcwV1MzalBUSW5VanhEcnJfelNTanR5Z2pTbWVtTm5Gb1FvbTdicE5mY2d3OVkwVzBicWVn?oc=5",
+      "datetime": 1798534527,
+      "summary": "China urges Mongolia to heed its views on Dalai Lama  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "EXCLUSIVE: China scoops up US soybeans, nears 25-million-ton purchase target - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQR19lUGFMZXFhdHN6QUZsOVktUnBDNmx3Z0JsakRCNFlTenZHY01XWGJjMG1Hbms1QlQxWkxDU0p1ZzJnQU9kWm43SnZJdU5WYS1jX080R1psb0d1M2hhU1RuUXVOaGtsT2FmZUJXTm5LNDE3Z1NHSEJlQTYxaW1GSXJUYjIwLUdYVlVnaWo2UVNkRV9KVWpickN3MENYQ1gyTkJiR3BHM1dhRHVwa2duamlEbU1sSU9CZ1lIRVlaNWFpdw?oc=5",
+      "datetime": 1798532930,
+      "summary": "EXCLUSIVE: China scoops up US soybeans, nears 25-million-ton purchase target  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nissan to recall more than 196,000 US vehicles over rearview camera glitch, NHTSA says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNm4wUnJiWThVUXlzelNJaUgzUGJBbzZ5NUEzTjB0cHFoR2pHOXNNTmFTYXF3V0wyNEFhcjJqaF8wZzRLZEJSdGRIcld1c05iYUs5MDhvMnZjUWhNYmIxeWdtWGkySlVuNDNTSURyQ3pHQ3lIVE1QdmtpYi10Rk1abU1HdjhtNGI2LVhFVFk0eUNfQk0yWlBZV3M2NjFLdHp6YkhyVFh5VVBoajRQcEstSGZrR1dGR1Y3NHpN?oc=5",
+      "datetime": 1798532793,
+      "summary": "Nissan to recall more than 196,000 US vehicles over rearview camera glitch, NHTSA says  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Standard Chartered restores online, mobile banking after month's second outage - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVmtwc0RYeXh2dk8tU2NjMExhNUZzaTI2UXo0OTJFTllyVmpGNE5hczYtVEpZQ3dUSlNwMFNDcm4yMEZlTWpvdUFYaHZIS1NuVEVsMklOdkxDbGFINUtmMFpoa1VhU2VkOUtEVmpxU3pieHg2UmREaVcxeVZmU0tkellEVTFEYXhub3VmekE5Y1hzVEUxdUstc1daYUMzbkw0aTExMnJ4a3prUFJHZjdFOVRQV2pqSWtnb19sSXNRb2phSUhaZG5jM0g4Unk?oc=5",
+      "datetime": 1798531490,
+      "summary": "Standard Chartered restores online, mobile banking after month's second outage  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
       "sector_impacts": [
         {
           "ticker": "XLF",
@@ -311,70 +207,855 @@
       ]
     },
     {
-      "headline": "Tuesday's big stock stories: What’s likely to move the market in the next trading session",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/28/tuesdays-big-stock-stories-whats-likely-to-move-the-market.html",
-      "datetime": 1798500522,
-      "summary": "Stocks began the holiday-shortened week on a losing note, with tech heavy-hitters like Apple and Microsoft ending the day lower.",
+      "headline": "Trump's remarks raise concerns in Taiwan over US policy shift - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUxEVF90S245NHNYeU15YXNiR1pNMXJRcWZGbVR0aDJ5OFRFQ2dLeFBYVWt4QXBrUEYxOEJsYW1DRF9VYVB1dXo4aDZxRlJiUnhWVWx2bGxiYXZiM3VKTWFVRFk4alZhQnFKMDNVem1pVDhIeFdTZlM5cVotWktCRXhnTVlabmUxdkQ1VDFYMGxWSDNMLWltOTZwRWFncWMweDlnZllpSk8?oc=5",
+      "datetime": 1798530384,
+      "summary": "Trump's remarks raise concerns in Taiwan over US policy shift  Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周二的重大股票故事：下一个交易日可能会影响市场的因素",
       "sector_impacts": []
     },
     {
-      "headline": "US stock bull market under pressure as 2027 kicks off",
+      "headline": "Ant Group-founded AI firm Robbyant raises $840 million in funding round - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSktwR3FRM05xR1I1R085dVpRZFptUGppOTV3cHV2TS1oWkFma0ZHUWRVUFFQOG80VmQtS21IcENPci1nOVVteWJWWU1UMzIxZWg4ZUhLWHl1a0pGRm9tbVFWQnBWTVlpaWViTHp3eU5LTlR2ZUc1WVdkejlIbkFkek5rQ0xiUXJVMFFPQ0RrbXpzdHMwU0pOc3dxQWhlZVhnLXRWdExiOWlweDFYdWYwOXRSZWNtQW9iTl9rcENFWQ?oc=5",
+      "datetime": 1798529196,
+      "summary": "Ant Group-founded AI firm Robbyant raises $840 million in funding round  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Truck crash kills at least 41 in Nigeria - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZHVlUWQyTTFUeWxHWWFHNG5odlMzTGhCejRvWm94ODRFM3cxMmNBLU9vYm9NWnlkTUp4WEMycmhacXRkdWxZZS15WFNOdmtnNUpMeU1LQVlsRkZEZEp3X1JHMHB6MXU2NWFXMXJ4OWhrZk1HeWxxZUlENUFMNmw5eUZMRVNROTM1dHow?oc=5",
+      "datetime": 1798529103,
+      "summary": "Truck crash kills at least 41 in Nigeria  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "South Korean parliament approves expanded naval mission near Hormuz - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWxBVkNDWXl3STU2UFpXUklxdUNhai1mc3loSlRGeXpNWlVxaGNlV1lDR05IR1Y2MHNJbWhpMS05Zmp5cERiNThXOTRpUTYyd296MjZqUE9nUGlOOEpHWGFzdDFzNHcwMnhPcDJqWXhTYkVzN2xmRDAwRHk0elJjWVZ3TF9HU1VJQWJ5WUx2UW00U0F1eVVaWEFJT2F1YVdNeTFtcTVWZWROZlg0ZWJnelU5Q21wQU16WmdBbHowOA?oc=5",
+      "datetime": 1798528234,
+      "summary": "South Korean parliament approves expanded naval mission near Hormuz  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "North Korea stole virtual assets worth $6.9 billion in 2026, Seoul says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcWloTm95WVl5TC1UUV9xVVB1cHFIX3JJX08zbEVwZG5LYVRCWWt6MDVNSXE4aFlvZlh1eFVWM01abjFmbG5fNWg2WlplRkx0SGhLNXUxSkppU0VRTV9kRlFac1I4S2IxR3NzV3lxdVU3eTRJMktnd3otQjdpUmJFYU02d25ISkpkZzhtUFl5bWg1NkN4SE1ZQ0d4WmJNWmQtbnZBUTFyZXBBTjlYak9hOHE0c0dXTERJSUE?oc=5",
+      "datetime": 1798527830,
+      "summary": "North Korea stole virtual assets worth $6.9 billion in 2026, Seoul says  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump faces mounting questions over Cuba strikes as US weighs next steps - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
+      "datetime": 1798525305,
+      "summary": "Trump faces mounting questions over Cuba strikes as US weighs next steps  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "South Korea December exports seen rising 87.9% as chip boom endures: Reuters poll - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNaHlrcmhyTXVzdHV5cWRiQm5jaFR1NThtdFl2M20tdjBPRFJHbThUN0R3bFFGU2g2allGSjl2MTI0RkpXODhGUmRPNFplTTQzbkdCNzVOZm9wcy1mLVFSV2c1LXlUTVBYWUFSZWhQTDlaeWVDems2NngzbVBZWFZxeHI1VWg4UGlkcjNqVWEyamdMOFFaZkF2QURZOTBGWlBrVU9MTTFsajRSOWtmRjFyTUFFazNlZkM3?oc=5",
+      "datetime": 1798523285,
+      "summary": "South Korea December exports seen rising 87.9% as chip boom endures: Reuters poll  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "South Korea plans income tax relief to address cost-of-living pressure - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeDV3X1I1ejZLWm43dVI4RWl3NWxsR012cl9EdjlpbkJDeVdIX2d1dDZaODVtak0zd2RlSEpLS0M2d1cwT1Zpb1dCOE1HaDBrWThZVm9lZ1dfZXBPNDQ4VU85U0lkTWdMeUt5ODZIelpBZzF4dWNJRy10c0FadDcwMGM5LURxaWlOOWdBTHZwYWdLc1A4MWx0dmpsYjg4SE00MGxXLUdjbDJUT3NEYjF6dUc1MGNMTzJ1ckc2cjBOcw?oc=5",
+      "datetime": 1798522930,
+      "summary": "South Korea plans income tax relief to address cost-of-living pressure  Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMDlNckRiNEdEWlNON0pfeEl4aWpTYWpkV1NHZ0hTV0Z3QmZvSGFCWHlYMGZDUnZ5cTNsQ0x0QlNFVGVnYWdRQkwyOHJjUTZqXy02TldCU1dCSV9lQzlFTE16U0J1SXp6N3pfU3ZhVWwxaDd2aTZPdHdsWUswbnBzUDZsUE4tc0RzcmxtR3luWmh1cFBXQjRxUFA5aU53b3o1XzZyZ1JwMGlPekI3UzJCem1pYUl1eGZtNGc?oc=5",
+      "datetime": 1798520694,
+      "summary": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role  Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+      "datetime": 1798518508,
+      "summary": "Iran says no talks with US unless sanctions lifted, naval blockade ended  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US prepared for Cuba retaliation that never came - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ3VYYlNkVmJEaXM5NU1wMzJlNVpMVzZ0anVKMVJ2SWRxS3NsVlpxdVdpRU5xWk5QT3Z4NjVyTjMybDVaS3JKNVBXRDdHSXhtLXpYbW96akpFdk10T2Z5Q1Q1YVlFbGxJLWgtbFltQjNsWW1RWVVIclRrMEZCdTNoNHV1OTVrOEt1MXp0MmdMNHUtaW9wOGI2Sk1Bcw?oc=5",
+      "datetime": 1798518078,
+      "summary": "US prepared for Cuba retaliation that never came  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Indian shares see muted start as Hormuz attacks lift oil prices - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZFlhZEdTYTNhRTlxc1VoajRrb2JnZk9Uc1F4TmRTZzVoVzlzbVJfWS1PVzNEZmpkcFI5YXVzTUp5dGdOWUZEaEdvZkZ1UHdFZjNxbzRycF9UMVU3X3pFVjY5V21VRmQ2Qzd6RTVkeFE5Zm5nSnRCNl9UWENkRmNqUUs5UlhOcXRha0FBZi05SFpaZ2pSeGRTM01yQVJtOFZyd3l1U09OY3hRcWhPdF9QelV0eW4tOTA?oc=5",
+      "datetime": 1798516163,
+      "summary": "Indian shares see muted start as Hormuz attacks lift oil prices  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "India's Venkatesh wins world chess rapid title ahead of Carlsen - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSmFsT2d6UUw3Z3ZQOWlaT2R1UHJpeWxkOVpPbEdKOGxQdndFUHJHU1BNX1FzMEJMamVfVEVNdDFKeEowa1c2MlRmTENvWFNFQ3NDQ2RueEptUVV3UlNuMUJJbWZVc1BsWUQxcFZFSUV2LVNRZXlHSDk3d2RNaXhrZjByVHB6MmUxTHBTeHlhTHZDVWZCX1c3NC1mN2NacGcwVFZtMg?oc=5",
+      "datetime": 1798516104,
+      "summary": "India's Venkatesh wins world chess rapid title ahead of Carlsen  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Hong Kong home prices ease for a second month in November - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORlBheVpoSGtZdENNN3ZSTmtRNnVyUm9mWGhnYTllS1pPeVBKTkgtbWlXMGpDcXNhMG9wQkZxcFN3S0J6WUxfQUYycXBOQmQwT2hEbVp6cTNKRDNpb3RGZE84QXhWT1F2bUhwLVVwWUkzWnZ4QnIzdHJ6ejVTQlYyTE9DVFE5QllJRGN2cG1oaWpvYkpINEZjQ0Q4OUJQQmRsTk80Y1BLX1pZbVVYOVE?oc=5",
+      "datetime": 1798515206,
+      "summary": "Hong Kong home prices ease for a second month in November  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Australia's NEXTDC rebuffs Goodman-Digital Realty proposal, tells them to pay up for control - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQUUzWGtEZGhQN2tPQnNGemkyb3NCemJvSS1hdGRYT0p3Z0tzTVZxUWd0N0p6blR4U2diUV9nMlRwUG4taW1sU05wR0huM2ticEpHMnhJRUd3TXhTN29mSk84SGwtNVc1THZtWHlJUVYwanM1MTI2STAtYm9OUXJTa2tLb1FLQzA1ZGp1X3ZxZ25HZDBuSlB1cVEzaVpaUXRuc1VMZi1CczVGeGd5RWgtODNLRmd2U3NobmhGS04xRVJXV2xYMFJ1VHJR?oc=5",
+      "datetime": 1798508456,
+      "summary": "Australia's NEXTDC rebuffs Goodman-Digital Realty proposal, tells them to pay up for control  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "American Air suspends Cuba flights through the New Year after US strikes - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQejFPVEhCYXBwYjRCeEFfTlBISE5UMl90YkxaSXQ1WEc1YXJHMkJKanpHTDNfYWkxR29yVy1Qa1RxRzA0ZE9KN0oyckR1bEVDR2FSc0FqTm9lUmd6cGJ1ZU5veG1IeFM3R0h3Q0RqdmhxUHBGZ3R0RjQ1NU5sSUhqeGRWRm9ZWHdJODZZSzhDS2tJb1pVTnZJVnFNUFdyczdOMndacG1R?oc=5",
+      "datetime": 1798504397,
+      "summary": "American Air suspends Cuba flights through the New Year after US strikes  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "European Union urges de-escalation on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQk9EMkRORnB6aXdzeVNnTWFVbk1sOFVFRFdNYkFsWDFNOS1LN2ZkNno3MnEyeWtDSnJGTVJ2UjI4UWdrVmxUTW1nQkt3STg5MDZtdGRfZEFKV3I5QVQ5SFp3c2dGd2lWQjhkVVIwS0FBb1dIZDFER0NSZUd5R2tqTG9rZlhWZGhG?oc=5",
+      "datetime": 1798503066,
+      "summary": "European Union urges de-escalation on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US stock bull market under pressure as 2027 kicks off - Reuters",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSzROOUlubE9NVTNCRWVGUms0MldxNU9qNVl6amc2QTJkMUYyVHVYdkd6MlROUW0xOXZYS0RXLVo4NWdYOHZmcF9SdFhUWS0tdm9BN21jNkRtV1pmMF9WZHBaS2hyX2JRaW5xOTZWdXRZd0RYemMwS2ZScGxQZjFLUVNnUnBCSzh2WnBzaUdkN21OWXpPLWFBVDhZXzFVYXJTMzhWNE1R?oc=5",
       "datetime": 1798497791,
-      "summary": "US stock bull market under pressure as 2027 kicks off Reuters",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "2027年伊始，美股牛市承压",
+      "summary": "US stock bull market under pressure as 2027 kicks off  Reuters",
       "sector_impacts": []
     },
     {
-      "headline": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
-      "datetime": 1798495355,
-      "summary": "U.S. investors, dealt a regulatory blow after funding Indian online gaming companies, are now backing domestic prediction markets instead.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "印度监管失败后，美国投资者加倍押注国内预测市场",
+      "headline": "One dead, five wounded, after shooting at Sikh temple in California - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSE1aSEd5UFhXOE93dGdFSmpGYk1WRlpWZkFOQTVmdVJnbWFFWS1ic3JFcTBDb1VpVmttSzlhZUdrSUxGUDFxQ2NoNnVFNFQxUjlmMnRjVkRsV2dXa2k3ZWRsSC05NUdxUkRZd3RXZmhNaHV4VkZUcUV3ZU9qcGFEMFQ2TUs3bnI0Q0tpRU5pMnJ1NTRJSFVsY0QtYmVQS240SXZDXw?oc=5",
+      "datetime": 1798496442,
+      "summary": "One dead, five wounded, after shooting at Sikh temple in California  Reuters",
       "sector_impacts": []
     },
     {
-      "headline": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5",
-      "datetime": 1798492236,
-      "summary": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结",
+      "headline": "World stocks under pressure, dollar gains after US strike on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+      "datetime": 1798495105,
+      "summary": "World stocks under pressure, dollar gains after US strike on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
+      "datetime": 1798494713,
+      "summary": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cuba strikes spur Democrats to seek limits on Trump's war powers - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWVhvZzkyWkJwallFSUVBUFBfeTJsR2R1MUxOcWZweGhEZi1vNFo0c0NUeFNVVWpPeUNjMjZSQTcxSmJOckstRTZlQU1pZWhvaHNEUGhNZDNRTGVIRTlZSU55d2ljVkpkcEx4RTFBRmFMaTFKOVlVZi1pNGdNM25HTS1qbkFGRnhnRFllekpEenktaGtuNE5SenU2REtsVjBsQl8xZ29rUkE0M3hCWWNJ?oc=5",
+      "datetime": 1798494061,
+      "summary": "Cuba strikes spur Democrats to seek limits on Trump's war powers  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Gunmen kill at least 18 in Nigeria village, lawmaker and residents say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZUlzdXVoT3BpZk9BbnVIeEdYNGhGTURZT2s1MXhMaHNaUXdwM1JzX2theE5XQ0NCUnVZNG5kM202R1VHWjF5UGhFRmxZWV9iMGRPZ0tlSTdnZGlxbVVHVjA0c3pqYkFPbDJZaEZJYWxwcGZIdHBXLW1mdXJqdmEyY3daQWE1WlJFZERZZy1FZlcyTTJDU1hDTTZ2dHhtUEozd2hTX1liRm9NTTVM?oc=5",
+      "datetime": 1798493276,
+      "summary": "Gunmen kill at least 18 in Nigeria village, lawmaker and residents say  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+      "datetime": 1798490417,
+      "summary": "Oil prices settle lower, shaking off US strike on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Pennsylvania measles cases rise to 2,040 this year, state health department says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSmhUWGJEWlFBWmRRdHlZdlF3Vm15UDZFMGdUVjdBOFA1dU53dk5idVpEWFhoTkhmbVNXaWdlbnp1LUs2NnE1TFp5b0dpY2lpZHpra1lMVDBDRkJNeXpnUFhLZmVoUW9QYnlKRnNqbWJrak9xdFY4MjhWdllreXUzSkcwZ0V1MHVxVXMxb1M1WWVhTUtXdHp1Y0FZSHN0N0hQVkZmV0lFM3E3Z09ocjlLdjBVUzdXQkU3UF9hWGJoeTJDdERHUlQ0?oc=5",
+      "datetime": 1798489154,
+      "summary": "Pennsylvania measles cases rise to 2,040 this year, state health department says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Macron calls US strikes on Cuba a violation of international law - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdURYUDd4Yk05YlZhSUphUE9tUEtmaDdZbGxwSno1cXZiRzVMQ011T1hDNG1Vbnd4NExRVU1jYy1fM2hNazAycUF0em5VclBHWVdqZzJncEVhWXJoTVdmWHFEeG5ORURiT05IUDluTlVGLW1HRXB5Z09oR3BjTG9fSTJHdmJBSVZoRmJjWVZNZ005akRNQ1V1RVl3SHBibEpSTVlJeEwtTHdtR0U?oc=5",
+      "datetime": 1798485832,
+      "summary": "Macron calls US strikes on Cuba a violation of international law  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Zelenskiy says Russia gearing up for new mass attacks on infrastructure - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMGxrYmZYYmpJV2tFNGxKanhDZGt2VVdfX0Q1ZlRxYjN0bFBlNExyTUJvdXQ2ZTlPMzdKeTNURzJjRTJHdU1fdFNCaXJqVzZCSmNHQVNieGxjZVU4cW9FQ1RPclBUbDFiX2JNbWV1QnBiYmpjSTY4WjJjOUU1S2JsczVoOGJZMTFxX2pHYW9EQlJoX0pGQzdpUW1VWWFFMEQzdGVsckJTWTlLZzB1dkJ2SkJqbw?oc=5",
+      "datetime": 1798485700,
+      "summary": "Zelenskiy says Russia gearing up for new mass attacks on infrastructure  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "The housing market is still struggling, but prices keep rising. Here's why",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
+      "datetime": 1798482911,
+      "summary": "Home sales are falling, mortgage demand is weakening and mortgage rates are rising. All would normally point to falling home prices.",
+      "sector_impacts": [
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "房地产利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "India asks state-run banks to review cybersecurity preparedness after recent breaches - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQYzU2ZGFaaVo4ZWlqaVN5eUN2OWZYNEx0TzBkRk9oVDdIQ2dSZnJEWnIxSzVua05xLWpqbGlQQzk2OGkybnhuQ2s5U1Riand3OF9oR045Z2x3dnlhM0hnQnJSTE5rNlN2aldiSnBfX1I1YmdqSFJLV1hqODNyclh5Q05qWk90b1ZUc294eVdNV0tyeml4QVBlNzl5NU55aERrczF5ZkpQTEEtbzVoN19lTFRVWEJmUmY1cXhMZmp3?oc=5",
+      "datetime": 1798478865,
+      "summary": "India asks state-run banks to review cybersecurity preparedness after recent breaches  Reuters",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, sources say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVDhsaVRmaDhHZnJuaFBEVUd3QXZKS09CZGdCSUd6T2lWdEViNUxfQnF0c1NFLTQ3TXdPd1QzU2w0ZXJVTFhqWGFXRmRfUjNxdlJCbU9xb2ZXU2J1Y3g2ZzVwcUhEeE80RmdRSG0yVDlxZUJCNERjX0JqZG0wcGpxV2NKbl9nOWdpaXdqRnV2RmtMQm5zSkp0LXc5ajROZG4zXy1LTkVtazBDUDNoaUlYaFZR?oc=5",
+      "datetime": 1798478235,
+      "summary": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, sources say  Reuters",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5",
+      "datetime": 1798477547,
+      "summary": "Cuba calls for emergency meeting of UN Security Council after US strikes  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/nvidia-may-be-a-coiled-spring-heres-how-mike-khouw-is-trading-it.html",
+      "datetime": 1798477161,
+      "summary": "Nvidia could be the surprise 'contrarian' pick of 2027",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cuba strike, chip stocks, and initiations — it's a busy Monday for investors",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/28/cuba-strike-chip-stocks-and-initiations-its-a-busy-monday-for-investors.html",
+      "datetime": 1798476861,
+      "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Hackers breached Samsung Electronics' systems by infiltrating vendor, MP says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZC10RXJ3TWtUNjg3MG5SSnh4NFBidVM0QWNhSHJGWDFhRm04QmtpQmVoVXZzcTF3MUZMQjc5WU5VcHZkdEJocUc2a2VveGF4eEdMcWNmS1ZWVzBpeW1yY0FOU3pQVUxFVmQwcDNFel9NRmE2bU85a0lSNXYtWk1hLW1ZS3NuX3lJcVczM3pXaHRKU2duc2lvcncwVWxyTTVUcWhkQnEwaDU4NlBPZjItSEFmRWpaVGNOMjVUOEptR3JINVV5NVlF?oc=5",
+      "datetime": 1798476477,
+      "summary": "Hackers breached Samsung Electronics' systems by infiltrating vendor, MP says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "We’re starting positions in what Jim Cramer calls two generational stocks",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+      "datetime": 1798475970,
+      "summary": "Here's why Jim wanted to pull the trigger on this year's two largest IPOs on Monday morning.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israel central bank chief to step down nearly two years early - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5",
+      "datetime": 1798475712,
+      "summary": "Israel central bank chief to step down nearly two years early  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "President Kiir launches campaign in South Sudan's first national election - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSFY5Ymo3VmlOUGFoSGFWdEs5ekowVnQ4VjVBMWdSd0tacm1Sa1E5Z2ZyRGNNYzQ5cXdueEd6cFdmTlNSdFpOR1hfNmVkQjUxOHItaUlpUU9GWFFqUE5CWG5sbVo3QXJzdEllQmxLMkV4M3dVZ1UzSW1qZGdYcFZkeXdCc2N3UXdvaFZkYUlsaEZEdE1yV2hTWkt6WVR3S1R3NXNpUDYtbWFKNGpxV1FHWllnMDZ2c01acmhEOHlfaF9iVEVCVERR?oc=5",
+      "datetime": 1798473823,
+      "summary": "President Kiir launches campaign in South Sudan's first national election  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Ivory Coast's trade body calls for ministry hearing over dispute with cocoa regulator - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRlNRNy16dm5MekY0NUQyV3U1dnJBMktqLXFPeFp0TVZOUFVZbzAxMl9UalViV2VfNjdmOU91T1VjRjZmTUxWMFBsRkRZS3VyTkRkOGU4cEJpcnRRU0FWelR2cGltUnQzbmpZWFBNaks0eDl5ZTJ2dHFBNXYyVlphdTEzZ1I0SDVXMnRLT1NibjdQd1QyNWFwUlN0OHp6cFJEUUdEQ3RpaEhiZFpFUHRUT2czY0xEdXo0WVE3SU1qRHNIVGRDbVJGVA?oc=5",
+      "datetime": 1798473103,
+      "summary": "Ivory Coast's trade body calls for ministry hearing over dispute with cocoa regulator  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
+      "datetime": 1798472765,
+      "summary": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Our top 10 things to watch in the stock market Monday",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/28/our-top-10-things-to-watch-in-the-stock-market-monday.html",
+      "datetime": 1798468410,
+      "summary": "Stock futures are pointing to a lower open after the U.S. launched an airstrike against Cuba.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Investor risk aversion flares after US attacks on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU3ZzNUluV0ZBOTg0S1d3d1hDWTMyLWFyN3NLTS11Q1FZbEFaOHI0bV9CZVJ5RlByYWlwYWtZcUlrRm9hVUVBOW5GNEpUUXhfcWk4NS1WM1VVUXlKWEhwajd3VG0wSGM0YWxXWWlXWUR4emVnRDFtQ3YwLUI1TnotV2toTGlYNVJxdGFwT2M4MEdrUTFEUkRmOG03WEd3bkxnakp6Xw?oc=5",
+      "datetime": 1798468410,
+      "summary": "Investor risk aversion flares after US attacks on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "World reacts to US military strikes on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRmVYNVFNdGxFY1oxZkZ6R2w0MlFkaFRjUjBWblVVbDdER2o4eWZtZmpNcmRNY0Z1cE5uTEYyTzRnX18ydTlNaEU2eXVERWc5bTdldnhNRFhRNktsSnJWalJIdHNaZHY1VmZhMHZPY3BySXBSbndwQUxSTnpKTFhQNV9CTHI1aERqZXVKNlM5a1RUa1c0Q2JKNW1uaWZySW1NV0tyNjNZQlJkSWY2Znc?oc=5",
+      "datetime": 1798467736,
+      "summary": "World reacts to US military strikes on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "South Africa pick full-strength squad for England ODIs - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPS01OLVhnWmllYUoxWUZkSUs3X2JUT3dCVGxnWnpDcWlwY3FYcGwxUzdyc3RQdW5vcE4yZE1oYlZGRFF4TjBfS1NnTldnSWNDZGVmRHdwdmtHZTVzR0xuUEUydGtCZjhQSmxkMlk0amNwZThvMVNDNDVMa21qVkhsb2hMTWlCbWtRcTNxSjRIYy1KLUIwOXpfbXFmTXFpSERieGVB?oc=5",
+      "datetime": 1798466433,
+      "summary": "South Africa pick full-strength squad for England ODIs  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Russia denounces US strike on Cuba as 'act of unprovoked aggression' - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZWpnUVB0d1lzdnVOdWdIXzYtekxmV2puTGs0emN4enZIQ3VmRnpvX3cwMFRocXlYcnRhQ1AwTlVCN1lBR0poUUNSX3kwdWh0ekx0azVzZ0I2SDQzUVV4MVpOUWUtQTJaODBUQVh6ejB3RTViZ0M1eE9lT2d2MjdIUE4xMW5yQ2VvSU5Ia1J1MFF5Z19MM1ptS1IyamdaR2RDQzNaMWx4ZmZzZVVnaWg5bEh6Q0REZzF0cUxmeTlYazJHVlk?oc=5",
+      "datetime": 1798465671,
+      "summary": "Russia denounces US strike on Cuba as 'act of unprovoked aggression'  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Gulf stocks mixed as investors weigh US-Iran breakthrough prospects - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMXdHRV95RmRWTkM3VEg1SklybEdOeG1iazg0THhkejhveE9TMDZOcnpoVFUyemp6ZE91WUVhekhLUnAtTkFYYTBac3ZDdVhJUWZYWlJlSE5FalBGb0dybTNfQUtrUTlRaEh3Q0NYRGkxU3p6ZFBlMlRtTUQ5X0xxUmowdTdxQ2RXSm9yZ3VjbndHSXZYZ2lIdWZXR3JISGxsMjZGdTk3VE5hTXZL?oc=5",
+      "datetime": 1798465109,
+      "summary": "Gulf stocks mixed as investors weigh US-Iran breakthrough prospects  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Indian banks' bad loans at multi-decade low, lenders' sensitive sector exposure rises, RBI says - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUHc2dTAwZFVUREdvZFNmYVMxY0FILTFCcHZ1MmZza2cycUV6T3B3LWpsdGdQR3dyQ19yRFlrR0JySkhGaUtwUlZTaFVUWG1QWnVWRXpCUVRreU4zaVVFMlRQNU1WMG93dFhJczNCMkF1RXdrZDZTMjh4cERlNVlYeE5Kb055NnpHTDJmN0VHd2Fmbl9Ba004cC03WHA0NkZIZ1BVdFJpZmx5S1J5d2dXVncwOGNnaGZHTUVFZVkyWlJMRkJ3a3c?oc=5",
+      "datetime": 1798464886,
+      "summary": "Indian banks' bad loans at multi-decade low, lenders' sensitive sector exposure rises, RBI says  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "One dead, four injured after apartment building collapses in western Germany - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPYlpmNGw2eEZfZUZpblVHeEMzeHdoSXNTLXQxcHdxcmplbkpyeU42MVVMSG9VczRpY1dJNzQ0cm5kYnVwZF9ITzVWOEZsMm55bGFpQUpGdnBWY3lhS2hoanNsVDJJRzgzRWJscmZlSXk1NmRvbHJWelFIaVlOOG42eHl4ZmktZmYtZWc?oc=5",
+      "datetime": 1798463785,
+      "summary": "One dead, four injured after apartment building collapses in western Germany  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+      "datetime": 1798462841,
+      "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "Spain's Air Europa cancels Monday, Tuesday flights to Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbFV1VnJHWUI0eW1BRTkweHkxcmowMVpsQ3FmVmJwUmU0TWc3R0JlcDhFeFdXREpzLXhoOHdHRGhBODRrS3VxMjV3eW5wcXFlX3ZYNkMxc2o5bGRSWjA5WnI5LTFvRGx4ZzdwVWJCUGpJZUhhZEVxVDlRN29qSnBXNk5adGU0a3NaWXp2VTFXcnhhVnFvNHJrS056cTlIcTlWYTBBWU9Bdw?oc=5",
+      "datetime": 1798462829,
+      "summary": "Spain's Air Europa cancels Monday, Tuesday flights to Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Miami's Little Havana erupts in celebration after US strikes on Cuba - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcTI4ajlNYVdCUFFENTAzWFRpRHdzbFFaSUxEZTQ2VmUtbjRqd2M3WHZDS2ZkT2hKUHp5bUpCd3VfUjhXb1NOajE4Z2lNWEU2b0tYTjVUU2x4aktFbTlSRFRsU3ltTF9IdzNBQlozY01ZZDhoSm01cTlrbC1BcGZBQ3BRcjM0LWk0MFBJdXhMc3JoREZaMS1UTW5XNnpUc0FnQ1Q1NHFPN1ZEb3ZtbEVRcWZB?oc=5",
+      "datetime": 1798462273,
+      "summary": "Miami's Little Havana erupts in celebration after US strikes on Cuba  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "SpiceJet co-founder Singh offers to exit embattled airline he once rescued",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-28/spicejet-co-founder-singh-offers-to-exit-embattled-airline-he-once-rescued",
+      "datetime": 1798461647,
+      "summary": "Singh’s willingness to step aside could help pave the way for fresh investment in the embattled airline, as any incoming investor may seek greater control of the company",
+      "sector_impacts": []
+    },
+    {
+      "headline": "U.S. closes Cuba airspace to commercial flights after attack",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "datetime": 1798460714,
+      "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "sector_impacts": []
+    },
+    {
+      "headline": "CAF chief Motsepe to visit 2027 AFCON hosts amid readiness concerns - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORDRxVUs2NFdRb2JhUkhpNWJ3S1hxbG5xZmxHcE1QendfWlQ4ZTJGMDZDc2tRclVxX1hpNVpPM09LQWoweFBuWThYT3BqcVAtblYxUkoySlA4enZORWtvLVNKbzJ0OHlhblk5S2lvRkpuN2toV1FrUHdneUI3blZwRFoybzllNzlIcGxhamZLT2Fnbi1UWGZIWmszd0NmY1pXZWxidWxtb2Y1cXU5ZElZLVhKLW4?oc=5",
+      "datetime": 1798460680,
+      "summary": "CAF chief Motsepe to visit 2027 AFCON hosts amid readiness concerns  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZjNTWkpsNU5yZnBubFl5SnRUMHhYTGpTSzczTmtpMzlKclg2SVFvME9uY1pPZFlJZVFtd0tQZDVaWkhXTWoxUDFxeE1TTTJRb2l1TUIxRUtjbjc5VFR6cmYxWkpMRFRrVVdIa0FzdDNhSXFEaGp1aTZfYzVaYmZsaWdOY0tFZzlWZnpxUG5wbDVJZzllZWczTlhTc3pic21nWWVVNUJmUHowNWpmS0dYYVVkWEUwdWdJdUNEMnQyS182NkV5R1E?oc=5",
+      "datetime": 1798458374,
+      "summary": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
+      "datetime": 1798458243,
+      "summary": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Plane thought to be carrying Russian man accused by West of spying lands in Moscow - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDZHUGFmNlJYMGJyWi0yeEw0YXEtY3FOUl9WU0NybXNKUGhuRWpvNFNid0hWZ2YyeXhqMldfOHhwZmRBS3cxaE84LWh2cjBOcDdhcXNUcUlhUFVhVmM2cnRiVEJ5d3BzSWtXZ3hQOWN5Uy1CWW01Yk1xY3FHMjVxSW9xdTVKcE1JWWVaNjNiZmYxS1pNQ1g4ZXZLVW5NOUlIWEJnbm5nenZhT1RnbC1aMkNPR0ZaWGhuRnluRUh6Q3VZZFU3?oc=5",
+      "datetime": 1798456489,
+      "summary": "Plane thought to be carrying Russian man accused by West of spying lands in Moscow  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/the-hidden-economic-cost-of-the-us-measles-resurgence-op-ed.html",
+      "datetime": 1798455601,
+      "summary": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write.",
+      "sector_impacts": [
+        {
+          "ticker": "XLP",
+          "name_zh": "必选消费",
+          "dir": "bullish",
+          "reason": "必选消费利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Russia's Rosatom begins start-up of Turkey's Akkuyu nuclear plant - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdmdKRk51RWI4NmRHbWxlMDB3X2VsazB0cU5tUXdHYVdzcnNKWnM2dml3NHZkWG9PRzJ3WnY3cm5DOU8yVXRReXY2WXBFSDEydExZNVFSYVJ1dDZhTnJtYjF4TGVlRG9Zc3Bkb0pUWTQ2VENrZnRMN05RRi1HVG52TkZ2TDRfSUFZbGVZU0tReV9jb1c3U2IwRVR4M1FrOHNhNnJfSS1QenFmd19iTmFZS2dn?oc=5",
+      "datetime": 1798455343,
+      "summary": "Russia's Rosatom begins start-up of Turkey's Akkuyu nuclear plant  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cameroon detains rap concert organizers after crowd crush kills 21 - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGRBajQzZGdFeE43RS1maWpfd2pBczF5dWptMnJWY2kzVWM5eGlnUDVsV2JpS1ozOHJvQkJ0SjZQVUZ5d0RHeVJ1U2lTLWN2OXBfZ19xbzVSWTlOZFJPSnpRNXNxZ0RfWVFraUZZcEJTYVVXSXVIUE1FT1cxVy1MeVVCVlNadkh5NGJ5d3pQQWQtOVZNUDlVdEtsTzZkOU5TWkIxWTJFcHV0azhzUzBKU0pnb3BOdw?oc=5",
+      "datetime": 1798454986,
+      "summary": "Cameroon detains rap concert organizers after crowd crush kills 21  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cuban state media confirms US strikes on Havana port - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN1N2LWVzRTdBejBwSVFWOFlZZHZXMTlsb2o0bjZ2TmRSLUZmUTdVbG10TzRQQS02WTdnekNHMjNqM1laUGdORDhjNmViaGhBaTduTnhINXBDU0xVN21RbjE4bXd2cDN4Rl9ZSExuaTFSNlpHZlhseGpFTDNBdVhfOVlqVERMZHhVa0ZvdGJiRHV3VHJ4YnFzWkhhOUd1dXFTWkE?oc=5",
+      "datetime": 1798453543,
+      "summary": "Cuban state media confirms US strikes on Havana port  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Slovak PM Fico, Putin discuss Ukraine and energy supplies at informal Kremlin talks - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdHl5djVkeGpkSG44ZjA5aE5pTDNEczBYd3ZORk1LZm1wZlppZy1OS090VUh1YmtPMmhNaXpvSEwyV0RzOU5VUXR0b2J3bldzejEzeENmUXc4ajJzclpYV200d01ocXdFYTdsa3BSWHFQQVJJa3ozTXFaLTFjWXlxTGpuM1J5a0pQOUJab2tXS2lxY1gzdGVlSGk2Rk9rRnJfcG5qNnNtVmFfdU9nalNYdmhfVnFrQXRK?oc=5",
+      "datetime": 1798453060,
+      "summary": "Slovak PM Fico, Putin discuss Ukraine and energy supplies at informal Kremlin talks  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdzlfaDFKRnBhSERhTWtoc3RQNXRoQThsWDU0R1ZTbnBPWnE4MjNTQy1pNFU0cEVDZUNVdUQwNkM4RzFtandfVVRJUlpUNUxJV3JXc0FhZW1DM2VfZ3U3aVlKNzdkYkdjZVJWa201cXBzQ29ocDU1Mmdwd3o5a1kwV0tPbFdtbldFNDlvVWpKdU9ESFNFY1BlbkYxdVNkd0RWZVJCeHR6OXpNWkpyakEtY0xDYXotUXpCaTI4eQ?oc=5",
+      "datetime": 1798452657,
+      "summary": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say  Reuters",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Thai court suspends 25 senators in vote manipulation case - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdnAwaG5XZExCSEZvN1k4LXRreW5KTjBIcTBKczBmWHVuSVU3VEZMZXh3UU9mVEt0cm42RjZZbVdhNVNvaV92WjhVNWhRdEYtNnk2TTRlSXUzODVObzJPLWtaQnplclBzWGQyeVFTTkg0emlyTXRFR3dZN3ZhZkppMThGZ1FIRDgzdHU2d3dRT3daQXkxRGJCYmFwa19Bd1NPRkJwekFvVmRNQUk5emc?oc=5",
+      "datetime": 1798451267,
+      "summary": "Thai court suspends 25 senators in vote manipulation case  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Iran says Iraq capable of resolving tensions with armed factions - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVXo3RnJhOE1PenBxU0pkaUk0MmUxNEhQU0h2Qi1sSTRHWVRXRm82czFvaGh0SWJReDM4VUcwbkpGMFRHODFxbFlGWFJBU1Q2ME5IUVBlQ0tqUkZzZXR5clBJUl9Xb0YyZzREZXVBY1JReDVvMHlRVTdNaUttYmZ3cFV2SXZRck5NOEZZWWFkWnR6bjBuQnByVkNWem1WNUV3QTRsQ054MzJ4RFhKNVh6T3NaOWZZZw?oc=5",
+      "datetime": 1798451029,
+      "summary": "Iran says Iraq capable of resolving tensions with armed factions  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Italy set to approve Ukraine aid decree, may hold off military supplies - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNa1N4WWNuMjg1QmJ2UGtfMGUwYWpYcTd5aGtzWjFDSnZQRml0OVhXMGVlbDV5czlEb1l1Ykw5ZUYyRDYtT3puS1JHc21jbjRtd2J1d3FWcm4wOHFSclE0TUxjNlItVWFFLUxXM01ENUduU1I3UEp4RUZtd2Z3WFg0YWNVdzdGNmVwUk1IMXdSVjFwU05PTVZvTWQ0M3FrWXEwMGNjdGlwUTZkaFhmQ1E?oc=5",
+      "datetime": 1798450802,
+      "summary": "Italy set to approve Ukraine aid decree, may hold off military supplies  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump says US struck military targets in Cuba, destroyed weapons - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+      "datetime": 1798449271,
+      "summary": "Trump says US struck military targets in Cuba, destroyed weapons  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Russia to redirect LNG supplies away from Europe as EU ban looms - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMHhjX1BBOTBPVzJqWnhLQjBmMUQ4M3pYUmFDbUVKZU5hZjQ4Q2J4RURhRlZ3S2lDSXFtM1FIbHFwSTNYZzRSd21ESW5pWUxoWmtReFRBY1B2R2N0alBXbGpfWlZBNUtiM0dCNXdOa0trWTVDaU5uTlllVVBqd3o4am5mbHg4RTJncjBnZUZ0d1FIX1ZSZnQxRXBWRTEtXzE1ZURRUFByV0g?oc=5",
+      "datetime": 1798449223,
+      "summary": "Russia to redirect LNG supplies away from Europe as EU ban looms  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Russian oil exports beyond China, India remain limited in 2026 despite new market plans, LSEG data shows - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQX3FzalNOV3ZzOTZwZ1VzQ0JsVDYtU2xzeTljcWVDM2Nhd1pNcTRZbGFodHRBeXhRMzRlUHJVSmlaU2ZFQlRnRTM2enpVdnhldDE5SEw3MXF2TVNZSVdkN2Z1THBadlI3VENuTjNEd3laUjJOMTJXS1BJTkJlbGx2QmVlQnZnVzRHeC1aOGNtZ0NrQTNDRXJTcVdOREQwS3BNLXhyX19SM2xLRlBKTExVNm5QeWVIUkxCTVZLZ3FDRnFfbER2WlRuRg?oc=5",
+      "datetime": 1798448083,
+      "summary": "Russian oil exports beyond China, India remain limited in 2026 despite new market plans, LSEG data shows  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump will not sign China AI chip bill but will let it become law - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
+      "datetime": 1798447007,
+      "summary": "Trump will not sign China AI chip bill but will let it become law  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump calls Taiwan part of China in social media post - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+      "datetime": 1798446634,
+      "summary": "Trump calls Taiwan part of China in social media post  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Multiple people injured in traffic accident in Hangzhou, China, police say - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNelUzUmlzbWFMWkY1eF91R1R5TlVFQXlQOFFyM3JpdlhnMjhUM1A3N3BzZU9zM2F4ZEl0SnlaaGdMQ2ZqUDZqVjg0VkdqMUNmOWVxWEI2aVJpc3FTeUt3X19paWZEOHVNNG1rM25rMngtVHdUZGJMalJlWnFCT05PN2NoLW1hZUhOYWN3REhMNjJ6VFpaYzBYbzF5OTdxWHFlc0NlcXpRRmxIV2c0?oc=5",
+      "datetime": 1798445508,
+      "summary": "Multiple people injured in traffic accident in Hangzhou, China, police say  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Bitcoin slips under $50,000 as China chip curbs dent appetite",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-28/bitcoin-btc-50-000-china-chip-curbs-dent-appetite-cryptocurrency",
+      "datetime": 1798444149,
+      "summary": "The largest cryptocurrency fell as much as 2.9% to $48,210 in Asian trading after climbing to $50,290 late Sunday; Ether and the broader crypto market have also come under pressure",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Belgium's French speaking region's government hit by major cybersecurity incident - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOXzM1ZFNWTzNWMEdHa2pqZTBiR1dDcWZtRkoyN2M5RHNvNFFGU2hOQ1l4VENORXJpTE9BMWItRVlZSEJibjhFbzFQMVNsNHVnVmY3UFYxYmZXbE1DT1hodWpUYkFCWHItZFVqX2p2UTlUdUdlOXRsX29tYVZlRFJZZ2hoUFdLcTdWaU4tVFdtQVNZWHJXamEtaFM0X2xXNS1JOE4wNGZGX0QtaS1YTWtxckxJZWliT1NOckNmMHY0bmRQUEVuNDA5MHVTUTg?oc=5",
+      "datetime": 1798444034,
+      "summary": "Belgium's French speaking region's government hit by major cybersecurity incident  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Swisscom CEO says cyberattacks have surged since late September - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOXVrcHpERmF5TFZYZXF4MzdTNWdfTVZpaVFaQXNZb21qNUxXRExWVGVySTBPOXJPX1cyT2FhVHRseG42a2dRM0gxZzFWZkN6dXhsOXpMSExDNmI4TUFKNmRPVDNuNkZnSFM3MkNqcmFrRmRNLW9TYWVJalJzRm8zVy00Y3ZGM1hNdHkyeGFaX1ZRSVJfdXFWajZNOVpjM09FemxiS0VDaloxTUQxV1J6UkJPUG1oYU0?oc=5",
+      "datetime": 1798442276,
+      "summary": "Swisscom CEO says cyberattacks have surged since late September  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5",
+      "datetime": 1798442220,
+      "summary": "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Police arrest couple in Bank of Maharashtra cyberattack; recover ₹22 crore of ₹92 crore stolen",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-28/india-police-arrest-shruti-mayur-bafna-banks-maharashtra-cyberattacks",
+      "datetime": 1798441574,
+      "summary": "Multiple lenders including Axis Bank and Saraswat Bank report cybersecurity incidents in past two weeks; BCCI account fully reversed",
+      "sector_impacts": []
+    },
+    {
+      "headline": "South African rand starts year's final week softer as dollar firms, gold slips - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVpCUXVIczlxVWgySm02XzNtclduNllWcVU4bnMyR09vNVVOdEp4N1d6VnhsbnZaX0dZTGs0aHdBU1FZTFktU3BVN1AwOTdCV3F0M2Q2c20ybkVWVDVOdk5KQmFpeWxBczktNVpsRXVsMjdoZWtHZjZnc2s0WE5Kbml6UlM3VV9jeEw1eklHWDlPQzBVSEt0ODJRODZydDUweDY5S1dBbTZnVVpNWVh3VVcwNGk0YTY3NDcwdzFKMA?oc=5",
+      "datetime": 1798440879,
+      "summary": "South African rand starts year's final week softer as dollar firms, gold slips  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Israeli military says it will strike Hezbollah in Bekaa after killing group's commander - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5",
+      "datetime": 1798440602,
+      "summary": "Israeli military says it will strike Hezbollah in Bekaa after killing group's commander  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Philippines extends pork import ban, allows limited exemptions - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU3NXY044SlJjQlljQkdfY0EwSlJ0dUFCS0xVRVV0Ylp0OWNJN3QyOWlNRXhfeE16TmpiUWxKMFVuRnR4ZGNUY0o5ZmZLSzFjaElhcUpLRnNtbnlpVXNJTVpfUHhPWXgySDZQOWhoanluN0RtLVlFZ1l2bDJUbFJra3E5UGVOMm44Q2JuNGdpMUJMTF95Mnl2UVB0S2NEd2oxZnpESW9FR0J3ZnZpUjgzRDRCZWZwTUcx?oc=5",
+      "datetime": 1798440300,
+      "summary": "Philippines extends pork import ban, allows limited exemptions  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "India's Yes Bank rises as Japan's SMFG aims to increase stake - Reuters",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObEJPNUJWRmxsLTNlSVhJMDhET0lSVUstYlhlNGZJWVMweHpVY0E2RkJOUUZrWUMtRGxScGlsZ2JCcW9CZGliaUdESTZFOG9XZ0t5TVNYUzJEWnZSU21LenRfaktjbXJuekNfN3VsWG9PVGFTM2ppbUhoTGJKNHZfYUx3VG93S3JUeUxkdlYzSGxnOFdEN3VUMzBZRVkzZUl3RWR3?oc=5",
+      "datetime": 1798429980,
+      "summary": "India's Yes Bank rises as Japan's SMFG aims to increase stake  Reuters",
+      "sector_impacts": []
+    },
+    {
+      "headline": "India’s decade-long stock winning run at risk as AI hedge fades",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-28/india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fades",
+      "datetime": 1798429538,
+      "summary": "The NSE Nifty 50 Index has dropped more than 3% in December after posting its best month since 2020 in November, a rally that briefly erased its losses for the year and took it close to a record high",
       "sector_impacts": []
     }
   ],
   "ticker_news": {
-    "AES": [],
+    "AES": [
+      {
+        "headline": "Solar Stocks’ Selective Rebound Shifts Leadership to Grid Equipment, Power Generation and Infrastructure Financing",
+        "source": "ChartMill",
+        "url": "https://finnhub.io/api/news?id=bd8ffc1f9559ed2c79fdb1aa82dcee16c66ae5d0ee4083d0a328196d385ec1f9",
+        "datetime": 1798551363,
+        "summary": "Solar stocks show selective recovery in grid equipment, generation and infrastructure finance, not a broad rally; focus on cash flow and balance sheets.",
+        "sentiment": "bullish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLI",
+            "name_zh": "工业",
+            "dir": "bullish",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
+      }
+    ],
     "VST": [
+      {
+        "headline": "7 U.S. utility stocks with high upside potential heading into 2027",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=b8244aa5f6f6647d91889973c19928205e24d37d30c3231ab3935ea44cb93145",
+        "datetime": 1798544097,
+        "summary": "Investing.com -- Screening U.S. Utilities above $5B market cap with 3-year EPS CAGR above 6% returned 38 matches. The 15 pulled are the highest-growth names. Screener values are snapshots and may lag live prices. The FinQL fair values below are as of Dec 29, 2026, 12:04 PM CET.",
+        "sentiment": "bullish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "公用事业/电力利好催化"
+          }
+        ]
+      },
+      {
+        "headline": "3 Power Companies Caused Over Half Of Utility Fund XLU's Loss When Stocks Fell In 2025",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=3e68bb7637eb65d2fd9716c2845830588f9fcdffdee76de280134b9dc254a8b2",
+        "datetime": 1798542021,
+        "summary": "Say you put $1 million of your savings in XLU to have something calm beside your other stocks. It's a fund that owns the big US power, gas and water companies.",
+        "sentiment": "bearish",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bearish",
+            "reason": "公用事业/电力利空承压"
+          }
+        ]
+      },
+      {
+        "headline": "Bloom Energy vs. Vistra: Which Energy Stock Is a Better Buy for 2027?",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=c73d5ecc3911cbb02b03ab465102d067a530fd6d58affa4fc20a7d4e6c3bddd8",
+        "datetime": 1798479301,
+        "summary": "Bloom Energy's on-site fuel cells target AI data center power, while Vistra's nuclear-heavy portfolio carries a far lower price tag, so which fits your portfolio?",
+        "sentiment": "neutral",
+        "market_relevant": true,
+        "sector_impacts": [
+          {
+            "ticker": "XLK",
+            "name_zh": "科技",
+            "dir": "bullish",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
+            "ticker": "XLU",
+            "name_zh": "公用事业",
+            "dir": "bullish",
+            "reason": "数据中心用电拉动电力公用事业"
+          }
+        ]
+      },
+      {
+        "headline": "Prediction: Vistra's Amazon Deal Could Start Changing the Story in 2027.",
+        "source": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=1dbfc9366bc9f8d5ddf34195972b9dbc1f315fa105b00429740d333cd78c5a5f",
+        "datetime": 1798460402,
+        "summary": "A long-term customer that helps finance new reactors could change how Wall Street values this power producer's nuclear assets.",
+        "sentiment": "neutral",
+        "market_relevant": true,
+        "sector_impacts": []
+      },
       {
         "headline": "New Era Energy & Digital: Gaining Momentum But High Risk For A Rental Model (Rating Upgrade)",
         "source": "SeekingAlpha",
         "url": "https://finnhub.io/api/news?id=feb2842a591e6141d06629701dbc1d50e308a0d80bf1caa5bae9aabb67a2626d",
         "datetime": 1798360200,
         "summary": "New Era Energy & Digital secured 207 MW of power and a 180 MW, 15-year lease averaging $348 million annually, against $720 million in IT obligations.",
-        "headline_cn": "新时代能源与数字化：租赁模式势头强劲但风险较高（评级上调）",
         "sentiment": "bullish",
         "market_relevant": true,
-        "sector_impacts": [
-          {
-            "ticker": "XLE",
-            "name_zh": "能源",
-            "dir": "bullish",
-            "reason": "能源/原油利好催化"
-          }
-        ]
+        "sector_impacts": []
       },
       {
         "headline": "MarketBeat Week in Review - 12/21 - 12/25",
@@ -382,7 +1063,6 @@
         "url": "https://finnhub.io/api/news?id=d4f806d3947dc9a5ab57e66c955753d33092117f9188da0790cd5773b785225a",
         "datetime": 1798286400,
         "summary": "Stocks rallied despite a hot PCE inflation report, as MarketBeat contributors covered earnings, deals, and analyst moves at Micron, Cintas, Amazon, Lennar, Alphabet, Rocket Lab, GE Vernova, and more.",
-        "headline_cn": "MarketBeat 一周回顾 - 12/21 - 12/25",
         "sentiment": "neutral",
         "market_relevant": true,
         "sector_impacts": [
@@ -412,7 +1092,6 @@
         "url": "https://finnhub.io/api/news?id=f5dce41837e460c3ab7139813af037de0114922b85bd62d80de53c4feeddec76",
         "datetime": 1798203606,
         "summary": "Vistra (VST) has received quite a bit of attention from Zacks.com users lately. Therefore, it is wise to be aware of the facts that can impact the stock's prospects.",
-        "headline_cn": "投资者热衷于搜索瑞致达公司（VST）：以下是您需要了解的内容",
         "sentiment": "neutral",
         "market_relevant": true,
         "sector_impacts": []
@@ -441,9 +1120,6 @@
         "url": "https://finnhub.io/api/news?id=f12449888cf1bd62202bb06dac677d511d51ca12e0c5d1b493e9ae603444ddc5",
         "datetime": 1798178599,
         "summary": "Dividend activity for Champions, Contenders and Challengers in the week of December 27 includes dividend changes and upcoming ex-dividend and pay dates.",
-        "headline_cn": "股息冠军、竞争者和挑战者亮点：12 月 27 日当周",
-        "sentiment": "neutral",
-        "market_relevant": true,
         "sector_impacts": []
       },
       {
@@ -452,9 +1128,6 @@
         "url": "https://finnhub.io/api/news?id=c35068a980d38bb242e215860df24454d3d33b399006bb07a483115f19363451",
         "datetime": 1798133774,
         "summary": "Key TakeawaysOklo stock rose 10% in the past week and Vistra gained 14%, as nuclear stocks including Constellation Energy beat the market. Oklo’s own catalyst, an expanded fuel agreement with Lightbridge, is nonbinding and adds no revenue.",
-        "headline_cn": "Oklo 一周内上涨 10%，而 Vistra 则上涨 14%：哪个更好买？",
-        "sentiment": "bullish",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLE",
@@ -476,9 +1149,6 @@
         "url": "https://finnhub.io/api/news?id=5d06e40249c37f788850a48e8c4618c515e4fe4baf46e959201d198e564dc9c9",
         "datetime": 1798131022,
         "summary": "Key TakeawaysPJM Interconnection’s latest capacity auction fell 16. 3 gigawatts short of its reliability requirement for the 2029/2030 delivery year, with controlled outages possible as early as summer 2027.",
-        "headline_cn": "PJM 首席执行官警告称，2027 年可能会出现“合法可靠性威胁”和停电。这就是 Constellation 和 Vistra 的定价能力",
-        "sentiment": "bearish",
-        "market_relevant": true,
         "sector_impacts": []
       },
       {
@@ -487,9 +1157,6 @@
         "url": "https://finnhub.io/api/news?id=b46c8ff986b2c8141161391b7ea65e71778e5b4328037f7357f2bd9240d7e319",
         "datetime": 1798117713,
         "summary": "The S&amp;P 500 posts its best seven-session run since April 2025 as the Santa rally window opens, while bitcoin nears $50,000 and the 10-year holds above 5%.",
-        "headline_cn": "圣诞老人集会登陆华尔街，比特币上涨 6%：今日股市",
-        "sentiment": "bullish",
-        "market_relevant": true,
         "sector_impacts": [
           {
             "ticker": "XLF",
@@ -1082,452 +1749,50 @@
             "reason": "数据中心用电拉动电力公用事业"
           }
         ]
-      },
-      {
-        "headline": "Update: Wall Street Stretches Rally as Holiday-Shortened Week Begins",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=a70bc85380f6344a3ff143107285598d7c910b369c70100c605a93cae72bb2aa",
-        "datetime": 1797889512,
-        "summary": "(Updates with market moves at the end of the day, and other changes, if any.) Wall Street's main",
-        "sector_impacts": [
-          {
-            "ticker": "XLF",
-            "name_zh": "金融",
-            "dir": "bullish",
-            "reason": "金融/券商利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Amazon's nuclear deal lights up Vistra and X-Energy stocks",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=01353c49ca74eab0ac78ccd481c4eac961b8aa11444e98fc1c7f6cc8c50841a8",
-        "datetime": 1797887784,
-        "summary": "Amazon bankrolls early work on 12 small reactors in Pennsylvania.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "SpaceX, Vistra, AST SpaceMobile, Viking Therapeutics and Roblox: Why These 5 Stocks Are on Investors' Radar Today",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=835c26459f1be2e93e9254734ccfeaf8f78d2fe60146b9b27bef55b2af19245d",
-        "datetime": 1797887179,
-        "summary": "The Dow Jones Industrial Average rose 0.45% to 49,799.83, while the S&amp;P 500 gained 0.66% to 7,349.16.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Sector Update: Energy Stocks Gain Monday",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=3185ca2de8400c495d91ddeb282897fd57a768d2168b7d46af0492b25f1da32a",
-        "datetime": 1797887015,
-        "summary": "Energy stocks rose Monday with the NYSE Energy Sector Index advancing 1.6% and the State Street Ener",
-        "sector_impacts": []
-      },
-      {
-        "headline": "S&P 500 Top Movers in Today's US Session: VST, GM, CSGP Lead Gainers; HAS, KLAC, AMAT Lead Losers",
-        "source": "ChartMill",
-        "url": "https://finnhub.io/api/news?id=5985a3e72e90ba56e2f1e03f4b52846d14e1c0fb44962a18083c4d3665d4814b",
-        "datetime": 1797883554,
-        "summary": "S&P 500 top movers in today's US session: VST, GM and CSGP lead percentage gainers, while HAS, KLAC and AMAT lead percentage losers.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Amazon Signs a 20-Year, 1,872 MW Nuclear Deal, Sending Vistra Stock Up 5%",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=0539d6c3ba90353c46eadb0d3d385605ba7496f81151e1780589bb7dab16b585",
-        "datetime": 1797881194,
-        "summary": "Vistra shares rose 5.24% after the Beaver Valley agreement, which fills more than half of the nuclear capacity Vistra said it could still sell.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Amazon Stock Rises as It Locks In 1,872 MW of Nuclear Power",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=bf22954737d45e9f9ef038c5fa40eb95a6d6626414fead4d75fa87f3f105cf11",
-        "datetime": 1797881154,
-        "summary": "Amazon shares rose 1.44% after a 20-year nuclear deal with Vistra and a plan to study a 960 MW small-reactor plant.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Amazon Ends Ban On Outside AI Agents With Partnership With Startup Instinct",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=1dab303bf2022d847932a8ddea98aa6b3f668f714f9b492a36b028ac8a9ef773",
-        "datetime": 1797880942,
-        "summary": "The partnership applies to Instinct customers in the U.S. using iMessage and RCS messaging.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Sector Update: Energy Stocks Gain Monday Afternoon",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=e3a6af9ed75703bf257b9a2cc6c44e60b4ee24ade320be89c11749835eb28082",
-        "datetime": 1797879844,
-        "summary": "Energy stocks were higher Monday afternoon, with the NYSE Energy Sector Index rising 1.4% and the St",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of the Utilities ETF XLU",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=c946bb97fbb4284abaab71a06487d0cdb07658226e9b7290574149e35abf2b40",
-        "datetime": 1797878612,
-        "summary": "Vistra just surged on a deal with Amazon, yet a popular utilities fund barely budged. If you own an index fund, you may hold this AI power play twice without knowing it, and the overlap could matter more than the rally.",
-        "sector_impacts": [
-          {
-            "ticker": "XLK",
-            "name_zh": "科技",
-            "dir": "bullish",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Vistra Just Teamed Up With Amazon and X-Energy on a Nuclear Project. Is VST Stock a Buy for 2027?",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=715143e4124fb3985c94c4345fa804ae3cc08933b6f6672864de57eeca72c165",
-        "datetime": 1797878585,
-        "summary": "Amazon wants more than electricity from Vistra. Here's what's really at stake.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Could Vistra Actually Climb 47%? Or Is Bank of America Totally Wrong?",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=c3f3163439dc3e229fe8ddb5f43f3f6a7ff0520b0f15828469ae4d508080c1ad",
-        "datetime": 1797876393,
-        "summary": "Key TakeawaysBank of America raised its Vistra price target to $206 from $201 on Dec. 21 and kept its Buy rating.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "X-energy Stock Surges 17% on Amazon-Backed Nuclear Project",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=d9d9c274383d154cd29e8904c2cd40d6fa58c038fbc10593079431f0449d0156",
-        "datetime": 1797876127,
-        "summary": "X-energy expands its Amazon partnership as AI drives electricity demand.",
-        "sector_impacts": [
-          {
-            "ticker": "XLK",
-            "name_zh": "科技",
-            "dir": "bullish",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "What Would A Short Seller Say About NRG Energy?",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=e88af93ed6c541b8a78b414278aec18e5451403df9227091ae507fb536fe71c7",
-        "datetime": 1797876019,
-        "summary": "If you own NRG Energy, the past year has been painful. The stock lost about 27% with dividends counted while the S&P 500 gained about 10%, though the shares have edged up over the past three months as the index fell.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "36% Upside for Constellation Energy? BofA Thinks So, and Here’s How",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=09b98dcac30f7e8b4fd3d1887e0af0f829b0a552babd5e2dcbc7e50e7040e03e",
-        "datetime": 1797875491,
-        "summary": "Key TakeawaysBank of America raised its Constellation Energy price target to $371 from $346 on Dec. 21 and kept its Buy rating.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "S&P 500 Top Movers Today: Vistra Leads Gainers, KLA Leads Losers",
-        "source": "ChartMill",
-        "url": "https://finnhub.io/api/news?id=fbb8cbbe052ff16096c499b373a948154116a7cea4295c44c744c81e2aa2c39e",
-        "datetime": 1797874546,
-        "summary": "S&P 500 top movers for today's session: Vistra rose 6.5% to lead gainers, while KLA fell 5.84% to lead decliners among index stocks.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Nvidia Rose 1%, but Amazon’s 20-Year Nuclear Power Deal Sent Vistra Stock Up 6%",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=28552fb720ab79db8b3374d6731eb39b303b8a759c0083489a8ebbaadf76c165",
-        "datetime": 1797874200,
-        "summary": "The S&P 500 looks flat before the bell, but a split is tearing through the market. After voters took aim at data centers, one group of AI winners is surging while the companies that supply them slide. The Fed speaks at 2 p.m.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Oklo Rises 4%, NuScale Up 0.5% as Amazon Backs 12-Reactor X-energy Plant at Vistra’s Beaver Valley",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=d36a565ff9a84e85a3dfd0a6365fc4ec78556bffdb4b6e5eeddd207accd50f81",
-        "datetime": 1797866736,
-        "summary": "Key TakeawaysOklo jumped 4% after Amazon agreed to fund early work on a possible 12-reactor X-energy plant at Vistra’s Beaver Valley site, and NuScale rose too. Beaver Valley is X-energy’s third project with Amazon, and none of the three uses Oklo’s Aurora reactor.",
-        "sector_impacts": [
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "AI Power Stocks Are Roaring Back. GE Vernova Is Still 30% Off Its High",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=999120a50d3200abfdf9ba2e2884e4e08ac0a134f3193bb61f0be6ed00e5e43e",
-        "datetime": 1797866608,
-        "summary": "A single fear about peak turbine orders knocked GE Vernova far below its record, yet the latest numbers tell a different story. Does the pessimists' case hold up, or is the market mispricing a business that keeps growing?",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Why nuclear power is the next frontier of the AI boom",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=b437c914f6299d9120aa9c08cecca99ec7fcf9d5c92dd73afaa5081d79907972",
-        "datetime": 1797865056,
-        "summary": "Small modular reactors (SMRs) — compact nuclear reactors designed for factory fabrication and on-site assembly — are gaining attention as Amazon (AMZN) looks to back a nuclear project with Vistra (VST). \"The 8:30\" hosts Jake Conley, Julie Hyman, and Pras Subramanian discuss why nuclear energy could power the next phase of the AI boom as the industry grapples with growing electricity demand and power supply constraints.",
-        "sector_impacts": [
-          {
-            "ticker": "XLK",
-            "name_zh": "科技",
-            "dir": "bullish",
-            "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "数据中心用电拉动电力公用事业"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Amazon Eyes 960 MW Nuclear Power Project With Vistra",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=73e96a751890b2ffce6b51b09536ee2004db8d59c20146c9678d15e5afe55d28",
-        "datetime": 1797863520,
-        "summary": "The tech giant is expanding its nuclear energy plans as AI and cloud demand strain power supplies.",
-        "sector_impacts": [
-          {
-            "ticker": "XLK",
-            "name_zh": "科技",
-            "dir": "bullish",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
-            "ticker": "XLU",
-            "name_zh": "公用事业",
-            "dir": "bullish",
-            "reason": "公用事业/电力利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Cars.com Climbs, Alphabet Gains on New Model | Stock Movers",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=013decb7ab96ba745a65420a64b34acf7362af30e413f397a5401ab9be0c9d0c",
-        "datetime": 1797863487,
-        "summary": "Today's biggest winners and losers in the stock market. On this episode of Stock Movers: - Cars.com (CARS) shares are climbing on news Capital One Financial is looking to buy will buy Cars.com in an all-cash transaction totaling about $993 million to build on its vehicle-lending business. - Vistra (VST) and X-Energy (XE) are rally on news of a new pact with Amazon. The two companies are teaming up with Amazon to start feasibility determination for developing advanced nuclear energy at Vistra's Beaver Valley Nuclear Power Plant in Shippingport, Pennsylvania. - Alphabet (GOOG) is higher this morning as Google's new model Gemini Helium receives positive reviews.",
-        "sector_impacts": [
-          {
-            "ticker": "XLC",
-            "name_zh": "通信服务",
-            "dir": "bullish",
-            "reason": "通信/互联网利好催化"
-          },
-          {
-            "ticker": "XLF",
-            "name_zh": "金融",
-            "dir": "bullish",
-            "reason": "金融/券商利好催化"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Vistra Soars 6% on 20-Year Amazon Nuclear Deal and 12-Reactor Beaver Valley Study",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=1da67b6cd661ff57a50aeedcf2bfc9225096f7a868de515d44e408aeee94fe24",
-        "datetime": 1797863479,
-        "summary": "Key TakeawaysVistra stock jumped 6% after Amazon signed a 20-year contract for Beaver Valley’s nearly 1,900 MW of existing nuclear capacity. The near-term money is in those existing reactors.",
-        "sector_impacts": [
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "Amazon Stock Climbs on Major Nuclear Energy Deal",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=39d005ecd11a24b233678781aa0d7fa597526b933fed4a92e3572383ef1b2933",
-        "datetime": 1797861870,
-        "summary": "Amazon Moves Deeper Into Nuclear Energy With New Pennsylvania Power Agreement",
-        "sector_impacts": []
-      },
-      {
-        "headline": "S&P 500 Premarket Gainers on December 21, 2026: Vistra, Oracle and Alphabet",
-        "source": "ChartMill",
-        "url": "https://finnhub.io/api/news?id=a56b091e86d5752be955945e2285883aa73507abf922a135f97716647ab08c70",
-        "datetime": 1797860161,
-        "summary": "Premarket gainers among S&P 500 stocks on December 21, 2026 include Vistra, Oracle, both Alphabet share classes and other names rising before the US open.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Options Action: Energy goes nuclear",
-        "source": "CNBC",
-        "url": "https://finnhub.io/api/news?id=0322e11e2b31f3081aeea6aa1b8477a9fe93208e24547650311f87fedc0ffd00",
-        "datetime": 1797858685,
-        "summary": "CNBC’s Oliver Renick joins ‘Halftime Report’ to discuss the latest Options Action on nuclear names.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "X-Energy Stock Jumps on Amazon’s Latest Nuclear Deal. The Bigger Catalyst Is Still Ahead",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=36b41345e89a547ef12192f19f18eab6678216474dc4991a4bb29f1dc7ae953c",
-        "datetime": 1797858192,
-        "summary": "X-energy stock jumped after Amazon backed another 960-MW nuclear project—the bigger catalyst is turning its reactor pipeline into reality.",
-        "sector_impacts": [
-          {
-            "ticker": "XLE",
-            "name_zh": "能源",
-            "dir": "bullish",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "ticker": "XLY",
-            "name_zh": "可选消费",
-            "dir": "bullish",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      {
-        "headline": "XE Stock Rockets As X-Energy Partners With Vistra, Amazon On 960MW Nuclear Project",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=8ac84e3f37e7025b03e7c1697caecc5f44a17d4962b22af2e718cf3681f01ca1",
-        "datetime": 1797854808,
-        "summary": "X-energy CEO J. Clay Sell said the company is leveraging Vistra’s existing infrastructure and operational expertise to bring new carbon-free nuclear capacity to the PJM grid.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Amazon Backs 960 MW Nuclear Expansion in Pennsylvania",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=df07da6c0069c7f98a5ea73ecc8b1726ceb893307815c0f0982ce5c9dd694dcd",
-        "datetime": 1797853200,
-        "summary": "Amazon is backing a proposed 12-reactor nuclear project in Pennsylvania while securing a 20-year power supply agreement with Vistra.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Vistra and X-Energy Shares Rise Following Amazon Agreement to Explore 960 MW Nuclear Power Development at Beaver Valley",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=e2b31449e041f07cb2617c00cea7b0ec57f169991a1b43f53f920f06613ff21a",
-        "datetime": 1797853102,
-        "summary": "Shares of Vistra (NYSE:VST) rose 5. 6%, while X-Energy (NASDAQ:XE) gained 10.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Cars.com, Sana Biotechnology, KNOT Offshore Partners And Other Big Stocks Moving Higher On Monday",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=b912fbd8894bfefa6b5f7247f230dac4982a8e05eaa9f15d237fe91674c6b7c0",
-        "datetime": 1797852966,
-        "summary": "U.S. stocks rose; Cars.com surged after Capital One’s $993M acquisition deal, while Sana, AST SpaceMobile and others posted major gains.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Bernstein Reiterates Outperform on Vistra, Maintains $182 Price Target",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=98f088b56c4229d374d6f7f0e5e8e45e59d4e2243cc3523ff71858cfa192cc32",
-        "datetime": 1797852701,
-        "summary": "Bernstein  analyst Sunaina Ocalan   reiterates Vistra (NYSE:VST) with a Outperform and maintains $182 price target.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=c1ff76dbabb2f4870ab7d15009c0ecbea067a2413c93c417c08c676e504ed782",
-        "datetime": 1797847200,
-        "summary": "Vistra (NYSE: VST), Amazon, and X-energy today announced commercial agreements to begin the feasibility determination for the development of new advanced nuclear energy at Vistra's Beaver Valley Nuclear Power Plant in Shippingport, Pennsylvania. The companies are targeting 960 MW of new, carbon-free capacity for the PJM regional grid by advancing commercial project activities for a 12-unit Xe-100 small modular reactor facility toward a final investment decision.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "X-energy, Amazon, Vistra Announce 1 GW Advanced SMR Project in Pennsylvania",
-        "source": "Yahoo",
-        "url": "https://finnhub.io/api/news?id=25508c390f36fbcfb4e7771d8ac1f0512a869bf896110de0a4973607116424a1",
-        "datetime": 1797847200,
-        "summary": "Beaver Valley Nuclear Power Plant to potentially site 12-unit Xe-100 SMR plantProposed project would add 960 MW of clean, baseload capacity to the PJM regional gridThird project in X-energy and Amazon’s effort to deploy more than 5 GW by 2039 GAITHERSBURG, Md., Dec. 21, 2026 (GLOBE NEWSWIRE) -- X-Energy, Inc. (Nasdaq: XE) (“X-energy” or “the Company”), a leading developer of advanced nuclear reactors and fuel technology, Amazon.com, Inc. (Nasdaq: AMZN) (“Amazon”) and Vistra Corp. (NYSE: VST) (“V",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Amazon, Vistra, X-Energy Join Forces on Nearly 1-Gigawatt Nuclear Project",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=b56ac5f1b024824b5276263c8a3c5aad9361625228ae464df9cdb70879194ab1",
-        "datetime": 1797843591,
-        "summary": "X-Energy and Vistra shares rise as Amazon backs 12 Xe-100 small modular reactors at Pennsylvania&#39;s Beaver Valley nuclear plant.",
-        "sector_impacts": []
-      },
-      {
-        "headline": "Vistra Amazon, And X-Energy Begin Feasibility Work For Potential 12-Unit Xe-100 SMR Plant That Would Add 960 MW To The PJM Grid",
-        "source": "Benzinga",
-        "url": "https://finnhub.io/api/news?id=1883453060e6849c054028db0f9474128be6f01d23efe287cdc8b5a4dde48a23",
-        "datetime": 1797833108,
-        "summary": "Commercial agreements to begin the feasibility determination for the development of new advanced nuclear energy at Vistra&#39;s Beaver Valley Nuclear Power Plant in Shippingport, Pennsylvania. The companies are",
-        "sector_impacts": []
       }
     ]
   },
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
-    "top_bullish": [],
+    "sectors_covered": 8,
+    "top_bullish": [
+      {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
+            "reason": "必选消费利好催化"
+          }
+        ]
+      }
+    ],
     "top_bearish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 3,
+        "bullish_count": 1,
+        "bearish_count": 4,
         "net_score": -3,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "South Korea December exports seen rising 87.9% as chip boom endures: R",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
-            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+            "title": "India asks state-run banks to review cybersecurity preparedness after ",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
+            "title": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, so",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1536,27 +1801,51 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "古巴袭击削弱风险偏好，华尔街收低",
+            "title": "Standard Chartered restores online, mobile banking after month's secon",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "India asks state-run banks to review cybersecurity preparedness after ",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI",
             "reason": "金融/券商利空承压"
           }
         ]
       },
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
+        "ticker": "XLB",
+        "name_zh": "原材料",
         "bullish_count": 0,
         "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "燃油成本上涨挤压航空/物流利润"
+            "title": "Indonesian mining shares drop after new 60% government levy ruling - R",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "South Korean parliament approves expanded naval mission near Hormuz - ",
+            "reason": "能源/原油利空承压"
           }
         ]
       }
@@ -1565,23 +1854,23 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 3,
+        "bullish_count": 1,
+        "bearish_count": 4,
         "net_score": -3,
         "sample_headlines": [
           {
+            "dir": "bullish",
+            "title": "South Korea December exports seen rising 87.9% as chip boom endures: R",
+            "reason": "科技/半导体利好催化"
+          },
+          {
             "dir": "bearish",
-            "title": "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+            "title": "India asks state-run banks to review cybersecurity preparedness after ",
             "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
-            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
+            "title": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, so",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1598,12 +1887,22 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "古巴袭击削弱风险偏好，华尔街收低",
+            "title": "Standard Chartered restores online, mobile banking after month's secon",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "India asks state-run banks to review cybersecurity preparedness after ",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI",
             "reason": "金融/券商利空承压"
           }
         ]
@@ -1611,18 +1910,13 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "油价上行直接增厚油企盈利"
-          },
-          {
             "dir": "bearish",
-            "title": "伊朗战争考验了加密货币。迪拜和比特币的表现如下",
+            "title": "South Korean parliament approves expanded naval mission near Hormuz - ",
             "reason": "能源/原油利空承压"
           }
         ]
@@ -1644,37 +1938,38 @@
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "燃油成本上涨挤压航空/物流利润"
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
       "XLY": {
         "ticker": "XLY",
         "name_zh": "可选消费",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "Starbucks to test new food items in 2027 as turnaround gains steam",
-            "reason": "可选消费/汽车利好催化"
-          },
-          {
             "dir": "bearish",
-            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
-            "reason": "高油价挤压居民可选消费预算"
+            "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
       "XLP": {
         "ticker": "XLP",
         "name_zh": "必选消费",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
+            "reason": "必选消费利好催化"
+          }
+        ]
       },
       "XLU": {
         "ticker": "XLU",
@@ -1688,17 +1983,29 @@
         "ticker": "XLB",
         "name_zh": "原材料",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Indonesian mining shares drop after new 60% government levy ruling - R",
+            "reason": "原材料/金属利空承压"
+          }
+        ]
       },
       "XLRE": {
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "The housing market is still struggling, but prices keep rising. Here's",
+            "reason": "房地产利空承压"
+          }
+        ]
       }
     }
   }
