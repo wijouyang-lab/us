@@ -148,7 +148,7 @@
       <button type="button" class="ctrl-btn" data-sa="aievent">⚡ AI事件催化选股 (双锁)</button>
       <button type="button" class="ctrl-btn" data-sa="icmemo">🏛️ 12强深度投委会</button>
       <button type="button" class="ctrl-btn" data-sa="catalyst">📅 财报催化剂与期权雷达</button>
-      <button type="button" class="ctrl-btn" data-sa="alpaca3">🏦 Alpaca 3账户实盘赛马</button>
+      <button type="button" class="ctrl-btn" data-sa="alpaca3">🏦 Alpaca 6账户实盘赛马</button>
     </div>
   </div>
   <div id="schoolsArenaKpis" class="hist-kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
@@ -2116,12 +2116,15 @@ function initCurveChart(race){
         wrap.innerHTML='<div style="padding:14px" class="muted">暂无 Alpaca 多账户实盘赛马数据。</div>';
         return;
       }
-      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>🏦 Alpaca Paper 三账户物理隔离实盘赛马（截至 ${esc(alpaca3Data.asof_date||'—')} · 1 号主户 <code>PA3FUT9ER</code> 永久冻结只读 · 2/3 号户强制校验 <code>PK</code> 纸盘密钥与账户号防冲突拦截）：</strong><br>`
-        +`<span class="muted">美东 <code>09:40 ET</code> 自动开盘限价执行（先卖后买 + 仅整数股 + 个股 -15% GTC 硬止损 + SPY -3% 宏观熔断），<code>16:15 ET</code> 自动只读同步三户实时净值。</span></div>`;
+      const banner=`<div style="padding:10px 16px 8px" class="small"><strong>🏦 Alpaca Paper ${accts.length} 账户物理隔离实盘赛马（截至 ${esc(alpaca3Data.asof_date||'—')} · 1 号主户 <code>PA3FUT9ER</code> 永久冻结只读 · 2–6 号户强制校验 <code>PK</code> 纸盘密钥与账户号全集防冲突拦截）：</strong><br>`
+        +`<span class="muted">美东 <code>09:40 ET</code> 自动开盘限价执行（先卖后买 + 仅整数股 + 个股 -15% GTC 硬止损 + SPY -3% 宏观熔断），<code>16:15 ET</code> 自动只读同步全 ${accts.length} 户实时净值。</span></div>`;
       const slotMeta={
         ACCT1_X16_THERM_LIVE:{lbl:'#1 X16_THERM',col:'#2563eb'},
         ACCT2_LYNCH_GARP:{lbl:'#2 林奇GARP',col:'#e11d48'},
-        ACCT3_MUNGER_CANNIBAL:{lbl:'#3 芒格食人族',col:'#d97706'}
+        ACCT3_MUNGER_CANNIBAL:{lbl:'#3 芒格食人族',col:'#d97706'},
+        ACCT4_EW6_ALLWEATHER:{lbl:'#4 零参数全天候',col:'#059669'},
+        ACCT5_MIN_CORR_ALPHA:{lbl:'#5 最小相关15强',col:'#7c3aed'},
+        ACCT6_GREENBLATT_MAGIC:{lbl:'#6 格林布拉特',col:'#0891b2'}
       };
       const a1=accts.find(x=>x.slot_num===1)||accts[0];
       const a1Ret=Number(a1&&a1.return_pct||0);
@@ -2130,7 +2133,7 @@ function initCurveChart(race){
       const medals=['🥇','🥈','🥉'];
       const compTbl=`<div style="padding:6px 16px 10px"><div style="border:1px solid rgba(148,163,184,.28);border-radius:12px;overflow:hidden">`
         +`<div style="padding:8px 12px;background:rgba(148,163,184,.08);font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">`
-        +`<span>📊 3 模拟账户实时收益率对比榜（$50,000 同口径起跑 · 红涨绿跌）</span>`
+        +`<span>📊 ${accts.length} 模拟账户实时收益率对比榜（$50,000 同口径起跑 · 红涨绿跌）</span>`
         +`<span class="muted small">已连续追踪 ${Math.max(1,(alpaca3Hist||[]).length)} 个实盘交易日</span></div>`
         +`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>`
         +`<th>排名 &amp; 账户</th><th>实时净值</th><th>累计收益率对比</th><th>盈亏 ($)</th><th>相对1号主户超额</th><th>10Y 年化 / 夏普</th>`
@@ -2151,7 +2154,7 @@ function initCurveChart(race){
         }).join('')
         +`</tbody></table></div>`;
       const pts=(alpaca3Hist&&alpaca3Hist.length)?alpaca3Hist.filter(p=>p&&p.date):[Object.assign({date:alpaca3Data.asof_date||'Today'},...accts.map(a=>({[a.slot+'_ret_pct']:Number(a.return_pct||0)})))];
-      const keys=['ACCT1_X16_THERM_LIVE','ACCT2_LYNCH_GARP','ACCT3_MUNGER_CANNIBAL'];
+      const keys=accts.map(a=>a.slot).filter(k=>!!slotMeta[k]);
       const vals=[0];
       pts.forEach(p=>keys.forEach(k=>{const v=Number(p[k+'_ret_pct']); if(Number.isFinite(v)) vals.push(v);}));
       let mn=Math.min(...vals), mx=Math.max(...vals);
@@ -2169,7 +2172,7 @@ function initCurveChart(race){
       }).join('');
       const chartBox=`<div style="padding:8px 12px 10px;border-top:1px solid rgba(148,163,184,.22)">`
         +`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;margin-bottom:4px">`
-        +`<span><strong>📈 累计收益率曲线</strong> · <span style="color:#2563eb">● #1 X16_THERM</span> · <span style="color:#e11d48">● #2 林奇GARP</span> · <span style="color:#d97706">● #3 芒格食人族</span></span>`
+        +`<span><strong>📈 累计收益率曲线</strong>${keys.map(k=>` · <span style="color:${slotMeta[k].col}">● ${esc(slotMeta[k].lbl)}</span>`).join('')}</span>`
         +`<span class="muted">${pts.length===1?'起跑基准日 '+esc(pts[0].date)+'，次日 16:15 ET 起自动连线对比':'区间 '+esc(pts[0].date)+' → '+esc(pts[pts.length-1].date)}</span></div>`
         +`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:124px;display:block">`
         +`<line x1="${pl}" y1="${y0.toFixed(1)}" x2="${W-pr}" y2="${y0.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4,3"/>`

@@ -43,9 +43,13 @@ BROKER1_JSON = DATA_DIR / "broker_paper.json"
 BROKER1_HIST = DATA_DIR / "broker_paper_history.json"
 LYNCH_JSON = DATA_DIR / "lynch_garp_live.json"
 CANNIBAL_JSON = DATA_DIR / "munger_cannibals_live.json"
+EW6_JSON = DATA_DIR / "ew6_allweather_execution_sheet.json"
+MINCORR_JSON = DATA_DIR / "min_corr_alpha_live.json"
+GREENBLATT_JSON = DATA_DIR / "greenblatt_magic_live.json"
 STATE_JSON = DATA_DIR / "multi_school_broker_state.json"
 ARENA_OUT_JSON = DATA_DIR / "multi_school_broker_arena.json"
 ARENA_HIST_JSON = DATA_DIR / "multi_school_broker_history.json"
+NO_STOP_DEFENSIVE_ETFS = {"BIL", "SHY", "SGOV", "IEF", "TIP", "UUP"}
 
 MACRO_SPY_DROP_LIMIT = -0.03
 BUY_GAP_UP_MAX = 0.03
@@ -87,6 +91,54 @@ SUBACCOUNT_SPECS = [
         "hist_10y_cagr_pct": 23.1,
         "hist_10y_sharpe": 0.973,
         "hist_oos_sharpe": 0.726,
+    },
+    {
+        "slot": "ACCT4_EW6_ALLWEATHER",
+        "slot_num": 4,
+        "school_id": "M95_EW6_VOLMGD_0PARAM_1X",
+        "name_zh": "🛡️ 零参数 1/6 波动率全天候",
+        "role_zh": "全天候防弹母组合（10Y 夏普 1.419 / 10/10 胜年 / 最大回撤 -8.6% / 三连危机 -12.0%）",
+        "cadence_zh": "月度全天候再平衡 (≥25天)",
+        "rebal_min_days": 25,
+        "target_file": EW6_JSON,
+        "target_key": "consolidated_orders",
+        "key_envs": ("ALPACA_PAPER_ACCT4_KEY", "ALPACA_PAPER_ACCT4_API_KEY", "ALPACA_PAPER_4_API_KEY"),
+        "sec_envs": ("ALPACA_PAPER_ACCT4_SECRET", "ALPACA_PAPER_ACCT4_SECRET_KEY", "ALPACA_PAPER_4_SECRET_KEY"),
+        "hist_10y_cagr_pct": 13.8,
+        "hist_10y_sharpe": 1.419,
+        "hist_oos_sharpe": 1.182,
+    },
+    {
+        "slot": "ACCT5_MIN_CORR_ALPHA",
+        "slot_num": 5,
+        "school_id": "SCHOOL_MIN_CORR_ALPHA",
+        "name_zh": "🧬 马科维茨最小相关 15 强",
+        "role_zh": "纯股票 0 择时 10Y 夏普总冠军（10Y 夏普 1.192 / 年化 +27.2% / 2022 仅 -4.8%）",
+        "cadence_zh": "月度去相关调仓 (≥25天)",
+        "rebal_min_days": 25,
+        "target_file": MINCORR_JSON,
+        "target_key": "top15_holdings",
+        "key_envs": ("ALPACA_PAPER_ACCT5_KEY", "ALPACA_PAPER_ACCT5_API_KEY", "ALPACA_PAPER_5_API_KEY"),
+        "sec_envs": ("ALPACA_PAPER_ACCT5_SECRET", "ALPACA_PAPER_ACCT5_SECRET_KEY", "ALPACA_PAPER_5_SECRET_KEY"),
+        "hist_10y_cagr_pct": 27.2,
+        "hist_10y_sharpe": 1.192,
+        "hist_oos_sharpe": 0.980,
+    },
+    {
+        "slot": "ACCT6_GREENBLATT_MAGIC",
+        "slot_num": 6,
+        "school_id": "SCHOOL_GREENBLATT_MAGIC",
+        "name_zh": "🪄 格林布拉特神奇公式 Top-20",
+        "role_zh": "传统价值总冠军 · 税后第一（10Y 年化 +27.0% / 夏普 1.123 / 与 X16 相关仅 +0.30）",
+        "cadence_zh": "季度低换手 (≥65天)",
+        "rebal_min_days": 65,
+        "target_file": GREENBLATT_JSON,
+        "target_key": "top20_holdings",
+        "key_envs": ("ALPACA_PAPER_ACCT6_KEY", "ALPACA_PAPER_ACCT6_API_KEY", "ALPACA_PAPER_6_API_KEY"),
+        "sec_envs": ("ALPACA_PAPER_ACCT6_SECRET", "ALPACA_PAPER_ACCT6_SECRET_KEY", "ALPACA_PAPER_6_SECRET_KEY"),
+        "hist_10y_cagr_pct": 27.0,
+        "hist_10y_sharpe": 1.123,
+        "hist_oos_sharpe": 0.952,
     },
 ]
 
@@ -168,6 +220,8 @@ def _sync_protective_stops(
 
     for sym, pos in positions.items():
         if pos.qty <= 0 or pos.avg_entry_price <= 0:
+            continue
+        if str(sym).upper() in NO_STOP_DEFENSIVE_ETFS:
             continue
         target_stop = round(pos.avg_entry_price * (1.0 - HARD_STOP_PCT), 2)
         existing = stops_by_sym.get(sym, [])
@@ -537,7 +591,7 @@ def main() -> int:
         "history_sessions": len(hist),
     }
     ARENA_OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[OK] Saved 3-Account Alpaca Paper Arena -> {ARENA_OUT_JSON} ({len(cards)} accounts, {len(hist)} history points)")
+    print(f"[OK] Saved {len(cards)}-Account Alpaca Paper Arena -> {ARENA_OUT_JSON} ({len(cards)} accounts, {len(hist)} history points)")
     return 0
 
 
