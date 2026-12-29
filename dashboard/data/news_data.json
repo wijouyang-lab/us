@@ -1,7 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T11:51:40Z",
+  "generated_at": "2026-12-29T12:06:54Z",
   "market_news": [
+    {
+      "headline": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+      "datetime": 1798545813,
+      "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "AI 算力与半导体资本开支扩张"
+        },
+        {
+          "ticker": "XLU",
+          "name_zh": "公用事业",
+          "dir": "bullish",
+          "reason": "数据中心用电拉动电力公用事业"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
     {
       "headline": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
       "source": "CNBC Investing",
@@ -63,22 +93,22 @@
       "sector_impacts": []
     },
     {
+      "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQVFhNmVDMk1XSEd3cmw0cnRRUnFZNDd3VkFMWm9oNkFjN2h3R182QUc5d0tGY051VUczZk43elhUNDFmaTVGc0x4c05fRGwzdEJYMFpFQW9QUjJDamZPM2h3NEFkSzlhWHRZYlNsb0dHY1lvc0NXSVllZFRpb3ZlWHFnQl82dmZ1Z3lvTTRPRzdoRXZaejFnTHpWRzZCaW1VRDh0TnhUOFJHQQ?oc=5",
+      "datetime": 1798539661,
+      "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus",
       "source": "TradingView",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOejlteWs2UWJvV19YX3YyZy1DT195VDZYMWZBdGNyaVhSWnFDdXcxMDlwSjBaZ3UzT3pucWtJTXJfUS16YjRiSHRkMW5lWXVkTlRRaURqNUZ0U0RWM0d4ZWNvZXlHRjB4ZEliMXI2V0pjZk05S2ZFNHpiWGFJZG16Vm9vaGhySGhkT0pUbkJjVHRxWjlMaE50c3RMQ0hER0k2ajV3ZG8zTFJ2Skdnc3BrQTZZR2dmYURvYUdTM0tLMWRyUVM0d3FqNW9LOGZYVlNpMFVLRFJJLVBVZ0NTaUJyb09Ed0tIUVRWd0NrTk9lemdlTmFtZFZGajFBdkRfcFNH?oc=5",
       "datetime": 1798539499,
       "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as Trump Faces Backlash on Cuba Attacks — IONQ and SKHY in Focus TradingView",
       "sentiment": "bearish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPbERQXzFfdC1hcm0teEduak9oX2lfMmtibjZ0VG0yV0FmYmtiLXJnU09BUUdIa2NGX3QtR29HYjZRdUZyTUZqVVliZGF6UWhMZGNFT20tN01lZWVpM3BQQU9UMFFRM2k1WlhYc1I2aV9NUktLOEtZQVFldE16M05mMkdrZ2FKYXg0cGtSTmx5djU2dFRJM3hfcnZLWEtGQnpyVHk1UGdqTkR1Mk4zSmtvVlIxNVhuczJUT1pTaEVmekE1M212S1pNWWVtTWlzTnViU0FySw?oc=5",
-      "datetime": 1798538461,
-      "summary": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!) The Motley Fool",
-      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -158,36 +188,6 @@
           "name_zh": "科技",
           "dir": "bearish",
           "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "datetime": 1798525247,
-      "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
         }
       ]
     },
@@ -1586,17 +1586,17 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
+            "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1694,17 +1694,17 @@
         "sample_headlines": [
           {
             "dir": "bullish",
+            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
+            "reason": "AI 算力与半导体资本开支扩张"
+          },
+          {
+            "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
             "reason": "科技/半导体利好催化"
           },
           {
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
             "reason": "科技/半导体利空承压"
           }
         ]
