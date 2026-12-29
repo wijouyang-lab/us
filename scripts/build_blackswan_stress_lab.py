@@ -122,6 +122,8 @@ def main() -> int:
     p92 = lc("phase92_13f_rates_cache.csv")
     p95 = lc("phase95_causal_hrp_returns_cache.csv")
     p96 = lc("phase96_options_vrp_returns_cache.csv")
+    p107 = lc("phase107_pead_arb_conv_volarb_returns_cache.csv")
+    p108 = lc("phase108_antibeta_crisis_returns_cache.csv")
 
     r_spy = etf_close["SPY"].pct_change().reindex(idx_s).fillna(0.0)
     r_ief = etf_close["IEF"].pct_change().reindex(idx_s).fillna(0.0)
@@ -136,6 +138,12 @@ def main() -> int:
     r_p92_aw = 0.25 * r_x16 + 0.20 * r_green + 0.20 * r_hard + 0.15 * r_mincorr + 0.10 * r_rates + 0.10 * r_taleb
 
     flagships = [
+        ("M107_P107D_1X_P96A_80_AB20", "🧊 1.0x 冰川堡垒 · P96A+20%负贝塔盾", "1.0x 极低回撤", p107["M107_P107D_1X_P96A_80_AB20"],
+         "80% P96A(全天候+VRP) + 20% BTAL反贝塔+黄金+并购盾（10年最大回撤仅 -4.78% / 卡玛 2.36 / 10/10全胜）"),
+        ("M108_P108A_1X_P96A85_TRIAD15", "🏰 1.0x 双盾堡垒 · P96A+15%危机三联", "1.0x 零保证金", p108["M108_P108A_1X_P96A85_TRIAD15"],
+         "85% P96A + 15% BTAL+GLD+UUP负贝塔三联（卡玛 2.05 / 盲测 1.218 / 2020新冠+2022双正 / 10/10全胜）"),
+        ("M108_EW7_ANTIBETA_TRIAD", "🛡️ 零参数 1/7 负贝塔全天候 (1.0x)", "1.0x 纯现金", p108["M108_EW7_ANTIBETA_TRIAD"],
+         "6/7 EW6全天候 + 1/7 负贝塔三联（零参数拟合、盲测夏普 1.234 历史新高、10/10全胜）"),
         ("P96A_1X_P95MM_80_E9VRP_20", "🛡️ 1.0x 波动率全天候+20%VRP", "1.0x 零保证金", p96["P96A_1X_P95MM_80_E9VRP_20"],
          "80% P95波动率管理全天候 + 20% 多机制定义风险VRP（新冠零回撤守门员）"),
         ("M95_ERC6_CAUSAL_CAP22_1X", "🤖 纯因果等风险平价 ERC (1.0x)", "1.0x 纯现金", p95["M95_ERC6_CAUSAL_CAP22_1X"],

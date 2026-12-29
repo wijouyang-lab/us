@@ -2200,7 +2200,7 @@ function initCurveChart(race){
           +`<div class="kpi" style="padding:7px 9px"><div class="k">实时净值 / 收益</div><div class="v" style="font-size:14px;color:${a.return_pct!=null?colRet(a.return_pct):'inherit'}">${eqTxt} (${retTxt})</div></div>`
           +`<div class="kpi" style="padding:7px 9px"><div class="k">10Y 历史年化 / 夏普</div><div class="v" style="font-size:14px;color:#b91c1c">${fPct(a.hist_10y_cagr_pct,1)} · SR ${fNum(a.hist_10y_sharpe,2)}</div></div>`
           +`<div class="kpi" style="padding:7px 9px"><div class="k">持仓数 / 现金占比</div><div class="v" style="font-size:14px">${esc(a.positions_count||0)} 只 · ${a.cash_pct!=null?fNum(a.cash_pct,1)+'%':'—'}</div></div>`
-          +`<div class="kpi" style="padding:7px 9px"><div class="k">上次调仓 / 目标数</div><div class="v" style="font-size:13.5px">${esc(a.last_rebalance_date||'待首次建仓')} (${esc(a.target_count||a.positions_count||0)})</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">${isAcct1?'主户实盘状态':'上次调仓 / 目标数'}</div><div class="v" style="font-size:13.5px">${isAcct1?('独立冻结运行中 ('+esc(a.positions_count||0)+' 持仓)'):(esc(a.last_rebalance_date||'待首次建仓')+' ('+esc(a.target_count||a.positions_count||0)+')')}</div></div>`
           +`</div>`
           +`<div style="margin-bottom:6px">${posPreview}</div>`
           +`<div class="muted small">🛡️ ${esc(a.execution_note_zh||'')}</div>`

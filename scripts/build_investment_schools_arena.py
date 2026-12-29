@@ -312,6 +312,8 @@ def main() -> int:
     p92 = pd.read_csv(SCRATCH / "phase92_13f_rates_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p95 = pd.read_csv(SCRATCH / "phase95_causal_hrp_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p96 = pd.read_csv(SCRATCH / "phase96_options_vrp_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p107 = pd.read_csv(SCRATCH / "phase107_pead_arb_conv_volarb_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p108 = pd.read_csv(SCRATCH / "phase108_antibeta_crisis_returns_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
     super13f_live = json.loads(f13_live_path.read_text(encoding="utf-8")) if f13_live_path.exists() else []
 
@@ -352,6 +354,13 @@ def main() -> int:
     r_e9_vrp = p49["E9_MULTI_REGIME_VRP_PUT"]
     r_p96a_1x_e9 = p96["P96A_1X_P95MM_80_E9VRP_20"]
     r_p96d_ov_p92_e9 = p96["P96D_OV_P92RAW_PLUS30_E9VRP"]
+    r_antibeta_triad = p108["S70C_ANTIBETA_GLD_UUP_TRIAD"]
+    r_move_vix_volarb = p107["S69B_MOVE_VIX_TREND_VOLARB"]
+    r_conv_mm = p107["S68B_CONV_MM_VIX_1X"]
+    r_mna_bh = p107["S67A_MERGER_ARB_MNA_BH"]
+    r_ew7_antibeta = p108["M108_EW7_ANTIBETA_TRIAD"]
+    r_p108a_fortress = p108["M108_P108A_1X_P96A85_TRIAD15"]
+    r_p107d_glacier = p107["M107_P107D_1X_P96A_80_AB20"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -482,6 +491,18 @@ def main() -> int:
         ("SCHOOL_E9_MULTI_REGIME_VRP", "🛡️ 期权波动率溢价 · 定义风险多机制 VRP 引擎", "HEDGE", r_e9_vrp,
          "按VIX/VIX3M期限结构与IV-RV价差切换定义风险信用价差与危机保护，其余抵押现金吃国债息（0裸卖风险）",
          "与SPY相关性仅+0.15！2020股灾狂赚 +18.4% / 最大回撤仅 -8.7% / 叠加全天候可将10Y夏普推上 1.490", "低波阴跌或高利率期单独收益温和(+6.9%)"),
+        ("SCHOOL_ANTIBETA_CRISIS_TRIAD", "🧊 负贝塔危机阿尔法 · BTAL反贝塔+黄金+美元三联", "HEDGE", r_antibeta_triad,
+         "100%可交易真ETF：按63日/126日趋势与VIX/MOVE危机门控动态配置 BTAL(45%反贝塔市场中性)+GLD(35%)+UUP(20%)，其余吃国债息",
+         "真正负贝塔(cSPY -0.35 / cEW6 +0.07)！2020新冠 +2.1% / 2022熊市 +10.0% / 2025关税 +5.0% 三连股灾全正收益，作15%配盾可将全天候回撤压至-5.6%", "单边AI低波牛市单独持有收益温和(+3.0%)，定位为全天候组合保险腿"),
+        ("SCHOOL_MOVE_VIX_VOLARB", "⚡ 股债波动率套利 · ^VIX vs ^MOVE 隐波机制切换", "MACRO", r_move_vix_volarb,
+         "以真实美债波动率指数 ^MOVE 与美股 ^VIX 及63日股债相关性识别通胀/通缩机制，通胀期零长债并切换黄金/美元/反贝塔（1.0x）",
+         "严格1.0x全10年最大回撤仅 -10.4% / 2020股灾仅 -1.6% / 2022加息熊市仅 -1.9% / 与SPY相关性仅 +0.28", "趋势门控在高息震荡期频繁降仓，单独年化(+5.5%)略低于权益流派"),
+        ("SCHOOL_CONV_BOND_CONVEX", "💎 可转债凸性 · CWB/ICVT 波动率管理 (1.0x)", "VALUE", r_conv_mm,
+         "真实10年美国可转债ETF(50% CWB + 50% ICVT) 叠加 Moreira-Muir 10%目标波与 VIX倒挂刹车（闲钱吃国债息）",
+         "2020新冠股灾从原版 -31.5% 砍至 -6.3%，保留可转债内嵌看涨期权上行凸性", "2022加息+中小成长杀估值双杀下 OOS 夏普仅 0.06（实证纯可转债ETF难以独立战胜无风险利率）"),
+        ("SCHOOL_MERGER_ARB_MNA", "🤝 并购套利 · MNA 真实 10Y 基准 (证伪对照)", "EVENT", r_mna_bh,
+         "真实10年 IQ Merger Arbitrage ETF (MNA) 买入持有基准，实测高息期美股并购套利扣费与反垄断流产拖累",
+         "10年8胜、与X16相关性仅 +0.14、波动极低", "10Y年化仅 +2.7% / 盲测夏普 -0.19，实证在4-5%无风险利率年代零售并购套利ETF无法跑赢国债"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -535,6 +556,15 @@ def main() -> int:
     # Compute cross-school synergy recipes (combining our live Quant with Buffett / Munger Cannibals / CTA / All-Weather!)
     synergies = []
     for nm, s_blend, desc in [
+        ("🧊 极低回撤 1.0x 冰川堡垒（10年最大回撤 -4.78% / 卡玛 2.36 / 10/10全胜！）：80% P96A(全天候+VRP) + 20% 负贝塔+黄金+并购盾",
+         r_p107d_glacier,
+         "严格1.0x零杠杆！全10年最大回撤击穿 5% 大关（仅 -4.78%）/ 夏普 1.436 / 盲测 1.198 / 2020新冠 +0.12% / 2022 +0.82% / 10年全胜！"),
+        ("🏰 1.0x 双盾堡垒 · 全天候+VRP+负贝塔三联（卡玛 2.05 / 盲测 1.218 / 10/10全胜！）：85% P96A + 15% BTAL+GLD+UUP危机三联",
+         r_p108a_fortress,
+         "严格1.0x零保证金！夏普 1.422 / 盲测夏普跃升至 1.218 / 回撤仅 -5.60% / 2020新冠 +0.30% / 2022 +1.33% / 2025关税仅 -5.4%！"),
+        ("🏆 零参数 1/7 负贝塔全天候（1.0x 盲测夏普 1.234 历史新高 / 10/10全胜！）：6/7 EW6全天候 + 1/7 BTAL+GLD+UUP负贝塔三联",
+         r_ew7_antibeta,
+         "零权重拟合！盲测夏普 1.234 超越 EW6(1.186) 与 P96A(1.161) / 最大回撤从 -8.64% 砍至 -6.78% / 2022 +1.69% / 10年全胜！"),
         ("💎 全天候+定义风险期权VRP叠层冠军（SR 1.490 / Sortino 1.93！）：P92全天候 + 30%闲置国债抵押定义风险VRP",
          r_p96d_ov_p92_e9,
          "全天候历史最高夏普 1.490 / 盲测 1.196 / 年化 +19.05% ($5万→$28.4万) / 最差年份仅 -0.29%！"),
@@ -990,6 +1020,9 @@ def main() -> int:
         ("SCHOOL_SLOAN_FORENSIC_CASH", "🔍 斯隆法医现金质量", "VALUE", "#4338ca", 0, r_sloan_cash),
         ("SCHOOL_MM_VIX_CBOE_PUTWRITE", "🎯 CBOE官方PutWrite(MM)", "HEDGE", "#0369a1", 0, r_mm_cboe_put),
         ("SCHOOL_E9_MULTI_REGIME_VRP", "🛡️ 定义风险多机制VRP", "HEDGE", "#be185d", 0, r_e9_vrp),
+        ("SCHOOL_ANTIBETA_CRISIS_TRIAD", "🧊 负贝塔危机三联(BTAL)", "HEDGE", "#0ea5e9", 0, r_antibeta_triad),
+        ("SCHOOL_MOVE_VIX_VOLARB", "⚡ 股债隐波套利(VIX/MOVE)", "MACRO", "#6366f1", 0, r_move_vix_volarb),
+        ("SCHOOL_CONV_BOND_CONVEX", "💎 可转债凸性(CWB/ICVT)", "VALUE", "#a855f7", 0, r_conv_mm),
     ]
     allocator_monthly = {
         "dates": m_dates,
