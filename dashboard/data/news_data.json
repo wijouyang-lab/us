@@ -1,14 +1,44 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-29T13:06:49Z",
+  "generated_at": "2026-12-29T13:21:39Z",
   "market_news": [
     {
-      "headline": "Treasury yields rise as investors look ahead to Fed minutes",
+      "headline": "Blackstone's global co-head of real estate David Levine on what he's buying now",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
+      "datetime": 1798550172,
+      "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "datetime": 1798549910,
+      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-      "datetime": 1798549573,
+      "datetime": 1798549784,
       "summary": "Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday.",
       "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves premarket: IonQ, Coinbase, Broadcom & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1798549643,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -16,19 +46,9 @@
       "headline": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again",
       "source": "Hungarian Conservative",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0SkFKc2pxSklKMkZEX3BtS1pIemlfUFFZbi1fZmpaWDNrOTNJNHh6eDVlOE9qM243SVB4UjluVk5wdU4zOHVoTWk0SmJkUXp3N0FLUTJXUUw4Z2daMTdJdjhHRWVudmNjRzNFNUQtOEtzdEhVOUxwVUFLWQ?oc=5",
-      "datetime": 1798549333,
+      "datetime": 1798549294,
       "summary": "Volatile Year for Stocks in 2026, But Dow Set to Close in the Green Again Hungarian Conservative",
       "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Blackstone's global co-head of real estate David Levine on what he's buying now",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
-      "datetime": 1798549332,
-      "summary": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
-      "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
     },
@@ -91,36 +111,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "datetime": 1798545813,
-      "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "AI 算力与半导体资本开支扩张"
-        },
-        {
-          "ticker": "XLU",
-          "name_zh": "公用事业",
-          "dir": "bullish",
-          "reason": "数据中心用电拉动电力公用事业"
-        },
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bearish",
-          "reason": "能源/原油利空承压"
-        }
-      ]
     },
     {
       "headline": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
@@ -203,17 +193,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "datetime": 1798538134,
-      "summary": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国袭击岛屿后古巴对我们的祖国构成“直接威胁”",
-      "sector_impacts": []
-    },
-    {
       "headline": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets",
       "source": "Nasdaq",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnJ6ZDBzSXFMbGZXY1BhUG5xRFZFM0hENkpVM0dzaVlEdUdLcnhoSENCcnRtZVQ5UEtPZzVBclFSYUY3cUlpOENJX3hPRTltTHFaRm5IbmZsOGdGbW96OTFzOS1PTlF1bDJhOHJ4cURTZ195Nl9yX3M0UGlGcWpBN2FKdWdYclEwc1hlbjdicWpNX2Q2dDROUEk2MzA2cE9HcG4xVE4xa2dUN3ZJRFo4?oc=5",
@@ -239,6 +218,17 @@
       "summary": "Move Over, Donald Trump! There's a New Stock Market Sheriff in 2027. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZ0VFQmU3cHB0SEVBeXdTOXZEYlpOWFFIRWxOalVOS0hkZDF2c2k5amFZekpSa19fSFViNTNwRzRXZ01ZWExHUnJJalJZbTNQNVlwNnMwcUYzcXNMcHFXNnJOTmE2eHdZdUQ2NmUtZURBN21kekV0MHhObzVjd19TYXA1VkE5dEg5eVJTZkdhT1Ryb3V5TzFmUmVQU19JeXZFcVJBM3I3b1FtYjNRNktacUV2a2I?oc=5",
+      "datetime": 1798534562,
+      "summary": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027 The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "亚马逊在 2026 年击败了标准普尔 500 指数。2027 年它会如何重演",
       "sector_impacts": []
     },
     {
@@ -312,10 +302,10 @@
     },
     {
       "headline": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5",
       "datetime": 1798492236,
-      "summary": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap Bloomberg",
+      "summary": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "美国打击古巴，美元上涨，股指期货下跌：市场总结",
@@ -371,30 +361,6 @@
           "name_zh": "房地产",
           "dir": "bearish",
           "reason": "房地产利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "This unique fintech software stock lagged the market in 2026. Now it could bounce back, Bank of America says",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/28/a-fintech-software-stock-lagged-in-2026-but-will-bounce-back-bank-of-america-says.html",
-      "datetime": 1798481088,
-      "summary": "SS&C Technologies has shed roughly 6% in 2026, but the stock could soon rebound, according to Bank of America.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
         }
       ]
     }
@@ -1549,32 +1515,8 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 8,
+    "sectors_covered": 7,
     "top_bullish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "AI 算力与半导体资本开支扩张"
-          },
-          {
-            "dir": "bullish",
-            "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
       {
         "ticker": "XLC",
         "name_zh": "通信服务",
@@ -1590,21 +1532,59 @@
         ]
       },
       {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
+        "ticker": "XLE",
+        "name_zh": "能源",
         "bullish_count": 1,
         "bearish_count": 0,
         "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "数据中心用电拉动电力公用事业"
+            "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
+            "reason": "油价上行直接增厚油企盈利"
           }
         ]
       }
     ],
     "top_bearish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "古巴袭击削弱风险偏好，华尔街收低",
+            "reason": "金融/券商利空承压"
+          }
+        ]
+      },
       {
         "ticker": "XLI",
         "name_zh": "工业",
@@ -1638,15 +1618,10 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 1,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": -1,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "AI 算力与半导体资本开支扩张"
-          },
           {
             "dir": "bullish",
             "title": "科技股推动股市上涨；美国国债和美元下滑：市场总结",
@@ -1655,6 +1630,11 @@
           {
             "dir": "bearish",
             "title": "预测：如果标普 500 指数在 2027 年崩盘，情况不会像这 5 个历史性熊市那么糟糕",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "如果股票再下跌 10%，我会继续购买这只 ETF",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -1676,19 +1656,14 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 1,
-        "net_score": 0,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "古巴袭击削弱风险偏好，华尔街收低",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "这种独特的金融科技软件股票在 2026 年落后于市场。美国银行表示，现在它可能会反弹",
-            "reason": "金融/券商利好催化"
           }
         ]
       },
@@ -1696,18 +1671,13 @@
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
+        "bearish_count": 0,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bullish",
             "title": "特朗普称美国“完全控制”霍尔木兹海峡，伊朗质疑华盛顿对谈判的承诺",
             "reason": "油价上行直接增厚油企盈利"
-          },
-          {
-            "dir": "bearish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "能源/原油利空承压"
           }
         ]
       },
@@ -1763,16 +1733,10 @@
       "XLU": {
         "ticker": "XLU",
         "name_zh": "公用事业",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "从航空燃油紧缩到人工智能热潮：定义全球市场这一年的 8 张图表",
-            "reason": "数据中心用电拉动电力公用事业"
-          }
-        ]
+        "net_score": 0,
+        "sample_headlines": []
       },
       "XLB": {
         "ticker": "XLB",
