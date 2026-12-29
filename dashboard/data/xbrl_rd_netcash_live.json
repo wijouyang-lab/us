@@ -1,0 +1,1571 @@
+{
+  "schema_version": "1.0",
+  "school_id": "SCHOOL_XBRL_RD_NETCASH_0B",
+  "name": "SEC XBRL R&D Innovation + Net-Cash Fortress (0%-Momentum 0-Beta)",
+  "as_of_date": "2026-12-28",
+  "generated_at_utc": "2026-12-29T15:06:56Z",
+  "rebalance_cadence": "Quarterly (Jan/Apr/Jul/Oct)",
+  "backtest_10y": {
+    "is_sharpe": 1.019,
+    "oos_sharpe": 0.637,
+    "full_sharpe": 0.841,
+    "torture_3xtc_sharpe": 0.628,
+    "cagr_pct": 6.6,
+    "mdd_pct": -7.3,
+    "corr_spy": 0.04,
+    "corr_0mom_old": 0.34,
+    "win_years": "9/10"
+  },
+  "total_long_holdings": 40,
+  "dual_sleeve_crown_jewels": [
+    {
+      "ticker": "VRSN",
+      "weight_pct": 9.57,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 343.37,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "gpa_pct": 91.45,
+      "cfq_pct": 17.47,
+      "delta_opm_pct": -0.91,
+      "rv63_pct": 20.3,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "PODD",
+      "weight_pct": 4.96,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 143.86,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 65.41,
+      "cfq_pct": -4.37,
+      "delta_opm_pct": 5.88,
+      "rv63_pct": 39.3,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "DXCM",
+      "weight_pct": 3.91,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 81.76,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "gpa_pct": 50.91,
+      "cfq_pct": 1.07,
+      "delta_opm_pct": 4.28,
+      "rv63_pct": 49.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "CRWD",
+      "weight_pct": 2.95,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 259.28,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "gpa_pct": 32.54,
+      "cfq_pct": 12.46,
+      "delta_opm_pct": null,
+      "rv63_pct": 66.1,
+      "last_sec_filed": "2026-11-23"
+    },
+    {
+      "ticker": "FTNT",
+      "weight_pct": 2.75,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 202.79,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "gpa_pct": 51.6,
+      "cfq_pct": 10.03,
+      "delta_opm_pct": 2.16,
+      "rv63_pct": 70.8,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "DDOG",
+      "weight_pct": 2.59,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 194.53,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "gpa_pct": 42.7,
+      "cfq_pct": 8.97,
+      "delta_opm_pct": 6.9,
+      "rv63_pct": 75.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "RDDT",
+      "weight_pct": 2.46,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 112.08,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "gpa_pct": 20.56,
+      "cfq_pct": 5.56,
+      "delta_opm_pct": 5.54,
+      "rv63_pct": 79.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "LRCX",
+      "weight_pct": 2.32,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 185.93,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "gpa_pct": 47.61,
+      "cfq_pct": 0.21,
+      "delta_opm_pct": 5.6,
+      "rv63_pct": 83.8,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "P",
+      "weight_pct": 2.29,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 137.76,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "gpa_pct": 56.5,
+      "cfq_pct": 10.61,
+      "delta_opm_pct": 4.69,
+      "rv63_pct": 85.1,
+      "last_sec_filed": "2026-12-09"
+    },
+    {
+      "ticker": "MPWR",
+      "weight_pct": 2.14,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 1444.68,
+      "rd_to_assets_pct": 12.04,
+      "netcash_to_assets_pct": 12.0,
+      "gpa_pct": 44.04,
+      "cfq_pct": 1.58,
+      "delta_opm_pct": 3.27,
+      "rv63_pct": 90.9,
+      "last_sec_filed": "2026-11-03"
+    }
+  ],
+  "top20_holdings": [
+    {
+      "ticker": "VRSN",
+      "weight_pct": 9.57,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 343.37,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "gpa_pct": 91.45,
+      "cfq_pct": 17.47,
+      "delta_opm_pct": -0.91,
+      "rv63_pct": 20.3,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "PODD",
+      "weight_pct": 4.96,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 143.86,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 65.41,
+      "cfq_pct": -4.37,
+      "delta_opm_pct": 5.88,
+      "rv63_pct": 39.3,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "AAPL",
+      "weight_pct": 4.07,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 343.76,
+      "rd_to_assets_pct": 11.31,
+      "netcash_to_assets_pct": -7.89,
+      "gpa_pct": 55.0,
+      "cfq_pct": 8.12,
+      "delta_opm_pct": 1.04,
+      "rv63_pct": 22.1,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "DXCM",
+      "weight_pct": 3.91,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 81.76,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "gpa_pct": 50.91,
+      "cfq_pct": 1.07,
+      "delta_opm_pct": 4.28,
+      "rv63_pct": 49.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "GRMN",
+      "weight_pct": 3.45,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 286.43,
+      "rd_to_assets_pct": 10.44,
+      "netcash_to_assets_pct": 17.01,
+      "gpa_pct": 38.42,
+      "cfq_pct": -1.83,
+      "delta_opm_pct": 5.0,
+      "rv63_pct": 30.4,
+      "last_sec_filed": "2026-10-28"
+    },
+    {
+      "ticker": "DD",
+      "weight_pct": 3.17,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 153.48,
+      "rd_to_assets_pct": 0.81,
+      "netcash_to_assets_pct": 7.94,
+      "gpa_pct": 99.21,
+      "cfq_pct": 3.15,
+      "delta_opm_pct": null,
+      "rv63_pct": 33.0,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "RL",
+      "weight_pct": 3.0,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 383.96,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "gpa_pct": 79.36,
+      "cfq_pct": -0.84,
+      "delta_opm_pct": 4.36,
+      "rv63_pct": 34.9,
+      "last_sec_filed": "2026-11-05"
+    },
+    {
+      "ticker": "VEEV",
+      "weight_pct": 2.95,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 277.66,
+      "rd_to_assets_pct": 9.68,
+      "netcash_to_assets_pct": 19.86,
+      "gpa_pct": 28.57,
+      "cfq_pct": 18.86,
+      "delta_opm_pct": 2.0,
+      "rv63_pct": 30.5,
+      "last_sec_filed": "2026-12-04"
+    },
+    {
+      "ticker": "CRWD",
+      "weight_pct": 2.95,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 259.28,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "gpa_pct": 32.54,
+      "cfq_pct": 12.46,
+      "delta_opm_pct": null,
+      "rv63_pct": 66.1,
+      "last_sec_filed": "2026-11-23"
+    },
+    {
+      "ticker": "ALGN",
+      "weight_pct": 2.91,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 145.93,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "gpa_pct": 43.41,
+      "cfq_pct": 0.3,
+      "delta_opm_pct": 7.0,
+      "rv63_pct": 36.0,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "WDAY",
+      "weight_pct": 2.75,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 166.35,
+      "rd_to_assets_pct": 15.75,
+      "netcash_to_assets_pct": -10.83,
+      "gpa_pct": 6.83,
+      "cfq_pct": 4.34,
+      "delta_opm_pct": 1.51,
+      "rv63_pct": 32.6,
+      "last_sec_filed": "2026-11-24"
+    },
+    {
+      "ticker": "FTNT",
+      "weight_pct": 2.75,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 202.79,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "gpa_pct": 51.6,
+      "cfq_pct": 10.03,
+      "delta_opm_pct": 2.16,
+      "rv63_pct": 70.8,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "EBAY",
+      "weight_pct": 2.74,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 97.47,
+      "rd_to_assets_pct": 11.48,
+      "netcash_to_assets_pct": 6.48,
+      "gpa_pct": 49.47,
+      "cfq_pct": 5.49,
+      "delta_opm_pct": -1.21,
+      "rv63_pct": 32.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "INCY",
+      "weight_pct": 2.67,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 114.06,
+      "rd_to_assets_pct": 60.0,
+      "netcash_to_assets_pct": 44.95,
+      "gpa_pct": 10.07,
+      "cfq_pct": 3.02,
+      "delta_opm_pct": -40.0,
+      "rv63_pct": 33.7,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "DECK",
+      "weight_pct": 2.6,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 74.92,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "gpa_pct": 87.26,
+      "cfq_pct": -22.05,
+      "delta_opm_pct": 3.48,
+      "rv63_pct": 40.4,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "DDOG",
+      "weight_pct": 2.59,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 194.53,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "gpa_pct": 42.7,
+      "cfq_pct": 8.97,
+      "delta_opm_pct": 6.9,
+      "rv63_pct": 75.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "BBY",
+      "weight_pct": 2.54,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 94.98,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 10.68,
+      "gpa_pct": 49.03,
+      "cfq_pct": -4.56,
+      "delta_opm_pct": null,
+      "rv63_pct": 41.2,
+      "last_sec_filed": "2026-12-02"
+    },
+    {
+      "ticker": "RDDT",
+      "weight_pct": 2.46,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 112.08,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "gpa_pct": 20.56,
+      "cfq_pct": 5.56,
+      "delta_opm_pct": 5.54,
+      "rv63_pct": 79.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "REGN",
+      "weight_pct": 2.35,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 1040.0,
+      "rd_to_assets_pct": 16.17,
+      "netcash_to_assets_pct": 3.77,
+      "gpa_pct": 11.29,
+      "cfq_pct": -0.97,
+      "delta_opm_pct": 12.69,
+      "rv63_pct": 38.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "LRCX",
+      "weight_pct": 2.32,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 185.93,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "gpa_pct": 47.61,
+      "cfq_pct": 0.21,
+      "delta_opm_pct": 5.6,
+      "rv63_pct": 83.8,
+      "last_sec_filed": "2026-10-22"
+    }
+  ],
+  "all_holdings": [
+    {
+      "ticker": "VRSN",
+      "weight_pct": 9.57,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 343.37,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "gpa_pct": 91.45,
+      "cfq_pct": 17.47,
+      "delta_opm_pct": -0.91,
+      "rv63_pct": 20.3,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "PODD",
+      "weight_pct": 4.96,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 143.86,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 65.41,
+      "cfq_pct": -4.37,
+      "delta_opm_pct": 5.88,
+      "rv63_pct": 39.3,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "AAPL",
+      "weight_pct": 4.07,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 343.76,
+      "rd_to_assets_pct": 11.31,
+      "netcash_to_assets_pct": -7.89,
+      "gpa_pct": 55.0,
+      "cfq_pct": 8.12,
+      "delta_opm_pct": 1.04,
+      "rv63_pct": 22.1,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "DXCM",
+      "weight_pct": 3.91,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 81.76,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "gpa_pct": 50.91,
+      "cfq_pct": 1.07,
+      "delta_opm_pct": 4.28,
+      "rv63_pct": 49.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "GRMN",
+      "weight_pct": 3.45,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 286.43,
+      "rd_to_assets_pct": 10.44,
+      "netcash_to_assets_pct": 17.01,
+      "gpa_pct": 38.42,
+      "cfq_pct": -1.83,
+      "delta_opm_pct": 5.0,
+      "rv63_pct": 30.4,
+      "last_sec_filed": "2026-10-28"
+    },
+    {
+      "ticker": "DD",
+      "weight_pct": 3.17,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 153.48,
+      "rd_to_assets_pct": 0.81,
+      "netcash_to_assets_pct": 7.94,
+      "gpa_pct": 99.21,
+      "cfq_pct": 3.15,
+      "delta_opm_pct": null,
+      "rv63_pct": 33.0,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "RL",
+      "weight_pct": 3.0,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 383.96,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "gpa_pct": 79.36,
+      "cfq_pct": -0.84,
+      "delta_opm_pct": 4.36,
+      "rv63_pct": 34.9,
+      "last_sec_filed": "2026-11-05"
+    },
+    {
+      "ticker": "VEEV",
+      "weight_pct": 2.95,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 277.66,
+      "rd_to_assets_pct": 9.68,
+      "netcash_to_assets_pct": 19.86,
+      "gpa_pct": 28.57,
+      "cfq_pct": 18.86,
+      "delta_opm_pct": 2.0,
+      "rv63_pct": 30.5,
+      "last_sec_filed": "2026-12-04"
+    },
+    {
+      "ticker": "CRWD",
+      "weight_pct": 2.95,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 259.28,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "gpa_pct": 32.54,
+      "cfq_pct": 12.46,
+      "delta_opm_pct": null,
+      "rv63_pct": 66.1,
+      "last_sec_filed": "2026-11-23"
+    },
+    {
+      "ticker": "ALGN",
+      "weight_pct": 2.91,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 145.93,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "gpa_pct": 43.41,
+      "cfq_pct": 0.3,
+      "delta_opm_pct": 7.0,
+      "rv63_pct": 36.0,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "WDAY",
+      "weight_pct": 2.75,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 166.35,
+      "rd_to_assets_pct": 15.75,
+      "netcash_to_assets_pct": -10.83,
+      "gpa_pct": 6.83,
+      "cfq_pct": 4.34,
+      "delta_opm_pct": 1.51,
+      "rv63_pct": 32.6,
+      "last_sec_filed": "2026-11-24"
+    },
+    {
+      "ticker": "FTNT",
+      "weight_pct": 2.75,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 202.79,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "gpa_pct": 51.6,
+      "cfq_pct": 10.03,
+      "delta_opm_pct": 2.16,
+      "rv63_pct": 70.8,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "EBAY",
+      "weight_pct": 2.74,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 97.47,
+      "rd_to_assets_pct": 11.48,
+      "netcash_to_assets_pct": 6.48,
+      "gpa_pct": 49.47,
+      "cfq_pct": 5.49,
+      "delta_opm_pct": -1.21,
+      "rv63_pct": 32.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "INCY",
+      "weight_pct": 2.67,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 114.06,
+      "rd_to_assets_pct": 60.0,
+      "netcash_to_assets_pct": 44.95,
+      "gpa_pct": 10.07,
+      "cfq_pct": 3.02,
+      "delta_opm_pct": -40.0,
+      "rv63_pct": 33.7,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "DECK",
+      "weight_pct": 2.6,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 74.92,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "gpa_pct": 87.26,
+      "cfq_pct": -22.05,
+      "delta_opm_pct": 3.48,
+      "rv63_pct": 40.4,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "DDOG",
+      "weight_pct": 2.59,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 194.53,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "gpa_pct": 42.7,
+      "cfq_pct": 8.97,
+      "delta_opm_pct": 6.9,
+      "rv63_pct": 75.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "BBY",
+      "weight_pct": 2.54,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 94.98,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 10.68,
+      "gpa_pct": 49.03,
+      "cfq_pct": -4.56,
+      "delta_opm_pct": null,
+      "rv63_pct": 41.2,
+      "last_sec_filed": "2026-12-02"
+    },
+    {
+      "ticker": "RDDT",
+      "weight_pct": 2.46,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 112.08,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "gpa_pct": 20.56,
+      "cfq_pct": 5.56,
+      "delta_opm_pct": 5.54,
+      "rv63_pct": 79.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "REGN",
+      "weight_pct": 2.35,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 1040.0,
+      "rd_to_assets_pct": 16.17,
+      "netcash_to_assets_pct": 3.77,
+      "gpa_pct": 11.29,
+      "cfq_pct": -0.97,
+      "delta_opm_pct": 12.69,
+      "rv63_pct": 38.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "LRCX",
+      "weight_pct": 2.32,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 185.93,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "gpa_pct": 47.61,
+      "cfq_pct": 0.21,
+      "delta_opm_pct": 5.6,
+      "rv63_pct": 83.8,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "P",
+      "weight_pct": 2.29,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 137.76,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "gpa_pct": 56.5,
+      "cfq_pct": 10.61,
+      "delta_opm_pct": 4.69,
+      "rv63_pct": 85.1,
+      "last_sec_filed": "2026-12-09"
+    },
+    {
+      "ticker": "ADSK",
+      "weight_pct": 2.27,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 216.89,
+      "rd_to_assets_pct": 13.73,
+      "netcash_to_assets_pct": -12.37,
+      "gpa_pct": 50.02,
+      "cfq_pct": 5.4,
+      "delta_opm_pct": 0.14,
+      "rv63_pct": 39.6,
+      "last_sec_filed": "2026-11-25"
+    },
+    {
+      "ticker": "ABNB",
+      "weight_pct": 2.26,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 182.44,
+      "rd_to_assets_pct": 10.9,
+      "netcash_to_assets_pct": 20.11,
+      "gpa_pct": 18.43,
+      "cfq_pct": 11.35,
+      "delta_opm_pct": 1.82,
+      "rv63_pct": 39.8,
+      "last_sec_filed": "2026-11-05"
+    },
+    {
+      "ticker": "WSM",
+      "weight_pct": 2.25,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 175.39,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 17.44,
+      "gpa_pct": 63.69,
+      "cfq_pct": -4.39,
+      "delta_opm_pct": 1.98,
+      "rv63_pct": 46.6,
+      "last_sec_filed": "2026-11-24"
+    },
+    {
+      "ticker": "IT",
+      "weight_pct": 2.15,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 174.64,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": -18.84,
+      "gpa_pct": 61.76,
+      "cfq_pct": 4.34,
+      "delta_opm_pct": 13.02,
+      "rv63_pct": 48.7,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "MPWR",
+      "weight_pct": 2.14,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 1444.68,
+      "rd_to_assets_pct": 12.04,
+      "netcash_to_assets_pct": 12.0,
+      "gpa_pct": 44.04,
+      "cfq_pct": 1.58,
+      "delta_opm_pct": 3.27,
+      "rv63_pct": 90.9,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "META",
+      "weight_pct": 2.14,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 729.11,
+      "rd_to_assets_pct": 16.75,
+      "netcash_to_assets_pct": -14.56,
+      "gpa_pct": 15.7,
+      "cfq_pct": 7.16,
+      "delta_opm_pct": -19.97,
+      "rv63_pct": 42.0,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "TRMB",
+      "weight_pct": 1.9,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 57.76,
+      "rd_to_assets_pct": 7.63,
+      "netcash_to_assets_pct": -14.4,
+      "gpa_pct": 30.48,
+      "cfq_pct": 12.6,
+      "delta_opm_pct": -2.01,
+      "rv63_pct": 47.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "PLTR",
+      "weight_pct": 1.88,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 206.82,
+      "rd_to_assets_pct": 6.55,
+      "netcash_to_assets_pct": 26.98,
+      "gpa_pct": 44.43,
+      "cfq_pct": -14.98,
+      "delta_opm_pct": 13.6,
+      "rv63_pct": 55.9,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "CDNS",
+      "weight_pct": 1.65,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 278.42,
+      "rd_to_assets_pct": 17.59,
+      "netcash_to_assets_pct": -4.35,
+      "gpa_pct": 14.2,
+      "cfq_pct": 0.69,
+      "delta_opm_pct": -5.52,
+      "rv63_pct": 54.6,
+      "last_sec_filed": "2026-10-28"
+    },
+    {
+      "ticker": "QCOM",
+      "weight_pct": 1.52,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 164.41,
+      "rd_to_assets_pct": 16.78,
+      "netcash_to_assets_pct": -13.12,
+      "gpa_pct": 16.54,
+      "cfq_pct": 0.91,
+      "delta_opm_pct": -7.82,
+      "rv63_pct": 59.1,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "NTAP",
+      "weight_pct": 1.45,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 200.73,
+      "rd_to_assets_pct": 10.87,
+      "netcash_to_assets_pct": -0.74,
+      "gpa_pct": 47.85,
+      "cfq_pct": 4.48,
+      "delta_opm_pct": 1.69,
+      "rv63_pct": 62.1,
+      "last_sec_filed": "2026-12-01"
+    },
+    {
+      "ticker": "ILMN",
+      "weight_pct": 1.38,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 234.18,
+      "rd_to_assets_pct": 14.33,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 44.83,
+      "cfq_pct": -4.1,
+      "delta_opm_pct": 6.07,
+      "rv63_pct": 65.0,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "NOW",
+      "weight_pct": 1.31,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 79.62,
+      "rd_to_assets_pct": 12.01,
+      "netcash_to_assets_pct": -9.57,
+      "gpa_pct": 35.11,
+      "cfq_pct": 12.7,
+      "delta_opm_pct": -7.41,
+      "rv63_pct": 68.4,
+      "last_sec_filed": "2026-10-28"
+    },
+    {
+      "ticker": "NVDA",
+      "weight_pct": 1.19,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 141.85,
+      "rd_to_assets_pct": 8.01,
+      "netcash_to_assets_pct": -0.88,
+      "gpa_pct": 70.35,
+      "cfq_pct": -32.02,
+      "delta_opm_pct": 3.75,
+      "rv63_pct": 87.9,
+      "last_sec_filed": "2026-12-09"
+    },
+    {
+      "ticker": "TER",
+      "weight_pct": 1.15,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 228.06,
+      "rd_to_assets_pct": 11.97,
+      "netcash_to_assets_pct": 8.46,
+      "gpa_pct": 51.31,
+      "cfq_pct": -14.35,
+      "delta_opm_pct": 11.89,
+      "rv63_pct": 90.9,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "WDC",
+      "weight_pct": 1.12,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 358.47,
+      "rd_to_assets_pct": 7.95,
+      "netcash_to_assets_pct": 9.23,
+      "gpa_pct": 47.88,
+      "cfq_pct": -44.41,
+      "delta_opm_pct": 18.6,
+      "rv63_pct": 93.6,
+      "last_sec_filed": "2026-10-23"
+    },
+    {
+      "ticker": "STX",
+      "weight_pct": 1.11,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 606.51,
+      "rd_to_assets_pct": 7.75,
+      "netcash_to_assets_pct": -10.59,
+      "gpa_pct": 44.54,
+      "cfq_pct": -11.69,
+      "delta_opm_pct": 22.36,
+      "rv63_pct": 94.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "MU",
+      "weight_pct": 1.09,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 746.26,
+      "rd_to_assets_pct": 2.8,
+      "netcash_to_assets_pct": 23.56,
+      "gpa_pct": 32.65,
+      "cfq_pct": -17.95,
+      "delta_opm_pct": 35.02,
+      "rv63_pct": 96.0,
+      "last_sec_filed": "2026-12-18"
+    },
+    {
+      "ticker": "SNDK",
+      "weight_pct": 1.05,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 87.7,
+      "rd_to_assets_pct": 5.96,
+      "netcash_to_assets_pct": 19.91,
+      "gpa_pct": 63.07,
+      "cfq_pct": -3.72,
+      "delta_opm_pct": 40.0,
+      "rv63_pct": 205.1,
+      "last_sec_filed": "2026-10-30"
+    }
+  ],
+  "rd_innovation_top15": [
+    {
+      "ticker": "P",
+      "weight_pct": 2.11,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 137.76,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "gpa_pct": 56.5,
+      "cfq_pct": 10.61,
+      "delta_opm_pct": 4.69,
+      "rv63_pct": 85.1,
+      "last_sec_filed": "2026-12-09"
+    },
+    {
+      "ticker": "DDOG",
+      "weight_pct": 2.39,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 194.53,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "gpa_pct": 42.7,
+      "cfq_pct": 8.97,
+      "delta_opm_pct": 6.9,
+      "rv63_pct": 75.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "VRSN",
+      "weight_pct": 8.83,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 343.37,
+      "rd_to_assets_pct": 8.28,
+      "netcash_to_assets_pct": 16.16,
+      "gpa_pct": 91.45,
+      "cfq_pct": 17.47,
+      "delta_opm_pct": -0.91,
+      "rv63_pct": 20.3,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "RDDT",
+      "weight_pct": 2.27,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 112.08,
+      "rd_to_assets_pct": 26.61,
+      "netcash_to_assets_pct": 34.27,
+      "gpa_pct": 20.56,
+      "cfq_pct": 5.56,
+      "delta_opm_pct": 5.54,
+      "rv63_pct": 79.2,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "ADSK",
+      "weight_pct": 4.54,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 216.89,
+      "rd_to_assets_pct": 13.73,
+      "netcash_to_assets_pct": -12.37,
+      "gpa_pct": 50.02,
+      "cfq_pct": 5.4,
+      "delta_opm_pct": 0.14,
+      "rv63_pct": 39.6,
+      "last_sec_filed": "2026-11-25"
+    },
+    {
+      "ticker": "AAPL",
+      "weight_pct": 8.14,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 343.76,
+      "rd_to_assets_pct": 11.31,
+      "netcash_to_assets_pct": -7.89,
+      "gpa_pct": 55.0,
+      "cfq_pct": 8.12,
+      "delta_opm_pct": 1.04,
+      "rv63_pct": 22.1,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "CRWD",
+      "weight_pct": 2.72,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 259.28,
+      "rd_to_assets_pct": 13.72,
+      "netcash_to_assets_pct": 35.21,
+      "gpa_pct": 32.54,
+      "cfq_pct": 12.46,
+      "delta_opm_pct": null,
+      "rv63_pct": 66.1,
+      "last_sec_filed": "2026-11-23"
+    },
+    {
+      "ticker": "NOW",
+      "weight_pct": 2.63,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 79.62,
+      "rd_to_assets_pct": 12.01,
+      "netcash_to_assets_pct": -9.57,
+      "gpa_pct": 35.11,
+      "cfq_pct": 12.7,
+      "delta_opm_pct": -7.41,
+      "rv63_pct": 68.4,
+      "last_sec_filed": "2026-10-28"
+    },
+    {
+      "ticker": "INCY",
+      "weight_pct": 5.34,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 114.06,
+      "rd_to_assets_pct": 60.0,
+      "netcash_to_assets_pct": 44.95,
+      "gpa_pct": 10.07,
+      "cfq_pct": 3.02,
+      "delta_opm_pct": -40.0,
+      "rv63_pct": 33.7,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "EBAY",
+      "weight_pct": 5.48,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 97.47,
+      "rd_to_assets_pct": 11.48,
+      "netcash_to_assets_pct": 6.48,
+      "gpa_pct": 49.47,
+      "cfq_pct": 5.49,
+      "delta_opm_pct": -1.21,
+      "rv63_pct": 32.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "META",
+      "weight_pct": 4.28,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 729.11,
+      "rd_to_assets_pct": 16.75,
+      "netcash_to_assets_pct": -14.56,
+      "gpa_pct": 15.7,
+      "cfq_pct": 7.16,
+      "delta_opm_pct": -19.97,
+      "rv63_pct": 42.0,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "NTAP",
+      "weight_pct": 2.89,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 200.73,
+      "rd_to_assets_pct": 10.87,
+      "netcash_to_assets_pct": -0.74,
+      "gpa_pct": 47.85,
+      "cfq_pct": 4.48,
+      "delta_opm_pct": 1.69,
+      "rv63_pct": 62.1,
+      "last_sec_filed": "2026-12-01"
+    },
+    {
+      "ticker": "PODD",
+      "weight_pct": 4.58,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 143.86,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 65.41,
+      "cfq_pct": -4.37,
+      "delta_opm_pct": 5.88,
+      "rv63_pct": 39.3,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "ILMN",
+      "weight_pct": 2.77,
+      "sleeves": [
+        "RD_INNOVATION"
+      ],
+      "price": 234.18,
+      "rd_to_assets_pct": 14.33,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 44.83,
+      "cfq_pct": -4.1,
+      "delta_opm_pct": 6.07,
+      "rv63_pct": 65.0,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "MPWR",
+      "weight_pct": 1.98,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 1444.68,
+      "rd_to_assets_pct": 12.04,
+      "netcash_to_assets_pct": 12.0,
+      "gpa_pct": 44.04,
+      "cfq_pct": 1.58,
+      "delta_opm_pct": 3.27,
+      "rv63_pct": 90.9,
+      "last_sec_filed": "2026-11-03"
+    }
+  ],
+  "netcash_fortress_top15": [
+    {
+      "ticker": "SNDK",
+      "weight_pct": 2.1,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 87.7,
+      "rd_to_assets_pct": 5.96,
+      "netcash_to_assets_pct": 19.91,
+      "gpa_pct": 63.07,
+      "cfq_pct": -3.72,
+      "delta_opm_pct": 40.0,
+      "rv63_pct": 205.1,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "PLTR",
+      "weight_pct": 3.75,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 206.82,
+      "rd_to_assets_pct": 6.55,
+      "netcash_to_assets_pct": 26.98,
+      "gpa_pct": 44.43,
+      "cfq_pct": -14.98,
+      "delta_opm_pct": 13.6,
+      "rv63_pct": 55.9,
+      "last_sec_filed": "2026-11-03"
+    },
+    {
+      "ticker": "DECK",
+      "weight_pct": 5.19,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 74.92,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 30.64,
+      "gpa_pct": 87.26,
+      "cfq_pct": -22.05,
+      "delta_opm_pct": 3.48,
+      "rv63_pct": 40.4,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "LRCX",
+      "weight_pct": 2.5,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 185.93,
+      "rd_to_assets_pct": 10.12,
+      "netcash_to_assets_pct": 28.22,
+      "gpa_pct": 47.61,
+      "cfq_pct": 0.21,
+      "delta_opm_pct": 5.6,
+      "rv63_pct": 83.8,
+      "last_sec_filed": "2026-10-22"
+    },
+    {
+      "ticker": "TER",
+      "weight_pct": 2.31,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 228.06,
+      "rd_to_assets_pct": 11.97,
+      "netcash_to_assets_pct": 8.46,
+      "gpa_pct": 51.31,
+      "cfq_pct": -14.35,
+      "delta_opm_pct": 11.89,
+      "rv63_pct": 90.9,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "WDC",
+      "weight_pct": 2.24,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 358.47,
+      "rd_to_assets_pct": 7.95,
+      "netcash_to_assets_pct": 9.23,
+      "gpa_pct": 47.88,
+      "cfq_pct": -44.41,
+      "delta_opm_pct": 18.6,
+      "rv63_pct": 93.6,
+      "last_sec_filed": "2026-10-23"
+    },
+    {
+      "ticker": "FTNT",
+      "weight_pct": 2.96,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 202.79,
+      "rd_to_assets_pct": 7.15,
+      "netcash_to_assets_pct": 27.24,
+      "gpa_pct": 51.6,
+      "cfq_pct": 10.03,
+      "delta_opm_pct": 2.16,
+      "rv63_pct": 70.8,
+      "last_sec_filed": "2026-10-30"
+    },
+    {
+      "ticker": "MU",
+      "weight_pct": 2.18,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 746.26,
+      "rd_to_assets_pct": 2.8,
+      "netcash_to_assets_pct": 23.56,
+      "gpa_pct": 32.65,
+      "cfq_pct": -17.95,
+      "delta_opm_pct": 35.02,
+      "rv63_pct": 96.0,
+      "last_sec_filed": "2026-12-18"
+    },
+    {
+      "ticker": "P",
+      "weight_pct": 2.46,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 137.76,
+      "rd_to_assets_pct": 22.69,
+      "netcash_to_assets_pct": 11.46,
+      "gpa_pct": 56.5,
+      "cfq_pct": 10.61,
+      "delta_opm_pct": 4.69,
+      "rv63_pct": 85.1,
+      "last_sec_filed": "2026-12-09"
+    },
+    {
+      "ticker": "ALGN",
+      "weight_pct": 5.82,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 145.93,
+      "rd_to_assets_pct": 5.76,
+      "netcash_to_assets_pct": 17.56,
+      "gpa_pct": 43.41,
+      "cfq_pct": 0.3,
+      "delta_opm_pct": 7.0,
+      "rv63_pct": 36.0,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "WSM",
+      "weight_pct": 4.5,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 175.39,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 17.44,
+      "gpa_pct": 63.69,
+      "cfq_pct": -4.39,
+      "delta_opm_pct": 1.98,
+      "rv63_pct": 46.6,
+      "last_sec_filed": "2026-11-24"
+    },
+    {
+      "ticker": "DXCM",
+      "weight_pct": 4.21,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 81.76,
+      "rd_to_assets_pct": 10.36,
+      "netcash_to_assets_pct": 15.41,
+      "gpa_pct": 50.91,
+      "cfq_pct": 1.07,
+      "delta_opm_pct": 4.28,
+      "rv63_pct": 49.8,
+      "last_sec_filed": "2026-10-29"
+    },
+    {
+      "ticker": "PODD",
+      "weight_pct": 5.34,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 143.86,
+      "rd_to_assets_pct": 10.73,
+      "netcash_to_assets_pct": 0.0,
+      "gpa_pct": 65.41,
+      "cfq_pct": -4.37,
+      "delta_opm_pct": 5.88,
+      "rv63_pct": 39.3,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "DDOG",
+      "weight_pct": 2.79,
+      "sleeves": [
+        "RD_INNOVATION",
+        "NETCASH_FORTRESS"
+      ],
+      "price": 194.53,
+      "rd_to_assets_pct": 25.08,
+      "netcash_to_assets_pct": 11.24,
+      "gpa_pct": 42.7,
+      "cfq_pct": 8.97,
+      "delta_opm_pct": 6.9,
+      "rv63_pct": 75.2,
+      "last_sec_filed": "2026-11-04"
+    },
+    {
+      "ticker": "RL",
+      "weight_pct": 6.0,
+      "sleeves": [
+        "NETCASH_FORTRESS"
+      ],
+      "price": 383.96,
+      "rd_to_assets_pct": 0.0,
+      "netcash_to_assets_pct": 2.41,
+      "gpa_pct": 79.36,
+      "cfq_pct": -0.84,
+      "delta_opm_pct": 4.36,
+      "rv63_pct": 34.9,
+      "last_sec_filed": "2026-11-05"
+    }
+  ]
+}
