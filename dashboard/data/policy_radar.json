@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T15:12:57Z",
+  "generated_at": "2026-12-30T15:21:08Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,7 +17,7 @@
   },
   "tag_counts": {
     "关税贸易": 11,
-    "白宫财政": 14,
+    "白宫财政": 13,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 12
@@ -167,6 +167,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NBC 5 Chicago",
+      "title": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds - NBC 5 Chicago",
+      "summary": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds NBC 5 Chicago",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUlB3ZVpueEU5S0hnT0VIbzB2NllqYXhtNzJJUnQ2NGVJMEZJYlhMSlZWeDhmWDNLdE1sUTNzVXFmVkJQYk43ZmxvRmNVTjVPTUpYSFlXVk42b0NKUEVQcFZfUDYxanNNb0EweHBETVl0cU1jaklRM1VMWUh1NDVyQl8zaGo1SXZ0aS1rbWRjTUt2Q1RZSEhveXZ4RzZpYlY1VFNYYkhJVENZUEgzZEtBaXVMdDlGQm42b1RJMnNUQUdVdzlhdThTZGd4RmfSAdQBQVVfeXFMUEJJUXZRWm1tZlN5NnI3WE1HNjNqS0tEcDh2Q2pwMHhJOFR6aERGQW9hTE1kQm1BU0RiVnB4bk5WOGZQMHdvam9qWlUzS3R2RkJFc1lrRWpNcnpBT2doQ19kU0xzVW13ZnQwS3FJWkh3cTB4Q0I0SUloX1VEUF81RC1hdHhPa2xOVGdaZTNxN0ZFSzJsb3JzYjNSTEgyTENtR2Y1UXJzRzdHUGxPaHA2M2d2b1M1aGpBYVJpNnRhTkVOeGlTNEpqcDAyR2NGbDVsNm5ieDY?oc=5",
+      "published_at": "2026-12-22T15:52:51Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "Costco 在收到 4.89 亿美元关税退款后对粉丝喜爱的产品降价 - NBC 5 芝加哥"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "The Hill",
       "title": "Trump imposes 100 percent tariff on coal used in steelmaking - The Hill",
       "summary": "Trump imposes 100 percent tariff on coal used in steelmaking The Hill",
@@ -272,22 +287,6 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，开幕致辞"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Peterson Institute for International Economics",
-      "title": "The US mid-term election and Trump's \"excess capacity\" tariff scam - Peterson Institute for International Economics",
-      "summary": "The US mid-term election and Trump's \"excess capacity\" tariff scam Peterson Institute for International Economics",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS0ZCdkJVNnc2SXY4Vm51bVNOYUs3dXVCV2c0Q3dOYmF6ZVExdFhtTDFNYk1XM0xvRklVUl90UlBwRmsxVEdMTFdUbjdpQTRpbFdQVHBHOVhSYWx6ay1LYmtCa2FVNXVkYl9fMUZJdGFsaEdTWE9QNHBaZ2JkVjdqdk0yek1EeWtYNlVvcm5FdFRzNFRBNXBWcUx0RWRnRFhuenJPVUhhYzlTSnNNcU1J?oc=5",
-      "published_at": "2026-12-18T14:00:00Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国中期选举与特朗普“产能过剩”关税骗局 - 彼得森国际经济研究所"
     },
     {
       "category": "sec_regulatory",
