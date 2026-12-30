@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T01:06:11Z",
+  "generated_at": "2026-12-30T01:21:04Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 11,
-    "关税贸易": 12,
+    "白宫财政": 12,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 12
   },
-  "high_impact_count": 23,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Washington Post",
+      "title": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom - The Washington Post",
+      "summary": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMXZJQk5xaWFQVS0zY0tMNnF3ZDV0bjA1TzhYa3VZN0N3TXlWSmtJTk1SX05sTmpKMm5RUlAtXy1DdkhwTHJYYzljV1BEMGxQTHFsRHVKdllXRG5fckxxb1dzYmJkZmRJN25FZHd1R2dhQk9iLUhIRDRwTnZWSnB0Nzl5TUJPcjA0c1hEeFVjUmZ4dFlTZVY3MktTTWVZdjV2cXBtYUQyeGp1VVJkRWZsdEJqVnZaODBiVngzRHlnbnE2UUs2TDFj?oc=5",
+      "published_at": "2026-12-29T18:00:00Z",
+      "date": "2026-12-29",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "normal",
+      "title_zh": "速度、秘密和诡计：特朗普如何颠覆华盛顿以获得他的舞厅 - 《华盛顿邮报》"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -162,21 +177,6 @@
       ],
       "impact": "high",
       "title_zh": "Costco 在收到 4.89 亿美元关税退款后对粉丝喜爱的产品降价 - NBC 5 芝加哥"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Yahoo Finance",
-      "title": "Costco uses tariff refunds to lower prices on ground beef, toilet paper - Yahoo Finance",
-      "summary": "Costco uses tariff refunds to lower prices on ground beef, toilet paper Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeUs5UFlMTkxoWU5fb0NSdEpvWXRDaUJvVlYzVnJYSk5jSEZ0Z2FDeWtDdXV2NTBoZnY0LXlrSjdhSHVXVkZGU2ZlVW96WEZid2w1VG4zX09Pd2pTRl84eUszTWpmYWdaRjdxT0dkX1VkSjV1QzdwajNqQkJERXpwaktyODJIR2N5MEFRR3Vublp2emIzd3JyT1J5Mno2N0UtZHoxTXBLMFk5anhkbERpY1JlOWtvaDUtX0hwSjdpRE1PVTBYcExnVnAwZ1FKYWM?oc=5",
-      "published_at": "2026-12-22T15:50:15Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "Costco利用关税退款来降低碎牛肉和卫生纸的价格 - 雅虎财经"
     },
     {
       "category": "whitehouse_tariff",
