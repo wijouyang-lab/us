@@ -1,0 +1,554 @@
+{
+  "asof_date": "2026-12-29",
+  "version": "M177_INSTITUTIONAL_GRAND_FRONTIER",
+  "production_freeze_note": "X16_THERM (Alpaca Account #1 PA3FUT9ER) remains 100% frozen & untouched.",
+  "m177_trad_is_frozen_weights_0cry": {
+    "DUAL_V6": 0.2299,
+    "0MOM_RSP": 0.2198,
+    "HAVEN_V5": 0.2784,
+    "P96A_AW": 0.1547,
+    "E9_VRP": 0.1002,
+    "SEC_EVT": 0.017
+  },
+  "m177_all_is_frozen_weights_10btc": {
+    "DUAL_V6": 0.242,
+    "0MOM_RSP": 0.1999,
+    "HAVEN_V5": 0.2598,
+    "P96A_AW": 0.1233,
+    "E9_VRP": 0.0999,
+    "CR1_BTC": 0.0751
+  },
+  "m177_trad_clean6_weights_0cry": {
+    "DUAL_V6_HYB (50% V5 + 50% 10-Master RSP)": 0.34,
+    "0MOM_MASTERS_RSP (6-Master 0%-Mom RSP)": 0.14,
+    "HAVEN_V5_4LEG (GLD+IEF+TLT+TIP Staggered)": 0.26,
+    "P96A_AW (Vol-Managed All-Weather)": 0.14,
+    "E9_VRP (SPY Multi-Regime VRP)": 0.08,
+    "SEC_EVT_RSP (10-Q PEAD + 13F Guru RSP)": 0.04
+  },
+  "rsp_hedge_universal_law": {
+    "schools_tested": 23,
+    "schools_improved_by_rsp_over_spy": 23,
+    "win_rate_pct": 100.0,
+    "sharpe_lift_range": "+0.055 to +0.517",
+    "live_fortress_rsp_beta": 1.231,
+    "live_fortress_allocation_1x": {
+      "long_stocks_pct": 44.82,
+      "short_rsp_pct": 55.18
+    },
+    "live_fortress_top_holdings": [
+      {
+        "ticker": "VRSN",
+        "long_basket_weight_pct": 8.19,
+        "net_1x_weight_pct": 3.67,
+        "sleeves": [
+          "RD_INNOV",
+          "NETCASH",
+          "AMIHUD_GPA"
+        ],
+        "price": 343.37,
+        "gpa_pct": 91.45,
+        "rd_to_assets_pct": 8.28,
+        "netcash_to_assets_pct": 16.16,
+        "rv63_pct": 20.3
+      },
+      {
+        "ticker": "PODD",
+        "long_basket_weight_pct": 4.24,
+        "net_1x_weight_pct": 1.9,
+        "sleeves": [
+          "RD_INNOV",
+          "NETCASH",
+          "AMIHUD_GPA"
+        ],
+        "price": 143.86,
+        "gpa_pct": 65.41,
+        "rd_to_assets_pct": 10.73,
+        "netcash_to_assets_pct": 0.0,
+        "rv63_pct": 39.3
+      },
+      {
+        "ticker": "P",
+        "long_basket_weight_pct": 1.96,
+        "net_1x_weight_pct": 0.88,
+        "sleeves": [
+          "RD_INNOV",
+          "NETCASH",
+          "AMIHUD_GPA"
+        ],
+        "price": 137.76,
+        "gpa_pct": 56.5,
+        "rd_to_assets_pct": 22.69,
+        "netcash_to_assets_pct": 11.46,
+        "rv63_pct": 85.1
+      }
+    ]
+  },
+  "haven_vrp_v5_live_directions": {
+    "GLD": {
+      "price": 324.24,
+      "sma100": 373.31,
+      "trend_state": "BELOW_SMA100",
+      "rv21_pct": 23.98,
+      "real_iv_index": "^GVZ",
+      "real_iv_level": 27.0,
+      "mode": "PUT_ONLY",
+      "staggered_schedule": "4 weekly overlapping 21-DTE tranches (1.375% max-risk/tranche, 5.5% cap)",
+      "live_action": "FLAT_IN_TBILLS (Put-Only gate below SMA100)"
+    },
+    "IEF": {
+      "price": 90.51,
+      "sma100": 90.29,
+      "trend_state": "ABOVE_SMA100",
+      "rv21_pct": 5.39,
+      "real_iv_index": "^MOVE",
+      "real_iv_level": 89.14,
+      "mode": "BI_DIR",
+      "staggered_schedule": "4 weekly overlapping 21-DTE tranches (1.375% max-risk/tranche, 5.5% cap)",
+      "live_action": "SELL_21DTE_BULL_PUT_SPREAD (0.75 SD OTM, 0.85 SD width)"
+    },
+    "TLT": {
+      "price": 79.45,
+      "sma100": 79.85,
+      "trend_state": "BELOW_SMA100",
+      "rv21_pct": 9.89,
+      "real_iv_index": "^MOVE",
+      "real_iv_level": 89.14,
+      "mode": "BI_DIR",
+      "staggered_schedule": "4 weekly overlapping 21-DTE tranches (1.375% max-risk/tranche, 5.5% cap)",
+      "live_action": "SELL_21DTE_BEAR_CALL_SPREAD (0.75 SD OTM, 0.85 SD width)"
+    },
+    "TIP": {
+      "price": 104.04,
+      "sma100": 104.85,
+      "trend_state": "BELOW_SMA100",
+      "rv21_pct": 3.64,
+      "real_iv_index": "^MOVE",
+      "real_iv_level": 89.14,
+      "mode": "BI_DIR",
+      "staggered_schedule": "4 weekly overlapping 21-DTE tranches (1.375% max-risk/tranche, 5.5% cap)",
+      "live_action": "SELL_21DTE_BEAR_CALL_SPREAD (0.75 SD OTM, 0.85 SD width)"
+    }
+  },
+  "superinvestor_13f_rsp_top10": [
+    {
+      "ticker": "GOOGL",
+      "masters_count": 10,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "BERKSHIRE_BUFFETT",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Baupost(\u585e\u65af\u00b7\u5361\u62c9\u66fc)",
+        "\u4f2f\u514b\u5e0c\u5c14(\u5df4\u83f2\u7279)",
+        "Coatue(\u79d1\u56fe)",
+        "H&H(\u6bb5\u6c38\u5e73)",
+        "\u559c\u9a6c\u62c9\u96c5(\u674e\u5f55)",
+        "Lone Pine(\u5b64\u677e)",
+        "TCI(\u514b\u91cc\u65af\u00b7\u970d\u6069)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [
+        "VIKING_HALVORSEN"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 9.36,
+      "consensus_score": 13.36,
+      "close_usd": 290.16,
+      "rank": 1
+    },
+    {
+      "ticker": "AMZN",
+      "masters_count": 6,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Baupost(\u585e\u65af\u00b7\u5361\u62c9\u66fc)",
+        "Coatue(\u79d1\u56fe)",
+        "\u675c\u80af(\u5fb7\u9c81\u80af\u7c73\u52d2)",
+        "Lone Pine(\u5b64\u677e)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 9.79,
+      "consensus_score": 8.69,
+      "close_usd": 274.04,
+      "rank": 2
+    },
+    {
+      "ticker": "META",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Coatue(\u79d1\u56fe)",
+        "Lone Pine(\u5b64\u677e)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "avg_weight_pct": 6.3,
+      "consensus_score": 7.44,
+      "close_usd": 729.11,
+      "rank": 3
+    },
+    {
+      "ticker": "V",
+      "masters_count": 5,
+      "masters": [
+        "BAUPOST_KLARMAN",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "TCI_HOHN",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "Baupost(\u585e\u65af\u00b7\u5361\u62c9\u66fc)",
+        "Coatue(\u79d1\u56fe)",
+        "Lone Pine(\u5b64\u677e)",
+        "TCI(\u514b\u91cc\u65af\u00b7\u970d\u6069)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [
+        "COATUE_LAFFONT"
+      ],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 8.12,
+      "consensus_score": 6.96,
+      "close_usd": 447.08,
+      "rank": 4
+    },
+    {
+      "ticker": "TSM",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "LONEPINE_MANDEL",
+        "THIRDPOINT_LOEB",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Coatue(\u79d1\u56fe)",
+        "Lone Pine(\u5b64\u677e)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "avg_weight_pct": 6.88,
+      "consensus_score": 6.91,
+      "close_usd": null,
+      "rank": 5
+    },
+    {
+      "ticker": "SPCX",
+      "masters_count": 5,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "DUQUESNE_DRUCKENMILLER",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Coatue(\u79d1\u56fe)",
+        "\u675c\u80af(\u5fb7\u9c81\u80af\u7c73\u52d2)",
+        "H&H(\u6bb5\u6c38\u5e73)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER",
+        "THIRDPOINT_LOEB"
+      ],
+      "avg_weight_pct": 3.55,
+      "consensus_score": 6.29,
+      "close_usd": null,
+      "rank": 6
+    },
+    {
+      "ticker": "NVDA",
+      "masters_count": 4,
+      "masters": [
+        "APPALOOSA_TEPPER",
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "\u963f\u5e15\u5362\u8428(\u5927\u536b\u00b7\u6cf0\u73c0)",
+        "Coatue(\u79d1\u56fe)",
+        "H&H(\u6bb5\u6c38\u5e73)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "APPALOOSA_TEPPER"
+      ],
+      "avg_weight_pct": 5.0,
+      "consensus_score": 5.55,
+      "close_usd": 141.85,
+      "rank": 7
+    },
+    {
+      "ticker": "MSFT",
+      "masters_count": 3,
+      "masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING",
+        "THIRDPOINT_LOEB"
+      ],
+      "masters_zh": [
+        "Coatue(\u79d1\u56fe)",
+        "H&H(\u6bb5\u6c38\u5e73)",
+        "Third Point(\u4e39\u00b7\u52d2\u5e03)"
+      ],
+      "new_entry_masters": [
+        "THIRDPOINT_LOEB"
+      ],
+      "big_add_masters": [
+        "COATUE_LAFFONT",
+        "HH_DUANYONGPING"
+      ],
+      "avg_weight_pct": 4.49,
+      "consensus_score": 4.42,
+      "close_usd": 463.73,
+      "rank": 8
+    },
+    {
+      "ticker": "AAPL",
+      "masters_count": 3,
+      "masters": [
+        "BERKSHIRE_BUFFETT",
+        "HH_DUANYONGPING",
+        "HIMALAYA_LILU"
+      ],
+      "masters_zh": [
+        "\u4f2f\u514b\u5e0c\u5c14(\u5df4\u83f2\u7279)",
+        "H&H(\u6bb5\u6c38\u5e73)",
+        "\u559c\u9a6c\u62c9\u96c5(\u674e\u5f55)"
+      ],
+      "new_entry_masters": [],
+      "big_add_masters": [],
+      "avg_weight_pct": 22.44,
+      "consensus_score": 4.05,
+      "close_usd": 343.76,
+      "rank": 9
+    },
+    {
+      "ticker": "SE",
+      "masters_count": 3,
+      "masters": [
+        "DUQUESNE_DRUCKENMILLER",
+        "LONEPINE_MANDEL",
+        "VIKING_HALVORSEN"
+      ],
+      "masters_zh": [
+        "\u675c\u80af(\u5fb7\u9c81\u80af\u7c73\u52d2)",
+        "Lone Pine(\u5b64\u677e)",
+        "Viking Global(\u7ef4\u4eac)"
+      ],
+      "new_entry_masters": [
+        "LONEPINE_MANDEL"
+      ],
+      "big_add_masters": [
+        "DUQUESNE_DRUCKENMILLER"
+      ],
+      "avg_weight_pct": 2.72,
+      "consensus_score": 3.96,
+      "close_usd": null,
+      "rank": 10
+    }
+  ],
+  "verified_10y_metrics": {
+    "BENCH_X16_THERM_LIVE (1.0x)": {
+      "is_sharpe": 1.314,
+      "oos_sharpe": 1.011,
+      "full_10y_sharpe": 1.156,
+      "torture_sharpe": 1.07,
+      "cagr_pct": 13.6,
+      "mdd_pct": -8.82,
+      "calmar": 1.54,
+      "sortino": 1.49,
+      "omega": 1.23,
+      "cvar95_monthly_pct": -4.53,
+      "ulcer_index": 3.18,
+      "corr_spy": 0.346,
+      "dsr_pct": 81.7,
+      "winning_years": "9/10"
+    },
+    "BENCH_M168_TRAD_CLEAN6 (0%Cry)": {
+      "is_sharpe": 2.043,
+      "oos_sharpe": 1.871,
+      "full_10y_sharpe": 1.955,
+      "torture_sharpe": 1.513,
+      "cagr_pct": 8.48,
+      "mdd_pct": -2.55,
+      "calmar": 3.32,
+      "sortino": 2.6,
+      "omega": 1.41,
+      "cvar95_monthly_pct": -1.23,
+      "ulcer_index": 0.65,
+      "corr_spy": 0.287,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "BENCH_M168_ALL_IS (10%BTC)": {
+      "is_sharpe": 2.561,
+      "oos_sharpe": 1.762,
+      "full_10y_sharpe": 2.194,
+      "torture_sharpe": 1.842,
+      "cagr_pct": 10.5,
+      "mdd_pct": -3.03,
+      "calmar": 3.47,
+      "sortino": 3.08,
+      "omega": 1.47,
+      "cvar95_monthly_pct": -1.3,
+      "ulcer_index": 0.71,
+      "corr_spy": 0.302,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_TRAD_IS_FROZEN (0%Cry)": {
+      "is_sharpe": 2.13,
+      "oos_sharpe": 1.885,
+      "full_10y_sharpe": 2.008,
+      "torture_sharpe": 1.551,
+      "cagr_pct": 8.3,
+      "mdd_pct": -2.32,
+      "calmar": 3.58,
+      "sortino": 2.63,
+      "omega": 1.42,
+      "cvar95_monthly_pct": -1.2,
+      "ulcer_index": 0.6,
+      "corr_spy": 0.355,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_TRAD_CLEAN6 (0%Cry 1x)": {
+      "is_sharpe": 2.076,
+      "oos_sharpe": 1.892,
+      "full_10y_sharpe": 1.982,
+      "torture_sharpe": 1.525,
+      "cagr_pct": 8.47,
+      "mdd_pct": -2.47,
+      "calmar": 3.43,
+      "sortino": 2.6,
+      "omega": 1.41,
+      "cvar95_monthly_pct": -1.19,
+      "ulcer_index": 0.62,
+      "corr_spy": 0.317,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_ALL_IS_FROZEN (10%BTC)": {
+      "is_sharpe": 2.601,
+      "oos_sharpe": 1.827,
+      "full_10y_sharpe": 2.245,
+      "torture_sharpe": 1.852,
+      "cagr_pct": 10.08,
+      "mdd_pct": -2.78,
+      "calmar": 3.63,
+      "sortino": 3.12,
+      "omega": 1.49,
+      "cvar95_monthly_pct": -1.17,
+      "ulcer_index": 0.65,
+      "corr_spy": 0.298,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_ALL_CLEAN6 (10%BTC 1x)": {
+      "is_sharpe": 2.569,
+      "oos_sharpe": 1.734,
+      "full_10y_sharpe": 2.186,
+      "torture_sharpe": 1.837,
+      "cagr_pct": 10.93,
+      "mdd_pct": -3.15,
+      "calmar": 3.47,
+      "sortino": 3.09,
+      "omega": 1.48,
+      "cvar95_monthly_pct": -1.27,
+      "ulcer_index": 0.75,
+      "corr_spy": 0.282,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_PA11_TRAD_OV (0%Cry)": {
+      "is_sharpe": 2.036,
+      "oos_sharpe": 2.002,
+      "full_10y_sharpe": 2.001,
+      "torture_sharpe": 1.491,
+      "cagr_pct": 16.94,
+      "mdd_pct": -6.09,
+      "calmar": 2.78,
+      "sortino": 2.65,
+      "omega": 1.42,
+      "cvar95_monthly_pct": -2.73,
+      "ulcer_index": 1.59,
+      "corr_spy": 0.232,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    },
+    "M177_PA11_ALL_OV (10%BTC)": {
+      "is_sharpe": 2.529,
+      "oos_sharpe": 1.936,
+      "full_10y_sharpe": 2.251,
+      "torture_sharpe": 1.815,
+      "cagr_pct": 22.2,
+      "mdd_pct": -7.35,
+      "calmar": 3.02,
+      "sortino": 3.14,
+      "omega": 1.49,
+      "cvar95_monthly_pct": -2.88,
+      "ulcer_index": 1.78,
+      "corr_spy": 0.226,
+      "dsr_pct": 100.0,
+      "winning_years": "10/10"
+    }
+  }
+}
