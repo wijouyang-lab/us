@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T21:36:07Z",
+  "generated_at": "2026-12-30T21:50:59Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -18,7 +18,7 @@
   "tag_counts": {
     "货币政策": 12,
     "关税贸易": 11,
-    "白宫财政": 14,
+    "白宫财政": 13,
     "金融监管": 10,
     "央行讲话": 12
   },
@@ -211,6 +211,21 @@
       "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
+      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
+      "published_at": "2026-12-22T08:00:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -287,22 +302,6 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，开幕致辞"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Peterson Institute for International Economics",
-      "title": "The US mid-term election and Trump's \"excess capacity\" tariff scam - Peterson Institute for International Economics",
-      "summary": "The US mid-term election and Trump's \"excess capacity\" tariff scam Peterson Institute for International Economics",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS0ZCdkJVNnc2SXY4Vm51bVNOYUs3dXVCV2c0Q3dOYmF6ZVExdFhtTDFNYk1XM0xvRklVUl90UlBwRmsxVEdMTFdUbjdpQTRpbFdQVHBHOVhSYWx6ay1LYmtCa2FVNXVkYl9fMUZJdGFsaEdTWE9QNHBaZ2JkVjdqdk0yek1EeWtYNlVvcm5FdFRzNFRBNXBWcUx0RWRnRFhuenJPVUhhYzlTSnNNcU1J?oc=5",
-      "published_at": "2026-12-18T14:00:00Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国中期选举与特朗普“产能过剩”关税骗局 - 彼得森国际经济研究所"
     },
     {
       "category": "sec_regulatory",
