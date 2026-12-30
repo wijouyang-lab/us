@@ -1,0 +1,272 @@
+{
+  "schema": "phase243_zsf243_true_zero_survivorship_sr2.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T16:17:02Z",
+  "zero_survivorship_guarantee": "100% Zero Pre-Inclusion Survivorship (S8 strictly age_d >= 730 in S&P 500 + Liquid ETF QMJ Index-Arb + Staggered 21-DTE HAVEN_V6_CRP + P96A + E9 + CRISIS + BTC)!",
+  "zsf243_trad_weights": {
+    "S8_PIT2Y": 0.0989,
+    "QMJ_IDX": 0.2197,
+    "HAVEN_V6": 0.2996,
+    "P96A_AW": 0.1997,
+    "E9_VRP": 0.0789,
+    "CRISIS_LO": 0.1032
+  },
+  "zsf243_all_weights": {
+    "S8_PIT2Y": 0.099,
+    "QMJ_IDX": 0.1996,
+    "HAVEN_V6": 0.2794,
+    "P96A_AW": 0.1796,
+    "E9_VRP": 0.109,
+    "CRISIS_LO": 0.0464,
+    "CR1_BTC": 0.087
+  },
+  "live_2026_12_29_s8_top20": [
+    {
+      "rank": 1,
+      "ticker": "CRWD",
+      "sector": "Information Technology",
+      "weight_pct": 3.28,
+      "score": 2.312
+    },
+    {
+      "rank": 2,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "weight_pct": 3.88,
+      "score": 2.072
+    },
+    {
+      "rank": 3,
+      "ticker": "FTNT",
+      "sector": "Information Technology",
+      "weight_pct": 3.06,
+      "score": 1.899
+    },
+    {
+      "rank": 4,
+      "ticker": "NTAP",
+      "sector": "Information Technology",
+      "weight_pct": 3.5,
+      "score": 1.867
+    },
+    {
+      "rank": 5,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "weight_pct": 5.67,
+      "score": 1.805
+    },
+    {
+      "rank": 6,
+      "ticker": "ANET",
+      "sector": "Information Technology",
+      "weight_pct": 3.09,
+      "score": 1.802
+    },
+    {
+      "rank": 7,
+      "ticker": "FFIV",
+      "sector": "Information Technology",
+      "weight_pct": 3.17,
+      "score": 1.8
+    },
+    {
+      "rank": 8,
+      "ticker": "AAPL",
+      "sector": "Information Technology",
+      "weight_pct": 10.13,
+      "score": 1.763
+    },
+    {
+      "rank": 9,
+      "ticker": "ADSK",
+      "sector": "Information Technology",
+      "weight_pct": 5.49,
+      "score": 1.721
+    },
+    {
+      "rank": 10,
+      "ticker": "INCY",
+      "sector": "Health Care",
+      "weight_pct": 6.45,
+      "score": 1.692
+    },
+    {
+      "rank": 11,
+      "ticker": "PANW",
+      "sector": "Information Technology",
+      "weight_pct": 3.37,
+      "score": 1.66
+    },
+    {
+      "rank": 12,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "weight_pct": 2.5,
+      "score": 1.62
+    },
+    {
+      "rank": 13,
+      "ticker": "EBAY",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 6.62,
+      "score": 1.518
+    },
+    {
+      "rank": 14,
+      "ticker": "PTC",
+      "sector": "Information Technology",
+      "weight_pct": 3.21,
+      "score": 1.486
+    },
+    {
+      "rank": 15,
+      "ticker": "IDXX",
+      "sector": "Health Care",
+      "weight_pct": 4.23,
+      "score": 1.484
+    },
+    {
+      "rank": 16,
+      "ticker": "NOW",
+      "sector": "Information Technology",
+      "weight_pct": 3.17,
+      "score": 1.451
+    },
+    {
+      "rank": 17,
+      "ticker": "GRMN",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 7.16,
+      "score": 1.433
+    },
+    {
+      "rank": 18,
+      "ticker": "CSCO",
+      "sector": "Information Technology",
+      "weight_pct": 4.71,
+      "score": 1.424
+    },
+    {
+      "rank": 19,
+      "ticker": "MSFT",
+      "sector": "Information Technology",
+      "weight_pct": 6.7,
+      "score": 1.422
+    },
+    {
+      "rank": 20,
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "weight_pct": 10.62,
+      "score": 1.412
+    }
+  ],
+  "frontier_results": [
+    {
+      "name": "LO_BARBELL_PIT2Y: 50% S8 + 50% CR",
+      "is_sr": 1.102,
+      "oos_sr": 0.861,
+      "full_sr": 0.983,
+      "cagr_pct": 14.23,
+      "mdd_pct": -15.01,
+      "calmar": 0.95,
+      "sortino": 1.33,
+      "dsr_n243_pct": 60.8,
+      "win_years": "9/10",
+      "std_p_gt20": 6.77,
+      "crisis25x_p95_dd": -25.38,
+      "prob_5y_loss": 0.18
+    },
+    {
+      "name": "ZSF243_TRAD_1.0x (0%Cry 0-Margin)",
+      "is_sr": 1.987,
+      "oos_sr": 1.403,
+      "full_sr": 1.699,
+      "cagr_pct": 7.52,
+      "mdd_pct": -2.53,
+      "calmar": 2.97,
+      "sortino": 2.18,
+      "dsr_n243_pct": 99.2,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -4.02,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF243_TRAD_2.0x (IBKR +150bps)",
+      "is_sr": 1.724,
+      "oos_sr": 1.133,
+      "full_sr": 1.433,
+      "cagr_pct": 10.98,
+      "mdd_pct": -5.6,
+      "calmar": 1.96,
+      "sortino": 1.84,
+      "dsr_n243_pct": 94.9,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -9.53,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF243_TRAD_3.0x (IBKR +150bps)",
+      "is_sr": 1.636,
+      "oos_sr": 1.043,
+      "full_sr": 1.344,
+      "cagr_pct": 14.46,
+      "mdd_pct": -9.59,
+      "calmar": 1.51,
+      "sortino": 1.73,
+      "dsr_n243_pct": 91.5,
+      "win_years": "9/10",
+      "std_p_gt20": 0.49,
+      "crisis25x_p95_dd": -15.2,
+      "prob_5y_loss": 0.01
+    },
+    {
+      "name": "ZSF243_ALL_1.0x  (+BTC 0-Margin)",
+      "is_sr": 2.497,
+      "oos_sr": 1.365,
+      "full_sr": 1.959,
+      "cagr_pct": 9.89,
+      "mdd_pct": -3.05,
+      "calmar": 3.24,
+      "sortino": 2.68,
+      "dsr_n243_pct": 99.9,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -4.7,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF243_ALL_2.0x  (IBKR +150bps)",
+      "is_sr": 2.297,
+      "oos_sr": 1.142,
+      "full_sr": 1.749,
+      "cagr_pct": 15.87,
+      "mdd_pct": -6.64,
+      "calmar": 2.39,
+      "sortino": 2.39,
+      "dsr_n243_pct": 99.6,
+      "win_years": "9/10",
+      "std_p_gt20": 0.02,
+      "crisis25x_p95_dd": -10.71,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF243_ALL_3.0x  (IBKR +150bps)",
+      "is_sr": 2.231,
+      "oos_sr": 1.068,
+      "full_sr": 1.679,
+      "cagr_pct": 22.02,
+      "mdd_pct": -11.06,
+      "calmar": 1.99,
+      "sortino": 2.3,
+      "dsr_n243_pct": 99.2,
+      "win_years": "9/10",
+      "std_p_gt20": 1.03,
+      "crisis25x_p95_dd": -16.7,
+      "prob_5y_loss": 0.0
+    }
+  ]
+}

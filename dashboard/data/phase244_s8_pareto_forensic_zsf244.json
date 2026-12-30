@@ -1,0 +1,151 @@
+{
+  "schema": "phase244_s8_pareto_forensic_zsf244.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T16:18:09Z",
+  "s8_pareto_cap15_annual_turnover_pct": 111.9,
+  "s8_pareto_cap15_top8_attribution": [
+    {
+      "ticker": "LRCX",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 36.4
+    },
+    {
+      "ticker": "SNPS",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 26.7
+    },
+    {
+      "ticker": "NVDA",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 23.5
+    },
+    {
+      "ticker": "AMAT",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 22.4
+    },
+    {
+      "ticker": "ADSK",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 21.0
+    },
+    {
+      "ticker": "FTNT",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 19.4
+    },
+    {
+      "ticker": "ANET",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 16.7
+    },
+    {
+      "ticker": "WDC",
+      "sector": "Information Technology",
+      "cum_contrib_pct": 13.4
+    }
+  ],
+  "zsf244_trad_weights": {
+    "S8_PAR15": 0.0661,
+    "QMJ_IDX": 0.2199,
+    "HAVEN_V6": 0.2998,
+    "P96A_AW": 0.1999,
+    "E9_VRP": 0.0917,
+    "CRISIS_LO": 0.1226
+  },
+  "zsf244_all_weights": {
+    "S8_PAR15": 0.066,
+    "QMJ_IDX": 0.1997,
+    "HAVEN_V6": 0.2796,
+    "P96A_AW": 0.1798,
+    "E9_VRP": 0.1198,
+    "CRISIS_LO": 0.0678,
+    "CR1_BTC": 0.0873
+  },
+  "frontier_results": [
+    {
+      "name": "LO_BARBELL_50_50 (S8_CAP15+CR)",
+      "is_sr": 1.055,
+      "oos_sr": 1.03,
+      "full_sr": 1.042,
+      "cagr_pct": 16.83,
+      "mdd_pct": -15.25,
+      "calmar": 1.1,
+      "dsr_n244_pct": 67.6,
+      "win_years": "9/10",
+      "std_p_gt20": 12.88,
+      "crisis25x_p95_dd": -26.74,
+      "prob_5y_loss": 0.18
+    },
+    {
+      "name": "LO_BARBELL_60_40 (S8_CAP15+CR)",
+      "is_sr": 1.041,
+      "oos_sr": 0.98,
+      "full_sr": 1.009,
+      "cagr_pct": 19.12,
+      "mdd_pct": -18.57,
+      "calmar": 1.03,
+      "dsr_n244_pct": 63.8,
+      "win_years": "9/10",
+      "std_p_gt20": 33.72,
+      "crisis25x_p95_dd": -33.16,
+      "prob_5y_loss": 0.36
+    },
+    {
+      "name": "ZSF244_TRAD_1.0x (0%Cry 0-Margin)",
+      "is_sr": 1.969,
+      "oos_sr": 1.452,
+      "full_sr": 1.716,
+      "cagr_pct": 7.52,
+      "mdd_pct": -2.38,
+      "calmar": 3.16,
+      "dsr_n244_pct": 99.3,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -3.91,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF244_ALL_1.0x  (+BTC 0-Margin)",
+      "is_sr": 2.481,
+      "oos_sr": 1.404,
+      "full_sr": 1.972,
+      "cagr_pct": 9.9,
+      "mdd_pct": -2.89,
+      "calmar": 3.42,
+      "dsr_n244_pct": 100.0,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -4.55,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF244_ALL_2.0x  (IBKR +150bps)",
+      "is_sr": 2.281,
+      "oos_sr": 1.178,
+      "full_sr": 1.761,
+      "cagr_pct": 15.89,
+      "mdd_pct": -6.3,
+      "calmar": 2.52,
+      "dsr_n244_pct": 99.6,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -10.35,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF244_ALL_3.0x  (IBKR +150bps)",
+      "is_sr": 2.215,
+      "oos_sr": 1.103,
+      "full_sr": 1.691,
+      "cagr_pct": 22.06,
+      "mdd_pct": -9.75,
+      "calmar": 2.26,
+      "dsr_n244_pct": 99.3,
+      "win_years": "9/10",
+      "std_p_gt20": 0.93,
+      "crisis25x_p95_dd": -16.23,
+      "prob_5y_loss": 0.0
+    }
+  ]
+}
