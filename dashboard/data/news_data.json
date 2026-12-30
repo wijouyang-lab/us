@@ -1,30 +1,16 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T08:06:44Z",
+  "generated_at": "2026-12-30T08:21:47Z",
   "market_news": [
     {
       "headline": "Stock futures slightly higher as Santa rally wavers, traders brace for Fed minutes: Live updates",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
-      "datetime": 1798617651,
+      "datetime": 1798618603,
       "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        }
-      ]
+      "headline_cn": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新"
     },
     {
       "headline": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
@@ -34,8 +20,7 @@
       "summary": "Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "亚洲银行网络攻击导致 2000 万美元未经授权的转账。顾客可能面临更长时间的等待",
-      "sector_impacts": []
+      "headline_cn": "亚洲银行网络攻击导致 2000 万美元未经授权的转账。顾客可能面临更长时间的等待"
     },
     {
       "headline": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
@@ -43,9 +28,9 @@
       "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
       "datetime": 1798616983,
       "summary": "Treasury yields moved higher Wednesday as investors awaited minutes from the Federal Reserve's December meeting.",
-      "sentiment": "neutral",
+      "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息"
     },
     {
       "headline": "Asian Equities Poised to Drop, Treasuries Decline: Markets Wrap",
@@ -55,8 +40,7 @@
       "summary": "Asian Equities Poised to Drop, Treasuries Decline: Markets Wrap Bloomberg.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "亚洲股市即将下跌，国债下跌：市场结束",
-      "sector_impacts": []
+      "headline_cn": "亚洲股市即将下跌，国债下跌：市场结束"
     },
     {
       "headline": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
@@ -66,7 +50,7 @@
       "summary": "Many commentators saw bitcoin hitting new highs in 2026, but that did not materialize due to security concerns and macro factors weighing on the market.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "对 2027 年比特币最大胆的预测是——从 25,000 美元到 150,000 美元"
     },
     {
       "headline": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
@@ -76,7 +60,7 @@
       "summary": "Oracle could buy the chips and lease them to OpenAI, The Information reported. The custom processors could reduce OpenAI’s reliance on Nvidia for inference.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "报告称，甲骨文准备从博通公司斥资 157 亿美元购买 OpenAI 芯片"
     },
     {
       "headline": "Futures Rise; Five Stocks Near Buy Points",
@@ -86,8 +70,7 @@
       "summary": "Futures Rise; Five Stocks Near Buy Points Investor's Business Daily",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "期货上涨；五只接近买入点的股票",
-      "sector_impacts": []
+      "headline_cn": "期货上涨；五只接近买入点的股票"
     },
     {
       "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
@@ -97,8 +80,7 @@
       "summary": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”",
-      "sector_impacts": []
+      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”"
     },
     {
       "headline": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
@@ -108,8 +90,7 @@
       "summary": "A study finds most collectible price indexes lagged comparable portfolios. The researchers say the pleasure of ownership can help explain the gap.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "从钻石到葡萄酒，奢侈品投资正陷入低迷——但“情感红利”正在获得回报",
-      "sector_impacts": []
+      "headline_cn": "从钻石到葡萄酒，奢侈品投资正陷入低迷——但“情感红利”正在获得回报"
     },
     {
       "headline": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
@@ -119,8 +100,7 @@
       "summary": "Chinese stocks are headed for their worst year since 2022 despite the country's emergence as a powerhouse in AI which has lifted tech-heavy Asian indexes.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "中国股市将迎来2022年以来最糟糕的一年。以下是2027年的预期",
-      "sector_impacts": []
+      "headline_cn": "中国股市将迎来2022年以来最糟糕的一年。以下是2027年的预期"
     },
     {
       "headline": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
@@ -130,8 +110,7 @@
       "summary": "Anthropic's undisclosed Claude Desktop test collected device data, prompting some users to question what else the app could access.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Claude Desktop 隐私强烈反对考验 Anthropic 的安全宣传",
-      "sector_impacts": []
+      "headline_cn": "Claude Desktop 隐私强烈反对考验 Anthropic 的安全宣传"
     },
     {
       "headline": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus",
@@ -141,8 +120,7 @@
       "summary": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "道琼斯指数、标准普尔 500 指数、纳斯达克期货在美联储 12 月会议纪要前隔夜回升 — PANW、RBLX、AAPL、FTNT 成为焦点",
-      "sector_impacts": []
+      "headline_cn": "道琼斯指数、标准普尔 500 指数、纳斯达克期货在美联储 12 月会议纪要前隔夜回升 — PANW、RBLX、AAPL、FTNT 成为焦点"
     },
     {
       "headline": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
@@ -152,8 +130,7 @@
       "summary": "Dow and S&P 500 see their first ‘death crosses’ since April 2025 MarketWatch",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "道琼斯指数和标准普尔 500 指数自 2025 年 4 月以来首次出现“死亡交叉”",
-      "sector_impacts": []
+      "headline_cn": "道琼斯指数和标准普尔 500 指数自 2025 年 4 月以来首次出现“死亡交叉”"
     },
     {
       "headline": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
@@ -163,8 +140,7 @@
       "summary": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周三的美联储会议纪要可能为进入 2027 年的股市定下基调",
-      "sector_impacts": []
+      "headline_cn": "周三的美联储会议纪要可能为进入 2027 年的股市定下基调"
     },
     {
       "headline": "Equities end lower as AI worries, rising yields stir caution",
@@ -174,8 +150,7 @@
       "summary": "Equities end lower as AI worries, rising yields stir caution Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "由于对人工智能的担忧，股市收低，收益率上升引发谨慎",
-      "sector_impacts": []
+      "headline_cn": "由于对人工智能的担忧，股市收低，收益率上升引发谨慎"
     },
     {
       "headline": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History.",
@@ -185,8 +160,7 @@
       "summary": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "股市近30年来首次敲响警钟。根据历史记录，2027 年标准普尔 500 指数将走向何方。",
-      "sector_impacts": []
+      "headline_cn": "股市近30年来首次敲响警钟。根据历史记录，2027 年标准普尔 500 指数将走向何方。"
     },
     {
       "headline": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
@@ -196,8 +170,7 @@
       "summary": "President Trump received information from Israeli intelligence that indicated Iran had delivered drones to Cuba, which they could use to attack the U.S.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普听取了以色列情报机构声称古巴无人机构成威胁的简报：路透社",
-      "sector_impacts": []
+      "headline_cn": "特朗普听取了以色列情报机构声称古巴无人机构成威胁的简报：路透社"
     },
     {
       "headline": "S&P 500 Outlook For 2027: Don't Count The Bull Market Out Yet (SP500)",
@@ -207,8 +180,7 @@
       "summary": "S&P 500 Outlook For 2027: Don't Count The Bull Market Out Yet (SP500) Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数 2027 年展望：牛市尚未到来 (SP500)",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数 2027 年展望：牛市尚未到来 (SP500)"
     },
     {
       "headline": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
@@ -218,8 +190,7 @@
       "summary": "Incoming House Energy and Commerce Chair Frank Pallone, D-N.J., announced Tuesday that leading frontier AI CEOs would testify before his committee in February.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "众议院民主党人要求马斯克、阿莫代、奥尔特曼、扎克伯格在二月份作证",
-      "sector_impacts": []
+      "headline_cn": "众议院民主党人要求马斯克、阿莫代、奥尔特曼、扎克伯格在二月份作证"
     },
     {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
@@ -229,8 +200,7 @@
       "summary": "Rally or Roller Coaster? What Could Make or Break Markets in 2027. The New York Times",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。",
-      "sector_impacts": []
+      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。"
     },
     {
       "headline": "Google says attacker stole code of Gemini AI models in cyber breach",
@@ -240,21 +210,7 @@
       "summary": "Google said in a filing that an attacker used an employee credential to steal code from two of its popular AI models from a testing environment last week.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        },
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bearish",
-          "reason": "通信/互联网利空承压"
-        }
-      ]
+      "headline_cn": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码"
     },
     {
       "headline": "US Stock Futures Dip Amid AI Chip Tension, US Strikes on Cuba",
@@ -264,15 +220,7 @@
       "summary": "US Stock Futures Dip Amid AI Chip Tension, US Strikes on Cuba Bloomberg.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "人工智能芯片紧张、美国打击古巴，美股期货下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "人工智能芯片紧张、美国打击古巴，美股期货下跌"
     },
     {
       "headline": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
@@ -282,8 +230,17 @@
       "summary": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027 Investor's Business Daily",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "这些是 2027 年分析师最喜欢的 10 只标准普尔 500 指数股票",
-      "sector_impacts": []
+      "headline_cn": "这些是 2027 年分析师最喜欢的 10 只标准普尔 500 指数股票"
+    },
+    {
+      "headline": "3 Reasons Why You Should Not Buy the S&P 500 in 2027",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSzViOWFMU0dHMnpKal9DV2xkdFd0Rkphb1lQbkxib2xScE5kbHhpYTRuMGdMZ3FOWV8tN2ZhVzc5cDZEcU0yTk85MTlrVWM5WlFDRXBqaXFjbGJ2OVNnTEpxbHVjZGdZNlY5Tl9rVklCS0laZ1lXeG1oX0ZQUnlKNXprQi1ZT1phMk05TUQ3akc2TENmVnltVGFZM0dnVWhJ?oc=5",
+      "datetime": 1798574402,
+      "summary": "3 Reasons Why You Should Not Buy the S&P 500 in 2027 The Motley Fool",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "2027 年您不应购买标准普尔 500 指数的 3 个原因"
     },
     {
       "headline": "I'm buying Ferrari stock for a competitive edge few companies can match",
@@ -293,15 +250,7 @@
       "summary": "Ferrari's limited production and loyal customer base give the luxury automaker a competitive edge and position it for long-term growth. Investor Sarat Sethi is buying.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "我购买法拉利股票是为了获得很少有公司可以比拟的竞争优势",
-      "sector_impacts": [
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
+      "headline_cn": "我购买法拉利股票是为了获得很少有公司可以比拟的竞争优势"
     },
     {
       "headline": "Will the stock market crash at last in 2027?",
@@ -311,8 +260,7 @@
       "summary": "Will the stock market crash at last in 2027? The Economist",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027年股市最终会崩盘吗？",
-      "sector_impacts": []
+      "headline_cn": "2027年股市最终会崩盘吗？"
     },
     {
       "headline": "Cash, paper and landline phones. These stocks win as cyber risks mount in 2027",
@@ -322,8 +270,7 @@
       "summary": "Analog transactions, records and devices are suddenly back in vogue.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "现金、纸质和固定电话。随着 2027 年网络风险加剧，这些股票将获胜",
-      "sector_impacts": []
+      "headline_cn": "现金、纸质和固定电话。随着 2027 年网络风险加剧，这些股票将获胜"
     },
     {
       "headline": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
@@ -333,19 +280,7 @@
       "summary": "Sports helped drive prediction market growth in 2026. Here’s what courts and Congress may do next.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "2026 年是预测市场的关键一年。 2027年等待着他们的是什么",
-      "sector_impacts": []
-    },
-    {
-      "headline": "BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
-      "datetime": 1798551611,
-      "summary": "BTIG blamed weaker cryptocurrency prices and a recent security incident involving corporate funds for its reduced share price forecast.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "BTIG 将 Coinbase 股价目标下调 29%，理由是安全担忧和加密货币价格疲软",
-      "sector_impacts": []
+      "headline_cn": "2026 年是预测市场的关键一年。 2027年等待着他们的是什么"
     }
   ],
   "ticker_news": {
@@ -1162,203 +1097,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 4,
-    "top_bullish": [
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新",
-            "reason": "工业/军工/航空利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "我购买法拉利股票是为了获得很少有公司可以比拟的竞争优势",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能芯片紧张、美国打击古巴，美股期货下跌",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码",
-            "reason": "通信/互联网利空承压"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "人工智能芯片紧张、美国打击古巴，美股期货下跌",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "谷歌称攻击者在网络漏洞中窃取了 Gemini AI 模型的代码",
-            "reason": "通信/互联网利空承压"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "随着圣诞老人集会的动摇，股指期货小幅走高，交易员为美联储会议纪要做好准备：实时更新",
-            "reason": "工业/军工/航空利好催化"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "我购买法拉利股票是为了获得很少有公司可以比拟的竞争优势",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      }
-    }
-  }
+  "error": null
 }
