@@ -1,0 +1,159 @@
+{
+  "schema": "phase337_338.v1",
+  "generated_at": "2026-12-30T17:34:29Z",
+  "portable_alpha": {
+    "BENCH: 100% SPY Buy & Hold": {
+      "is_sr": 0.93,
+      "oos_sr": 0.44,
+      "sr_10y": 0.7,
+      "cagr_pct": 14.5,
+      "mdd_pct": -33.72,
+      "ir_vs_spy": 0.0,
+      "mc_p20_pct": 88.8
+    },
+    "PA1: 100% SPY + 1.0x ZSF (IBKR +150bp)": {
+      "is_sr": 1.11,
+      "oos_sr": 0.55,
+      "sr_10y": 0.84,
+      "cagr_pct": 18.3,
+      "mdd_pct": -32.71,
+      "ir_vs_spy": 1.46,
+      "mc_p20_pct": 90.7
+    },
+    "PA2: 100% SPY + 2.0x ZSF (IBKR +150bp)": {
+      "is_sr": 1.26,
+      "oos_sr": 0.65,
+      "sr_10y": 0.96,
+      "cagr_pct": 22.2,
+      "mdd_pct": -31.7,
+      "ir_vs_spy": 1.46,
+      "mc_p20_pct": 93.3
+    },
+    "PA3: 100% ES-Fut + 1.0x ZSF (+40bp)": {
+      "is_sr": 1.17,
+      "oos_sr": 0.61,
+      "sr_10y": 0.9,
+      "cagr_pct": 19.7,
+      "mdd_pct": -32.64,
+      "ir_vs_spy": 1.92,
+      "mc_p20_pct": 89.5
+    },
+    "PA4: 100% ES-Fut + 2.0x ZSF (+40bp)": {
+      "is_sr": 1.36,
+      "oos_sr": 0.76,
+      "sr_10y": 1.07,
+      "cagr_pct": 25.0,
+      "mdd_pct": -31.56,
+      "ir_vs_spy": 1.92,
+      "mc_p20_pct": 91.6
+    },
+    "PA5: 100% ES-Fut + 2.0x TRAD_HRP (+40bp)": {
+      "is_sr": 1.23,
+      "oos_sr": 0.74,
+      "sr_10y": 0.99,
+      "cagr_pct": 22.8,
+      "mdd_pct": -31.64,
+      "ir_vs_spy": 1.7,
+      "mc_p20_pct": 91.6
+    },
+    "PA6: 50% SPY + 1.5x ZSF (IBKR +150bp)": {
+      "is_sr": 1.44,
+      "oos_sr": 0.79,
+      "sr_10y": 1.13,
+      "cagr_pct": 15.3,
+      "mdd_pct": -16.05,
+      "ir_vs_spy": -0.04,
+      "mc_p20_pct": 16.2
+    },
+    "PA7: 40% SPY + 2.0x ZSF (IBKR +150bp)": {
+      "is_sr": 1.63,
+      "oos_sr": 0.93,
+      "sr_10y": 1.29,
+      "cagr_pct": 16.1,
+      "mdd_pct": -11.99,
+      "ir_vs_spy": 0.03,
+      "mc_p20_pct": 5.2
+    },
+    "PA8: 100% ZSF_SEMI_ERC 3.0x (0-Beta)": {
+      "is_sr": 1.95,
+      "oos_sr": 1.35,
+      "sr_10y": 1.67,
+      "cagr_pct": 15.3,
+      "mdd_pct": -7.14,
+      "ir_vs_spy": -0.04,
+      "mc_p20_pct": 0.1
+    }
+  },
+  "rate_regimes": {
+    "ZSF_ALL_SEMI_ERC_1X": {
+      "zirp_sr": 2.6,
+      "mid_sr": 1.58,
+      "high_sr": 2.03,
+      "sr_10y": 2.08,
+      "verdict": "ALL_RATE_FORTRESS (>=1.4)"
+    },
+    "ZSF_TRAD_HRP_1X (0%Cry)": {
+      "zirp_sr": 2.36,
+      "mid_sr": 1.07,
+      "high_sr": 2.06,
+      "sr_10y": 1.88,
+      "verdict": "ALL_RATE_SOLID (>=0.8)"
+    },
+    "ZSF_ALL_SEMI_ERC_3X": {
+      "zirp_sr": 2.24,
+      "mid_sr": 1.08,
+      "high_sr": 1.61,
+      "sr_10y": 1.67,
+      "verdict": "ALL_RATE_SOLID (>=0.8)"
+    },
+    "CASH_ALL_SEMI (0M)": {
+      "zirp_sr": 1.6,
+      "mid_sr": 1.55,
+      "high_sr": 1.52,
+      "sr_10y": 1.53,
+      "verdict": "ALL_RATE_FORTRESS (>=1.4)"
+    },
+    "GLB_BARBELL (0M)": {
+      "zirp_sr": 1.08,
+      "mid_sr": 0.52,
+      "high_sr": 1.62,
+      "sr_10y": 1.14,
+      "verdict": "RATE_SENSITIVE"
+    },
+    "US_V4AB_ML4 (0B)": {
+      "zirp_sr": 1.05,
+      "mid_sr": 0.34,
+      "high_sr": 1.43,
+      "sr_10y": 1.02,
+      "verdict": "RATE_SENSITIVE"
+    },
+    "ADR_DUAL (0B)": {
+      "zirp_sr": 1.54,
+      "mid_sr": 0.08,
+      "high_sr": 0.93,
+      "sr_10y": 0.89,
+      "verdict": "RATE_SENSITIVE"
+    },
+    "HAVEN_V7B (Sov VRP)": {
+      "zirp_sr": 0.66,
+      "mid_sr": 1.38,
+      "high_sr": 1.79,
+      "sr_10y": 1.32,
+      "verdict": "RATE_SENSITIVE"
+    },
+    "CRISIS_IVP (Tail)": {
+      "zirp_sr": 0.24,
+      "mid_sr": 0.68,
+      "high_sr": 0.42,
+      "sr_10y": 0.44,
+      "verdict": "RATE_SENSITIVE"
+    },
+    "SPY Buy & Hold": {
+      "zirp_sr": 0.74,
+      "mid_sr": 0.31,
+      "high_sr": 0.96,
+      "sr_10y": 0.7,
+      "verdict": "RATE_SENSITIVE"
+    }
+  }
+}
