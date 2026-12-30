@@ -1,10 +1,10 @@
 {
   "schema": "ew6_allweather_execution_sheet.v1",
-  "generated_at": "2026-12-29T14:17:29.878300+00:00",
-  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T02:41:06.464316+00:00",
+  "asof_date": "2026-12-30",
   "data_mode": "yfinance_live_1y",
-  "irx_tbill_yield_pct": 4.35,
-  "vix_ratio_live": 0.862,
+  "irx_tbill_yield_pct": 4.32,
+  "vix_ratio_live": 0.843,
   "reference_capital_usd": 50000.0,
   "portfolio_name_zh": "🛡️ 零参数 1/6 等权波动率管理全天候 (M95_EW6_VOLMGD_0PARAM_1X)",
   "verified_metrics": {
@@ -32,8 +32,8 @@
       "id": "SCHOOL_MM_VIX_GREENBLATT",
       "name_zh": "② MM-VIX 格林布拉特神奇公式",
       "target_pillar_pct": 16.67,
-      "live_exposure_pct": 76.5,
-      "regime_zh": "持股 76.5% (Top-20 价值股 · 20D波 18.3%) + BIL短债 23.5%"
+      "live_exposure_pct": 100.0,
+      "regime_zh": "持股 100.0% (Top-20 价值股 · 20D波 13.9%) + BIL短债 0.0%"
     },
     {
       "num": 3,
@@ -41,7 +41,7 @@
       "name_zh": "③ MM-VIX 最小相关 15 强",
       "target_pillar_pct": 16.67,
       "live_exposure_pct": 100.0,
-      "regime_zh": "持股 100.0% (Top-15 去相关股 · 20D波 13.4%) + BIL短债 0.0%"
+      "regime_zh": "持股 100.0% (Top-15 去相关股 · 20D波 11.0%) + BIL短债 0.0%"
     },
     {
       "num": 4,
@@ -57,79 +57,60 @@
       "name_zh": "⑤ 塔勒布反脆弱杠铃",
       "target_pillar_pct": 16.67,
       "live_exposure_pct": 30.0,
-      "regime_zh": "正基差杠铃(VIX/3M=0.86)：BIL 70% + GLD 5% + QQQ右尾 25%"
+      "regime_zh": "正基差杠铃(VIX/3M=0.84)：BIL 70% + GLD 5% + QQQ右尾 25%"
     },
     {
       "num": 6,
       "id": "SCHOOL_RATES_CURVE_MACRO",
       "name_zh": "⑥ 美债利率曲线固收宏观 (0%股票)",
       "target_pillar_pct": 16.67,
-      "live_exposure_pct": 80.0,
-      "regime_zh": "Q1 通缩降息（TLT 50% + IEF 30% + BIL 20%）"
+      "live_exposure_pct": 60.0,
+      "regime_zh": "Q4 紧缩美元现金（SHY 35% + UUP 25% + BIL 40%）"
     }
   ],
   "asset_class_breakdown_pct": {
-    "短债现金": 31.76,
-    "防御/大宗/债": 20.5,
-    "美债/通胀固收": 13.33,
+    "短债现金": 31.17,
+    "防御/大宗/债": 30.5,
     "右尾成长ETF": 4.17,
     "去相关残差股": 16.65,
-    "实资产/商品": 0.83,
-    "价值护城河股": 12.8
+    "价值护城河股": 16.6,
+    "实资产/商品": 0.83
   },
-  "positions_count": 42,
+  "positions_count": 40,
   "consolidated_orders": [
     {
       "ticker": "BIL",
       "asset_class": "短债现金",
-      "weight_pct": 31.76,
-      "target_usd_50k": 15878.35,
-      "close_usd": 91.34,
-      "est_shares_50k": 173,
-      "sources_zh": "① X16_THERM (0.33%) + ② MM格林布拉特 (3.92%) + ④ 实资产防贬值 (12.50%) + ⑤ 塔勒布杠铃 (11.67%) + ⑥ 美债利率宏观 (3.33%)"
+      "weight_pct": 31.17,
+      "target_usd_50k": 15583.33,
+      "close_usd": 91.35,
+      "est_shares_50k": 170,
+      "sources_zh": "① X16_THERM (0.33%) + ④ 实资产防贬值 (12.50%) + ⑤ 塔勒布杠铃 (11.67%) + ⑥ 美债利率宏观 (6.67%)"
     },
     {
       "ticker": "UUP",
       "asset_class": "防御/大宗/债",
-      "weight_pct": 14.78,
-      "target_usd_50k": 7391.67,
-      "close_usd": 29.78,
-      "est_shares_50k": 248,
-      "sources_zh": "① X16_THERM (10.62%) + ④ 实资产防贬值 (4.17%)"
-    },
-    {
-      "ticker": "TLT",
-      "asset_class": "美债/通胀固收",
-      "weight_pct": 8.33,
-      "target_usd_50k": 4166.67,
-      "close_usd": 79.67,
-      "est_shares_50k": 52,
-      "sources_zh": "⑥ 美债利率宏观 (8.33%)"
+      "weight_pct": 18.95,
+      "target_usd_50k": 9475.0,
+      "close_usd": 29.92,
+      "est_shares_50k": 316,
+      "sources_zh": "① X16_THERM (10.62%) + ④ 实资产防贬值 (4.17%) + ⑥ 美债利率宏观 (4.17%)"
     },
     {
       "ticker": "SHY",
       "asset_class": "防御/大宗/债",
-      "weight_pct": 5.72,
-      "target_usd_50k": 2858.33,
-      "close_usd": 81.12,
-      "est_shares_50k": 35,
-      "sources_zh": "① X16_THERM (5.72%)"
-    },
-    {
-      "ticker": "IEF",
-      "asset_class": "美债/通胀固收",
-      "weight_pct": 5.0,
-      "target_usd_50k": 2500.0,
-      "close_usd": 90.72,
-      "est_shares_50k": 27,
-      "sources_zh": "⑥ 美债利率宏观 (5.00%)"
+      "weight_pct": 11.55,
+      "target_usd_50k": 5775.0,
+      "close_usd": 81.11,
+      "est_shares_50k": 71,
+      "sources_zh": "① X16_THERM (5.72%) + ⑥ 美债利率宏观 (5.83%)"
     },
     {
       "ticker": "QQQ",
       "asset_class": "右尾成长ETF",
       "weight_pct": 4.17,
       "target_usd_50k": 2083.33,
-      "close_usd": 678.67,
+      "close_usd": 674.72,
       "est_shares_50k": 3,
       "sources_zh": "⑤ 塔勒布杠铃 (4.17%)"
     },
@@ -138,7 +119,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 321.86,
+      "close_usd": 323.66,
       "est_shares_50k": 1,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -147,7 +128,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 727.25,
+      "close_usd": 729.65,
       "est_shares_50k": 0,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -156,7 +137,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 206.82,
+      "close_usd": 208.53,
       "est_shares_50k": 2,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -165,7 +146,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 1040.0,
+      "close_usd": 1048.05,
       "est_shares_50k": 0,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -174,7 +155,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 569.8,
+      "close_usd": 573.73,
       "est_shares_50k": 0,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -183,8 +164,8 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 365.38,
-      "est_shares_50k": 1,
+      "close_usd": 100.0,
+      "est_shares_50k": 5,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
     {
@@ -192,7 +173,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 1098.5,
+      "close_usd": 1106.82,
       "est_shares_50k": 0,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -201,7 +182,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 196.95,
+      "close_usd": 197.19,
       "est_shares_50k": 2,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -210,8 +191,8 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 137.63,
-      "est_shares_50k": 4,
+      "close_usd": 139.56,
+      "est_shares_50k": 3,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
     {
@@ -219,7 +200,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 203.71,
+      "close_usd": 204.52,
       "est_shares_50k": 2,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -228,7 +209,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 382.61,
+      "close_usd": 384.04,
       "est_shares_50k": 1,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -237,7 +218,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 65.86,
+      "close_usd": 66.26,
       "est_shares_50k": 8,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -246,7 +227,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 137.76,
+      "close_usd": 135.64,
       "est_shares_50k": 4,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -255,7 +236,7 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 343.37,
+      "close_usd": 349.15,
       "est_shares_50k": 1,
       "sources_zh": "③ MM最小相关 (1.11%)"
     },
@@ -264,198 +245,198 @@
       "asset_class": "去相关残差股",
       "weight_pct": 1.11,
       "target_usd_50k": 555.83,
-      "close_usd": 182.16,
+      "close_usd": 183.6,
       "est_shares_50k": 3,
       "sources_zh": "③ MM最小相关 (1.11%)"
+    },
+    {
+      "ticker": "SNDK",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 86.52,
+      "est_shares_50k": 4,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "FICO",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 629.72,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "LRCX",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 181.22,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "SWK",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 101.56,
+      "est_shares_50k": 4,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "AZO",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 3081.88,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "MU",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 712.35,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "HPQ",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 32.68,
+      "est_shares_50k": 12,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "RDDT",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 107.67,
+      "est_shares_50k": 3,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "HSY",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 179.0,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "STLD",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 229.78,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "TEL",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 219.37,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "TMUS",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 171.6,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "HRL",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 18.81,
+      "est_shares_50k": 22,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "TSN",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 64.55,
+      "est_shares_50k": 6,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "CAH",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 282.1,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "RMD",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 239.62,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "DVN",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 44.12,
+      "est_shares_50k": 9,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "FDS",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 309.96,
+      "est_shares_50k": 1,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "CRM",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 156.29,
+      "est_shares_50k": 2,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
+    },
+    {
+      "ticker": "STX",
+      "asset_class": "价值护城河股",
+      "weight_pct": 0.83,
+      "target_usd_50k": 416.67,
+      "close_usd": 602.76,
+      "est_shares_50k": 0,
+      "sources_zh": "② MM格林布拉特 (0.83%)"
     },
     {
       "ticker": "GLD",
       "asset_class": "实资产/商品",
       "weight_pct": 0.83,
       "target_usd_50k": 416.67,
-      "close_usd": 329.02,
+      "close_usd": 324.24,
       "est_shares_50k": 1,
       "sources_zh": "⑤ 塔勒布杠铃 (0.83%)"
-    },
-    {
-      "ticker": "SNDK",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 87.7,
-      "est_shares_50k": 3,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "FICO",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 640.4,
-      "est_shares_50k": 0,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "LRCX",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 185.93,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "SWK",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 102.49,
-      "est_shares_50k": 3,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "AZO",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 3055.01,
-      "est_shares_50k": 0,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "MU",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 746.26,
-      "est_shares_50k": 0,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "HPQ",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 32.7,
-      "est_shares_50k": 9,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "RDDT",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 112.08,
-      "est_shares_50k": 2,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "HSY",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 180.25,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "STLD",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 225.33,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "TEL",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 221.27,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "TMUS",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 171.25,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "HRL",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 18.93,
-      "est_shares_50k": 16,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "TSN",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 64.08,
-      "est_shares_50k": 4,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "CAH",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 279.77,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "RMD",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 241.24,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "DVN",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 43.41,
-      "est_shares_50k": 7,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "FDS",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 312.78,
-      "est_shares_50k": 1,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "CRM",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 156.03,
-      "est_shares_50k": 2,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
-    },
-    {
-      "ticker": "STX",
-      "asset_class": "价值护城河股",
-      "weight_pct": 0.64,
-      "target_usd_50k": 318.58,
-      "close_usd": 606.51,
-      "est_shares_50k": 0,
-      "sources_zh": "② MM格林布拉特 (0.64%)"
     }
   ],
   "after_tax_audit": [
@@ -826,11 +807,11 @@
   ],
   "ew8_upgrade": {
     "schema": "ew8_purecash_execution_sheet.v1",
-    "generated_at": "2026-12-29T14:17:29.877692+00:00",
-    "asof_date": "2026-12-29",
+    "generated_at": "2026-12-30T02:41:06.463584+00:00",
+    "asof_date": "2026-12-30",
     "data_mode": "yfinance_live_1y",
-    "irx_tbill_yield_pct": 4.35,
-    "vix_ratio_live": 0.862,
+    "irx_tbill_yield_pct": 4.32,
+    "vix_ratio_live": 0.843,
     "reference_capital_usd": 50000.0,
     "portfolio_name_zh": "🚀 零参数 1/8 纯现金全天候升级版 (M112_T1_EW8 · 含 BTAL+AHXZ · 0空/0期权/0保证金)",
     "verified_metrics": {
@@ -858,8 +839,8 @@
         "id": "SCHOOL_MM_VIX_GREENBLATT",
         "name_zh": "② MM-VIX 格林布拉特神奇公式",
         "target_pillar_pct": 12.5,
-        "live_exposure_pct": 76.5,
-        "regime_zh": "持股 76.5% (Top-20 价值股 · 20D波 18.3%) + BIL短债 23.5%"
+        "live_exposure_pct": 100.0,
+        "regime_zh": "持股 100.0% (Top-20 价值股 · 20D波 13.9%) + BIL短债 0.0%"
       },
       {
         "num": 3,
@@ -867,7 +848,7 @@
         "name_zh": "③ MM-VIX 最小相关 15 强",
         "target_pillar_pct": 12.5,
         "live_exposure_pct": 100.0,
-        "regime_zh": "持股 100.0% (Top-15 去相关股 · 20D波 13.4%) + BIL短债 0.0%"
+        "regime_zh": "持股 100.0% (Top-15 去相关股 · 20D波 11.0%) + BIL短债 0.0%"
       },
       {
         "num": 4,
@@ -883,23 +864,23 @@
         "name_zh": "⑤ 塔勒布反脆弱杠铃",
         "target_pillar_pct": 12.5,
         "live_exposure_pct": 30.0,
-        "regime_zh": "正基差杠铃(VIX/3M=0.86)：BIL 70% + GLD 5% + QQQ右尾 25%"
+        "regime_zh": "正基差杠铃(VIX/3M=0.84)：BIL 70% + GLD 5% + QQQ右尾 25%"
       },
       {
         "num": 6,
         "id": "SCHOOL_RATES_CURVE_MACRO",
         "name_zh": "⑥ 美债利率曲线固收宏观 (0%股票)",
         "target_pillar_pct": 12.5,
-        "live_exposure_pct": 80.0,
-        "regime_zh": "Q1 通缩降息（TLT 50% + IEF 30% + BIL 20%）"
+        "live_exposure_pct": 60.0,
+        "regime_zh": "Q4 紧缩美元现金（SHY 35% + UUP 25% + BIL 40%）"
       },
       {
         "num": 7,
         "id": "SCHOOL_MM_VIX_AHXZ_QUAL",
         "name_zh": "⑦ MM-VIX AHXZ 波动率中性质量 15 强",
         "target_pillar_pct": 12.5,
-        "live_exposure_pct": 89.9,
-        "regime_zh": "持股 89.9% (Top-15 ΔVIX中性质量股 · 20D波 15.6%) + BIL短债 10.1%"
+        "live_exposure_pct": 100.0,
+        "regime_zh": "持股 100.0% (Top-15 ΔVIX中性质量股 · 20D波 11.3%) + BIL短债 0.0%"
       },
       {
         "num": 8,
@@ -911,132 +892,113 @@
       }
     ],
     "asset_class_breakdown_pct": {
-      "短债现金": 29.44,
-      "防御/大宗/债": 17.88,
-      "美债/通胀固收": 10.0,
+      "短债现金": 27.75,
+      "防御/大宗/债": 25.37,
       "负贝塔危机盾": 5.62,
       "右尾成长ETF": 3.12,
-      "去相关残差股": 16.2,
-      "波动率中性质量股": 7.5,
-      "实资产/商品": 0.62,
-      "价值护城河股": 9.6
+      "去相关残差股": 16.65,
+      "波动率中性质量股": 8.3,
+      "价值护城河股": 12.4,
+      "实资产/商品": 0.62
     },
-    "positions_count": 53,
+    "positions_count": 51,
     "consolidated_orders": [
       {
         "ticker": "BIL",
         "asset_class": "短债现金",
-        "weight_pct": 29.44,
-        "target_usd_50k": 14722.08,
-        "close_usd": 91.34,
-        "est_shares_50k": 161,
-        "sources_zh": "①-⑥ EW6核心 (23.82%) + ⑦ MM-AHXZ 15强 (1.25%) + ⑧ 负贝塔三联 (4.38%)"
+        "weight_pct": 27.75,
+        "target_usd_50k": 13875.0,
+        "close_usd": 91.35,
+        "est_shares_50k": 151,
+        "sources_zh": "①-⑥ EW6核心 (23.38%) + ⑧ 负贝塔三联 (4.38%)"
       },
       {
         "ticker": "UUP",
         "asset_class": "防御/大宗/债",
-        "weight_pct": 13.59,
-        "target_usd_50k": 6793.75,
-        "close_usd": 29.78,
-        "est_shares_50k": 228,
-        "sources_zh": "①-⑥ EW6核心 (11.09%) + ⑧ 负贝塔三联 (2.50%)"
+        "weight_pct": 16.71,
+        "target_usd_50k": 8356.25,
+        "close_usd": 29.92,
+        "est_shares_50k": 279,
+        "sources_zh": "①-⑥ EW6核心 (14.21%) + ⑧ 负贝塔三联 (2.50%)"
       },
       {
-        "ticker": "TLT",
-        "asset_class": "美债/通胀固收",
-        "weight_pct": 6.25,
-        "target_usd_50k": 3125.0,
-        "close_usd": 79.67,
-        "est_shares_50k": 39,
-        "sources_zh": "①-⑥ EW6核心 (6.25%)"
+        "ticker": "SHY",
+        "asset_class": "防御/大宗/债",
+        "weight_pct": 8.66,
+        "target_usd_50k": 4331.25,
+        "close_usd": 81.11,
+        "est_shares_50k": 53,
+        "sources_zh": "①-⑥ EW6核心 (8.66%)"
       },
       {
         "ticker": "BTAL",
         "asset_class": "负贝塔危机盾",
         "weight_pct": 5.62,
         "target_usd_50k": 2812.5,
-        "close_usd": 13.18,
-        "est_shares_50k": 213,
+        "close_usd": 13.34,
+        "est_shares_50k": 210,
         "sources_zh": "⑧ 负贝塔三联 (5.62%)"
-      },
-      {
-        "ticker": "SHY",
-        "asset_class": "防御/大宗/债",
-        "weight_pct": 4.29,
-        "target_usd_50k": 2143.75,
-        "close_usd": 81.12,
-        "est_shares_50k": 26,
-        "sources_zh": "①-⑥ EW6核心 (4.29%)"
-      },
-      {
-        "ticker": "IEF",
-        "asset_class": "美债/通胀固收",
-        "weight_pct": 3.75,
-        "target_usd_50k": 1875.0,
-        "close_usd": 90.72,
-        "est_shares_50k": 20,
-        "sources_zh": "①-⑥ EW6核心 (3.75%)"
       },
       {
         "ticker": "QQQ",
         "asset_class": "右尾成长ETF",
         "weight_pct": 3.12,
         "target_usd_50k": 1562.5,
-        "close_usd": 678.67,
+        "close_usd": 674.72,
         "est_shares_50k": 2,
         "sources_zh": "①-⑥ EW6核心 (3.12%)"
       },
       {
         "ticker": "PLTR",
         "asset_class": "去相关残差股",
-        "weight_pct": 1.58,
-        "target_usd_50k": 791.82,
-        "close_usd": 206.82,
+        "weight_pct": 1.67,
+        "target_usd_50k": 833.75,
+        "close_usd": 208.53,
         "est_shares_50k": 3,
-        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "MPC",
         "asset_class": "去相关残差股",
-        "weight_pct": 1.58,
-        "target_usd_50k": 791.82,
-        "close_usd": 365.38,
-        "est_shares_50k": 2,
-        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.75%)"
+        "weight_pct": 1.67,
+        "target_usd_50k": 833.75,
+        "close_usd": 100.0,
+        "est_shares_50k": 8,
+        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "COP",
         "asset_class": "去相关残差股",
-        "weight_pct": 1.58,
-        "target_usd_50k": 791.82,
-        "close_usd": 137.63,
+        "weight_pct": 1.67,
+        "target_usd_50k": 833.75,
+        "close_usd": 139.56,
         "est_shares_50k": 5,
-        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "VRSN",
         "asset_class": "去相关残差股",
-        "weight_pct": 1.58,
-        "target_usd_50k": 791.82,
-        "close_usd": 343.37,
+        "weight_pct": 1.67,
+        "target_usd_50k": 833.75,
+        "close_usd": 349.15,
         "est_shares_50k": 2,
-        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "ALLE",
         "asset_class": "去相关残差股",
-        "weight_pct": 1.58,
-        "target_usd_50k": 791.82,
-        "close_usd": 182.16,
+        "weight_pct": 1.67,
+        "target_usd_50k": 833.75,
+        "close_usd": 183.6,
         "est_shares_50k": 4,
-        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "①-⑥ EW6核心 (0.83%) + ⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "CME",
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 321.86,
+        "close_usd": 323.66,
         "est_shares_50k": 1,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1045,7 +1007,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 727.25,
+        "close_usd": 729.65,
         "est_shares_50k": 0,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1054,7 +1016,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 1040.0,
+        "close_usd": 1048.05,
         "est_shares_50k": 0,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1063,7 +1025,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 569.8,
+        "close_usd": 573.73,
         "est_shares_50k": 0,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1072,7 +1034,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 1098.5,
+        "close_usd": 1106.82,
         "est_shares_50k": 0,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1081,7 +1043,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 196.95,
+        "close_usd": 197.19,
         "est_shares_50k": 2,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1090,7 +1052,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 203.71,
+        "close_usd": 204.52,
         "est_shares_50k": 2,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1099,7 +1061,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 382.61,
+        "close_usd": 384.04,
         "est_shares_50k": 1,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1108,7 +1070,7 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 65.86,
+        "close_usd": 66.26,
         "est_shares_50k": 6,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
@@ -1117,288 +1079,288 @@
         "asset_class": "去相关残差股",
         "weight_pct": 0.83,
         "target_usd_50k": 416.87,
-        "close_usd": 137.76,
+        "close_usd": 135.64,
         "est_shares_50k": 3,
         "sources_zh": "①-⑥ EW6核心 (0.83%)"
       },
       {
         "ticker": "MA",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 682.01,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 683.18,
         "est_shares_50k": 0,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "OXY",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 53.06,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 53.34,
         "est_shares_50k": 7,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "DD",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 153.48,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 153.12,
         "est_shares_50k": 2,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "CBOE",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 375.5,
-        "est_shares_50k": 0,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 379.87,
+        "est_shares_50k": 1,
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "NTAP",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 200.73,
-        "est_shares_50k": 1,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 201.59,
+        "est_shares_50k": 2,
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "ABBV",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 293.21,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 295.04,
         "est_shares_50k": 1,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "BAX",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 26.3,
-        "est_shares_50k": 14,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 25.89,
+        "est_shares_50k": 16,
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "CNC",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 64.35,
-        "est_shares_50k": 5,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 65.18,
+        "est_shares_50k": 6,
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "RVTY",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
         "close_usd": 158.08,
         "est_shares_50k": 2,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
       },
       {
         "ticker": "HAS",
         "asset_class": "波动率中性质量股",
-        "weight_pct": 0.75,
-        "target_usd_50k": 374.95,
-        "close_usd": 108.33,
+        "weight_pct": 0.83,
+        "target_usd_50k": 416.87,
+        "close_usd": 106.37,
         "est_shares_50k": 3,
-        "sources_zh": "⑦ MM-AHXZ 15强 (0.75%)"
+        "sources_zh": "⑦ MM-AHXZ 15强 (0.83%)"
+      },
+      {
+        "ticker": "SNDK",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 86.52,
+        "est_shares_50k": 3,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "FICO",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 629.72,
+        "est_shares_50k": 0,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "LRCX",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 181.22,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "SWK",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 101.56,
+        "est_shares_50k": 3,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "AZO",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 3081.88,
+        "est_shares_50k": 0,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "MU",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 712.35,
+        "est_shares_50k": 0,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "HPQ",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 32.68,
+        "est_shares_50k": 9,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "RDDT",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 107.67,
+        "est_shares_50k": 2,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "HSY",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 179.0,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "STLD",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 229.78,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "TEL",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 219.37,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "TMUS",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 171.6,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "HRL",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 18.81,
+        "est_shares_50k": 16,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "TSN",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 64.55,
+        "est_shares_50k": 4,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "CAH",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 282.1,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "RMD",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 239.62,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "DVN",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 44.12,
+        "est_shares_50k": 7,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "FDS",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 309.96,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "CRM",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 156.29,
+        "est_shares_50k": 1,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
+      },
+      {
+        "ticker": "STX",
+        "asset_class": "价值护城河股",
+        "weight_pct": 0.62,
+        "target_usd_50k": 312.5,
+        "close_usd": 602.76,
+        "est_shares_50k": 0,
+        "sources_zh": "①-⑥ EW6核心 (0.62%)"
       },
       {
         "ticker": "GLD",
         "asset_class": "实资产/商品",
         "weight_pct": 0.62,
         "target_usd_50k": 312.5,
-        "close_usd": 329.02,
+        "close_usd": 324.24,
         "est_shares_50k": 0,
         "sources_zh": "①-⑥ EW6核心 (0.62%)"
-      },
-      {
-        "ticker": "SNDK",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 87.7,
-        "est_shares_50k": 2,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "FICO",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 640.4,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "LRCX",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 185.93,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "SWK",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 102.49,
-        "est_shares_50k": 2,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "AZO",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 3055.01,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "MU",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 746.26,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "HPQ",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 32.7,
-        "est_shares_50k": 7,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "RDDT",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 112.08,
-        "est_shares_50k": 2,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "HSY",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 180.25,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "STLD",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 225.33,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "TEL",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 221.27,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "TMUS",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 171.25,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "HRL",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 18.93,
-        "est_shares_50k": 12,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "TSN",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 64.08,
-        "est_shares_50k": 3,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "CAH",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 279.77,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "RMD",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 241.24,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "DVN",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 43.41,
-        "est_shares_50k": 5,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "FDS",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 312.78,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "CRM",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 156.03,
-        "est_shares_50k": 1,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
-      },
-      {
-        "ticker": "STX",
-        "asset_class": "价值护城河股",
-        "weight_pct": 0.48,
-        "target_usd_50k": 238.94,
-        "close_usd": 606.51,
-        "est_shares_50k": 0,
-        "sources_zh": "①-⑥ EW6核心 (0.48%)"
       }
     ]
   }
