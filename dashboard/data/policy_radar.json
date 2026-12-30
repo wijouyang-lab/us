@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T23:50:59Z",
+  "generated_at": "2026-12-30T00:06:13Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,33 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "关税贸易": 12,
     "白宫财政": 12,
-    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 12,
     "货币政策": 12
   },
-  "high_impact_count": 22,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Washington Post",
+      "title": "Opinion | Trump’s tariffs report card is even worse than you think - The Washington Post",
+      "summary": "Opinion | Trump’s tariffs report card is even worse than you think The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZVlCQ201a0RSS0F6QXFqc0c5OU1rM3VwYlljc0dxWjh4TDVPYzFVY3VpaFFrRjJDMFFlM2tRV0JvSjlLSU43OHRYVmhkQzBCTkFRRXMxZ08tanVwQS16Q251OGxrM3JlTUpOWmM1WmlYaXZfN1JOZVVXUzE5VkFJamxfWnllWnFMX0pHRERHM3ZnbzJ6WnFpZ09PQ3RVQXVxV1hzX3Z1M2l2cTZNQ0s3SFpzVUhTS3ExUW45UzVuSjRlNndy?oc=5",
+      "published_at": "2026-12-28T19:00:00Z",
+      "date": "2026-12-28",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "意见 | 《华盛顿邮报》：特朗普的关税成绩单比你想象的还要糟糕"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -87,21 +103,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统签署 2026 年农业法案成为法律 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "The Crossing: Washington at the Delaware - The White House (.gov)",
-      "summary": "The Crossing: Washington at the Delaware The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1WaU5LYUxqdXdpRHJEcjFaVWJSRTFVSi1jUFVsdVhXc1pXMkZ6UUxzUFBBbGlEaXNpMGsxMDFfQmV0WGd6SzVpTUpMaHJJc1Z3dThhVUg4Nmg?oc=5",
-      "published_at": "2026-12-24T09:22:32Z",
-      "date": "2026-12-24",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "穿越：特拉华州的华盛顿 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
