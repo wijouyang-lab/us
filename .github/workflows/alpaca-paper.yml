@@ -6,7 +6,12 @@ name: Alpaca Paper Execution (X15_APEX)
 #   - 永不修改 mom_stop12_5_*.csv；代码硬锁 https://paper-api.alpaca.markets 且强校验 PK 纸账户密钥
 
 on:
-  # 由外部定时触发器按 America/New_York 时区单源调度（09:40 ET execute / 16:15 ET sync_only）；GitHub 不再原生 schedule。
+  # 恢复原生双时令定时调度（自动覆盖夏令时 EDT 与冬令时 EST，由下方 America/New_York 门控过滤非当季小时，零重复执行）：
+  #   - 美东 09:36 (13:36 EDT / 14:36 EST) -> execute（开盘自动下单 + 挂 -15% GTC 硬止损）
+  #   - 美东 16:10 (20:10 EDT / 21:10 EST) -> sync_only（收盘后只读同步净值、持仓、委托与止损自愈）
+  schedule:
+    - cron: "36 13,14 * * 1-5"
+    - cron: "10 20,21 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -60,9 +65,9 @@ jobs:
               hhmm = ny.hour * 60 + ny.minute
               if ny.weekday() >= 5:
                   run_flag, mode = "false", "skip"
-              elif 9 * 60 + 35 <= hhmm <= 10 * 60 + 20:
+              elif 9 * 60 + 35 <= hhmm <= 10 * 60 + 25:
                   run_flag, mode = "true", "execute"
-              elif 16 * 60 + 5 <= hhmm <= 16 * 60 + 50:
+              elif 16 * 60 + 5 <= hhmm <= 16 * 60 + 55:
                   run_flag, mode = "true", "sync_only"
               else:
                   run_flag, mode = "false", "skip"

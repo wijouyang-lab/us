@@ -69,7 +69,6 @@ def test_all_business_workflows_are_externally_triggered_and_watchdogs_remain():
     for name in (
         "scan.yml",
         "review.yml",
-        "alpaca-paper.yml",
         "dashboard-data.yml",
         "paper-trading.yml",
         "watchlist-brief.yml",
@@ -79,6 +78,11 @@ def test_all_business_workflows_are_externally_triggered_and_watchdogs_remain():
         _wf, _tr, events, crons = _workflow(name)
         assert "workflow_dispatch" in events, f"{name} must support external workflow_dispatch"
         assert "schedule" not in events and crons == [], f"{name} must not have native GitHub schedule"
+
+    # alpaca-paper.yml carries its own DST-safe America/New_York schedule (09:36 ET execute + 16:10 ET sync_only)
+    wf_ap, _tr_ap, ev_ap, crons_ap = _workflow("alpaca-paper.yml")
+    assert "workflow_dispatch" in ev_ap and "schedule" in ev_ap and len(crons_ap) == 2
+    assert 'ZoneInfo("America/New_York")' in wf_ap
 
     for wd in ("scan-watchdog.yml", "paper-observation-watchdog.yml"):
         _wf, _tr, events, crons = _workflow(wd)

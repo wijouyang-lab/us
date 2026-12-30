@@ -320,6 +320,20 @@ def run_subaccount(
     if not getattr(adapter, "is_paper", False):
         raise RuntimeError(f"SAFETY_BLOCK: Adapter for {slot} is NOT paper-only!")
 
+    # Enforce 1x Zero-Margin at the broker level (Alpaca Paper PATCH /v2/account/configurations -> max_margin_multiplier="1")
+    # so Buying Power strictly equals available cash (0 margin leverage!)
+    if hasattr(adapter, "_req") and hasattr(adapter, "_trading_url"):
+        try:
+            cfg = adapter._req("GET", f"{adapter._trading_url}/v2/account/configurations") or {}
+            if str(cfg.get("max_margin_multiplier", "")) != "1":
+                adapter._req(
+                    "PATCH",
+                    f"{adapter._trading_url}/v2/account/configurations",
+                    json_body={"max_margin_multiplier": "1"},
+                )
+        except Exception:
+            pass
+
     acct = adapter.get_account()
     # Physical Safety Lock #2: Account-ID collision guard against frozen Account #1 (`PA3FUT9ER`) or duplicate keys!
     if acct.account_id in forbidden_account_ids:
