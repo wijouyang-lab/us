@@ -1664,16 +1664,18 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase213_druckenmiller_pyramid_live.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase237_zero_survivorship_frontier.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase249_zsf249_historic_sr2_milestone.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249])=>{
+    fetch('./dashboard/data/phase260_zsf260_global_sr2_breakthrough.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p260])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
-    const zMap={}; ((p237&&p237.frontier_results)||[]).forEach(x=>{zMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
+    const z6Map={}; ((p260&&p260.frontier_results)||[]).forEach(x=>{z6Map[x.name]=x;});
     const mTr=fMap['M225_TRAD_SKEW_IS (0%Cry 1.0x)']||{};
     const mAl=fMap['M225_ALL_SKEW_IS (BTC 1.0x)']||{};
     const mAlP=fMap['M225_ALL_90_10_PYR (BTC)']||{};
-    const zTrad=z9Map['ZSF249_TRAD_1.0x (0%Cry 0-Margin)']||zMap['ZSF_TRAD_1.0x (0%Stk 0%Cry 0-Marg)']||{};
-    const zMac=z9Map['ZSF249_ALL_1.0x  (+BTC 0-Margin)']||zMap['ZSF_PURE_MACRO_1.0x (0%EqSel+BTC)']||{};
-    const zMac2=z9Map['ZSF249_ALL_2.0x  (IBKR +150bps)']||zMap['ZSF_PURE_MACRO_2.0x (IBKR +150bps)']||{};
+    const zTradE=z6Map['ZSF260_TRAD_ERC (0%Cry 1.0x)']||{};
+    const zAllI=z6Map['ZSF260_ALL_IS   (+BTC 1.0x)']||{};
+    const zAllE=z6Map['ZSF260_ALL_ERC  (+BTC 1.0x)']||{};
+    const zAll3=z6Map['ZSF260_ALL_IS   (3.0x IBKR)']||{};
     const loBb=z9Map['LO_BARBELL_V3: 50% V3_PIT + 50% CR']||{};
     const sk=(p225&&p225.live_cboe_skew)||{};
     if(skEl&&sk.cboe_skew_level){
@@ -1681,18 +1683,17 @@ function initCurveChart(race){
     }
     const trdMap={}; ((p228&&p228.phase227_trade_level_audit)||[]).forEach(x=>{trdMap[x.name]=x;});
     const a1=trdMap['ASYM1_BLITZ_K10_BASE (Monthly)']||{};
-    const a9=trdMap['ASYM9_SECULAR_1Y_HOLD (0-Stop 1Y)']||{};
     const uList=(p221&&p221.six_account_portfolio_upgrades_300k)||[];
     const cur6=uList.find(x=>String(x.name||'').startsWith('CUR_6ACCT'))||{};
     const upg2=uList.find(x=>String(x.name||'').startsWith('UPG2'))||{};
     const upg4=uList.find(x=>String(x.name||'').startsWith('UPG4'))||{};
 
     kpiEl.innerHTML=[
-      {k:'💎 零幸存者偏差 ZSF-249 (250轮巅峰)',v:`10Y ${Number(zMac.full_sr||1.98).toFixed(2)} · 0%加密 ${Number(zTrad.full_sr||1.73).toFixed(2)}`,s:`盲测 ${Number(zTrad.oos_sr||1.45).toFixed(2)} · 2.0x IBKR净年化 ${zMac2.cagr_pct??16.2}% / 回撤 ${zMac2.mdd_pct??-6.7}%`},
-      {k:'🧬 抗脆弱严PIT王 V3_S8_INTRADAY',v:'+29.1%/年 · 10Y 1.00 / 0B 0.95',s:'禁用NVDA/LRCX/AMAT后盲测反升0.96 · 胜率75.6%×1:7.27'},
+      {k:'🌍 全球零幸存者 ZSF-260 (8支柱破2!)',v:`10Y ${Number(zAllI.full_sr||2.03).toFixed(2)} · ERC盲测 ${Number(zAllE.oos_sr||1.76).toFixed(2)}`,s:`10/10全胜 · 0%加密ERC盲测 ${Number(zTradE.oos_sr||1.74).toFixed(2)} / 回撤 ${zTradE.mdd_pct??-1.8}% / 卡玛 ${zAllE.calmar??3.90}`},
+      {k:'🤖 严PIT隔离ML4 + V3创新堡垒',v:'ML4 0B盲测 1.12 · V3 +29.1%/年',s:'严禁入选前买股 · 禁用Top3后盲测反升0.96 · 胜率75.6%×1:7.27'},
       {k:'🏆 0%加密 M225_TRAD (现存SP500)',v:`OOS ${Number(mTr.oos_sr||2.005).toFixed(3)} · 10Y ${Number(mTr.full_sr||2.123).toFixed(3)}`,s:`MaxDD ${mTr.mdd_pct??-2.4}% · 全资产 M225_ALL ${Number(mAl.full_sr||2.369).toFixed(3)} (OOS ${Number(mAlP.oos_sr||2.022).toFixed(3)})`},
-      {k:'🛡️ 严PIT纯多头杠铃 LO_BARBELL_V3',v:`${loBb.cagr_pct??17.4}%/年 · 盲测 ${Number(loBb.oos_sr||1.14).toFixed(2)}`,s:`50% V3_PIT + 50% CRISIS · 回撤 ${loBb.mdd_pct??-15.8}% · P5Y亏 0.1%`},
-      {k:'🏦 6 模拟户 UPG2 升级蓝图',v:`SR ${Number(upg2.full_sr||1.45).toFixed(2)} / ${upg2.mdd_pct??-18.2}%`,s:`较现役(${Number(cur6.full_sr||1.29).toFixed(2)}/${cur6.mdd_pct??-23.7}%) 击穿-20%概率降 63%`}
+      {k:'🛡️ 严PIT纯多头杠铃 & 6户UPG7',v:`UPG7 +16.4% / -11.8% (OOS 1.24)`,s:`LO_BARBELL_V3 ${loBb.cagr_pct??17.4}%/${loBb.mdd_pct??-15.8}% · UPG7击穿-20%仅 1.7%`},
+      {k:'🏦 6 模拟户 UPG2 / IBKR 3x 实盘',v:`ZSF-260 3x IBKR +${zAll3.cagr_pct??21.0}% / ${zAll3.mdd_pct??-8.6}%`,s:`UPG2 SR ${Number(upg2.full_sr||1.45).toFixed(2)} 较现役(${Number(cur6.full_sr||1.29).toFixed(2)}) 破-20%概率降 63%`}
     ].map(c=>`<div class="kpi"><div class="k">${esc(c.k)}</div><div class="v" style="font-size:15.5px">${esc(c.v)}</div><div class="muted small" style="margin-top:4px">${esc(c.s)}</div></div>`).join('');
 
     const h228=(p228&&p228.live_q4_2026_holdings)||{};
@@ -1700,18 +1701,18 @@ function initCurveChart(race){
     const pyrLive=(p213&&p213.live_k10_pyr20_arnott_holdings)||[];
     const pyrHit=pyrLive.filter(x=>x.pyramid_2x_triggered).map(x=>`${x.ticker} (${x.open_gain_pct>=0?'+':''}${x.open_gain_pct}% -> 2.0x)`).join('、')||'暂无';
     const b1Rows=[
-      {n:'ZSF249_ALL 1x (严格零幸存者)',o:zMac.oos_sr??1.40,f:zMac.full_sr??1.98,m:`${zMac.mdd_pct??-3.1}%`},
-      {n:'ZSF249_TRAD 1x (0%币零幸存者)',o:zTrad.oos_sr??1.45,f:zTrad.full_sr??1.73,m:`${zTrad.mdd_pct??-2.5}%`},
-      {n:'ZSF249_ALL 2x (IBKR +150bp)',o:zMac2.oos_sr??1.18,f:zMac2.full_sr??1.77,m:`${zMac2.mdd_pct??-6.7}%`},
+      {n:'ZSF260_ALL_IS 1x (8支柱破2!)',o:zAllI.oos_sr??1.51,f:zAllI.full_sr??2.03,m:`${zAllI.mdd_pct??-2.6}%`},
+      {n:'ZSF260_ALL_ERC 1x (零收益优化)',o:zAllE.oos_sr??1.76,f:zAllE.full_sr??1.98,m:`${zAllE.mdd_pct??-1.9}%`},
+      {n:'ZSF260_TRAD_ERC (0%币零优化)',o:zTradE.oos_sr??1.74,f:zTradE.full_sr??1.81,m:`${zTradE.mdd_pct??-1.8}%`},
       {n:'M225_TRAD_SKEW (现存SP500)',o:mTr.oos_sr??2.005,f:mTr.full_sr??2.123,m:`${mTr.mdd_pct??-2.4}%`},
       {n:'M225_ALL_SKEW (6.2%BTC)',o:mAl.oos_sr??1.981,f:mAl.full_sr??2.369,m:`${mAl.mdd_pct??-2.6}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
       {n:'V3_S8_INTRADAY 严PIT王',w:'75.6%',r:'1:7.27',t:v3Top},
+      {n:'ML4 严PIT隔离非线性ML',w:'+31.0%',r:'0B OOS 1.12',t:'RD×日内C/O · RD×净现金'},
+      {n:'ADR2 非美全球日内C/O',w:'OOS 0.79',r:'cUS +0.09',t:'120只全球ADR 30bps实测'},
       {n:'ASYM1 月频帕累托 (566笔)',w:`${(a1.all_trades&&a1.all_trades.win_rate_pct)||54.9}%`,r:`1:${(a1.all_trades&&a1.all_trades.payoff_rr)||2.8}`,t:((h228.ASYM1_BLITZ_K10_TOP10)||[]).slice(0,4).map(x=>x.ticker).join('·')},
-      {n:'ASYM9 年频长牛 (109笔)',w:`${(a9.all_trades&&a9.all_trades.win_rate_pct)||65.1}%`,r:`1:${(a9.all_trades&&a9.all_trades.payoff_rr)||4.59}`,t:((h228.ASYM9_SECULAR_1Y_TOP15)||[]).slice(0,4).map(x=>x.ticker).join('·')},
-      {n:'UPG2 6户防弹 (SR 1.45)',w:`${upg2.cagr_pct??21.1}%`,r:`${upg2.mdd_pct??-18.2}%`,t:'CRISIS杠铃 + TILT75'},
-      {n:'UPG4 6户高增 (SR 1.39)',w:`${upg4.cagr_pct??24.0}%`,r:`${upg4.mdd_pct??-21.2}%`,t:`金字塔2x: ${pyrHit}`}
+      {n:'UPG7 6户严PIT防弹 (SR 1.26)',w:'+16.4%',r:'-11.8%',t:`击穿-20%仅1.7% · 金字塔:${pyrHit}`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
@@ -1720,14 +1721,14 @@ function initCurveChart(race){
       '③ 主权避险4腿交错VRP；⑨^SKEW≥125+CRP须21DTE交错滚仓',
       '④ BSC 63日无杠杆降波；⑤ Arnott剔除<2Y新股(严PIT降撤15%)',
       '⑥ 反紧止损：残差衰减/长牛复利才双破 胜率>50%×盈亏比>1:2',
-      '⑦ 静态50/50 CRISIS杠铃 > 100/0择时；⑫静态收缩胜因子动量(6/6)',
-      '⑧ 日内C/O吸筹 + ⑪美元成交额/Amihud流动性扩张含纯非动量Alpha',
-      '⑬⑭⑮ 创新堡垒×日内C/O(严PIT盲测0.95/删Top3仍0.96)+QMJ→ZSF-249 1.98'
+      '⑦ 静态50/50 CRISIS杠铃 > 全部择时；⑫静态收缩胜因子动量(6/6)',
+      '⑧ 日内C/O跨国通吃(美股+非美ADR c=+0.09)；⑪美元成交/Amihud非动量Alpha',
+      '⑬⑭⑮⑯ 严PIT创新堡垒×ML4(1.12)+QMJ+全球ADR+零优化ERC→ZSF-260 2.03/盲测1.76'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>🏆 零幸存者 ZSF-249 &amp; M225 历史纪录</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW = <strong>${esc(sk.cboe_skew_level||'149.95')}</strong> · 交错21DTE换手仅 0.44x/年</div></div>
-      <div class="attr-box"><h3>🎯 严PIT王 / 胜率>50%×1:2 / 6户升级</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/回撤</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 250 轮美股实证「十五大铁律」</h3><div style="padding:8px 12px;font-size:11.6px;line-height:1.6">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>🌍 全球零幸存者 ZSF-260 &amp; M225</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW = <strong>${esc(sk.cboe_skew_level||'149.95')}</strong> · 交错21DTE换手仅 0.44x/年</div></div>
+      <div class="attr-box"><h3>🎯 严PIT王 / 隔离ML4 / 全球ADR / 6户</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/回撤</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
+      <div class="attr-box"><h3>📜 260 轮美股实证「十六大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
