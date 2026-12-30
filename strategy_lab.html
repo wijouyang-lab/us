@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 201–280 终极研究殿堂 · HRP_WARD 0%币新纪录 (盲测1.85) / 8次大崩盘实测 / 全球纯多杠铃 GLB1 / 二十大铁律</h2>
-      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 2020/2022/2023三大危机正收益 · 5个2年窗最低夏普0.95 · DSR=100%（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 201–285 终极研究殿堂 · ZSF-285 四项零幸存者新纪录 (LW-ERC 2.07 / 0%币HRP盲测 1.85) / 8次大崩盘 / 二十一大铁律</h2>
+      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 双波动曲面门控(^SKEW≥125 &amp; ^VVIX≤120) · DSR(N=285)=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1666,10 +1666,16 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase249_zsf249_historic_sr2_milestone.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf265_global_execution_sheet.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase275_global_barbell_and_quadrant_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275])=>{
+    fetch('./dashboard/data/zsf285_apex_upgrade_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
+    const z8Map={}; ((p285&&p285.frontier_results_mc10k)||[]).forEach(x=>{z8Map[x.name]=x;});
+    const z8Lw=z8Map['ZSF285_ALL_LW_ERC (+BTC 0-Opt 1.0x)']||{};
+    const z8Is=z8Map['ZSF285_ALL_IS (+BTC Shrink 1.0x)']||{};
+    const z8Hrp=z8Map['ZSF285_TRAD_HRP (0%Cry 0-Opt 1.0x)']||{};
+    const z8Lw3=z8Map['ZSF285_ALL_LW_ERC (3.0x IBKR)']||{};
     const glb1=(p275&&p275.global_long_only_barbell_glb1)||{};
     const mTr=fMap['M225_TRAD_SKEW_IS (0%Cry 1.0x)']||{};
     const mAl=fMap['M225_ALL_SKEW_IS (BTC 1.0x)']||{};
@@ -1680,8 +1686,9 @@ function initCurveChart(race){
     const zAll3=z5Map['ZSF265_ALL_IS   (3.0x IBKR)']||{};
     const loBb=z9Map['LO_BARBELL_V3: 50% V3_PIT + 50% CR']||{};
     const sk=(p225&&p225.live_cboe_skew)||{};
-    if(skEl&&sk.cboe_skew_level){
-      skEl.textContent=`^SKEW ${sk.cboe_skew_level} (${sk.date}) · HAVEN_V7 21DTE ${Number(sk.haven_v6_scale||1).toFixed(2)}x`;
+    const vs=(p285&&p285.live_vol_surface_gate)||{};
+    if(skEl&&(vs.cboe_skew||sk.cboe_skew_level)){
+      skEl.textContent=`^SKEW ${vs.cboe_skew||sk.cboe_skew_level} · ^VVIX ${vs.cboe_vvix||'78.61'} · 21DTE ${Number(vs.staggered_21dte_scale||1).toFixed(2)}x`;
     }
     const trdMap={}; ((p228&&p228.phase227_trade_level_audit)||[]).forEach(x=>{trdMap[x.name]=x;});
     const a1=trdMap['ASYM1_BLITZ_K10_BASE (Monthly)']||{};
@@ -1703,11 +1710,11 @@ function initCurveChart(race){
     const pyrLive=(p213&&p213.live_k10_pyr20_arnott_holdings)||[];
     const pyrHit=pyrLive.filter(x=>x.pyramid_2x_triggered).map(x=>`${x.ticker} (${x.open_gain_pct>=0?'+':''}${x.open_gain_pct}% -> 2.0x)`).join('、')||'暂无';
     const b1Rows=[
-      {n:'ZSF265_LW_ERC 1x (收缩破2.06!)',o:1.81,f:2.06,m:'-2.0%'},
-      {n:'ZSF265_TRAD_HRP (0%币新纪录!)',o:1.85,f:1.90,m:'-1.8%'},
-      {n:'ZSF265_ALL_ERC (5窗最低SR 0.95)',o:zAllE.oos_sr??1.81,f:zAllE.full_sr??2.04,m:`${zAllE.mdd_pct??-2.0}%`},
+      {n:'ZSF285_ALL_LW_ERC (零优化破2.07!)',o:z8Lw.oos_sr??1.81,f:z8Lw.full_sr??2.07,m:`${z8Lw.mdd_pct??-2.0}%`},
+      {n:'ZSF285_ALL_IS 1x (10Y新纪录2.09!)',o:z8Is.oos_sr??1.59,f:z8Is.full_sr??2.09,m:`${z8Is.mdd_pct??-2.7}%`},
+      {n:'ZSF285_TRAD_HRP (0%币新纪录!)',o:z8Hrp.oos_sr??1.85,f:z8Hrp.full_sr??1.91,m:`${z8Hrp.mdd_pct??-1.8}%`},
       {n:'GLB1 全球纯多杠铃 (0杠杆0空)',o:glb1.oos_sharpe??1.22,f:glb1.full_10y_sharpe??1.17,m:`${glb1.mdd_pct??-16.0}%`},
-      {n:'M225_ALL_SKEW (现存SP500)',o:mAl.oos_sr??1.981,f:mAl.full_sr??2.369,m:`${mAl.mdd_pct??-2.6}%`}
+      {n:'ZSF285_LW_ERC 3.0x IBKR',o:z8Lw3.oos_sr??1.36,f:z8Lw3.full_sr??1.64,m:`${z8Lw3.mdd_pct??-6.9}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
       {n:'V3_S8_INTRADAY 严PIT王',w:'75.6%',r:'1:7.27',t:`税后+20.8% · ${v3Top}`},
@@ -1726,12 +1733,12 @@ function initCurveChart(race){
       '⑧⑪ 日内C/O跨国通吃(美股+非美ADR 0.92) + 美元成交/Amihud非动量Alpha',
       '⑬⑭⑮⑯ 严PIT创新堡垒×ML4(1.12)+QMJ+零优化ERC→ZSF-265 2.04/盲测1.81',
       '⑲ 正息差CRISIS_V1完胜付费OTM Put保险；季调阿尔法税后完胜370天延税',
-      '⑳ 传统资产(0%币) López de Prado HRP_WARD 层次聚类风险平价→盲测1.85 / Calmar 3.93'
+      '⑳㉑ HRP_WARD 0%币盲测1.85/10Y 1.91；双波动门控(^SKEW≥125 & ^VVIX≤120)同步升级主权+美股VRP'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-265 / HRP &amp; GLB1</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW = <strong>${esc(sk.cboe_skew_level||'149.95')}</strong> · 2020/2022/2023三大危机正收益</div></div>
+      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-285 / HRP &amp; GLB1</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW=${esc(vs.cboe_skew||'153.73')} · ^VVIX=${esc(vs.cboe_vvix||'78.61')} · 2020/2022/2023三大危机正收益</div></div>
       <div class="attr-box"><h3>🎯 严PIT王 / 隔离ML4 / 全球ADR / GLB1</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/风控</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 280 轮实证「二十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 285 轮实证「二十一大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
