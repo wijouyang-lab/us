@@ -1,7 +1,51 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T17:36:36Z",
+  "generated_at": "2026-12-30T17:51:39Z",
   "market_news": [
+    {
+      "headline": "Stocks fall for third day on tech weakness; Dow slides 400 points: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+      "datetime": 1798653067,
+      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Restaurant bankruptcies hit record high in 2026",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+      "datetime": 1798652368,
+      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "2026年餐馆破产数量创历史新高",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks making the biggest moves midday: SpaceX, Okta, United Airlines, Snap & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/stocks-moving-the-most-today-live-updates.html",
+      "datetime": 1798651854,
+      "summary": "Follow along as CNBC highlights the biggest moves of the day.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Google says the Gemini hack was material. It hasn’t said why",
       "source": "CNBC Top News",
@@ -29,36 +73,6 @@
       "market_relevant": true,
       "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
       "sector_impacts": []
-    },
-    {
-      "headline": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Street awaits Fed minutes: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
-      "datetime": 1798650346,
-      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        }
-      ]
     },
     {
       "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
@@ -115,27 +129,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Global, Wall Street shares slip ahead of Federal Reserve minutes",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
-      "datetime": 1798647223,
-      "summary": "Global, Wall Street shares slip ahead of Federal Reserve minutes Reuters",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Restaurant bankruptcies hit record high in 2026",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-      "datetime": 1798646716,
-      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2026年餐馆破产数量创历史新高",
-      "sector_impacts": []
-    },
-    {
       "headline": "Wall St muted as megacaps, chips seesaw ahead of Fed minutes",
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
@@ -174,6 +167,16 @@
           "reason": "利率偏高支撑银行净息差"
         }
       ]
+    },
+    {
+      "headline": "Stock Market Today: Dow Slips 87 Points, S&P 500 Is Flat and Nasdaq Edges Up Ahead of Fed Minutes",
+      "source": "Around Prague",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeE9vd1BzMEUyT0xBYU1wd29od3k2NHdDVGt3ZVIxZVp5dG43UGxTZTlFcXhzUjNhRkVKU19FVDdHTmtLdXBFclg0cTVjaDBiQmE5aVhCLUpCamhPcTA3VXNONzlXQzdmN0ZkckhrRzR3d0g1aWI1cllydDAzT0hjaU1wT2hoVXQtdFB6ZUVZbHNaNG9YenAzdW1DcnpjZFdyU2VVSDBMdm1VNHZXMGc?oc=5",
+      "datetime": 1798644946,
+      "summary": "Stock Market Today: Dow Slips 87 Points, S&P 500 Is Flat and Nasdaq Edges Up Ahead of Fed Minutes Around Prague",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Fed Minutes Preview: U.S. Stock Futures Rise, Yen Jumps to 162, S&P 500 Sees Death Cross",
@@ -217,28 +220,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "NRG Energy 将根据 15 年人工智能超大规模交易协议在德克萨斯州建造 32 亿美元工厂",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Reckitt to pay up to $425 million to settle over 15,000 U.S. baby formula claims",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/reckitt-to-pay-up-to-425-million-to-settle-over-15000-us-baby-formula-claims.html",
-      "datetime": 1798639479,
-      "summary": "Reckitt will pay up ​to $425 million to settle ​over 15,000 claims alleging its Mead Johnson unit's baby formula caused a severe bowel illness.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "利洁时将支付高达 4.25 亿美元以了结超过 15,000 起美国婴儿配方奶粉索赔",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock market today: Dow Jones, S&P 500 futures trade mixed after flashing death cross",
-      "source": "MSN",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZW5OSGJEUmhabUNaZGxGdFg4NGZ6X0drLWQwcktsR3RIX2lybGhnaTdFMkEycmE0T3dwc3FtSVhBUlo1NXljTTRvUU9KZmhTSmdWcWF6ZXJFa1pndHk1LXFqNzdSMGczOExzZWoyQkhwUmpVVVA4MzhwVzB3YkVneDUxRFZJT292NTJlaXZ2cTRFMDdrQmMzNFBrN1FNbkdhejZKMXV1TE40NTRtRVpTeGxjQ281alV6ZWFXTW9nbno5Nm5mdFNFNDFQVTd5SGhlU25LbA?oc=5",
-      "datetime": 1798639438,
-      "summary": "Stock market today: Dow Jones, S&P 500 futures trade mixed after flashing death cross MSN",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数期货在出现死亡交叉后涨跌互现",
       "sector_impacts": []
     },
     {
@@ -362,6 +343,17 @@
           "reason": "可选消费/汽车利好催化"
         }
       ]
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Flashing Death Cross — PANW, POLA, DCGO in Focus",
+      "source": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQNmZ4OWMtblZOLVJMcHQtNFBJRVRNTjRSWUp6cUFyVGZ6cTZZLTJ3bmRwSFgyNGNtTXR2QTdCeER4VVpqb1lhLU5QWlpIRkw3aTFHYURuMkxhMU9aVnloNVNGaUhRVXltVi1qY19OcjBJZFhrN3R0eTJRMEVzLWYxQjBDQk1qQnYwcUVsajI1MHJEODBqNlhseWlzR0xQZ1oyWGpUZFU2Q0hYd1ZnT25zM2NKdTltN3FYU09qcmxsSlk3VHNvbE0zNExyYnhQb1hrZVRodF9TaVBhMmZmdUUwOFlIU3p5TzZzRk9HUjE0ZTIzeGc3T0ZhM3VB?oc=5",
+      "datetime": 1798624830,
+      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Mixed After Flashing Death Cross — PANW, POLA, DCGO in Focus TradingView",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数期货在出现“死亡十字”后涨跌互现——PANW、POLA、DCGO 成为焦点",
+      "sector_impacts": []
     },
     {
       "headline": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
@@ -965,15 +957,10 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
-            "reason": "金融/券商利好催化"
-          },
           {
             "dir": "bullish",
             "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
@@ -995,7 +982,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
+            "title": "Stocks fall for third day on tech weakness; Dow slides 400 points: Liv",
             "reason": "工业/军工/航空利好催化"
           }
         ]
@@ -1044,7 +1031,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
+            "title": "Stocks fall for third day on tech weakness; Dow slides 400 points: Liv",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -1070,7 +1057,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
+            "title": "Stocks fall for third day on tech weakness; Dow slides 400 points: Liv",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -1107,15 +1094,10 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 3,
+        "net_score": 2,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
-            "reason": "金融/券商利好催化"
-          },
           {
             "dir": "bullish",
             "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
@@ -1153,7 +1135,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "由于 SpaceX 向科技贸易施压，股市连续第三天下跌；华尔街等​​待美联储会议纪要：实时更新",
+            "title": "Stocks fall for third day on tech weakness; Dow slides 400 points: Liv",
             "reason": "工业/军工/航空利好催化"
           }
         ]
