@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T18:51:03Z",
+  "generated_at": "2026-12-30T19:06:12Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
+    "货币政策": 12,
     "白宫财政": 13,
     "关税贸易": 11,
     "金融监管": 10,
-    "央行讲话": 13,
-    "货币政策": 12
+    "央行讲话": 13
   },
   "high_impact_count": 22,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
+    {
+      "category": "fed_monetary",
+      "source_label": "美联储货币政策决议",
+      "publisher": "美联储货币政策决议",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "summary": "",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "published_at": "2026-12-30T19:00:00Z",
+      "date": "2026-12-30",
+      "tags": [
+        "货币政策"
+      ],
+      "impact": "high",
+      "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -87,6 +102,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统签署 2026 年农业法案成为法律 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
+      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
+      "published_at": "2026-12-22T21:17:32Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -163,21 +193,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
-      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
-      "published_at": "2026-12-22T08:00:00Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
@@ -742,21 +757,6 @@
       ],
       "impact": "high",
       "title_zh": "联邦公开市场委员会会议纪要，2026 年 7 月 28 日至 29 日"
-    },
-    {
-      "category": "fed_monetary",
-      "source_label": "美联储货币政策决议",
-      "publisher": "美联储货币政策决议",
-      "title": "Minutes of the Board's discount rate meetings on June 8 and June 17, 2026",
-      "summary": "",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm",
-      "published_at": "2026-07-14T18:00:00Z",
-      "date": "2026-07-14",
-      "tags": [
-        "货币政策"
-      ],
-      "impact": "high",
-      "title_zh": "2026年6月8日和2026年6月17日董事会贴现率会议纪要"
     }
   ]
 }
