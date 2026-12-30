@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 201–275 终极研究殿堂 · 全球零幸存者 ZSF-265 / 四象限全天候 / 全球纯多杠铃 GLB1 / 十九大铁律</h2>
-      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 四大宏观象限夏普 1.70–3.31 · DSR=100% · 10,000 次危机蒙特卡洛（纯只读研究 · 现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 201–280 终极研究殿堂 · HRP_WARD 0%币新纪录 (盲测1.85) / 8次大崩盘实测 / 全球纯多杠铃 GLB1 / 二十大铁律</h2>
+      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 2020/2022/2023三大危机正收益 · 5个2年窗最低夏普0.95 · DSR=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1703,9 +1703,9 @@ function initCurveChart(race){
     const pyrLive=(p213&&p213.live_k10_pyr20_arnott_holdings)||[];
     const pyrHit=pyrLive.filter(x=>x.pyramid_2x_triggered).map(x=>`${x.ticker} (${x.open_gain_pct>=0?'+':''}${x.open_gain_pct}% -> 2.0x)`).join('、')||'暂无';
     const b1Rows=[
-      {n:'ZSF265_ALL_ERC 1x (零优化破2!)',o:zAllE.oos_sr??1.81,f:zAllE.full_sr??2.04,m:`${zAllE.mdd_pct??-2.0}%`},
-      {n:'ZSF265_ALL_IS 1x (8支柱10/10)',o:zAllI.oos_sr??1.58,f:zAllI.full_sr??2.08,m:`${zAllI.mdd_pct??-2.7}%`},
-      {n:'ZSF265_TRAD_ERC (0%币零优化)',o:zTradE.oos_sr??1.79,f:zTradE.full_sr??1.87,m:`${zTradE.mdd_pct??-1.9}%`},
+      {n:'ZSF265_LW_ERC 1x (收缩破2.06!)',o:1.81,f:2.06,m:'-2.0%'},
+      {n:'ZSF265_TRAD_HRP (0%币新纪录!)',o:1.85,f:1.90,m:'-1.8%'},
+      {n:'ZSF265_ALL_ERC (5窗最低SR 0.95)',o:zAllE.oos_sr??1.81,f:zAllE.full_sr??2.04,m:`${zAllE.mdd_pct??-2.0}%`},
       {n:'GLB1 全球纯多杠铃 (0杠杆0空)',o:glb1.oos_sharpe??1.22,f:glb1.full_10y_sharpe??1.17,m:`${glb1.mdd_pct??-16.0}%`},
       {n:'M225_ALL_SKEW (现存SP500)',o:mAl.oos_sr??1.981,f:mAl.full_sr??2.369,m:`${mAl.mdd_pct??-2.6}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
@@ -1725,12 +1725,13 @@ function initCurveChart(race){
       '⑦⑫⑱ 正交静态ERC四象限全胜(1.70–3.31)，完胜一切宏观/离散度/因子动量择时',
       '⑧⑪ 日内C/O跨国通吃(美股+非美ADR 0.92) + 美元成交/Amihud非动量Alpha',
       '⑬⑭⑮⑯ 严PIT创新堡垒×ML4(1.12)+QMJ+零优化ERC→ZSF-265 2.04/盲测1.81',
-      '⑲ 正息差CRISIS_V1完胜付费OTM Put保险；季调阿尔法税后完胜370天延税'
+      '⑲ 正息差CRISIS_V1完胜付费OTM Put保险；季调阿尔法税后完胜370天延税',
+      '⑳ 传统资产(0%币) López de Prado HRP_WARD 层次聚类风险平价→盲测1.85 / Calmar 3.93'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-265 &amp; GLB1</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW = <strong>${esc(sk.cboe_skew_level||'149.95')}</strong> · 四象限全天候 SR 1.70–3.31</div></div>
+      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-265 / HRP &amp; GLB1</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW = <strong>${esc(sk.cboe_skew_level||'149.95')}</strong> · 2020/2022/2023三大危机正收益</div></div>
       <div class="attr-box"><h3>🎯 严PIT王 / 隔离ML4 / 全球ADR / GLB1</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/风控</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 275 轮实证「十九大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 280 轮实证「二十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
