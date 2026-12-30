@@ -1,0 +1,309 @@
+{
+  "schema": "sec_live_form4_8k_audit.v1",
+  "generated_at_utc": "2026-12-30T04:54:53.072850+00:00",
+  "tickers_audited": 23,
+  "clean_count": 23,
+  "warning_count": 0,
+  "red_flags_total": 0,
+  "holdings_audit": [
+    {
+      "ticker": "REGN",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0000872589",
+      "company_name": "REGENERON PHARMACEUTICALS, INC.",
+      "form4_filings_90d": 38,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-Q 2026-10-30",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "PLTR",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001321655",
+      "company_name": "Palantir Technologies Inc.",
+      "form4_filings_90d": 26,
+      "form8k_filings_90d": 1,
+      "latest_10q_10k": "10-Q 2026-11-03",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "MPC",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001510295",
+      "company_name": "Marathon Petroleum Corp",
+      "form4_filings_90d": 7,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-Q 2026-11-03",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "CRL",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001100682",
+      "company_name": "CHARLES RIVER LABORATORIES INTERNATIONAL, INC.",
+      "form4_filings_90d": 12,
+      "form8k_filings_90d": 4,
+      "latest_10q_10k": "10-Q 2026-11-04",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "MRNA",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001682852",
+      "company_name": "Moderna, Inc.",
+      "form4_filings_90d": 15,
+      "form8k_filings_90d": 3,
+      "latest_10q_10k": "10-Q 2026-11-06",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "ICE",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001571949",
+      "company_name": "Intercontinental Exchange, Inc.",
+      "form4_filings_90d": 12,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-Q 2026-10-29",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "NDAQ",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001120193",
+      "company_name": "NASDAQ, INC.",
+      "form4_filings_90d": 16,
+      "form8k_filings_90d": 3,
+      "latest_10q_10k": "10-Q 2026-10-22",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "CME",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001156375",
+      "company_name": "CME GROUP INC.",
+      "form4_filings_90d": 11,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-Q 2026-10-23",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "AMGN",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0000318154",
+      "company_name": "AMGEN INC",
+      "form4_filings_90d": 5,
+      "form8k_filings_90d": 4,
+      "latest_10q_10k": "10-Q 2026-11-04",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "ABBV",
+      "schools": [
+        "PARETO_K10"
+      ],
+      "cik": "0001551152",
+      "company_name": "AbbVie Inc.",
+      "form4_filings_90d": 4,
+      "form8k_filings_90d": 4,
+      "latest_10q_10k": "10-Q 2026-11-03",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "VRSN",
+      "schools": [
+        "FORTRESS_RSP"
+      ],
+      "cik": "0001014473",
+      "company_name": "VERISIGN INC/CA",
+      "form4_filings_90d": 26,
+      "form8k_filings_90d": 1,
+      "latest_10q_10k": "10-Q 2026-10-22",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "PODD",
+      "schools": [
+        "FORTRESS_RSP"
+      ],
+      "cik": "0001145197",
+      "company_name": "INSULET CORP",
+      "form4_filings_90d": 8,
+      "form8k_filings_90d": 5,
+      "latest_10q_10k": "10-Q 2026-11-04",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "P",
+      "schools": [
+        "FORTRESS_RSP"
+      ],
+      "cik": "0001474432",
+      "company_name": "Everpure, Inc.",
+      "form4_filings_90d": 18,
+      "form8k_filings_90d": 1,
+      "latest_10q_10k": "10-Q 2026-12-09",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "GOOGL",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001652044",
+      "company_name": "Alphabet Inc.",
+      "form4_filings_90d": 39,
+      "form8k_filings_90d": 4,
+      "latest_10q_10k": "10-Q 2026-10-29",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "AMZN",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001018724",
+      "company_name": "AMAZON COM INC",
+      "form4_filings_90d": 18,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-Q 2026-10-30",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "META",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001326801",
+      "company_name": "Meta Platforms, Inc.",
+      "form4_filings_90d": 30,
+      "form8k_filings_90d": 6,
+      "latest_10q_10k": "10-Q 2026-10-22",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "V",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001403161",
+      "company_name": "VISA INC.",
+      "form4_filings_90d": 26,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-K 2026-11-05",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "TSM",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001046179",
+      "company_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "form4_filings_90d": 97,
+      "form8k_filings_90d": 0,
+      "latest_10q_10k": "N/A",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "SPCX",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001181412",
+      "company_name": "SPACE EXPLORATION TECHNOLOGIES CORP",
+      "form4_filings_90d": 3,
+      "form8k_filings_90d": 5,
+      "latest_10q_10k": "10-Q 2026-10-22",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "NVDA",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001045810",
+      "company_name": "NVIDIA CORP",
+      "form4_filings_90d": 18,
+      "form8k_filings_90d": 4,
+      "latest_10q_10k": "10-Q 2026-12-09",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "MSFT",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0000789019",
+      "company_name": "MICROSOFT CORP",
+      "form4_filings_90d": 33,
+      "form8k_filings_90d": 5,
+      "latest_10q_10k": "10-Q 2026-10-28",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "AAPL",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0000320193",
+      "company_name": "Apple Inc.",
+      "form4_filings_90d": 22,
+      "form8k_filings_90d": 2,
+      "latest_10q_10k": "10-K 2026-11-03",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    },
+    {
+      "ticker": "SE",
+      "schools": [
+        "13F_TOP10"
+      ],
+      "cik": "0001703399",
+      "company_name": "Sea Ltd",
+      "form4_filings_90d": 41,
+      "form8k_filings_90d": 0,
+      "latest_10q_10k": "N/A",
+      "red_flags_180d": [],
+      "status": "CLEAN"
+    }
+  ]
+}
