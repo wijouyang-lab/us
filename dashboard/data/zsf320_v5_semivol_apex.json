@@ -1,0 +1,97 @@
+{
+  "schema": "zsf320_v5_semivol_apex.v1",
+  "generated_at": "2026-12-30T17:20:53Z",
+  "frontier_results_mc10k": [
+    {
+      "name": "V5_TRI_SEMIVOL_DUAL_AB (0-Beta US)",
+      "is_sr": 1.1,
+      "oos_sr": 1.071,
+      "full_sr": 1.085,
+      "cagr_pct": 8.33,
+      "mdd_pct": -4.86,
+      "calmar": 1.71,
+      "dsr_n320_pct": 69.4,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -9.39,
+      "std_p_gt20": 0.01
+    },
+    {
+      "name": "ZSF320_TRAD_HRP (0%Cry 0-Opt 1.0x)",
+      "is_sr": 1.932,
+      "oos_sr": 1.821,
+      "full_sr": 1.878,
+      "cagr_pct": 6.8,
+      "mdd_pct": -1.72,
+      "calmar": 3.96,
+      "dsr_n320_pct": 99.8,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.68,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF320_ALL_LW_ERC (+BTC 0-Opt 1.0x)",
+      "is_sr": 2.294,
+      "oos_sr": 1.796,
+      "full_sr": 2.055,
+      "cagr_pct": 7.59,
+      "mdd_pct": -2.01,
+      "calmar": 3.78,
+      "dsr_n320_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.86,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF320_ALL_SEMI_ERC (+BTC 0-Opt 1x)",
+      "is_sr": 2.343,
+      "oos_sr": 1.79,
+      "full_sr": 2.078,
+      "cagr_pct": 7.75,
+      "mdd_pct": -2.02,
+      "calmar": 3.83,
+      "dsr_n320_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.9,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF320_ALL_IS (+BTC Shrink 1.0x)",
+      "is_sr": 2.534,
+      "oos_sr": 1.587,
+      "full_sr": 2.09,
+      "cagr_pct": 9.31,
+      "mdd_pct": -2.62,
+      "calmar": 3.56,
+      "dsr_n320_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -3.86,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF320_ALL_SEMI_ERC (3.0x IBKR)",
+      "is_sr": 1.945,
+      "oos_sr": 1.352,
+      "full_sr": 1.662,
+      "cagr_pct": 15.26,
+      "mdd_pct": -7.16,
+      "calmar": 2.13,
+      "dsr_n320_pct": 98.8,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -11.18,
+      "std_p_gt20": 0.01
+    },
+    {
+      "name": "GLB4_V5 (30%V5 + 20%ADR + 50%CR_IVP)",
+      "is_sr": 1.14,
+      "oos_sr": 1.293,
+      "full_sr": 1.212,
+      "cagr_pct": 15.95,
+      "mdd_pct": -15.98,
+      "calmar": 1.0,
+      "dsr_n320_pct": 81.3,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -23.09,
+      "std_p_gt20": 4.86
+    }
+  ]
+}
