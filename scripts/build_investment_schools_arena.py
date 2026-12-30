@@ -346,6 +346,7 @@ def main() -> int:
     p189 = pd.read_csv(SCRATCH / "phase189_tech_stoploss_vs_maxdd20_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p190 = pd.read_csv(SCRATCH / "phase190_191_arnott_rates_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p196 = pd.read_csv(SCRATCH / "phase196_vxn_collar_and_m196_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p199 = pd.read_csv(SCRATCH / "phase199_200_grand_slam_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_12m_path = SCRATCH / "phase135_superinvestor_13f_12m_live.json"
     f13_12m_doc = json.loads(f13_12m_path.read_text(encoding="utf-8")) if f13_12m_path.exists() else {}
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
@@ -487,6 +488,8 @@ def main() -> int:
     r_mm_xlk_smh_tv20 = p189["MM_TREND_XLK+SMH_TV20"]
     r_m196_trad_is = p196["M196_TRAD_ARNOTT_IS (0%Cry)"]
     r_m196_all_is = p196["M196_ALL_ARNOTT_IS (BTC)"]
+    r_innov_margin_arn = p199["F199_INNOV_MARGIN_AMI_ARN"]
+    r_apex_0mom_arn = p199["F199_APEX_0MOM_3POOL_ARN"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -704,6 +707,9 @@ def main() -> int:
         ("SCHOOL_FORTRESS_ARNOTT_RSP", "🏛️ Arnott剔除新入指·零动量堡垒对冲RSP (盲测 1.127 / 10Y 1.385！)", "HEDGE", r_fortress_arnott,
          "在行业封顶20%的30股零动量研发堡垒上加入1行零参数Arnott(2021 FAJ)滤网：剔除入指不满2年的过热标普500新成分股，季度对冲RSP",
          "反入指魔咒大显神威！IS与盲测同步跃升(IS 1.611 / 盲测 +0.160 飙至 1.127 / 10Y夏普 1.385)，纯基本面零动量再创纪录！", "绝对年化(+8.9%)温和，专作市场中性底座"),
+        ("SCHOOL_INNOV_MARGIN_ARNOTT_0M", "🧬 研发利润扩张×Arnott剔新入指 (0%动量/IS 1.08→盲测 1.07 零衰减！)", "HEDGE", r_innov_margin_arn,
+         "0%价格动量！R&D研发强度 + SEC营业利润率扩张 + 业绩惊喜SUE + 净现金 + Amihud流动性，单行业封顶20%并剔除<2年新入指标普股，季度对冲RSP",
+         "样本内外零衰减典范(IS 1.081 → 盲测 1.073 / 10Y 1.075 / 回撤仅 -4.3% / 10年9胜)，合入零动量三池后盲测冲破 1.393！", "绝对年化(+7.3%)温和，专作市场中性基石"),
         ("SCHOOL_MM_TECH_SEMI_TV20", "💻 科技半导体波动率管理 (XLK+SMH 20%目标波 · 回撤≤20%纯科技！)", "GROWTH", r_mm_xlk_smh_tv20,
          "50% XLK科技 + 50% SMH半导体，放弃朴素止损(防2022反复打脸)，改用20%因果目标波 + SMA200/VIX>28阶梯降仓（严格1.0x纯多）",
          "全面碾压朴素-10%/-15%科技止损！10Y年化 +20.5%($5万→$32万，跑赢QQQ) 而回撤严控 -19.9% / 2022仅 -16.7%(QQQ -32.6%) / 2025关税仅 -8.9%", "单边暴涨低波末期调仓频率高于买入持有"),
@@ -1266,6 +1272,7 @@ def main() -> int:
         ("SCHOOL_DUAL_UNCON_SATELLITE", "🚀 双引擎无上限卫星(+34.5%/SR1.26)", "GROWTH", "#b91c1c", 0, r_sat_dual_uncon),
         ("SCHOOL_FORTRESS_K30_SECCAP20", "🏰 行业封顶20%堡垒RSP(1.30)", "HEDGE", "#047857", 0, r_fortress_k30_sc20_rsp),
         ("SCHOOL_FORTRESS_ARNOTT_RSP", "🏛️ Arnott剔新入指堡垒(1.39)", "HEDGE", "#065f46", 0, r_fortress_arnott),
+        ("SCHOOL_INNOV_MARGIN_ARNOTT_0M", "🧬 研发扩张Arnott零动量(1.08)", "HEDGE", "#047857", 0, r_innov_margin_arn),
         ("SCHOOL_MM_TECH_SEMI_TV20", "💻 科技半导体波控(20.5%/-19.9%)", "GROWTH", "#2563eb", 0, r_mm_xlk_smh_tv20),
         ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极V7帕累托波控(1.71)", "HEDGE", "#7c2d12", 0, r_dual_v7_pareto_bsc),
     ]
