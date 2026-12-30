@@ -1,19 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T15:21:40Z",
+  "generated_at": "2026-12-30T15:36:37Z",
   "asof_date": "2026-12-30",
   "horizon_days": 45,
   "count": 9,
   "events": [
-    {
-      "date": "2026-12-30",
-      "days_until": 0,
-      "category": "macro",
-      "impact": "medium",
-      "title": "📊 每周EIA原油库存",
-      "time_bj": "2026-12-30 23:30 北京",
-      "detail": "前值 待公布（2026-12-25）· 每周三 美东10:30 (EIA)"
-    },
     {
       "date": "2026-12-31",
       "days_until": 1,
@@ -40,6 +31,15 @@
       "title": "📊 ADP就业人数",
       "time_bj": "2027-01-06 21:15 北京",
       "detail": "前值 76.0K（2026-11-01）· 每月首个周三 美东08:15 (ADP)"
+    },
+    {
+      "date": "2027-01-06",
+      "days_until": 7,
+      "category": "macro",
+      "impact": "medium",
+      "title": "📊 每周EIA原油库存",
+      "time_bj": "2027-01-06 23:30 北京",
+      "detail": "前值 待公布（2026-12-25）· 每周三 美东10:30 (EIA)"
     },
     {
       "date": "2027-01-08",
