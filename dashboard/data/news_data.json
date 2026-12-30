@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T19:51:42Z",
+  "generated_at": "2026-12-30T20:06:51Z",
   "market_news": [
+    {
+      "headline": "Bank of America's Subramanian kept her head while many around her lost theirs calling the S&P 500 in 2026",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/30/savita-subramanian-bank-of-america-sp-500-2026-forecast.html",
+      "datetime": 1798660270,
+      "summary": "In mid-September, the strategist raised her S&P 500 forecast to 7,400, almost exactly where the index closed (7,393.4) on Dec. 29.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Prediction market traders are split on rate outlook for 2027",
       "source": "CNBC Top News",
@@ -301,6 +311,24 @@
       "sector_impacts": []
     },
     {
+      "headline": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZFlNaWRzdGpxNG9SZXFjOWlkcmE5THdFZUhLX3FJN1cyZUY0ZmotOVhLNENOTVNLOVkzV3dKamgzLW45YXJjREEydE1kcnBaeXVsbVNKbHd4djJwLXJwLU93bnMtVHBUSEZ4XzdTdl9YbVcyS0pCaGRfdkk0SGpoZEZxdEtvbERXRVRhVDhyc21WdXc?oc=5",
+      "datetime": 1798638481,
+      "summary": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
+    },
+    {
       "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
@@ -351,27 +379,6 @@
           "reason": "可选消费/汽车利好催化"
         }
       ]
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Higher After Flashing Death Cross— PANW, POLA, DCGO in Focus (UPDATED)",
-      "source": "NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOOFgxN1lIR2Q1YWpVOEtfVnRPQXZZc3JLSGUtMlhVOTVsMzljT3lvVjdJcVE0b1VWYjJkcTR4eGYyU1pZNDFZNkFHQ01xZ2tYaHhzb1p2cHgtYVdrSmpSTEJFdTZkVFo1Rm9IT3ltWWI5ZkVDR09OMTJ3dmhZNWhxYnZxeF9DSXJzZ29DNE04WG5OQVRJQVpPem5PQ2pYdjV2R1R3NEd1STN4MDZiUTJYRVNscVRMek5rRHpOa085THE1dEoyam90N1I0dDkxN1RnRHlDV1oyc0czU1RBUXYtSF9WWGdFMWhxMWhUZ2oxbVFnN0w1UDJmbllwSnozMjhrNEE?oc=5",
-      "datetime": 1798627457,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Higher After Flashing Death Cross— PANW, POLA, DCGO in Focus (UPDATED) NewsBreak: Local News & Alerts",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/bitcoin-price-predictions-2027.html",
-      "datetime": 1798613075,
-      "summary": "Many commentators saw bitcoin hitting new highs in 2026, but that did not materialize due to security concerns and macro factors weighing on the market.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "对 2027 年比特币最大胆的预测是——从 25,000 美元到 150,000 美元",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -941,30 +948,6 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bullish",
-            "title": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 1,
@@ -1024,8 +1007,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bearish_count": 2,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1038,9 +1021,9 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-            "reason": "科技/半导体利好催化"
+            "dir": "bearish",
+            "title": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
