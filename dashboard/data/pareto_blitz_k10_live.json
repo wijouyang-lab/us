@@ -1,0 +1,147 @@
+{
+  "schema": "pareto_blitz_k10_live.v1",
+  "asof_date": "2026-12-29",
+  "school_id": "SCHOOL_BLITZ_PARETO_K10_UNCON",
+  "rule_zh": "突破个股与行业上限！Blitz 126日残差IR(75%) + SEC营业利润率扩张(25%) Top-10 按 Score^2/Vol 信念加权（无个股/行业上限、0择时、1.0x纯多）",
+  "verified_10y_metrics": {
+    "raw_1x_cagr_pct": 35.4,
+    "raw_1x_is_sharpe": 1.012,
+    "raw_1x_oos_sharpe": 1.202,
+    "raw_1x_10y_sharpe": 1.111,
+    "raw_1x_mdd_pct": -34.9,
+    "raw_1x_2022_pct": 2.6,
+    "raw_1x_end_50k_usd": 1025212,
+    "raw_1x_win_years": "10/10",
+    "rsp_0beta_10y_sharpe": 0.918,
+    "rsp_0beta_oos_sharpe": 1.1,
+    "rsp_0beta_cagr_pct": 15.4
+  },
+  "sector_weights_pct": {
+    "Health Care": 60.3,
+    "Financials": 18.23,
+    "Information Technology": 14.0,
+    "Energy": 7.48
+  },
+  "top10_conviction_holdings": [
+    {
+      "rank": 1,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "close_usd": 1048.05,
+      "conviction_weight_pct": 46.03,
+      "resid_ir_ann": 3.18,
+      "capm_beta": 0.25,
+      "rv63_pct": 38.2,
+      "ret_6m_pct": 68.1,
+      "score": 2.538
+    },
+    {
+      "rank": 2,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "close_usd": 208.53,
+      "conviction_weight_pct": 14.0,
+      "resid_ir_ann": 2.49,
+      "capm_beta": 2.2,
+      "rv63_pct": 55.9,
+      "ret_6m_pct": 78.7,
+      "score": 2.145
+    },
+    {
+      "rank": 3,
+      "ticker": "MPC",
+      "sector": "Energy",
+      "close_usd": 376.57,
+      "conviction_weight_pct": 7.48,
+      "resid_ir_ann": 2.17,
+      "capm_beta": 0.25,
+      "rv63_pct": 43.5,
+      "ret_6m_pct": 47.3,
+      "score": 1.866
+    },
+    {
+      "rank": 4,
+      "ticker": "CRL",
+      "sector": "Health Care",
+      "close_usd": 361.58,
+      "conviction_weight_pct": 4.08,
+      "resid_ir_ann": 2.48,
+      "capm_beta": 1.08,
+      "rv63_pct": 51.5,
+      "ret_6m_pct": 59.4,
+      "score": 1.766
+    },
+    {
+      "rank": 5,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "close_usd": 251.0,
+      "conviction_weight_pct": 2.19,
+      "resid_ir_ann": 1.8,
+      "capm_beta": 2.21,
+      "rv63_pct": 86.8,
+      "ret_6m_pct": 258.4,
+      "score": 1.746
+    },
+    {
+      "rank": 6,
+      "ticker": "ICE",
+      "sector": "Financials",
+      "close_usd": 182.3,
+      "conviction_weight_pct": 7.24,
+      "resid_ir_ann": 3.42,
+      "capm_beta": 0.1,
+      "rv63_pct": 23.9,
+      "ret_6m_pct": 48.1,
+      "score": 1.728
+    },
+    {
+      "rank": 7,
+      "ticker": "NDAQ",
+      "sector": "Financials",
+      "close_usd": 115.51,
+      "conviction_weight_pct": 5.45,
+      "resid_ir_ann": 3.24,
+      "capm_beta": 0.48,
+      "rv63_pct": 25.9,
+      "ret_6m_pct": 46.5,
+      "score": 1.692
+    },
+    {
+      "rank": 8,
+      "ticker": "CME",
+      "sector": "Financials",
+      "close_usd": 323.66,
+      "conviction_weight_pct": 5.54,
+      "resid_ir_ann": 3.47,
+      "capm_beta": -0.16,
+      "rv63_pct": 21.3,
+      "ret_6m_pct": 46.6,
+      "score": 1.664
+    },
+    {
+      "rank": 9,
+      "ticker": "AMGN",
+      "sector": "Health Care",
+      "close_usd": 476.59,
+      "conviction_weight_pct": 4.26,
+      "resid_ir_ann": 2.02,
+      "capm_beta": 0.46,
+      "rv63_pct": 27.6,
+      "ret_6m_pct": 31.6,
+      "score": 1.663
+    },
+    {
+      "rank": 10,
+      "ticker": "ABBV",
+      "sector": "Health Care",
+      "close_usd": 295.04,
+      "conviction_weight_pct": 3.74,
+      "resid_ir_ann": 1.56,
+      "capm_beta": -0.01,
+      "rv63_pct": 21.1,
+      "ret_6m_pct": 17.2,
+      "score": 1.608
+    }
+  ]
+}

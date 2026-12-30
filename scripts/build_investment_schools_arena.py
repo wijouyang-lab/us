@@ -338,6 +338,10 @@ def main() -> int:
     p174 = pd.read_csv(SCRATCH / "phase174_sovereign_fx_vrp_v5_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p176 = pd.read_csv(SCRATCH / "phase176_13f_gurus_rsp_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p177 = pd.read_csv(SCRATCH / "phase177_grand_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p178 = pd.read_csv(SCRATCH / "phase178_concentration_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p179 = pd.read_csv(SCRATCH / "phase179_bsc_dm_crash_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p181 = pd.read_csv(SCRATCH / "phase181_new_academic_pareto_rsp_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p183 = pd.read_csv(SCRATCH / "phase183_grand_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_12m_path = SCRATCH / "phase135_superinvestor_13f_12m_live.json"
     f13_12m_doc = json.loads(f13_12m_path.read_text(encoding="utf-8")) if f13_12m_path.exists() else {}
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
@@ -459,6 +463,16 @@ def main() -> int:
     r_m177_trad_cl = p177["M177_TRAD_CLEAN6 (0%Cry 1x)"]
     r_m177_pa11_all = p177["M177_PA11_ALL_OV (10%BTC)"]
     r_m177_pa11_trad = p177["M177_PA11_TRAD_OV (0%Cry)"]
+    r_blitz_pareto_k10_raw = p178["BLITZ_RESID_MOM_K=10_conviction_sq_100_RAW"]
+    r_blitz_pareto_k10_rsp = p178["BLITZ_RESID_MOM_K=10_conviction_sq_100_RSP"]
+    r_fortress_k30_sc20_rsp = p181["A07_FORTRESS_K30_SECCAP20"]
+    r_dual_v7_pareto_bsc = p183["S182_DUAL_V7_PARETO_BSC (4.0%)"]
+    r_0mom_v7_rsp = p183["S182_0MOM_V7 (+FORTRESS_SC20)"]
+    r_m183_all_is = p183["M183_ALL_IS_FROZEN (7.5%BTC)"]
+    r_m183_trad_is = p183["M183_TRAD_IS_FROZEN (0%Cry)"]
+    r_m183_trad_cl = p183["M183_TRAD_CLEAN6 (0%Cry 1x)"]
+    r_m183_pa12_all = p183["M183_PA12_ALL_OV (10%BTC)"]
+    r_m183_pa12_trad = p183["M183_PA12_TRAD_OV (0%Cry)"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -664,6 +678,15 @@ def main() -> int:
         ("SCHOOL_LYNCH_MIDCAP_RSP_0B", "🚀 林奇中盘隐形冠军 · 等权对冲RSP (1.0x 零贝塔)", "HEDGE", r_lynch_midcap_rsp_0b,
          "彼得·林奇 S&P 400 中盘隐形冠军(Clenow R²趋势质量)，空头对冲升级为等权标普RSP(剥离大盘贝塔 cSPY -0.04)",
          "中盘零贝塔强阿尔法：IS 1.402 / 盲测 0.647 / 10Y夏普 1.047 / 3x拷打 0.953 / 10Y年化 +17.4% / 10年9胜", "中盘波动率高于大盘，需严格控制仓位与融券滑点"),
+        ("SCHOOL_BLITZ_PARETO_K10_UNCON", "🔥 突破上限·帕累托集中10强 (Score²信念加权 · 10Y +35.4% / $5万→$103万！)", "GROWTH", r_blitz_pareto_k10_raw,
+         "彻底打破个股与行业上限！Blitz 126日残差IR + SEC营业利润率扩张 Top-10 按 Score²/Vol 信念加权（单股可达33%、单行业可达51%，0择时1.0x纯多）",
+         "帕累托右尾幂律奇迹！10Y零杠杆年化 +35.4%（$5万→$102.5万，20.5倍！）/ IS 1.012 → 盲测 1.202 反向跃升 / 2022熊市正收益 +2.6% / 10年全胜(10/10)！", "集中持仓10只高信念龙头，极端系统性股灾最大回撤达 -34.9%，适合高风险承受者"),
+        ("SCHOOL_FORTRESS_K30_SECCAP20", "🏰 行业封顶20%·30股零动量堡垒对冲RSP (0%动量/SR 1.302！)", "HEDGE", r_fortress_k30_sc20_rsp,
+         "与动量集中相反：基本面/价值/研发/Amihud因子服从高斯分布，将行业严格封顶≤20%、扩宽至30股并季度对冲等权RSP（0%价格动量）",
+         "分布匹配定律完美印证！较无行业上限版本盲测大涨 +0.294 至 0.967 / 10Y夏普跃升至 1.302 / 3x拷打 1.079 / 回撤压至 -6.7% / 10年全胜！", "绝对年化(+8.7%)温和，专作零动量高夏普底座"),
+        ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极正交零贝塔 V7 (分布匹配+BSC波控 · 盲测 1.742 / 10Y 1.708！)", "HEDGE", r_dual_v7_pareto_bsc,
+         "75%因果反波动双极V6 + 25%分布匹配帕累托杠铃(行业封顶零动量30强 + 无上限残差10强) 再叠加 Barroso-Santa-Clara(2015 JFE) 4.0%因果波控",
+         "纯权益市场中性史诗新天花板！IS 1.676 → 盲测反向飙升 1.742 / 10Y夏普 1.708 / 最大回撤仅 -3.6% / 10年全胜(10/10)！", "多子引擎协同维护要求较高"),
         ("BENCH_CLASSIC_60_40", "传统基准 · 经典 60/40 股债组合", "BENCHMARK", r_6040,
          "60% 标普500 (SPY) + 40% 中期美债 (IEF) 季度再平衡",
          "华尔街百年基准、极低成本", "股债同跌年份缺乏通胀对冲资产"),
@@ -717,24 +740,24 @@ def main() -> int:
     # Compute cross-school synergy recipes (deduplicated: 15 distinct non-overlapping tier champions)
     synergies = []
     for nm, s_blend, desc in [
-        ("👑 M177 严格 1.0x 全资产 IS冻结夏普 2.245 历史总冠军（0盲测偷看 · 卡玛 3.63 · 拷打 1.852 · DSR 100%！）：24%双极V6 + 20%六大师RSP + 26%避险V5(含TIP) + 12%P96A + 10%E9 + 7.5%BTC",
+        ("👑 M183 严格 1.0x 全资产 IS冻结夏普 2.331 史诗新总冠军（仅6.4%BTC · 0盲测偷看 · Sortino 3.33 · DSR 100%！）：BSC波控双极 + 零动量V7 + 避险V5(含TIP)",
+         r_m183_all_is,
+         "权重100%冻结于IS(2017-2021)零偷看！引入Barroso-Santa-Clara(2015 JFE)零贝塔因果波控与行业封顶堡垒V7：10Y夏普冲破 2.331 / 盲测飙升 1.916 / 3x拷打 1.870 / 最大回撤仅 -2.7% / Sortino 3.33 / 月CVaR95仅 -1.0% / 10年全胜！"),
+        ("🚀 M183 全资产 Pure Alpha 12.0 叠层（夏普 2.328 / 盲测 1.939 / 年化 +21.2% / 回撤 -7.0% / Sortino 3.38！）：M183底座 + 满额扣息正交叠层",
+         r_m183_pa12_all,
+         "满额扣除^IRX+1.5%融资息与75bps融券！10Y夏普 2.328 / 盲测 1.939 / 拷打 1.842 / 年化 +21.2% 而回撤锁死 -7.0% / 卡玛 3.04 / Sortino 3.38 / 10年全胜！"),
+        ("🏆 M183 严格 1.0x 纯传统 0加密史诗新皇（10Y夏普 2.089 / 盲测 1.948 / 等整权重2.041 / 回撤 -2.4%！）：0%加密 + 100% IS冻结零偷看",
+         r_m183_trad_is,
+         "纯传统0%加密货币、严格 ≤1.0x 零保证金再破天花板！IS冻结 10Y夏普 2.089 / 盲测跃升 1.948 / 零优化整数权重(34/14/26/14/8/4)亦达 2.041(盲测1.901) / 拷打 1.571 / 回撤 -2.4% / Sortino 2.84 / 溃疡指数 0.55 / DSR 100% / 10年全胜！"),
+        ("⚡ M183 纯传统 0加密 Pure Alpha 12.0（10Y 2.102 / 盲测 OOS 2.028 双破2.0！年化 +16.0% / 回撤 -6.1% / 10/10全胜）：0%加密满额扣息叠层",
+         r_m183_pa12_trad,
+         "0%加密货币！IS 2.176 → 盲测 OOS 2.028 / 10Y夏普 2.102 / 拷打 1.514 / 年化 +16.0% / 最大回撤仅 -6.1% / Sortino 2.91 / DSR 100% / 10年全胜！"),
+        ("👑 M177 严格 1.0x 全资产 IS冻结夏普 2.245 经典里程碑（0盲测偷看 · 卡玛 3.63 · 拷打 1.852 · DSR 100%！）",
          r_m177_all_is,
-         "权重100%冻结于IS(2017-2021)零偷看！纳入法医级验证的避险VRP V5(GLD+IEF+TLT+TIP, SR 1.114)：10Y夏普刷新历史至 2.245 / 盲测暴冲 1.827 / 3x滑点+2x融券+30%期权拷打 1.852 / 最大回撤仅 -2.8% / 卡玛 3.63 / Sortino 3.12 / 月CVaR95仅 -1.2% / 10年全胜！"),
-        ("🚀 M177 全资产 Pure Alpha 11.0 叠层（夏普 2.251 / 盲测 1.936 / 年化 +22.2% / 回撤 -7.4% / 最差年份 +3.1%！）：M177底座 + 双极V6/六大师RSP/避险V5/E9/BTC叠层",
-         r_m177_pa11_all,
-         "满额扣除^IRX+1.5%融资息与75bps融券！10Y夏普再破纪录至 2.251 / 盲测 1.936 / 拷打 1.815 / 年化 +22.2% 而回撤锁死 -7.4% / 卡玛 3.02 / Sortino 3.14 / 十年最差年份竟是 2022 熊市 +3.1%（2020 +47.1% / 2023 +27.0% / 2024 +28.8% / 2025 +20.3%）！"),
-        ("🏆 M177 严格 1.0x 纯传统 0加密历史首破 2.00！（10Y夏普 2.008 / 盲测 1.885 / 回撤仅 -2.3% / 卡玛 3.58！）：0%加密 + 严格IS冻结权重 + 避险V5 + SEC/13F RSP",
+         "177期里程碑基准：10Y夏普 2.245 / 盲测 1.827 / 拷打 1.852 / 最大回撤 -2.8% / 卡玛 3.63 / 10年全胜！"),
+        ("🏆 M177 严格 1.0x 纯传统 0加密首破2.00里程碑（10Y夏普 2.008 / 盲测 1.885 / 回撤 -2.3% / 卡玛 3.58！）",
          r_m177_trad_is,
-         "历史性里程碑！0%加密货币、严格 ≤1.0x 零保证金、100% IS冻结零偷看，纯传统10Y夏普首次突破 2.00 大关(2.008，等整权重Clean6达1.982/盲测1.892)！拷打 1.551 / 最大回撤压缩至惊人的 -2.3% / 卡玛 3.58 / Sortino 2.63 / 溃疡指数 0.60 / DSR 100% / 10年全胜！"),
-        ("⚡ M177 纯传统 0加密 Pure Alpha 11.0（IS 2.036 → 盲测 OOS 2.002 双破2.0！年化 +16.9% / 回撤 -6.1% / 10/10全胜）：0%加密满额扣息叠层",
-         r_m177_pa11_trad,
-         "0%加密货币！样本内 2.036 → 盲测样本外 2.002 史无前例双破 2.00 零衰减 / 10Y夏普 2.001 / 年化 +16.9% / 最大回撤仅 -6.1% / 2020疫情 +36.5% / 2022熊市 +3.2% / DSR 100% / 10年全胜！"),
-        ("👑 M168 严格 1.0x 全资产 IS冻结夏普 2.194 经典里程碑（0盲测偷看 · 卡玛 3.47 · 拷打 1.842 · DSR 100%！）",
-         r_m168_all_is,
-         "168期里程碑基准：10Y夏普 2.194 / 盲测 1.762 / 拷打 1.842 / 回撤 -3.0% / 卡玛 3.47 / Sortino 3.08 / 10年全胜！"),
-        ("🏆 M168 严格 1.0x 纯传统 0加密里程碑（10Y夏普 1.955 / 盲测 1.871 / 回撤仅 -2.5%！）",
-         r_m168_trad_cl,
-         "168期纯传统里程碑基准：10Y夏普 1.955 / 盲测 1.871 / 拷打 1.513 / 回撤 -2.5% / 卡玛 3.43 / 10年全胜！"),
+         "177期历史性首破2.00基准：10Y夏普 2.008 / 盲测 1.885 / 拷打 1.551 / 最大回撤 -2.3% / 卡玛 3.58 / 10年全胜！"),
         ("💎 严格 1.0x 钻石堡垒 V4 Apex（纯传统0加密卡玛王 3.04 / 回撤仅 -3.1% / 10/10全胜！）：40% P96A + 45% 双极零贝塔V5 + 10% 负贝塔 + 5% VIXM",
          r_m128_diamond_v4,
          "严格 ≤1.0x 零保证金、0%加密！10Y夏普 1.613 / 盲测 1.421 / 卡玛 3.04 历史新纪元 / 10年最大回撤仅 -3.1% / 2020新冠+2.4% / 2022+3.3% / 1Y胜率 99.1% / 10年全胜！"),
@@ -1195,6 +1218,9 @@ def main() -> int:
         ("SCHOOL_STAGGERED_HAVEN_VRP_V5", "🛡️ 四资产错峰避险V5(含TIP 1.11)", "HEDGE", "#0d9488", 0, r_haven_v5_stag4),
         ("SCHOOL_13F_12MASTERS_RSP_0B", "🏛️ 12超投13F对冲RSP(0.63)", "HEDGE", "#6d28d9", 0, r_13f_12m_rsp_0b),
         ("SCHOOL_LYNCH_MIDCAP_RSP_0B", "🚀 林奇中盘对冲RSP(1.05)", "HEDGE", "#d97706", 0, r_lynch_midcap_rsp_0b),
+        ("SCHOOL_BLITZ_PARETO_K10_UNCON", "🔥 帕累托集中10强(+35.4%/10Y)", "GROWTH", "#dc2626", 0, r_blitz_pareto_k10_raw),
+        ("SCHOOL_FORTRESS_K30_SECCAP20", "🏰 行业封顶20%堡垒RSP(1.30)", "HEDGE", "#047857", 0, r_fortress_k30_sc20_rsp),
+        ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极V7帕累托波控(1.71)", "HEDGE", "#7c2d12", 0, r_dual_v7_pareto_bsc),
     ]
     allocator_monthly = {
         "dates": m_dates,
