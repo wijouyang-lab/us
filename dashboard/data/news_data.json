@@ -1,33 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T20:06:51Z",
+  "generated_at": "2026-12-30T20:21:40Z",
   "market_news": [
+    {
+      "headline": "Why the S&P 500’s ‘Death Cross’ Is a Red Herring",
+      "source": "Barron's",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9UdHBaQ01yTWpQR29BTURWaXBfNHA3c0UzLUNOZE51clRrUTE2aHo4bEdvcVZMc1pTVDBQNzdlM2tHazBKVlVkQlh3akVvREhfMGM2US1QUFVpWnF2c0UzY3FGS2g3eUVHOWhaODRkaUxSOHlWLW05Y0V0RWJhQQ?oc=5",
+      "datetime": 1798661100,
+      "summary": "Why the S&P 500’s ‘Death Cross’ Is a Red Herring Barron's",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "为什么标普 500 指数的“死亡十字”是一个转移注意力的因素"
+    },
     {
       "headline": "Bank of America's Subramanian kept her head while many around her lost theirs calling the S&P 500 in 2026",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/30/savita-subramanian-bank-of-america-sp-500-2026-forecast.html",
       "datetime": 1798660270,
       "summary": "In mid-September, the strategist raised her S&P 500 forecast to 7,400, almost exactly where the index closed (7,393.4) on Dec. 29.",
-      "sentiment": "neutral",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "美国银行 (Bank of America) 的萨勃拉曼尼安 (Subramanian) 保持头脑清醒，而她周围的许多人则失去了理智，预计 2026 年标准普尔 500 指数将大涨"
     },
     {
       "headline": "Prediction market traders are split on rate outlook for 2027",
-      "source": "CNBC Top News",
+      "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
       "datetime": 1798660069,
       "summary": "Traders see similar odds that the bank raises rates by exactly 25, 50 or 75 basis points next year.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "预测市场交易者对 2027 年利率前景存在分歧"
     },
     {
       "headline": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
@@ -37,26 +40,27 @@
       "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "会议纪要显示，美联储官员预计未来将有更多加息，其中一些官员愿意采取更大幅度的举措"
+    },
+    {
+      "headline": "World shares stay down after Fed minutes, oil drops as US inventories rise",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+      "datetime": 1798659796,
+      "summary": "World shares stay down after Fed minutes, oil drops as US inventories rise Reuters",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "美联储会议纪要后世界股市保持下跌，随着美国库存增加油价下跌"
+    },
+    {
+      "headline": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+      "source": "MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOS0JqLVlfMm5IYWFQeTQwYXZDQnpEaFhyanFhVlpIQjhYNnFpaVF3ZnBZOTZJZlhvSFlCVUFzZWI3R19pTURHMzNhblJNa0p5RDhBYWNzUS04MU8tQ1o5dlNJWmhMbEJxZHBNajZqNU1oVnJVVTB1RkZ3WFc0VXZYMWlXSEtMN2dGODdUdjhXZjFBano0Z3VPbkZ3bFBkb3l4Z2FXVWFNWkNsWXNrZFZnaHFTMXlkSVRobG1TQXNBOUg2ejQtUk5GSWRpajQxSU5DRjRKSE4wWEdhazVkMFRMR2dZOGVUd3BNZFl2V1hyTjlrd2dLRjJDS2lFZnE5VS14d1JtYkdHWndUeU1v?oc=5",
+      "datetime": 1798659660,
+      "summary": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed. MarketWatch",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "10 年期国债收益率有望在今年结束时自 2001 年以来首次突破 5%。以下是股市的典型表现。"
     },
     {
       "headline": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
@@ -66,8 +70,7 @@
       "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Snap 同意就儿童社交媒体使用问题与州 AG 支付高达 5 亿美元的和解金",
-      "sector_impacts": []
+      "headline_cn": "Snap 同意就儿童社交媒体使用问题与州 AG 支付高达 5 亿美元的和解金"
     },
     {
       "headline": "US Futures Steady After Two Days of Losses Spurred ‘Death Cross’",
@@ -77,19 +80,7 @@
       "summary": "US Futures Steady After Two Days of Losses Spurred ‘Death Cross’ Bloomberg",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美国期货在连续两天下跌引发“死亡交叉”后企稳",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOS0JqLVlfMm5IYWFQeTQwYXZDQnpEaFhyanFhVlpIQjhYNnFpaVF3ZnBZOTZJZlhvSFlCVUFzZWI3R19pTURHMzNhblJNa0p5RDhBYWNzUS04MU8tQ1o5dlNJWmhMbEJxZHBNajZqNU1oVnJVVTB1RkZ3WFc0VXZYMWlXSEtMN2dGODdUdjhXZjFBano0Z3VPbkZ3bFBkb3l4Z2FXVWFNWkNsWXNrZFZnaHFTMXlkSVRobG1TQXNBOUg2ejQtUk5GSWRpajQxSU5DRjRKSE4wWEdhazVkMFRMR2dZOGVUd3BNZFl2V1hyTjlrd2dLRjJDS2lFZnE5VS14d1JtYkdHWndUeU1v?oc=5",
-      "datetime": 1798655640,
-      "summary": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed. MarketWatch",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "10 年期国债收益率有望在今年结束时自 2001 年以来首次突破 5%。以下是股市的典型表现。",
-      "sector_impacts": []
+      "headline_cn": "美国期货在连续两天下跌引发“死亡交叉”后企稳"
     },
     {
       "headline": "Google says the Gemini hack was material. It hasn’t said why",
@@ -99,15 +90,7 @@
       "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bearish",
-          "reason": "通信/互联网利空承压"
-        }
-      ]
+      "headline_cn": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因"
     },
     {
       "headline": "In-person career fairs in the age of AI: Why college kids will wait hours to talk to a human",
@@ -117,15 +100,7 @@
       "summary": "As college students vie for internships and entry-level jobs, they're increasingly willing to wait in long lines to speak with humans at in-person career fairs.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
+      "headline_cn": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈"
     },
     {
       "headline": "If You'd Invested $10,000 in the S&P 500 on the Last Day of 2025, You'd Have $10,980",
@@ -135,8 +110,7 @@
       "summary": "If You'd Invested $10,000 in the S&P 500 on the Last Day of 2025, You'd Have $10,980 The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "如果您在 2025 年最后一天向标准普尔 500 指数投资 10,000 美元，您将获得 10,980 美元",
-      "sector_impacts": []
+      "headline_cn": "如果您在 2025 年最后一天向标准普尔 500 指数投资 10,000 美元，您将获得 10,980 美元"
     },
     {
       "headline": "The market is shifting away from growth stocks. Here's what to watch in 2027",
@@ -146,8 +120,7 @@
       "summary": "Todd Gordon examines the shift from growth to value stocks and the key factors that could determine whether the trend continues in 2027.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "市场正在从成长型股票转向。这是 2027 年值得关注的内容",
-      "sector_impacts": []
+      "headline_cn": "市场正在从成长型股票转向。这是 2027 年值得关注的内容"
     },
     {
       "headline": "Stocks making the biggest moves Wednesday: SpaceX, Okta, United Airlines, Snap & more",
@@ -157,8 +130,7 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周三涨幅最大的股票：SpaceX、Okta、联合航空、Snap 等",
-      "sector_impacts": []
+      "headline_cn": "周三涨幅最大的股票：SpaceX、Okta、联合航空、Snap 等"
     },
     {
       "headline": "Restaurant bankruptcies hit record high in 2026",
@@ -168,8 +140,7 @@
       "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "2026年餐馆破产数量创历史新高",
-      "sector_impacts": []
+      "headline_cn": "2026年餐馆破产数量创历史新高"
     },
     {
       "headline": "Wall St wobbles as AI recovery fizzles out ahead of Fed minutes",
@@ -179,8 +150,7 @@
       "summary": "Wall St wobbles as AI recovery fizzles out ahead of Fed minutes Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着人工智能复苏在美联储会议纪要之前失败，华尔街摇摇欲坠",
-      "sector_impacts": []
+      "headline_cn": "随着人工智能复苏在美联储会议纪要之前失败，华尔街摇摇欲坠"
     },
     {
       "headline": "US stocks slide for third straight day ahead of the release of Fed minutes",
@@ -190,8 +160,7 @@
       "summary": "US stocks slide for third straight day ahead of the release of Fed minutes Boston Herald",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储会议纪要公布前，美股连续第三天下跌",
-      "sector_impacts": []
+      "headline_cn": "美联储会议纪要公布前，美股连续第三天下跌"
     },
     {
       "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
@@ -201,8 +170,7 @@
       "summary": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”",
-      "sector_impacts": []
+      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”"
     },
     {
       "headline": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
@@ -212,8 +180,7 @@
       "summary": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普如何利用委内瑞拉的石油推动古巴政权更迭",
-      "sector_impacts": []
+      "headline_cn": "特朗普如何利用委内瑞拉的石油推动古巴政权更迭"
     },
     {
       "headline": "Kering CEO de Meo apologizes after calling Gucci's top clients 'crazies'",
@@ -223,26 +190,17 @@
       "summary": "Kering CEO Luca de Meo apologized on Wednesday in an online video for calling Gucci's wealthiest clients \"crazies\" one could \"milk like cows.\"",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "开云集团首席执行官德梅奥在称古驰的顶级客户“疯子”后道歉",
-      "sector_impacts": []
+      "headline_cn": "开云集团首席执行官德梅奥在称古驰的顶级客户“疯子”后道歉"
     },
     {
-      "headline": "Global, Wall Street shares slip ahead of Federal Reserve minutes",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
-      "datetime": 1798647223,
-      "summary": "Global, Wall Street shares slip ahead of Federal Reserve minutes Reuters",
+      "headline": "Fundstrat’s Tom Lee says the Fed could be less hawkish than Wall Street thinks in 2027, boosting stocks",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/tom-lee-fed-outlook-sp-500-2027.html",
+      "datetime": 1798644946,
+      "summary": "Fundstrat’s Tom Lee sees fading tariff and oil pressures giving the Fed room to soften its stance. He targets 8,900 for the S&P 500 by year-end 2027.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "全球、华尔街股市在美联储会议纪要公布前下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市"
     },
     {
       "headline": "Prediction: Trump's Attacks On Cuba Won't Crash the S&P 500. But They Could Give Rise to This 1 Big Risk.",
@@ -252,8 +210,7 @@
       "summary": "Prediction: Trump's Attacks On Cuba Won't Crash the S&P 500. But They Could Give Rise to This 1 Big Risk. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "预测：特朗普对古巴的攻击不会导致标准普尔 500 指数崩溃。但可能会引发这一重大风险。",
-      "sector_impacts": []
+      "headline_cn": "预测：特朗普对古巴的攻击不会导致标准普尔 500 指数崩溃。但可能会引发这一重大风险。"
     },
     {
       "headline": "Fed Minutes Preview: U.S. Stock Futures Rise, Yen Jumps to 162, S&P 500 Sees Death Cross",
@@ -263,8 +220,7 @@
       "summary": "Fed Minutes Preview: U.S. Stock Futures Rise, Yen Jumps to 162, S&P 500 Sees Death Cross BigGo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美联储会议纪要前瞻：美股期货上涨，日元升至162，标普500指数出现死亡十字",
-      "sector_impacts": []
+      "headline_cn": "美联储会议纪要前瞻：美股期货上涨，日元升至162，标普500指数出现死亡十字"
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
@@ -274,8 +230,7 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数",
-      "sector_impacts": []
+      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数"
     },
     {
       "headline": "S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes",
@@ -285,8 +240,7 @@
       "summary": "S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes Tri-City Herald",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着人工智能股票在美联储会议纪要前回升，标准普尔 500 指数和纳斯达克指数高开",
-      "sector_impacts": []
+      "headline_cn": "随着人工智能股票在美联储会议纪要前回升，标准普尔 500 指数和纳斯达克指数高开"
     },
     {
       "headline": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal",
@@ -296,8 +250,7 @@
       "summary": "NRG Energy on Wednesday ⁠signed a 15-year deal to supply about 1 GW of ​power to a ​cloud and ​AI hyperscaler in Texas.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "NRG Energy 将根据 15 年人工智能超大规模交易协议在德克萨斯州建造 32 亿美元工厂",
-      "sector_impacts": []
+      "headline_cn": "NRG Energy 将根据 15 年人工智能超大规模交易协议在德克萨斯州建造 32 亿美元工厂"
     },
     {
       "headline": "Trump's Cuba strikes raise stakes for Rubio in 2028",
@@ -307,26 +260,7 @@
       "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普的古巴袭击增加了卢比奥2028年的赌注",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZFlNaWRzdGpxNG9SZXFjOWlkcmE5THdFZUhLX3FJN1cyZUY0ZmotOVhLNENOTVNLOVkzV3dKamgzLW45YXJjREEydE1kcnBaeXVsbVNKbHd4djJwLXJwLU93bnMtVHBUSEZ4XzdTdl9YbVcyS0pCaGRfdkk0SGpoZEZxdEtvbERXRVRhVDhyc21WdXc?oc=5",
-      "datetime": 1798638481,
-      "summary": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "特朗普的古巴袭击增加了卢比奥2028年的赌注"
     },
     {
       "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
@@ -336,8 +270,7 @@
       "summary": "A New York federal judge stayed approvals for single-stock perpetual futures at Kalshi, Coinbase Derivatives and Bitnomial while a legal challenge proceeds.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一",
-      "sector_impacts": []
+      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一"
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes",
@@ -347,38 +280,7 @@
       "summary": "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：交易员解析美联储会议纪要，标普 500 指数期货小幅上涨",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Dow Jones Futures Rise, No. 1 Cybersecurity Group Keeps Running; SpaceX, Amazon, Meta Near Buy Points",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdnVGWWdoZ3VDRDY0S2tEU1pqeW56QjNUN1hmQl9USjBDdGN2S19zWnZ0Nkk5YWRzUXQxbEwzRTQ0X3Qtb3p2RUhlNlNYUmpkeHBYdTctRERTdEFiS1pZbFFKcUQ5ZE5pdHR3bi1PN0QzZGt5bDl5Sjl1MHE0U3RTeUJLd185SXVIdFk1SFpXZ282QzFhZnZjM3F0STRHYTh0ZmhseGhaVVdoWGZHTEx5UW5n?oc=5",
-      "datetime": 1798635600,
-      "summary": "Dow Jones Futures Rise, No. 1 Cybersecurity Group Keeps Running; SpaceX, Amazon, Meta Near Buy Points Investor's Business Daily",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bullish",
-          "reason": "通信/互联网利好催化"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bullish",
-          "reason": "可选消费/汽车利好催化"
-        }
-      ]
+      "headline_cn": "今日美国股市：交易员解析美联储会议纪要，标普 500 指数期货小幅上涨"
     }
   ],
   "ticker_news": {
@@ -942,210 +844,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
-    "top_bullish": [
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market traders are split on rate outlook for 2027",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bearish",
-            "title": "全球、华尔街股市在美联储会议纪要公布前下跌",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 2,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bullish",
-            "title": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
-            "reason": "科技/半导体利空承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因",
-            "reason": "通信/互联网利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-            "reason": "通信/互联网利好催化"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Prediction market traders are split on rate outlook for 2027",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
-            "dir": "bearish",
-            "title": "全球、华尔街股市在美联储会议纪要公布前下跌",
-            "reason": "金融/券商利空承压"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
-            "reason": "可选消费/汽车利好催化"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
