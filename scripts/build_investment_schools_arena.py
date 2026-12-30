@@ -343,6 +343,8 @@ def main() -> int:
     p181 = pd.read_csv(SCRATCH / "phase181_new_academic_pareto_rsp_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p183 = pd.read_csv(SCRATCH / "phase183_grand_frontier_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p184 = pd.read_csv(SCRATCH / "phase184_core_satellite_pareto_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p189 = pd.read_csv(SCRATCH / "phase189_tech_stoploss_vs_maxdd20_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p190 = pd.read_csv(SCRATCH / "phase190_191_arnott_rates_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_12m_path = SCRATCH / "phase135_superinvestor_13f_12m_live.json"
     f13_12m_doc = json.loads(f13_12m_path.read_text(encoding="utf-8")) if f13_12m_path.exists() else {}
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
@@ -477,6 +479,11 @@ def main() -> int:
     r_sat_dual_uncon = p184["SAT_DUAL_UNCON (50K10+50F12)"]
     r_cs_all_80_20 = p184["CS_ALL_80_DUALSAT_20"]
     r_cs_trad_85_15 = p184["CS_TRAD_85_K03_15 (Top3 Sat)"]
+    r_fortress_arnott = p190["FORTRESS_K30_SC20_ARNOTT"]
+    r_maxdd20_1x_5050 = p189["1X_M183AL_50 + DUALSAT_50"]
+    r_maxdd20_pa_7030 = p189["PA_ALL_70 + DUALSAT_30"]
+    r_maxdd20_pa_6040 = p189["PA_ALL_60 + BLITZ_K10_40"]
+    r_mm_xlk_smh_tv20 = p189["MM_TREND_XLK+SMH_TV20"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -691,6 +698,12 @@ def main() -> int:
         ("SCHOOL_FORTRESS_K30_SECCAP20", "🏰 行业封顶20%·30股零动量堡垒对冲RSP (0%动量/SR 1.302！)", "HEDGE", r_fortress_k30_sc20_rsp,
          "与动量集中相反：基本面/价值/研发/Amihud因子服从高斯分布，将行业严格封顶≤20%、扩宽至30股并季度对冲等权RSP（0%价格动量）",
          "分布匹配定律完美印证！较无行业上限版本盲测大涨 +0.294 至 0.967 / 10Y夏普跃升至 1.302 / 3x拷打 1.079 / 回撤压至 -6.7% / 10年全胜！", "绝对年化(+8.7%)温和，专作零动量高夏普底座"),
+        ("SCHOOL_FORTRESS_ARNOTT_RSP", "🏛️ Arnott剔除新入指·零动量堡垒对冲RSP (盲测 1.127 / 10Y 1.385！)", "HEDGE", r_fortress_arnott,
+         "在行业封顶20%的30股零动量研发堡垒上加入1行零参数Arnott(2021 FAJ)滤网：剔除入指不满2年的过热标普500新成分股，季度对冲RSP",
+         "反入指魔咒大显神威！IS与盲测同步跃升(IS 1.611 / 盲测 +0.160 飙至 1.127 / 10Y夏普 1.385)，纯基本面零动量再创纪录！", "绝对年化(+8.9%)温和，专作市场中性底座"),
+        ("SCHOOL_MM_TECH_SEMI_TV20", "💻 科技半导体波动率管理 (XLK+SMH 20%目标波 · 回撤≤20%纯科技！)", "GROWTH", r_mm_xlk_smh_tv20,
+         "50% XLK科技 + 50% SMH半导体，放弃朴素止损(防2022反复打脸)，改用20%因果目标波 + SMA200/VIX>28阶梯降仓（严格1.0x纯多）",
+         "全面碾压朴素-10%/-15%科技止损！10Y年化 +20.5%($5万→$32万，跑赢QQQ) 而回撤严控 -19.9% / 2022仅 -16.7%(QQQ -32.6%) / 2025关税仅 -8.9%", "单边暴涨低波末期调仓频率高于买入持有"),
         ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极正交零贝塔 V7 (分布匹配+BSC波控 · 盲测 1.742 / 10Y 1.708！)", "HEDGE", r_dual_v7_pareto_bsc,
          "75%因果反波动双极V6 + 25%分布匹配帕累托杠铃(行业封顶零动量30强 + 无上限残差10强) 再叠加 Barroso-Santa-Clara(2015 JFE) 4.0%因果波控",
          "纯权益市场中性史诗新天花板！IS 1.676 → 盲测反向飙升 1.742 / 10Y夏普 1.708 / 最大回撤仅 -3.6% / 10年全胜(10/10)！", "多子引擎协同维护要求较高"),
@@ -765,6 +778,15 @@ def main() -> int:
         ("🛡️ 1.0x 零杠杆纯传统核心-卫星（85% M183纯传统 + 15% 帕累托Top3卫星 · IS 1.595→盲测 1.561 零衰减 / 回撤 -6.1%！）",
          r_cs_trad_85_15,
          "0%加密、严格1.0x零杠杆！用仅15%仓位放开Top3动量集中度，即把年化从+8.0%跃升至 +12.9%，而最大回撤稳控 -6.1% / 卡玛 2.10 / 2022 +2.8% / 10年全胜！"),
+        ("🔥 ≤20%回撤预算 · 1.0x零杠杆极速版（50% M183全资产 + 50% 双无上限卫星 · 年化 +22.1% / 回撤 -17.0% / 10/10全胜！）",
+         r_maxdd20_1x_5050,
+         "专为最高20%回撤额度量身定制（0杠杆、0朴素止损打脸）！10Y年化 +22.1%($5万→$36.5万，完胜QQQ+19.9%) / 最大回撤严控 -17.0% / 夏普 1.448(盲测1.331) / 2022熊市正收益 +1.1%！"),
+        ("💎 ≤20%回撤预算 · 机构叠层高收益冠军（70% PA12全资产 + 30% 双无上限卫星 · 年化 +25.7% / 回撤仅 -12.8% / 夏普 1.995！）",
+         r_maxdd20_pa_7030,
+         "满额扣融资息！在远低于20%回撤上限(-12.8%)内实现 10Y年化 +25.7%($5万→$48.8万) / 10Y夏普 1.995 / 盲测 1.717 / 卡玛 2.01 / 2022 +2.4% / 10年全胜！"),
+        ("🚀 ≤20%回撤预算 · 极限复利王者（60% PA12全资产 + 40% 帕累托K10 · 年化 +27.8% / $5万→$57.6万 / 回撤 -17.6% / 10/10全胜！）",
+         r_maxdd20_pa_6040,
+         "在20%最大回撤红线内的10年复利天花板！年化 +27.8%($5万变$57.6万，11.5倍！) / 回撤锁死 -17.6% / 夏普 1.661 / 2022熊市 +3.6% / 连续10年全正收益！"),
         ("👑 M177 严格 1.0x 全资产 IS冻结夏普 2.245 经典里程碑（0盲测偷看 · 卡玛 3.63 · 拷打 1.852 · DSR 100%！）",
          r_m177_all_is,
          "177期里程碑基准：10Y夏普 2.245 / 盲测 1.827 / 拷打 1.852 / 最大回撤 -2.8% / 卡玛 3.63 / 10年全胜！"),
@@ -1234,6 +1256,8 @@ def main() -> int:
         ("SCHOOL_BLITZ_PARETO_K10_UNCON", "🔥 帕累托集中10强(+35.4%/10Y)", "GROWTH", "#dc2626", 0, r_blitz_pareto_k10_raw),
         ("SCHOOL_DUAL_UNCON_SATELLITE", "🚀 双引擎无上限卫星(+34.5%/SR1.26)", "GROWTH", "#b91c1c", 0, r_sat_dual_uncon),
         ("SCHOOL_FORTRESS_K30_SECCAP20", "🏰 行业封顶20%堡垒RSP(1.30)", "HEDGE", "#047857", 0, r_fortress_k30_sc20_rsp),
+        ("SCHOOL_FORTRESS_ARNOTT_RSP", "🏛️ Arnott剔新入指堡垒(1.39)", "HEDGE", "#065f46", 0, r_fortress_arnott),
+        ("SCHOOL_MM_TECH_SEMI_TV20", "💻 科技半导体波控(20.5%/-19.9%)", "GROWTH", "#2563eb", 0, r_mm_xlk_smh_tv20),
         ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极V7帕累托波控(1.71)", "HEDGE", "#7c2d12", 0, r_dual_v7_pareto_bsc),
     ]
     allocator_monthly = {
