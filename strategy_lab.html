@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 201–285 终极研究殿堂 · ZSF-285 四项零幸存者新纪录 (LW-ERC 2.07 / 0%币HRP盲测 1.85) / 8次大崩盘 / 二十一大铁律</h2>
-      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 双波动曲面门控(^SKEW≥125 &amp; ^VVIX≤120) · DSR(N=285)=100%（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 201–291 终极研究殿堂 · ZSF-291 SEMI-ERC 零优化破 2.10! / V4_TRI全破1.00 / 0%币HRP盲测 1.86 / 二十二大铁律</h2>
+      <div class="muted small" id="p232Meta">100% 真实 2017–2026 数据 · 严禁入选前买股 (age≥730) · 下行半协方差 SEMI-ERC (2.10/盲测1.82) · DSR(N=291)=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1667,11 +1667,18 @@ function initCurveChart(race){
     fetch('./dashboard/data/zsf265_global_execution_sheet.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase275_global_barbell_and_quadrant_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf285_apex_upgrade_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285])=>{
+    fetch('./dashboard/data/zsf291_v4_tri_intraday_and_semi_erc.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
     const z8Map={}; ((p285&&p285.frontier_results_mc10k)||[]).forEach(x=>{z8Map[x.name]=x;});
+    const z91Map={}; ((p291&&p291.frontier_results_mc10k)||[]).forEach(x=>{z91Map[x.name]=x;});
+    const z91Semi=z91Map['ZSF291_ALL_SEMI_ERC (+BTC 0-Opt 1x)']||{};
+    const z91Lw=z91Map['ZSF291_ALL_LW_ERC (+BTC 0-Opt 1.0x)']||{};
+    const z91Hrp=z91Map['ZSF291_TRAD_HRP (0%Cry 0-Opt 1.0x)']||{};
+    const z91Semi3=z91Map['ZSF291_ALL_SEMI_ERC (3.0x IBKR)']||{};
+    const glb2=z91Map['GLB2_V4 (30%V4 + 20%ADR + 50%CR 0M)']||{};
     const z8Lw=z8Map['ZSF285_ALL_LW_ERC (+BTC 0-Opt 1.0x)']||{};
     const z8Is=z8Map['ZSF285_ALL_IS (+BTC Shrink 1.0x)']||{};
     const z8Hrp=z8Map['ZSF285_TRAD_HRP (0%Cry 0-Opt 1.0x)']||{};
@@ -1697,48 +1704,47 @@ function initCurveChart(race){
     const upg2=uList.find(x=>String(x.name||'').startsWith('UPG2'))||{};
 
     kpiEl.innerHTML=[
-      {k:'👑 全球零幸存者巅峰 ZSF-265 (四象限全胜!)',v:`ERC 10Y ${Number(zAllE.full_sr||2.04).toFixed(2)} · 盲测 ${Number(zAllE.oos_sr||1.81).toFixed(2)}`,s:`金发2.05/再通胀1.70/滞胀2.13/通缩3.31 · 0%币ERC盲测 ${Number(zTradE.oos_sr||1.79).toFixed(2)}`},
-      {k:'🌍 全球纯多杠铃 GLB1 (0杠杆·0做空)',v:`盲测 ${Number(glb1.oos_sharpe||1.22).toFixed(2)} · 10Y ${Number(glb1.full_10y_sharpe||1.17).toFixed(2)}`,s:`+${glb1.cagr_pct??15.1}%/年 · 2022仅${glb1.bear_2022_pct??-4.5}% · 5年破-20%概率砍半至${glb1.mc10k_std_prob_gt20_dd_pct??4.8}%`},
-      {k:'🤖 严PIT隔离ML4 + V3税后FIFO验证',v:'ML4 0B盲测 1.12 · V3税后+20.8%',s:'严禁入选前买股 · 季调自然45.9% LTCG完胜年调延税(+3.92%/年)'},
-      {k:'⚖️ 主权VRP V7 等风险平价 + 全球ADR',v:'HAVEN_V7 盲测 1.53 · ADR 0B 0.92',s:'4腿反波平价完胜FX/IEI扩张 · 120只非美ADR 30bps实测'},
-      {k:'🏦 IBKR 3x 正息差防御 > 买OTM Put',v:`ZSF-265 3x +${zAll3.cagr_pct??20.8}% / ${zAll3.mdd_pct??-8.7}%`,s:`2.5x+15%CRISIS_V1 危机回撤-12.1% 完胜买Put(-17.8%)`}
+      {k:'👑 零幸存者总冠军 ZSF-291 (零优化破2.10!)',v:`SEMI-ERC 10Y ${Number(z91Semi.full_sr||2.10).toFixed(2)} · 盲测 ${Number(z91Semi.oos_sr||1.82).toFixed(2)}`,s:`LW-ERC 盲测 ${Number(z91Lw.oos_sr||1.83).toFixed(2)} · 0%币HRP盲测 ${Number(z91Hrp.oos_sr||1.86).toFixed(2)} / Calmar ${Number(z91Hrp.calmar||3.97).toFixed(2)}`},
+      {k:'🚀 严PIT单股王 V4_TRI_INTRADAY (全破1.0!)',v:'纯多 1.05 (+31.2%) · 0B 1.01',s:'IS/OOS/10Y/3xTC 全≥1.00 · 胜率64.3%×1:6.98 (盲测1:9.62)'},
+      {k:'🌍 全球纯多杠铃 GLB2_V4 (0杠杆·0做空)',v:`盲测 ${Number(glb2.oos_sr||1.27).toFixed(2)} · 10Y ${Number(glb2.full_sr||1.21).toFixed(2)}`,s:`+${glb2.cagr_pct??15.75}%/年 · Calmar 1.01 · 5年破-20%概率新低 ${glb2.std_p_gt20??4.3}%`},
+      {k:'⚖️ 双波动曲面 VRP + 全球非美 ADR',v:'HAVEN_V7B 盲测 1.57 · ADR 0B 0.92',s:'^SKEW≥125 & ^VVIX≤120 同步升级主权+美股VRP · 10/10全胜'},
+      {k:'🏦 IBKR 3x 实盘 & 末日相关性抗压',v:`SEMI-ERC 3x +${z91Semi3.cagr_pct??15.35}% / ${z91Semi3.mdd_pct??-6.87}%`,s:`3x IS版 +20.4%/-8.7% · +0.50相关性末日压测仍正收益`}
     ].map(c=>`<div class="kpi"><div class="k">${esc(c.k)}</div><div class="v" style="font-size:15.5px">${esc(c.v)}</div><div class="muted small" style="margin-top:4px">${esc(c.s)}</div></div>`).join('');
 
     const h228=(p228&&p228.live_q4_2026_holdings)||{};
-    const v3Top=((p249&&p249.live_2026_12_29_v3_top15)||[]).slice(0,4).map(x=>x.ticker).join('·')||'CRWD·FTNT·PANW·MRNA';
+    const v4Top=((p291&&p291.v4_tri_intraday_audit&&p291.v4_tri_intraday_audit.live_top15)||[]).slice(0,4).map(x=>x.ticker).join('·')||'CRWD·AAPL·PLTR·REGN';
     const adrTop=((p265&&p265.live_pillar_signals&&p265.live_pillar_signals.pillar2_global_adr_dual_horizon_top20)||[]).slice(0,4).map(x=>x.ticker).join('·')||'UMC·CHKP·IX·ASX';
     const pyrLive=(p213&&p213.live_k10_pyr20_arnott_holdings)||[];
     const pyrHit=pyrLive.filter(x=>x.pyramid_2x_triggered).map(x=>`${x.ticker} (${x.open_gain_pct>=0?'+':''}${x.open_gain_pct}% -> 2.0x)`).join('、')||'暂无';
     const b1Rows=[
-      {n:'ZSF285_ALL_LW_ERC (零优化破2.07!)',o:z8Lw.oos_sr??1.81,f:z8Lw.full_sr??2.07,m:`${z8Lw.mdd_pct??-2.0}%`},
-      {n:'ZSF285_ALL_IS 1x (10Y新纪录2.09!)',o:z8Is.oos_sr??1.59,f:z8Is.full_sr??2.09,m:`${z8Is.mdd_pct??-2.7}%`},
-      {n:'ZSF285_TRAD_HRP (0%币新纪录!)',o:z8Hrp.oos_sr??1.85,f:z8Hrp.full_sr??1.91,m:`${z8Hrp.mdd_pct??-1.8}%`},
-      {n:'GLB1 全球纯多杠铃 (0杠杆0空)',o:glb1.oos_sharpe??1.22,f:glb1.full_10y_sharpe??1.17,m:`${glb1.mdd_pct??-16.0}%`},
-      {n:'ZSF285_LW_ERC 3.0x IBKR',o:z8Lw3.oos_sr??1.36,f:z8Lw3.full_sr??1.64,m:`${z8Lw3.mdd_pct??-6.9}%`}
+      {n:'ZSF291_ALL_SEMI_ERC (零优化2.10!)',o:z91Semi.oos_sr??1.82,f:z91Semi.full_sr??2.10,m:`${z91Semi.mdd_pct??-2.0}%`},
+      {n:'ZSF291_ALL_LW_ERC (全资产盲测王)',o:z91Lw.oos_sr??1.83,f:z91Lw.full_sr??2.08,m:`${z91Lw.mdd_pct??-2.0}%`},
+      {n:'ZSF291_TRAD_HRP (0%币新纪录!)',o:z91Hrp.oos_sr??1.86,f:z91Hrp.full_sr??1.91,m:`${z91Hrp.mdd_pct??-1.7}%`},
+      {n:'GLB2_V4 全球纯多杠铃 (0杠杆0空)',o:glb2.oos_sr??1.27,f:glb2.full_sr??1.21,m:`${glb2.mdd_pct??-15.7}%`},
+      {n:'ZSF291_SEMI_ERC 3.0x IBKR',o:z91Semi3.oos_sr??1.38,f:z91Semi3.full_sr??1.68,m:`${z91Semi3.mdd_pct??-6.9}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
-      {n:'V3_S8_INTRADAY 严PIT王',w:'75.6%',r:'1:7.27',t:`税后+20.8% · ${v3Top}`},
-      {n:'ML4 严PIT隔离非线性ML',w:'+31.0%',r:'0B OOS 1.12',t:'RD×日内C/O · RD×净现金'},
+      {n:'V4_TRI_INTRADAY 严PIT王',w:'64.3%',r:'1:6.98',t:`+31.2% · 0B 1.01 · ${v4Top}`},
+      {n:'ML4 严PIT隔离非线性ML',w:'+31.0%',r:'0B OOS 1.12',t:'6核心特征精简律 · RD×日内C/O'},
       {n:'ADR双周期 非美日内C/O',w:'OOS 0.92',r:'10Y 0.89',t:adrTop},
-      {n:'GLB1 30美+20ADR+50CR',w:'+15.1%',r:'破20% 4.8%',t:'2022熊市仅-4.5% · 零保证金'},
+      {n:'GLB2_V4 30美V4+20ADR+50CR',w:'+15.8%',r:'破20% 4.3%',t:'Calmar 1.01 · 零保证金零做空'},
       {n:'UPG7 6户严PIT防弹 (SR 1.26)',w:'+16.4%',r:'-11.8%',t:`击穿-20%仅1.7% · 金字塔:${pyrHit}`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
       '①⑩ RSP等权对冲23/23全胜；做空RSP完胜做空垃圾股',
       '②⑥ 动量破上限(+38.3%) vs 基本面限行业≤20%；反紧止损才破>50%×1:2',
-      '③⑨⑰ 主权VRP V7 4腿63日反波平价+^SKEW交错21DTE→盲测1.531(完胜FX/IEI)',
-      '④⑤ BSC 63日无杠杆降波；Arnott严禁买<2Y新股(严PIT降撤15%)',
+      '③⑨⑰㉑ 主权VRP V7B 4腿反波平价+(^SKEW≥125 & ^VVIX≤120)交错21DTE→盲测1.568',
+      '④⑤ BSC 63日无杠杆降波；Arnott严禁买<2Y新股；静态杠杆胜双层动态波动目标',
       '⑦⑫⑱ 正交静态ERC四象限全胜(1.70–3.31)，完胜一切宏观/离散度/因子动量择时',
-      '⑧⑪ 日内C/O跨国通吃(美股+非美ADR 0.92) + 美元成交/Amihud非动量Alpha',
-      '⑬⑭⑮⑯ 严PIT创新堡垒×ML4(1.12)+QMJ+零优化ERC→ZSF-265 2.04/盲测1.81',
-      '⑲ 正息差CRISIS_V1完胜付费OTM Put保险；季调阿尔法税后完胜370天延税',
-      '⑳㉑ HRP_WARD 0%币盲测1.85/10Y 1.91；双波动门控(^SKEW≥125 & ^VVIX≤120)同步升级主权+美股VRP'
+      '⑧⑪㉒ 三周期日内C/O(252/126/63)+SEC创新堡垒→V4严PIT纯多1.05/0B 1.01全破1',
+      '⑬⑭⑮⑯⑳ 下行半协方差SEMI-ERC零优化破2.10；0%币HRP_WARD盲测1.86/Calmar 3.97',
+      '⑲ 正息差CRISIS_V1完胜付费OTM Put保险；季调阿尔法税后完胜370天延税'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-285 / HRP &amp; GLB1</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW=${esc(vs.cboe_skew||'153.73')} · ^VVIX=${esc(vs.cboe_vvix||'78.61')} · 2020/2022/2023三大危机正收益</div></div>
-      <div class="attr-box"><h3>🎯 严PIT王 / 隔离ML4 / 全球ADR / GLB1</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/风控</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 285 轮实证「二十一大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 全球零幸存者 ZSF-291 &amp; GLB2_V4</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">实时 ^SKEW=${esc(vs.cboe_skew||'153.73')} · ^VVIX=${esc(vs.cboe_vvix||'78.61')} · 2020/2022/2023三大危机正收益</div></div>
+      <div class="attr-box"><h3>🎯 V4_TRI / 隔离ML4 / 全球ADR / GLB2</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/风控</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
+      <div class="attr-box"><h3>📜 291 轮实证「二十二大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
