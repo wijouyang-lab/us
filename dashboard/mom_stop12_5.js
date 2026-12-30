@@ -375,192 +375,350 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   el.innerHTML=html;
 }).catch(function(){});
 
-// Physically-isolated Alpaca Paper Broker Live Card (read-only snapshot from broker_executor.py)
-fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){
+// Physically-isolated 6-Account Alpaca Paper Broker Live Card + Switcher + Live Cloudflare Worker Realtime Overlay
+(function initSixAccountBrokerPanel(){
+  var CF_LIVE_URL='https://us-alpaca-live.wijouyang.workers.dev/api/accounts';
   var el=document.getElementById('brokerPaperWrap');
-  if(!el||!b) return;
-  var acct=b.account||{};
-  var grd=b.guardrails||{};
-  if(b.status==='AWAITING_FIRST_SYNC'||!acct.account_id){
-    el.innerHTML='<div style="padding:12px 14px;border-radius:12px;border:1px solid #bfdbfe;background:#eff6ff;font-size:12.5px;color:#1e3a8a">'
-      +'<strong>🏦 Alpaca Paper 真实券商模拟盘（物理隔离 · PK 纸账户锁）已就绪</strong>'
-      +'<div style="margin-top:4px;color:#475569">等待首次运行 GitHub Actions「<code>Alpaca Paper Execution (X15_APEX)</code>」或美东 09:40 自动开盘执行后，此处将实时展示券商真实持仓、限价单成交记录与 4 道防黑天鹅护栏状态。</div>'
-      +'</div>';
-    return;
-  }
-  var ret=Number(acct.return_pct||0);
-  var rcol=ret>=0?'#b91c1c':'#166534';
-  var ks=b.kill_switch||{};
-  var ksTrig=!!ks.triggered;
-  var execPol=b.execution_policy||{};
-  var mktBadge=b.market_open?'<span class="mom-pill" style="background:#dcfce7;color:#166534">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
-  var ksBadge=ksTrig
-    ?'<span class="mom-pill" style="background:#fee2e2;color:#991b1b">🚨 Kill Switch 熔断触发</span>'
-    :'<span class="mom-pill" style="background:#dcfce7;color:#166534">🔒 账户级熔断守卫正常</span>';
-  var shockBadge=grd.macro_shock_active?'<span class="mom-pill" style="background:#fee2e2;color:#991b1b">🚨 宏观熔断暂停买入</span>':'<span class="mom-pill" style="background:#dcfce7;color:#166534">🛡 4道护栏正常</span>';
-  var spyTxt=grd.spy_change_pct!==null&&grd.spy_change_pct!==undefined?((grd.spy_change_pct>=0?'+':'')+Number(grd.spy_change_pct).toFixed(2)+'%'):'—';
-  var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
-  var execModeTxt=String(execPol.mode||grd.execution_mode||'limit').toUpperCase();
-  var html='<div style="border:1px solid '+(ksTrig?'#fca5a5':'#cbd5e1')+';border-radius:12px;background:#ffffff;overflow:hidden">'
-    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,'+(ksTrig?'#fef2f2,#fee2e2':'#f8fafc,#eff6ff')+');border-bottom:1px solid #e2e8f0">'
-    +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · Alpaca Paper</strong> <span style="font-size:11px;color:#64748b">账号 '+esc(acct.account_id)+' · 物理隔离 · 仅整数股 · '+esc(execModeTxt)+'</span></div>'
-    +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+ksBadge+shockBadge+'<span style="font-size:11px;color:#64748b">同步 '+esc((b.generated_at||'').replace('T',' ').slice(0,16))+' UTC</span></div>'
-    +'</div>'
-    +(ksTrig?'<div style="padding:8px 14px;background:#fef2f2;border-bottom:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700">🚨 Kill Switch 已中止全部新单：'+esc((ks.reasons||[]).join(' | '))+'</div>':'')
-    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
-    +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.equity)+'</div></div>'
-    +'<div><div style="color:#64748b">收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
-    +'<div><div style="color:#64748b">可用现金</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(acct.cash)+'</div></div>'
-    +'<div><div style="color:#64748b">护栏实时监控</div><div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">避开前'+(execPol.open_avoid_minutes||5)+'分 · 个股止损'+(grd.intraday_hard_stop_pct!==null&&grd.intraday_hard_stop_pct!==undefined?grd.intraday_hard_stop_pct:-15)+'% / 非现金ETF '+(grd.etf_catastrophic_stop_pct!==null&&grd.etf_catastrophic_stop_pct!==undefined?grd.etf_catastrophic_stop_pct:-10)+'%</div></div>'
-    +'</div>';
-  var pos=b.positions||[];
-  if(pos.length){
-    var CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
-    html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th><th>券商 GTC 硬止损 / 安全垫</th></tr></thead><tbody>'
-      +pos.map(function(p){
-        var pl=Number(p.unrealized_pl||0), pc=pl>=0?'#b91c1c':'#166534';
-        var symU=String(p.symbol||'').toUpperCase();
-        var stpHtml='';
-        if(p.open_stop_price!==null&&p.open_stop_price!==undefined&&Number(p.open_stop_price)>0){
-          var cush=p.stop_cushion_pct!==null&&p.stop_cushion_pct!==undefined?Number(p.stop_cushion_pct):null;
-          var cCol=cush!==null&&cush<=3?'#dc2626':'#166534';
-          stpHtml='<span style="color:'+cCol+';font-weight:700">🛡 '+money(p.open_stop_price)+'</span>'
-            +(cush!==null?' <span style="font-size:10.5px;color:#64748b">(垫 '+(cush>=0?'+':'')+cush.toFixed(1)+'%)</span>':'');
-        }else if(p.is_cash_proxy||CASH_EX[symU]){
-          stpHtml='<span style="color:#64748b;font-size:11px">现金短债(免止损)</span>';
-        }else{
-          var pctLbl=p.is_etf?'-10%':'-15%';
-          var estPx=Number(p.avg_entry_price||p.current_price||0)*(p.is_etf?0.90:0.85);
-          stpHtml='<span style="color:#d97706;font-size:11px;font-weight:700" title="下次美股开盘执行时自动在 Alpaca 挂出 GTC 硬止损单">⏳ 待开盘挂 '+(estPx>0?money(estPx):'')+' ('+pctLbl+')</span>';
-        }
-        return '<tr><td><strong>'+esc(p.symbol)+'</strong>'+(p.is_etf?' <span style="font-size:10px;color:#64748b">ETF</span>':'')+'</td><td>'+esc(p.qty)+'</td><td>'+money(p.avg_entry_price)+'</td><td>'+money(p.current_price)+'</td><td style="font-weight:700">'+money(p.market_value)+'</td><td>'+Number(p.weight_pct||0).toFixed(1)+'%</td><td style="color:'+pc+';font-weight:700">'+(pl>=0?'+':'')+money(pl)+' ('+(Number(p.unrealized_plpc||0)>=0?'+':'')+Number(p.unrealized_plpc||0).toFixed(2)+'%)</td><td>'+stpHtml+'</td></tr>';
-      }).join('')
-      +'</tbody></table></div>';
-  }
-  var ords=(b.recent_orders||[]).slice(0,8);
-  if(ords.length){
-    html+='<div style="padding:0 14px 12px;overflow-x:auto"><div style="font-size:11.5px;font-weight:700;color:#475569;margin:4px 0 6px">最近券商委托记录 ('+ords.length+' 笔)</div><table class="mom-tbl"><thead><tr><th>时间</th><th>方向</th><th>代码</th><th>类型</th><th>股数/成交</th><th>限价/止损</th><th>成交均价</th><th>状态</th></tr></thead><tbody>'
-      +ords.map(function(o){
-        var pxTxt=o.limit_price?('限 '+money(o.limit_price)):(o.stop_price?('止 '+money(o.stop_price)):'—');
-        return '<tr><td>'+esc((o.created_at||'').replace('T',' ').slice(0,16))+'</td><td>'+sideBadge(o.side)+'</td><td><strong>'+esc(o.symbol)+'</strong></td><td>'+esc(o.order_type)+'</td><td>'+esc(o.filled_qty)+'/'+esc(o.qty)+'</td><td>'+pxTxt+'</td><td>'+(o.filled_avg_price?money(o.filled_avg_price):'—')+'</td><td><span style="font-size:11px;font-weight:700;color:#334155">'+esc(o.status)+'</span></td></tr>';
-      }).join('')
-      +'</tbody></table></div>';
-  }
-  html+='<div id="brokerReconcileBar"></div><div id="brokerOosGatesBar"></div><div id="brokerDualCurveBox"></div></div><div id="brokerMultiAccountsBox" style="margin-top:12px"></div>';
-  el.innerHTML=html;
-  // Fetch live_readiness_gates from reconcile_audit.json for explicit OOS tracking
-  fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(aud){
-    var gEl=document.getElementById('brokerOosGatesBar');
-    if(!gEl||!aud) return;
-    var rh=aud.rolling_health||{};
-    var g=aud.live_readiness_gates||{};
-    var sess=Number(rh.sessions_tracked||0);
-    var maxD=rh.max_abs_equity_diff_pct!==null&&rh.max_abs_equity_diff_pct!==undefined?Number(rh.max_abs_equity_diff_pct):null;
-    var avgS=rh.mean_slippage_bps!==null&&rh.mean_slippage_bps!==undefined?Number(rh.mean_slippage_bps):(aud.weighted_slippage_bps!==null&&aud.weighted_slippage_bps!==undefined?Number(aud.weighted_slippage_bps):null);
-    var pill=function(ok,lbl){
-      return '<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:'+(ok?'#dcfce7':'#fef3c7')+';color:'+(ok?'#166534':'#92400e')+'">'+(ok?'✅ ':'⏳ ')+esc(lbl)+'</span>';
-    };
-    var p1=pill(!!g.min_20_sessions_tracked,'OOS 追踪 '+sess+'/20 交易日');
-    var p2=pill(!!g.max_drift_under_1pct,'最大漂移 '+(maxD!==null?maxD.toFixed(2)+'%':'—')+' (<1.0%)');
-    var p3=pill(!!g.mean_slippage_under_30bps,'平均滑点 '+(avgS!==null?(avgS>=0?'+':'')+avgS.toFixed(1)+' bps':'—')+' (<30bps)');
-    var allOk=!!g.ready_for_real_money;
-    gEl.innerHTML='<div style="padding:8px 14px;background:#ffffff;border-top:1px solid #eef2f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
-      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>🎯 样本外实盘放行门控（live_readiness_gates）</strong>'+p1+p2+p3+'</div>'
-      +'<span style="font-size:11px;font-weight:700;color:'+(allOk?'#166534':'#64748b')+'">'+(allOk?'✅ 全部门控通过（可评估小资金上线）':'🔒 X16_THERM 参数冻结验证中')+'</span>'
-      +'</div>';
-  }).catch(function(){});
-  window.__brokerLiveSummary={
-    equity:Number(acct.equity||0),
-    cash:Number(acct.cash||0),
-    return_pct:ret,
-    positions:pos
+  if(!el) return;
+
+  var state={
+    b1Static:null,
+    arenaStatic:null,
+    histStatic:[],
+    cfLive:null,
+    cfState:'loading', // loading | live | awaiting | offline
+    activeSlotNum:1,
+    refreshTimer:null,
+    reconcileAud:null,
+    dualHist:null
   };
-  window.__renderBrokerReconcile=function(){
-    var bar=document.getElementById('brokerReconcileBar');
-    var m=window.__momLiveSummary, br=window.__brokerLiveSummary;
-    if(!bar||!m||!br) return;
-    var eqDiff=br.equity-m.equity;
-    var eqDiffPct=m.equity>0?(eqDiff/m.equity*100):0;
-    var csvPos=m.positions||[];
-    var brPos=br.positions||[];
-    var csvMap={};
-    csvPos.forEach(function(x){if(x&&x.ticker) csvMap[String(x.ticker).toUpperCase()]=x;});
-    var slipParts=[];
-    brPos.forEach(function(bp){
-      var sym=String(bp.symbol||'').toUpperCase();
-      var cp=csvMap[sym];
-      if(cp&&Number(cp.entry_price)>0&&Number(bp.avg_entry_price)>0){
-        var bps=(Number(bp.avg_entry_price)/Number(cp.entry_price)-1)*10000;
-        slipParts.push(sym+' '+(bps>=0?'+':'')+bps.toFixed(1)+' bps');
+
+  var SLOT_META={
+    ACCT1_X16_THERM_LIVE:{lbl:'#1 X16_THERM',short:'1号 · X16主户',col:'#2563eb'},
+    ACCT2_LYNCH_GARP:{lbl:'#2 林奇GARP',short:'2号 · 林奇GARP',col:'#e11d48'},
+    ACCT3_MUNGER_CANNIBAL:{lbl:'#3 芒格食人族',short:'3号 · 芒格回购',col:'#d97706'},
+    ACCT4_EW6_ALLWEATHER:{lbl:'#4 零参数全天候',short:'4号 · 1/6全天候',col:'#059669'},
+    ACCT5_MIN_CORR_ALPHA:{lbl:'#5 最小相关15强',short:'5号 · 最小相关',col:'#7c3aed'},
+    ACCT6_GREENBLATT_MAGIC:{lbl:'#6 格林布拉特',short:'6号 · 神奇公式',col:'#0891b2'}
+  };
+
+  function getMergedAccounts(){
+    var baseList=(state.arenaStatic&&Array.isArray(state.arenaStatic.accounts))?state.arenaStatic.accounts.slice():[];
+    // Fallback if arenaStatic hasn't loaded yet but b1Static has
+    if(!baseList.length&&state.b1Static&&state.b1Static.account){
+      var a1=state.b1Static.account;
+      baseList=[{
+        slot:'ACCT1_X16_THERM_LIVE',slot_num:1,school_id:'OURS_X16_THERM_LIVE',
+        name_zh:'⚔️ 现役冻结量化 · X16_THERM',cadence_zh:'每日盘后 5 因子风控',
+        status:'FROZEN_LIVE_BENCHMARK',status_zh:'🔒 1号主户冻结运行中',
+        account_id:a1.account_id||'PA3FUT9ER',initial_equity_usd:50000,
+        equity_usd:a1.equity,cash_usd:a1.cash,buying_power_usd:a1.buying_power,
+        return_pct:a1.return_pct,positions_count:(state.b1Static.positions||[]).length,
+        positions:state.b1Static.positions||[],recent_orders:state.b1Static.recent_orders||[],
+        hist_10y_cagr_pct:13.6,hist_10y_sharpe:1.157
+      }];
+    }
+    var cfMap={};
+    if(state.cfLive&&Array.isArray(state.cfLive.accounts)){
+      state.cfLive.accounts.forEach(function(ca){
+        if(ca&&ca.slot_num) cfMap[Number(ca.slot_num)]=ca;
+      });
+    }
+    return baseList.map(function(base){
+      var merged=Object.assign({},base);
+      // Enrich Account #1 from broker_paper.json for full positions/orders/stops even before CF secrets are added
+      if(Number(merged.slot_num)===1&&state.b1Static&&state.b1Static.account){
+        var b1a=state.b1Static.account;
+        merged.account_id=b1a.account_id||merged.account_id;
+        merged.equity_usd=b1a.equity!==undefined?b1a.equity:merged.equity_usd;
+        merged.cash_usd=b1a.cash!==undefined?b1a.cash:merged.cash_usd;
+        merged.buying_power_usd=b1a.buying_power!==undefined?b1a.buying_power:merged.buying_power_usd;
+        merged.return_pct=b1a.return_pct!==undefined?b1a.return_pct:merged.return_pct;
+        if(Array.isArray(state.b1Static.positions)&&state.b1Static.positions.length) merged.positions=state.b1Static.positions;
+        if(Array.isArray(state.b1Static.recent_orders)&&state.b1Static.recent_orders.length) merged.recent_orders=state.b1Static.recent_orders;
+        merged.positions_count=(merged.positions||[]).length;
+        merged._data_source='github_static';
+        merged._synced_at=state.b1Static.generated_at||'';
+      }else{
+        merged._data_source='github_static';
+        merged._synced_at=(state.arenaStatic&&state.arenaStatic.generated_at)||'';
       }
+      var ca=cfMap[Number(merged.slot_num)];
+      if(ca&&(ca.status==='CONNECTED_LIVE'||ca.status==='FROZEN_LIVE_BENCHMARK')&&ca.equity_usd!==null&&ca.equity_usd!==undefined){
+        merged.account_id=ca.account_id||merged.account_id;
+        merged.equity_usd=ca.equity_usd;
+        merged.cash_usd=ca.cash_usd;
+        merged.buying_power_usd=ca.buying_power_usd;
+        merged.cash_pct=ca.cash_pct;
+        merged.return_pct=ca.return_pct;
+        merged.positions=ca.positions||[];
+        merged.positions_count=merged.positions.length;
+        merged.open_orders=ca.open_orders||[];
+        merged.recent_orders=ca.recent_orders||[];
+        merged.status_zh=ca.status_zh||merged.status_zh;
+        merged._data_source='cf_live';
+        merged._synced_at=state.cfLive.generated_at||'';
+      }
+      return merged;
     });
-    var posSync=(csvPos.length===brPos.length);
-    var slipTxt=slipParts.length?slipParts.join(' · '):(csvPos.length===0&&brPos.length>0?'CSV 待今晚收盘对账入库（Alpaca 已盘中先行成交）':'暂无重叠持仓可比对');
-    var badge=posSync
-      ?'<span style="padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:11px">✅ 持仓标的已对齐 ('+brPos.length+' 只)</span>'
-      :'<span style="padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:11px">⏳ 结算时差：CSV '+csvPos.length+' 只 vs Alpaca '+brPos.length+' 只</span>';
-    bar.innerHTML='<div style="padding:9px 14px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
-      +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>⚖️ CSV 理论账本 vs Alpaca 券商对账</strong>'+badge+'</div>'
-      +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
-      +'<span>净值差：<strong style="color:'+(Math.abs(eqDiffPct)<=1?'#0f172a':'#b45309')+'">'+(eqDiff>=0?'+':'')+money(eqDiff)+' ('+(eqDiffPct>=0?'+':'')+eqDiffPct.toFixed(2)+'%)</strong></span>'
-      +'<span>成交滑点：<strong>'+esc(slipTxt)+'</strong></span>'
-      +'</div></div>';
-  };
-  window.__renderBrokerReconcile();
+  }
 
-  // Dual-curve SVG comparing CSV Theoretical Equity vs Alpaca Paper Live Equity over time
-  fetch('./dashboard/data/broker_paper_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(h){
+  function renderReconcileAndGates(){
+    if(state.activeSlotNum!==1) return;
+    // OOS Readiness Gates
+    var gEl=document.getElementById('brokerOosGatesBar');
+    var aud=state.reconcileAud;
+    if(gEl&&aud){
+      var rh=aud.rolling_health||{};
+      var g=aud.live_readiness_gates||{};
+      var sess=Number(rh.sessions_tracked||0);
+      var maxD=rh.max_abs_equity_diff_pct!==null&&rh.max_abs_equity_diff_pct!==undefined?Number(rh.max_abs_equity_diff_pct):null;
+      var avgS=rh.mean_slippage_bps!==null&&rh.mean_slippage_bps!==undefined?Number(rh.mean_slippage_bps):(aud.weighted_slippage_bps!==null&&aud.weighted_slippage_bps!==undefined?Number(aud.weighted_slippage_bps):null);
+      var pill=function(ok,lbl){
+        return '<span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:'+(ok?'#dcfce7':'#fef3c7')+';color:'+(ok?'#166534':'#92400e')+'">'+(ok?'✅ ':'⏳ ')+esc(lbl)+'</span>';
+      };
+      var allOk=!!g.ready_for_real_money;
+      gEl.innerHTML='<div style="padding:8px 14px;background:#ffffff;border-top:1px solid #eef2f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
+        +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>🎯 样本外实盘放行门控（live_readiness_gates）</strong>'
+        +pill(!!g.min_20_sessions_tracked,'OOS 追踪 '+sess+'/20 交易日')
+        +pill(!!g.max_drift_under_1pct,'最大漂移 '+(maxD!==null?maxD.toFixed(2)+'%':'—')+' (<1.0%)')
+        +pill(!!g.mean_slippage_under_30bps,'平均滑点 '+(avgS!==null?(avgS>=0?'+':'')+avgS.toFixed(1)+' bps':'—')+' (<30bps)')
+        +'</div>'
+        +'<span style="font-size:11px;font-weight:700;color:'+(allOk?'#166534':'#64748b')+'">'+(allOk?'✅ 全部门控通过（可评估小资金上线）':'🔒 X16_THERM 参数冻结验证中')+'</span>'
+        +'</div>';
+    }
+    // Dual-Curve SVG
     var box=document.getElementById('brokerDualCurveBox');
+    var h=state.dualHist;
     var pts=(h&&Array.isArray(h.points))?h.points.filter(function(p){return p&&p.date&&Number(p.broker_equity)>0&&Number(p.csv_equity)>0;}):[];
-    if(!box||pts.length<2) return;
-    var vals=[];
-    pts.forEach(function(p){vals.push(Number(p.csv_equity),Number(p.broker_equity));});
-    var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
-    var pad=Math.max(50,(mx-mn)*0.20);
-    mn-=pad; mx+=pad;
-    var W=640, H=110, pl=56, pr=14, pt=12, pb=22, pw=W-pl-pr, ph=H-pt-pb;
-    var xOf=function(i){return pl+(pts.length===1?pw/2:(i/(pts.length-1))*pw);};
-    var yOf=function(v){return pt+ph-((v-mn)/(mx-mn))*ph;};
-    var pathFor=function(key){return pts.map(function(p,i){return (i===0?'M':'L')+xOf(i).toFixed(1)+','+yOf(Number(p[key])).toFixed(1);}).join(' ');};
-    var maxDrift=pts.reduce(function(a,p){return Math.max(a,Math.abs(Number(p.equity_diff_pct||0)));},0);
-    var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:110px;display:block">'
-      +'<line x1="'+pl+'" y1="'+pt+'" x2="'+(W-pr)+'" y2="'+pt+'" stroke="#e2e8f0" stroke-dasharray="3,3"/>'
-      +'<line x1="'+pl+'" y1="'+(pt+ph)+'" x2="'+(W-pr)+'" y2="'+(pt+ph)+'" stroke="#cbd5e1"/>'
-      +'<text x="'+(pl-6)+'" y="'+(pt+4)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mx.toFixed(0)+'</text>'
-      +'<text x="'+(pl-6)+'" y="'+(pt+ph+3)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mn.toFixed(0)+'</text>'
-      +'<text x="'+pl+'" y="'+(H-5)+'" font-size="9.5" fill="#64748b">'+esc(pts[0].date)+'</text>'
-      +'<text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+esc(pts[pts.length-1].date)+'</text>'
-      +'<path d="'+pathFor('csv_equity')+'" fill="none" stroke="#2563eb" stroke-width="2.2"/>'
-      +'<path d="'+pathFor('broker_equity')+'" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3"/>'
-      +pts.map(function(p,i){return '<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.csv_equity)).toFixed(1)+'" r="2.6" fill="#2563eb"/><circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.broker_equity)).toFixed(1)+'" r="2.6" fill="#10b981"/>';}).join('')
-      +'</svg>';
-    box.innerHTML='<div style="padding:10px 14px 12px;border-top:1px solid #e2e8f0;background:#ffffff">'
-      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#475569;margin-bottom:4px">'
-      +'<div><strong>📈 双账本历史净值追踪曲线</strong> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#2563eb;vertical-align:middle;margin-right:3px"></i>CSV 理论账本</span> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:3px"></i>Alpaca 真实模拟盘</span></div>'
-      +'<div>已连续追踪 <strong>'+pts.length+'</strong> 个交易日 · 最大净值偏差 <strong>'+maxDrift.toFixed(2)+'%</strong>（上线门槛 &lt; 1.0%）</div>'
-      +'</div>'+svg+'</div>';
-  }).catch(function(){});
+    if(box&&pts.length>=2){
+      var vals=[];
+      pts.forEach(function(p){vals.push(Number(p.csv_equity),Number(p.broker_equity));});
+      var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+      var pad=Math.max(50,(mx-mn)*0.20);
+      mn-=pad; mx+=pad;
+      var W=640, H=110, pl=56, pr=14, pt=12, pb=22, pw=W-pl-pr, ph=H-pt-pb;
+      var xOf=function(i){return pl+(pts.length===1?pw/2:(i/(pts.length-1))*pw);};
+      var yOf=function(v){return pt+ph-((v-mn)/(mx-mn))*ph;};
+      var pathFor=function(key){return pts.map(function(p,i){return (i===0?'M':'L')+xOf(i).toFixed(1)+','+yOf(Number(p[key])).toFixed(1);}).join(' ');};
+      var maxDrift=pts.reduce(function(a,p){return Math.max(a,Math.abs(Number(p.equity_diff_pct||0)));},0);
+      var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:110px;display:block">'
+        +'<line x1="'+pl+'" y1="'+pt+'" x2="'+(W-pr)+'" y2="'+pt+'" stroke="#e2e8f0" stroke-dasharray="3,3"/>'
+        +'<line x1="'+pl+'" y1="'+(pt+ph)+'" x2="'+(W-pr)+'" y2="'+(pt+ph)+'" stroke="#cbd5e1"/>'
+        +'<text x="'+(pl-6)+'" y="'+(pt+4)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mx.toFixed(0)+'</text>'
+        +'<text x="'+(pl-6)+'" y="'+(pt+ph+3)+'" text-anchor="end" font-size="9.5" fill="#64748b">$'+mn.toFixed(0)+'</text>'
+        +'<text x="'+pl+'" y="'+(H-5)+'" font-size="9.5" fill="#64748b">'+esc(pts[0].date)+'</text>'
+        +'<text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+esc(pts[pts.length-1].date)+'</text>'
+        +'<path d="'+pathFor('csv_equity')+'" fill="none" stroke="#2563eb" stroke-width="2.2"/>'
+        +'<path d="'+pathFor('broker_equity')+'" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3"/>'
+        +pts.map(function(p,i){return '<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.csv_equity)).toFixed(1)+'" r="2.6" fill="#2563eb"/><circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(Number(p.broker_equity)).toFixed(1)+'" r="2.6" fill="#10b981"/>';}).join('')
+        +'</svg>';
+      box.innerHTML='<div style="padding:10px 14px 12px;border-top:1px solid #e2e8f0;background:#ffffff">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#475569;margin-bottom:4px">'
+        +'<div><strong>📈 双账本历史净值追踪曲线</strong> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#2563eb;vertical-align:middle;margin-right:3px"></i>CSV 理论账本</span> <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:3px"></i>Alpaca 真实模拟盘</span></div>'
+        +'<div>已连续追踪 <strong>'+pts.length+'</strong> 个交易日 · 最大净值偏差 <strong>'+maxDrift.toFixed(2)+'%</strong>（上线门槛 &lt; 1.0%）</div>'
+        +'</div>'+svg+'</div>';
+    }
+    if(typeof window.__renderBrokerReconcile==='function') window.__renderBrokerReconcile();
+  }
 
-  // Physically-isolated Multi-School 3-Account Alpaca Paper Arena & Return Comparison (visible directly on homepage!)
-  Promise.all([
-    fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch('./dashboard/data/multi_school_broker_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
-  ]).then(function(res){
-    var ma=res[0], hist=Array.isArray(res[1])?res[1]:[];
+  function renderAll(){
+    var accts=getMergedAccounts();
+    if(!accts.length) return;
+    var active=accts.find(function(a){return Number(a.slot_num)===Number(state.activeSlotNum);})||accts[0];
+    state.activeSlotNum=Number(active.slot_num||1);
+
+    var b1=state.b1Static||{};
+    var grd=b1.guardrails||{};
+    var ks=b1.kill_switch||{};
+    var ksTrig=!!ks.triggered&&(state.activeSlotNum===1);
+    var execPol=b1.execution_policy||{};
+    var marketOpen=(state.cfLive&&state.cfLive.market_open!==null&&state.cfLive.market_open!==undefined)?!!state.cfLive.market_open:!!b1.market_open;
+    var mktBadge=marketOpen?'<span class="mom-pill" style="background:#dcfce7;color:#166534">● 美股开盘中</span>':'<span class="mom-pill" style="background:#f1f5f9;color:#475569">● 休市只读</span>';
+
+    var cfLiveCnt=(state.cfLive&&Number(state.cfLive.live_count||0))||0;
+    var cfBadge='';
+    if(state.cfState==='live'&&cfLiveCnt>0){
+      cfBadge='<span class="mom-pill" style="background:#dcfce7;color:#166534" title="通过 Cloudflare Worker 直连 Alpaca 只读 API，零 AI Token、零 Git 提交">⚡ CF 实时直连 ('+cfLiveCnt+'/6 户 · '+(marketOpen?'每60秒':'每15分')+')</span>';
+    }else if(state.cfState==='awaiting'||(state.cfState==='live'&&cfLiveCnt===0)){
+      cfBadge='<span class="mom-pill" style="background:#fef3c7;color:#92400e" title="Cloudflare Worker 已上线，在 Cloudflare 填入 PK 密钥即可自动切换为实时刷新">⏳ CF 待填密钥 · 当前用 GitHub 快照</span>';
+    }else if(state.cfState==='loading'){
+      cfBadge='<span class="mom-pill" style="background:#eff6ff;color:#1d4ed8">⏳ 正在连接 CF 实时接口…</span>';
+    }else{
+      cfBadge='<span class="mom-pill" style="background:#f1f5f9;color:#475569">📄 GitHub 静态快照</span>';
+    }
+
+    var ret=Number(active.return_pct||0);
+    var rcol=ret>=0?'#b91c1c':'#166534';
+    var eqVal=Number(active.equity_usd||active.initial_equity_usd||50000);
+    var cashVal=Number(active.cash_usd!==null&&active.cash_usd!==undefined?active.cash_usd:0);
+    var bpVal=Number(active.buying_power_usd!==null&&active.buying_power_usd!==undefined?active.buying_power_usd:cashVal);
+    var isAcct1=(state.activeSlotNum===1);
+    var spyTxt=grd.spy_change_pct!==null&&grd.spy_change_pct!==undefined?((grd.spy_change_pct>=0?'+':'')+Number(grd.spy_change_pct).toFixed(2)+'%'):'—';
+    var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
+    var syncTxt=esc((active._synced_at||b1.generated_at||'').replace('T',' ').slice(0,19))+' UTC';
+
+    // 6-Account Interactive Switcher Bar
+    var tabsHtml='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;align-items:center">'
+      +'<span style="font-size:11px;font-weight:700;color:#64748b;margin-right:2px">切换账户明细:</span>'
+      +accts.map(function(a){
+        var sn=Number(a.slot_num);
+        var isSel=(sn===state.activeSlotNum);
+        var sm=SLOT_META[a.slot]||{short:'#'+sn,col:'#334155'};
+        var rv=Number(a.return_pct||0);
+        var isCf=(a._data_source==='cf_live');
+        var bg=isSel?sm.col:'#ffffff';
+        var fg=isSel?'#ffffff':'#334155';
+        var bd=isSel?sm.col:'#cbd5e1';
+        return '<button type="button" data-acct-tab="'+sn+'" style="cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid '+bd+';background:'+bg+';color:'+fg+';font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px">'
+          +'<i style="display:inline-block;width:7px;height:7px;border-radius:999px;background:'+(isSel?'#ffffff':sm.col)+'"></i>'
+          +esc(sm.short)
+          +' <span style="font-size:10.5px;opacity:'+(isSel?'0.95':'0.8')+'">('+(rv>=0?'+':'')+rv.toFixed(2)+'%)</span>'
+          +(isCf?'<span title="Cloudflare 实时直连" style="font-size:9px">⚡</span>':'')
+          +'</button>';
+      }).join('')
+      +'</div>';
+
+    var html='<div style="border:1px solid '+(ksTrig?'#fca5a5':'#cbd5e1')+';border-radius:12px;background:#ffffff;overflow:hidden">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,'+(ksTrig?'#fef2f2,#fee2e2':'#f8fafc,#eff6ff')+');border-bottom:1px solid #e2e8f0">'
+      +'<div><strong style="font-size:13.5px;color:#0f172a">🏦 真实券商模拟盘实况 · 账户 #'+esc(active.slot_num)+' '+esc(active.name_zh)+'</strong> '
+      +'<span style="font-size:11px;color:#64748b">账号 '+esc(active.account_id||'—')+' · '+esc(active.cadence_zh||'物理隔离 · 仅整数股')+'</span></div>'
+      +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+mktBadge+cfBadge
+      +'<button type="button" id="cfLiveRefreshBtn" style="cursor:pointer;padding:2px 9px;border-radius:999px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700">🔄 立即刷新</button>'
+      +'<span style="font-size:11px;color:#64748b">同步 '+syncTxt+'</span></div>'
+      +'</div>'
+      +tabsHtml
+      +(ksTrig?'<div style="padding:8px 14px;background:#fef2f2;border-bottom:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700">🚨 Kill Switch 已中止全部新单：'+esc((ks.reasons||[]).join(' | '))+'</div>':'')
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9;font-size:12px">'
+      +'<div><div style="color:#64748b">券商净值</div><div style="font-size:16px;font-weight:800;color:#0f172a">'+money(eqVal)+'</div></div>'
+      +'<div><div style="color:#64748b">累计收益率</div><div style="font-size:16px;font-weight:800;color:'+rcol+'">'+(ret>=0?'+':'')+ret.toFixed(2)+'%</div></div>'
+      +'<div><div style="color:#64748b">可用现金 / 购买力</div><div style="font-size:15px;font-weight:800;color:#0f172a">'+money(cashVal)+'</div><div style="font-size:10.5px;color:#64748b">Buying Power '+money(bpVal)+'</div></div>'
+      +'<div><div style="color:#64748b">券商端 GTC 硬止损与风控</div>'
+      +(isAcct1
+        ?'<div style="font-size:12px;font-weight:700;color:#334155">SPY '+spyTxt+' · VIX '+vixTxt+'</div><div style="font-size:11px;color:#64748b">避开前'+(execPol.open_avoid_minutes||5)+'分 · 个股 -15% / 非现金ETF -10% GTC</div>'
+        :'<div style="font-size:12px;font-weight:700;color:#334155">独立纸盘 · 1.0x 整数股</div><div style="font-size:11px;color:#64748b">个股自动挂 Alpaca -15% GTC 硬止损 · SPY≤-3%暂停买</div>')
+      +'</div></div>';
+
+    var pos=Array.isArray(active.positions)?active.positions:[];
+    if(pos.length){
+      var CASH_EX={SHY:1,SGOV:1,BIL:1,SHV:1};
+      html+='<div style="padding:10px 14px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>券商持仓 ('+pos.length+' 只)</th><th>股数</th><th>均价</th><th>现价</th><th>市值</th><th>占比</th><th>浮盈亏</th><th>券商 GTC 硬止损 / 安全垫</th></tr></thead><tbody>'
+        +pos.map(function(p){
+          var pl=Number(p.unrealized_pl||0);
+          var plpc=Number(p.unrealized_plpc!==undefined?p.unrealized_plpc:(p.unrealized_plpc_pct||0));
+          var pc=plpc>=0?'#b91c1c':'#166534';
+          var curPx=Number(p.current_price!==undefined?p.current_price:(p.price||0));
+          var avgPx=Number(p.avg_entry_price!==undefined?p.avg_entry_price:(p.avg_entry||curPx));
+          var symU=String(p.symbol||'').toUpperCase();
+          var stpHtml='';
+          if(p.open_stop_price!==null&&p.open_stop_price!==undefined&&Number(p.open_stop_price)>0){
+            var cush=p.stop_cushion_pct!==null&&p.stop_cushion_pct!==undefined?Number(p.stop_cushion_pct):null;
+            var cCol=cush!==null&&cush<=3?'#dc2626':'#166534';
+            stpHtml='<span style="color:'+cCol+';font-weight:700">🛡 '+money(p.open_stop_price)+'</span>'
+              +(cush!==null?' <span style="font-size:10.5px;color:#64748b">(垫 '+(cush>=0?'+':'')+cush.toFixed(1)+'%)</span>':'');
+          }else if(p.is_cash_proxy||CASH_EX[symU]){
+            stpHtml='<span style="color:#64748b;font-size:11px">现金短债(免止损)</span>';
+          }else{
+            var pctLbl=(isAcct1&&p.is_etf)?'-10%':'-15%';
+            var estPx=avgPx*((isAcct1&&p.is_etf)?0.90:0.85);
+            stpHtml='<span style="color:#d97706;font-size:11px;font-weight:700" title="下次执行或同步时自动在 Alpaca 补挂 GTC 硬止损单">⏳ 待挂 '+(estPx>0?money(estPx):'')+' ('+pctLbl+')</span>';
+          }
+          var plTxt=(p.unrealized_pl!==undefined&&p.unrealized_pl!==null)?((pl>=0?'+':'')+money(pl)+' ('+(plpc>=0?'+':'')+plpc.toFixed(2)+'%)'):((plpc>=0?'+':'')+plpc.toFixed(2)+'%');
+          return '<tr><td><strong>'+esc(p.symbol)+'</strong>'+(p.is_etf?' <span style="font-size:10px;color:#64748b">ETF</span>':'')+'</td><td>'+esc(p.qty)+'</td><td>'+(avgPx>0?money(avgPx):'—')+'</td><td>'+money(curPx)+'</td><td style="font-weight:700">'+money(p.market_value)+'</td><td>'+Number(p.weight_pct||0).toFixed(1)+'%</td><td style="color:'+pc+';font-weight:700">'+plTxt+'</td><td>'+stpHtml+'</td></tr>';
+        }).join('')
+        +'</tbody></table></div>';
+    }else{
+      var tgtArr=Array.isArray(active.target_top5)?active.target_top5:[];
+      html+='<div style="padding:12px 14px;font-size:12px;color:#475569;border-bottom:1px solid #f1f5f9">💵 当前 100% 现金待建仓 · 目标前 5 标的：<strong>'+(tgtArr.length?tgtArr.map(esc).join(' · '):'等待开盘 09:40 ET 首次建仓')+'</strong></div>';
+    }
+
+    var ords=(Array.isArray(active.recent_orders)?active.recent_orders:[]).slice(0,12);
+    if(ords.length){
+      html+='<div style="padding:0 14px 12px;overflow-x:auto"><div style="font-size:11.5px;font-weight:700;color:#475569;margin:4px 0 6px">最近券商委托与成交记录 ('+ords.length+' 笔)</div><table class="mom-tbl"><thead><tr><th>时间 (UTC)</th><th>方向</th><th>代码</th><th>类型</th><th>成交/委托</th><th>限价/止损</th><th>成交均价</th><th>状态</th></tr></thead><tbody>'
+        +ords.map(function(o){
+          var pxTxt=o.limit_price?('限 '+money(o.limit_price)):(o.stop_price?('止 '+money(o.stop_price)):'—');
+          return '<tr><td>'+esc((o.created_at||'').replace('T',' ').slice(0,16))+'</td><td>'+sideBadge(o.side)+'</td><td><strong>'+esc(o.symbol)+'</strong></td><td>'+esc(o.order_type)+'</td><td>'+esc(o.filled_qty)+'/'+esc(o.qty)+'</td><td>'+pxTxt+'</td><td>'+(o.filled_avg_price?money(o.filled_avg_price):'—')+'</td><td><span style="font-size:11px;font-weight:700;color:#334155">'+esc(o.status)+'</span></td></tr>';
+        }).join('')
+        +'</tbody></table></div>';
+    }else{
+      html+='<div style="padding:8px 14px 12px;font-size:11.5px;color:#64748b">📋 该账户暂无历史委托记录（首次 09:40 ET 建仓或接入 Cloudflare 实时密钥后将自动显示全部买卖与 GTC 止损委托）。</div>';
+    }
+
+    if(isAcct1){
+      html+='<div id="brokerReconcileBar"></div><div id="brokerOosGatesBar"></div><div id="brokerDualCurveBox"></div>';
+    }else{
+      html+='<div style="padding:8px 14px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:11.5px;color:#475569">'
+        +'ℹ️ <strong>'+esc(active.name_zh)+'</strong> · '+esc(active.role_zh||active.execution_note_zh||'')
+        +'（10Y 历史年化 +'+Number(active.hist_10y_cagr_pct||0).toFixed(1)+'% · 夏普 '+Number(active.hist_10y_sharpe||0).toFixed(3)+'）</div>';
+    }
+    html+='</div><div id="brokerMultiAccountsBox" style="margin-top:12px"></div>';
+    el.innerHTML=html;
+
+    // Bind 6-Account Tab Switchers & Live Refresh Button
+    el.querySelectorAll('[data-acct-tab]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        state.activeSlotNum=Number(btn.getAttribute('data-acct-tab'))||1;
+        renderAll();
+      });
+    });
+    var refBtn=document.getElementById('cfLiveRefreshBtn');
+    if(refBtn){
+      refBtn.addEventListener('click',function(){
+        refBtn.textContent='⏳ 刷新中…';
+        fetchCfLive(true);
+      });
+    }
+
+    if(isAcct1){
+      window.__brokerLiveSummary={
+        equity:eqVal,cash:cashVal,return_pct:ret,positions:pos
+      };
+      window.__renderBrokerReconcile=function(){
+        var bar=document.getElementById('brokerReconcileBar');
+        var m=window.__momLiveSummary, br=window.__brokerLiveSummary;
+        if(!bar||!m||!br) return;
+        var eqDiff=br.equity-m.equity;
+        var eqDiffPct=m.equity>0?(eqDiff/m.equity*100):0;
+        var csvPos=m.positions||[];
+        var brPos=br.positions||[];
+        var csvMap={};
+        csvPos.forEach(function(x){if(x&&x.ticker) csvMap[String(x.ticker).toUpperCase()]=x;});
+        var slipParts=[];
+        brPos.forEach(function(bp){
+          var sym=String(bp.symbol||'').toUpperCase();
+          var cp=csvMap[sym];
+          if(cp&&Number(cp.entry_price)>0&&Number(bp.avg_entry_price)>0){
+            var bps=(Number(bp.avg_entry_price)/Number(cp.entry_price)-1)*10000;
+            slipParts.push(sym+' '+(bps>=0?'+':'')+bps.toFixed(1)+' bps');
+          }
+        });
+        var posSync=(csvPos.length===brPos.length);
+        var slipTxt=slipParts.length?slipParts.join(' · '):(csvPos.length===0&&brPos.length>0?'CSV 待今晚收盘对账入库（Alpaca 已盘中先行成交）':'暂无重叠持仓可比对');
+        var badge=posSync
+          ?'<span style="padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:11px">✅ 持仓标的已对齐 ('+brPos.length+' 只)</span>'
+          :'<span style="padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:11px">⏳ 结算时差：CSV '+csvPos.length+' 只 vs Alpaca '+brPos.length+' 只</span>';
+        bar.innerHTML='<div style="padding:9px 14px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#334155">'
+          +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>⚖️ CSV 理论账本 vs Alpaca 券商对账</strong>'+badge+'</div>'
+          +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
+          +'<span>净值差：<strong style="color:'+(Math.abs(eqDiffPct)<=1?'#0f172a':'#b45309')+'">'+(eqDiff>=0?'+':'')+money(eqDiff)+' ('+(eqDiffPct>=0?'+':'')+eqDiffPct.toFixed(2)+'%)</strong></span>'
+          +'<span>成交滑点：<strong>'+esc(slipTxt)+'</strong></span>'
+          +'</div></div>';
+      };
+      renderReconcileAndGates();
+    }
+
+    // Render 6-Account Arena Leaderboard & Comparison Curve below (using live merged numbers!)
+    renderMultiArena(accts);
+  }
+
+  function renderMultiArena(accts){
     var mBox=document.getElementById('brokerMultiAccountsBox');
-    var accts=(ma&&Array.isArray(ma.accounts))?ma.accounts:[];
     if(!mBox||!accts.length) return;
+    var hist=Array.isArray(state.histStatic)?state.histStatic:[];
+    var ma=state.arenaStatic||{};
     var liveCnt=accts.filter(function(a){return a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK';}).length;
-    var a1=accts.find(function(x){return x.slot_num===1;})||accts[0];
+    var a1=accts.find(function(x){return Number(x.slot_num)===1;})||accts[0];
     var a1Ret=Number(a1&&a1.return_pct||0);
-    var slotMeta={
-      ACCT1_X16_THERM_LIVE:{lbl:'#1 X16_THERM',col:'#2563eb'},
-      ACCT2_LYNCH_GARP:{lbl:'#2 林奇GARP',col:'#e11d48'},
-      ACCT3_MUNGER_CANNIBAL:{lbl:'#3 芒格食人族',col:'#d97706'},
-      ACCT4_EW6_ALLWEATHER:{lbl:'#4 零参数全天候',col:'#059669'},
-      ACCT5_MIN_CORR_ALPHA:{lbl:'#5 最小相关15强',col:'#7c3aed'},
-      ACCT6_GREENBLATT_MAGIC:{lbl:'#6 格林布拉特',col:'#0891b2'}
-    };
     var ranked=accts.slice().sort(function(x,y){return Number(y.return_pct||0)-Number(x.return_pct||0);});
     var maxAbsRet=Math.max(1.5, ranked.reduce(function(m,a){return Math.max(m,Math.abs(Number(a.return_pct||0)));},0));
     var medals=['🥇','🥈','🥉'];
@@ -573,11 +731,12 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       var retCol=retV>0?'#b91c1c':(retV<0?'#166534':'#475569');
       var barCol=retV>0?'#dc2626':(retV<0?'#16a34a':'#94a3b8');
       var barW=Math.max(retV===0?3:8, Math.min(100, Math.abs(retV)/maxAbsRet*100));
-      var sm=slotMeta[a.slot]||{col:'#334155'};
-      var spreadTxt=(a.slot_num===1)?'基准 (0.00%)':((spread>=0?'+':'')+spread.toFixed(2)+'%');
-      var spreadCol=(a.slot_num===1)?'#64748b':(spread>=0?'#b91c1c':'#166534');
-      return '<tr>'
-        +'<td><span style="margin-right:4px">'+(medals[idx]||('#'+(idx+1)))+'</span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:'+sm.col+';margin-right:5px;vertical-align:middle"></i><strong>'+esc(a.name_zh)+'</strong> <span style="font-size:10.5px;color:#64748b">('+esc(a.account_id||'—')+')</span></td>'
+      var sm=SLOT_META[a.slot]||{col:'#334155'};
+      var spreadTxt=(Number(a.slot_num)===1)?'基准 (0.00%)':((spread>=0?'+':'')+spread.toFixed(2)+'%');
+      var spreadCol=(Number(a.slot_num)===1)?'#64748b':(spread>=0?'#b91c1c':'#166534');
+      var isSel=(Number(a.slot_num)===state.activeSlotNum);
+      return '<tr data-jump-acct="'+esc(a.slot_num)+'" style="cursor:pointer;'+(isSel?'background:#eff6ff;':'')+'" title="点击在上方查看该账户完整持仓、GTC 止损与买卖明细">'
+        +'<td><span style="margin-right:4px">'+(medals[idx]||('#'+(idx+1)))+'</span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:'+sm.col+';margin-right:5px;vertical-align:middle"></i><strong>'+esc(a.name_zh)+'</strong> <span style="font-size:10.5px;color:#64748b">('+esc(a.account_id||'—')+')</span>'+(a._data_source==='cf_live'?' <span style="font-size:10px;color:#166534;font-weight:700">⚡实时</span>':'')+'</td>'
         +'<td style="font-weight:700">'+money(eqV)+'</td>'
         +'<td style="min-width:155px"><div style="display:flex;align-items:center;gap:6px"><span style="font-weight:800;color:'+retCol+';min-width:54px">'+(retV>=0?'+':'')+retV.toFixed(2)+'%</span><div style="flex:1;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="width:'+barW.toFixed(1)+'%;height:100%;background:'+barCol+';border-radius:999px"></div></div></div></td>'
         +'<td style="color:'+retCol+';font-weight:700">'+(pnlV>=0?'+':'')+money(pnlV)+'</td>'
@@ -586,14 +745,13 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
         +'</tr>';
     }).join('');
 
-    // Multi-Account Cumulative Return Comparison SVG (auto-connects daily points from multi_school_broker_history.json)
     var pts=hist.filter(function(p){return p&&p.date;});
     if(!pts.length){
       var p0={date:ma.asof_date||'Today'};
       accts.forEach(function(a){p0[a.slot+'_ret_pct']=Number(a.return_pct||0);});
       pts=[p0];
     }
-    var keys=accts.map(function(a){return a.slot;}).filter(function(k){return !!slotMeta[k];});
+    var keys=accts.map(function(a){return a.slot;}).filter(function(k){return !!SLOT_META[k];});
     if(!keys.length) keys=['ACCT1_X16_THERM_LIVE','ACCT2_LYNCH_GARP','ACCT3_MUNGER_CANNIBAL'];
     var allVals=[0];
     pts.forEach(function(p){keys.forEach(function(k){var v=Number(p[k+'_ret_pct']); if(isFinite(v)) allVals.push(v);});});
@@ -606,7 +764,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     var yOf=function(v){return pt+ph-((v-mn)/(mx-mn))*ph;};
     var y0=yOf(0);
     var seriesSvg=keys.map(function(k){
-      var col=slotMeta[k].col;
+      var col=SLOT_META[k].col;
       var coords=[];
       pts.forEach(function(p,i){
         var v=Number(p[k+'_ret_pct']);
@@ -633,6 +791,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
     var cardsHtml=accts.map(function(a){
       var isLive=(a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK');
       var isFrozen=(a.status==='FROZEN_LIVE_BENCHMARK');
+      var isSel=(Number(a.slot_num)===state.activeSlotNum);
       var retV=Number(a.return_pct||0);
       var retCol=retV>0?'#b91c1c':(retV<0?'#166534':'#475569');
       var badgeBg=isFrozen?'#fef3c7':(isLive?'#dcfce7':'#f1f5f9');
@@ -643,7 +802,7 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
       var subLine=posArr.length
         ? ('当前持仓 ('+posArr.length+'只)：'+posArr.slice(0,4).map(function(p){return esc(p.symbol)+' '+esc(p.qty)+'股';}).join(' · '))
         : ('全现金待首次建仓 · 前5目标：'+(tgtArr.length?tgtArr.map(esc).join(' · '):'—'));
-      return '<div style="border:1px solid '+(isLive?'#cbd5e1':'#e2e8f0')+';border-radius:10px;padding:10px 12px;background:#f8fafc;display:flex;flex-direction:column;gap:5px">'
+      return '<div data-jump-acct="'+esc(a.slot_num)+'" style="cursor:pointer;border:'+(isSel?'2px solid #2563eb':'1px solid '+(isLive?'#cbd5e1':'#e2e8f0'))+';border-radius:10px;padding:10px 12px;background:'+(isSel?'#eff6ff':'#f8fafc')+';display:flex;flex-direction:column;gap:5px">'
         +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
         +'<strong style="font-size:12.5px;color:#0f172a">账户 #'+esc(a.slot_num)+' · '+esc(a.name_zh)+'</strong>'
         +'<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:'+badgeBg+';color:'+badgeCol+'">'+esc(a.status_zh||a.status)+'</span>'
@@ -653,27 +812,84 @@ fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).the
         +'<span style="font-size:11px;color:#64748b">账号 '+esc(a.account_id||'待配置')+' · '+esc(a.cadence_zh||'')+'</span>'
         +'</div>'
         +'<div style="font-size:11px;color:#475569">'+subLine+'</div>'
-        +'<div style="font-size:10.5px;color:#64748b">10Y 历史年化 +'+Number(a.hist_10y_cagr_pct||0).toFixed(1)+'% · 夏普 '+Number(a.hist_10y_sharpe||0).toFixed(3)+'</div>'
+        +'<div style="font-size:10.5px;color:#1d4ed8;font-weight:600">'+(isSel?'✓ 正在上方展开详情':'点击查看完整持仓、止损与成交记录 →')+'</div>'
         +'</div>';
     }).join('');
 
+    var syncStamp=(state.cfLive&&state.cfLive.live_count>0)?state.cfLive.generated_at:(ma.generated_at||'');
     mBox.innerHTML='<div style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;overflow:hidden">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#f8fafc,#eef2ff);border-bottom:1px solid #e2e8f0">'
-      +'<div><strong style="font-size:13px;color:#0f172a">🏦 多流派 '+accts.length+' 模拟账户实时收益率对比（'+liveCnt+'/'+accts.length+' 户联机 · 物理隔离 · $50K 同口径）</strong>'
-      +' <span style="font-size:11px;color:#64748b">同步 '+esc((ma.generated_at||'').replace('T',' ').slice(0,16))+' UTC · 2–6号户于下个交易日 09:40 ET 自动建仓/按周期调仓</span></div>'
+      +'<div><strong style="font-size:13px;color:#0f172a">🏦 多流派 '+accts.length+' 模拟账户实时收益率对比（'+liveCnt+'/'+accts.length+' 户联机 · 点击任意行切换上方详情）</strong>'
+      +' <span style="font-size:11px;color:#64748b">同步 '+esc((syncStamp||'').replace('T',' ').slice(0,19))+' UTC</span></div>'
       +'<a href="strategy_lab.html?sa=alpaca3" style="font-size:11.5px;font-weight:700;color:#1d4ed8;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff">查看完整'+accts.length+'账户明细 &amp; 流派对比 →</a>'
       +'</div>'
       +'<div style="padding:10px 14px 6px;overflow-x:auto"><table class="mom-tbl"><thead><tr><th>实时排名 &amp; 模拟账户</th><th>实时净值</th><th>累计收益率对比（红涨绿跌）</th><th>盈亏美元</th><th>相对1号主户超额</th><th>10Y 历史基准</th></tr></thead><tbody>'+compRows+'</tbody></table></div>'
       +'<div style="padding:8px 14px 10px;border-top:1px solid #eef2f6;background:#ffffff">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#475569;margin-bottom:4px">'
       +'<div><strong>📈 '+accts.length+' 模拟账户累计收益率走势对比</strong>'
-      +keys.map(function(k){var sm=slotMeta[k]; return ' <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:'+sm.col+';vertical-align:middle;margin-right:3px"></i>'+esc(sm.lbl)+'</span>';}).join('')+'</div>'
+      +keys.map(function(k){var sm=SLOT_META[k]; return ' <span style="margin-left:8px"><i style="display:inline-block;width:10px;height:3px;background:'+sm.col+';vertical-align:middle;margin-right:3px"></i>'+esc(sm.lbl)+'</span>';}).join('')+'</div>'
       +'<div>已连续记录 <strong>'+pts.length+'</strong> 个实盘交易日 · 每日 16:15 ET 自动追加</div>'
       +'</div>'+curveSvg+'</div>'
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:10px 14px 12px;border-top:1px solid #eef2f6">'+cardsHtml+'</div>'
       +'</div>';
+
+    mBox.querySelectorAll('[data-jump-acct]').forEach(function(node){
+      node.addEventListener('click',function(){
+        state.activeSlotNum=Number(node.getAttribute('data-jump-acct'))||1;
+        renderAll();
+        try{el.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_){}
+      });
+    });
+  }
+
+  function scheduleNextRefresh(){
+    if(state.refreshTimer) clearTimeout(state.refreshTimer);
+    var mOpen=!!(state.cfLive&&state.cfLive.market_open);
+    var ms=mOpen?60000:900000; // 60s when US market is open; 15 min when closed
+    state.refreshTimer=setTimeout(function(){fetchCfLive(false);},ms);
+  }
+
+  function fetchCfLive(forceFresh){
+    var url=CF_LIVE_URL+(forceFresh?('?fresh=1&t='+Date.now()):('?t='+Math.floor(Date.now()/15000)));
+    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var to=ctrl?setTimeout(function(){try{ctrl.abort();}catch(_){}},6000):null;
+    fetch(url,{cache:'no-store',signal:ctrl?ctrl.signal:undefined}).then(function(r){
+      if(to) clearTimeout(to);
+      return r.ok?r.json():null;
+    }).then(function(d){
+      if(d&&Array.isArray(d.accounts)){
+        state.cfLive=d;
+        state.cfState=Number(d.live_count||0)>0?'live':'awaiting';
+      }else{
+        state.cfState='offline';
+      }
+      renderAll();
+      scheduleNextRefresh();
+    }).catch(function(){
+      if(to) clearTimeout(to);
+      state.cfState='offline';
+      renderAll();
+      scheduleNextRefresh();
+    });
+  }
+
+  // Initial parallel load of GitHub static baseline + reconcile/dual-curve + Cloudflare Worker live feed
+  Promise.all([
+    fetch('./dashboard/data/broker_paper.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('./dashboard/data/multi_school_broker_arena.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('./dashboard/data/multi_school_broker_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}),
+    fetch('./dashboard/data/reconcile_audit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('./dashboard/data/broker_paper_history.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+  ]).then(function(res){
+    state.b1Static=res[0];
+    state.arenaStatic=res[1];
+    state.histStatic=Array.isArray(res[2])?res[2]:[];
+    state.reconcileAud=res[3];
+    state.dualHist=res[4];
+    renderAll();
+    fetchCfLive(false);
   }).catch(function(){});
-}).catch(function(){});
+})();
 
 // Automated Weekly Quant Health & Promotion-Gate Digest Card
 fetch('./dashboard/data/weekly_digest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(w){

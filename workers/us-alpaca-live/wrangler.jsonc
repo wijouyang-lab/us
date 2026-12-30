@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "us-alpaca-live",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://wijouyang-lab.github.io,http://localhost:8000,http://127.0.0.1:8000",
+    "CACHE_TTL_SECONDS": "30"
+  }
+}

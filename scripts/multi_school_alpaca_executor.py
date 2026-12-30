@@ -451,6 +451,32 @@ def run_subaccount(
         # Always ensure -15% GTC hard stops on held positions when market is open
         stop_logs = _sync_protective_stops(adapter, slot, today_str, positions)
         orders_log.extend(stop_logs)
+    elif mode == "sync_only" and positions:
+        # Self-healing safety net: if any held individual stock missed its -15% GTC stop
+        # (e.g., limit buy filled >2s after execute), automatically backfill the GTC stop!
+        try:
+            stop_logs = _sync_protective_stops(adapter, slot, today_str, positions)
+            orders_log.extend(stop_logs)
+        except Exception as e:
+            orders_log.append({"action": "STOP_SYNC_WARN", "error": str(e)[:120]})
+
+    # Fetch active open orders (for GTC stop prices) and recent orders (for 6-account trade history UI)
+    try:
+        open_orders = adapter.get_open_orders() or []
+    except Exception:
+        open_orders = []
+    try:
+        recent_orders = adapter.get_recent_orders(limit=15) or []
+    except Exception:
+        recent_orders = []
+
+    stop_by_sym: Dict[str, float] = {}
+    for oo in open_orders:
+        if str(oo.get("side", "")).upper() == "SELL" and str(oo.get("order_type", "")).upper() == "STOP":
+            sp_val = float(oo.get("stop_price") or 0.0)
+            sym_u = str(oo.get("symbol", "")).upper()
+            if sym_u and sp_val > 0 and sp_val > stop_by_sym.get(sym_u, 0.0):
+                stop_by_sym[sym_u] = round(sp_val, 2)
 
     pos_list = sorted(
         [
@@ -458,11 +484,22 @@ def run_subaccount(
                 "symbol": p.symbol,
                 "qty": p.qty,
                 "avg_entry": round(p.avg_entry_price, 2),
+                "avg_entry_price": round(p.avg_entry_price, 2),
                 "price": round(p.current_price, 2),
+                "current_price": round(p.current_price, 2),
                 "market_value": round(p.market_value, 2),
                 "weight_pct": round(p.market_value / max(acct.equity, 1.0) * 100.0, 2),
                 "unrealized_pl": round(p.unrealized_pl, 2),
+                "unrealized_plpc": round(p.unrealized_plpc * 100.0, 2),
                 "unrealized_plpc_pct": round(p.unrealized_plpc * 100.0, 2),
+                "open_stop_price": stop_by_sym.get(p.symbol.upper()),
+                "stop_cushion_pct": (
+                    round((p.current_price - stop_by_sym[p.symbol.upper()]) / p.current_price * 100.0, 2)
+                    if (p.symbol.upper() in stop_by_sym and p.current_price > 0)
+                    else None
+                ),
+                "is_cash_proxy": p.symbol.upper() in {"SHY", "SGOV", "BIL", "SHV"},
+                "is_etf": p.symbol.upper() in NO_STOP_DEFENSIVE_ETFS,
             }
             for p in positions.values()
         ],
@@ -482,10 +519,13 @@ def run_subaccount(
         "initial_equity_usd": round(init_eq, 2),
         "equity_usd": round(acct.equity, 2),
         "cash_usd": round(acct.cash, 2),
+        "buying_power_usd": round(acct.buying_power, 2),
         "cash_pct": cash_pct,
         "return_pct": ret_pct,
         "positions_count": len(pos_list),
         "positions": pos_list,
+        "open_orders": open_orders[:25],
+        "recent_orders": recent_orders[:15],
         "recent_actions": orders_log[-10:],
         "execution_note_zh": f"独立纸盘账户 {acct.account_id} · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: {mode} / {rebal_reason}）",
     }
@@ -522,6 +562,7 @@ def _build_acct1_card() -> Tuple[Dict[str, Any], Optional[str]]:
         "initial_equity_usd": round(init_eq, 2),
         "equity_usd": round(eq, 2) if eq > 0 else None,
         "cash_usd": round(cash, 2) if eq > 0 else None,
+        "buying_power_usd": round(float(acct_d.get("buying_power") or 0.0), 2) if eq > 0 else None,
         "cash_pct": round(cash / max(eq, 1.0) * 100.0, 1) if eq > 0 else None,
         "return_pct": ret_pct,
         "positions_count": len(pos_raw),
@@ -529,13 +570,22 @@ def _build_acct1_card() -> Tuple[Dict[str, Any], Optional[str]]:
             {
                 "symbol": str(p.get("symbol", "")),
                 "qty": int(p.get("qty", 0)),
+                "avg_entry_price": round(float(p.get("avg_entry_price", 0.0) or 0.0), 2),
                 "price": round(float(p.get("current_price", 0.0) or 0.0), 2),
+                "current_price": round(float(p.get("current_price", 0.0) or 0.0), 2),
                 "market_value": round(float(p.get("market_value", 0.0) or 0.0), 2),
                 "weight_pct": round(float(p.get("market_value", 0.0) or 0.0) / max(eq, 1.0) * 100.0, 1) if eq > 0 else 0.0,
+                "unrealized_pl": round(float(p.get("unrealized_pl", 0.0) or 0.0), 2),
+                "unrealized_plpc": round(float(p.get("unrealized_plpc", 0.0) or 0.0), 2),
                 "unrealized_plpc_pct": round(float(p.get("unrealized_plpc", 0.0) or 0.0), 2),
+                "open_stop_price": p.get("open_stop_price"),
+                "stop_cushion_pct": p.get("stop_cushion_pct"),
+                "is_cash_proxy": bool(p.get("is_cash_proxy", False)),
+                "is_etf": bool(p.get("is_etf", False)),
             }
             for p in pos_raw
         ],
+        "recent_orders": (b1.get("recent_orders") or [])[:15],
         "target_top5": [str(p.get("symbol", "")) for p in pos_raw[:5]],
         "execution_note_zh": f"1 号主账户 {acct_id} 由独立冻结引擎 broker_executor.py 维护，本多账户引擎严格只读绝不干预。",
     }
