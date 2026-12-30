@@ -1,0 +1,474 @@
+{
+  "schema": "zsf265_global_execution_sheet.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T16:39:00Z",
+  "status": "SHADOW_RESEARCH_ONLY_DO_NOT_MODIFY_FROZEN_X16_THERM",
+  "zero_survivorship_guarantee": "100% Strict Zero-Pre-Inclusion PIT (US stocks age >= 730 in S&P 500 + 120 Liquid Global ADRs >= $5M ADV + Liquid ETFs + Staggered 21-DTE Sovereign VRP V7 + BTC)!",
+  "aum_capacity_audit": {
+    "adr_sleeve_min_adv21_musd": 7.7,
+    "est_max_aum_under_1pct_adv_musd": 6.0,
+    "note": "All 8 pillars are 100% scalable up to >$5M+ AUM at institutional ETF/large-cap liquidity with zero micro-cap bottlenecks."
+  },
+  "target_pillar_weights": {
+    "ZSF265_ALL_ERC_0_OPT": {
+      "US_PIT_EQ": 0.1258,
+      "ADR_DUAL": 0.1535,
+      "QMJ_IDX": 0.1341,
+      "HAVEN_V7": 0.26,
+      "P96A_AW": 0.0922,
+      "E9_VRP": 0.0891,
+      "CRISIS_LO": 0.12,
+      "CR1_BTC": 0.0253
+    },
+    "ZSF265_TRAD_ERC_0_OPT_0CRY": {
+      "US_PIT_EQ": 0.127,
+      "ADR_DUAL": 0.1549,
+      "QMJ_IDX": 0.1353,
+      "HAVEN_V7": 0.2628,
+      "P96A_AW": 0.0931,
+      "E9_VRP": 0.09,
+      "CRISIS_LO": 0.1369
+    },
+    "ZSF265_ALL_IS_SHRINKAGE": {
+      "US_PIT_EQ": 0.0487,
+      "ADR_DUAL": 0.1392,
+      "QMJ_IDX": 0.1597,
+      "HAVEN_V7": 0.2595,
+      "P96A_AW": 0.1453,
+      "E9_VRP": 0.113,
+      "CRISIS_LO": 0.0576,
+      "CR1_BTC": 0.0769
+    }
+  },
+  "live_pillar_signals": {
+    "pillar1_us_strict_pit_v3_top15": [
+      {
+        "rank": 1,
+        "ticker": "CRWD",
+        "sector": "Information Technology",
+        "weight_pct": 12.0,
+        "score": 2.266
+      },
+      {
+        "rank": 2,
+        "ticker": "FTNT",
+        "sector": "Information Technology",
+        "weight_pct": 12.0,
+        "score": 2.111
+      },
+      {
+        "rank": 3,
+        "ticker": "PANW",
+        "sector": "Information Technology",
+        "weight_pct": 11.4,
+        "score": 2.0
+      },
+      {
+        "rank": 4,
+        "ticker": "MRNA",
+        "sector": "Health Care",
+        "weight_pct": 7.45,
+        "score": 1.949
+      },
+      {
+        "rank": 5,
+        "ticker": "NTAP",
+        "sector": "Information Technology",
+        "weight_pct": 7.77,
+        "score": 1.841
+      },
+      {
+        "rank": 6,
+        "ticker": "PLTR",
+        "sector": "Information Technology",
+        "weight_pct": 5.75,
+        "score": 1.717
+      },
+      {
+        "rank": 7,
+        "ticker": "REGN",
+        "sector": "Health Care",
+        "weight_pct": 7.6,
+        "score": 1.69
+      },
+      {
+        "rank": 8,
+        "ticker": "AAPL",
+        "sector": "Information Technology",
+        "weight_pct": 11.83,
+        "score": 1.655
+      },
+      {
+        "rank": 9,
+        "ticker": "FFIV",
+        "sector": "Information Technology",
+        "weight_pct": 3.67,
+        "score": 1.653
+      },
+      {
+        "rank": 10,
+        "ticker": "VRSN",
+        "sector": "Information Technology",
+        "weight_pct": 8.79,
+        "score": 1.577
+      },
+      {
+        "rank": 11,
+        "ticker": "INCY",
+        "sector": "Health Care",
+        "weight_pct": 4.43,
+        "score": 1.541
+      },
+      {
+        "rank": 12,
+        "ticker": "ANET",
+        "sector": "Information Technology",
+        "weight_pct": 1.75,
+        "score": 1.506
+      },
+      {
+        "rank": 13,
+        "ticker": "AMD",
+        "sector": "Information Technology",
+        "weight_pct": 1.27,
+        "score": 1.503
+      },
+      {
+        "rank": 14,
+        "ticker": "CSCO",
+        "sector": "Information Technology",
+        "weight_pct": 2.29,
+        "score": 1.481
+      },
+      {
+        "rank": 15,
+        "ticker": "EBAY",
+        "sector": "Consumer Discretionary",
+        "weight_pct": 2.0,
+        "score": 1.414
+      }
+    ],
+    "pillar2_global_adr_dual_horizon_top20": [
+      {
+        "rank": 1,
+        "ticker": "CHKP",
+        "weight_pct": 4.67,
+        "score": 1.98,
+        "adv21_musd": 235.5
+      },
+      {
+        "rank": 2,
+        "ticker": "CHT",
+        "weight_pct": 11.19,
+        "score": 1.843,
+        "adv21_musd": 10.1
+      },
+      {
+        "rank": 3,
+        "ticker": "TEVA",
+        "weight_pct": 5.5,
+        "score": 1.706,
+        "adv21_musd": 394.9
+      },
+      {
+        "rank": 4,
+        "ticker": "BHP",
+        "weight_pct": 5.11,
+        "score": 1.578,
+        "adv21_musd": 208.3
+      },
+      {
+        "rank": 5,
+        "ticker": "WPM",
+        "weight_pct": 3.36,
+        "score": 1.455,
+        "adv21_musd": 176.6
+      },
+      {
+        "rank": 6,
+        "ticker": "UMC",
+        "weight_pct": 2.24,
+        "score": 1.448,
+        "adv21_musd": 137.5
+      },
+      {
+        "rank": 7,
+        "ticker": "NICE",
+        "weight_pct": 4.7,
+        "score": 1.431,
+        "adv21_musd": 44.7
+      },
+      {
+        "rank": 8,
+        "ticker": "JD",
+        "weight_pct": 5.57,
+        "score": 1.31,
+        "adv21_musd": 188.3
+      },
+      {
+        "rank": 9,
+        "ticker": "SPOT",
+        "weight_pct": 4.5,
+        "score": 1.301,
+        "adv21_musd": 694.3
+      },
+      {
+        "rank": 10,
+        "ticker": "ASX",
+        "weight_pct": 1.81,
+        "score": 1.281,
+        "adv21_musd": 267.5
+      },
+      {
+        "rank": 11,
+        "ticker": "MELI",
+        "weight_pct": 3.9,
+        "score": 1.244,
+        "adv21_musd": 651.9
+      },
+      {
+        "rank": 12,
+        "ticker": "WF",
+        "weight_pct": 5.18,
+        "score": 1.243,
+        "adv21_musd": 7.7
+      },
+      {
+        "rank": 13,
+        "ticker": "CP",
+        "weight_pct": 8.13,
+        "score": 1.201,
+        "adv21_musd": 158.9
+      },
+      {
+        "rank": 14,
+        "ticker": "SHOP",
+        "weight_pct": 3.14,
+        "score": 1.154,
+        "adv21_musd": 2706.3
+      },
+      {
+        "rank": 15,
+        "ticker": "AEM",
+        "weight_pct": 3.42,
+        "score": 1.024,
+        "adv21_musd": 304.3
+      },
+      {
+        "rank": 16,
+        "ticker": "EQNR",
+        "weight_pct": 4.83,
+        "score": 0.991,
+        "adv21_musd": 126.6
+      },
+      {
+        "rank": 17,
+        "ticker": "NTR",
+        "weight_pct": 6.91,
+        "score": 0.93,
+        "adv21_musd": 95.6
+      },
+      {
+        "rank": 18,
+        "ticker": "FNV",
+        "weight_pct": 4.44,
+        "score": 0.92,
+        "adv21_musd": 160.6
+      },
+      {
+        "rank": 19,
+        "ticker": "PBR",
+        "weight_pct": 3.51,
+        "score": 0.908,
+        "adv21_musd": 268.2
+      },
+      {
+        "rank": 20,
+        "ticker": "UL",
+        "weight_pct": 7.89,
+        "score": 0.902,
+        "adv21_musd": 191.2
+      }
+    ],
+    "pillar3_qmj_index_arb": {
+      "long": [
+        "SPY (50%)",
+        "QQQ (50%)"
+      ],
+      "short_beta_hedged": [
+        "IWM (50%)",
+        "MDY (50%)"
+      ],
+      "vol_scale": "BSC 63d 5% target"
+    },
+    "pillar4_haven_v7_ivp_skew": {
+      "live_cboe_skew": {
+        "date": "2026-12-29",
+        "cboe_skew_level": 149.95,
+        "haven_v6_scale": 1.0,
+        "regime_zh": "偏度溢价丰厚 (>=125) -> 100% 满载主权避险 VRP"
+      },
+      "execution_rule": "Staggered 21-DTE New-Tranche Sizing ONLY (0.44x/yr turnover, NEVER early-close existing options!)",
+      "live_63d_inv_vol_leg_weights_pct": {
+        "GLD": 46.9,
+        "IEF": 12.9,
+        "TLT": 23.1,
+        "TIP": 17.2
+      }
+    },
+    "pillar7_crisis_v1_live_trend": {
+      "BTAL": {
+        "above_sma126": true,
+        "target_alloc_inside_crisis_pct": 33.3
+      },
+      "GLD": {
+        "above_sma126": false,
+        "target_alloc_inside_crisis_pct": 0.0
+      },
+      "UUP": {
+        "above_sma126": true,
+        "target_alloc_inside_crisis_pct": 33.3
+      },
+      "SHY_CASH": {
+        "target_alloc_inside_crisis_pct": 33.4
+      }
+    }
+  },
+  "frontier_results_mc10k": [
+    {
+      "name": "ZSF265_TRAD_IS  (0%Cry 1.0x)",
+      "is_sr": 2.043,
+      "oos_sr": 1.648,
+      "full_sr": 1.853,
+      "cagr_pct": 7.53,
+      "mdd_pct": -2.29,
+      "calmar": 3.28,
+      "sortino": 2.35,
+      "dsr_n265_pct": 99.8,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -3.45,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_TRAD_ERC (0%Cry 0-Opt 1x)",
+      "is_sr": 1.945,
+      "oos_sr": 1.793,
+      "full_sr": 1.871,
+      "cagr_pct": 6.99,
+      "mdd_pct": -1.87,
+      "calmar": 3.73,
+      "sortino": 2.43,
+      "dsr_n265_pct": 99.8,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -2.91,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_TRAD_ERC (2.0x IBKR)",
+      "is_sr": 1.63,
+      "oos_sr": 1.45,
+      "full_sr": 1.543,
+      "cagr_pct": 9.92,
+      "mdd_pct": -4.28,
+      "calmar": 2.32,
+      "sortino": 2.01,
+      "dsr_n265_pct": 97.4,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -7.04,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_TRAD_ERC (3.0x IBKR)",
+      "is_sr": 1.525,
+      "oos_sr": 1.335,
+      "full_sr": 1.434,
+      "cagr_pct": 12.86,
+      "mdd_pct": -6.66,
+      "calmar": 1.93,
+      "sortino": 1.86,
+      "dsr_n265_pct": 94.7,
+      "win_years": "9/10",
+      "std_p_gt20": 0.01,
+      "crisis25x_p95_dd": -11.4,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_ALL_IS   (+BTC 1.0x)",
+      "is_sr": 2.517,
+      "oos_sr": 1.578,
+      "full_sr": 2.077,
+      "cagr_pct": 9.5,
+      "mdd_pct": -2.67,
+      "calmar": 3.55,
+      "sortino": 2.82,
+      "dsr_n265_pct": 100.0,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -4.01,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_ALL_ERC  (+BTC 0-Opt 1x)",
+      "is_sr": 2.261,
+      "oos_sr": 1.809,
+      "full_sr": 2.044,
+      "cagr_pct": 7.7,
+      "mdd_pct": -2.05,
+      "calmar": 3.76,
+      "sortino": 2.68,
+      "dsr_n265_pct": 100.0,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -2.96,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_ALL_ERC  (2.0x IBKR)",
+      "is_sr": 1.965,
+      "oos_sr": 1.482,
+      "full_sr": 1.734,
+      "cagr_pct": 11.38,
+      "mdd_pct": -4.61,
+      "calmar": 2.47,
+      "sortino": 2.28,
+      "dsr_n265_pct": 99.4,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -6.98,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_ALL_IS   (2.0x IBKR)",
+      "is_sr": 2.297,
+      "oos_sr": 1.323,
+      "full_sr": 1.842,
+      "cagr_pct": 15.08,
+      "mdd_pct": -5.75,
+      "calmar": 2.62,
+      "sortino": 2.5,
+      "dsr_n265_pct": 99.8,
+      "win_years": "9/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -9.22,
+      "prob_5y_loss": 0.0
+    },
+    {
+      "name": "ZSF265_ALL_IS   (3.0x IBKR)",
+      "is_sr": 2.224,
+      "oos_sr": 1.237,
+      "full_sr": 1.764,
+      "cagr_pct": 20.82,
+      "mdd_pct": -8.75,
+      "calmar": 2.38,
+      "sortino": 2.4,
+      "dsr_n265_pct": 99.6,
+      "win_years": "9/10",
+      "std_p_gt20": 0.27,
+      "crisis25x_p95_dd": -14.48,
+      "prob_5y_loss": 0.0
+    }
+  ]
+}
