@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T21:50:59Z",
+  "generated_at": "2026-12-30T22:06:21Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,12 +17,12 @@
   },
   "tag_counts": {
     "货币政策": 12,
-    "关税贸易": 11,
+    "关税贸易": 12,
     "白宫财政": 13,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 22,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -57,21 +57,6 @@
       ],
       "impact": "high",
       "title_zh": "超过 1,000 家小企业要求民主党领导的新国会减免关税 - NPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The Washington Post",
-      "title": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom - The Washington Post",
-      "summary": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMXZJQk5xaWFQVS0zY0tMNnF3ZDV0bjA1TzhYa3VZN0N3TXlWSmtJTk1SX05sTmpKMm5RUlAtXy1DdkhwTHJYYzljV1BEMGxQTHFsRHVKdllXRG5fckxxb1dzYmJkZmRJN25FZHd1R2dhQk9iLUhIRDRwTnZWSnB0Nzl5TUJPcjA0c1hEeFVjUmZ4dFlTZVY3MktTTWVZdjV2cXBtYUQyeGp1VVJkRWZsdEJqVnZaODBiVngzRHlnbnE2UUs2TDFj?oc=5",
-      "published_at": "2026-12-29T18:00:00Z",
-      "date": "2026-12-29",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "normal",
-      "title_zh": "速度、秘密和诡计：特朗普如何颠覆华盛顿以获得他的舞厅 - 《华盛顿邮报》"
     },
     {
       "category": "whitehouse_tariff",
@@ -302,6 +287,22 @@
       ],
       "impact": "medium",
       "title_zh": "鲍曼，开幕致辞"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Peterson Institute for International Economics",
+      "title": "The US mid-term election and Trump's \"excess capacity\" tariff scam - Peterson Institute for International Economics",
+      "summary": "The US mid-term election and Trump's \"excess capacity\" tariff scam Peterson Institute for International Economics",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS0ZCdkJVNnc2SXY4Vm51bVNOYUs3dXVCV2c0Q3dOYmF6ZVExdFhtTDFNYk1XM0xvRklVUl90UlBwRmsxVEdMTFdUbjdpQTRpbFdQVHBHOVhSYWx6ay1LYmtCa2FVNXVkYl9fMUZJdGFsaEdTWE9QNHBaZ2JkVjdqdk0yek1EeWtYNlVvcm5FdFRzNFRBNXBWcUx0RWRnRFhuenJPVUhhYzlTSnNNcU1J?oc=5",
+      "published_at": "2026-12-18T14:00:00Z",
+      "date": "2026-12-18",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "美国中期选举与特朗普“产能过剩”关税骗局 - 彼得森国际经济研究所"
     },
     {
       "category": "sec_regulatory",
