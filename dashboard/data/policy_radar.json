@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T19:36:15Z",
+  "generated_at": "2026-12-30T19:51:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,8 +17,8 @@
   },
   "tag_counts": {
     "货币政策": 12,
-    "白宫财政": 13,
     "关税贸易": 11,
+    "白宫财政": 14,
     "金融监管": 10,
     "央行讲话": 13
   },
@@ -41,6 +41,22 @@
       ],
       "impact": "high",
       "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Over 1,000 small businesses ask new Democrat-led Congress for tariff relief - NPR",
+      "summary": "Over 1,000 small businesses ask new Democrat-led Congress for tariff relief NPR",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTjNSQmQ0OGlmeUJmQVJIVE4tTVdPQk01d2ZFbE5CMzUza3R4ZndRQ0phOUJDS29OSm9fS3czSTBnTVBObU9YMEJkVE9uUHNFZV91X3k3VlZubDNVNEJta2VkaUwwSTFCNnFkUUxYRkRGNGt4bDZZMDd0NnU1YllkbERtNHZ1ckhQLWUyRWRGX2RMV19meTQtellsbzAwZFR0UHRtWDViSjlPclIxY1JEZENhbDlVZkpHMU9iTg?oc=5",
+      "published_at": "2026-12-30T09:43:15Z",
+      "date": "2026-12-30",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "超过 1,000 家小企业要求民主党领导的新国会减免关税 - NPR"
     },
     {
       "category": "whitehouse_tariff",
@@ -117,21 +133,6 @@
       ],
       "impact": "medium",
       "title_zh": "白宫要求各机构执行现有的人工智能法律 - Nextgov/FCW"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NBC 5 Chicago",
-      "title": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds - NBC 5 Chicago",
-      "summary": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds NBC 5 Chicago",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUlB3ZVpueEU5S0hnT0VIbzB2NllqYXhtNzJJUnQ2NGVJMEZJYlhMSlZWeDhmWDNLdE1sUTNzVXFmVkJQYk43ZmxvRmNVTjVPTUpYSFlXVk42b0NKUEVQcFZfUDYxanNNb0EweHBETVl0cU1jaklRM1VMWUh1NDVyQl8zaGo1SXZ0aS1rbWRjTUt2Q1RZSEhveXZ4RzZpYlY1VFNYYkhJVENZUEgzZEtBaXVMdDlGQm42b1RJMnNUQUdVdzlhdThTZGd4RmfSAdQBQVVfeXFMUEJJUXZRWm1tZlN5NnI3WE1HNjNqS0tEcDh2Q2pwMHhJOFR6aERGQW9hTE1kQm1BU0RiVnB4bk5WOGZQMHdvam9qWlUzS3R2RkJFc1lrRWpNcnpBT2doQ19kU0xzVW13ZnQwS3FJWkh3cTB4Q0I0SUloX1VEUF81RC1hdHhPa2xOVGdaZTNxN0ZFSzJsb3JzYjNSTEgyTENtR2Y1UXJzRzdHUGxPaHA2M2d2b1M1aGpBYVJpNnRhTkVOeGlTNEpqcDAyR2NGbDVsNm5ieDY?oc=5",
-      "published_at": "2026-12-22T15:52:51Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "Costco 在收到 4.89 亿美元关税退款后对粉丝喜爱的产品降价 - NBC 5 芝加哥"
     },
     {
       "category": "whitehouse_tariff",

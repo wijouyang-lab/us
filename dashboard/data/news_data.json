@@ -1,12 +1,29 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T19:36:47Z",
+  "generated_at": "2026-12-30T19:51:42Z",
   "market_news": [
+    {
+      "headline": "Prediction market traders are split on rate outlook for 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+      "datetime": 1798660069,
+      "summary": "Traders see similar odds that the bank raises rates by exactly 25, 50 or 75 basis points next year.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
+    },
     {
       "headline": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
       "source": "CNBC Finance",
       "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-      "datetime": 1798659033,
+      "datetime": 1798659821,
       "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting.",
       "sentiment": "bearish",
       "market_relevant": true,
@@ -218,36 +235,6 @@
       ]
     },
     {
-      "headline": "Fundstrat’s Tom Lee says the Fed could be less hawkish than Wall Street thinks in 2027, boosting stocks",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/tom-lee-fed-outlook-sp-500-2027.html",
-      "datetime": 1798644946,
-      "summary": "Fundstrat’s Tom Lee sees fading tariff and oil pressures giving the Fed room to soften its stance. He targets 8,900 for the S&P 500 by year-end 2027.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
       "headline": "Prediction: Trump's Attacks On Cuba Won't Crash the S&P 500. But They Could Give Rise to This 1 Big Risk.",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQNHRJMndzZVUtUEl6OUpBLW5UUDQ1Nm9zY0oyZDJOazVDSTVpbUF6UDJQZFFQc1dkWnM5OWZCM2xTYTZMNlZ6RnNaS0dhY0V0ckFTTWNaZWpCR3VhRWhKQmZURWpCaDhweDJyZ0paQ3kwakt0d0cydHZrNjJ2dlhYYk44aHoyWVBVdGJvTW5INkl6ekV4TndCaHRYYm5TOVJXY3dqMEpZVDJzV2UtVU5iS2dCRl9MOXItUDNyVXFQYXNFaldjdkNnWVI5RndOQVl2akRoNlQ3aGhWdE5kN2c5VV94SQ?oc=5",
@@ -314,24 +301,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZFlNaWRzdGpxNG9SZXFjOWlkcmE5THdFZUhLX3FJN1cyZUY0ZmotOVhLNENOTVNLOVkzV3dKamgzLW45YXJjREEydE1kcnBaeXVsbVNKbHd4djJwLXJwLU93bnMtVHBUSEZ4XzdTdl9YbVcyS0pCaGRfdkk0SGpoZEZxdEtvbERXRVRhVDhyc21WdXc?oc=5",
-      "datetime": 1798638481,
-      "summary": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
@@ -382,6 +351,16 @@
           "reason": "可选消费/汽车利好催化"
         }
       ]
+    },
+    {
+      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Higher After Flashing Death Cross— PANW, POLA, DCGO in Focus (UPDATED)",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOOFgxN1lIR2Q1YWpVOEtfVnRPQXZZc3JLSGUtMlhVOTVsMzljT3lvVjdJcVE0b1VWYjJkcTR4eGYyU1pZNDFZNkFHQ01xZ2tYaHhzb1p2cHgtYVdrSmpSTEJFdTZkVFo1Rm9IT3ltWWI5ZkVDR09OMTJ3dmhZNWhxYnZxeF9DSXJzZ29DNE04WG5OQVRJQVpPem5PQ2pYdjV2R1R3NEd1STN4MDZiUTJYRVNscVRMek5rRHpOa085THE1dEoyam90N1I0dDkxN1RnRHlDV1oyc0czU1RBUXYtSF9WWGdFMWhxMWhUZ2oxbVFnN0w1UDJmbllwSnozMjhrNEE?oc=5",
+      "datetime": 1798627457,
+      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Trade Higher After Flashing Death Cross— PANW, POLA, DCGO in Focus (UPDATED) NewsBreak: Local News & Alerts",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
@@ -962,26 +941,26 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
-        "ticker": "XLF",
-        "name_zh": "金融",
+        "ticker": "XLK",
+        "name_zh": "科技",
         "bullish_count": 2,
         "bearish_count": 1,
         "net_score": 1,
         "sample_headlines": [
           {
-            "dir": "bullish",
-            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
-            "title": "全球、华尔街股市在美联储会议纪要公布前下跌",
-            "reason": "金融/券商利空承压"
+            "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
+            "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bullish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-            "reason": "利率偏高支撑银行净息差"
+            "title": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1002,45 +981,40 @@
     ],
     "top_bearish": [
       {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 1,
         "bearish_count": 2,
-        "net_score": -2,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
+            "title": "Prediction market traders are split on rate outlook for 2027",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
             "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率上行抬升地产融资成本"
+            "reason": "利率偏高支撑银行净息差"
           },
           {
             "dir": "bearish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-            "reason": "利率上行抬升地产融资成本"
+            "title": "全球、华尔街股市在美联储会议纪要公布前下跌",
+            "reason": "金融/券商利空承压"
           }
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 2,
-        "bearish_count": 3,
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bullish",
-            "title": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-            "reason": "高利率压制高估值科技久期"
+            "reason": "利率上行抬升地产融资成本"
           }
         ]
       }
@@ -1050,8 +1024,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bearish_count": 1,
+        "net_score": 1,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1064,9 +1038,9 @@
             "reason": "科技/半导体利好催化"
           },
           {
-            "dir": "bearish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-            "reason": "高利率压制高估值科技久期"
+            "dir": "bullish",
+            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+            "reason": "科技/半导体利好催化"
           }
         ]
       },
@@ -1092,10 +1066,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
-        "bearish_count": 1,
-        "net_score": 1,
+        "bullish_count": 1,
+        "bearish_count": 2,
+        "net_score": -1,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Prediction market traders are split on rate outlook for 2027",
+            "reason": "金融/券商利空承压"
+          },
           {
             "dir": "bullish",
             "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
@@ -1105,11 +1084,6 @@
             "dir": "bearish",
             "title": "全球、华尔街股市在美联储会议纪要公布前下跌",
             "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
-            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1179,17 +1153,12 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "Fed officials see more rate hikes ahead, with some open to bigger move",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
