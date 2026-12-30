@@ -1,7 +1,72 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T15:51:45Z",
+  "generated_at": "2026-12-30T16:21:44Z",
   "market_news": [
+    {
+      "headline": "Kering CEO de Meo apologizes after calling Gucci's top clients 'crazies'",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/kering-ceo-de-meo-apologizes-after-calling-guccis-top-clients-crazies.html",
+      "datetime": 1798647498,
+      "summary": "Kering CEO Luca de Meo apologized on Wednesday in an online video for calling Gucci's wealthiest clients \"crazies\" one could \"milk like cows.\"",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks fall as traders brace for Fed minutes: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+      "datetime": 1798646975,
+      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Restaurant bankruptcies hit record high in 2026",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+      "datetime": 1798646716,
+      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "2026年餐馆破产数量创历史新高",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US Futures Steady After Two Days of Losses Spurred ‘Death Cross’",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5",
+      "datetime": 1798645855,
+      "summary": "US Futures Steady After Two Days of Losses Spurred ‘Death Cross’ Bloomberg.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "美国期货在连续两天下跌引发“死亡交叉”后企稳",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Coinbase chief security officer on Christmas Day hacks: There was no access to customer accounts",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/video/2026/12/30/coinbase-chief-security-officer-on-christmas-day-hacks-there-was-no-access-to-customer-accounts.html",
+      "datetime": 1798645507,
+      "summary": "Coinbase chief security officer Jeff Lunglhofer joins ‘Squawk on the Street’ to discuss the Christmas Day cyber exploit and its impact on the firm.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Fundstrat’s Tom Lee says the Fed could be less hawkish than Wall Street thinks in 2027, boosting stocks",
       "source": "CNBC Top News",
@@ -10,27 +75,27 @@
       "summary": "Fundstrat’s Tom Lee sees fading tariff and oil pressures giving the Fed room to soften its stance. He targets 8,900 for the S&P 500 by year-end 2027.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市"
-    },
-    {
-      "headline": "Stocks seesaw as traders brace for Fed minutes: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
-      "datetime": 1798643849,
-      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "随着交易员等待美联储会议纪要，股市上下波动：实时更新"
-    },
-    {
-      "headline": "Where investors see opportunity in commercial real estate in 2027",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/2027-commercial-real-estate-outlook-for-investors.html",
-      "datetime": 1798643709,
-      "summary": "CNBC's Property Play surveys where investors see opportunity in commercial real estate in 2027.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "投资者在 2027 年看到商业地产机会"
+      "headline_cn": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
     },
     {
       "headline": "Prediction: Trump's Attacks On Cuba Won't Crash the S&P 500. But They Could Give Rise to This 1 Big Risk.",
@@ -40,7 +105,8 @@
       "summary": "Prediction: Trump's Attacks On Cuba Won't Crash the S&P 500. But They Could Give Rise to This 1 Big Risk. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "预测：特朗普对古巴的攻击不会导致标准普尔 500 指数崩溃。但可能会引发这一重大风险。"
+      "headline_cn": "预测：特朗普对古巴的攻击不会导致标准普尔 500 指数崩溃。但可能会引发这一重大风险。",
+      "sector_impacts": []
     },
     {
       "headline": "Fed Minutes Preview: U.S. Stock Futures Rise, Yen Jumps to 162, S&P 500 Sees Death Cross",
@@ -50,7 +116,8 @@
       "summary": "Fed Minutes Preview: U.S. Stock Futures Rise, Yen Jumps to 162, S&P 500 Sees Death Cross BigGo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美联储会议纪要前瞻：美股期货上涨，日元升至162，标普500指数出现死亡十字"
+      "headline_cn": "美联储会议纪要前瞻：美股期货上涨，日元升至162，标普500指数出现死亡十字",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
@@ -60,17 +127,8 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数"
-    },
-    {
-      "headline": "Restaurant bankruptcies hit record high in 2026",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-      "datetime": 1798641776,
-      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "2026年餐馆破产数量创历史新高"
+      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数",
+      "sector_impacts": []
     },
     {
       "headline": "SNAPSHOT S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes",
@@ -80,7 +138,8 @@
       "summary": "SNAPSHOT S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着人工智能股票在美联储会议纪要前复苏，标准普尔 500 指数和纳斯达克指数开盘走高"
+      "headline_cn": "随着人工智能股票在美联储会议纪要前复苏，标准普尔 500 指数和纳斯达克指数开盘走高",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
@@ -90,7 +149,8 @@
       "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结"
+      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
+      "sector_impacts": []
     },
     {
       "headline": "S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes",
@@ -100,7 +160,8 @@
       "summary": "S&P 500, Nasdaq open higher as AI stocks recover before Fed minutes Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着人工智能股票在美联储会议纪要前回升，标准普尔 500 指数和纳斯达克指数高开"
+      "headline_cn": "随着人工智能股票在美联储会议纪要前回升，标准普尔 500 指数和纳斯达克指数高开",
+      "sector_impacts": []
     },
     {
       "headline": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal",
@@ -110,7 +171,8 @@
       "summary": "NRG Energy on Wednesday ⁠signed a 15-year deal to supply about 1 GW of ​power to a ​cloud and ​AI hyperscaler in Texas.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "NRG Energy 将根据 15 年人工智能超大规模交易协议在德克萨斯州建造 32 亿美元工厂"
+      "headline_cn": "NRG Energy 将根据 15 年人工智能超大规模交易协议在德克萨斯州建造 32 亿美元工厂",
+      "sector_impacts": []
     },
     {
       "headline": "Reckitt to pay up to $425 million to settle over 15,000 U.S. baby formula claims",
@@ -120,7 +182,8 @@
       "summary": "Reckitt will pay up ​to $425 million to settle ​over 15,000 claims alleging its Mead Johnson unit's baby formula caused a severe bowel illness.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "利洁时将支付高达 4.25 亿美元以了结超过 15,000 起美国婴儿配方奶粉索赔"
+      "headline_cn": "利洁时将支付高达 4.25 亿美元以了结超过 15,000 起美国婴儿配方奶粉索赔",
+      "sector_impacts": []
     },
     {
       "headline": "Stock market today: Dow Jones, S&P 500 futures trade mixed after flashing death cross",
@@ -130,7 +193,8 @@
       "summary": "Stock market today: Dow Jones, S&P 500 futures trade mixed after flashing death cross MSN",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数期货在出现死亡交叉后涨跌互现"
+      "headline_cn": "今日股市：道琼斯指数、标准普尔 500 指数期货在出现死亡交叉后涨跌互现",
+      "sector_impacts": []
     },
     {
       "headline": "Stock bull market under pressure as 2027 kicks off | Analysis",
@@ -140,7 +204,8 @@
       "summary": "Stock bull market under pressure as 2027 kicks off | Analysis The Detroit News",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027年股市牛市承压|分析"
+      "headline_cn": "2027年股市牛市承压|分析",
+      "sector_impacts": []
     },
     {
       "headline": "Trump's Cuba strikes raise stakes for Rubio in 2028",
@@ -150,7 +215,38 @@
       "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普的古巴袭击增加了卢比奥2028年的赌注"
+      "headline_cn": "特朗普的古巴袭击增加了卢比奥2028年的赌注",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+      "datetime": 1798638515,
+      "summary": "Treasury yields moved higher Wednesday as investors awaited minutes from the Federal Reserve's December meeting.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
     },
     {
       "headline": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes",
@@ -160,7 +256,15 @@
       "summary": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要"
+      "headline_cn": "今日股市：标准普尔 500 指数和纳斯达克期货在连续两天下跌后上涨，交易者等待美联储会议纪要",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
@@ -170,7 +274,8 @@
       "summary": "Oracle could buy the chips and lease them to OpenAI, The Information reported. The custom processors could reduce OpenAI’s reliance on Nvidia for inference.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "报告称，甲骨文准备从博通公司斥资 157 亿美元购买 OpenAI 芯片"
+      "headline_cn": "报告称，甲骨文准备从博通公司斥资 157 亿美元购买 OpenAI 芯片",
+      "sector_impacts": []
     },
     {
       "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
@@ -180,7 +285,8 @@
       "summary": "A New York federal judge stayed approvals for single-stock perpetual futures at Kalshi, Coinbase Derivatives and Bitnomial while a legal challenge proceeds.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一"
+      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一",
+      "sector_impacts": []
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes",
@@ -190,7 +296,8 @@
       "summary": "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes Yahoo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：交易员解析美联储会议纪要，标普 500 指数期货小幅上涨"
+      "headline_cn": "今日美国股市：交易员解析美联储会议纪要，标普 500 指数期货小幅上涨",
+      "sector_impacts": []
     },
     {
       "headline": "Dow Jones Futures Rise, No. 1 Cybersecurity Group Keeps Running; SpaceX, Amazon, Meta Near Buy Points",
@@ -200,27 +307,38 @@
       "summary": "Dow Jones Futures Rise, No. 1 Cybersecurity Group Keeps Running; SpaceX, Amazon, Meta Near Buy Points Investor's Business Daily",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点"
+      "headline_cn": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLC",
+          "name_zh": "通信服务",
+          "dir": "bullish",
+          "reason": "通信/互联网利好催化"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bullish",
+          "reason": "可选消费/汽车利好催化"
+        }
+      ]
     },
     {
-      "headline": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+      "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
       "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
-      "datetime": 1798626669,
-      "summary": "Anthropic's undisclosed Claude Desktop test collected device data, prompting some users to question what else the app could access.",
+      "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+      "datetime": 1798624625,
+      "summary": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Claude Desktop 隐私强烈反对考验 Anthropic 的安全宣传"
-    },
-    {
-      "headline": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
-      "datetime": 1798625620,
-      "summary": "A study finds most collectible price indexes lagged comparable portfolios. The researchers say the pleasure of ownership can help explain the gap.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "从钻石到葡萄酒，奢侈品投资正陷入低迷——但“情感红利”正在获得回报"
+      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”",
+      "sector_impacts": []
     },
     {
       "headline": "S&P 500 Flashes First ‘Death Cross’ Since Trump’s Liberation Day — Strategist Flags Bigger Threat To AI Boom In 2027",
@@ -230,7 +348,21 @@
       "summary": "S&P 500 Flashes First ‘Death Cross’ Since Trump’s Liberation Day — Strategist Flags Bigger Threat To AI Boom In 2027 Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数自特朗普解放日以来首次出现“死亡十字”——策略师指出 2027 年人工智能繁荣面临更大威胁"
+      "headline_cn": "标准普尔 500 指数自特朗普解放日以来首次出现“死亡十字”——策略师指出 2027 年人工智能繁荣面临更大威胁",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "AI 算力与半导体资本开支扩张"
+        },
+        {
+          "ticker": "XLU",
+          "name_zh": "公用事业",
+          "dir": "bullish",
+          "reason": "数据中心用电拉动电力公用事业"
+        }
+      ]
     },
     {
       "headline": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
@@ -240,17 +372,8 @@
       "summary": "Many commentators saw bitcoin hitting new highs in 2026, but that did not materialize due to security concerns and macro factors weighing on the market.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "对 2027 年比特币最大胆的预测是——从 25,000 美元到 150,000 美元"
-    },
-    {
-      "headline": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0hiSzVhOWNoUTIxU2xFekN1VFYybHBZTnVFQ2Q3dEpLSkFBZDA1dHM2SUs0LTgzaXZJdy02c0NQU2VZbHZ1YklDTWhKNzNaeUhpUXd2REVKbExIV2NwVTl5RE12aEcyaERQODkzdjUyRUw5ZXkxdUxuNFRwS3pEVW04Tm1TY01QU29udUJyMTZBNU1rQW9LZGxfZw?oc=5",
-      "datetime": 1798593600,
-      "summary": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 Nasdaq",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "周三的美联储会议纪要可能为进入 2027 年的股市定下基调"
+      "headline_cn": "对 2027 年比特币最大胆的预测是——从 25,000 美元到 150,000 美元",
+      "sector_impacts": []
     },
     {
       "headline": "Equities end lower as AI worries, rising yields stir caution",
@@ -260,17 +383,8 @@
       "summary": "Equities end lower as AI worries, rising yields stir caution Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "由于对人工智能的担忧，股市收低，收益率上升引发谨慎"
-    },
-    {
-      "headline": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
-      "datetime": 1798579907,
-      "summary": "Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "特朗普的古巴袭击对中国的台湾计划意味着什么"
+      "headline_cn": "由于对人工智能的担忧，股市收低，收益率上升引发谨慎",
+      "sector_impacts": []
     },
     {
       "headline": "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
@@ -280,7 +394,8 @@
       "summary": "Eligible workers can claim a federal match of up to $1,000 when they file their 2027 tax returns in 2028. Here's what to know about the new Saver's Match.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "储蓄者比赛将于 2027 年开始。谁可以获得高达 1,000 美元的退休金"
+      "headline_cn": "储蓄者比赛将于 2027 年开始。谁可以获得高达 1,000 美元的退休金",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -844,5 +959,245 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 7,
+    "top_bullish": [
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+            "reason": "利率偏高支撑银行净息差"
+          }
+        ]
+      },
+      {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "reason": "工业/军工/航空利好催化"
+          }
+        ]
+      },
+      {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数自特朗普解放日以来首次出现“死亡十字”——策略师指出 2027 年人工智能繁荣面临更大威胁",
+            "reason": "数据中心用电拉动电力公用事业"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+            "reason": "利率上行抬升地产融资成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 3,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+            "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bearish",
+            "title": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+            "reason": "高利率压制高估值科技久期"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+            "reason": "通信/互联网利好催化"
+          }
+        ]
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+            "reason": "利率偏高支撑银行净息差"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "reason": "工业/军工/航空利好催化"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "道琼斯期货上涨，第一网络安全集团继续运行； SpaceX、亚马逊、Meta 接近购买点",
+            "reason": "可选消费/汽车利好催化"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数自特朗普解放日以来首次出现“死亡十字”——策略师指出 2027 年人工智能繁荣面临更大威胁",
+            "reason": "数据中心用电拉动电力公用事业"
+          }
+        ]
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
+            "reason": "利率上行抬升地产融资成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "美联储会议纪要公布前，美国国债收益率小幅走高，交易员权衡一月加息",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      }
+    }
+  }
 }
