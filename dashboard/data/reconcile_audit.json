@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T21:16:30+00:00",
+  "generated_at": "2026-12-30T22:27:41+00:00",
   "session_date_ny": "2026-12-30",
   "broker": "alpaca_paper",
   "account_id": "PA3FUT9ER",
   "health_status": "HEALTHY_ALIGNED",
   "equity_parity": {
-    "csv_equity": 49664.83,
+    "csv_equity": 49715.54,
     "csv_cash": 961.94,
-    "broker_equity": 49733.9,
+    "broker_equity": 49741.27,
     "broker_cash": 1171.33,
-    "diff_usd": 69.07,
-    "diff_pct": 0.139
+    "diff_usd": 25.73,
+    "diff_pct": 0.052
   },
   "position_parity": {
     "symbols_aligned": true,
@@ -27,7 +27,7 @@
         "csv_entry_price": 81.44,
         "broker_entry_price": 81.33,
         "slippage_bps": -13.5,
-        "weight_diff_pct": -0.1
+        "weight_diff_pct": -0.09
       },
       {
         "symbol": "UUP",
@@ -36,7 +36,7 @@
         "csv_entry_price": 30.125,
         "broker_entry_price": 30.18,
         "slippage_bps": 18.3,
-        "weight_diff_pct": -0.32
+        "weight_diff_pct": -0.33
       }
     ]
   },

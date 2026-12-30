@@ -1,8 +1,8 @@
 {
   "schema": "ai_playbook_memory.v1",
   "version": 1,
-  "updated_at": "2026-12-29T22:27:32Z",
-  "last_reflection_date": "2026-12-29",
+  "updated_at": "2026-12-30T22:27:51Z",
+  "last_reflection_date": "2026-12-30",
   "hard_safety_cage": {
     "max_gross_exposure": 0.98,
     "min_cash_buffer": 0.02,
@@ -94,9 +94,9 @@
     }
   ],
   "reflection_stats": {
-    "total_reflections": 4,
-    "realized_decisions_audited": 4,
-    "mean_alpha_vs_x16_pct": -0.087,
+    "total_reflections": 5,
+    "realized_decisions_audited": 5,
+    "mean_alpha_vs_x16_pct": -0.102,
     "win_rate_pct": 0.0,
     "llm_assisted_reflections": 0
   },
