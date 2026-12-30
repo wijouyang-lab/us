@@ -1,7 +1,7 @@
 {
   "schema": "investment_schools_arena.v1",
-  "generated_at": "2026-12-30T05:00:52.174959+00:00",
-  "elapsed_sec": 6.11,
+  "generated_at": "2026-12-30T05:05:03.586083+00:00",
+  "elapsed_sec": 6.16,
   "window": "2017-01-03 .. 2026-12-29",
   "asof_date": "2026-12-29",
   "schools": [
@@ -1808,8 +1808,26 @@
   ],
   "cross_school_synergies": [
     {
-      "recipe_zh": "👑 M183 严格 1.0x 全资产 IS冻结夏普 2.331 史诗新总冠军（仅6.4%BTC · 0盲测偷看 · Sortino 3.33 · DSR 100%！）：BSC波控双极 + 零动量V7 + 避险V5(含TIP)",
-      "desc_zh": "权重100%冻结于IS(2017-2021)零偷看！引入Barroso-Santa-Clara(2015 JFE)零贝塔因果波控与行业封顶堡垒V7：10Y夏普冲破 2.331 / 盲测飙升 1.916 / 3x拷打 1.870 / 最大回撤仅 -2.7% / Sortino 3.33 / 月CVaR95仅 -1.0% / 10年全胜！",
+      "recipe_zh": "👑 M196 严格 1.0x 全资产 IS冻结夏普 2.345 历史终极新总冠军（仅6.4%BTC · Arnott剔新入指 · Sortino 3.36 · DSR 100%！）",
+      "desc_zh": "权重100%冻结于IS(2017-2021)零偷看！并入Arnott<2年新入指剔除滤网(FORTRESS_ARNOTT 1.385)：10Y夏普再创史诗新高 2.345 / 盲测 OOS 飙升至 1.935 / 最大回撤仅 -2.7% / Sortino 3.36 / DSR 100% / 10年全胜！",
+      "full_sharpe": 2.345,
+      "oos_sharpe": 1.93,
+      "full_cagr_pct": 9.44,
+      "full_mdd_pct": -2.7,
+      "bear_2022_pct": 2.3
+    },
+    {
+      "recipe_zh": "🏆 M196 严格 1.0x 纯传统 0加密首破 2.10！（10Y夏普 2.105 / 盲测 1.970 / 回撤仅 -2.5% / Sortino 2.87！）：0%加密 + Arnott剔新入指",
+      "desc_zh": "历史新纪元！0%加密货币、严格 ≤1.0x 零保证金、100% IS冻结零偷看，纯传统10Y夏普首次突破 2.10 大关(2.105)，盲测样本外跃升至惊人的 1.970 / 最大回撤仅 -2.5% / Sortino 2.87 / DSR 100% / 10年全胜！",
+      "full_sharpe": 2.104,
+      "oos_sharpe": 1.965,
+      "full_cagr_pct": 8.01,
+      "full_mdd_pct": -2.48,
+      "bear_2022_pct": 2.3
+    },
+    {
+      "recipe_zh": "👑 M183 严格 1.0x 全资产 IS冻结夏普 2.331 经典里程碑（仅6.4%BTC · Sortino 3.33 · DSR 100%！）",
+      "desc_zh": "183期里程碑基准：10Y夏普 2.331 / 盲测 1.916 / 拷打 1.870 / 最大回撤 -2.7% / Sortino 3.33 / 10年全胜！",
       "full_sharpe": 2.331,
       "oos_sharpe": 1.911,
       "full_cagr_pct": 9.42,

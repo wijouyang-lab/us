@@ -345,6 +345,7 @@ def main() -> int:
     p184 = pd.read_csv(SCRATCH / "phase184_core_satellite_pareto_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p189 = pd.read_csv(SCRATCH / "phase189_tech_stoploss_vs_maxdd20_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     p190 = pd.read_csv(SCRATCH / "phase190_191_arnott_rates_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
+    p196 = pd.read_csv(SCRATCH / "phase196_vxn_collar_and_m196_cache.csv", index_col=0, parse_dates=True).reindex(idx_s).fillna(0.0)
     f13_12m_path = SCRATCH / "phase135_superinvestor_13f_12m_live.json"
     f13_12m_doc = json.loads(f13_12m_path.read_text(encoding="utf-8")) if f13_12m_path.exists() else {}
     f13_live_path = SCRATCH / "phase92_13f_consensus_live.json"
@@ -484,6 +485,8 @@ def main() -> int:
     r_maxdd20_pa_7030 = p189["PA_ALL_70 + DUALSAT_30"]
     r_maxdd20_pa_6040 = p189["PA_ALL_60 + BLITZ_K10_40"]
     r_mm_xlk_smh_tv20 = p189["MM_TREND_XLK+SMH_TV20"]
+    r_m196_trad_is = p196["M196_TRAD_ARNOTT_IS (0%Cry)"]
+    r_m196_all_is = p196["M196_ALL_ARNOTT_IS (BTC)"]
 
     # Institutional Hedge Fund Core: 55% Buffett Quality-Value Long + 25% Market-Neutral Convex L/S + 20% Hard-Money Crisis CTA
     r_hf_core = 0.55 * r_buffett + 0.25 * bdf["P34_F4_CONVEX_LS"] + 0.20 * p49["E10_HARD_MONEY_SUPERTREND"]
@@ -760,9 +763,15 @@ def main() -> int:
     # Compute cross-school synergy recipes (deduplicated: 15 distinct non-overlapping tier champions)
     synergies = []
     for nm, s_blend, desc in [
-        ("👑 M183 严格 1.0x 全资产 IS冻结夏普 2.331 史诗新总冠军（仅6.4%BTC · 0盲测偷看 · Sortino 3.33 · DSR 100%！）：BSC波控双极 + 零动量V7 + 避险V5(含TIP)",
+        ("👑 M196 严格 1.0x 全资产 IS冻结夏普 2.345 历史终极新总冠军（仅6.4%BTC · Arnott剔新入指 · Sortino 3.36 · DSR 100%！）",
+         r_m196_all_is,
+         "权重100%冻结于IS(2017-2021)零偷看！并入Arnott<2年新入指剔除滤网(FORTRESS_ARNOTT 1.385)：10Y夏普再创史诗新高 2.345 / 盲测 OOS 飙升至 1.935 / 最大回撤仅 -2.7% / Sortino 3.36 / DSR 100% / 10年全胜！"),
+        ("🏆 M196 严格 1.0x 纯传统 0加密首破 2.10！（10Y夏普 2.105 / 盲测 1.970 / 回撤仅 -2.5% / Sortino 2.87！）：0%加密 + Arnott剔新入指",
+         r_m196_trad_is,
+         "历史新纪元！0%加密货币、严格 ≤1.0x 零保证金、100% IS冻结零偷看，纯传统10Y夏普首次突破 2.10 大关(2.105)，盲测样本外跃升至惊人的 1.970 / 最大回撤仅 -2.5% / Sortino 2.87 / DSR 100% / 10年全胜！"),
+        ("👑 M183 严格 1.0x 全资产 IS冻结夏普 2.331 经典里程碑（仅6.4%BTC · Sortino 3.33 · DSR 100%！）",
          r_m183_all_is,
-         "权重100%冻结于IS(2017-2021)零偷看！引入Barroso-Santa-Clara(2015 JFE)零贝塔因果波控与行业封顶堡垒V7：10Y夏普冲破 2.331 / 盲测飙升 1.916 / 3x拷打 1.870 / 最大回撤仅 -2.7% / Sortino 3.33 / 月CVaR95仅 -1.0% / 10年全胜！"),
+         "183期里程碑基准：10Y夏普 2.331 / 盲测 1.916 / 拷打 1.870 / 最大回撤 -2.7% / Sortino 3.33 / 10年全胜！"),
         ("🚀 M183 全资产 Pure Alpha 12.0 叠层（夏普 2.328 / 盲测 1.939 / 年化 +21.2% / 回撤 -7.0% / Sortino 3.38！）：M183底座 + 满额扣息正交叠层",
          r_m183_pa12_all,
          "满额扣除^IRX+1.5%融资息与75bps融券！10Y夏普 2.328 / 盲测 1.939 / 拷打 1.842 / 年化 +21.2% 而回撤锁死 -7.0% / 卡玛 3.04 / Sortino 3.38 / 10年全胜！"),
