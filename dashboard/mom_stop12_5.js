@@ -52,19 +52,33 @@ function renderSparkline(hist,eq){
   }
 }
 
-fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return JSON.parse(t.replace(/\bNaN\b/g,'null'));}).then(function(d){
+var __momRawData=null;
+function renderX16TopPanel(d,rankIdx,totalAccts){
+  if(!d) return;
   var s=d.strategy||{},p=d.portfolio||{},rt=d.runtime||{};
   var eq=Number(p.equity||50000);
-  window.__momLiveSummary={
-    equity:eq,
-    cash:Number(p.cash||0),
-    return_pct:(p.return_pct===undefined||p.return_pct===null)?0:Number(p.return_pct),
-    positions:(p.positions||[]).slice(),
-    pending_count:(p.pending_orders||[]).filter(function(o){return o.status==='PENDING_NEXT_OPEN';}).length,
-    asof:p.last_update||rt.generated_at||''
-  };
-  if(typeof window.__renderBrokerReconcile==='function') window.__renderBrokerReconcile();
+  var badgeEl=document.getElementById('momLiveBadge');
+  if(badgeEl){
+    badgeEl.className='mom-pill bull';
+    badgeEl.textContent=(rankIdx===0?'👑 #1 最高收益 · 🔒 1号主户 LIVE':'🔒 1号冻结基准 · LIVE PAPER'+(rankIdx>0?' (实时第'+(rankIdx+1)+'名)':''));
+  }
   txt('momStrategyName',s.name||'X16_THERM');
+  txt('momStrategyDesc','5-Factor Bidirectional Thermometer + Pollet-Wilson ImpliedCorr + Barra-SemiCov + CTA-MinVar · US-50000-001（1号冻结主户 · 1.0x 零杠杆）');
+  txt('momKpiLbl1','模拟账户净值 · Equity');
+  txt('momKpiLbl2','可用现金 · Cash & Orders');
+  txt('momKpiLbl3','20 年严苛夏普 · Backtest');
+  txt('momKpiLbl4','20 年最大回撤 · Risk Guard');
+  var sub1=document.getElementById('momKpiSub1');
+  if(sub1) sub1.innerHTML='收益率 <b id="momReturn">—</b> · 已实现 <b id="momRealized">—</b>';
+  var sub2=document.getElementById('momKpiSub2');
+  if(sub2) sub2.innerHTML='当前持仓 <b id="momPositions">—</b> 只 · 待成交挂单 <b id="momPending">—</b> 笔';
+  var sub3=document.getElementById('momKpiSub3');
+  if(sub3) sub3.innerHTML='20Y 收益 <b id="momStrategyReturn">—</b> · Clean PIT <b id="momPitSharpe">1.014</b>';
+  var sub4=document.getElementById('momKpiSub4');
+  if(sub4) sub4.innerHTML='风控上限 <b id="momStrategyTarget">—</b> · 1.0x 零杠杆';
+  var ob=document.getElementById('momOtherAcctBanner'); if(ob) ob.style.display='none';
+  ['momSignalsStrip','momThermometerBox','momRiskBudget'].forEach(function(id){var e=document.getElementById(id); if(e) e.style.display='';});
+  txt('momSparkTitle','模拟账户净值走势（US-50000-001 · X16_THERM）');
   txt('momStrategyEffective',s.effective_date);
   txt('momStrategyReturn',pct(s.backtest_return));
   txt('momStrategyMaxDD',pct(s.backtest_max_drawdown));
@@ -351,6 +365,127 @@ fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).the
       txnEl.innerHTML='';
     }
   }
+}
+
+function renderNonX16TopPanel(active,rankIdx,histStatic){
+  if(!active) return;
+  var eqVal=Number(active.equity_usd!==null&&active.equity_usd!==undefined?active.equity_usd:(active.initial_equity_usd||50000));
+  var initVal=Number(active.initial_equity_usd||50000);
+  var cashVal=Number(active.cash_usd!==null&&active.cash_usd!==undefined?active.cash_usd:eqVal);
+  var bpVal=Number(active.buying_power_usd!==null&&active.buying_power_usd!==undefined?active.buying_power_usd:cashVal);
+  var retVal=Number(active.return_pct||0);
+  var pnlVal=eqVal-initVal;
+  var pos=Array.isArray(active.positions)?active.positions:[];
+  var openOrds=Array.isArray(active.open_orders)?active.open_orders:[];
+  var recOrds=Array.isArray(active.recent_orders)?active.recent_orders:[];
+  var tgtArr=Array.isArray(active.target_top5)?active.target_top5:[];
+
+  var badgeEl=document.getElementById('momLiveBadge');
+  if(badgeEl){
+    badgeEl.className='mom-pill bull';
+    badgeEl.textContent=(rankIdx===0?'👑 #1 最高收益 · LIVE PAPER':'● 实时第'+(rankIdx+1)+'名 · 账户 #'+active.slot_num);
+  }
+  txt('momStrategyName',active.name_zh||active.school_id||('账户 #'+active.slot_num));
+  txt('momStrategyDesc',(active.role_zh||active.execution_note_zh||'')+' · 券商账号 '+(active.account_id||'—')+'（1.0x 零杠杆）');
+
+  // Compute live Stock / ETF / Cash weights from positions
+  var etfVal=0, stkVal=0;
+  pos.forEach(function(p){
+    var mv=Number(p.market_value||0);
+    if(p.is_etf||p.is_cash_proxy) etfVal+=mv; else stkVal+=mv;
+  });
+  var stkP=eqVal>0?Math.max(0,Math.min(100,stkVal/eqVal*100)):0;
+  var etfP=eqVal>0?Math.max(0,Math.min(100,etfVal/eqVal*100)):0;
+  var cashP=Math.max(0,100-stkP-etfP);
+
+  var ex=document.getElementById('momStrategyStatus');
+  if(ex) ex.textContent='账户 #'+active.slot_num+' · 股 '+stkP.toFixed(0)+'% / ETF '+etfP.toFixed(0)+'% / 现 '+cashP.toFixed(0)+'%';
+
+  // Hide X16-only stale warning and X16-only 5-factor thermometer panels
+  var warn=document.getElementById('momStaleWarn'); if(warn) warn.style.display='none';
+  ['momSignalsStrip','momThermometerBox','momRiskBudget'].forEach(function(id){var e=document.getElementById(id); if(e) e.style.display='none';});
+
+  txt('momKpiLbl1','实时券商净值 · Equity (#'+active.slot_num+')');
+  txt('momEquity',money(eqVal));
+  var sub1=document.getElementById('momKpiSub1');
+  if(sub1) sub1.innerHTML='实时收益 <b style="color:'+(retVal>=0?'#b91c1c':'#166534')+'">'+(retVal>=0?'+':'')+retVal.toFixed(2)+'%</b> · 累计盈亏 <b>'+(pnlVal>=0?'+':'')+money(pnlVal)+'</b>';
+
+  txt('momKpiLbl2','可用现金 · Cash & Positions');
+  txt('momCash',money(cashVal));
+  var sub2=document.getElementById('momKpiSub2');
+  if(sub2) sub2.innerHTML='当前持仓 <b>'+pos.length+'</b> 只 · 活跃委托 <b>'+openOrds.length+'</b> 笔 · BP '+money(bpVal);
+
+  txt('momKpiLbl3','10 年严苛夏普 · Backtest');
+  txt('momBacktestSharpe',active.hist_10y_sharpe!==undefined&&active.hist_10y_sharpe!==null?Number(active.hist_10y_sharpe).toFixed(3):'—');
+  var sub3=document.getElementById('momKpiSub3');
+  if(sub3) sub3.innerHTML='10Y 年化 <b>+'+Number(active.hist_10y_cagr_pct||0).toFixed(1)+'%</b> · 盲测夏普 <b>'+(active.hist_oos_sharpe!==undefined?Number(active.hist_oos_sharpe).toFixed(3):'—')+'</b>';
+
+  txt('momKpiLbl4','调仓频率与止损 · Risk Guard');
+  txt('momStrategyMaxDD',active.cadence_zh||'定期调仓');
+  var sub4=document.getElementById('momKpiSub4');
+  if(sub4) sub4.innerHTML='券商端 <b>-15% GTC</b> 硬止损 · <b>1.0x</b> 零杠杆';
+
+  var ob=document.getElementById('momOtherAcctBanner');
+  if(ob){
+    ob.style.display='block';
+    ob.innerHTML='<div style="padding:10px 14px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+      +'<div><strong>'+esc(active.status_zh||'🟢 Alpaca 独立模拟户')+'</strong> · 策略代码 <code>'+esc(active.school_id||'—')+'</code> · 目标前 5 标的：<strong>'+(tgtArr.length?tgtArr.map(esc).join(' · '):'—')+'</strong></div>'
+      +'<span style="font-size:11px;color:#475569">起跑日 '+esc(active.inception_date||'—')+' · 同步 '+esc((active._synced_at||'').replace('T',' ').slice(0,19))+' UTC</span>'
+      +'</div>';
+  }
+
+  var regPill=document.getElementById('momRegimePill');
+  if(regPill){
+    regPill.className='mom-pill '+(pos.length?'bull':'hike');
+    regPill.textContent=pos.length?('🟢 已建仓 ('+pos.length+' 只)'):'💵 100% 现金待开盘建仓';
+  }
+  var bStk=document.getElementById('momBarStk'), bEtf=document.getElementById('momBarEtf'), bCash=document.getElementById('momBarCash');
+  if(bStk) bStk.style.width=stkP.toFixed(1)+'%';
+  if(bEtf) bEtf.style.width=etfP.toFixed(1)+'%';
+  if(bCash) bCash.style.width=cashP.toFixed(1)+'%';
+  var leg=document.getElementById('momAllocLegend');
+  if(leg){
+    leg.innerHTML='<span><i class="mom-dot" style="background:#2563eb"></i>个股 '+stkP.toFixed(1)+'%</span>'
+      +'<span><i class="mom-dot" style="background:#0ea5e9"></i>ETF '+etfP.toFixed(1)+'%</span>'
+      +'<span><i class="mom-dot" style="background:#10b981"></i>可用现金 '+cashP.toFixed(1)+'%</span>';
+  }
+
+  // Build real sparkline for this account from multi_school_broker_history.json
+  txt('momSparkTitle','模拟账户净值走势（账户 #'+active.slot_num+' · '+esc(active.account_id||'Alpaca')+'）');
+  var hPts=(histStatic||[]).filter(function(r){return r&&r.date&&isFinite(Number(r[active.slot]));}).map(function(r){return {date:r.date,equity:Number(r[active.slot])};});
+  if(!hPts.length) hPts=[{date:active.inception_date||'起跑',equity:initVal},{date:'最新',equity:eqVal}];
+  renderSparkline(hPts,eqVal);
+
+  // Sync top Orders / Positions / Transactions wraps cleanly (avoid duplicating full broker table below)
+  var ordEl=document.getElementById('momOrdersWrap');
+  if(ordEl){
+    ordEl.innerHTML='<div style="font-size:12px;color:#475569;padding:8px 12px;background:#f8fafc;border-radius:10px;border:1px solid rgba(15,23,42,.06)">📌 当前正在查看 <strong>账户 #'+esc(active.slot_num)+' ('+esc(active.name_zh)+')</strong> —— 完整券商实时持仓、GTC 硬止损与委托成交明细已同步展示在下方券商实况面板中。</div>';
+  }
+  var posEl=document.getElementById('momPositionsWrap'); if(posEl) posEl.innerHTML='';
+  var txnEl=document.getElementById('momTxnsWrap'); if(txnEl) txnEl.innerHTML='';
+
+  txt('momStrategyEffective',active.inception_date||'2026-12-28');
+  txt('momLastSignal',active.target_asof||'—');
+  txt('momLastUpdate',(active._synced_at||'').replace('T',' ').slice(0,19)||'—');
+}
+
+fetch('./dashboard/data/mom_stop12_5.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return JSON.parse(t.replace(/\bNaN\b/g,'null'));}).then(function(d){
+  __momRawData=d;
+  var p=d.portfolio||{},rt=d.runtime||{};
+  window.__momLiveSummary={
+    equity:Number(p.equity||50000),
+    cash:Number(p.cash||0),
+    return_pct:(p.return_pct===undefined||p.return_pct===null)?0:Number(p.return_pct),
+    positions:(p.positions||[]).slice(),
+    pending_count:(p.pending_orders||[]).filter(function(o){return o.status==='PENDING_NEXT_OPEN';}).length,
+    asof:p.last_update||rt.generated_at||''
+  };
+  if(typeof window.__syncTopControlPanel==='function'){
+    window.__syncTopControlPanel();
+  }else{
+    renderX16TopPanel(d,0,1);
+  }
+  if(typeof window.__renderBrokerReconcile==='function') window.__renderBrokerReconcile();
 }).catch(function(e){var w=document.getElementById('momStaleWarn'); if(w){w.textContent='STALE_DATA: mom_stop12_5.json unavailable'; w.style.display='block';} console.error('[MOM]',e);});
 
 // Live shadow race preview chips inside Strategy Lab card
@@ -387,11 +522,24 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     histStatic:[],
     cfLive:null,
     cfState:'loading', // loading | live | awaiting | offline
-    activeSlotNum:1,
+    activeSlotNum:null,
+    userPinned:false,
     refreshTimer:null,
     reconcileAud:null,
     dualHist:null
   };
+
+  function sortAccountsByReturn(accts){
+    return accts.slice().sort(function(a,b){
+      var ra=Number(a.return_pct!==null&&a.return_pct!==undefined?a.return_pct:-9999);
+      var rb=Number(b.return_pct!==null&&b.return_pct!==undefined?b.return_pct:-9999);
+      if(Math.abs(rb-ra)>1e-6) return rb-ra;
+      var ca=Number(a.hist_10y_cagr_pct||0);
+      var cb=Number(b.hist_10y_cagr_pct||0);
+      if(Math.abs(cb-ca)>1e-6) return cb-ca;
+      return Number(a.slot_num||99)-Number(b.slot_num||99);
+    });
+  }
 
   var SLOT_META={
     ACCT1_X16_THERM_LIVE:{lbl:'#1 X16_THERM',short:'1号 · X16主户',col:'#2563eb'},
@@ -523,10 +671,67 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
   }
 
   function renderAll(){
-    var accts=getMergedAccounts();
-    if(!accts.length) return;
-    var active=accts.find(function(a){return Number(a.slot_num)===Number(state.activeSlotNum);})||accts[0];
-    state.activeSlotNum=Number(active.slot_num||1);
+    var rawAccts=getMergedAccounts();
+    if(!rawAccts.length) return;
+    var ranked=sortAccountsByReturn(rawAccts);
+    // Dynamically default to Rank #1 (highest real-time return account!) unless the user explicitly clicked another tab
+    if(!state.userPinned||state.activeSlotNum===null){
+      state.activeSlotNum=Number(ranked[0].slot_num||1);
+    }
+    var activeIdx=ranked.findIndex(function(a){return Number(a.slot_num)===Number(state.activeSlotNum);});
+    if(activeIdx<0){activeIdx=0; state.activeSlotNum=Number(ranked[0].slot_num||1);}
+    var active=ranked[activeIdx];
+
+    // Sync TOP Active Strategy Control Panel & Top Dynamic 6-Account Switcher Bar!
+    var medalsTop=['🥇','🥈','🥉'];
+    var topBar=document.getElementById('momTopAcctBar');
+    if(topBar){
+      topBar.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;align-items:center">'
+        +'<span style="font-size:11.5px;font-weight:800;color:#0f172a;margin-right:2px">🏆 6模拟户实时收益排行（动态第1置顶 · 点击切换）:</span>'
+        +ranked.map(function(a,idx){
+          var sn=Number(a.slot_num);
+          var isSel=(sn===state.activeSlotNum);
+          var sm=SLOT_META[a.slot]||{short:'#'+sn,col:'#334155'};
+          var rv=Number(a.return_pct||0);
+          var isCf=(a._data_source==='cf_live');
+          var bg=isSel?sm.col:'#ffffff';
+          var fg=isSel?'#ffffff':'#334155';
+          var bd=isSel?sm.col:(idx===0?'#f59e0b':'#cbd5e1');
+          return '<button type="button" data-top-acct-tab="'+sn+'" style="cursor:pointer;padding:4px 10px;border-radius:999px;border:'+(idx===0&&!isSel?'1.5px':'1px')+' solid '+bd+';background:'+bg+';color:'+fg+';font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px">'
+            +'<span>'+(medalsTop[idx]||('#'+(idx+1)))+'</span>'
+            +esc(sm.short)
+            +' <span style="font-size:10.5px;opacity:'+(isSel?'0.95':'0.85')+'">('+(rv>=0?'+':'')+rv.toFixed(2)+'%)</span>'
+            +(isCf?'<span title="Cloudflare 实时直连" style="font-size:9px">⚡</span>':'')
+            +'</button>';
+        }).join('')
+        +(activeIdx>0?'<button type="button" id="momJumpTopWinnerBtn" style="cursor:pointer;margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:11px;font-weight:700">👑 回到最高收益</button>':'')
+        +'</div>';
+      topBar.querySelectorAll('[data-top-acct-tab]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          state.activeSlotNum=Number(btn.getAttribute('data-top-acct-tab'))||1;
+          state.userPinned=true;
+          renderAll();
+        });
+      });
+      var jBtn=document.getElementById('momJumpTopWinnerBtn');
+      if(jBtn){
+        jBtn.addEventListener('click',function(){
+          state.userPinned=false;
+          state.activeSlotNum=Number(ranked[0].slot_num||1);
+          renderAll();
+        });
+      }
+    }
+
+    window.__syncTopControlPanel=function(){
+      if(Number(active.slot_num)===1){
+        if(__momRawData) renderX16TopPanel(__momRawData,activeIdx,ranked.length);
+      }else{
+        renderNonX16TopPanel(active,activeIdx,state.histStatic);
+      }
+    };
+    window.__syncTopControlPanel();
+    var accts=ranked;
 
     var b1=state.b1Static||{};
     var grd=b1.guardrails||{};
@@ -558,10 +763,10 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     var vixTxt=grd.vix_level!==null&&grd.vix_level!==undefined?Number(grd.vix_level).toFixed(1):'—';
     var syncTxt=esc((active._synced_at||b1.generated_at||'').replace('T',' ').slice(0,19))+' UTC';
 
-    // 6-Account Interactive Switcher Bar
+    // 6-Account Interactive Switcher Bar (dynamically ranked by highest live return FIRST!)
     var tabsHtml='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;align-items:center">'
-      +'<span style="font-size:11px;font-weight:700;color:#64748b;margin-right:2px">切换账户明细:</span>'
-      +accts.map(function(a){
+      +'<span style="font-size:11px;font-weight:700;color:#64748b;margin-right:2px">按实时收益排行切换:</span>'
+      +accts.map(function(a,idx){
         var sn=Number(a.slot_num);
         var isSel=(sn===state.activeSlotNum);
         var sm=SLOT_META[a.slot]||{short:'#'+sn,col:'#334155'};
@@ -569,9 +774,9 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
         var isCf=(a._data_source==='cf_live');
         var bg=isSel?sm.col:'#ffffff';
         var fg=isSel?'#ffffff':'#334155';
-        var bd=isSel?sm.col:'#cbd5e1';
+        var bd=isSel?sm.col:(idx===0?'#f59e0b':'#cbd5e1');
         return '<button type="button" data-acct-tab="'+sn+'" style="cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid '+bd+';background:'+bg+';color:'+fg+';font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px">'
-          +'<i style="display:inline-block;width:7px;height:7px;border-radius:999px;background:'+(isSel?'#ffffff':sm.col)+'"></i>'
+          +'<span>'+(medalsTop[idx]||('#'+(idx+1)))+'</span>'
           +esc(sm.short)
           +' <span style="font-size:10.5px;opacity:'+(isSel?'0.95':'0.8')+'">('+(rv>=0?'+':'')+rv.toFixed(2)+'%)</span>'
           +(isCf?'<span title="Cloudflare 实时直连" style="font-size:9px">⚡</span>':'')
@@ -658,6 +863,7 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     el.querySelectorAll('[data-acct-tab]').forEach(function(btn){
       btn.addEventListener('click',function(){
         state.activeSlotNum=Number(btn.getAttribute('data-acct-tab'))||1;
+        state.userPinned=true;
         renderAll();
       });
     });
@@ -719,7 +925,7 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     var liveCnt=accts.filter(function(a){return a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK';}).length;
     var a1=accts.find(function(x){return Number(x.slot_num)===1;})||accts[0];
     var a1Ret=Number(a1&&a1.return_pct||0);
-    var ranked=accts.slice().sort(function(x,y){return Number(y.return_pct||0)-Number(x.return_pct||0);});
+    var ranked=sortAccountsByReturn(accts);
     var maxAbsRet=Math.max(1.5, ranked.reduce(function(m,a){return Math.max(m,Math.abs(Number(a.return_pct||0)));},0));
     var medals=['🥇','🥈','🥉'];
     var compRows=ranked.map(function(a,idx){
@@ -788,7 +994,7 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
       +(pts.length>1?'<text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="#64748b">'+esc(pts[pts.length-1].date)+'</text>':'')
       +singleDayHint+seriesSvg+'</svg>';
 
-    var cardsHtml=accts.map(function(a){
+    var cardsHtml=ranked.map(function(a,idx){
       var isLive=(a.status==='CONNECTED_LIVE'||a.status==='FROZEN_LIVE_BENCHMARK');
       var isFrozen=(a.status==='FROZEN_LIVE_BENCHMARK');
       var isSel=(Number(a.slot_num)===state.activeSlotNum);
@@ -802,9 +1008,9 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
       var subLine=posArr.length
         ? ('当前持仓 ('+posArr.length+'只)：'+posArr.slice(0,4).map(function(p){return esc(p.symbol)+' '+esc(p.qty)+'股';}).join(' · '))
         : ('全现金待首次建仓 · 前5目标：'+(tgtArr.length?tgtArr.map(esc).join(' · '):'—'));
-      return '<div data-jump-acct="'+esc(a.slot_num)+'" style="cursor:pointer;border:'+(isSel?'2px solid #2563eb':'1px solid '+(isLive?'#cbd5e1':'#e2e8f0'))+';border-radius:10px;padding:10px 12px;background:'+(isSel?'#eff6ff':'#f8fafc')+';display:flex;flex-direction:column;gap:5px">'
+      return '<div data-jump-acct="'+esc(a.slot_num)+'" style="cursor:pointer;border:'+(isSel?'2px solid #2563eb':(idx===0?'1.5px solid #f59e0b':'1px solid '+(isLive?'#cbd5e1':'#e2e8f0')))+';border-radius:10px;padding:10px 12px;background:'+(isSel?'#eff6ff':'#f8fafc')+';display:flex;flex-direction:column;gap:5px">'
         +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
-        +'<strong style="font-size:12.5px;color:#0f172a">账户 #'+esc(a.slot_num)+' · '+esc(a.name_zh)+'</strong>'
+        +'<strong style="font-size:12.5px;color:#0f172a">'+(medals[idx]||('#'+(idx+1)))+' 账户 #'+esc(a.slot_num)+' · '+esc(a.name_zh)+'</strong>'
         +'<span style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:'+badgeBg+';color:'+badgeCol+'">'+esc(a.status_zh||a.status)+'</span>'
         +'</div>'
         +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
@@ -836,8 +1042,9 @@ fetch('./dashboard/data/x11_shadow_race.json?t='+Date.now(),{cache:'no-store'}).
     mBox.querySelectorAll('[data-jump-acct]').forEach(function(node){
       node.addEventListener('click',function(){
         state.activeSlotNum=Number(node.getAttribute('data-jump-acct'))||1;
+        state.userPinned=true;
         renderAll();
-        try{el.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_){}
+        try{var sec=document.getElementById('momStrategySec'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
       });
     });
   }

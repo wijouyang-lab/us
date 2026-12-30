@@ -232,36 +232,40 @@
 
     <div class="sec-h" style="margin-bottom:4px">
       <div>
-        <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Active Strategy: <span id="momStrategyName">X16_THERM</span> <span class="mom-pill bull" style="font-size:11px">● LIVE PAPER</span></h2>
+        <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Active Strategy: <span id="momStrategyName">X16_THERM</span> <span id="momLiveBadge" class="mom-pill bull" style="font-size:11px">● LIVE PAPER</span></h2>
         <div id="momStrategyDesc" style="font-size:12px;color:#64748b;margin-top:3px">5-Factor Bidirectional Thermometer + Pollet-Wilson ImpliedCorr + Barra-SemiCov + CTA-MinVar · US-50000-001（1.0x 零杠杆）</div>
       </div>
       <span class="sec-sub" id="momStrategyStatus">—</span>
     </div>
 
+    <div id="momTopAcctBar" style="margin:6px 0 10px"></div>
+
     <div id="momStaleWarn" style="display:none;color:#b00020;font-weight:600;margin:8px 0">STALE_DATA: strategy runtime is older than 48 hours.</div>
 
     <div class="mom-kpis">
       <div class="mom-kpi">
-        <div class="mk-lbl">模拟账户净值 · Equity</div>
+        <div class="mk-lbl" id="momKpiLbl1">模拟账户净值 · Equity</div>
         <div class="mk-val" id="momEquity">—</div>
-        <div class="mk-sub">收益率 <b id="momReturn">—</b> · 已实现 <b id="momRealized">—</b></div>
+        <div class="mk-sub" id="momKpiSub1">收益率 <b id="momReturn">—</b> · 已实现 <b id="momRealized">—</b></div>
       </div>
       <div class="mom-kpi k-green">
-        <div class="mk-lbl">可用现金 · Cash &amp; Orders</div>
+        <div class="mk-lbl" id="momKpiLbl2">可用现金 · Cash &amp; Orders</div>
         <div class="mk-val" id="momCash">—</div>
-        <div class="mk-sub">当前持仓 <b id="momPositions">—</b> 只 · 待成交挂单 <b id="momPending">—</b> 笔</div>
+        <div class="mk-sub" id="momKpiSub2">当前持仓 <b id="momPositions">—</b> 只 · 待成交挂单 <b id="momPending">—</b> 笔</div>
       </div>
       <div class="mom-kpi k-indigo">
-        <div class="mk-lbl">20 年严苛夏普 · Backtest</div>
+        <div class="mk-lbl" id="momKpiLbl3">20 年严苛夏普 · Backtest</div>
         <div class="mk-val" id="momBacktestSharpe">1.270</div>
-        <div class="mk-sub">20Y 收益 <b id="momStrategyReturn">—</b> · Clean PIT <b id="momPitSharpe">1.014</b></div>
+        <div class="mk-sub" id="momKpiSub3">20Y 收益 <b id="momStrategyReturn">—</b> · Clean PIT <b id="momPitSharpe">1.014</b></div>
       </div>
       <div class="mom-kpi k-amber">
-        <div class="mk-lbl">20 年最大回撤 · Risk Guard</div>
+        <div class="mk-lbl" id="momKpiLbl4">20 年最大回撤 · Risk Guard</div>
         <div class="mk-val" id="momStrategyMaxDD">—</div>
-        <div class="mk-sub">风控上限 <b id="momStrategyTarget">—</b> · 1.0x 零杠杆</div>
+        <div class="mk-sub" id="momKpiSub4">风控上限 <b id="momStrategyTarget">—</b> · 1.0x 零杠杆</div>
       </div>
     </div>
+
+    <div id="momOtherAcctBanner" style="display:none;margin:8px 0"></div>
 
     <div class="mom-lights" id="momSignalsStrip"></div>
 
@@ -282,7 +286,7 @@
         </div>
       </div>
       <div class="mom-box" id="momSparkBox">
-        <div class="mom-box-h"><strong>模拟账户净值走势（US-50000-001）</strong><span id="momSparkMeta" style="font-size:12px;color:#64748b">起始本金 $50,000</span></div>
+        <div class="mom-box-h"><strong id="momSparkTitle">模拟账户净值走势（US-50000-001）</strong><span id="momSparkMeta" style="font-size:12px;color:#64748b">起始本金 $50,000</span></div>
         <div id="momSparkChart" style="height:68px;width:100%"></div>
       </div>
     </div>
@@ -775,7 +779,7 @@
 
 <script src="dashboard/dividend_quality.js?v=20261217q"></script>
 
-<script src="dashboard/mom_stop12_5.js?v=20261229m6"></script>
+<script src="dashboard/mom_stop12_5.js?v=20261230p208"></script>
 
 <script src="dashboard/ui_tabs.js?v=20261228p38"></script>
 
