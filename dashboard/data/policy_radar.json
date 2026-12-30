@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T18:35:57Z",
+  "generated_at": "2026-12-30T18:51:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "白宫财政": 14,
-    "关税贸易": 10,
+    "白宫财政": 13,
+    "关税贸易": 11,
     "金融监管": 10,
     "央行讲话": 13,
     "货币政策": 12
   },
-  "high_impact_count": 21,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -41,21 +41,6 @@
       ],
       "impact": "normal",
       "title_zh": "速度、秘密和诡计：特朗普如何颠覆华盛顿以获得他的舞厅 - 《华盛顿邮报》"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "Families Across America Thank President Trump For Trump Accounts - The White House (.gov)",
-      "summary": "Families Across America Thank President Trump For Trump Accounts The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmVaZXRxRnhERHowZFdFU3RveVJjcDV5X1c0WjZ5QXZiR1ZYQ2NHMk4zYktncFRpTk03Q05fVi1sZ1ctUGxEZVJRRXo5Vm9PWVJxWVVRWC03T0hXeG52UGdhQXNTNVNITERGZ3RYOW5zcjFUcFBGaEphcjZyak9PTVNiNERocldGQVBvb1N2aHNidWVsbFlUYlM5WFB5S2s3?oc=5",
-      "published_at": "2026-12-26T17:45:40Z",
-      "date": "2026-12-26",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "美国各地的家庭感谢特朗普总统的特朗普账户 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -117,6 +102,21 @@
       ],
       "impact": "medium",
       "title_zh": "白宫要求各机构执行现有的人工智能法律 - Nextgov/FCW"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NBC 5 Chicago",
+      "title": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds - NBC 5 Chicago",
+      "summary": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds NBC 5 Chicago",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUlB3ZVpueEU5S0hnT0VIbzB2NllqYXhtNzJJUnQ2NGVJMEZJYlhMSlZWeDhmWDNLdE1sUTNzVXFmVkJQYk43ZmxvRmNVTjVPTUpYSFlXVk42b0NKUEVQcFZfUDYxanNNb0EweHBETVl0cU1jaklRM1VMWUh1NDVyQl8zaGo1SXZ0aS1rbWRjTUt2Q1RZSEhveXZ4RzZpYlY1VFNYYkhJVENZUEgzZEtBaXVMdDlGQm42b1RJMnNUQUdVdzlhdThTZGd4RmfSAdQBQVVfeXFMUEJJUXZRWm1tZlN5NnI3WE1HNjNqS0tEcDh2Q2pwMHhJOFR6aERGQW9hTE1kQm1BU0RiVnB4bk5WOGZQMHdvam9qWlUzS3R2RkJFc1lrRWpNcnpBT2doQ19kU0xzVW13ZnQwS3FJWkh3cTB4Q0I0SUloX1VEUF81RC1hdHhPa2xOVGdaZTNxN0ZFSzJsb3JzYjNSTEgyTENtR2Y1UXJzRzdHUGxPaHA2M2d2b1M1aGpBYVJpNnRhTkVOeGlTNEpqcDAyR2NGbDVsNm5ieDY?oc=5",
+      "published_at": "2026-12-22T15:52:51Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "Costco 在收到 4.89 亿美元关税退款后对粉丝喜爱的产品降价 - NBC 5 芝加哥"
     },
     {
       "category": "whitehouse_tariff",
