@@ -1,0 +1,231 @@
+{
+  "schema": "zsf291_v4_tri_intraday_and_semi_erc.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T17:05:09Z",
+  "status": "SHADOW_RESEARCH_ONLY_DO_NOT_MODIFY_FROZEN_X16_THERM",
+  "v4_tri_intraday_audit": {
+    "trade_count_all": 98,
+    "win_rate_all_pct": 64.3,
+    "payoff_rr_all": 6.98,
+    "win_rate_oos_pct": 63.6,
+    "payoff_rr_oos": 9.62,
+    "ban_top3_tickers": [
+      "AMAT",
+      "LRCX",
+      "NVDA"
+    ],
+    "ban_top3_0b_oos": 0.794,
+    "ban_top3_raw_10y": 0.91,
+    "live_top15": [
+      {
+        "rank": 1,
+        "ticker": "CRWD",
+        "weight_pct": 12.0,
+        "score": 2.052
+      },
+      {
+        "rank": 2,
+        "ticker": "FTNT",
+        "weight_pct": 9.12,
+        "score": 1.876
+      },
+      {
+        "rank": 3,
+        "ticker": "PLTR",
+        "weight_pct": 11.32,
+        "score": 1.867
+      },
+      {
+        "rank": 4,
+        "ticker": "MRNA",
+        "weight_pct": 5.57,
+        "score": 1.765
+      },
+      {
+        "rank": 5,
+        "ticker": "NTAP",
+        "weight_pct": 6.49,
+        "score": 1.703
+      },
+      {
+        "rank": 6,
+        "ticker": "PANW",
+        "weight_pct": 6.17,
+        "score": 1.699
+      },
+      {
+        "rank": 7,
+        "ticker": "REGN",
+        "weight_pct": 9.81,
+        "score": 1.681
+      },
+      {
+        "rank": 8,
+        "ticker": "AAPL",
+        "weight_pct": 12.0,
+        "score": 1.595
+      },
+      {
+        "rank": 9,
+        "ticker": "ANET",
+        "weight_pct": 3.03,
+        "score": 1.526
+      },
+      {
+        "rank": 10,
+        "ticker": "FFIV",
+        "weight_pct": 3.06,
+        "score": 1.523
+      },
+      {
+        "rank": 11,
+        "ticker": "VRSN",
+        "weight_pct": 9.97,
+        "score": 1.516
+      },
+      {
+        "rank": 12,
+        "ticker": "INCY",
+        "weight_pct": 5.35,
+        "score": 1.489
+      },
+      {
+        "rank": 13,
+        "ticker": "ADSK",
+        "weight_pct": 3.99,
+        "score": 1.461
+      },
+      {
+        "rank": 14,
+        "ticker": "IDXX",
+        "weight_pct": 1.49,
+        "score": 1.338
+      },
+      {
+        "rank": 15,
+        "ticker": "AMD",
+        "weight_pct": 0.63,
+        "score": 1.307
+      }
+    ]
+  },
+  "weights_all_semi_erc": {
+    "US_V4_ML4": 0.1202,
+    "ADR_DUAL": 0.1544,
+    "QMJ_IDX": 0.124,
+    "HAVEN_V7B": 0.26,
+    "P96A_AW": 0.0737,
+    "E9_V2B": 0.1136,
+    "CRISIS_LO": 0.12,
+    "CR1_BTC": 0.0341
+  },
+  "weights_trad_hrp": {
+    "US_V4_ML4": 0.0955,
+    "ADR_DUAL": 0.18,
+    "QMJ_IDX": 0.1091,
+    "HAVEN_V7B": 0.28,
+    "P96A_AW": 0.0917,
+    "E9_V2B": 0.1037,
+    "CRISIS_LO": 0.14
+  },
+  "frontier_results_mc10k": [
+    {
+      "name": "ZSF291_TRAD_HRP (0%Cry 0-Opt 1.0x)",
+      "is_sr": 1.97,
+      "oos_sr": 1.856,
+      "full_sr": 1.914,
+      "cagr_pct": 6.86,
+      "mdd_pct": -1.73,
+      "calmar": 3.97,
+      "sortino": 2.48,
+      "dsr_n291_pct": 99.9,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.61,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF291_ALL_LW_ERC (+BTC 0-Opt 1.0x)",
+      "is_sr": 2.304,
+      "oos_sr": 1.827,
+      "full_sr": 2.076,
+      "cagr_pct": 7.61,
+      "mdd_pct": -1.98,
+      "calmar": 3.83,
+      "sortino": 2.74,
+      "dsr_n291_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.8,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF291_ALL_SEMI_ERC (+BTC 0-Opt 1x)",
+      "is_sr": 2.353,
+      "oos_sr": 1.819,
+      "full_sr": 2.098,
+      "cagr_pct": 7.78,
+      "mdd_pct": -2.0,
+      "calmar": 3.88,
+      "sortino": 2.78,
+      "dsr_n291_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -2.86,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF291_ALL_IS (+BTC Shrink 1.0x)",
+      "is_sr": 2.532,
+      "oos_sr": 1.589,
+      "full_sr": 2.09,
+      "cagr_pct": 9.37,
+      "mdd_pct": -2.67,
+      "calmar": 3.51,
+      "sortino": 2.84,
+      "dsr_n291_pct": 100.0,
+      "win_years": "10/10",
+      "crisis25x_p95_dd": -3.89,
+      "std_p_gt20": 0.0
+    },
+    {
+      "name": "ZSF291_ALL_SEMI_ERC (3.0x IBKR)",
+      "is_sr": 1.955,
+      "oos_sr": 1.375,
+      "full_sr": 1.679,
+      "cagr_pct": 15.35,
+      "mdd_pct": -6.87,
+      "calmar": 2.23,
+      "sortino": 2.23,
+      "dsr_n291_pct": 99.0,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -10.85,
+      "std_p_gt20": 0.01
+    },
+    {
+      "name": "ZSF291_ALL_IS (3.0x IBKR)",
+      "is_sr": 2.232,
+      "oos_sr": 1.241,
+      "full_sr": 1.769,
+      "cagr_pct": 20.41,
+      "mdd_pct": -8.74,
+      "calmar": 2.33,
+      "sortino": 2.41,
+      "dsr_n291_pct": 99.6,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -14.17,
+      "std_p_gt20": 0.34
+    },
+    {
+      "name": "GLB2_V4 (30%V4 + 20%ADR + 50%CR 0M)",
+      "is_sr": 1.157,
+      "oos_sr": 1.266,
+      "full_sr": 1.208,
+      "cagr_pct": 15.75,
+      "mdd_pct": -15.67,
+      "calmar": 1.01,
+      "sortino": 1.6,
+      "dsr_n291_pct": 81.8,
+      "win_years": "9/10",
+      "crisis25x_p95_dd": -23.08,
+      "std_p_gt20": 4.32
+    }
+  ]
+}
