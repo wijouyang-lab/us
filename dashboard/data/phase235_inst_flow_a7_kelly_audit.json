@@ -1,0 +1,380 @@
+{
+  "schema": "phase235_inst_flow_a7_kelly_audit.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-30T15:46:18Z",
+  "law11_a7_forensic": {
+    "name": "A7_DVOL252+AMIHUD+GPA+OPM_K15 (Quarterly Pareto)",
+    "annual_one_way_turnover_pct": 254.8,
+    "top10_pnl_attribution": [
+      {
+        "ticker": "APP",
+        "sector": "Communication Services",
+        "cum_contrib_pct": 42.6
+      },
+      {
+        "ticker": "WDC",
+        "sector": "Information Technology",
+        "cum_contrib_pct": 31.0
+      },
+      {
+        "ticker": "NVDA",
+        "sector": "Information Technology",
+        "cum_contrib_pct": 25.5
+      },
+      {
+        "ticker": "LITE",
+        "sector": "Information Technology",
+        "cum_contrib_pct": 21.8
+      },
+      {
+        "ticker": "TSLA",
+        "sector": "Consumer Discretionary",
+        "cum_contrib_pct": 20.7
+      },
+      {
+        "ticker": "XYZ",
+        "sector": "Financials",
+        "cum_contrib_pct": 18.6
+      },
+      {
+        "ticker": "VRT",
+        "sector": "Industrials",
+        "cum_contrib_pct": 17.9
+      },
+      {
+        "ticker": "BE",
+        "sector": "Industrials",
+        "cum_contrib_pct": 16.0
+      },
+      {
+        "ticker": "MU",
+        "sector": "Information Technology",
+        "cum_contrib_pct": 15.8
+      },
+      {
+        "ticker": "TPR",
+        "sector": "Consumer Discretionary",
+        "cum_contrib_pct": 13.5
+      }
+    ],
+    "live_2026_12_29_top15": [
+      {
+        "rank": 1,
+        "ticker": "MRNA",
+        "sector": "Health Care",
+        "weight_pct": 9.41,
+        "score": 2.312
+      },
+      {
+        "rank": 2,
+        "ticker": "VRSN",
+        "sector": "Information Technology",
+        "weight_pct": 29.09,
+        "score": 2.131
+      },
+      {
+        "rank": 3,
+        "ticker": "PTC",
+        "sector": "Information Technology",
+        "weight_pct": 4.69,
+        "score": 1.851
+      },
+      {
+        "rank": 4,
+        "ticker": "ABBV",
+        "sector": "Health Care",
+        "weight_pct": 13.0,
+        "score": 1.798
+      },
+      {
+        "rank": 5,
+        "ticker": "EOG",
+        "sector": "Energy",
+        "weight_pct": 7.14,
+        "score": 1.713
+      },
+      {
+        "rank": 6,
+        "ticker": "KVUE",
+        "sector": "Consumer Staples",
+        "weight_pct": 12.41,
+        "score": 1.686
+      },
+      {
+        "rank": 7,
+        "ticker": "MTD",
+        "sector": "Health Care",
+        "weight_pct": 6.08,
+        "score": 1.614
+      },
+      {
+        "rank": 8,
+        "ticker": "WST",
+        "sector": "Health Care",
+        "weight_pct": 5.72,
+        "score": 1.611
+      },
+      {
+        "rank": 9,
+        "ticker": "MPC",
+        "sector": "Energy",
+        "weight_pct": 2.52,
+        "score": 1.537
+      },
+      {
+        "rank": 10,
+        "ticker": "YUM",
+        "sector": "Consumer Discretionary",
+        "weight_pct": 3.53,
+        "score": 1.47
+      },
+      {
+        "rank": 11,
+        "ticker": "GWW",
+        "sector": "Industrials",
+        "weight_pct": 2.94,
+        "score": 1.452
+      },
+      {
+        "rank": 12,
+        "ticker": "STX",
+        "sector": "Information Technology",
+        "weight_pct": 0.7,
+        "score": 1.436
+      },
+      {
+        "rank": 13,
+        "ticker": "BIIB",
+        "sector": "Health Care",
+        "weight_pct": 1.02,
+        "score": 1.385
+      },
+      {
+        "rank": 14,
+        "ticker": "DELL",
+        "sector": "Information Technology",
+        "weight_pct": 0.47,
+        "score": 1.38
+      },
+      {
+        "rank": 15,
+        "ticker": "PM",
+        "sector": "Consumer Staples",
+        "weight_pct": 1.28,
+        "score": 1.338
+      }
+    ]
+  },
+  "long_only_barbells_mc10k": [
+    {
+      "name": "BENCH: STATIC50_DUALSAT + 50_CRISIS",
+      "is_sr": 1.36,
+      "oos_sr": 1.39,
+      "full_sr": 1.37,
+      "cagr_pct": 19.6,
+      "mdd_pct": -14.8,
+      "calmar": 1.32,
+      "y2022_pct": 3.3,
+      "win_years": "10/10",
+      "std_p_gt20": 5.28,
+      "crisis25x_p_gt20": 13.74
+    },
+    {
+      "name": "PIT2Y_B1: 50% A7_PIT2Y + 50% CRISIS",
+      "is_sr": 0.75,
+      "oos_sr": 0.93,
+      "full_sr": 0.84,
+      "cagr_pct": 13.2,
+      "mdd_pct": -19.8,
+      "calmar": 0.66,
+      "y2022_pct": 8.6,
+      "win_years": "10/10",
+      "std_p_gt20": 21.84,
+      "crisis25x_p_gt20": 32.85
+    },
+    {
+      "name": "PIT2Y_B2: 45% A7_PIT2Y + 55% CRISIS",
+      "is_sr": 0.75,
+      "oos_sr": 0.95,
+      "full_sr": 0.86,
+      "cagr_pct": 12.4,
+      "mdd_pct": -17.7,
+      "calmar": 0.7,
+      "y2022_pct": 8.4,
+      "win_years": "10/10",
+      "std_p_gt20": 13.07,
+      "crisis25x_p_gt20": 20.58
+    },
+    {
+      "name": "PIT2Y_B3: 25% A7_PIT2Y+25%DUAL+50%CR",
+      "is_sr": 1.09,
+      "oos_sr": 1.23,
+      "full_sr": 1.16,
+      "cagr_pct": 16.4,
+      "mdd_pct": -16.7,
+      "calmar": 0.98,
+      "y2022_pct": 6.0,
+      "win_years": "10/10",
+      "std_p_gt20": 7.98,
+      "crisis25x_p_gt20": 17.25
+    },
+    {
+      "name": "FULL_B4:  50% A7_CAP15 + 50% CRISIS",
+      "is_sr": 1.27,
+      "oos_sr": 1.38,
+      "full_sr": 1.32,
+      "cagr_pct": 23.5,
+      "mdd_pct": -20.4,
+      "calmar": 1.15,
+      "y2022_pct": 6.1,
+      "win_years": "10/10",
+      "std_p_gt20": 26.36,
+      "crisis25x_p_gt20": 41.47
+    }
+  ],
+  "m225_kelly_margin_frontier_mc10k": [
+    {
+      "name": "M225_TRAD 1.0x (Zero Margin)",
+      "is_sr": 2.23,
+      "oos_sr": 2.0,
+      "full_sr": 2.12,
+      "cagr_pct": 7.9,
+      "vol_pct": 2.4,
+      "mdd_pct": -2.4,
+      "calmar": 3.24,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -3.59
+    },
+    {
+      "name": "M225_TRAD 1.5x (IBKR +150bps)",
+      "is_sr": 2.04,
+      "oos_sr": 1.77,
+      "full_sr": 1.91,
+      "cagr_pct": 9.9,
+      "vol_pct": 3.7,
+      "mdd_pct": -3.8,
+      "calmar": 2.57,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -5.86
+    },
+    {
+      "name": "M225_TRAD 2.0x (IBKR +150bps)",
+      "is_sr": 1.95,
+      "oos_sr": 1.66,
+      "full_sr": 1.81,
+      "cagr_pct": 11.9,
+      "vol_pct": 4.9,
+      "mdd_pct": -5.3,
+      "calmar": 2.23,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -8.17
+    },
+    {
+      "name": "M225_TRAD 3.0x (IBKR +150bps)",
+      "is_sr": 1.85,
+      "oos_sr": 1.55,
+      "full_sr": 1.71,
+      "cagr_pct": 15.9,
+      "vol_pct": 7.3,
+      "mdd_pct": -8.2,
+      "calmar": 1.93,
+      "win_years": "9/10",
+      "std_p_gt20": 0.1,
+      "crisis25x_p95_dd": -12.87
+    },
+    {
+      "name": "M225_TRAD 3.0x (Retail +250bps)",
+      "is_sr": 1.6,
+      "oos_sr": 1.25,
+      "full_sr": 1.43,
+      "cagr_pct": 13.6,
+      "vol_pct": 7.3,
+      "mdd_pct": -8.9,
+      "calmar": 1.52,
+      "win_years": "9/10",
+      "std_p_gt20": 0.14,
+      "crisis25x_p95_dd": -13.93
+    },
+    {
+      "name": "M225_TRAD VolTgt 10% (Cap 3.0x)",
+      "is_sr": 1.78,
+      "oos_sr": 1.55,
+      "full_sr": 1.67,
+      "cagr_pct": 15.2,
+      "vol_pct": 7.1,
+      "mdd_pct": -8.1,
+      "calmar": 1.87,
+      "win_years": "9/10",
+      "std_p_gt20": 0.08,
+      "crisis25x_p95_dd": -12.57
+    },
+    {
+      "name": "M225_ALL  1.0x (Zero Margin)",
+      "is_sr": 2.71,
+      "oos_sr": 1.98,
+      "full_sr": 2.37,
+      "cagr_pct": 9.3,
+      "vol_pct": 2.7,
+      "mdd_pct": -2.6,
+      "calmar": 3.55,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -3.4
+    },
+    {
+      "name": "M225_ALL  2.0x (IBKR +150bps)",
+      "is_sr": 2.45,
+      "oos_sr": 1.67,
+      "full_sr": 2.09,
+      "cagr_pct": 14.6,
+      "vol_pct": 5.4,
+      "mdd_pct": -5.8,
+      "calmar": 2.53,
+      "win_years": "10/10",
+      "std_p_gt20": 0.0,
+      "crisis25x_p95_dd": -7.71
+    },
+    {
+      "name": "M225_ALL  3.0x (IBKR +150bps)",
+      "is_sr": 2.37,
+      "oos_sr": 1.56,
+      "full_sr": 2.0,
+      "cagr_pct": 20.2,
+      "vol_pct": 8.1,
+      "mdd_pct": -8.9,
+      "calmar": 2.27,
+      "win_years": "9/10",
+      "std_p_gt20": 0.01,
+      "crisis25x_p95_dd": -12.05
+    },
+    {
+      "name": "M225_ALL  3.0x (Retail +250bps)",
+      "is_sr": 2.15,
+      "oos_sr": 1.28,
+      "full_sr": 1.75,
+      "cagr_pct": 17.8,
+      "vol_pct": 8.1,
+      "mdd_pct": -9.6,
+      "calmar": 1.85,
+      "win_years": "9/10",
+      "std_p_gt20": 0.09,
+      "crisis25x_p95_dd": -12.98
+    },
+    {
+      "name": "M225_ALL  VolTgt 10% (Cap 3.0x)",
+      "is_sr": 2.36,
+      "oos_sr": 1.57,
+      "full_sr": 1.98,
+      "cagr_pct": 19.0,
+      "vol_pct": 7.6,
+      "mdd_pct": -8.9,
+      "calmar": 2.14,
+      "win_years": "9/10",
+      "std_p_gt20": 0.02,
+      "crisis25x_p95_dd": -11.67
+    }
+  ]
+}
