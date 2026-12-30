@@ -1,12 +1,41 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-30T16:36:49Z",
+  "generated_at": "2026-12-30T16:51:43Z",
   "market_news": [
+    {
+      "headline": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Street awaits Fed minutes: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+      "datetime": 1798649348,
+      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
+    },
     {
       "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
-      "datetime": 1798648566,
+      "datetime": 1798648740,
       "summary": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
       "sentiment": "neutral",
       "market_relevant": true,
@@ -34,27 +63,15 @@
       "sector_impacts": []
     },
     {
-      "headline": "Stocks fall as traders brace for Fed minutes: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
-      "datetime": 1798646975,
-      "summary": "The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period.",
-      "sentiment": "bullish",
+      "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
+      "datetime": 1798646746,
+      "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
+      "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        }
-      ]
+      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
+      "sector_impacts": []
     },
     {
       "headline": "Restaurant bankruptcies hit record high in 2026",
@@ -149,17 +166,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "随着人工智能股票在美联储会议纪要前复苏，标准普尔 500 指数和纳斯达克指数开盘走高",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
-      "datetime": 1798641288,
-      "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
       "sector_impacts": []
     },
     {
@@ -965,10 +971,15 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Stree",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bullish",
             "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
@@ -1004,7 +1015,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "title": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Stree",
             "reason": "工业/军工/航空利好催化"
           }
         ]
@@ -1055,7 +1066,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "title": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Stree",
             "reason": "科技/半导体利好催化"
           },
           {
@@ -1087,10 +1098,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 0,
-        "net_score": 2,
+        "net_score": 3,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Stree",
+            "reason": "金融/券商利好催化"
+          },
           {
             "dir": "bullish",
             "title": "Fundstrat 的 Tom Lee 表示 2027 年美联储可能不会像华尔街想象的那么鹰派，从而提振股市",
@@ -1128,7 +1144,7 @@
         "sample_headlines": [
           {
             "dir": "bullish",
-            "title": "Stocks fall as traders brace for Fed minutes: Live updates",
+            "title": "Stocks fall for a third day as SpaceX pressures tech trade; Wall Stree",
             "reason": "工业/军工/航空利好催化"
           }
         ]
