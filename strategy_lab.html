@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–300 里程碑终极研究殿堂 · ZSF-300 零幸存/零择日/零事后视界 (DSR 100%) · 二十三大铁律</h2>
-      <div class="muted small" id="p232Meta">300 轮实证完结 · 严禁入选前买股(age≥730) + 三批交错去择日运气 + 逐年扩张步进验证 · DSR(N=300)=100% · MinTRL=2.4年（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–330 终极研究殿堂 · ZSF-320 实盘影子账本 / 十年零衰减验证 (2025-26 HRP 1.93) / 二十八大铁律</h2>
+      <div class="muted small" id="p232Meta">330 轮实证 · 严禁入选前买股(age≥730) + 静默期机构隐蔽吸筹(盲测1.10) + 2026前向影子跟踪 · DSR=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1669,13 +1669,15 @@ function initCurveChart(race){
     fetch('./dashboard/data/zsf285_apex_upgrade_audit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf291_v4_tri_intraday_and_semi_erc.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf300_grand_monument_execution_sheet.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300])=>{
+    fetch('./dashboard/data/zsf320_live_shadow_ledger.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
     const z8Map={}; ((p285&&p285.frontier_results_mc10k)||[]).forEach(x=>{z8Map[x.name]=x;});
     const z91Map={}; ((p291&&p291.frontier_results_mc10k)||[]).forEach(x=>{z91Map[x.name]=x;});
     const z300Map={}; ((p300&&p300.frontier_results_mc10k)||[]).forEach(x=>{z300Map[x.name]=x;});
+    const shMap={}; ((p320&&p320.shadow_trackers_2026)||[]).forEach(x=>{shMap[x.id]=x;});
     const wfAll=z300Map['WF_EXPAND_ALL_SEMI (Zero-IS-Hindsight)']||{};
     const wfTr=z300Map['WF_EXPAND_TRAD_HRP (Zero-IS-Hindsight)']||{};
     const upg8s=z300Map['UPG8_6ACCT_SHIELD (Acct#1 X16 Frozen!)']||{};
@@ -1728,28 +1730,31 @@ function initCurveChart(race){
       {n:'WF_EXPAND_TRAD_HRP (0%币步进!)',o:wfTr.oos_sr??1.80,f:wfTr.full_sr??1.83,m:`${wfTr.mdd_pct??-1.8}%`},
       {n:'UPG8 6户严PIT防弹 (X16冻结!)',o:upg8s.oos_sr??1.43,f:upg8s.full_sr??1.43,m:`${upg8s.mdd_pct??-6.2}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
+    const v5Sh=shMap['V5_TRI_SEMIVOL_LO']||{};
+    const glb4Sh=shMap['GLB4_V5_BARBELL_1X']||{};
+    const cashSh=shMap['CASH_ALL_SEMI_1X']||{};
     const b2Rows=[
-      {n:'V4_TRI_INTRADAY 严PIT王',w:'64.3%',r:'1:6.98',t:`+31.2% · 0B 1.01 · ${v4Top}`},
-      {n:'ML4 严PIT隔离非线性ML',w:'+31.0%',r:'0B OOS 1.12',t:'6核心特征精简律 · RD×日内C/O'},
-      {n:'ADR双周期 非美日内C/O',w:'OOS 0.92',r:'10Y 0.89',t:adrTop},
-      {n:'GLB2_V4 30美V4+20ADR+50CR',w:'+15.8%',r:'破20% 4.3%',t:'Calmar 1.01 · 零保证金零做空'},
-      {n:'UPG7 6户严PIT防弹 (SR 1.26)',w:'+16.4%',r:'-11.8%',t:`击穿-20%仅1.7% · 金字塔:${pyrHit}`}
+      {n:'V5_TRI_SEMIVOL 严PIT王',w:`26年+${v5Sh.ytd_2026_return_pct??107.2}%`,r:'纯多1.07/0B 1.03',t:`静默期吸筹0B盲测1.10 · ${v4Top}`},
+      {n:'GLB4_V5 全球纯多杠铃(0M)',w:`26年+${glb4Sh.ytd_2026_return_pct??33.2}%`,r:'盲测1.29/MDD-7.4%',t:'30%V5 + 20%ADR + 50%CRISIS_IVP'},
+      {n:'CASH_ALL_SEMI 纯现金户',w:`26年+${cashSh.ytd_2026_return_pct??10.0}%`,r:'10Y 1.53/10/10胜',t:'0做空·0期权·0杠杆 · 破-20%概率0.0%'},
+      {n:'ML4 严PIT隔离非线性ML',w:'+31.0%',r:'0B OOS 1.12',t:'6核心特征精简律 · 25-26加速至1.18'},
+      {n:'UPG8 6户严PIT防弹 (SR 1.43)',w:'+10.5%',r:'-6.2% (0%破20%)',t:`1号X16冻结 · 2025-26 HRP 1.93零衰减`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
       '①⑩ RSP等权对冲23/23全胜；做空RSP完胜做空垃圾股',
-      '②⑥ 动量破上限(+38.3%) vs 基本面限行业≤20%；反紧止损才破>50%×1:2',
-      '③⑨⑰㉑ 主权VRP V7B 4腿反波平价+(^SKEW≥125 & ^VVIX≤120)交错21DTE→盲测1.568',
-      '④⑤ BSC 63日无杠杆降波；Arnott严禁买<2Y新股；静态杠杆胜双层动态波动目标',
-      '⑦⑫⑱ 正交静态ERC四象限全胜(1.70–3.31)，完胜一切宏观/离散度/因子动量择时',
-      '⑧⑪㉒ 三周期日内C/O(252/126/63)+SEC创新堡垒→V4严PIT纯多1.05/0B 1.01全破1',
-      '⑬⑭⑮⑯⑳ 下行半协方差SEMI-ERC零优化破2.10；0%币HRP_WARD盲测1.86/Calmar 3.97',
-      '⑲㉓ CRISIS_IVP完胜付费Put；季调税后胜370d延税；SEC财报后调仓(1.09)+3批交错去运气'
+      '②⑥㉔ 动量破上限；反紧止损才破>50%×1:2；MAD-Z保留右尾完胜GaussRank',
+      '③⑨⑰㉑ 主权VRP V7B 4腿反波平价+(^SKEW≥125 & ^VVIX≤120)16格高原→25-26达2.12',
+      '④⑤㉖ BSC 63日降波；严禁<2Y新股；$25K整股零损；延迟10日TWAP零衰减',
+      '⑦⑫⑯⑱ 静态零优化SEMI-ERC/HRP四象限全胜，完胜宏观择时与Black-Litterman',
+      '⑧⑪㉒㉗㉘ 静默期机构吸筹(去8K盲测1.10)+个股下行半波V5(1.07/+32.1%)',
+      '⑬⑭⑮⑳㉕ 崩盘日尾部相关性仅+0.150(Δ+0.01)；SEMI-ERC 2.10；0%币HRP 1.92',
+      '⑲㉓ CRISIS_IVP完胜付费Put；季调税后胜370d延税；SEC财报后调仓(1.09)'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 300轮巅峰 ZSF-300 / 步进 &amp; UPG8</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">DSR(N=300)=<strong>100%</strong> · MinTRL=<strong>2.4年</strong> · 9/9参数高原稳健</div></div>
-      <div class="attr-box"><h3>🎯 V4_TRI / 隔离ML4 / 全球ADR / GLB2</h3><table><thead><tr><th>引擎/蓝图</th><th>胜率/年化</th><th>盈亏比/风控</th><th>实时前4/说明</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 300 轮实证「二十三大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 330轮巅峰 ZSF-320 / 步进 &amp; UPG8</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">DSR(N=320)=<strong>100%</strong> · 崩盘日相关性Δ<strong>+0.010</strong> · 25-26 HRP <strong>1.93</strong></div></div>
+      <div class="attr-box"><h3>🎯 2026 影子账本 · V5 / GLB4 / 纯现金户</h3><table><thead><tr><th>引擎/蓝图</th><th>2026/年化</th><th>关键风控/夏普</th><th>实盘核心要点</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
+      <div class="attr-box"><h3>📜 330 轮实证「二十八大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
