@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T18:21:00Z",
+  "generated_at": "2026-12-30T18:35:57Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,33 +16,17 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 11,
     "白宫财政": 14,
+    "关税贸易": 10,
     "金融监管": 10,
     "央行讲话": 13,
     "货币政策": 12
   },
-  "high_impact_count": 22,
+  "high_impact_count": 21,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NPR",
-      "title": "Over 1,000 small businesses ask new Democrat-led Congress for tariff relief - NPR",
-      "summary": "Over 1,000 small businesses ask new Democrat-led Congress for tariff relief NPR",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTjNSQmQ0OGlmeUJmQVJIVE4tTVdPQk01d2ZFbE5CMzUza3R4ZndRQ0phOUJDS29OSm9fS3czSTBnTVBObU9YMEJkVE9uUHNFZV91X3k3VlZubDNVNEJta2VkaUwwSTFCNnFkUUxYRkRGNGt4bDZZMDd0NnU1YllkbERtNHZ1ckhQLWUyRWRGX2RMV19meTQtellsbzAwZFR0UHRtWDViSjlPclIxY1JEZENhbDlVZkpHMU9iTg?oc=5",
-      "published_at": "2026-12-30T09:43:15Z",
-      "date": "2026-12-30",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "超过 1,000 家小企业要求民主党领导的新国会减免关税 - NPR"
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -57,6 +41,21 @@
       ],
       "impact": "normal",
       "title_zh": "速度、秘密和诡计：特朗普如何颠覆华盛顿以获得他的舞厅 - 《华盛顿邮报》"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "Families Across America Thank President Trump For Trump Accounts - The White House (.gov)",
+      "summary": "Families Across America Thank President Trump For Trump Accounts The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmVaZXRxRnhERHowZFdFU3RveVJjcDV5X1c0WjZ5QXZiR1ZYQ2NHMk4zYktncFRpTk03Q05fVi1sZ1ctUGxEZVJRRXo5Vm9PWVJxWVVRWC03T0hXeG52UGdhQXNTNVNITERGZ3RYOW5zcjFUcFBGaEphcjZyak9PTVNiNERocldGQVBvb1N2aHNidWVsbFlUYlM5WFB5S2s3?oc=5",
+      "published_at": "2026-12-26T17:45:40Z",
+      "date": "2026-12-26",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "美国各地的家庭感谢特朗普总统的特朗普账户 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -103,21 +102,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统签署 2026 年农业法案成为法律 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
-      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
-      "published_at": "2026-12-22T21:17:32Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -179,6 +163,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
+      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
+      "published_at": "2026-12-22T08:00:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
