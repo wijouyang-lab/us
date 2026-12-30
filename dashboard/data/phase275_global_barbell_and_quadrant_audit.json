@@ -1,0 +1,52 @@
+{
+  "schema": "phase275_global_barbell_quadrant_tail_tax.v1",
+  "generated_at": "2026-12-30T17:00:00Z",
+  "status": "SHADOW_RESEARCH_ONLY_DO_NOT_MODIFY_FROZEN_X16_THERM",
+  "global_long_only_barbell_glb1": {
+    "name": "GLB1: 30% US_V3_PIT + 20% ADR_DUAL + 50% CRISIS_V1",
+    "leverage": 1.0,
+    "shorting": false,
+    "pre_inclusion_survivorship": false,
+    "is_sharpe": 1.12,
+    "oos_sharpe": 1.22,
+    "full_10y_sharpe": 1.17,
+    "cagr_pct": 15.1,
+    "mdd_pct": -16.0,
+    "calmar": 0.95,
+    "bear_2022_pct": -4.5,
+    "win_years": "9/10",
+    "mc10k_std_prob_gt20_dd_pct": 4.8,
+    "mc10k_crisis25x_prob_gt20_dd_pct": 12.2,
+    "mc10k_prob_5y_loss_pct": 0.1
+  },
+  "zsf265_all_erc_four_macro_quadrants": {
+    "Q1_GOLDILOCKS": {"days": 441, "erc_sharpe": 2.05},
+    "Q2_REFLATION": {"days": 1424, "erc_sharpe": 1.70},
+    "Q3_STAGFLATION": {"days": 243, "erc_sharpe": 2.13},
+    "Q4_DEFLATION": {"days": 403, "erc_sharpe": 3.31},
+    "static_erc_oos_sharpe": 1.81,
+    "best_macro_timer_oos_sharpe": 1.76
+  },
+  "tail_hedge_audit_zsf265_3x": {
+    "unhedged_3x": {"oos_sr": 1.24, "full_sr": 1.76, "cagr_pct": 20.8, "mdd_pct": -8.7, "crisis25x_p95_dd_pct": -14.6},
+    "put_1pct_12otm": {"oos_sr": 1.14, "full_sr": 1.66, "cagr_pct": 19.6, "mdd_pct": -8.4, "crisis25x_p95_dd_pct": -15.2},
+    "put_2pct_12otm": {"oos_sr": 0.99, "full_sr": 1.44, "cagr_pct": 18.4, "mdd_pct": -13.4, "crisis25x_p95_dd_pct": -17.8},
+    "crisis_v1_25x_plus_15pct": {"oos_sr": 1.28, "full_sr": 1.78, "cagr_pct": 18.3, "mdd_pct": -7.7, "crisis25x_p95_dd_pct": -12.1}
+  },
+  "after_tax_fifo_audit_v3_pit": {
+    "quarterly_standard": {"pre_tax_cagr_pct": 28.35, "after_tax_cagr_pct": 20.80, "ltcg_share_pct": 45.9, "after_tax_sharpe": 0.78},
+    "quarterly_366d_buffer": {"pre_tax_cagr_pct": 26.21, "after_tax_cagr_pct": 19.20, "ltcg_share_pct": 46.6, "after_tax_sharpe": 0.74},
+    "semiannual_366d_buffer": {"pre_tax_cagr_pct": 24.82, "after_tax_cagr_pct": 19.42, "ltcg_share_pct": 68.9, "after_tax_sharpe": 0.72},
+    "annual_370d_100pct_ltcg": {"pre_tax_cagr_pct": 20.63, "after_tax_cagr_pct": 16.88, "ltcg_share_pct": 100.0, "after_tax_sharpe": 0.65}
+  },
+  "rejected_phases_266_274": [
+    "P266_SEC_8K_PEAD",
+    "P267_LO_MACKINLAY_VR5",
+    "P268_COSKEW_BETA_CONVEXITY",
+    "P269_E10_BIDIR_INDEX_VRP",
+    "P271_HAVEN_V8_IEI_FX_METALS_EXPANSION",
+    "P272_ADR_PURE_PRICE_PURGED_ML",
+    "P273_CSD_CORRELATION_TIMING",
+    "P274_MACRO_QUADRANT_TIMING"
+  ]
+}
