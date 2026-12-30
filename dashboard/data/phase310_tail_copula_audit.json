@@ -1,0 +1,49 @@
+{
+  "schema": "phase310_tail_copula_audit.v1",
+  "generated_at": "2026-12-30T17:14:46Z",
+  "spy_worst_5pct_threshold_pct": -1.7,
+  "avg_pairwise_corr_normal": 0.1393,
+  "avg_pairwise_corr_crash5": 0.1497,
+  "pillar_crash_behavior": {
+    "US_V4AB_ML4": {
+      "crash5_mean_daily_pct": -0.1151,
+      "corr_spy_all": 0.215,
+      "corr_spy_crash5": -0.303
+    },
+    "ADR_DUAL": {
+      "crash5_mean_daily_pct": -0.1799,
+      "corr_spy_all": 0.233,
+      "corr_spy_crash5": 0.398
+    },
+    "QMJ_IDX": {
+      "crash5_mean_daily_pct": -0.2542,
+      "corr_spy_all": 0.355,
+      "corr_spy_crash5": -0.286
+    },
+    "HAVEN_V7B": {
+      "crash5_mean_daily_pct": -0.0348,
+      "corr_spy_all": 0.11,
+      "corr_spy_crash5": 0.209
+    },
+    "P96A_AW": {
+      "crash5_mean_daily_pct": -0.6151,
+      "corr_spy_all": 0.566,
+      "corr_spy_crash5": -0.057
+    },
+    "E9_V2B": {
+      "crash5_mean_daily_pct": -0.1802,
+      "corr_spy_all": 0.166,
+      "corr_spy_crash5": -0.522
+    },
+    "CRISIS_IVP": {
+      "crash5_mean_daily_pct": 0.2228,
+      "corr_spy_all": -0.251,
+      "corr_spy_crash5": 0.253
+    },
+    "CR1_BTC": {
+      "crash5_mean_daily_pct": -0.0655,
+      "corr_spy_all": 0.073,
+      "corr_spy_crash5": 0.172
+    }
+  }
+}
