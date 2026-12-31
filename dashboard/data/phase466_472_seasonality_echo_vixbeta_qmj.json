@@ -1,0 +1,156 @@
+{
+  "schema": "phase466_472.v1",
+  "generated_at": "2026-12-31T05:36:12Z",
+  "schools": {
+    "P466A: Heston-Sadka Monthly Seasonality": {
+      "raw_10y": 0.32,
+      "raw_cagr": 7.62,
+      "sr0b_is": -0.12,
+      "sr0b_oos": -0.39,
+      "sr0b_10y": -0.26,
+      "sr0b_3xtc": -1.0,
+      "corr_v9": 0.25,
+      "corr_ptv2": 0.05
+    },
+    "P466B: Heston-Sadka Quarterly Seasonality": {
+      "raw_10y": 0.64,
+      "raw_cagr": 16.23,
+      "sr0b_is": 0.78,
+      "sr0b_oos": 0.16,
+      "sr0b_10y": 0.45,
+      "sr0b_3xtc": 0.09,
+      "corr_v9": 0.41,
+      "corr_ptv2": 0.05
+    },
+    "P466C: V9 + 10% Quarterly Seasonality": {
+      "raw_10y": 1.13,
+      "raw_cagr": 28.8,
+      "sr0b_is": 1.27,
+      "sr0b_oos": 1.28,
+      "sr0b_10y": 1.28,
+      "sr0b_3xtc": 1.05,
+      "corr_v9": 0.95,
+      "corr_ptv2": 0.12
+    },
+    "P467A: Quality-Gated STR (-Idio21d, M)": {
+      "raw_10y": 0.47,
+      "raw_cagr": 11.51,
+      "sr0b_is": 0.13,
+      "sr0b_oos": -0.11,
+      "sr0b_10y": 0.01,
+      "sr0b_3xtc": -0.81,
+      "corr_v9": 0.18,
+      "corr_ptv2": 0.05
+    },
+    "P467B: Pure Raw STR (-Idio21d, Monthly)": {
+      "raw_10y": 0.35,
+      "raw_cagr": 8.76,
+      "sr0b_is": -0.51,
+      "sr0b_oos": -0.03,
+      "sr0b_10y": -0.26,
+      "sr0b_3xtc": -0.99,
+      "corr_v9": -0.08,
+      "corr_ptv2": 0.04
+    },
+    "P468A: Moskowitz-Grinblatt Sector Mom126": {
+      "raw_10y": 0.4,
+      "raw_cagr": 9.02,
+      "sr0b_is": -0.14,
+      "sr0b_oos": -0.34,
+      "sr0b_10y": -0.24,
+      "sr0b_3xtc": -0.58,
+      "corr_v9": 0.25,
+      "corr_ptv2": -0.0
+    },
+    "P468B: Pure Intra-Sector Stock Mom126": {
+      "raw_10y": 0.88,
+      "raw_cagr": 21.32,
+      "sr0b_is": 0.68,
+      "sr0b_oos": 0.46,
+      "sr0b_10y": 0.57,
+      "sr0b_3xtc": 0.25,
+      "corr_v9": 0.6,
+      "corr_ptv2": 0.01
+    },
+    "P469A: DeBondt-Thaler 3Y Contrarian": {
+      "raw_10y": 0.57,
+      "raw_cagr": 15.1,
+      "sr0b_is": 0.15,
+      "sr0b_oos": 0.14,
+      "sr0b_10y": 0.15,
+      "sr0b_3xtc": -0.05,
+      "corr_v9": -0.22,
+      "corr_ptv2": 0.14
+    },
+    "P469B: 3Y Contrarian + Intang (Org+Ret)": {
+      "raw_10y": 0.56,
+      "raw_cagr": 13.26,
+      "sr0b_is": 0.08,
+      "sr0b_oos": 0.2,
+      "sr0b_10y": 0.15,
+      "sr0b_3xtc": -0.07,
+      "corr_v9": -0.2,
+      "corr_ptv2": 0.59
+    },
+    "P470A: Novy-Marx Echo Mom (12M-7M IR)": {
+      "raw_10y": 0.61,
+      "raw_cagr": 13.34,
+      "sr0b_is": 0.5,
+      "sr0b_oos": 0.37,
+      "sr0b_10y": 0.43,
+      "sr0b_3xtc": 0.05,
+      "corr_v9": 0.41,
+      "corr_ptv2": -0.03
+    },
+    "P470B: Recent Mom (6M-1M IR)": {
+      "raw_10y": 0.87,
+      "raw_cagr": 19.22,
+      "sr0b_is": 0.65,
+      "sr0b_oos": 0.58,
+      "sr0b_10y": 0.61,
+      "sr0b_3xtc": 0.24,
+      "corr_v9": 0.52,
+      "corr_ptv2": -0.03
+    },
+    "P470C: V9 + 10% Novy-Marx Echo Mom": {
+      "raw_10y": 1.17,
+      "raw_cagr": 28.97,
+      "sr0b_is": 1.27,
+      "sr0b_oos": 1.31,
+      "sr0b_10y": 1.29,
+      "sr0b_3xtc": 1.08,
+      "corr_v9": 0.97,
+      "corr_ptv2": 0.11
+    },
+    "P471A: High VIX-Beta (Crisis Hedges)": {
+      "raw_10y": 0.36,
+      "raw_cagr": 6.93,
+      "sr0b_is": 0.51,
+      "sr0b_oos": -0.28,
+      "sr0b_10y": 0.1,
+      "sr0b_3xtc": -0.15,
+      "corr_v9": -0.07,
+      "corr_ptv2": -0.06
+    },
+    "P471B: Low VIX-Beta (VRP Harvesters)": {
+      "raw_10y": 0.78,
+      "raw_cagr": 27.24,
+      "sr0b_is": 0.22,
+      "sr0b_oos": 1.01,
+      "sr0b_10y": 0.62,
+      "sr0b_3xtc": 0.47,
+      "corr_v9": 0.26,
+      "corr_ptv2": 0.08
+    },
+    "P472A: TRUE STOCK-LEVEL US_QMJ (3-Pil!)": {
+      "raw_10y": 0.78,
+      "raw_cagr": 16.13,
+      "sr0b_is": 0.8,
+      "sr0b_oos": 0.6,
+      "sr0b_10y": 0.7,
+      "sr0b_3xtc": 0.36,
+      "corr_v9": 0.35,
+      "corr_ptv2": 0.04
+    }
+  }
+}

@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–465 史诗殿堂 · ZSF-460 7柱MAX-ENB (10Y 2.42 / Calmar 5.71 / 3x 1.89 / 0%币WF 2.19!) / 三十九大铁律</h2>
-      <div class="muted small" id="p232Meta">465 轮实证 · 严禁入选前买股(age≥730) + V9无形资本与PT_VALUE_V2双正交柱 + Rényi-α(0.5~3.0)全阶熵不变律 + HAC t=+7.24 · DSR=100%（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–480 史诗殿堂 · ZSF-480 零后视步进 (10Y 2.49 / Calmar 5.79 / 3x首破 2.01 / 4x +20.0%!) / 四十大铁律</h2>
+      <div class="muted small" id="p232Meta">480 轮实证 · 100%零IS后视步进MAX-ENB + 严禁入选前买股(age≥730) + 3倍杠杆首破2.01(MDD -4.5%) + 0%币步进2.14 · DSR=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1676,7 +1676,8 @@ function initCurveChart(race){
     fetch('./dashboard/data/zsf435_v9_intangible_value_synthesis.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf450_grand_milestone_master.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/zsf460_ptv2_renyi_synthesis.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460])=>{
+    fetch('./dashboard/data/phase473_480_adr_v3_tpen_wf_zsf480.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460,p480])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
@@ -1768,11 +1769,17 @@ function initCurveChart(race){
     const z4604x=z460Lb['ZSF460_7P_PTV2_4X (3% Band Ceiling!!)']||{};
     const z460Tr=z460Lb['ZSF460_TRAD_6P_PTV2 (0%Cry Daily!!)']||{};
 
+    const z480Lb=(p480&&p480.phase474_480_zsf480)||{};
+    const z480B3=z480Lb['ZSF480_WF_0HIND (Cap-Norm 3% Band!!)']||{};
+    const z4803x=z480Lb['ZSF480_WF_0HIND_3X (0-Hind IBKR PM!!)']||{};
+    const z4804x=z480Lb['ZSF480_WF_0HIND_4X (0-Hind Ceiling!!)']||{};
+    const z480Tr=z480Lb['ZSF480_TRAD_WF_0HIND (0%Cry TPen+LW10)']||{};
+
     kpiEl.innerHTML=[
-      {k:'👑 465轮史诗总冠军 · ZSF-460 7柱MAX-ENB',v:`10Y ${Number(z460Dup.sr_10y||2.42).toFixed(2)} · 盲测 ${Number(z460Dup.oos_sr||2.33).toFixed(2)}!`,s:`Calmar 5.71 · MDD -1.26% · 3%带 2.39(换手3.3%) · Rényi-α(0.5~3.0)全阶收敛2.41 · HAC t=+7.24`},
-      {k:'🥇 0%加密新王 · TRAD_6P_PTV2',v:`10Y ${Number(z460Tr.sr_10y||2.11).toFixed(2)} · Rényi WF 2.19!`,s:`盲测2.21~2.34 · MDD -1.19% · Calmar 5.14 · 3%带换手0.9%/yr · 10/10全胜年 · HAC t=+6.74`},
-      {k:'🚀 严PIT双正交选股 · V9 + PT_VALUE_V2',v:'V9 0B 1.49 · PT_V2 0B 0.96!',s:'PT+20%静默量能除价值陷阱(3xTC 0.71/Corr+0.12) · V9 10年税后$96.4万 · 0%动量FM4破1.12'},
-      {k:'🏦 IBKR 3x/4x 实盘 & 5大股灾压测',v:`3x 10Y ${Number(z4603x.sr_10y||1.89).toFixed(2)} (+${z4603x.cagr_pct??14.6}% / ${z4603x.mdd_pct??-4.63}%)`,s:`4x +${z4604x.cagr_pct??18.3}%/${z4604x.mdd_pct??-6.57}% (1.83) · Calmar 3.15 · 2.5x闪崩PM安全垫+44.7% · PBO 7~11%`},
+      {k:'👑 480轮零后视总冠军 · ZSF-480 WF',v:`10Y ${Number(z480B3.sr_10y||2.49).toFixed(2)} · 盲测 ${Number(z480B3.oos_sr||2.29).toFixed(2)}!`,s:`100%零IS后视步进MAX-ENB · Calmar 5.79 · MDD -1.37% · 3%带换手7.2% · HAC t=+7.12 · PBO 11.2%`},
+      {k:'🏦 历史首次 3倍杠杆破2.0 · ZSF480_3X',v:`10Y ${Number(z4803x.sr_10y||2.01).toFixed(2)} (+${z4803x.cagr_pct??15.9}% / ${z4803x.mdd_pct??-4.50}%)`,s:`实盘扣^IRX+1.5%利息仍破2.01(Calmar 3.53) · 4x +${z4804x.cagr_pct??20.0}%/${z4804x.mdd_pct??-6.40}% (1.95) · PM安全垫+44.7%`},
+      {k:'🥇 0%加密零后视新王 · TRAD_WF_0HIND',v:`10Y ${Number(z480Tr.sr_10y||2.14).toFixed(2)} · 盲测 ${Number(z480Tr.oos_sr||2.20).toFixed(2)}!`,s:`MDD -1.21% · Calmar 5.21 · 换手仅4.9%/yr · 12M最差+1.84% · HAC t=+6.81 · 0%币零ML`},
+      {k:'🚀 严PIT双正交选股 · V9 + PT_VALUE_V2',v:'V9 0B 1.49 · PT_V2 0B 0.96!',s:'V9 10年税后$96.4万(vs SPY $31.6万) · 0%科技仍1.12 · 纯SEC零动量FM4 1.12 · 股票级QMJ 0.70'},
       {k:'💵 6账户蓝图 UPG10A & 纯现金户 V9',v:`UPG10A 10Y ${Number(z435Upg.sr_10y||1.83).toFixed(2)} (+${z435Upg.cagr_pct??13.4}%)`,s:`1号X16绝对冻结(MDD -5.12%) · CASH_V9 10Y ${Number(z435Cash.sr_10y||1.58).toFixed(2)} (+14.5%/-8.7%, 0杠杆/0做空)`}
     ].map(c=>`<div class="kpi"><div class="k">${esc(c.k)}</div><div class="v" style="font-size:15.5px">${esc(c.v)}</div><div class="muted small" style="margin-top:4px">${esc(c.s)}</div></div>`).join('');
 
@@ -1782,34 +1789,34 @@ function initCurveChart(race){
     const pyrLive=(p213&&p213.live_k10_pyr20_arnott_holdings)||[];
     const pyrHit=pyrLive.filter(x=>x.pyramid_2x_triggered).map(x=>`${x.ticker} (${x.open_gain_pct>=0?'+':''}${x.open_gain_pct}% -> 2.0x)`).join('、')||'暂无';
     const b1Rows=[
-      {n:'ZSF460_7P_PTDUP (Calmar 5.71!)',o:z460Dup.oos_sr??2.33,f:z460Dup.sr_10y??2.42,m:`${z460Dup.mdd_pct??-1.26}%`},
-      {n:'ZSF460_7P_PTV2 (3%带·换手3.3%!)',o:z460V2B.oos_sr??2.17,f:z460V2B.sr_10y??2.39,m:`${z460V2B.mdd_pct??-1.39}%`},
-      {n:'WF_EXPAND_450_7P (零后视步进2.34!)',o:z450Wf.oos_sr??2.34,f:z450Wf.sr_10y??2.34,m:`${z450Wf.mdd_pct??-3.16}%`},
-      {n:'ZSF460_TRAD_6P (0%币·Rényi WF 2.19!)',o:z460Tr.oos_sr??2.21,f:z460Tr.sr_10y??2.11,m:`${z460Tr.mdd_pct??-1.19}%`},
-      {n:'ZSF460_7P_3X (IBKR 1.89/Cal 3.15!)',o:z4603x.oos_sr??1.63,f:z4603x.sr_10y??1.89,m:`${z4603x.mdd_pct??-4.63}%`}
+      {n:'ZSF480_WF_0HIND (零后视3%带·2.49!)',o:z480B3.oos_sr??2.29,f:z480B3.sr_10y??2.49,m:`${z480B3.mdd_pct??-1.37}%`},
+      {n:'ZSF480_WF_0HIND_3X (3x首破2.01!)',o:z4803x.oos_sr??1.75,f:z4803x.sr_10y??2.01,m:`${z4803x.mdd_pct??-4.50}%`},
+      {n:'ZSF480_WF_0HIND_4X (+20.0%/年!)',o:z4804x.oos_sr??1.68,f:z4804x.sr_10y??1.95,m:`${z4804x.mdd_pct??-6.40}%`},
+      {n:'ZSF480_TRAD_WF (0%币零后视2.14!)',o:z480Tr.oos_sr??2.20,f:z480Tr.sr_10y??2.14,m:`${z480Tr.mdd_pct??-1.21}%`},
+      {n:'ZSF460_7P_PTDUP (固定IS·Cal 5.71)',o:z460Dup.oos_sr??2.33,f:z460Dup.sr_10y??2.42,m:`${z460Dup.mdd_pct??-1.26}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
       {n:'V9_APEX_DUAL_AB (无形资本新王!)',w:'税后$96.4万',r:'0B 1.49/盲测1.55',t:'80%V8+10%OrgCap/MC+10%RetEarn/MC'},
       {n:'PT_VALUE_V2 (防陷阱价值正交柱)',w:'3xTC 0.71',r:'0B 0.96/Corr+0.12',t:'80%Peters-Taylor+20%静默量能不对称'},
       {n:'FM4_0MOM_V9 (0%价格动量纯SEC)',w:'+23.4%/yr',r:'0B 1.12/盲测1.25',t:'100%SEC财报零动量 · 3xTC仍0.93'},
       {n:'CASH_ALL_SEMI_V9 纯现金户',w:'+14.5%/yr',r:'10Y 1.58/MDD-8.7%',t:'0做空·0期权·0杠杆 · 5%带换手8.5%'},
-      {n:'ZSF460_7P_4X (IBKR 4倍上限)',w:'+18.3%/yr',r:'10Y 1.83/MDD-6.6%',t:'P(>20%) 0.0% · 1号X16绝对冻结'}
+      {n:'ZSF480_WF_4X (零后视4倍上限)',w:'+20.0%/yr',r:'10Y 1.95/MDD-6.4%',t:'Calmar 3.13 · 1号X16绝对冻结'}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①⑩ RSP等权对冲完胜做空个股与行业SPDR(1.49 vs 1.19)；BAB/Low-IVOL/PEAD大盘股已失效',
-      '②⑥㉔ 动量破上限；反紧止损破>50%×1:2；MAD-Z保留右尾完胜GaussRank',
+      '①⑩ RSP等权对冲完胜做空个股与行业SPDR；BAB/Low-IVOL/PEAD/月度季节性/STR大盘均失效',
+      '②⑥㉔ 动量破上限；反紧止损破>50%×1:2；MAD-Z保留右尾；行业内选股(+0.57)完胜行业轮动(-0.24)',
       '③⑨⑰㉑㉞ 平滑Sigmoid曲面升级HAVEN_V9(OOS 1.68/MDD -2.57%)；二值曲面保留于E9',
       '④⑤㉖ 严禁<2Y新股；T+10零衰减(V9仍0B 1.40)；四季全免疫；5大股灾4/5正收益',
-      '⑦⑫⑯⑱㊱㊹ Rényi-α(0.5~3.0)全阶PCA熵收敛2.41/0%币2.11；股内保留Score²/SemiVol(1.49)',
+      '⑦⑫⑯⑱㊱㊹ Rényi-α(0.5~3.0)全阶PCA熵收敛；股内保留Score²/SemiVol(1.49完胜HRP)',
       '⑧⑪㉒㉗㉘㉙㉜㊲ V9无形组织资本+留存收益(0B 1.49/16-of-16/0%科技1.12/零调参1.48!)',
-      '⑬⑭⑮⑳㉕㉝㉟㊳ 双正交美股柱(V9+PT_V2)+3%带→Calmar 5.71/HAC t=+7.24/Dirichlet 99.9%/PBO 7-11%',
-      '⑲㉓㉚㉛ 全利率堡垒；税位法则(V9税后3x SPY)；2.5x闪崩PM安全垫+44.7%'
+      '⑬⑭⑮⑳㉕㉝㉟㊳ 双正交美股柱(V9+PT_V2)+3%带→HAC t=+7.24/Dirichlet 99.9%/PBO 7-11%',
+      '⑲㉓㉚㉛㊵ 首日限额零后视步进MAX-ENB达2.49(Calmar 5.79)！3倍IBKR首破2.01(+15.9%/-4.5%)'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 465轮史诗 ZSF-460 7柱MAX-ENB</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">HAC 6因子 <strong>t=+7.24</strong> · Calmar <strong>5.71</strong> · 3x达<strong>1.89</strong>(MDD -4.63%)</div></div>
+      <div class="attr-box"><h3>👑 480轮史诗 ZSF-480 零后视步进</h3><table><thead><tr><th>冠军模型</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">零后视 <strong>2.49</strong>(Calmar 5.79) · 3x首破<strong>2.01</strong> · 0%币步进<strong>2.14</strong></div></div>
       <div class="attr-box"><h3>🎯 2026 实盘雷达 · V9 / PT_V2 / 纯现金户</h3><table><thead><tr><th>引擎/蓝图</th><th>关键指标</th><th>风险调整/夏普</th><th>实盘核心要点</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 465 轮实证「三十九大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 480 轮实证「四十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
