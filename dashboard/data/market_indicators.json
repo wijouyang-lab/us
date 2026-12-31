@@ -1,10 +1,10 @@
 {
   "schema_version": "market_indicators.v1",
-  "generated_at": "2026-12-31T12:51:30Z",
+  "generated_at": "2026-12-31T13:06:42Z",
   "fear_greed": {
-    "score": 44.74,
+    "score": 44.29,
     "rating": "fear",
-    "timestamp": "2026-12-31T12:32:41+00:00",
+    "timestamp": "2026-12-31T12:47:38+00:00",
     "subindicators": {
       "market_momentum_sp500": {
         "score": 15,
@@ -19,7 +19,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 69.6,
+        "score": 66.4,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -38,12 +38,12 @@
     "history_30d": [
       {
         "date": "2026-12-31",
-        "score": 44.74,
+        "score": 44.29,
         "rating": "fear"
       },
       {
         "date": "2026-12-30",
-        "score": 44.77,
+        "score": 44.31,
         "rating": "fear"
       },
       {
@@ -147,7 +147,7 @@
     "next_meeting": "2027-01-27",
     "current_target": "4.00%-4.25%",
     "effr": 4.14,
-    "trade_date": "2026-12-29",
+    "trade_date": "2026-12-30",
     "probabilities": {
       "hold": 15.0,
       "hike_25bp": 85.0
@@ -166,8 +166,8 @@
         "contract": "ZQH7",
         "probabilities": {
           "hold": 4.0,
-          "hike_25bp": 33.6,
-          "hike_50bp": 62.4
+          "hike_25bp": 33.5,
+          "hike_50bp": 62.5
         }
       },
       {
@@ -175,9 +175,9 @@
         "contract": "ZQJ7",
         "probabilities": {
           "hold": 2.5,
-          "hike_25bp": 22.2,
-          "hike_50bp": 51.3,
-          "hike_75bp": 24.1
+          "hike_25bp": 22.8,
+          "hike_50bp": 51.9,
+          "hike_75bp": 22.8
         }
       }
     ],
