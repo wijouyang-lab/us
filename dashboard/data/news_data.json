@@ -1,7 +1,24 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T04:51:36Z",
+  "generated_at": "2026-12-31T05:06:41Z",
   "market_news": [
+    {
+      "headline": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTVpucy1uMWxGRkFKOWg5QlRoN1hteWhaakMwTFZlYjN0b2J4YUcwQVppSlp0Z2pSVFBKejdXX1lYc1VfNERyUWZ4cW12YWMxU1dIeDduRnNaTVdOQndsRVlGNk01NzF4a1F6NFk0LWdUT3dLOFpPMUlxY1QzVUMybFNMMUpPU09JSVk2dk11UHV6aWVE?oc=5",
+      "datetime": 1798691280,
+      "summary": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
+    },
     {
       "headline": "Stock futures are flat as traders limp into final trading day of 2026: Live updates",
       "source": "CNBC Top News",
@@ -21,30 +38,14 @@
       ]
     },
     {
-      "headline": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTVpucy1uMWxGRkFKOWg5QlRoN1hteWhaakMwTFZlYjN0b2J4YUcwQVppSlp0Z2pSVFBKejdXX1lYc1VfNERyUWZ4cW12YWMxU1dIeDduRnNaTVdOQndsRVlGNk01NzF4a1F6NFk0LWdUT3dLOFpPMUlxY1QzVUMybFNMMUpPU09JSVk2dk11UHV6aWVE?oc=5",
-      "datetime": 1798687740,
-      "summary": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
-    },
-    {
       "headline": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
       "datetime": 1798687580,
       "summary": "Crypto hack losses than tripled to a record $9.1 billion in 2026. Binance accounted for most of the total, though losses also rose beyond the biggest hacks.",
-      "sentiment": "bullish",
+      "sentiment": "bearish",
       "market_relevant": true,
+      "headline_cn": "2026 年加密货币黑客损失增加两倍多，创历史新高，盗窃总额达 100 亿美元",
       "sector_impacts": []
     },
     {
@@ -166,24 +167,6 @@
       "market_relevant": true,
       "headline_cn": "这个亚洲小国将成为第一个为游客提供空中出租车的国家",
       "sector_impacts": []
-    },
-    {
-      "headline": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
-      "source": "Santa Maria Times",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPX0E1d2Q3R3d1d3FqV2toRW1iaFVBbDMtc0ROdHBVcktDNnFod0xiX0pvUFdfbXdjU25PTzVYYXFidzQwMVNGRmtJdmlrbm5TOF9XX0Q2dUYtckplaW01ZFVFV0pzVzdHQkxGU1FUa0tXMzdPU3pJOUVKY0EyWnp1MFc3VnZJX25NbEdnVGd2VVhCQi1DUnNZMEFwUjlhYzlydFdQRVdMSFpSQkpXY1FYUXk2bEtCMFdNQXlFOV9tc2hyUE5PaDc0ODRLXzNnc2NUUXhiQTQ0UmE2UEItTGlEdlAwOWNJZV9DTTQxUVFzZzJRQQ?oc=5",
-      "datetime": 1798670934,
-      "summary": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day Santa Maria Times",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
     },
     {
       "headline": "The Fed Hiked Rates Again, and History Says Stocks Often Wobble. Here's What the Smartest Investors Are Doing Right Now.",
@@ -324,6 +307,24 @@
           "name_zh": "金融",
           "dir": "bullish",
           "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
+      "headline": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
+      "source": "Santa Maria Times",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPX0E1d2Q3R3d1d3FqV2toRW1iaFVBbDMtc0ROdHBVcktDNnFod0xiX0pvUFdfbXdjU25PTzVYYXFidzQwMVNGRmtJdmlrbm5TOF9XX0Q2dUYtckplaW01ZFVFV0pzVzdHQkxGU1FUa0tXMzdPU3pJOUVKY0EyWnp1MFc3VnZJX25NbEdnVGd2VVhCQi1DUnNZMEFwUjlhYzlydFdQRVdMSFpSQkpXY1FYUXk2bEtCMFdNQXlFOV9tc2hyUE5PaDc0ODRLXzNnc2NUUXhiQTQ0UmE2UEItTGlEdlAwOWNJZV9DTTQxUVFzZzJRQQ?oc=5",
+      "datetime": 1798665540,
+      "summary": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day Santa Maria Times",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
         }
       ]
     },
@@ -1062,9 +1063,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1228,9 +1229,9 @@
             "reason": "金融/券商利空承压"
           },
           {
-            "dir": "bearish",
-            "title": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
-            "reason": "金融/券商利空承压"
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },

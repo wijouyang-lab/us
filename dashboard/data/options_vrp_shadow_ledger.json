@@ -210,7 +210,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND Underlying > SMA50 AND ATM_IV >= RV20",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-31T00:51:53Z",
+  "updated_at": "2026-12-31T05:06:57Z",
   "asof_date": "2026-12-30",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
