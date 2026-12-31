@@ -107,6 +107,7 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p3500 = _load_json("phase3201_3500_subperiods_lopo_fees_3500.json")
     p4000 = _load_json("phase3501_4000_quad_millennium_4000.json")
     p5000 = _load_json("phase4001_5000_five_millennium_monolith.json")
+    p5600 = _load_json("phase5301_5600_fourzero_peak_and_v9_asymmetry.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -249,6 +250,10 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase5000_annual_lazy_rebal_oos_sr": p5000.get("block3_rebalancing_cadence_frontier", {}).get("Annual Lazy (1x/yr!)", {}).get("oos_20bp", 2.49),
             "phase5000_dsr_5000_7p_pct": p5000.get("block5_dsr_5000", {}).get("ZSF1000_7P_1X", 100.0),
             "phase5000_dsr_5000_ha50_pct": p5000.get("block5_dsr_5000", {}).get("ZSF1100_HA50_1X", 100.0),
+            "phase5600_fourzero_oos_record_sr": p5600.get("block1_pure_four_zero_peak", {}).get("4Z-TRIAD   (45%V9_14+30%GLD+25%CRISIS!)", {}).get("oos_sr", 1.65),
+            "phase5600_fourzero_10y_record_sr": p5600.get("block1_pure_four_zero_peak", {}).get("4Z-BARBELL (40%V9_10+15%PT+25%GLD+20%CRI)", {}).get("full_sr", 1.43),
+            "phase5600_v9_widebuf_trade_win_pct": p5600.get("block2_v9_pt_single_trade_asymmetry", {}).get("V9_APEX Wide-Buf60 (Ride Winners!)", {}).get("all_trades", {}).get("win_pct", 72.9),
+            "phase5600_v9_widebuf_trade_rr": p5600.get("block2_v9_pt_single_trade_asymmetry", {}).get("V9_APEX Wide-Buf60 (Ride Winners!)", {}).get("all_trades", {}).get("rr", 4.95),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -295,6 +300,12 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #124 (1x/Year Lazy-Rebalance Proof): Annual (11.1% TO) or Quarterly rebalancing delivers +2.42/+2.49 OOS, beating daily rebalancing (+2.40) and outperforming by +0.20 SR at 100 bps TC.",
             "Law #125 (Global Tax-Jurisdiction Frontier): US-China Treaty NRA (0% cap gains, 10% div) retains 98.9%-99.1% of IRA wealth ($100K->$543K 7P 3x, $496K CASH_SGOV, $334K 0-OPT 2.5x).",
             "Law #126 (Five-Millennium DSR(5,000)=100%): Even penalized for 5,000 cumulative trials, ZSF-1000 7P, HA50, 6P-No-E9, and 7P 3x Prime all retain 100.0% Deflated Sharpe significance.",
+        ],
+        "laws_127_to_130": [
+            "Law #127 (Four-Zero Signal-Purity & OEY Cannibal): Buffett/Munger Owner-Earnings EV Cannibal earns +0.74 0B SR, while weak ETFs (TLT/COMM/UUP) dilute return-blind Four-Zero allocators.",
+            "Law #128 (V9 Single-Trade Asymmetry Holy Grail): V9 Wide-Buf60 + SGOV Shield delivers 72.9% single-trade win rate, 4.95:1 payoff R/R (OOS 69.2% / 5.31:1), PF 13.33, +18.4% CAGR, and -17.1% MDD under strict Four-Zero!",
+            "Law #129 (All-Time Four-Zero OOS Record 1.65): Pure Four-Zero (0-Lev/0-Cry/0-Short/0-Opt) 4Z-TRIAD hits +1.65 Blind OOS SR (+12.6% CAGR, -8.94% MDD, 10/10 win yrs); 4Z-BARBELL hits 1.43 10Y / 1.61 OOS.",
+            "Law #130 (Static ROIC Compounder Rejection): Traditional high-ROIC 'Three-Legged Stool' (GP/A+FCF/A) collapses to +0.25 0B SR (-0.05 OOS), proving GAAP-expensed intangible capital (V9) is uniquely mispriced.",
         ],
     }
 

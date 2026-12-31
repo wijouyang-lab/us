@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "phases": "5301-5600",
+    "runtime_sec": 14.3
+  },
+  "block1_pure_four_zero_peak": {
+    "4Z-5P WF (V9+PT+X16+GLD+CRISIS, ENB+DIV)": {
+      "is_sr": 1.26,
+      "oos_sr": 1.46,
+      "full_sr": 1.36,
+      "cagr_pct": 9.49,
+      "mdd_pct": -6.17,
+      "calmar": 1.54,
+      "mon_win_pct": 77.5,
+      "mon_rr": 1.13,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 9.44,
+      "dsr_5600_pct": 70.9
+    },
+    "4Z-4P WF (V9+PT+GLD+CRISIS, 0-X16!)": {
+      "is_sr": 1.19,
+      "oos_sr": 1.62,
+      "full_sr": 1.41,
+      "cagr_pct": 9.49,
+      "mdd_pct": -6.53,
+      "calmar": 1.45,
+      "mon_win_pct": 80.8,
+      "mon_rr": 0.97,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 11.23,
+      "dsr_5600_pct": 76.0
+    },
+    "4Z-BARBELL (40%V9_10+15%PT+25%GLD+20%CRI)": {
+      "is_sr": 1.25,
+      "oos_sr": 1.61,
+      "full_sr": 1.43,
+      "cagr_pct": 10.89,
+      "mdd_pct": -8.46,
+      "calmar": 1.29,
+      "mon_win_pct": 74.2,
+      "mon_rr": 1.37,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 13.05,
+      "dsr_5600_pct": 78.0
+    },
+    "4Z-TRIAD   (45%V9_14+30%GLD+25%CRISIS!)": {
+      "is_sr": 1.16,
+      "oos_sr": 1.65,
+      "full_sr": 1.41,
+      "cagr_pct": 12.6,
+      "mdd_pct": -8.94,
+      "calmar": 1.41,
+      "mon_win_pct": 73.3,
+      "mon_rr": 1.41,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 16.65,
+      "dsr_5600_pct": 76.2
+    },
+    "4Z-GROWTH  (50%V9_14+20%X16+20%GLD+10%CR)": {
+      "is_sr": 1.29,
+      "oos_sr": 1.51,
+      "full_sr": 1.4,
+      "cagr_pct": 14.75,
+      "mdd_pct": -10.77,
+      "calmar": 1.37,
+      "mon_win_pct": 73.3,
+      "mon_rr": 1.33,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 19.21,
+      "dsr_5600_pct": 75.3
+    },
+    "LIVE #1:   X16_THERM (Frozen)": {
+      "is_sr": 1.31,
+      "oos_sr": 1.01,
+      "full_sr": 1.16,
+      "cagr_pct": 13.59,
+      "mdd_pct": -8.82,
+      "calmar": 1.54,
+      "mon_win_pct": 65.0,
+      "mon_rr": 1.61,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 12.78,
+      "dsr_5600_pct": 47.4
+    },
+    "BENCH:     SPY Buy & Hold": {
+      "is_sr": 0.93,
+      "oos_sr": 0.44,
+      "full_sr": 0.7,
+      "cagr_pct": 14.49,
+      "mdd_pct": -33.72,
+      "calmar": 0.43,
+      "mon_win_pct": 69.2,
+      "mon_rr": 0.9,
+      "win_yrs": "8/10",
+      "ret_2026_pct": 9.36,
+      "dsr_5600_pct": 6.6
+    }
+  },
+  "block2_v9_pt_single_trade_asymmetry": {
+    "V9_APEX Qtr Top15 (0-Stop, Raw LO)": {
+      "all_trades": {
+        "n": 199,
+        "win_pct": 62.3,
+        "rr": 4.32,
+        "pf": 7.14,
+        "avg_win_pct": 50.7,
+        "avg_loss_pct": -11.7,
+        "med_hold_d": 126
+      },
+      "oos_trades": {
+        "n": 100,
+        "win_pct": 61.0,
+        "rr": 5.43,
+        "pf": 8.49,
+        "avg_win_pct": 60.5,
+        "avg_loss_pct": -11.2,
+        "med_hold_d": 126
+      },
+      "sr_10y": 1.28,
+      "cagr_pct": 32.28,
+      "mdd_pct": -27.66
+    },
+    "V9_APEX Qtr Top15 + SGOV Shield!": {
+      "all_trades": {
+        "n": 199,
+        "win_pct": 62.3,
+        "rr": 4.32,
+        "pf": 7.14,
+        "avg_win_pct": 50.7,
+        "avg_loss_pct": -11.7,
+        "med_hold_d": 126
+      },
+      "oos_trades": {
+        "n": 100,
+        "win_pct": 61.0,
+        "rr": 5.43,
+        "pf": 8.49,
+        "avg_win_pct": 60.5,
+        "avg_loss_pct": -11.2,
+        "med_hold_d": 126
+      },
+      "sr_10y": 1.2,
+      "cagr_pct": 18.96,
+      "mdd_pct": -16.58
+    },
+    "V9_APEX Wide-Buf60 (Ride Winners!)": {
+      "all_trades": {
+        "n": 107,
+        "win_pct": 72.9,
+        "rr": 4.95,
+        "pf": 13.33,
+        "avg_win_pct": 76.9,
+        "avg_loss_pct": -15.5,
+        "med_hold_d": 250
+      },
+      "oos_trades": {
+        "n": 52,
+        "win_pct": 69.2,
+        "rr": 5.31,
+        "pf": 11.94,
+        "avg_win_pct": 82.1,
+        "avg_loss_pct": -15.5,
+        "med_hold_d": 188
+      },
+      "sr_10y": 1.16,
+      "cagr_pct": 18.41,
+      "mdd_pct": -17.1
+    },
+    "V9_APEX Wide-Stop18% + SGOV Shield": {
+      "all_trades": {
+        "n": 157,
+        "win_pct": 60.5,
+        "rr": 4.55,
+        "pf": 6.97,
+        "avg_win_pct": 63.1,
+        "avg_loss_pct": -13.9,
+        "med_hold_d": 177
+      },
+      "oos_trades": {
+        "n": 77,
+        "win_pct": 57.1,
+        "rr": 4.9,
+        "pf": 6.54,
+        "avg_win_pct": 66.2,
+        "avg_loss_pct": -13.5,
+        "med_hold_d": 146
+      },
+      "sr_10y": 1.13,
+      "cagr_pct": 18.02,
+      "mdd_pct": -17.11
+    },
+    "PT_V2SYM Qtr Top15 (0-Stop, Raw)": {
+      "all_trades": {
+        "n": 131,
+        "win_pct": 66.4,
+        "rr": 2.77,
+        "pf": 5.48,
+        "avg_win_pct": 45.7,
+        "avg_loss_pct": -16.5,
+        "med_hold_d": 188
+      },
+      "oos_trades": {
+        "n": 62,
+        "win_pct": 62.9,
+        "rr": 2.18,
+        "pf": 3.7,
+        "avg_win_pct": 37.4,
+        "avg_loss_pct": -17.1,
+        "med_hold_d": 187
+      },
+      "sr_10y": 0.89,
+      "cagr_pct": 20.31,
+      "mdd_pct": -36.75
+    },
+    "PT_V2SYM Wide-Buf60 + SGOV Shield": {
+      "all_trades": {
+        "n": 104,
+        "win_pct": 70.2,
+        "rr": 3.6,
+        "pf": 8.47,
+        "avg_win_pct": 54.2,
+        "avg_loss_pct": -15.1,
+        "med_hold_d": 188
+      },
+      "oos_trades": {
+        "n": 47,
+        "win_pct": 66.0,
+        "rr": 2.55,
+        "pf": 4.93,
+        "avg_win_pct": 46.0,
+        "avg_loss_pct": -18.1,
+        "med_hold_d": 187
+      },
+      "sr_10y": 0.81,
+      "cagr_pct": 12.32,
+      "mdd_pct": -19.37
+    }
+  },
+  "block3_akre_three_legged_stool": {
+    "AKRE_3STOOL | Pure LO (0-Short)": {
+      "is_sr": 0.83,
+      "oos_sr": 0.29,
+      "full_sr": 0.58,
+      "cagr_pct": 13.0,
+      "mdd_pct": -34.02,
+      "corr_v9": 0.72,
+      "trades_all": {
+        "n": 65,
+        "win_pct": 61.5,
+        "rr": 3.76,
+        "pf": 6.01,
+        "avg_win_pct": 63.6,
+        "avg_loss_pct": -16.9,
+        "med_hold_d": 312
+      }
+    },
+    "AKRE_3STOOL | SGOV Shield (4-Zero)": {
+      "is_sr": 0.67,
+      "oos_sr": 0.04,
+      "full_sr": 0.37,
+      "cagr_pct": 6.53,
+      "mdd_pct": -17.07,
+      "corr_v9": 0.56,
+      "trades_all": {
+        "n": 65,
+        "win_pct": 61.5,
+        "rr": 3.76,
+        "pf": 6.01,
+        "avg_win_pct": 63.6,
+        "avg_loss_pct": -16.9,
+        "med_hold_d": 312
+      }
+    },
+    "AKRE_3STOOL | RSP 0-Beta (20bp)": {
+      "is_sr": 0.55,
+      "oos_sr": -0.05,
+      "full_sr": 0.25,
+      "cagr_pct": 3.63,
+      "mdd_pct": -7.89,
+      "corr_v9": 0.19,
+      "trades_all": {
+        "n": 65,
+        "win_pct": 61.5,
+        "rr": 3.76,
+        "pf": 6.01,
+        "avg_win_pct": 63.6,
+        "avg_loss_pct": -16.9,
+        "med_hold_d": 312
+      }
+    }
+  }
+}
