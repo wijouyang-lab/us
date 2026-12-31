@@ -1,0 +1,266 @@
+{
+  "schema": "phase516_521_filing_midcap_adrv4.v1",
+  "generated_at": "2026-12-31T06:49:12Z",
+  "elapsed_sec": 21.01,
+  "phase516_filing_cycle_b15": {
+    "V9 Dual A+B (Baseline)": {
+      "raw_10y": 1.3,
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "sr_10y": 1.49,
+      "sr_3xtc": 1.27,
+      "cagr_pct": 10.11,
+      "hac_t": 4.96
+    },
+    "V9 Pure B1 (Feb/May/Aug/Nov 1)": {
+      "raw_10y": 1.33,
+      "is_sr": 1.56,
+      "oos_sr": 1.44,
+      "sr_10y": 1.5,
+      "sr_3xtc": 1.29,
+      "cagr_pct": 10.5,
+      "hac_t": 4.91
+    },
+    "V9 Pure B15 (Feb/May/Aug/Nov 15!)": {
+      "raw_10y": 1.24,
+      "is_sr": 1.28,
+      "oos_sr": 1.36,
+      "sr_10y": 1.32,
+      "sr_3xtc": 1.1,
+      "cagr_pct": 9.42,
+      "hac_t": 4.08
+    },
+    "V9 Dual A+B15 (Post-Filing!)": {
+      "raw_10y": 1.25,
+      "is_sr": 1.28,
+      "oos_sr": 1.51,
+      "sr_10y": 1.39,
+      "sr_3xtc": 1.17,
+      "cagr_pct": 9.57,
+      "hac_t": 4.47
+    },
+    "V9 Dual B1+B15 (Full Filing Wave!)": {
+      "raw_10y": 1.3,
+      "is_sr": 1.45,
+      "oos_sr": 1.44,
+      "sr_10y": 1.44,
+      "sr_3xtc": 1.23,
+      "cagr_pct": 9.97,
+      "hac_t": 4.71
+    },
+    "V9 Tri A+B1+B15 (No-C 3-Wave!)": {
+      "raw_10y": 1.29,
+      "is_sr": 1.4,
+      "oos_sr": 1.52,
+      "sr_10y": 1.46,
+      "sr_3xtc": 1.24,
+      "cagr_pct": 9.88,
+      "hac_t": 4.81
+    },
+    "PT_V2 Dual A+B (Baseline)": {
+      "raw_10y": 0.89,
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "sr_10y": 0.97,
+      "sr_3xtc": 0.73,
+      "cagr_pct": 6.42,
+      "hac_t": 3.35
+    },
+    "PT_V2 Pure B15 (15th Post-Filing!)": {
+      "raw_10y": 0.8,
+      "is_sr": 0.58,
+      "oos_sr": 0.78,
+      "sr_10y": 0.69,
+      "sr_3xtc": 0.48,
+      "cagr_pct": 5.38,
+      "hac_t": 2.52
+    },
+    "PT_V2 Dual A+B15 (Post-Filing!)": {
+      "raw_10y": 0.84,
+      "is_sr": 0.8,
+      "oos_sr": 0.85,
+      "sr_10y": 0.82,
+      "sr_3xtc": 0.58,
+      "cagr_pct": 5.81,
+      "hac_t": 2.79
+    },
+    "PT_V2 Dual B1+B15 (Full Wave!)": {
+      "raw_10y": 0.86,
+      "is_sr": 0.74,
+      "oos_sr": 0.96,
+      "sr_10y": 0.86,
+      "sr_3xtc": 0.64,
+      "cagr_pct": 5.98,
+      "hac_t": 3.14
+    },
+    "PT_V2 Tri A+B1+B15 (No-C 3-Wave!)": {
+      "raw_10y": 0.87,
+      "is_sr": 0.85,
+      "oos_sr": 0.95,
+      "sr_10y": 0.9,
+      "sr_3xtc": 0.66,
+      "cagr_pct": 6.07,
+      "hac_t": 3.17
+    }
+  },
+  "phase517_midcap_v9_micro": {
+    "MC1: ResidIR + Tri-Intraday (A+B)": {
+      "raw_10y": 0.57,
+      "is_sr": 0.45,
+      "oos_sr": 0.06,
+      "sr_10y": 0.25,
+      "sr_3xtc": -0.17,
+      "cagr_pct": 3.62,
+      "hac_t": 0.69,
+      "corr_v9": 0.4,
+      "corr_pt": -0.02
+    },
+    "MC2: Law#32 +DVolAsym25% (A+B)": {
+      "raw_10y": 0.63,
+      "is_sr": 0.59,
+      "oos_sr": 0.17,
+      "sr_10y": 0.37,
+      "sr_3xtc": -0.05,
+      "cagr_pct": 4.21,
+      "hac_t": 1.16,
+      "corr_v9": 0.42,
+      "corr_pt": -0.02
+    },
+    "MC3: Law#32 +DVol+Mom61 (A+B)": {
+      "raw_10y": 0.68,
+      "is_sr": 0.69,
+      "oos_sr": 0.22,
+      "sr_10y": 0.45,
+      "sr_3xtc": 0.07,
+      "cagr_pct": 4.63,
+      "hac_t": 1.37,
+      "corr_v9": 0.42,
+      "corr_pt": 0.0
+    },
+    "MC4: Pure DVolAsym + LowSV (A+B)": {
+      "raw_10y": 0.47,
+      "is_sr": 0.36,
+      "oos_sr": -0.23,
+      "sr_10y": 0.05,
+      "sr_3xtc": -0.45,
+      "cagr_pct": 2.66,
+      "hac_t": 0.03,
+      "corr_v9": 0.33,
+      "corr_pt": -0.03
+    },
+    "MC5: MC2 Post-Filing (A+B15!)": {
+      "raw_10y": 0.65,
+      "is_sr": 0.49,
+      "oos_sr": 0.37,
+      "sr_10y": 0.43,
+      "sr_3xtc": 0.01,
+      "cagr_pct": 4.44,
+      "hac_t": 1.28,
+      "corr_v9": 0.41,
+      "corr_pt": -0.02
+    }
+  },
+  "phase518_adr_v4_upgrade": {
+    "BASE: ADR_DUAL": {
+      "is_sr": 0.85,
+      "oos_sr": 0.92,
+      "sr_10y": 0.89,
+      "cagr_pct": 6.44,
+      "hac_t": 2.58
+    },
+    "ADR4A: ResidIR+TriID+DVol20 (A+B)": {
+      "raw_10y": 0.72,
+      "is_sr": 0.42,
+      "oos_sr": 0.38,
+      "sr_10y": 0.4,
+      "sr_3xtc": -0.03,
+      "cagr_pct": 4.31,
+      "hac_t": 0.91,
+      "corr_v9": 0.2,
+      "corr_adr": 0.8
+    },
+    "ADR4B: ResidIR+Mom61+DVol20 (A+B)": {
+      "raw_10y": 0.85,
+      "is_sr": 0.63,
+      "oos_sr": 0.64,
+      "sr_10y": 0.63,
+      "sr_3xtc": 0.23,
+      "cagr_pct": 5.5,
+      "hac_t": 1.78,
+      "corr_v9": 0.27,
+      "corr_adr": 0.71
+    },
+    "ADR4C: ADR4A Post-Filing (A+B15!)": {
+      "raw_10y": 0.67,
+      "is_sr": 0.36,
+      "oos_sr": 0.34,
+      "sr_10y": 0.35,
+      "sr_3xtc": -0.09,
+      "cagr_pct": 4.06,
+      "hac_t": 0.74,
+      "corr_v9": 0.22,
+      "corr_adr": 0.78
+    },
+    "ADR4D: Pure TriID + DVol30 (A+B)": {
+      "raw_10y": 0.7,
+      "is_sr": 0.32,
+      "oos_sr": 0.44,
+      "sr_10y": 0.38,
+      "sr_3xtc": -0.03,
+      "cagr_pct": 4.22,
+      "hac_t": 0.96,
+      "corr_v9": 0.13,
+      "corr_adr": 0.82
+    }
+  },
+  "phase519_capacity_plateau": {
+    "V9 K=10 Buf=20 MaxW=15%": {
+      "raw_10y": 1.31,
+      "is_sr": 1.27,
+      "oos_sr": 1.59,
+      "sr_10y": 1.44,
+      "sr_3xtc": 1.24,
+      "hac_t": 4.68
+    },
+    "V9 K=12 Buf=24 MaxW=13%": {
+      "raw_10y": 1.3,
+      "is_sr": 1.28,
+      "oos_sr": 1.59,
+      "sr_10y": 1.44,
+      "sr_3xtc": 1.23,
+      "hac_t": 4.68
+    },
+    "V9 K=15 Buf=30 MaxW=12%": {
+      "raw_10y": 1.3,
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "sr_10y": 1.49,
+      "sr_3xtc": 1.27,
+      "hac_t": 4.96
+    },
+    "V9 K=20 Buf=40 MaxW=10%": {
+      "raw_10y": 1.22,
+      "is_sr": 1.34,
+      "oos_sr": 1.48,
+      "sr_10y": 1.41,
+      "sr_3xtc": 1.18,
+      "hac_t": 4.52
+    },
+    "V9 K=25 Buf=50 MaxW= 8%": {
+      "raw_10y": 1.15,
+      "is_sr": 1.29,
+      "oos_sr": 1.37,
+      "sr_10y": 1.33,
+      "sr_3xtc": 1.08,
+      "hac_t": 4.15
+    },
+    "V9 K=15 Buf=40 MaxW=12%": {
+      "raw_10y": 1.28,
+      "is_sr": 1.33,
+      "oos_sr": 1.58,
+      "sr_10y": 1.46,
+      "sr_3xtc": 1.25,
+      "hac_t": 4.78
+    }
+  }
+}
