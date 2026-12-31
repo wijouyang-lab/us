@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T22:06:22Z",
+  "generated_at": "2026-12-31T22:21:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,21 +12,37 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
     "关税贸易": 13,
-    "白宫财政": 14,
+    "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
   "high_impact_count": 24,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 2,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NBC News",
+      "title": "Trump to slap 35% tariff on Canadian cars and auto parts - NBC News",
+      "summary": "Trump to slap 35% tariff on Canadian cars and auto parts NBC News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQ2ZNNGdobHdHRHFsSGp0YjN4OXRkX2xBcmZhVm5HdWdNazFiOEhwaEFfZ2FtbFI1UjVDY25WM3NuYmtiV0tjRndmMVFXeVNWeUtaNjQxdkJTT3FSVVV3SUVxX0VZUWJXNWt3eDltRmR2S1pvb3Bzcm54c1RsYm0zM0JJbWtfaXdVTFp3bUg5TUt4RnFuYndUb211LUk?oc=5",
+      "published_at": "2026-12-31T21:48:00Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普将对加拿大汽车和汽车零部件征收 35% 关税 - NBC News"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -45,9 +61,25 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump hits refined copper imports with 15% tariff - Reuters",
+      "summary": "Trump hits refined copper imports with 15% tariff Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
+      "published_at": "2026-12-31T18:51:58Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普对精炼铜进口征收15%关税 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "CNBC",
-      "title": "Copper prices surge as Trump puts 15% tariff on refined product - CNBC",
-      "summary": "Copper prices surge as Trump puts 15% tariff on refined product CNBC",
+      "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff - CNBC",
+      "summary": "Copper prices jump the most since July 2025 after Trump’s 15% tariff CNBC",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyblBzTS1ycnBSUHFMZ3g4aXBLS2NySU4xeW4xbHZMOGtaSW5DUk1OdkVUeGZINzVPN1hta0NYbm45Z3lqUDdWX2kxQ3g4UFBSeUNzOG9UVWRsUkt5Rnoyam5CSkhjM1ZaNVdVeDVxaWLSAXZBVV95cUxOWmdpdXdCZmVCZUJSam1wRWhyam84U3N3eDNxT0plbG9qZmwzRTZScTFxWHN3dENEX2hzTXdKSy1SLTdTMUVwaWJKY2MwMFhVWmNUQWI0anhjWFY4eHJIekhYY2dpcndwUjhGM3N4Zko5OXBFOFZR?oc=5",
       "published_at": "2026-12-31T12:52:18Z",
       "date": "2026-12-31",
@@ -56,7 +88,7 @@
         "白宫财政"
       ],
       "impact": "high",
-      "title_zh": "特朗普对成品油征收 15% 关税，铜价飙升 - CNBC"
+      "title_zh": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅 - CNBC"
     },
     {
       "category": "whitehouse_tariff",
@@ -65,7 +97,7 @@
       "title": "Copper surges after Trump imposes new tariff - Financial Times",
       "summary": "Copper surges after Trump imposes new tariff Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
-      "published_at": "2026-12-31T09:57:46Z",
+      "published_at": "2026-12-31T04:27:27Z",
       "date": "2026-12-31",
       "tags": [
         "关税贸易",
@@ -73,22 +105,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NPR",
-      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
-      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
-      "published_at": "2026-12-30T20:30:00Z",
-      "date": "2026-12-30",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
     },
     {
       "category": "fed_monetary",
@@ -104,22 +120,6 @@
       ],
       "impact": "high",
       "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Politico",
-      "title": "Trump could soon double Canada's auto tariff. Why is no one panicking? - Politico",
-      "summary": "Trump could soon double Canada's auto tariff. Why is no one panicking? Politico",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcGF3Q25lclB1aE1FYy1pcTZDMVJnaGQ0ckpZMFBnNUdzd0xRZ0c4UTFBVGhZanFtU2k0ei1MaEp2VnZWcTR1VURwYlNKQTR6RjZDWWlKWWU2VVM5OVo5bVdfY2RhTlRaUHpGNzRwdHZ4LWRHOE9EOHNKOW5mTk8tVlZnblRad2xjR25XUUstSENxZ2YzbnhfUEc4TTlkdw?oc=5",
-      "published_at": "2026-12-25T12:00:00Z",
-      "date": "2026-12-25",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普可能很快会将加拿大的汽车关税提高一倍。为什么没有人恐慌？ - 政治报"
     },
     {
       "category": "whitehouse_tariff",
@@ -245,6 +245,22 @@
       "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
     },
     {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
+      "summary": "Trump announces 100% tariff on US anthracite coal imports on national security grounds Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
+      "published_at": "2026-12-22T08:00:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
+    },
+    {
       "category": "sec_regulatory",
       "source_label": "SEC 金融监管公告",
       "publisher": "SEC 金融监管公告",
@@ -275,21 +291,6 @@
       ],
       "impact": "high",
       "title_zh": "索尼击败了寻求分享特朗普关税退款的消费者诉讼 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "National Association of Home Builders | NAHB",
-      "title": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes - National Association of Home Builders | NAHB",
-      "summary": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes National Association of Home Builders | NAHB",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50QTNLTUJwWVUwWnc0MHhKTlphRjFYd3RTQzVQTm9kZTZFSTVwUUxyUV9jSm5nQWNhYnNjTkJlNXpRM01TbmlCcU9KUXpQWWVCakVCcWIxQjA0QQ?oc=5",
-      "published_at": "2026-12-18T22:00:06Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "NAHB 联盟敦促政府推迟 1 月 1 日加息 - 全国住宅建筑商协会NAHB"
     },
     {
       "category": "sec_regulatory",
