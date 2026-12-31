@@ -1,0 +1,660 @@
+{
+  "schema": "zsf500_grand_monument.v1",
+  "generated_at": "2026-12-31T05:43:04Z",
+  "phase489_v10_gauntlet": {
+    "V10_APEX (w_Buyback= 5%)": {
+      "raw_10y": 1.29,
+      "raw_cagr": 31.96,
+      "sr0b_is": 1.41,
+      "sr0b_oos": 1.57,
+      "sr0b_10y": 1.49,
+      "sr0b_3xtc": 1.27,
+      "hac_t": 4.85
+    },
+    "V10_APEX (w_Buyback=10%)": {
+      "raw_10y": 1.32,
+      "raw_cagr": 32.42,
+      "sr0b_is": 1.45,
+      "sr0b_oos": 1.63,
+      "sr0b_10y": 1.54,
+      "sr0b_3xtc": 1.31,
+      "hac_t": 5.03
+    },
+    "V10_APEX (w_Buyback=15%)": {
+      "raw_10y": 1.29,
+      "raw_cagr": 30.83,
+      "sr0b_is": 1.44,
+      "sr0b_oos": 1.64,
+      "sr0b_10y": 1.54,
+      "sr0b_3xtc": 1.3,
+      "hac_t": 4.99
+    },
+    "V10_APEX (w_Buyback=20%)": {
+      "raw_10y": 1.25,
+      "raw_cagr": 29.54,
+      "sr0b_is": 1.3,
+      "sr0b_oos": 1.7,
+      "sr0b_10y": 1.51,
+      "sr0b_3xtc": 1.24,
+      "hac_t": 4.89
+    },
+    "V10 ZERO-TUNING 1/9 EQUAL-WEIGHT!": {
+      "raw_10y": 1.29,
+      "raw_cagr": 30.91,
+      "sr0b_is": 1.53,
+      "sr0b_oos": 1.56,
+      "sr0b_10y": 1.54,
+      "sr0b_hitc": 1.3,
+      "hac_t": 4.91
+    },
+    "V10 4xTC EXTREME (80bps + 150bp)": {
+      "raw_10y": 1.32,
+      "raw_cagr": 32.42,
+      "sr0b_is": 1.45,
+      "sr0b_oos": 1.63,
+      "sr0b_10y": 1.54,
+      "sr0b_hitc": 1.23,
+      "hac_t": 5.03
+    },
+    "V10 DELAY T+10 OPEN": {
+      "raw_10y": 1.31,
+      "raw_cagr": 32.24,
+      "sr0b_is": 1.4,
+      "sr0b_oos": 1.62,
+      "sr0b_10y": 1.51,
+      "sr0b_hitc": 1.29,
+      "hac_t": 4.96
+    },
+    "V10 BAN TOP-7 MEGA-WINNERS": {
+      "raw_10y": 1.22,
+      "raw_cagr": 29.24,
+      "sr0b_is": 1.38,
+      "sr0b_oos": 1.34,
+      "sr0b_10y": 1.36,
+      "sr0b_hitc": 1.12,
+      "hac_t": 4.3
+    },
+    "V10 0% TECH SECTOR BAN": {
+      "raw_10y": 1.13,
+      "raw_cagr": 23.78,
+      "sr0b_is": 1.42,
+      "sr0b_oos": 1.21,
+      "sr0b_10y": 1.31,
+      "sr0b_hitc": 1.04,
+      "hac_t": 3.8
+    }
+  },
+  "v10_promoted": false,
+  "equity_champion": "US_V9_APEX",
+  "leaderboard": {
+    "ZSF500_WF_0HIND (Cap-Norm 3% Band!!)": {
+      "is_sr": 2.67,
+      "oos_sr": 2.34,
+      "sr_10y": 2.51,
+      "cagr_pct": 7.92,
+      "mdd_pct": -1.36,
+      "calmar": 5.8,
+      "min_12m_pct": 1.61,
+      "hac_t": 6.9,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 100.0
+    },
+    "ZSF500_WF_0HIND (TPen+LW10 3% Band!!)": {
+      "is_sr": 2.57,
+      "oos_sr": 2.25,
+      "sr_10y": 2.42,
+      "cagr_pct": 7.88,
+      "mdd_pct": -1.65,
+      "calmar": 4.78,
+      "min_12m_pct": 1.57,
+      "hac_t": 6.72,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 100.0
+    },
+    "ZSF500_WF_0HIND (Cap-Norm Daily!!)": {
+      "is_sr": 2.64,
+      "oos_sr": 2.32,
+      "sr_10y": 2.48,
+      "cagr_pct": 7.6,
+      "mdd_pct": -1.33,
+      "calmar": 5.72,
+      "min_12m_pct": 1.82,
+      "hac_t": 7.19,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 100.0
+    },
+    "ZSF500_FIXED_7P (Daily!!)": {
+      "is_sr": 2.51,
+      "oos_sr": 2.34,
+      "sr_10y": 2.43,
+      "cagr_pct": 7.26,
+      "mdd_pct": -1.3,
+      "calmar": 5.59,
+      "min_12m_pct": 1.82,
+      "hac_t": 7.3,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 100.0
+    },
+    "ZSF500_FIXED_7P (3% Band!!)": {
+      "is_sr": 2.59,
+      "oos_sr": 2.22,
+      "sr_10y": 2.41,
+      "cagr_pct": 7.52,
+      "mdd_pct": -1.36,
+      "calmar": 5.51,
+      "min_12m_pct": 1.79,
+      "hac_t": 7.01,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 100.0
+    },
+    "ZSF500_WF_0HIND_3X (0-Hind IBKR PM!!)": {
+      "is_sr": 2.22,
+      "oos_sr": 1.79,
+      "sr_10y": 2.02,
+      "cagr_pct": 15.87,
+      "mdd_pct": -4.42,
+      "calmar": 3.59,
+      "min_12m_pct": -0.04,
+      "hac_t": 5.37,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 99.95
+    },
+    "ZSF500_WF_0HIND_4X (0-Hind Ceiling!!)": {
+      "is_sr": 2.17,
+      "oos_sr": 1.73,
+      "sr_10y": 1.96,
+      "cagr_pct": 19.98,
+      "mdd_pct": -6.3,
+      "calmar": 3.17,
+      "min_12m_pct": -1.06,
+      "hac_t": 5.18,
+      "mc_p20_pct": 0.01,
+      "dsr_n500_pct": 99.9
+    },
+    "ZSF500_TRAD_WF_0HIND (0%Cry TPen+LW10!)": {
+      "is_sr": 2.08,
+      "oos_sr": 2.25,
+      "sr_10y": 2.16,
+      "cagr_pct": 6.3,
+      "mdd_pct": -1.19,
+      "calmar": 5.31,
+      "min_12m_pct": 2.05,
+      "hac_t": 6.82,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 99.99
+    },
+    "ZSF500_TRAD_WF_0HIND (0%Cry Daily!!)": {
+      "is_sr": 2.09,
+      "oos_sr": 2.26,
+      "sr_10y": 2.17,
+      "cagr_pct": 6.27,
+      "mdd_pct": -1.19,
+      "calmar": 5.27,
+      "min_12m_pct": 2.19,
+      "hac_t": 6.91,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 99.99
+    },
+    "UPG11A_SHIELD_6ACCT (Acct#1 X16 Frz!!)": {
+      "is_sr": 2.07,
+      "oos_sr": 1.75,
+      "sr_10y": 1.92,
+      "cagr_pct": 13.2,
+      "mdd_pct": -5.05,
+      "calmar": 2.61,
+      "min_12m_pct": 1.13,
+      "hac_t": 5.46,
+      "mc_p20_pct": 0.0,
+      "dsr_n500_pct": 99.8
+    },
+    "UPG11B_CASH_0M_6ACCT (0-Margin 6Acct)": {
+      "is_sr": 1.49,
+      "oos_sr": 1.51,
+      "sr_10y": 1.5,
+      "cagr_pct": 17.37,
+      "mdd_pct": -13.31,
+      "calmar": 1.31,
+      "min_12m_pct": 0.32,
+      "hac_t": 4.58,
+      "mc_p20_pct": 2.65,
+      "dsr_n500_pct": 94.85
+    },
+    "CASH_ALL_SEMI_V10 (0Short/0Opt/5%Band)": {
+      "is_sr": 1.78,
+      "oos_sr": 1.4,
+      "sr_10y": 1.58,
+      "cagr_pct": 14.47,
+      "mdd_pct": -8.73,
+      "calmar": 1.66,
+      "min_12m_pct": 0.59,
+      "hac_t": 4.2,
+      "mc_p20_pct": 0.09,
+      "dsr_n500_pct": 96.97
+    },
+    "GLB8_V10 (Global LO Barbell 0-Margin!)": {
+      "is_sr": 1.18,
+      "oos_sr": 1.48,
+      "sr_10y": 1.31,
+      "cagr_pct": 15.09,
+      "mdd_pct": -14.34,
+      "calmar": 1.05,
+      "min_12m_pct": -2.22,
+      "hac_t": 3.75,
+      "mc_p20_pct": 3.21,
+      "dsr_n500_pct": 85.59
+    },
+    "X16_THERM (FROZEN LIVE ACCT #1 BENCH)": {
+      "is_sr": 1.31,
+      "oos_sr": 1.01,
+      "sr_10y": 1.16,
+      "cagr_pct": 13.59,
+      "mdd_pct": -8.82,
+      "calmar": 1.54,
+      "min_12m_pct": -2.99,
+      "hac_t": 2.9,
+      "mc_p20_pct": 2.89,
+      "dsr_n500_pct": 72.0
+    },
+    "SPY (Passive US Equity Benchmark)": {
+      "is_sr": 0.93,
+      "oos_sr": 0.44,
+      "sr_10y": 0.7,
+      "cagr_pct": 14.49,
+      "mdd_pct": -33.72,
+      "calmar": 0.43,
+      "min_12m_pct": -19.73,
+      "hac_t": 0.0,
+      "mc_p20_pct": 89.87,
+      "dsr_n500_pct": 19.89
+    }
+  },
+  "calendar_2017_2026": {
+    "2017": {
+      "wf_1x_pct": 11.84,
+      "wf_3x_pct": 33.01,
+      "wf_4x_pct": 44.9,
+      "trad_0cry_pct": 5.01,
+      "spy_pct": 21.71
+    },
+    "2018": {
+      "wf_1x_pct": 5.19,
+      "wf_3x_pct": 8.63,
+      "wf_4x_pct": 10.35,
+      "trad_0cry_pct": 4.99,
+      "spy_pct": -4.57
+    },
+    "2019": {
+      "wf_1x_pct": 6.67,
+      "wf_3x_pct": 12.93,
+      "wf_4x_pct": 16.14,
+      "trad_0cry_pct": 3.81,
+      "spy_pct": 31.22
+    },
+    "2020": {
+      "wf_1x_pct": 8.55,
+      "wf_3x_pct": 23.06,
+      "wf_4x_pct": 30.9,
+      "trad_0cry_pct": 6.49,
+      "spy_pct": 18.33
+    },
+    "2021": {
+      "wf_1x_pct": 4.13,
+      "wf_3x_pct": 9.34,
+      "wf_4x_pct": 11.94,
+      "trad_0cry_pct": 3.74,
+      "spy_pct": 28.73
+    },
+    "2022": {
+      "wf_1x_pct": 3.15,
+      "wf_3x_pct": 2.29,
+      "wf_4x_pct": 1.83,
+      "trad_0cry_pct": 3.11,
+      "spy_pct": -18.18
+    },
+    "2023": {
+      "wf_1x_pct": 10.43,
+      "wf_3x_pct": 18.15,
+      "wf_4x_pct": 22.15,
+      "trad_0cry_pct": 9.01,
+      "spy_pct": 26.18
+    },
+    "2024": {
+      "wf_1x_pct": 12.95,
+      "wf_3x_pct": 26.5,
+      "wf_4x_pct": 33.79,
+      "trad_0cry_pct": 10.75,
+      "spy_pct": 24.89
+    },
+    "2025": {
+      "wf_1x_pct": 10.33,
+      "wf_3x_pct": 20.14,
+      "wf_4x_pct": 25.29,
+      "trad_0cry_pct": 10.01,
+      "spy_pct": 17.72
+    },
+    "2026": {
+      "wf_1x_pct": 6.16,
+      "wf_3x_pct": 7.64,
+      "wf_4x_pct": 8.35,
+      "trad_0cry_pct": 6.17,
+      "spy_pct": 9.36
+    }
+  },
+  "five_crisis_replay": {
+    "2018_Q4_Selloff": {
+      "SPY": -18.7,
+      "WF_1x": 1.28,
+      "WF_3x": 1.81,
+      "WF_4x": 2.07,
+      "TRAD_0C": 1.11
+    },
+    "2020_COVID_Crash": {
+      "SPY": -33.4,
+      "WF_1x": 1.22,
+      "WF_3x": 3.25,
+      "WF_4x": 4.27,
+      "TRAD_0C": 1.57
+    },
+    "2022_Rate_Bear": {
+      "SPY": -24.06,
+      "WF_1x": 2.09,
+      "WF_3x": 1.63,
+      "WF_4x": 1.37,
+      "TRAD_0C": 1.92
+    },
+    "2023_SVB_Panic": {
+      "SPY": -5.24,
+      "WF_1x": 1.09,
+      "WF_3x": 1.84,
+      "WF_4x": 2.21,
+      "TRAD_0C": 0.92
+    },
+    "2025_Tariff_Shock": {
+      "SPY": -18.56,
+      "WF_1x": 0.13,
+      "WF_3x": -1.18,
+      "WF_4x": -1.84,
+      "TRAD_0C": 0.22
+    }
+  },
+  "retirement_6pct_mc10k": {
+    "SPY": {
+      "survival_pct": 99.91,
+      "p05_terminal_usd": 77936,
+      "median_terminal_usd": 252285
+    },
+    "X16_FROZEN": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 136520,
+      "median_terminal_usd": 242185
+    },
+    "CASH_V10": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 169687,
+      "median_terminal_usd": 263234
+    },
+    "UPG11A_6ACCT": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 167173,
+      "median_terminal_usd": 229176
+    },
+    "ZSF500_WF_1X": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 107668,
+      "median_terminal_usd": 124999
+    },
+    "ZSF500_WF_3X": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 204559,
+      "median_terminal_usd": 301960
+    },
+    "ZSF500_WF_4X": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 274589,
+      "median_terminal_usd": 452774
+    },
+    "US_V9_APEX_LO": {
+      "survival_pct": 100.0,
+      "p05_terminal_usd": 434813,
+      "median_terminal_usd": 1273611
+    }
+  },
+  "cscv_pbo": {
+    "pbo_pct": 17.0,
+    "p_neg_oos_pct": 0.0,
+    "median_oos_sr": 2.45,
+    "p05_oos_sr": 2.01
+  },
+  "live_as_of": "2026-12-30",
+  "live_equity_top15": [
+    {
+      "rank": 1,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "weight_pct": 11.73,
+      "price": 259.88
+    },
+    {
+      "rank": 2,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "weight_pct": 11.73,
+      "price": 1038.25
+    },
+    {
+      "rank": 3,
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "weight_pct": 12.0,
+      "price": 351.45
+    },
+    {
+      "rank": 4,
+      "ticker": "GRMN",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 12.0,
+      "price": 287.82
+    },
+    {
+      "rank": 5,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "weight_pct": 7.12,
+      "price": 212.92
+    },
+    {
+      "rank": 6,
+      "ticker": "FTNT",
+      "sector": "Information Technology",
+      "weight_pct": 4.85,
+      "price": 214.82
+    },
+    {
+      "rank": 7,
+      "ticker": "FFIV",
+      "sector": "Information Technology",
+      "weight_pct": 3.51,
+      "price": 465.82
+    },
+    {
+      "rank": 8,
+      "ticker": "IDXX",
+      "sector": "Health Care",
+      "weight_pct": 7.88,
+      "price": 726.3
+    },
+    {
+      "rank": 9,
+      "ticker": "ABNB",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 6.88,
+      "price": 181.71
+    },
+    {
+      "rank": 10,
+      "ticker": "EBAY",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 5.44,
+      "price": 95.34
+    },
+    {
+      "rank": 11,
+      "ticker": "CRWD",
+      "sector": "Information Technology",
+      "weight_pct": 2.7,
+      "price": 272.1
+    },
+    {
+      "rank": 12,
+      "ticker": "NTAP",
+      "sector": "Information Technology",
+      "weight_pct": 2.17,
+      "price": 206.05
+    },
+    {
+      "rank": 13,
+      "ticker": "RMD",
+      "sector": "Health Care",
+      "weight_pct": 3.66,
+      "price": 237.79
+    },
+    {
+      "rank": 14,
+      "ticker": "CHD",
+      "sector": "Consumer Staples",
+      "weight_pct": 6.96,
+      "price": 107.33
+    },
+    {
+      "rank": 15,
+      "ticker": "ANET",
+      "sector": "Information Technology",
+      "weight_pct": 1.37,
+      "price": 233.24
+    }
+  ],
+  "live_pt_v2sym_top15": [
+    {
+      "rank": 1,
+      "ticker": "LEN",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 11.62,
+      "price": 60.63
+    },
+    {
+      "rank": 2,
+      "ticker": "PPG",
+      "sector": "Materials",
+      "weight_pct": 12.0,
+      "price": 115.49
+    },
+    {
+      "rank": 3,
+      "ticker": "DOW",
+      "sector": "Materials",
+      "weight_pct": 12.0,
+      "price": 26.21
+    },
+    {
+      "rank": 4,
+      "ticker": "IBM",
+      "sector": "Information Technology",
+      "weight_pct": 12.0,
+      "price": 285.59
+    },
+    {
+      "rank": 5,
+      "ticker": "SKYD",
+      "sector": "Communication Services",
+      "weight_pct": 3.64,
+      "price": 8.13
+    },
+    {
+      "rank": 6,
+      "ticker": "HUM",
+      "sector": "Health Care",
+      "weight_pct": 6.8,
+      "price": 442.23
+    },
+    {
+      "rank": 7,
+      "ticker": "VZ",
+      "sector": "Communication Services",
+      "weight_pct": 9.16,
+      "price": 51.23
+    },
+    {
+      "rank": 8,
+      "ticker": "CMCSA",
+      "sector": "Communication Services",
+      "weight_pct": 11.76,
+      "price": 27.37
+    },
+    {
+      "rank": 9,
+      "ticker": "HON",
+      "sector": "Industrials",
+      "weight_pct": 9.04,
+      "price": 233.21
+    },
+    {
+      "rank": 10,
+      "ticker": "BG",
+      "sector": "Consumer Staples",
+      "weight_pct": 2.86,
+      "price": 87.88
+    },
+    {
+      "rank": 11,
+      "ticker": "TSN",
+      "sector": "Consumer Staples",
+      "weight_pct": 5.86,
+      "price": 63.76
+    },
+    {
+      "rank": 12,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "weight_pct": 1.57,
+      "price": 1038.25
+    },
+    {
+      "rank": 13,
+      "ticker": "HRL",
+      "sector": "Consumer Staples",
+      "weight_pct": 0.8,
+      "price": 18.55
+    },
+    {
+      "rank": 14,
+      "ticker": "F",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 0.44,
+      "price": 12.43
+    },
+    {
+      "rank": 15,
+      "ticker": "AOS",
+      "sector": "Industrials",
+      "weight_pct": 0.45,
+      "price": 60.77
+    }
+  ],
+  "live_weights_all7": {
+    "US_V9_APEX": 0.1452,
+    "US_PT_V2SYM": 0.14,
+    "ADR_DUAL": 0.16,
+    "HAVEN_V9": 0.28,
+    "E9_V3": 0.12,
+    "CRISIS_IVP": 0.12,
+    "CR1_BTC": 0.0348
+  },
+  "live_weights_0cry6": {
+    "US_V9_APEX": 0.1,
+    "US_PT_V2SYM": 0.14,
+    "ADR_DUAL": 0.18,
+    "HAVEN_V9": 0.3,
+    "E9_V3": 0.14,
+    "CRISIS_IVP": 0.14
+  }
+}

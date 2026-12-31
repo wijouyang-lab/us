@@ -1,0 +1,277 @@
+{
+  "schema": "phase481_488.v1",
+  "generated_at": "2026-12-31T05:41:06Z",
+  "phase481_487_schools": {
+    "BENCH: V9_APEX (Canonical)": {
+      "raw_10y": 1.3,
+      "sr0b_is": 1.42,
+      "sr0b_oos": 1.55,
+      "sr0b_10y": 1.49,
+      "sr0b_3xtc": 1.27,
+      "corr_v9": 1.0
+    },
+    "P481A: PURE FF3 3-Factor ResidIR126": {
+      "raw_10y": 0.81,
+      "sr0b_is": 0.62,
+      "sr0b_oos": 0.38,
+      "sr0b_10y": 0.49,
+      "sr0b_3xtc": 0.11,
+      "corr_v9": 0.5
+    },
+    "P481B: V9 (FF3_IR replaces SPY_IR!)": {
+      "raw_10y": 1.28,
+      "sr0b_is": 1.35,
+      "sr0b_oos": 1.6,
+      "sr0b_10y": 1.48,
+      "sr0b_3xtc": 1.26,
+      "corr_v9": 0.98
+    },
+    "P482A: PURE DHS Net Buyback Yield": {
+      "raw_10y": 0.53,
+      "sr0b_is": -0.1,
+      "sr0b_oos": -0.04,
+      "sr0b_10y": -0.07,
+      "sr0b_3xtc": -0.37,
+      "corr_v9": -0.03
+    },
+    "P482B: V9 + 10% DHS Net Buyback Yield": {
+      "raw_10y": 1.32,
+      "sr0b_is": 1.45,
+      "sr0b_oos": 1.63,
+      "sr0b_10y": 1.54,
+      "sr0b_3xtc": 1.31,
+      "corr_v9": 0.98
+    },
+    "P483A: PURE Pos Co-Skewness (Crash Safe)": {
+      "raw_10y": 0.72,
+      "sr0b_is": 0.33,
+      "sr0b_oos": 0.25,
+      "sr0b_10y": 0.29,
+      "sr0b_3xtc": -0.1,
+      "corr_v9": 0.01
+    },
+    "P483B: PURE Neg Co-Skewness (Risk Prem)": {
+      "raw_10y": 0.39,
+      "sr0b_is": -0.61,
+      "sr0b_oos": 0.03,
+      "sr0b_10y": -0.26,
+      "sr0b_3xtc": -0.67,
+      "corr_v9": 0.1
+    },
+    "P484A: PURE MIN5 Left-Tail Resilience": {
+      "raw_10y": 0.38,
+      "sr0b_is": 0.03,
+      "sr0b_oos": -0.15,
+      "sr0b_10y": -0.07,
+      "sr0b_3xtc": -0.51,
+      "corr_v9": 0.07
+    },
+    "P484B: PURE TailAsym (MAX5 + MIN5)": {
+      "raw_10y": 0.3,
+      "sr0b_is": -0.24,
+      "sr0b_oos": -0.53,
+      "sr0b_10y": -0.39,
+      "sr0b_3xtc": -0.81,
+      "corr_v9": 0.36
+    },
+    "P484C: V9 + 10% TailAsym (MAX5+MIN5)": {
+      "raw_10y": 1.17,
+      "sr0b_is": 1.17,
+      "sr0b_oos": 1.39,
+      "sr0b_10y": 1.28,
+      "sr0b_3xtc": 1.04,
+      "corr_v9": 0.96
+    },
+    "P485A: PURE Clean-Surplus ROA (\u0394RE/A)": {
+      "raw_10y": 0.63,
+      "sr0b_is": 1.07,
+      "sr0b_oos": -0.37,
+      "sr0b_10y": 0.34,
+      "sr0b_3xtc": 0.1,
+      "corr_v9": 0.41
+    },
+    "P485B: V9 + 10% Clean-Surplus ROA": {
+      "raw_10y": 1.0,
+      "sr0b_is": 1.17,
+      "sr0b_oos": 0.81,
+      "sr0b_10y": 0.98,
+      "sr0b_3xtc": 0.78,
+      "corr_v9": 0.88
+    },
+    "P486A: PURE Intraday Variance Share": {
+      "raw_10y": 0.3,
+      "sr0b_is": -0.12,
+      "sr0b_oos": -0.28,
+      "sr0b_10y": -0.2,
+      "sr0b_3xtc": -0.53,
+      "corr_v9": -0.01
+    },
+    "P487A: PURE V9 Score Velocity (\u0394V9_63)": {
+      "raw_10y": 0.7,
+      "sr0b_is": 0.9,
+      "sr0b_oos": -0.15,
+      "sr0b_10y": 0.34,
+      "sr0b_3xtc": -0.2,
+      "corr_v9": 0.36
+    },
+    "P487B: V9 + 10% V9 Score Velocity": {
+      "raw_10y": 1.3,
+      "sr0b_is": 1.45,
+      "sr0b_oos": 1.57,
+      "sr0b_10y": 1.51,
+      "sr0b_3xtc": 1.27,
+      "corr_v9": 0.99
+    }
+  },
+  "phase488_ptv2_plateau": {
+    "PT(QDVol= 0%,DuP= 0%)": {
+      "sr0b_is": 0.83,
+      "sr0b_oos": 0.81,
+      "sr0b_10y": 0.81,
+      "sr0b_3xtc": 0.57,
+      "corr_v9": 0.06
+    },
+    "PT(QDVol= 0%,DuP=10%)": {
+      "sr0b_is": 0.83,
+      "sr0b_oos": 0.87,
+      "sr0b_10y": 0.85,
+      "sr0b_3xtc": 0.6,
+      "corr_v9": 0.06
+    },
+    "PT(QDVol= 0%,DuP=15%)": {
+      "sr0b_is": 0.75,
+      "sr0b_oos": 0.87,
+      "sr0b_10y": 0.81,
+      "sr0b_3xtc": 0.56,
+      "corr_v9": 0.05
+    },
+    "PT(QDVol= 0%,DuP=20%)": {
+      "sr0b_is": 0.83,
+      "sr0b_oos": 0.91,
+      "sr0b_10y": 0.87,
+      "sr0b_3xtc": 0.62,
+      "corr_v9": 0.06
+    },
+    "PT(QDVol=10%,DuP= 0%)": {
+      "sr0b_is": 0.89,
+      "sr0b_oos": 0.92,
+      "sr0b_10y": 0.9,
+      "sr0b_3xtc": 0.66,
+      "corr_v9": 0.08
+    },
+    "PT(QDVol=10%,DuP=10%)": {
+      "sr0b_is": 0.96,
+      "sr0b_oos": 1.0,
+      "sr0b_10y": 0.97,
+      "sr0b_3xtc": 0.73,
+      "corr_v9": 0.09
+    },
+    "PT(QDVol=10%,DuP=15%)": {
+      "sr0b_is": 0.95,
+      "sr0b_oos": 0.92,
+      "sr0b_10y": 0.93,
+      "sr0b_3xtc": 0.68,
+      "corr_v9": 0.09
+    },
+    "PT(QDVol=10%,DuP=20%)": {
+      "sr0b_is": 0.85,
+      "sr0b_oos": 0.84,
+      "sr0b_10y": 0.84,
+      "sr0b_3xtc": 0.59,
+      "corr_v9": 0.09
+    },
+    "PT(QDVol=15%,DuP= 0%)": {
+      "sr0b_is": 1.03,
+      "sr0b_oos": 0.86,
+      "sr0b_10y": 0.93,
+      "sr0b_3xtc": 0.69,
+      "corr_v9": 0.09
+    },
+    "PT(QDVol=15%,DuP=10%)": {
+      "sr0b_is": 1.03,
+      "sr0b_oos": 0.8,
+      "sr0b_10y": 0.9,
+      "sr0b_3xtc": 0.65,
+      "corr_v9": 0.1
+    },
+    "PT(QDVol=15%,DuP=15%)": {
+      "sr0b_is": 0.94,
+      "sr0b_oos": 0.84,
+      "sr0b_10y": 0.88,
+      "sr0b_3xtc": 0.63,
+      "corr_v9": 0.1
+    },
+    "PT(QDVol=15%,DuP=20%)": {
+      "sr0b_is": 0.77,
+      "sr0b_oos": 0.74,
+      "sr0b_10y": 0.75,
+      "sr0b_3xtc": 0.5,
+      "corr_v9": 0.11
+    },
+    "PT(QDVol=20%,DuP= 0%)": {
+      "sr0b_is": 1.06,
+      "sr0b_oos": 0.88,
+      "sr0b_10y": 0.96,
+      "sr0b_3xtc": 0.71,
+      "corr_v9": 0.12
+    },
+    "PT(QDVol=20%,DuP=10%)": {
+      "sr0b_is": 0.91,
+      "sr0b_oos": 0.85,
+      "sr0b_10y": 0.88,
+      "sr0b_3xtc": 0.62,
+      "corr_v9": 0.12
+    },
+    "PT(QDVol=20%,DuP=15%)": {
+      "sr0b_is": 0.93,
+      "sr0b_oos": 0.89,
+      "sr0b_10y": 0.9,
+      "sr0b_3xtc": 0.65,
+      "corr_v9": 0.11
+    },
+    "PT(QDVol=20%,DuP=20%)": {
+      "sr0b_is": 1.02,
+      "sr0b_oos": 0.89,
+      "sr0b_10y": 0.95,
+      "sr0b_3xtc": 0.68,
+      "corr_v9": 0.14
+    }
+  },
+  "phase488_ptv2_gauntlet": {
+    "PT_V2 CANONICAL (20/60bps, T+1)": {
+      "raw_10y": 0.9,
+      "sr0b_10y": 0.96,
+      "sr0b_oos": 0.88,
+      "sr0b_hitc": 0.71,
+      "hac_t": 3.27
+    },
+    "PT_V2 4xTC EXTREME (80bps)": {
+      "raw_10y": 0.9,
+      "sr0b_10y": 0.96,
+      "sr0b_oos": 0.88,
+      "sr0b_hitc": 0.63,
+      "hac_t": 3.27
+    },
+    "PT_V2 DELAY T+10 OPEN": {
+      "raw_10y": 0.93,
+      "sr0b_10y": 1.06,
+      "sr0b_oos": 1.0,
+      "sr0b_hitc": 0.8,
+      "hac_t": 3.53
+    },
+    "PT_V2 BAN TOP-7 MEGA-WINNERS": {
+      "raw_10y": 0.84,
+      "sr0b_10y": 0.84,
+      "sr0b_oos": 0.82,
+      "sr0b_hitc": 0.59,
+      "hac_t": 2.83
+    },
+    "PT_V2 0% TECH SECTOR BAN": {
+      "raw_10y": 0.91,
+      "sr0b_10y": 1.01,
+      "sr0b_oos": 0.76,
+      "sr0b_hitc": 0.76,
+      "hac_t": 3.58
+    }
+  }
+}
