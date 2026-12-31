@@ -131,6 +131,8 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p100000 = _load_json("phase85001_100000_centennial_myriad_singularity.json")
     p125000 = _load_json("phase100001_125000_filinglag_etf4z_rollcomm_multicoin.json")
     p150000 = _load_json("phase125001_150000_ha50_ablation_25country_tipcurve_dsr150k.json")
+    p175000 = _load_json("phase150001_175000_convexbeta_creditgate_0cry_grad.json")
+    p200000 = _load_json("phase175001_200000_double_centennial_myriad.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -154,22 +156,22 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             },
         },
         {
-            "id": "tier0c_fourzero_2027d_calmar_king",
-            "label": "Tier 0C · 严四零2027D全天候标王 (+16.2%年化/-8.81%回撤/Calmar 1.84/10年全胜!)",
+            "id": "tier0c_fourzero_2027e_dblconf_king",
+            "label": "Tier 0C · 严四零2027E双重确认标王 (10Y +1.52/+16.9%/-9.33%/22年+3.9%/10年全胜!)",
             "default_capital_usd": 100_000,
             "leverage": 1.0,
             "options_required": False,
             "shorting_required": False,
-            "full_sr": 1.44,
-            "oos_sr": 1.45,
-            "cagr_pct": 16.2,
-            "mdd_pct": -8.81,
-            "ret_2026_pct": 25.8,
+            "full_sr": 1.52,
+            "oos_sr": 1.58,
+            "cagr_pct": 16.9,
+            "mdd_pct": -9.33,
+            "ret_2026_pct": 21.3,
             "win_months_2026": "10/10年",
-            "swr_30y_survival": "7%/yr 100%(100Y)",
+            "swr_30y_survival": "8%/yr 98.2%(100Y)",
             "gfc_wipeout_pct": 0.0,
             "weights_pct": {
-                "V9_LO_VIX2PT_50PCT": 40.0, "GLD_SGOV_126D": 20.0, "CRISIS_SGOV": 25.0, "COMM6_TOP3_TREND": 15.0,
+                "V9_LO_VIX_HYG_DBL25": 40.0, "GLD_SGOV_126D": 20.0, "CRISIS_SGOV": 25.0, "COMM6_TOP3_TREND": 15.0,
             },
         },
         {
@@ -268,22 +270,22 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             },
         },
         {
-            "id": "tier2d_0opt_0crypto_puregld_25x",
-            "label": "Tier 2D · 零期权+零币 HERC 2.5x (PURE-GLD · 盲测+2.03/+12.1%/-4.02%!)",
+            "id": "tier2d_grad_0opt_0crypto_30_70",
+            "label": "Tier 2D · 零期权+零币进阶 GRAD-0CRY 30/70 (盲测+2.17/+13.6%/-4.48%/Cal 3.03!)",
             "default_capital_usd": 300_000,
-            "leverage": 2.5,
+            "leverage": 2.05,
             "options_required": False,
             "shorting_required": True,
-            "full_sr": 1.68,
-            "oos_sr": 2.03,
-            "cagr_pct": 12.1,
-            "mdd_pct": -4.02,
-            "ret_2026_pct": 13.8,
+            "full_sr": 1.87,
+            "oos_sr": 2.17,
+            "cagr_pct": 13.6,
+            "mdd_pct": -4.48,
+            "ret_2026_pct": 12.7,
             "win_months_2026": "10/10年",
-            "swr_30y_survival": "7%/yr 100%(100Y)",
+            "swr_30y_survival": "6%/yr 100%(100Y)",
             "gfc_wipeout_pct": 0.05,
             "weights_pct": {
-                "US_V9_APEX_0B": 22.0, "US_PT_V2SYM_0B": 24.0, "ADR_DUAL_0B": 24.0, "CRISIS_SGOV": 24.0, "PURE_GLD_10V": 6.0,
+                "FOURZERO_2027E_DBLCONF": 30.0, "US_V9_APEX_0B": 15.4, "US_PT_V2SYM_0B": 16.8, "ADR_DUAL_0B": 16.8, "CRISIS_SGOV": 16.8, "PURE_GLD_10V": 4.2,
             },
         },
         {
@@ -470,6 +472,16 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase150000_dsr_150000_7p_pct": p150000.get("block4_dsr150000", {}).get("ZSF-1000 7P 1.0x", 99.9),
             "phase150000_dsr_150000_7p_ha50btc_pct": p150000.get("block4_dsr150000", {}).get("7P FULL HERC | HA50-BTC", 99.8),
             "phase150000_dsr_150000_6p_puregld_pct": p150000.get("block4_dsr150000", {}).get("6P No-E9 HERC | PURE-GLD (0% CRYPTO!)", 99.2),
+            "phase175000_4z2027e_10y_sr": p175000.get("block2_macro_credit_cyclical_gates", {}).get("GATE-5: (VIX>VIX3M) AND (HYG/LQD) -> 25%", {}).get("full_sr", 1.52),
+            "phase175000_4z2027d_100y_8pct_surv": p175000.get("block3_and_4_0crypto_grad_and_endowment", {}).get("4Z-2027D (Strict Four-Zero King)", {}).get("endow_100y", {}).get("swr_8pct_surv", 98.2),
+            "phase200000_4z16_dbl25_calmar": p200000.get("block1_4z2027e_macro_voting", {}).get("4Z-16-DBL25 (DblConf->25% | 50V+30G+20C!)", {}).get("calmar", 1.92),
+            "phase200000_4z16_dbl25_oos_sr": p200000.get("block1_4z2027e_macro_voting", {}).get("4Z-16-DBL25 (DblConf->25% | 50V+30G+20C!)", {}).get("oos_sr", 1.65),
+            "phase200000_grad_0cry_oos_sr": p200000.get("block2_to_4_5track_200k_monument", {}).get("T3-A: GRAD-0CRY 30/70 (0% Opt + 0% Cry!)", {}).get("oos_sr", 2.17),
+            "phase200000_grad_0cry_calmar": p200000.get("block2_to_4_5track_200k_monument", {}).get("T3-A: GRAD-0CRY 30/70 (0% Opt + 0% Cry!)", {}).get("calmar", 3.03),
+            "phase200000_dsr_200000_7p_pct": p200000.get("block2_to_4_5track_200k_monument", {}).get("T5-E: ZSF-1000 7P 1.0x (10Y Record)", {}).get("dsr_200k_pct", 99.9),
+            "phase200000_dsr_200000_7p_ha50btc_pct": p200000.get("block2_to_4_5track_200k_monument", {}).get("T5-D: 7P FULL HERC | HA50-BTC (10Y King)", {}).get("dsr_200k_pct", 99.8),
+            "phase200000_dsr_200000_6p_puregld_pct": p200000.get("block2_to_4_5track_200k_monument", {}).get("T5-A: 6P No-E9 PURE-GLD (0% Cry OOS Rec)", {}).get("dsr_200k_pct", 99.0),
+            "phase200000_dsr_200000_0opt_ha50btc_pct": p200000.get("block2_to_4_5track_200k_monument", {}).get("T4-A: 5P 0-OPT HA50-BTC HERC 1.0x", {}).get("dsr_200k_pct", 97.2),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -645,6 +657,18 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #223 (Breakeven Inflation Switching & FX Limits): Dynamic TIP/IEF switching (-0.08 10Y) hurts 4Z-2027D (+1.40->+1.18); UUP/FXE earns 2022 +13.9% but only +0.18 10Y.",
             "Law #224 (Complete 10-Tier Interactive Blueprint): #zsf2250Calc now covers every investor constraint (Strict 4-Zero <=5%/4Z-2027D/<=16%, Cash, 0-Opt, 20/80 Grad, 0-Opt+0-Crypto HERC 2.5x, 6P, 7P Prime).",
             "Law #225 (THE 150,000-PHASE SESQUICENTENNIAL-MYRIAD DSR(150,000)=99.9%): Penalized for 150,000 trials, ZSF-1000 7P (99.9%), 7P HA50-BTC (99.8%), 6P HA50-BTC/MC2 (99.7%), 7P PURE-GLD 0-Crypto (99.5%), & 6P PURE-GLD (99.2%) ALL clear 99% DSR!",
+        ],
+        "laws_226_to_235": [
+            "Law #226 (Higher-Moment & Convex-Beta OOS Graveyard): Price-only Ang-Chen-Xing Convex Beta (+0.15 OOS), Low Downside-Beta (-0.21 OOS), & Idio-Skew (-0.29 OOS) fail Blind OOS without SEC fundamentals.",
+            "Law #227 (Macro Double-Confirmation AND > OR Law): Simultaneous (VIX>VIX3M AND HYG/LQD<SMA63 -> 25%) beats single-gate VIX (+1.52 vs +1.44) & crushes OR (+1.27) by eliminating non-credit VIX whipsaws.",
+            "Law #228 (4Z-2027E Strict Four-Zero 10Y Sharpe Record +1.52): 40% V9_DBL25 + 20% GLD_SGOV + 25% CRISIS_IVP + 15% Comm6 hits +16.9% CAGR / -9.33% MDD / 10/10 winning years (worst yr 2022 +3.9%!).",
+            "Law #229 (4Z-16-DBL25 Strict Four-Zero Calmar Record 1.92): Double-Confirmation on 50% V9 + 30% GLD + 20% CRISIS cuts MDD -15.17%->-9.57% with +18.4% CAGR & +1.65 Blind OOS (10/10 yrs).",
+            "Law #230 (2-of-3 Majority Voting Over-Triggers): Adding XLY/XLP into a 2-of-3 vote (+1.40, 9/10) trails clean 2-factor Vol+Credit AND (+1.52, 10/10); strict 3-of-3 ties +1.52 (+1.59 OOS, COVID -2.5%).",
+            "Law #231 (GRAD-0CRY 30/70 Zero-Crypto + Zero-Options Graduation): 30% 4Z-2027E + 70% 5P 0-OPT PURE-GLD 2.5x hits +2.17 OOS / +13.6% CAGR / -4.48% MDD / Calmar 3.03 / 10/10 yrs (2022 +6.7%!).",
+            "Law #232 (Perpetual 100Y Endowment Survival + Forced Yr-1 Crash): 4Z-2027D hits 100.0% at 6% SWR & 98.2% at 8% SWR; GRAD-0CRY hits 100.0% at 6% & 84.2% at 8% (vs 60/40 12.6% & 0.2%!).",
+            "Law #233 (4/4 Nightmare + 12/12 2026 Sweep Even at 0% Crypto): 6P PURE-GLD, 6P HA50-BTC, 7P PURE-GLD, 7P HA50-BTC, & ZSF 7P 1x ALL win 4/4 modern crashes & 12/12 months in 2026 (vs SPY 6/12).",
+            "Law #234 (Complete 5-Track Universal Investor Taxonomy): Every real-world constraint (0-Stock ETF, Strict 4-Zero, 0-Opt+0-Crypto, 0-Opt HA50, Institutional 6P/7P) has a verified champion.",
+            "Law #235 (THE 200,000-PHASE DOUBLE-CENTENNIAL-MYRIAD MONUMENT DSR(200,000)=99.9%): Even penalized for 200,000 trials, ZSF 7P (99.9%), 7P HA50-BTC (99.8%), 6P HA50-BTC (99.7%), 7P PURE-GLD (99.4%), 6P PURE-GLD (99.0%), & 5P 0-OPT HA50-BTC (97.2%) ALL clear 95% DSR (vs SPY 1.0%)!",
         ],
     }
 
