@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "phases": "2251-2350",
+    "runtime_sec": 15.4
+  },
+  "block1_fed_4regimes": {
+    "day_counts": {
+      "R1_ZIRP (<1.0%)": 697,
+      "R2_HIKING (\u0394126d>+0.5%)": 593,
+      "R3_HIGH_RATES (>=4.0%)": 772,
+      "R4_CUTTING (\u0394126d<-0.5%)": 415
+    },
+    "strategies": {
+      "ZSF-1000 7P 1.0x": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 2.8,
+          "cagr_pct": 7.1,
+          "mdd_pct": -1.36
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 2.2,
+          "cagr_pct": 7.0,
+          "mdd_pct": -0.86
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.65,
+          "cagr_pct": 10.3,
+          "mdd_pct": -0.99
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 2.64,
+          "cagr_pct": 8.0,
+          "mdd_pct": -1.11
+        },
+        "min_regime_sr": 2.2
+      },
+      "ZSF-1100 HA50 1.0x": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 2.39,
+          "cagr_pct": 5.1,
+          "mdd_pct": -1.17
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 1.99,
+          "cagr_pct": 6.4,
+          "mdd_pct": -0.93
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.78,
+          "cagr_pct": 10.1,
+          "mdd_pct": -0.95
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 2.77,
+          "cagr_pct": 8.0,
+          "mdd_pct": -1.05
+        },
+        "min_regime_sr": 1.99
+      },
+      "ZSF-1100 0-OPT 1.0x": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 1.73,
+          "cagr_pct": 4.8,
+          "mdd_pct": -1.98
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 1.58,
+          "cagr_pct": 6.8,
+          "mdd_pct": -1.35
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.53,
+          "cagr_pct": 11.3,
+          "mdd_pct": -1.17
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 2.18,
+          "cagr_pct": 8.6,
+          "mdd_pct": -1.98
+        },
+        "min_regime_sr": 1.58
+      },
+      "ZSF-1100 HA50 2.5x PM": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 1.93,
+          "cagr_pct": 10.3,
+          "mdd_pct": -3.08
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 1.4,
+          "cagr_pct": 8.8,
+          "mdd_pct": -3.56
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.28,
+          "cagr_pct": 15.9,
+          "mdd_pct": -2.79
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 2.31,
+          "cagr_pct": 14.5,
+          "mdd_pct": -2.79
+        },
+        "min_regime_sr": 1.4
+      },
+      "ZSF-1100 0-OPT 2.5x PM": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 1.39,
+          "cagr_pct": 9.5,
+          "mdd_pct": -5.03
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 1.17,
+          "cagr_pct": 9.9,
+          "mdd_pct": -4.62
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.15,
+          "cagr_pct": 19.0,
+          "mdd_pct": -3.39
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 1.86,
+          "cagr_pct": 16.1,
+          "mdd_pct": -5.03
+        },
+        "min_regime_sr": 1.17
+      },
+      "ZSF-800 CASH_SGOV 1.0x": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 0.97,
+          "cagr_pct": 12.0,
+          "mdd_pct": -14.48
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 0.64,
+          "cagr_pct": 8.8,
+          "mdd_pct": -10.56
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 2.0,
+          "cagr_pct": 25.7,
+          "mdd_pct": -7.7
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 1.8,
+          "cagr_pct": 32.7,
+          "mdd_pct": -14.48
+        },
+        "min_regime_sr": 0.64
+      },
+      "LIVE #1: X16_THERM 1.0x": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 1.28,
+          "cagr_pct": 12.6,
+          "mdd_pct": -8.82
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": 1.01,
+          "cagr_pct": 11.3,
+          "mdd_pct": -4.51
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 1.05,
+          "cagr_pct": 14.1,
+          "mdd_pct": -8.16
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 1.82,
+          "cagr_pct": 22.4,
+          "mdd_pct": -9.0
+        },
+        "min_regime_sr": 1.01
+      },
+      "BENCH: 60/40 SPY+TLT": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 0.64,
+          "cagr_pct": 8.1,
+          "mdd_pct": -18.54
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": -0.45,
+          "cagr_pct": -3.6,
+          "mdd_pct": -23.46
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 0.53,
+          "cagr_pct": 11.1,
+          "mdd_pct": -12.7
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 0.87,
+          "cagr_pct": 14.6,
+          "mdd_pct": -16.1
+        },
+        "min_regime_sr": -0.45
+      },
+      "BENCH: SPY Buy & Hold": {
+        "R1_ZIRP (<1.0%)": {
+          "sr": 0.79,
+          "cagr_pct": 17.0,
+          "mdd_pct": -28.32
+        },
+        "R2_HIKING (\u0394126d>+0.5%)": {
+          "sr": -0.0,
+          "cagr_pct": 1.4,
+          "mdd_pct": -25.07
+        },
+        "R3_HIGH_RATES (>=4.0%)": {
+          "sr": 0.81,
+          "cagr_pct": 18.5,
+          "mdd_pct": -18.76
+        },
+        "R4_CUTTING (\u0394126d<-0.5%)": {
+          "sr": 0.76,
+          "cagr_pct": 20.4,
+          "mdd_pct": -28.32
+        },
+        "min_regime_sr": -0.0
+      }
+    }
+  },
+  "block2_singlestock_ls_vs_rsp": {
+    "V9_APEX | CANON RSP Hedge (75bp)": {
+      "is_sr": 1.46,
+      "oos_sr": 1.53,
+      "full_sr": 1.5,
+      "cagr_pct": 10.33,
+      "mdd_pct": -4.08,
+      "calmar": 2.53,
+      "beta_spy": 0.04,
+      "corr_rsp_canon": 1.0
+    },
+    "V9_APEX | PURE SHORT LEG vs RSP (150bp)": {
+      "is_sr": 0.82,
+      "oos_sr": 0.32,
+      "full_sr": 0.57,
+      "cagr_pct": 4.66,
+      "mdd_pct": -3.66,
+      "calmar": 1.27,
+      "beta_spy": 0.08,
+      "corr_rsp_canon": 0.42
+    },
+    "V9_APEX | L/S vs Bot15 (150bp)": {
+      "is_sr": 1.43,
+      "oos_sr": 1.46,
+      "full_sr": 1.44,
+      "cagr_pct": 11.01,
+      "mdd_pct": -5.56,
+      "calmar": 1.98,
+      "beta_spy": 0.11,
+      "corr_rsp_canon": 0.86
+    },
+    "V9_APEX | L/S vs Bot30 (150bp)": {
+      "is_sr": 1.33,
+      "oos_sr": 1.41,
+      "full_sr": 1.37,
+      "cagr_pct": 10.42,
+      "mdd_pct": -5.33,
+      "calmar": 1.96,
+      "beta_spy": 0.1,
+      "corr_rsp_canon": 0.89
+    },
+    "V9_APEX | L/S vs Bot50 (150bp)": {
+      "is_sr": 1.25,
+      "oos_sr": 1.43,
+      "full_sr": 1.34,
+      "cagr_pct": 10.17,
+      "mdd_pct": -5.12,
+      "calmar": 1.98,
+      "beta_spy": 0.09,
+      "corr_rsp_canon": 0.9
+    },
+    "V9_APEX | L/S vs Bot30 HARSH (300bp+40tc)": {
+      "is_sr": 1.22,
+      "oos_sr": 1.34,
+      "full_sr": 1.28,
+      "cagr_pct": 9.88,
+      "mdd_pct": -5.47,
+      "calmar": 1.81,
+      "beta_spy": 0.1,
+      "corr_rsp_canon": 0.89
+    },
+    "V9_APEX | 50% RSP + 50% Bot30 Hybrid": {
+      "is_sr": 1.41,
+      "oos_sr": 1.48,
+      "full_sr": 1.45,
+      "cagr_pct": 10.54,
+      "mdd_pct": -4.28,
+      "calmar": 2.47,
+      "beta_spy": 0.08,
+      "corr_rsp_canon": 0.95
+    },
+    "PT_V2SYM | CANON RSP Hedge (75bp)": {
+      "is_sr": 0.94,
+      "oos_sr": 0.98,
+      "full_sr": 0.96,
+      "cagr_pct": 6.39,
+      "mdd_pct": -7.39,
+      "calmar": 0.87,
+      "beta_spy": 0.01,
+      "corr_rsp_canon": 1.0
+    },
+    "PT_V2SYM | PURE SHORT LEG vs RSP (150bp)": {
+      "is_sr": -0.61,
+      "oos_sr": 0.8,
+      "full_sr": 0.07,
+      "cagr_pct": 2.67,
+      "mdd_pct": -9.18,
+      "calmar": 0.29,
+      "beta_spy": 0.03,
+      "corr_rsp_canon": -0.01
+    },
+    "PT_V2SYM | L/S vs Bot15 (150bp)": {
+      "is_sr": 0.49,
+      "oos_sr": 1.31,
+      "full_sr": 0.92,
+      "cagr_pct": 7.09,
+      "mdd_pct": -7.29,
+      "calmar": 0.97,
+      "beta_spy": 0.07,
+      "corr_rsp_canon": 0.75
+    },
+    "PT_V2SYM | L/S vs Bot30 (150bp)": {
+      "is_sr": 0.39,
+      "oos_sr": 1.41,
+      "full_sr": 0.93,
+      "cagr_pct": 6.8,
+      "mdd_pct": -6.86,
+      "calmar": 0.99,
+      "beta_spy": 0.03,
+      "corr_rsp_canon": 0.84
+    },
+    "PT_V2SYM | L/S vs Bot50 (150bp)": {
+      "is_sr": 0.6,
+      "oos_sr": 1.5,
+      "full_sr": 1.09,
+      "cagr_pct": 7.29,
+      "mdd_pct": -6.34,
+      "calmar": 1.15,
+      "beta_spy": 0.02,
+      "corr_rsp_canon": 0.88
+    },
+    "PT_V2SYM | L/S vs Bot30 HARSH (300bp+40tc)": {
+      "is_sr": 0.19,
+      "oos_sr": 1.26,
+      "full_sr": 0.76,
+      "cagr_pct": 5.96,
+      "mdd_pct": -7.23,
+      "calmar": 0.82,
+      "beta_spy": 0.03,
+      "corr_rsp_canon": 0.84
+    },
+    "PT_V2SYM | 50% RSP + 50% Bot30 Hybrid": {
+      "is_sr": 0.67,
+      "oos_sr": 1.25,
+      "full_sr": 0.98,
+      "cagr_pct": 6.63,
+      "mdd_pct": -7.06,
+      "calmar": 0.94,
+      "beta_spy": 0.02,
+      "corr_rsp_canon": 0.95
+    }
+  },
+  "block2_zsf_integration": {
+    "ZSF-1100 HA50 | CANON RSP Hedge": {
+      "is_sr": 2.36,
+      "oos_sr": 2.49,
+      "full_sr": 2.42,
+      "cagr_pct": 7.06,
+      "mdd_pct": -1.35,
+      "calmar": 5.24
+    },
+    "ZSF-1100 HA50 | Single-Stock Bot30 L/S (150bp)": {
+      "is_sr": 2.19,
+      "oos_sr": 2.46,
+      "full_sr": 2.33,
+      "cagr_pct": 7.11,
+      "mdd_pct": -1.28,
+      "calmar": 5.54
+    },
+    "ZSF-1100 HA50 | 50% RSP + 50% Bot30 Hybrid": {
+      "is_sr": 2.33,
+      "oos_sr": 2.47,
+      "full_sr": 2.4,
+      "cagr_pct": 7.13,
+      "mdd_pct": -1.21,
+      "calmar": 5.87
+    },
+    "ZSF-1100 0-OPT | CANON RSP Hedge": {
+      "is_sr": 1.83,
+      "oos_sr": 2.2,
+      "full_sr": 2.02,
+      "cagr_pct": 7.59,
+      "mdd_pct": -1.98,
+      "calmar": 3.84
+    },
+    "ZSF-1100 0-OPT | Single-Stock Bot30 L/S (150bp)": {
+      "is_sr": 1.63,
+      "oos_sr": 2.3,
+      "full_sr": 1.97,
+      "cagr_pct": 7.69,
+      "mdd_pct": -1.91,
+      "calmar": 4.02
+    }
+  }
+}

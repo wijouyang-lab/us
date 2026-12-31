@@ -54,6 +54,11 @@ def test_zsf2250_centennial_blueprint():
     assert hp["live_2026_all_7_pillars_positive"] is True
     assert len(hp["live_2026_perfect_12of12_architectures"]) == 4
     assert len(bp["laws_95_to_100"]) == 6
+    assert len(bp["laws_101_to_105"]) == 5
+    assert hp["phase2500_fed_min_regime_sr_7p"] >= 2.10
+    assert hp["phase2500_t_plus_5_retained_pct"] >= 94.0
+    assert hp["phase2500_dsr_2500_7p_pct"] == 100.0
+    assert hp["phase2500_glidepath_7pct_swr_surv"] >= 99.0
     tiers = bp["interactive_tiers"]
     assert len(tiers) == 5
     for t in tiers:

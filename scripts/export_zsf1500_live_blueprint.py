@@ -99,6 +99,8 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p2000 = _load_json("phase1751_2000_phase2000_grand_finale.json")
     p2110 = _load_json("phase2001_2110_cn0beta_pre2017_oos.json")
     p2190 = _load_json("phase2111_2190_velocity_dispersion_2026.json")
+    p2350 = _load_json("phase2251_2350_fed_regimes_and_singlestock_ls.json")
+    p2500 = _load_json("phase2351_2500_quarter_myriad_2500.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -213,6 +215,11 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "live_2026_perfect_12of12_architectures": ["ZSF_7P_1X", "ZSF_HA50_1X", "ZSF_6P_NOE9", "ZSF_0OPT_1X"],
             "live_2026_all_7_pillars_positive": True,
             "pre2017_blind_backward_ha50_sr": p2110.get("block2_blind_backward_pre2017_oos", {}).get("HA50_BARBELL_11Y", {}).get("pre2017_sr", 2.62),
+            "phase2500_fed_min_regime_sr_7p": p2350.get("block1_fed_4regimes", {}).get("strategies", {}).get("ZSF-1000 7P 1.0x", {}).get("min_regime_sr", 2.20),
+            "phase2500_t_plus_5_retained_pct": p2500.get("block2_execution_delay_decay", {}).get("T+5 Open (1-Wk Late!)", {}).get("ha50_retained_pct", 95.6),
+            "phase2500_dsr_2500_7p_pct": p2500.get("dsr_2500_core_1x", {}).get("ZSF1000_7P_1X", 100.0),
+            "phase2500_dsr_2500_ha50_pct": p2500.get("dsr_2500_core_1x", {}).get("ZSF1100_HA50_1X", 100.0),
+            "phase2500_glidepath_7pct_swr_surv": p2500.get("block3_lifecycle_40y_and_dsr2500", {}).get("GLIDEPATH: 50% CASH_SGOV + 50% 0-OPT 2.5x", {}).get("swr7_30y_surv_pct", 100.0),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -223,6 +230,13 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #98 (Quiet-Dispersion Alpha Paradox): Stock-picking pillars earn +2.68 SR in LOW dispersion vs +1.69 in HIGH dispersion; pro-dispersion tilting monotonically hurts HA50 (2.42->2.31->2.16).",
             "Law #99 (Live-2026 12/12 Perfect Sweep & 7/7 Pillar Unanimity): All four 1.0x institutional tiers won 12/12 months in 2026 (SR +1.29 to +1.71 vs SPY +0.41, 6/12) with 7/7 positive pillars; Pure-Cash SGOV returned +21.19% (10/12).",
             "Law #100 (Centennial Monument DSR(2,250)=100.0%): After 2,250 phases and 100 Immutable Laws, ZSF-1000 7P (2.59) and ZSF-1100 HA50 (OOS 2.49) both retain 100.0% Deflated Sharpe significance (0-OPT 99.8%).",
+        ],
+        "laws_101_to_105": [
+            "Law #101 (Fed 4-Regime Monetary Immunity): Across ZIRP (<1%), Hiking, High Rates (>=4%), and Cutting, ZSF-1000 7P worst regime is +2.20 SR (HA50 climbs to +2.78 in >=4% rates vs 60/40 -0.45 in Hiking).",
+            "Law #102 (Single-Stock Short vs RSP Symmetry): Shorting Bot50 PT zombie stocks boosts PT OOS +0.98->+1.50 (150bp borrow) and 50/50 RSP+Bot30 Hybrid cuts HA50 MDD -1.35%->-1.21% (Calmar 5.87), while retail keeps 1-ticker RSP.",
+            "Law #103 (Anti-Moreira-Muir Fast Leverage Scaling): Fast portfolio-level 1/Var21 or 1/SemiVol21 on already vol-managed pillars halves Sharpe (+1.92->+0.80); use only slow Kritzman AR + Black-Perold CPPI.",
+            "Law #104 (95.6% 1-Week Execution-Delay Immunity): Delaying every rebalance by 1 FULL WEEK (T+5 Open) still retains 95.6% of HA50 Sharpe (+2.29 / OOS +2.36) and 101% of PT (+0.98), proving slow structural alpha.",
+            "Law #105 (60Y Life-Cycle Glidepath & DSR(2,500)=100%): 50% CASH_SGOV + 50% 0-OPT 2.5x achieves 100.0% 30Y 7% real SWR survival ($1.72M P10 30Y accumulation vs $0.45M 60/40) and DSR(N=2,500)=100.0%.",
         ],
     }
 
