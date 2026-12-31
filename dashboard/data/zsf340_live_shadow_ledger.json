@@ -1,0 +1,330 @@
+{
+  "schema": "zsf340_live_shadow_ledger.v1",
+  "asof_date": "2026-12-29",
+  "generated_at": "2026-12-31T04:16:19Z",
+  "status": "READ_ONLY_SHADOW_TRACKER_X16_THERM_100PCT_FROZEN",
+  "live_v7_hybrid_sector_breakdown_pct": {
+    "Health Care": 34.99,
+    "Information Technology": 33.39,
+    "Consumer Discretionary": 31.62
+  },
+  "live_v7_hybrid_top15": [
+    {
+      "rank": 1,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "weight_pct": 7.34,
+      "score": 1.647,
+      "close_usd": 251.0
+    },
+    {
+      "rank": 2,
+      "ticker": "REGN",
+      "sector": "Health Care",
+      "weight_pct": 11.06,
+      "score": 1.569,
+      "close_usd": 1048.05
+    },
+    {
+      "rank": 3,
+      "ticker": "GRMN",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 12.0,
+      "score": 1.511,
+      "close_usd": 285.73
+    },
+    {
+      "rank": 4,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "weight_pct": 8.19,
+      "score": 1.458,
+      "close_usd": 208.53
+    },
+    {
+      "rank": 5,
+      "ticker": "CRWD",
+      "sector": "Information Technology",
+      "weight_pct": 5.83,
+      "score": 1.413,
+      "close_usd": 263.13
+    },
+    {
+      "rank": 6,
+      "ticker": "FTNT",
+      "sector": "Information Technology",
+      "weight_pct": 4.79,
+      "score": 1.409,
+      "close_usd": 208.01
+    },
+    {
+      "rank": 7,
+      "ticker": "EBAY",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 10.03,
+      "score": 1.376,
+      "close_usd": 98.86
+    },
+    {
+      "rank": 8,
+      "ticker": "IDXX",
+      "sector": "Health Care",
+      "weight_pct": 9.89,
+      "score": 1.361,
+      "close_usd": 729.25
+    },
+    {
+      "rank": 9,
+      "ticker": "ABNB",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 8.29,
+      "score": 1.307,
+      "close_usd": 182.12
+    },
+    {
+      "rank": 10,
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "weight_pct": 11.09,
+      "score": 1.256,
+      "close_usd": 349.15
+    },
+    {
+      "rank": 11,
+      "ticker": "INCY",
+      "sector": "Health Care",
+      "weight_pct": 4.69,
+      "score": 1.244,
+      "close_usd": 114.51
+    },
+    {
+      "rank": 12,
+      "ticker": "FFIV",
+      "sector": "Information Technology",
+      "weight_pct": 2.23,
+      "score": 1.215,
+      "close_usd": 456.97
+    },
+    {
+      "rank": 13,
+      "ticker": "ANET",
+      "sector": "Information Technology",
+      "weight_pct": 1.26,
+      "score": 1.122,
+      "close_usd": 232.72
+    },
+    {
+      "rank": 14,
+      "ticker": "RMD",
+      "sector": "Health Care",
+      "weight_pct": 2.01,
+      "score": 1.108,
+      "close_usd": 239.62
+    },
+    {
+      "rank": 15,
+      "ticker": "TSLA",
+      "sector": "Consumer Discretionary",
+      "weight_pct": 1.3,
+      "score": 1.097,
+      "close_usd": 384.24
+    }
+  ],
+  "weights_zsf340_all_semi_pure": {
+    "US_V7AB_PURE": 0.124,
+    "ADR_DUAL": 0.1531,
+    "QMJ_IDX": 0.1235,
+    "HAVEN_V7B": 0.26,
+    "P96A_AW": 0.073,
+    "E9_V2B": 0.1124,
+    "CRISIS_IVP": 0.12,
+    "CR1_BTC": 0.0339
+  },
+  "weights_zsf340_trad_hrp_pure": {
+    "US_V7AB_PURE": 0.1052,
+    "ADR_DUAL": 0.18,
+    "QMJ_IDX": 0.1073,
+    "HAVEN_V7B": 0.28,
+    "P96A_AW": 0.0847,
+    "E9_V2B": 0.1028,
+    "CRISIS_IVP": 0.14
+  },
+  "weights_cash_all_semi_v7": {
+    "US_V7_3T": 0.0784,
+    "ADR_LO": 0.0959,
+    "CRISIS_IVP": 0.35,
+    "GLD_TREND": 0.1676,
+    "X16_FROZEN": 0.2039,
+    "CR1_BTC_IBIT": 0.1042
+  },
+  "shadow_trackers_2026": [
+    {
+      "id": "ZSF340_ALL_SEMI_PURE_1X",
+      "label": "ZSF-340 Zero-ML SEMI-ERC (1.0x)",
+      "ytd_2026_return_pct": 6.51,
+      "ytd_2026_sharpe": 1.12,
+      "ytd_2026_mdd_pct": -1.69,
+      "full_10y_sharpe": 2.14,
+      "full_10y_cagr_pct": 7.87,
+      "full_10y_mdd_pct": -1.8,
+      "monthly_2026_pct": {
+        "2026-01": 1.07,
+        "2026-02": 0.01,
+        "2026-03": -0.51,
+        "2026-04": 1.54,
+        "2026-05": 0.76,
+        "2026-06": 0.79,
+        "2026-07": 0.54,
+        "2026-08": 0.86,
+        "2026-09": 1.3,
+        "2026-10": -0.45,
+        "2026-11": -0.2,
+        "2026-12": 0.64
+      }
+    },
+    {
+      "id": "ZSF340_TRAD_HRP_PURE_1X",
+      "label": "ZSF-340 0%-Crypto HRP_WARD (1.0x)",
+      "ytd_2026_return_pct": 6.89,
+      "ytd_2026_sharpe": 1.38,
+      "ytd_2026_mdd_pct": -1.46,
+      "full_10y_sharpe": 1.94,
+      "full_10y_cagr_pct": 6.9,
+      "full_10y_mdd_pct": -1.57,
+      "monthly_2026_pct": {
+        "2026-01": 1.01,
+        "2026-02": -0.01,
+        "2026-03": -0.29,
+        "2026-04": 1.54,
+        "2026-05": 0.81,
+        "2026-06": 0.88,
+        "2026-07": 0.64,
+        "2026-08": 0.78,
+        "2026-09": 1.12,
+        "2026-10": -0.15,
+        "2026-11": -0.22,
+        "2026-12": 0.6
+      }
+    },
+    {
+      "id": "ZSF340_ALL_SEMI_PURE_3X",
+      "label": "ZSF-340 Zero-ML SEMI-ERC (3.0x IBKR)",
+      "ytd_2026_return_pct": 8.67,
+      "ytd_2026_sharpe": 0.7,
+      "ytd_2026_mdd_pct": -5.95,
+      "full_10y_sharpe": 1.72,
+      "full_10y_cagr_pct": 15.66,
+      "full_10y_mdd_pct": -5.95,
+      "monthly_2026_pct": {
+        "2026-01": 2.39,
+        "2026-02": -0.76,
+        "2026-03": -2.42,
+        "2026-04": 3.79,
+        "2026-05": 1.48,
+        "2026-06": 1.5,
+        "2026-07": 0.7,
+        "2026-08": 1.72,
+        "2026-09": 2.99,
+        "2026-10": -2.33,
+        "2026-11": -1.49,
+        "2026-12": 1.01
+      }
+    },
+    {
+      "id": "CASH_ALL_SEMI_V7_1X",
+      "label": "Cash-Account All-Weather V7 (0M)",
+      "ytd_2026_return_pct": 10.09,
+      "ytd_2026_sharpe": 0.75,
+      "ytd_2026_mdd_pct": -6.61,
+      "full_10y_sharpe": 1.55,
+      "full_10y_cagr_pct": 13.8,
+      "full_10y_mdd_pct": -8.6,
+      "monthly_2026_pct": {
+        "2026-01": 5.63,
+        "2026-02": 3.61,
+        "2026-03": -5.07,
+        "2026-04": 1.13,
+        "2026-05": 0.59,
+        "2026-06": 3.07,
+        "2026-07": -0.42,
+        "2026-08": 0.25,
+        "2026-09": 1.46,
+        "2026-10": 0.02,
+        "2026-11": -0.39,
+        "2026-12": 0.15
+      }
+    },
+    {
+      "id": "GLB5_V7_BARBELL_1X",
+      "label": "GLB5_V7 Global LO Barbell (0M)",
+      "ytd_2026_return_pct": 25.38,
+      "ytd_2026_sharpe": 2.11,
+      "ytd_2026_mdd_pct": -4.9,
+      "full_10y_sharpe": 1.26,
+      "full_10y_cagr_pct": 14.61,
+      "full_10y_mdd_pct": -14.4,
+      "monthly_2026_pct": {
+        "2026-01": 4.77,
+        "2026-02": 2.22,
+        "2026-03": -3.1,
+        "2026-04": 5.42,
+        "2026-05": 1.62,
+        "2026-06": 5.38,
+        "2026-07": -0.14,
+        "2026-08": 3.01,
+        "2026-09": 2.25,
+        "2026-10": -0.12,
+        "2026-11": 0.21,
+        "2026-12": 1.66
+      }
+    },
+    {
+      "id": "V7_HYBRID_DUAL_AB_LO",
+      "label": "V7_HYBRID_SECTOR Strict-PIT US Eq (33.8% Tech)",
+      "ytd_2026_return_pct": 72.57,
+      "ytd_2026_sharpe": 2.19,
+      "ytd_2026_mdd_pct": -10.82,
+      "full_10y_sharpe": 1.14,
+      "full_10y_cagr_pct": 28.22,
+      "full_10y_mdd_pct": -27.79,
+      "monthly_2026_pct": {
+        "2026-01": 10.02,
+        "2026-02": 2.16,
+        "2026-03": -6.01,
+        "2026-04": 13.61,
+        "2026-05": 3.62,
+        "2026-06": 15.14,
+        "2026-07": -2.28,
+        "2026-08": 10.34,
+        "2026-09": 5.97,
+        "2026-10": -2.11,
+        "2026-11": 1.21,
+        "2026-12": 6.44
+      }
+    },
+    {
+      "id": "SPY_BENCHMARK",
+      "label": "SPY S&P 500 Buy & Hold",
+      "ytd_2026_return_pct": 9.36,
+      "ytd_2026_sharpe": 0.41,
+      "ytd_2026_mdd_pct": -11.62,
+      "full_10y_sharpe": 0.7,
+      "full_10y_cagr_pct": 14.5,
+      "full_10y_mdd_pct": -33.72,
+      "monthly_2026_pct": {
+        "2026-01": 1.47,
+        "2026-02": -0.86,
+        "2026-03": -4.94,
+        "2026-04": 10.51,
+        "2026-05": 5.26,
+        "2026-06": -1.03,
+        "2026-07": 0.03,
+        "2026-08": 2.68,
+        "2026-09": -0.33,
+        "2026-10": -0.91,
+        "2026-11": -3.02,
+        "2026-12": 0.96
+      }
+    }
+  ]
+}

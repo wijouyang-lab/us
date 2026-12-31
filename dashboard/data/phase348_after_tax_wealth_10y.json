@@ -1,0 +1,70 @@
+{
+  "schema": "phase348_after_tax_wealth.v1",
+  "generated_at": "2026-12-31T04:15:23Z",
+  "note": "Pre-tax column also equals exact 0% US capital-gains tax outcome for Roth/IRA and Non-Resident Alien (NRA) accounts on IBKR.",
+  "architectures": {
+    "ZSF340_ALL_SEMI_1X": {
+      "pretax_or_nra_final_usd": 212754.0,
+      "pretax_cagr_pct": 7.87,
+      "us_top_taxable_final_usd": 166918.0,
+      "us_top_taxable_cagr_pct": 5.28,
+      "assumed_eff_tax_pct": 33.1,
+      "mdd_pct": -1.8,
+      "sr_10y": 2.14
+    },
+    "ZSF340_TRAD_HRP_1X (0%Cry)": {
+      "pretax_or_nra_final_usd": 194487.0,
+      "pretax_cagr_pct": 6.9,
+      "us_top_taxable_final_usd": 157551.0,
+      "us_top_taxable_cagr_pct": 4.67,
+      "assumed_eff_tax_pct": 32.5,
+      "mdd_pct": -1.57,
+      "sr_10y": 1.94
+    },
+    "ZSF340_ALL_SEMI_3X (IBKR)": {
+      "pretax_or_nra_final_usd": 426301.0,
+      "pretax_cagr_pct": 15.66,
+      "us_top_taxable_final_usd": 271768.0,
+      "us_top_taxable_cagr_pct": 10.55,
+      "assumed_eff_tax_pct": 33.1,
+      "mdd_pct": -5.95,
+      "sr_10y": 1.72
+    },
+    "CASH_ALL_SEMI_V7 (0M)": {
+      "pretax_or_nra_final_usd": 362610.0,
+      "pretax_cagr_pct": 13.8,
+      "us_top_taxable_final_usd": 248669.0,
+      "us_top_taxable_cagr_pct": 9.57,
+      "assumed_eff_tax_pct": 31.0,
+      "mdd_pct": -8.6,
+      "sr_10y": 1.55
+    },
+    "GLB5_V7_BARBELL (0M)": {
+      "pretax_or_nra_final_usd": 389118.0,
+      "pretax_cagr_pct": 14.61,
+      "us_top_taxable_final_usd": 267749.0,
+      "us_top_taxable_cagr_pct": 10.39,
+      "assumed_eff_tax_pct": 29.2,
+      "mdd_pct": -14.4,
+      "sr_10y": 1.26
+    },
+    "V7_HYBRID_DUAL_AB (100%Eq)": {
+      "pretax_or_nra_final_usd": 1190366.0,
+      "pretax_cagr_pct": 28.22,
+      "us_top_taxable_final_usd": 624625.0,
+      "us_top_taxable_cagr_pct": 20.18,
+      "assumed_eff_tax_pct": 29.2,
+      "mdd_pct": -27.79,
+      "sr_10y": 1.14
+    },
+    "SPY_BUY_HOLD (Defer LTCG)": {
+      "pretax_or_nra_final_usd": 385345.0,
+      "pretax_cagr_pct": 14.5,
+      "us_top_taxable_final_usd": 320204.0,
+      "us_top_taxable_cagr_pct": 12.39,
+      "assumed_eff_tax_pct": 20.0,
+      "mdd_pct": -33.72,
+      "sr_10y": 0.7
+    }
+  }
+}
