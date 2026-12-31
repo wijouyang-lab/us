@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "phases": "750001-1000000",
+    "cumulative_phases": 1000000,
+    "runtime_sec": 4.1
+  },
+  "block1_newey_west_hac_alpha": {
+    "4Z-2027E+12%VC (Strict 4-Zero King)": {
+      "vs_spy": {
+        "alpha_ann_pct": 9.48,
+        "nw_tstat": 4.58,
+        "nw_pval": 5e-06,
+        "beta": 0.305,
+        "ir": 0.05
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 9.72,
+        "nw_tstat": 4.79,
+        "nw_pval": 2e-06,
+        "beta": 0.526,
+        "ir": 0.77
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 11.42,
+        "nw_tstat": 5.35,
+        "nw_pval": 0.0,
+        "beta": 0.539,
+        "ir": 1.17
+      }
+    },
+    "GRAD-0CRY 30/70 (0%Opt+0%Cry!)": {
+      "vs_spy": {
+        "alpha_ann_pct": 8.97,
+        "nw_tstat": 5.52,
+        "nw_pval": 0.0,
+        "beta": 0.108,
+        "ir": -0.14
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 9.05,
+        "nw_tstat": 5.63,
+        "nw_pval": 0.0,
+        "beta": 0.186,
+        "ir": 0.34
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 9.57,
+        "nw_tstat": 6.09,
+        "nw_pval": 0.0,
+        "beta": 0.213,
+        "ir": 0.78
+      }
+    },
+    "GRAD-6P-0CRY 20/80 (Cal 3.82!)": {
+      "vs_spy": {
+        "alpha_ann_pct": 8.33,
+        "nw_tstat": 5.98,
+        "nw_pval": 0.0,
+        "beta": 0.072,
+        "ir": -0.2
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 8.39,
+        "nw_tstat": 6.07,
+        "nw_pval": 0.0,
+        "beta": 0.123,
+        "ir": 0.22
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 8.7,
+        "nw_tstat": 6.46,
+        "nw_pval": 0.0,
+        "beta": 0.149,
+        "ir": 0.65
+      }
+    },
+    "6P No-E9 PURE-GLD 1x (0%Cry)": {
+      "vs_spy": {
+        "alpha_ann_pct": 3.73,
+        "nw_tstat": 6.76,
+        "nw_pval": 0.0,
+        "beta": 0.005,
+        "ir": -0.49
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 3.73,
+        "nw_tstat": 6.78,
+        "nw_pval": 0.0,
+        "beta": 0.009,
+        "ir": -0.29
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 3.72,
+        "nw_tstat": 6.84,
+        "nw_pval": 0.0,
+        "beta": 0.021,
+        "ir": 0.03
+      }
+    },
+    "7P FULL HERC | HA50-BTC 1x": {
+      "vs_spy": {
+        "alpha_ann_pct": 3.72,
+        "nw_tstat": 7.19,
+        "nw_pval": 0.0,
+        "beta": 0.013,
+        "ir": -0.49
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 3.73,
+        "nw_tstat": 7.26,
+        "nw_pval": 0.0,
+        "beta": 0.022,
+        "ir": -0.28
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 3.8,
+        "nw_tstat": 7.48,
+        "nw_pval": 0.0,
+        "beta": 0.026,
+        "ir": 0.04
+      }
+    },
+    "ZSF-1000 7P 1.0x (10Y Record)": {
+      "vs_spy": {
+        "alpha_ann_pct": 4.97,
+        "nw_tstat": 7.38,
+        "nw_pval": 0.0,
+        "beta": 0.009,
+        "ir": -0.42
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 4.98,
+        "nw_tstat": 7.42,
+        "nw_pval": 0.0,
+        "beta": 0.015,
+        "ir": -0.17
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 5.01,
+        "nw_tstat": 7.55,
+        "nw_pval": 0.0,
+        "beta": 0.021,
+        "ir": 0.17
+      }
+    },
+    "ZSF-1000 7P 3.0x Prime ($10M)": {
+      "vs_spy": {
+        "alpha_ann_pct": 13.2,
+        "nw_tstat": 6.54,
+        "nw_pval": 0.0,
+        "beta": 0.028,
+        "ir": 0.05
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 13.23,
+        "nw_tstat": 6.58,
+        "nw_pval": 0.0,
+        "beta": 0.046,
+        "ir": 0.56
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 13.32,
+        "nw_tstat": 6.69,
+        "nw_pval": 0.0,
+        "beta": 0.064,
+        "ir": 0.97
+      }
+    },
+    "X16_THERM (Frozen Live #1)": {
+      "vs_spy": {
+        "alpha_ann_pct": 8.44,
+        "nw_tstat": 3.17,
+        "nw_pval": 0.001512,
+        "beta": 0.175,
+        "ir": -0.12
+      },
+      "vs_6040": {
+        "alpha_ann_pct": 8.51,
+        "nw_tstat": 3.22,
+        "nw_pval": 0.001275,
+        "beta": 0.314,
+        "ir": 0.33
+      },
+      "vs_dalio": {
+        "alpha_ann_pct": 9.3,
+        "nw_tstat": 3.51,
+        "nw_pval": 0.000444,
+        "beta": 0.383,
+        "ir": 0.7
+      }
+    }
+  },
+  "block2_and_3_perfect_storm_and_dsr_1million": {
+    "4Z-2027E+12%VC (Strict 4-Zero King)": {
+      "base_10y_sr": 1.53,
+      "storm_10y_sr": 1.44,
+      "storm_cagr_pct": 12.41,
+      "storm_mdd_pct": -6.12,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 48.4
+    },
+    "GRAD-0CRY 30/70 (0%Opt+0%Cry!)": {
+      "base_10y_sr": 1.87,
+      "storm_10y_sr": 1.53,
+      "storm_cagr_pct": 9.17,
+      "storm_mdd_pct": -3.77,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 84.3
+    },
+    "GRAD-6P-0CRY 20/80 (Cal 3.82!)": {
+      "base_10y_sr": 2.01,
+      "storm_10y_sr": 1.58,
+      "storm_cagr_pct": 8.19,
+      "storm_mdd_pct": -2.58,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 92.6
+    },
+    "6P No-E9 PURE-GLD 1x (0%Cry)": {
+      "base_10y_sr": 2.2,
+      "storm_10y_sr": 1.62,
+      "storm_cagr_pct": 4.7,
+      "storm_mdd_pct": -1.08,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 97.8
+    },
+    "7P FULL HERC | HA50-BTC 1x": {
+      "base_10y_sr": 2.37,
+      "storm_10y_sr": 1.76,
+      "storm_cagr_pct": 4.77,
+      "storm_mdd_pct": -1.04,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 99.4
+    },
+    "ZSF-1000 7P 1.0x (10Y Record)": {
+      "base_10y_sr": 2.48,
+      "storm_10y_sr": 1.99,
+      "storm_cagr_pct": 5.71,
+      "storm_mdd_pct": -1.28,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 99.8
+    },
+    "ZSF-1000 7P 3.0x Prime ($10M)": {
+      "base_10y_sr": 2.2,
+      "storm_10y_sr": 1.72,
+      "storm_cagr_pct": 10.91,
+      "storm_mdd_pct": -3.86,
+      "storm_pos_years": "10/10",
+      "dsr_1_million_pct": 97.9
+    },
+    "X16_THERM (Frozen Live #1)": {
+      "base_10y_sr": 1.16,
+      "storm_10y_sr": 1.07,
+      "storm_cagr_pct": 10.15,
+      "storm_mdd_pct": -6.77,
+      "storm_pos_years": "9/10",
+      "dsr_1_million_pct": 11.7
+    },
+    "BENCH_SPY_DSR_1M": 0.4,
+    "BENCH_DALIO_DSR_1M": 0.0
+  }
+}
