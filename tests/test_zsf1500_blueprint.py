@@ -173,8 +173,23 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase60000_dsr_60000_7p_pct"] == 100.0
     assert hp["phase60000_dsr_60000_ha50_herc_pct"] == 100.0
     assert hp["phase60000_dsr_60000_0opt_herc_pct"] >= 98.0
+    assert len(bp["laws_201_to_215"]) == 15
+    assert hp["phase70000_cross_iv_top2_sr"] >= 0.85
+    assert hp["phase70000_dsr_70000_7p_pct"] == 100.0
+    assert hp["phase85000_13f_fresh_add_oos_sr"] >= 0.65
+    assert hp["phase85000_svxy_vvix_mdd_pct"] >= -3.5
+    assert hp["phase85000_dsr_85000_7p_pct"] == 100.0
+    assert hp["phase100000_4z2027d_calmar"] >= 1.80
+    assert hp["phase100000_4z2027d_mdd_pct"] >= -9.5
+    assert hp["phase100000_4z2027d_pos_years"] == "10/10"
+    assert hp["phase100000_7p_orthogonality_pct"] >= 95.0
+    assert hp["phase100000_7p_mintrl_99_yrs"] <= 1.2
+    assert hp["phase100000_dsr_100000_7p_pct"] == 100.0
+    assert hp["phase100000_dsr_100000_ha50_herc_pct"] >= 99.0
+    assert hp["phase100000_dsr_100000_6p_herc_pct"] >= 99.0
+    assert hp["phase100000_dsr_100000_0opt_herc_pct"] >= 96.5
     tiers = bp["interactive_tiers"]
-    assert len(tiers) == 8
+    assert len(tiers) == 9
     for t in tiers:
         w_sum = sum(float(v) for v in t["weights_pct"].values())
         assert 99.5 <= w_sum <= 100.5, f"{t['id']} weights sum to {w_sum}"
