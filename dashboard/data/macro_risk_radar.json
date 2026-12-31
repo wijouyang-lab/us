@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T18:06:53Z",
+  "generated_at": "2026-12-31T18:21:23Z",
   "read_only": true,
   "overall": {
     "level": "warn",
@@ -753,8 +753,8 @@
   "vix_term_structure": {
     "status": "ok",
     "asof_date": "2026-12-31",
-    "latest": 0.943,
-    "chg_20d": 0.035,
+    "latest": 0.937,
+    "chg_20d": 0.029,
     "series": [
       {
         "date": "2026-08-25",
@@ -1114,11 +1114,11 @@
       },
       {
         "date": "2026-12-31",
-        "value": 0.943
+        "value": 0.937
       }
     ],
-    "vix": 19.3,
-    "vix3m": 20.47,
+    "vix": 19.06,
+    "vix3m": 20.34,
     "level": "warn",
     "label_zh": "🟡 近月波动抬升 (0.90–1.00)"
   }
