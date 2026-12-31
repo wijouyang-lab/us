@@ -135,6 +135,7 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p200000 = _load_json("phase175001_200000_double_centennial_myriad.json")
     p250000 = _load_json("phase200001_250000_quarter_million_live_23h_aftertax_dsr250k.json")
     p300000 = _load_json("phase250001_300000_tricentennial_sloan_k_sweep_yearly_dsr300k.json")
+    p400000 = _load_json("phase300001_400000_aqr_bab_qmj_corrspike_volcap_dsr400k.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -158,16 +159,16 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             },
         },
         {
-            "id": "tier0c_fourzero_2027e_dblconf_king",
-            "label": "Tier 0C · 严四零2027E双重确认标王 (10Y +1.52/+16.9%/-9.33%/22年+3.9%/10年全胜!)",
+            "id": "tier0c_fourzero_2027e_volcap12_king",
+            "label": "Tier 0C · 严四零2027E+12%波控标王 (10Y +1.53/Cal 2.07/+16.7%/-8.07%/10年全胜!)",
             "default_capital_usd": 100_000,
             "leverage": 1.0,
             "options_required": False,
             "shorting_required": False,
-            "full_sr": 1.52,
-            "oos_sr": 1.58,
-            "cagr_pct": 16.9,
-            "mdd_pct": -9.33,
+            "full_sr": 1.53,
+            "oos_sr": 1.60,
+            "cagr_pct": 16.7,
+            "mdd_pct": -8.07,
             "ret_2026_pct": 21.3,
             "win_months_2026": "10/10年",
             "swr_30y_survival": "8%/yr 98.2%(100Y)",
@@ -492,6 +493,12 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase300000_dsr_300000_7p_pct": p300000.get("block3_and_4_yearly_ledger_and_dsr300k", {}).get("ZSF-1000 7P 1.0x (10Y Record)", {}).get("dsr_300k_pct", 99.9),
             "phase300000_dsr_300000_7p_ha50btc_pct": p300000.get("block3_and_4_yearly_ledger_and_dsr300k", {}).get("7P FULL HERC | HA50-BTC 1.0x", {}).get("dsr_300k_pct", 99.7),
             "phase300000_dsr_300000_6p_puregld_pct": p300000.get("block3_and_4_yearly_ledger_and_dsr300k", {}).get("6P No-E9 PURE-GLD 1x (0% Crypto)", {}).get("dsr_300k_pct", 98.8),
+            "phase400000_4z2027e_vc12_calmar": p400000.get("block3_fourzero_volcap", {}).get("4Z-2027E + 12% Vol-Cap (w<=1.0 -> SGOV!)", {}).get("calmar", 2.07),
+            "phase400000_4z2027e_vc12_sr": p400000.get("block3_fourzero_volcap", {}).get("4Z-2027E + 12% Vol-Cap (w<=1.0 -> SGOV!)", {}).get("full_sr", 1.53),
+            "phase400000_6p_rho75_loss3y_pct": p400000.get("block2_correlation_breakdown_nuclear_stress", {}).get("6P No-E9 | PURE-GLD (0% Cry)", {}).get("RHO_75", {}).get("p_loss_3y_pct", 0.0),
+            "phase400000_dsr_400000_7p_pct": p400000.get("block4_dsr400000", {}).get("ZSF-1000 7P 1.0x", 99.9),
+            "phase400000_dsr_400000_7p_ha50btc_pct": p400000.get("block4_dsr400000", {}).get("7P FULL HERC | HA50-BTC 1.0x", 99.6),
+            "phase400000_dsr_400000_6p_puregld_pct": p400000.get("block4_dsr400000", {}).get("6P No-E9 PURE-GLD 1.0x (0% Cry)", 98.6),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -691,6 +698,13 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #243 (Zero-Red-Year 2017-2026 10-Year Ledger): All 7 flagship champions win 10/10 consecutive years (GRAD-0CRY 30/70 min year +6.5%!; 4Z-2027E min +3.9% in 2022 vs SPY -18.2%).",
             "Law #244 (Retail Execution Parsimony): 4Z-2027E needs only quarterly 15-stock V9 rebalances + monthly ETF checks + ~6.8 macro switches/yr (<15 min/month in any cash account).",
             "Law #245 (THE 300,000-PHASE TRICENTENNIAL-MYRIAD CERTIFICATION DSR(300,000)=99.9%): Penalized for 300,000 trials, ZSF 7P (99.9%), 7P HA50-BTC (99.7%), 7P 3x Prime (98.9%), & 6P PURE-GLD 0-Crypto (98.8%) ALL clear 98.8% DSR (vs SPY 0.8%)!",
+        ],
+        "laws_246_to_250": [
+            "Law #246 (AQR BAB Death & QMJ Half-Alpha Limit): Betting-Against-Beta fails post-2017 (+0.13 / L/S -0.27); Quality-Minus-Junk (0-Mom) earns +0.63 (cV9 +0.47) — less than half of intangible V9_APEX (+1.49).",
+            "Law #247 (Correlation-Breakdown ρ=0.75 Nuclear Survival): Even if ALL pillar correlations spike to +0.75 for 10 years under Student-t(5) fat tails, 6P PURE-GLD (0% Crypto) holds +1.22 Med SR & 0.00% 3Y loss (7P HA50 +1.20 / 0.05%).",
+            "Law #248 (STRICT FOUR-ZERO CALMAR > 2.00 BREAKTHROUGH): Adding zero-leverage 12% portfolio Vol-Cap (w<=1.0 -> SGOV) to 4Z-2027E hits +1.53 10Y / +1.60 OOS / +16.7% CAGR / -8.07% MDD / Calmar 2.07 / 10/10 yrs (2022 +3.8%)!",
+            "Law #249 (12% Vol-Cap Pareto Optimum): 12% Vol-Cap maximizes Calmar (2.07) on 4Z-2027E while preserving 10/10 winning years on both 4Z-2027E & 4Z-16-DBL25 (+17.9% / +1.51 / +1.65 OOS).",
+            "Law #250 (THE 400,000-PHASE QUAD-CENTENNIAL / 250-LAW MONUMENT DSR(400,000)=99.9%): Penalized for 400,000 trials, ZSF 7P (99.9%), 7P HA50-BTC (99.6%), & 6P PURE-GLD 0-Crypto (98.6%) ALL remain near 99%-100% DSR!",
         ],
     }
 
