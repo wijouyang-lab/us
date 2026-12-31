@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T17:36:14Z",
+  "generated_at": "2026-12-31T17:51:02Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 13,
+    "关税贸易": 12,
     "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
@@ -73,22 +73,6 @@
       ],
       "impact": "high",
       "title_zh": "美国征收新关税后铜价上涨 - 华尔街日报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NPR",
-      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
-      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
-      "published_at": "2026-12-30T20:30:00Z",
-      "date": "2026-12-30",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
     },
     {
       "category": "fed_monetary",
@@ -166,6 +150,21 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统签署 2026 年农业法案成为法律 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "The Crossing: Washington at the Delaware - The White House (.gov)",
+      "summary": "The Crossing: Washington at the Delaware The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1WaU5LYUxqdXdpRHJEcjFaVWJSRTFVSi1jUFVsdVhXc1pXMkZ6UUxzUFBBbGlEaXNpMGsxMDFfQmV0WGd6SzVpTUpMaHJJc1Z3dThhVUg4Nmg?oc=5",
+      "published_at": "2026-12-24T09:22:32Z",
+      "date": "2026-12-24",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "穿越：特拉华州的华盛顿 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
