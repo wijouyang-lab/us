@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "phases": "1101-1160",
+    "v9_antitorpedo_pass": false,
+    "pt_antitorpedo_pass": false,
+    "runtime_sec": 18.2
+  },
+  "block1_anti_torpedo_filters": {
+    "V9 | BASE (No Exclusion)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "sr_3xtc": 1.27,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "hac_t": 4.96,
+      "vix25_sr": 0.76
+    },
+    "V9 | Excl Top15% Sloan Accruals": {
+      "is_sr": 1.32,
+      "oos_sr": 1.38,
+      "full_sr": 1.35,
+      "sr_3xtc": 1.11,
+      "cagr_pct": 9.31,
+      "mdd_pct": -4.37,
+      "hac_t": 4.24,
+      "vix25_sr": 0.77
+    },
+    "V9 | Excl Top15% Share Dilution": {
+      "is_sr": 1.23,
+      "oos_sr": 1.3,
+      "full_sr": 1.26,
+      "sr_3xtc": 1.03,
+      "cagr_pct": 8.83,
+      "mdd_pct": -4.09,
+      "hac_t": 3.8,
+      "vix25_sr": 1.0
+    },
+    "V9 | Excl Bot15% Solvency/IntCov": {
+      "is_sr": 1.37,
+      "oos_sr": 1.52,
+      "full_sr": 1.45,
+      "sr_3xtc": 1.23,
+      "cagr_pct": 9.9,
+      "mdd_pct": -4.08,
+      "hac_t": 4.78,
+      "vix25_sr": 0.83
+    },
+    "V9 | Excl Top15% Asset Bloat (CMA)": {
+      "is_sr": 1.25,
+      "oos_sr": 1.59,
+      "full_sr": 1.42,
+      "sr_3xtc": 1.16,
+      "cagr_pct": 9.4,
+      "mdd_pct": -4.53,
+      "hac_t": 4.47,
+      "vix25_sr": 1.0
+    },
+    "V9 | Excl Top15% Downside SemiVol": {
+      "is_sr": 1.37,
+      "oos_sr": 1.07,
+      "full_sr": 1.22,
+      "sr_3xtc": 0.96,
+      "cagr_pct": 8.58,
+      "mdd_pct": -4.6,
+      "hac_t": 3.76,
+      "vix25_sr": 0.91
+    },
+    "V9 | Excl Top20% Multi-Torpedo Shield": {
+      "is_sr": 1.28,
+      "oos_sr": 1.44,
+      "full_sr": 1.36,
+      "sr_3xtc": 1.12,
+      "cagr_pct": 9.39,
+      "mdd_pct": -4.14,
+      "hac_t": 4.17,
+      "vix25_sr": 1.13
+    },
+    "PT | BASE (No Exclusion)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "sr_3xtc": 0.73,
+      "cagr_pct": 6.42,
+      "mdd_pct": -7.19,
+      "hac_t": 3.35,
+      "vix25_sr": 1.21
+    },
+    "PT | Excl Top15% Sloan Accruals": {
+      "is_sr": 0.98,
+      "oos_sr": 0.88,
+      "full_sr": 0.92,
+      "sr_3xtc": 0.64,
+      "cagr_pct": 6.18,
+      "mdd_pct": -8.01,
+      "hac_t": 3.13,
+      "vix25_sr": 1.42
+    },
+    "PT | Excl Top15% Share Dilution": {
+      "is_sr": 0.62,
+      "oos_sr": 0.55,
+      "full_sr": 0.58,
+      "sr_3xtc": 0.34,
+      "cagr_pct": 4.88,
+      "mdd_pct": -9.4,
+      "hac_t": 2.13,
+      "vix25_sr": 0.75
+    },
+    "PT | Excl Bot15% Solvency/IntCov": {
+      "is_sr": 0.78,
+      "oos_sr": 0.87,
+      "full_sr": 0.83,
+      "sr_3xtc": 0.58,
+      "cagr_pct": 5.83,
+      "mdd_pct": -7.64,
+      "hac_t": 2.94,
+      "vix25_sr": 1.27
+    },
+    "PT | Excl Top15% Asset Bloat (CMA)": {
+      "is_sr": 0.65,
+      "oos_sr": 0.85,
+      "full_sr": 0.76,
+      "sr_3xtc": 0.49,
+      "cagr_pct": 5.53,
+      "mdd_pct": -7.81,
+      "hac_t": 2.67,
+      "vix25_sr": 1.07
+    },
+    "PT | Excl Top15% Downside SemiVol": {
+      "is_sr": 0.19,
+      "oos_sr": 0.37,
+      "full_sr": 0.29,
+      "sr_3xtc": -0.01,
+      "cagr_pct": 3.56,
+      "mdd_pct": -7.84,
+      "hac_t": 0.91,
+      "vix25_sr": 0.13
+    },
+    "PT | Excl Top20% Multi-Torpedo Shield": {
+      "is_sr": 0.48,
+      "oos_sr": 0.76,
+      "full_sr": 0.63,
+      "sr_3xtc": 0.38,
+      "cagr_pct": 5.09,
+      "mdd_pct": -8.85,
+      "hac_t": 2.41,
+      "vix25_sr": 0.81
+    }
+  },
+  "block2_fx_hedged_global": {
+    "G1126_FXHEDGED_5MKT_TSMOM": {
+      "is_sr": 0.25,
+      "oos_sr": 0.04,
+      "full_sr": 0.15,
+      "sr_3xtc": -0.06,
+      "cagr_pct": 3.22,
+      "mdd_pct": -10.73,
+      "hac_t": -0.82,
+      "vix25_sr": -2.76
+    },
+    "G1127_FXHEDGED_LOCAL_XS_MOM": {
+      "is_sr": -0.46,
+      "oos_sr": -0.89,
+      "full_sr": -0.67,
+      "sr_3xtc": -1.29,
+      "cagr_pct": -1.23,
+      "mdd_pct": -21.32,
+      "hac_t": -2.03,
+      "vix25_sr": -0.06
+    },
+    "G1128_FXHEDGED_LOCAL_BAB": {
+      "is_sr": 0.35,
+      "oos_sr": -0.72,
+      "full_sr": -0.17,
+      "sr_3xtc": -0.6,
+      "cagr_pct": 1.45,
+      "mdd_pct": -11.27,
+      "hac_t": 0.01,
+      "vix25_sr": 1.56
+    }
+  },
+  "block3_us_china_bilateral_monthly": {
+    "US ONLY: ZSF1000_7P (Monthly)": {
+      "oos_sr_m": 2.38,
+      "full_sr_m": 2.48,
+      "cagr_pct": 7.81,
+      "mdd_pct": -0.86,
+      "corr_zsf": 1.0,
+      "corr_spy": 0.18
+    },
+    "US ONLY: ZSF1000_0OPT (Monthly)": {
+      "oos_sr_m": 2.15,
+      "full_sr_m": 2.17,
+      "cagr_pct": 8.74,
+      "mdd_pct": -1.27,
+      "corr_zsf": 0.91,
+      "corr_spy": 0.04
+    },
+    "CN ONLY: CSI300 Benchmark": {
+      "oos_sr_m": -0.22,
+      "full_sr_m": 0.06,
+      "cagr_pct": 1.96,
+      "mdd_pct": -38.91,
+      "corr_zsf": 0.01,
+      "corr_spy": 0.37
+    },
+    "CN ONLY: CN2 Residual Idio Clenow (Raw)": {
+      "oos_sr_m": -0.05,
+      "full_sr_m": 0.32,
+      "cagr_pct": 7.35,
+      "mdd_pct": -27.92,
+      "corr_zsf": 0.11,
+      "corr_spy": 0.28
+    },
+    "CN ONLY: CN7 Pure Domestic Apex (Raw)": {
+      "oos_sr_m": -0.26,
+      "full_sr_m": 0.08,
+      "cagr_pct": 2.29,
+      "mdd_pct": -35.14,
+      "corr_zsf": 0.14,
+      "corr_spy": 0.31
+    },
+    "GLOBAL: 90% ZSF1000_7P + 10% CN7 (5v)": {
+      "oos_sr_m": 2.08,
+      "full_sr_m": 2.32,
+      "cagr_pct": 7.33,
+      "mdd_pct": -0.9,
+      "corr_zsf": 0.97,
+      "corr_spy": 0.24
+    },
+    "GLOBAL: 85% ZSF1000_7P + 15% CN7 (5v)": {
+      "oos_sr_m": 1.87,
+      "full_sr_m": 2.18,
+      "cagr_pct": 7.09,
+      "mdd_pct": -0.92,
+      "corr_zsf": 0.93,
+      "corr_spy": 0.27
+    },
+    "GLOBAL: 85% ZSF1000_0OPT + 15% CN7 (5v)": {
+      "oos_sr_m": 1.85,
+      "full_sr_m": 2.01,
+      "cagr_pct": 7.87,
+      "mdd_pct": -1.17,
+      "corr_zsf": 0.88,
+      "corr_spy": 0.13
+    },
+    "GLOBAL: 85% ZSF1000_0OPT + 15% CN2 (5v)": {
+      "oos_sr_m": 1.99,
+      "full_sr_m": 2.08,
+      "cagr_pct": 8.06,
+      "mdd_pct": -1.01,
+      "corr_zsf": 0.87,
+      "corr_spy": 0.12
+    }
+  },
+  "block4_antitorpedo_integration": {}
+}

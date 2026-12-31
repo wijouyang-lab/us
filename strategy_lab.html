@@ -39,12 +39,12 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–1,000 千轮史诗丰碑 · ZSF-1000 巅峰 2.59 (8因子纯Alpha t=+8.02!) / 零期权 2.21 / 七十大铁律</h2>
-      <div class="muted small" id="p232Meta">1,000 轮实证完结 · 六大配置理论全收敛 · DSR(1,000)=100.0% · 5,000拆分CSCV最差5%盲测2.06 · 极端+160bp滑点借券压测仍10/10全胜年（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–1,300 史诗丰碑 · 40/40 季度全胜 · 达里奥四象限全正(最差象限 1.90!) · 八十大铁律</h2>
+      <div class="muted small" id="p232Meta">1,300 轮实证 · ZSF-1000 10Y 2.59 / HA50 盲测新王 2.49(PBO 1.35%) / 零期权 2.21(股灾日均值转正+0.008%!) / 3年滞胀模拟0.0%亏损率（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
-  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 1–1,000 千轮终极审计数据…</div></div>
+  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 1–1,300 终极审计数据…</div></div>
   <div class="attr-grid" id="p232Grid"></div>
 </section>
 <section class="card" id="path3TrackerCard">
@@ -1837,19 +1837,19 @@ function initCurveChart(race){
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①–㊵ 严PIT(age≥730)·RSP对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97,8F R²仅1.2%)·平滑Sigmoid HAVEN',
-      '㊶–㊿ 季报B批·EWMA-504零后视·HAVEN_V10_5L(+IEI 1.68,t=+6.56)·反税率锁仓·50/50 ENB+DIV',
-      '52–56 GFC核压测2.5x上限·反因子择时·零期权破2.21·15大宏观ETF 0/15过关·极简七柱反稀释',
-      '57–60 SGOV零久期现金全面升级(2.59/2.21/纯现金1.68全胜)·6P去E9盲2.37·$10M Prime 3x 2.43',
-      '61–64 13F滞后0Alpha·中盘无基本面上限0.42·SVXY升水陷阱·Kritzman吸收比Calmar 3.96胜标量控波',
-      '65–66 25格超平高原(2.52–2.60/5倍成本2.55)·万路径5年亏损0.00%/99.9%胜2xCPI·1/4凯利=2.0–2.5x',
-      '67–68 六大理论(ENB/DIV/HRP/NCO/ES/RMT)全收敛！8因子纯Alpha IR 2.91(t=+8.02 · 0%币+8.26!)',
-      '69–70 极端+160bp执行折损仍10/10全胜(1.81/0期权1.63) · DSR(1,000)=100% · 5,000拆CSCV P05=2.06!'
+      '①–㊵ 严PIT(age≥730)·RSP对冲·V9(1.49)+PT_V2SYM(0.97,10年重叠仅14.3%/2026仅1只重合!)·平滑Sigmoid HAVEN',
+      '㊶–㊿ 季报B批·EWMA-504零后视·HAVEN_V10_5L(+IEI 1.68)·反税率锁仓·50/50 ENB+DIV·GFC 2.5x安全上限',
+      '53–60 反因子择时·零期权破2.21·15大宏观ETF 0/15·SGOV零久期现金全面升级(纯现金1.68 10/10全胜)·$10M 2.43',
+      '61–66 13F/中盘无基本面/SVXY证伪·Kritzman吸收比Cal 3.96·25格超平高原(5倍成本2.55)·万路径5年0%亏',
+      '67–70 六大配置理论全收敛·8因子纯Alpha t=+8.02(0%币+8.26)·+160bp极端折损10/10全胜·DSR(1K)=100%',
+      '71–73 线性美债/财报跳空PEAD证伪·硬资产HA50/GLD_SGOV斜率转正(+0.06~+0.12/yr)盲测2.49(PBO 1.35%!)',
+      '74–77 反截断(负向剔除斩杀右尾牛股)·汇兑对冲国家ETF/长多A股/CBOE隐波现货价差均被诚实证伪',
+      '78–80 40/40季度全胜!达里奥四象限最差象限仍+1.90·股灾日7柱零传染(+0.057)·3年滞胀模拟0.0%亏损率!'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 千轮巅峰 · ZSF-1000 &amp; 100%零期权 2.21</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">8F纯Alpha <strong>t=+8.02</strong> · DSR(1K) <strong>100%</strong> · 5K CSCV P05 <strong>2.06</strong></div></div>
+      <div class="attr-box"><h3>👑 1,300轮巅峰 · 40/40季度全胜</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">HA50盲测 <strong>2.49</strong>(PBO 1.35%) · 四象限最差 <strong>+1.90</strong> · 40/40季全胜</div></div>
       <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($50K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
-      <div class="attr-box"><h3>📜 1,000 轮实证「七十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 1,300 轮实证「八十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
