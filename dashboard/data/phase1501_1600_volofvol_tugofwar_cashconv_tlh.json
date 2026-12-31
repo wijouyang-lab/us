@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "phases": "1501-1600",
+    "runtime_sec": 15.5
+  },
+  "blocks_1_2_tugofwar_vov_cashconv": {
+    "LPS1501_PURE_OVERNIGHT_IR": {
+      "is_sr": 0.82,
+      "oos_sr": -0.28,
+      "full_sr": 0.25,
+      "sr_3xtc": -0.12,
+      "cagr_pct": 3.54,
+      "mdd_pct": -9.03,
+      "hac_t": 0.29,
+      "c_v9": 0.42,
+      "c_pt": -0.03,
+      "vix25_sr": 0.05
+    },
+    "LPS1502_PURE_INTRADAY_IR": {
+      "is_sr": 0.41,
+      "oos_sr": 0.2,
+      "full_sr": 0.3,
+      "sr_3xtc": -0.09,
+      "cagr_pct": 3.78,
+      "mdd_pct": -7.31,
+      "hac_t": 0.43,
+      "c_v9": 0.46,
+      "c_pt": 0.0,
+      "vix25_sr": -0.38
+    },
+    "LPS1503_TUG_OF_WAR_ID_OVN": {
+      "is_sr": 0.17,
+      "oos_sr": -0.07,
+      "full_sr": 0.05,
+      "sr_3xtc": -0.38,
+      "cagr_pct": 2.66,
+      "mdd_pct": -9.86,
+      "hac_t": -0.19,
+      "c_v9": 0.15,
+      "c_pt": 0.02,
+      "vix25_sr": -1.5
+    },
+    "VV1504_LOW_VOL_OF_VOL": {
+      "is_sr": -0.29,
+      "oos_sr": -0.36,
+      "full_sr": -0.33,
+      "sr_3xtc": -0.82,
+      "cagr_pct": 1.17,
+      "mdd_pct": -6.82,
+      "hac_t": -1.36,
+      "c_v9": 0.02,
+      "c_pt": -0.03,
+      "vix25_sr": -0.2
+    },
+    "VV1505_V9_PLUS_10_LOW_VOV": {
+      "is_sr": 1.28,
+      "oos_sr": 1.36,
+      "full_sr": 1.32,
+      "sr_3xtc": 1.08,
+      "cagr_pct": 9.13,
+      "mdd_pct": -4.26,
+      "hac_t": 4.08,
+      "c_v9": 0.96,
+      "c_pt": 0.07,
+      "vix25_sr": 0.7
+    },
+    "VV1506_V9_PLUS_10_TUGOFWAR": {
+      "is_sr": 1.3,
+      "oos_sr": 1.63,
+      "full_sr": 1.47,
+      "sr_3xtc": 1.21,
+      "cagr_pct": 9.72,
+      "mdd_pct": -4.4,
+      "hac_t": 4.64,
+      "c_v9": 0.95,
+      "c_pt": 0.11,
+      "vix25_sr": 0.72
+    },
+    "CC1536_CASH_PROFITABILITY": {
+      "is_sr": 0.9,
+      "oos_sr": 0.34,
+      "full_sr": 0.61,
+      "sr_3xtc": 0.22,
+      "cagr_pct": 5.15,
+      "mdd_pct": -5.95,
+      "hac_t": 1.24,
+      "c_v9": 0.42,
+      "c_pt": 0.02,
+      "vix25_sr": 0.18
+    },
+    "CC1537_CAPEX_LIGHT_FORTRESS": {
+      "is_sr": 0.14,
+      "oos_sr": 0.34,
+      "full_sr": 0.25,
+      "sr_3xtc": -0.03,
+      "cagr_pct": 3.46,
+      "mdd_pct": -7.63,
+      "hac_t": 0.42,
+      "c_v9": 0.29,
+      "c_pt": -0.02,
+      "vix25_sr": 0.53
+    },
+    "CC1538_ASSET_LIGHT_COMPOUNDER": {
+      "is_sr": 0.76,
+      "oos_sr": 0.61,
+      "full_sr": 0.68,
+      "sr_3xtc": 0.3,
+      "cagr_pct": 5.46,
+      "mdd_pct": -4.77,
+      "hac_t": 1.46,
+      "c_v9": 0.5,
+      "c_pt": 0.01,
+      "vix25_sr": 0.24
+    },
+    "CC1539_V9_PLUS_10_CASHCONV": {
+      "is_sr": 1.36,
+      "oos_sr": 1.58,
+      "full_sr": 1.47,
+      "sr_3xtc": 1.25,
+      "cagr_pct": 9.99,
+      "mdd_pct": -4.08,
+      "hac_t": 4.91,
+      "c_v9": 0.99,
+      "c_pt": 0.1,
+      "vix25_sr": 0.91
+    },
+    "CC1540_PT_PLUS_10_CASHCONV": {
+      "is_sr": 0.9,
+      "oos_sr": 0.89,
+      "full_sr": 0.89,
+      "sr_3xtc": 0.65,
+      "cagr_pct": 6.09,
+      "mdd_pct": -8.18,
+      "hac_t": 3.01,
+      "c_v9": 0.08,
+      "c_pt": 0.98,
+      "vix25_sr": 0.91
+    }
+  },
+  "block3_tax_loss_harvesting_audit": {
+    "no_tlh": {
+      "terminal_after_tax_usd": 746956.0,
+      "after_tax_cagr_pct": 22.27,
+      "cum_tax_paid_usd": 223662.0,
+      "tlh_harvest_events": 0
+    },
+    "with_tlh": {
+      "terminal_after_tax_usd": 744739.0,
+      "after_tax_cagr_pct": 22.24,
+      "cum_tax_paid_usd": 223847.0,
+      "tlh_harvest_events": 12
+    },
+    "tlh_net_usd": -2217.0,
+    "tlh_net_bps_yr": -3.0
+  }
+}
