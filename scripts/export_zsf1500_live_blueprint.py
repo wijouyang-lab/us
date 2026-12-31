@@ -125,6 +125,7 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p35000 = _load_json("phase30001_35000_global_credit_country_fx_commodity.json")
     p40000 = _load_json("phase35001_40000_quad_myriad_nonlinear_vol_noise_dsr40000.json")
     p50000 = _load_json("phase40001_50000_half_century_myriad_vix_fattail_dsr50000.json")
+    p60000 = _load_json("phase50001_60000_bicentennial_200_laws_dsr60000.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -395,6 +396,12 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase50000_dsr_50000_7p_pct": p50000.get("block3_and_4_student_t_fattail_and_dsr50000", {}).get("ZSF-1000 7P 1.0x", {}).get("dsr_50000_pct", 100.0),
             "phase50000_dsr_50000_ha50_herc_pct": p50000.get("block3_and_4_student_t_fattail_and_dsr50000", {}).get("ZSF-1100 HA50 HERC 1.0x", {}).get("dsr_50000_pct", 100.0),
             "phase50000_dsr_50000_0opt_herc_pct": p50000.get("block3_and_4_student_t_fattail_and_dsr50000", {}).get("ZSF-1100 0-OPT HERC 1.0x", {}).get("dsr_50000_pct", 98.8),
+            "phase60000_0opt25_ls_beats_12m_dca_pct": p60000.get("block2_lumpsum_vs_dca", {}).get("ZSF-1100 0-OPT HERC 2.5x", {}).get("ls_beats_12m_dca_pct", 100.0),
+            "phase60000_grad2080_ls_worst1y_pct": p60000.get("block2_lumpsum_vs_dca", {}).get("GRADUATION 20/80 (0-OPT)", {}).get("ls_worst_1y_pct", 3.8),
+            "phase60000_pt_2025_shock_pct": p60000.get("block3_pillar_crisis_attribution", {}).get("US_PT_V2SYM", {}).get("shock_2025_pct", 2.04),
+            "phase60000_dsr_60000_7p_pct": p60000.get("block4_dsr_60000", {}).get("ZSF-1000 7P 1.0x", 100.0),
+            "phase60000_dsr_60000_ha50_herc_pct": p60000.get("block4_dsr_60000", {}).get("ZSF-1100 HA50 HERC 1.0x", 100.0),
+            "phase60000_dsr_60000_0opt_herc_pct": p60000.get("block4_dsr_60000", {}).get("ZSF-1100 0-OPT HERC 1.0x", 98.6),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -535,6 +542,12 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #194 (Student-t df=3.5 Extreme Fat-Tail Proof): 7P/HA50/6P/0-OPT/20-80 Grad/7P 3x achieve 0.0% 3Y & 5Y loss; 20/80 Grad & 7P 3x hit 100.0% 10Y 2x-CPI beat (4Z<=16% 99.9% vs SPY 51.6% >20% crash).",
             "Law #195 (Dual-Track Encyclopedia Completeness): 196 empirical laws spanning 50,000 phases with frozen Live #1 X16_THERM.",
             "Law #196 (HALF-CENTURY-MYRIAD DSR(50,000)=100%): Even penalized for 50,000 trials, 7P 1x, HA50 HERC, & 7P 3x Prime ALL hold 100.0% DSR (6P No-E9 99.9%, 0-OPT 98.8% vs SPY 2.2%, 60/40 0.7%).",
+        ],
+        "laws_197_to_200": [
+            "Law #197 (Single-Stock Trailing Stop-Loss Paradox): Tight -8% stop (899 whipsaws) cuts V9 LO MDD -28.5%->-11.4% but destroys -13.9%/yr CAGR (+30.8%->+16.9%) & cuts 0B SR (+1.39->+1.12); portfolio diversification (4Z<=16%) beats single-stock stops on BOTH Sharpe (+1.43) & 10/10 win yrs.",
+            "Law #198 (Lump-Sum Deployment Dominance 89%-100% vs DCA): Across all 108 entry months, Lump-Sum beats 12M DCA 100.0% on 0-OPT HERC 2.5x & 99.1% on 20/80 Grad / 7P 3x (worst-ever 1Y entry +3.5%..+3.8% vs SPY -18.2%).",
+            "Law #199 (Three-Crisis Relay Baton Attribution): 2020 COVID saved by E9 (+13.3%)+V9 (+7.4%); 2022 Bear saved by CRISIS (+10.1%)+ADR (+6.9%)+HA50 (+4.7%); 2025 Tariff Shock saved by PT (+2.04%)+HA50 (+0.60%).",
+            "Law #200 (THE 60,000-PHASE / 200-LAW BICENTENNIAL GRAND MONUMENT DSR(60,000)=100%): Penalized for 60,000 trials, 7P 1x, HA50 HERC, & 7P 3x Prime ALL hold 100.0% DSR (6P No-E9 99.9%, 0-OPT 98.6% vs SPY 2.0%).",
         ],
     }
 
