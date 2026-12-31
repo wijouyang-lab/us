@@ -682,20 +682,6 @@
       "cons": "Superseded by X11_APEX on 2026-12-09; PIT skipped"
     },
     {
-      "id": "X2_DUAL_ENGINE_G3_X1",
-      "name": "X2 Dual Engine (50% G3 + 50% X1)",
-      "role": "Legacy Production (Archived)",
-      "status": "ARCHIVED",
-      "horizon": "20Y",
-      "architecture": "50% G3 Stock Momentum + 50% X1 Macro ETF (x2_dual_engine.py retained for rollback)",
-      "return_20bps": 0.859128,
-      "sharpe_20bps": 1.11,
-      "mdd_20bps": -0.141376,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "Archived prior dual-engine baseline",
-      "cons": "Superseded by X6 and X11_APEX"
-    },
-    {
       "id": "X6_SUPER_RPSPRO_2T",
       "name": "X6_SUPER_RPSPRO_2T",
       "status": "ARCHIVED",
@@ -748,16 +734,17 @@
     "regime": "MONTH_END_SPY_200SMA"
   },
   "inflation_audit": {
-    "audited_at": "2026-12-31T05:54:38Z",
-    "benchmark": "Official BLS US CPI-U (20Y 2.40%/yr, 5Y OOS 4.24%/yr)",
-    "pruned_count": 6,
+    "audited_at": "2026-12-31T06:00:42Z",
+    "benchmark": "Official BLS US CPI-U (2x 20Y CPI = 4.80%/yr, 2x 5Y OOS = 8.48%/yr)",
+    "pruned_count": 7,
     "pruned_strategies": {
       "X6_SUPER_ENS": "20Y return_20bps 0.00% < 2.40%/yr CPI",
       "X5_ULTIMATE": "20Y return_20bps 0.00% < 2.40%/yr CPI",
       "GH4_AAA_MinVar": "20Y return_20bps 0.00% < 2.40%/yr CPI",
       "Pod_2A_SectorNeutral_LS": "5Y return_20bps 0.00% < 4.24%/yr CPI",
       "Pod_3_Defensive_ValueQuality": "5Y return_20bps 0.00% < 4.24%/yr CPI",
-      "Pod_4_Institutional_PEAD": "5Y return_20bps 0.00% < 4.24%/yr CPI"
+      "Pod_4_Institutional_PEAD": "5Y return_20bps 0.00% < 4.24%/yr CPI",
+      "X2_DUAL_ENGINE_G3_X1": "20Y CAGR 3.15% (+85.9% cum) < 4.80%/yr (2x 20Y US CPI-U)"
     }
   }
 }

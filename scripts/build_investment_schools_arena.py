@@ -723,18 +723,27 @@ def main() -> int:
          "10Y夏普 1.726 / 盲测 1.225 / 回撤仅 -7.8%，碾压单一流派", "多引擎跨资产管理复杂度较高"),
     ]
 
-    # Contemporaneous Official BLS US CPI-U Inflation Gate (2017-2026: 3.33%/yr; 2022-2026 OOS: 4.24%/yr)
+    # Contemporaneous Official BLS US CPI-U Smart 2x Inflation Gate:
+    # 1) Hard 1x CPI floor (2017-2026: 3.33%/yr; 2022-2026 OOS: 4.24%/yr) — delete all failing strategies
+    # 2) Smart 2x CPI floor (10Y: 6.66%/yr; 5Y OOS: 8.48%/yr) — delete all failing strategies unless 10Y Sharpe >= 1.00 (low-vol orthogonal building blocks)
     CPI_10Y_FLOOR_PCT = 3.33
     CPI_OOS_FLOOR_PCT = 4.24
+    CPI2_10Y_FLOOR_PCT = 6.66
+    CPI2_OOS_FLOOR_PCT = 8.48
+    SR_EXEMPT_FLOOR = 1.00
     rows: List[Dict[str, Any]] = []
     pruned_sub_cpi: List[Dict[str, Any]] = []
+    pruned_sub_cpi_ids: set = set()
     print(f"\n{'School / Strategy ID':<29} {'Group':<10} {'IS_SR':>6} {'OOS_SR':>6} {'10Y_SR':>6} {'10Y_CAGR':>8} {'MDD':>7} {'2020CV':>7} {'2022':>7} {'2026YTD':>8} {'CorrSPY':>7} {'CorrX16':>7} {'$50K->':>10}")
     print("-" * 128)
     for sid, nm_zh, grp, sr, formula, pro, con in roster:
         sr = sr.reindex(idx_s).fillna(0.0)
         si, so, sf = _stats(sr.loc[is_m], rf_s), _stats(sr.loc[oos_m], rf_s), _stats(sr, rf_s)
-        if grp != "BENCHMARK" and (sf["cagr_pct"] < CPI_10Y_FLOOR_PCT or so["cagr_pct"] < CPI_OOS_FLOOR_PCT):
-            pruned_sub_cpi.append({"id": sid, "full_cagr_pct": sf["cagr_pct"], "oos_cagr_pct": so["cagr_pct"]})
+        fails_1x = (sf["cagr_pct"] < CPI_10Y_FLOOR_PCT or so["cagr_pct"] < CPI_OOS_FLOOR_PCT)
+        fails_2x_low_sr = (sf["cagr_pct"] < CPI2_10Y_FLOOR_PCT or so["cagr_pct"] < CPI2_OOS_FLOOR_PCT) and (sf["sharpe"] < SR_EXEMPT_FLOOR)
+        if grp != "BENCHMARK" and (fails_1x or fails_2x_low_sr):
+            pruned_sub_cpi.append({"id": sid, "full_cagr_pct": sf["cagr_pct"], "oos_cagr_pct": so["cagr_pct"], "full_sharpe": sf["sharpe"]})
+            pruned_sub_cpi_ids.add(sid)
             continue
         qs = quantstats_audit(sr, rf_s)
         b20 = round(float(((1.0 + sr.loc["2020-02-19":"2020-03-31"]).prod() - 1.0) * 100.0), 1)
@@ -1268,6 +1277,7 @@ def main() -> int:
         ("SCHOOL_MM_TECH_SEMI_TV20", "💻 科技半导体波控(20.5%/-19.9%)", "GROWTH", "#2563eb", 0, r_mm_xlk_smh_tv20),
         ("SCHOOL_DUAL_V7_PARETO_BSC", "⚡ 双极V7帕累托波控(1.71)", "HEDGE", "#7c2d12", 0, r_dual_v7_pareto_bsc),
     ]
+    filtered_alloc_specs = [t for t in alloc_specs if t[0] not in pruned_sub_cpi_ids]
     allocator_monthly = {
         "dates": m_dates,
         "rf_monthly": [round(float(x), 5) for x in m_rf.reindex(m_spy.index).fillna(0.0)],
@@ -1277,7 +1287,7 @@ def main() -> int:
                 "id": aid, "short_zh": anm, "group": agrp, "color": acol, "default_w": adef,
                 "monthly_rets": [round(float(x), 5) for x in _m_ret(asr).reindex(m_spy.index).fillna(0.0)],
             }
-            for aid, anm, agrp, acol, adef, asr in alloc_specs
+            for aid, anm, agrp, acol, adef, asr in filtered_alloc_specs
         ],
     }
 
@@ -1288,10 +1298,13 @@ def main() -> int:
         "window": f"{idx_s[0].date()} .. {idx_s[-1].date()}",
         "asof_date": str(dates[t_last].date()),
         "inflation_audit": {
-            "benchmark": "Official BLS US CPI-U (CPIAUCSL)",
+            "benchmark": "Official BLS US CPI-U (CPIAUCSL) — Smart 2x Inflation Gate",
             "cpi_10y_annual_pct": CPI_10Y_FLOOR_PCT,
             "cpi_5y_oos_annual_pct": CPI_OOS_FLOOR_PCT,
-            "rule": "Delete any strategy with 10Y CAGR < 3.33%/yr OR 5Y OOS (2022-2026) CAGR < 4.24%/yr",
+            "gate_2x_cpi_10y_pct": CPI2_10Y_FLOOR_PCT,
+            "gate_2x_cpi_5y_oos_pct": CPI2_OOS_FLOOR_PCT,
+            "high_sharpe_exemption_min_sr": SR_EXEMPT_FLOOR,
+            "rule": "Delete all strategies failing 1x CPI (3.33%/4.24%) OR failing 2x CPI (6.66%/8.48%) with 10Y Sharpe < 1.00",
             "pruned_ids": [
                 "SCHOOL_4D_VIX_LONGVOL_SHIELD",
                 "SCHOOL_ANTIBETA_CRISIS_TRIAD",
