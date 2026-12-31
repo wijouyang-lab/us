@@ -2,12 +2,21 @@ name: Watchdog Mobile Dead-Man Alert
 
 on:
   schedule:
-    # Independent of cron-job.org! Runs every 4 hours Mon-Fri UTC so broken external crons still ring your phone.
-    - cron: '15 */4 * * 1-5'
+    # Independent of cron-job.org! Covers US 23/5 Night Session every 2h (02:15/04:15/06:15/08:15 UTC = Beijing 10:15-16:15)
+    # plus Pre-Market (12:15 UTC), RTH Mid-Day (16:15 UTC), and RTH Close (20:15 UTC) Mon-Fri.
+    - cron: '15 2,4,6,8,12,16,20 * * 1-5'
   workflow_dispatch:
     inputs:
       test_push:
-        description: '发送测试推送到已配置的手机渠道 (true/false)'
+        description: '发送看门狗测试推送到已配置的手机渠道 (true/false)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      test_overnight:
+        description: '发送美东 23/5 夜盘只读哨兵实时快照测试推送 (true/false)'
         required: false
         default: 'false'
         type: choice
@@ -45,12 +54,16 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
           TEST_PUSH: ${{ inputs.test_push || 'false' }}
+          TEST_OVERNIGHT: ${{ inputs.test_overnight || 'false' }}
         run: |
+          ARGS=("--check-overnight" "--json-out" "watchdog_result.json")
           if [ "$TEST_PUSH" = "true" ]; then
-            python scripts/watchdog_mobile_alert.py --test-push --json-out watchdog_result.json
-          else
-            python scripts/watchdog_mobile_alert.py --json-out watchdog_result.json
+            ARGS+=("--test-push")
           fi
+          if [ "$TEST_OVERNIGHT" = "true" ]; then
+            ARGS+=("--test-overnight")
+          fi
+          python scripts/watchdog_mobile_alert.py "${ARGS[@]}"
 
       - name: Fallback GitHub Issue Alert (rings GitHub Mobile App even with 0 extra secrets)
         uses: actions/github-script@v7

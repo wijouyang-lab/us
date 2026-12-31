@@ -56,3 +56,65 @@ def test_watchdog_mobile_fanout_dry_run_all_channels():
     sent = wd.send_mobile_alerts("Test", "Body", env=env, dry_run=True)
     assert len(sent) == 6
     assert all(x["ok"] for x in sent)
+
+
+def test_overnight_23h_session_classifier():
+    import scripts.overnight_23h_sentinel as ov
+
+    # Sunday 21:15 ET (Mon 02:15 UTC in EST) -> NIGHT_23_5
+    assert ov.classify_us_23h_session(datetime(2026, 12, 21, 2, 15, tzinfo=timezone.utc)) == "NIGHT_23_5"
+    # Sunday 18:00 ET (Sun 23:00 UTC) -> WEEKEND_CLOSED
+    assert ov.classify_us_23h_session(datetime(2026, 12, 20, 23, 0, tzinfo=timezone.utc)) == "WEEKEND_CLOSED"
+    # Tuesday 02:30 ET (Tue 07:30 UTC) -> NIGHT_23_5
+    assert ov.classify_us_23h_session(datetime(2026, 12, 22, 7, 30, tzinfo=timezone.utc)) == "NIGHT_23_5"
+    # Tuesday 07:00 ET (Tue 12:00 UTC) -> PRE_MARKET
+    assert ov.classify_us_23h_session(datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)) == "PRE_MARKET"
+    # Tuesday 11:00 ET (Tue 16:00 UTC) -> RTH_CORE
+    assert ov.classify_us_23h_session(datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)) == "RTH_CORE"
+    # Tuesday 17:30 ET (Tue 22:30 UTC) -> AFTER_HOURS
+    assert ov.classify_us_23h_session(datetime(2026, 12, 22, 22, 30, tzinfo=timezone.utc)) == "AFTER_HOURS"
+    # Tuesday 20:30 ET (Wed 01:30 UTC) -> MAINTENANCE_PAUSE
+    assert ov.classify_us_23h_session(datetime(2026, 12, 23, 1, 30, tzinfo=timezone.utc)) == "MAINTENANCE_PAUSE"
+
+
+def test_overnight_23h_sentinel_blackswan_and_anti_dirty_guards(tmp_path):
+    import scripts.overnight_23h_sentinel as ov
+
+    (tmp_path / "broker_paper.json").write_text(json.dumps({
+        "positions": [
+            {"symbol": "NVDA", "market_value": 25000.0},
+            {"symbol": "UUP", "market_value": 15000.0},
+            {"symbol": "SHY", "market_value": 10000.0},
+        ]
+    }), encoding="utf-8")
+
+    # Tuesday 23:15 ET (Wed 04:15 UTC) = NIGHT_23_5
+    now_night = datetime(2026, 12, 23, 4, 15, tzinfo=timezone.utc)
+    reg_ts = 1798059600
+    fresh_ts = reg_ts + 3600
+
+    mock_quotes = {
+        "ES=F": {"symbol": "ES=F", "regular_price": 7150.0, "prev_close": 7400.0, "last_bar_price": 7150.0, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -3.38% WARN
+        "NQ=F": {"symbol": "NQ=F", "regular_price": 27600.0, "prev_close": 27800.0, "last_bar_price": 27600.0, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -0.72% OK
+        "SPY": {"symbol": "SPY", "regular_price": 730.0, "prev_close": 735.0, "last_bar_price": 730.0, "last_bar_time": reg_ts, "regular_time": reg_ts},  # stale bar -> 0.0% OK!
+        "QQQ": {"symbol": "QQQ", "regular_price": 670.0, "prev_close": 675.0, "last_bar_price": 668.0, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -0.30% OK
+        "^VIX": {"symbol": "^VIX", "regular_price": 31.5, "prev_close": 24.0, "last_bar_price": 31.5, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # >=30 CRITICAL
+        "NVDA": {"symbol": "NVDA", "regular_price": 150.0, "prev_close": 148.0, "last_bar_price": 140.0, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -6.67% CRITICAL
+        "UUP": {"symbol": "UUP", "regular_price": 30.0, "prev_close": 30.0, "last_bar_price": 10.0, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -66.7% dirty tick -> FILTERED!
+        "SHY": {"symbol": "SHY", "regular_price": 81.0, "prev_close": 81.0, "last_bar_price": 80.9, "last_bar_time": fresh_ts, "regular_time": reg_ts},  # -0.12% OK
+    }
+
+    res = ov.evaluate_overnight_sentinel(
+        data_dir=tmp_path,
+        now_dt=now_night,
+        quote_fetcher=lambda s: mock_quotes.get(s),
+    )
+    assert res["session"] == "NIGHT_23_5"
+    assert res["status"] == "ALERT"
+    alert_syms = {a["symbol"] for a in res["alerts"]}
+    assert alert_syms == {"ES=F", "^VIX", "NVDA"}
+    assert "UUP" not in alert_syms  # dirty tick rejected!
+    assert "SPY" not in alert_syms  # stale print rejected!
+
+    title, body = ov.format_overnight_push_message(res, is_test=False)
+    assert "23/5" in title and "绝不在夜盘薄流动性中自动市价砍仓" in body and "09:35 ET" in body

@@ -274,8 +274,10 @@ def send_mobile_alerts(title: str, body: str, env: Optional[Dict[str, str]] = No
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="Independent US Quant Dead-Man's Switch Mobile Push Watchdog")
+    ap = argparse.ArgumentParser(description="Independent US Quant Dead-Man's Switch & 23/5 Overnight Sentinel Watchdog")
     ap.add_argument("--test-push", action="store_true", help="Send a test notification to all configured mobile channels")
+    ap.add_argument("--check-overnight", action="store_true", help="Also run read-only US 23/5 overnight & extended-hours black-swan sentinel")
+    ap.add_argument("--test-overnight", action="store_true", help="Force a read-only 23/5 overnight snapshot and push a test message")
     ap.add_argument("--dry-run", action="store_true", help="Evaluate without firing HTTP push requests")
     ap.add_argument("--json-out", type=str, default="", help="Optional path to write evaluation JSON for workflow steps")
     args = ap.parse_args(argv)
@@ -301,6 +303,40 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         res["pushed"] = []
         print("[WATCHDOG] All 4 critical heartbeats healthy (0 mobile alerts needed).")
+
+    if args.check_overnight or args.test_overnight:
+        try:
+            from scripts.overnight_23h_sentinel import (
+                evaluate_overnight_sentinel,
+                format_overnight_push_message,
+            )
+        except ImportError:
+            sys.path.insert(0, str(ROOT))
+            from scripts.overnight_23h_sentinel import (
+                evaluate_overnight_sentinel,
+                format_overnight_push_message,
+            )
+        ov_res = evaluate_overnight_sentinel(DATA_DIR, force_check=bool(args.test_overnight))
+        res["overnight_sentinel"] = ov_res
+        print(
+            f"  [23H ] {ov_res['session_zh']} | status={ov_res['status']} "
+            f"| checked={ov_res.get('tickers_checked', 0)} | alerts={ov_res['alert_count']}"
+        )
+        for a in ov_res.get("alerts") or []:
+            print(f"    [23H-ALERT] {a['detail']}")
+        if args.test_overnight:
+            ov_title, ov_body = format_overnight_push_message(ov_res, is_test=True)
+            ov_pushed = send_mobile_alerts(ov_title, ov_body, dry_run=args.dry_run)
+            ov_res["pushed"] = ov_pushed
+            print(f"[TEST_OVERNIGHT_PUSH] channels={len(ov_pushed)}: {ov_pushed}")
+        elif ov_res["alert_count"] > 0:
+            ov_title, ov_body = format_overnight_push_message(ov_res, is_test=False)
+            ov_pushed = send_mobile_alerts(ov_title, ov_body, dry_run=args.dry_run)
+            ov_res["pushed"] = ov_pushed
+            res["alerts"].extend(ov_res["alerts"])
+            res["alert_count"] = len(res["alerts"])
+            res["status"] = "ALERT"
+            print(f"[OVERNIGHT_ALERT_SENT] channels={len(ov_pushed)}: {ov_pushed}")
 
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
