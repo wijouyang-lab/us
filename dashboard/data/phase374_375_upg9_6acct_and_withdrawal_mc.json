@@ -1,0 +1,100 @@
+{
+  "schema": "phase374_375.v1",
+  "generated_at": "2026-12-31T04:29:27Z",
+  "upg9_6account_blueprints": {
+    "BENCH: UPG8_6ACCT_SHIELD (V4+ML4)": {
+      "is_sr": 2.18,
+      "oos_sr": 1.45,
+      "sr_10y": 1.83,
+      "cagr_pct": 12.08,
+      "mdd_pct": -4.66,
+      "calmar": 2.59,
+      "mc_p20_pct": 0.0
+    },
+    "UPG9A: 6ACCT_V8_SHIELD (16.7% X16 Frozen)": {
+      "is_sr": 2.21,
+      "oos_sr": 1.5,
+      "sr_10y": 1.88,
+      "cagr_pct": 12.37,
+      "mdd_pct": -4.57,
+      "calmar": 2.7,
+      "mc_p20_pct": 0.0
+    },
+    "UPG9B: 6ACCT_V8_CASH_0M (0Short/0Opt/0M)": {
+      "is_sr": 1.86,
+      "oos_sr": 1.49,
+      "sr_10y": 1.68,
+      "cagr_pct": 19.23,
+      "mdd_pct": -14.01,
+      "calmar": 1.37,
+      "mc_p20_pct": 3.83
+    },
+    "UPG9C: 6ACCT_V8_GROWTH (X16+V8+ADR+CR+HV+BTC)": {
+      "is_sr": 1.96,
+      "oos_sr": 1.55,
+      "sr_10y": 1.76,
+      "cagr_pct": 18.23,
+      "mdd_pct": -13.68,
+      "calmar": 1.33,
+      "mc_p20_pct": 2.24
+    }
+  },
+  "withdrawal_mc_10k": {
+    "ZSF360_ALL_SEMI_1X": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 155640.0,
+      "wd4_p05_usd": 134228.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 125852.0,
+      "wd6_p05_usd": 106239.0
+    },
+    "ZSF360_ALL_SEMI_3X (IBKR)": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 349577.0,
+      "wd4_p05_usd": 230407.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 304169.0,
+      "wd6_p05_usd": 193710.0
+    },
+    "CASH_ALL_SEMI_V8 (0M)": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 291913.0,
+      "wd4_p05_usd": 197743.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 250863.0,
+      "wd6_p05_usd": 163387.0
+    },
+    "GLB6_V8_BARBELL (0M)": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 334156.0,
+      "wd4_p05_usd": 210742.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 289900.0,
+      "wd6_p05_usd": 175398.0
+    },
+    "UPG9B_6ACCT_V8_CASH (0M)": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 479372.0,
+      "wd4_p05_usd": 283559.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 424822.0,
+      "wd6_p05_usd": 241971.0
+    },
+    "V8_APEX_DUAL_AB_LO": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 1308499.0,
+      "wd4_p05_usd": 469470.0,
+      "wd6_surv_pct": 100.0,
+      "wd6_median_usd": 1205042.0,
+      "wd6_p05_usd": 411933.0
+    },
+    "SPY_BUY_HOLD": {
+      "wd4_surv_pct": 100.0,
+      "wd4_median_usd": 297154.0,
+      "wd4_p05_usd": 107340.0,
+      "wd6_surv_pct": 99.96,
+      "wd6_median_usd": 254771.0,
+      "wd6_p05_usd": 80113.0
+    }
+  }
+}
