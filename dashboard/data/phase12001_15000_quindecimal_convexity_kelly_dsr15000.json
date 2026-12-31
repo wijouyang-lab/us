@@ -1,0 +1,415 @@
+{
+  "meta": {
+    "phases": "12001-15000",
+    "cumulative_phases": 15000,
+    "runtime_sec": 3.2
+  },
+  "block1_treynor_mazuy_convexity_and_capture": {
+    "ZSF-1000 7P 1.0x": {
+      "ann_alpha_pct": 4.58,
+      "beta": 0.023,
+      "tm_gamma": 0.17,
+      "tm_gamma_t": 0.76,
+      "up_capture_pct": 21.3,
+      "dn_capture_pct": -10.7,
+      "convexity_class": "NEUTRAL"
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "ann_alpha_pct": 3.78,
+      "beta": 0.014,
+      "tm_gamma": 0.15,
+      "tm_gamma_t": 0.64,
+      "up_capture_pct": 18.2,
+      "dn_capture_pct": -10.4,
+      "convexity_class": "NEUTRAL"
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "ann_alpha_pct": 4.91,
+      "beta": -0.005,
+      "tm_gamma": 0.02,
+      "tm_gamma_t": 0.13,
+      "up_capture_pct": 17.2,
+      "dn_capture_pct": -16.4,
+      "convexity_class": "NEUTRAL"
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "ann_alpha_pct": 10.04,
+      "beta": -0.013,
+      "tm_gamma": 0.06,
+      "tm_gamma_t": 0.12,
+      "up_capture_pct": 29.1,
+      "dn_capture_pct": -27.7,
+      "convexity_class": "NEUTRAL"
+    },
+    "GRADUATION: 20%4Z+80%0OPT2.5x": {
+      "ann_alpha_pct": 10.02,
+      "beta": 0.081,
+      "tm_gamma": 0.08,
+      "tm_gamma_t": 0.18,
+      "up_capture_pct": 37.8,
+      "dn_capture_pct": -18.5,
+      "convexity_class": "NEUTRAL"
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "ann_alpha_pct": 12.79,
+      "beta": 0.068,
+      "tm_gamma": 0.51,
+      "tm_gamma_t": 0.76,
+      "up_capture_pct": 50.1,
+      "dn_capture_pct": -18.7,
+      "convexity_class": "ANTIFRAG+"
+    },
+    "4Z-APEX WF-4P (<=5% MDD)": {
+      "ann_alpha_pct": 5.54,
+      "beta": 0.149,
+      "tm_gamma": -0.3,
+      "tm_gamma_t": -0.92,
+      "up_capture_pct": 32.8,
+      "dn_capture_pct": 3.2,
+      "convexity_class": "CONCAVE"
+    },
+    "4Z Sweet Spot (<=16% MDD)": {
+      "ann_alpha_pct": 9.88,
+      "beta": 0.458,
+      "tm_gamma": 0.2,
+      "tm_gamma_t": 0.34,
+      "up_capture_pct": 72.4,
+      "dn_capture_pct": 18.4,
+      "convexity_class": "NEUTRAL"
+    },
+    "4Z Max Growth (<=20% MDD)": {
+      "ann_alpha_pct": 11.64,
+      "beta": 0.601,
+      "tm_gamma": 0.16,
+      "tm_gamma_t": 0.24,
+      "up_capture_pct": 89.9,
+      "dn_capture_pct": 30.1,
+      "convexity_class": "NEUTRAL"
+    },
+    "LIVE #1: X16_THERM (Frozen)": {
+      "ann_alpha_pct": 8.14,
+      "beta": 0.236,
+      "tm_gamma": -0.13,
+      "tm_gamma_t": -0.18,
+      "up_capture_pct": 50.2,
+      "dn_capture_pct": 10.1,
+      "convexity_class": "NEUTRAL"
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "ann_alpha_pct": -2.53,
+      "beta": 0.653,
+      "tm_gamma": 0.45,
+      "tm_gamma_t": 0.65,
+      "up_capture_pct": 64.4,
+      "dn_capture_pct": 67.2,
+      "convexity_class": "CONVEX+"
+    },
+    "BENCH: SPY Buy & Hold": {
+      "ann_alpha_pct": -0.0,
+      "beta": 1.0,
+      "tm_gamma": -0.0,
+      "tm_gamma_t": -0.0,
+      "up_capture_pct": 100.0,
+      "dn_capture_pct": 100.0,
+      "convexity_class": "NEUTRAL"
+    }
+  },
+  "block2_continuous_kelly_leverage_curve": {
+    "ZSF-1000 7P (Prime +50bp)": {
+      "0.5x": {
+        "full_sr": 2.59,
+        "oos_sr": 2.34,
+        "cagr_pct": 5.26,
+        "mdd_pct": -0.68,
+        "calmar": 7.75,
+        "ret_2026_pct": 5.01
+      },
+      "1.0x": {
+        "full_sr": 2.59,
+        "oos_sr": 2.34,
+        "cagr_pct": 8.05,
+        "mdd_pct": -1.4,
+        "calmar": 5.74,
+        "ret_2026_pct": 6.2
+      },
+      "1.5x": {
+        "full_sr": 2.51,
+        "oos_sr": 2.25,
+        "cagr_pct": 10.62,
+        "mdd_pct": -2.15,
+        "calmar": 4.93,
+        "ret_2026_pct": 7.14
+      },
+      "2.0x": {
+        "full_sr": 2.47,
+        "oos_sr": 2.21,
+        "cagr_pct": 13.24,
+        "mdd_pct": -2.9,
+        "calmar": 4.57,
+        "ret_2026_pct": 8.07
+      },
+      "2.5x": {
+        "full_sr": 2.45,
+        "oos_sr": 2.18,
+        "cagr_pct": 15.91,
+        "mdd_pct": -3.64,
+        "calmar": 4.37,
+        "ret_2026_pct": 9.01
+      },
+      "3.0x": {
+        "full_sr": 2.43,
+        "oos_sr": 2.16,
+        "cagr_pct": 18.63,
+        "mdd_pct": -4.38,
+        "calmar": 4.25,
+        "ret_2026_pct": 9.94
+      },
+      "3.5x": {
+        "full_sr": 2.42,
+        "oos_sr": 2.15,
+        "cagr_pct": 21.4,
+        "mdd_pct": -5.11,
+        "calmar": 4.19,
+        "ret_2026_pct": 10.88
+      },
+      "4.0x": {
+        "full_sr": 2.41,
+        "oos_sr": 2.14,
+        "cagr_pct": 24.23,
+        "mdd_pct": -5.84,
+        "calmar": 4.15,
+        "ret_2026_pct": 11.81
+      }
+    },
+    "ZSF-1100 HA50 HERC (Prime +50bp)": {
+      "0.5x": {
+        "full_sr": 2.44,
+        "oos_sr": 2.49,
+        "cagr_pct": 4.77,
+        "mdd_pct": -0.6,
+        "calmar": 8.0,
+        "ret_2026_pct": 5.26
+      },
+      "1.0x": {
+        "full_sr": 2.44,
+        "oos_sr": 2.49,
+        "cagr_pct": 7.05,
+        "mdd_pct": -1.28,
+        "calmar": 5.5,
+        "ret_2026_pct": 6.71
+      },
+      "1.5x": {
+        "full_sr": 2.34,
+        "oos_sr": 2.39,
+        "cagr_pct": 9.09,
+        "mdd_pct": -1.97,
+        "calmar": 4.61,
+        "ret_2026_pct": 7.9
+      },
+      "2.0x": {
+        "full_sr": 2.3,
+        "oos_sr": 2.34,
+        "cagr_pct": 11.17,
+        "mdd_pct": -2.66,
+        "calmar": 4.2,
+        "ret_2026_pct": 9.1
+      },
+      "2.5x": {
+        "full_sr": 2.27,
+        "oos_sr": 2.31,
+        "cagr_pct": 13.27,
+        "mdd_pct": -3.35,
+        "calmar": 3.97,
+        "ret_2026_pct": 10.31
+      },
+      "3.0x": {
+        "full_sr": 2.25,
+        "oos_sr": 2.29,
+        "cagr_pct": 15.41,
+        "mdd_pct": -4.03,
+        "calmar": 3.83,
+        "ret_2026_pct": 11.52
+      },
+      "3.5x": {
+        "full_sr": 2.24,
+        "oos_sr": 2.28,
+        "cagr_pct": 17.57,
+        "mdd_pct": -4.7,
+        "calmar": 3.74,
+        "ret_2026_pct": 12.74
+      },
+      "4.0x": {
+        "full_sr": 2.23,
+        "oos_sr": 2.27,
+        "cagr_pct": 19.77,
+        "mdd_pct": -5.38,
+        "calmar": 3.68,
+        "ret_2026_pct": 13.96
+      }
+    },
+    "ZSF-1100 0-OPT HERC (IBKR +150bp)": {
+      "0.5x": {
+        "full_sr": 2.06,
+        "oos_sr": 2.3,
+        "cagr_pct": 5.07,
+        "mdd_pct": -0.97,
+        "calmar": 5.2,
+        "ret_2026_pct": 5.47
+      },
+      "1.0x": {
+        "full_sr": 2.06,
+        "oos_sr": 2.3,
+        "cagr_pct": 7.66,
+        "mdd_pct": -1.95,
+        "calmar": 3.93,
+        "ret_2026_pct": 7.14
+      },
+      "1.5x": {
+        "full_sr": 1.85,
+        "oos_sr": 2.09,
+        "cagr_pct": 9.47,
+        "mdd_pct": -2.96,
+        "calmar": 3.2,
+        "ret_2026_pct": 8.01
+      },
+      "2.0x": {
+        "full_sr": 1.75,
+        "oos_sr": 1.98,
+        "cagr_pct": 11.29,
+        "mdd_pct": -3.97,
+        "calmar": 2.85,
+        "ret_2026_pct": 8.88
+      },
+      "2.5x": {
+        "full_sr": 1.69,
+        "oos_sr": 1.92,
+        "cagr_pct": 13.13,
+        "mdd_pct": -4.96,
+        "calmar": 2.65,
+        "ret_2026_pct": 9.75
+      },
+      "3.0x": {
+        "full_sr": 1.64,
+        "oos_sr": 1.88,
+        "cagr_pct": 14.98,
+        "mdd_pct": -6.09,
+        "calmar": 2.46,
+        "ret_2026_pct": 10.6
+      },
+      "3.5x": {
+        "full_sr": 1.61,
+        "oos_sr": 1.85,
+        "cagr_pct": 16.84,
+        "mdd_pct": -7.25,
+        "calmar": 2.32,
+        "ret_2026_pct": 11.45
+      },
+      "4.0x": {
+        "full_sr": 1.59,
+        "oos_sr": 1.82,
+        "cagr_pct": 18.72,
+        "mdd_pct": -8.4,
+        "calmar": 2.23,
+        "ret_2026_pct": 12.3
+      }
+    }
+  },
+  "block3_and_4_purchasing_power_and_dsr15000": {
+    "ZSF-1000 7P 1.0x": {
+      "usd_10y_mult": 2.16,
+      "cpi_real_mult": 1.58,
+      "gold_oz_mult": 0.72,
+      "beat_cpi": true,
+      "beat_gold": false,
+      "dsr_15000_pct": 100.0
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "usd_10y_mult": 1.97,
+      "cpi_real_mult": 1.44,
+      "gold_oz_mult": 0.66,
+      "beat_cpi": true,
+      "beat_gold": false,
+      "dsr_15000_pct": 100.0
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "usd_10y_mult": 2.09,
+      "cpi_real_mult": 1.52,
+      "gold_oz_mult": 0.7,
+      "beat_cpi": true,
+      "beat_gold": false,
+      "dsr_15000_pct": 99.4
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "usd_10y_mult": 3.42,
+      "cpi_real_mult": 2.5,
+      "gold_oz_mult": 1.14,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 91.1
+    },
+    "GRADUATION: 20%4Z+80%0OPT2.5x": {
+      "usd_10y_mult": 3.85,
+      "cpi_real_mult": 2.81,
+      "gold_oz_mult": 1.28,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 96.3
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "usd_10y_mult": 5.49,
+      "cpi_real_mult": 4.01,
+      "gold_oz_mult": 1.83,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 100.0
+    },
+    "4Z-APEX WF-4P (<=5% MDD)": {
+      "usd_10y_mult": 2.45,
+      "cpi_real_mult": 1.79,
+      "gold_oz_mult": 0.82,
+      "beat_cpi": true,
+      "beat_gold": false,
+      "dsr_15000_pct": 69.9
+    },
+    "4Z Sweet Spot (<=16% MDD)": {
+      "usd_10y_mult": 5.98,
+      "cpi_real_mult": 4.36,
+      "gold_oz_mult": 1.99,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 71.0
+    },
+    "4Z Max Growth (<=20% MDD)": {
+      "usd_10y_mult": 8.17,
+      "cpi_real_mult": 5.96,
+      "gold_oz_mult": 2.72,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 66.3
+    },
+    "LIVE #1: X16_THERM (Frozen)": {
+      "usd_10y_mult": 3.56,
+      "cpi_real_mult": 2.6,
+      "gold_oz_mult": 1.19,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 38.1
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "usd_10y_mult": 2.32,
+      "cpi_real_mult": 1.69,
+      "gold_oz_mult": 0.77,
+      "beat_cpi": true,
+      "beat_gold": false,
+      "dsr_15000_pct": 1.5
+    },
+    "BENCH: SPY Buy & Hold": {
+      "usd_10y_mult": 3.85,
+      "cpi_real_mult": 2.81,
+      "gold_oz_mult": 1.28,
+      "beat_cpi": true,
+      "beat_gold": true,
+      "dsr_15000_pct": 4.1
+    }
+  }
+}

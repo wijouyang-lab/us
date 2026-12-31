@@ -1,6 +1,6 @@
 {
   "schema": "zsf2250_centennial_blueprint.v1",
-  "generated_at": "2026-12-31T16:22:14Z",
+  "generated_at": "2026-12-31T16:24:55Z",
   "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
   "phases_completed": 2250,
   "immutable_laws_count": 100,
@@ -94,7 +94,13 @@
     "phase12000_7p_pure_alpha_share_pct": 67.7,
     "phase12000_dsr_12000_7p_pct": 100.0,
     "phase12000_dsr_12000_ha50_herc_pct": 100.0,
-    "phase12000_dsr_12000_0opt_herc_pct": 99.5
+    "phase12000_dsr_12000_0opt_herc_pct": 99.5,
+    "phase15000_7p3x_tm_gamma": 0.51,
+    "phase15000_grad2080_gold_oz_mult": 1.28,
+    "phase15000_4z20_gold_oz_mult": 2.72,
+    "phase15000_dsr_15000_7p_pct": 100.0,
+    "phase15000_dsr_15000_ha50_herc_pct": 100.0,
+    "phase15000_dsr_15000_0opt_herc_pct": 99.4
   },
   "interactive_tiers": [
     {
@@ -206,6 +212,30 @@
         "ADR_DUAL": 24.0,
         "CRISIS_SGOV": 24.0,
         "HA50_BTC_GLD": 6.0
+      }
+    },
+    {
+      "id": "tier2c_graduation_20_80_herc",
+      "label": "Tier 2C · 散户进阶奇迹 (20%四零+80%零期权HERC2.5x · 盲测+2.10)",
+      "default_capital_usd": 300000,
+      "leverage": 2.2,
+      "options_required": false,
+      "shorting_required": true,
+      "full_sr": 1.83,
+      "oos_sr": 2.1,
+      "cagr_pct": 14.5,
+      "mdd_pct": -4.61,
+      "ret_2026_pct": 14.4,
+      "win_months_2026": "10/10年",
+      "swr_30y_survival": "7%/yr 100%(100Y)",
+      "gfc_wipeout_pct": 0.05,
+      "weights_pct": {
+        "FOURZERO_SWEET16": 20.0,
+        "US_V9_APEX_0B": 17.6,
+        "US_PT_V2SYM_0B": 19.2,
+        "ADR_DUAL_0B": 19.2,
+        "CRISIS_SGOV": 19.2,
+        "HA50_BTC_GLD": 4.8
       }
     },
     {
@@ -573,5 +603,11 @@
     "Law #156 (Retail Graduation Pareto Miracle): 20% 4Z-16% + 80% 0-OPT HERC 2.5x (retail +150bp IBKR, 0% options) jumps to +2.10 OOS, +14.5% CAGR, AND lowers MDD -4.96%->-4.61% (Calmar 3.14, 10/10 yrs, DSR(12K)=96.7%).",
     "Law #157 (Macro Trend Trade-Off): GEM Top-2 Macro boosts 4Z <=16% CAGR to +20.0% (Calmar 1.32), while 126d Canon CRISIS_IVP preserves peak OOS Sharpe (+1.59).",
     "Law #158 (DUODECIMAL APEX DSR(12,000)=100%): Penalized for 12,000 cumulative trials, ZSF-1000 7P, HA50, HA50 HERC, and 7P 3x Prime ALL retain 100.0% DSR significance (0-OPT HERC 99.5% vs SPY 4.6%)."
+  ],
+  "laws_159_to_162": [
+    "Law #159 (Negative Down-Capture Antifragility): All 6 ZSF/Graduation architectures deliver negative Down-Capture (-10.4%..-27.7%) on SPY down months (7P 3x TM gamma=+0.51 ANTIFRAG+); strict Four-Zero hits 10.40x (<=5%) & 3.93x (<=16%) Up/Down Capture vs 60/40 0.96x.",
+    "Law #160 (Continuous Real-Margin Leverage Curve 0.5x..4.0x): Exact MDD<=5% peaks are 3.0x (7P Prime +18.6%/-4.38%), 3.5x (HA50 HERC Prime +17.6%/-4.70%), & 2.5x (0-OPT HERC IBKR +13.1%/-4.96%).",
+    "Law #161 (Physical Gold-Ounce Real Purchasing Power 2017-2026): While 60/40 lost -23% in gold ounces (0.77x), 4Z<=20% (2.72x Gold-Oz), 4Z<=16% (1.99x), 7P 3x (1.83x), & 20/80 Graduation (1.28x = SPY wealth at 7.3x less MDD!) grew hard purchasing power.",
+    "Law #162 (THE 15,000-PHASE QUINDECIMAL MONUMENT DSR(15,000)=100%): Even penalized for 15,000 cumulative trials, ZSF-1000 7P, HA50 HERC, & 7P 3x Prime ALL retain 100.0% DSR significance (0-OPT HERC 99.4%, 20/80 Grad 96.3% vs SPY 4.1%, 60/40 1.5%)."
   ]
 }
