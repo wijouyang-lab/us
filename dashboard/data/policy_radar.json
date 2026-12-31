@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T04:21:09Z",
+  "generated_at": "2026-12-31T04:36:13Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,16 +17,32 @@
   },
   "tag_counts": {
     "关税贸易": 11,
-    "白宫财政": 14,
+    "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
   "high_impact_count": 22,
-  "zh_translated_count": 48,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Reuters",
+      "title": "Trump imposes 15% tariff on refined copper imports from January 1 - Reuters",
+      "summary": "Trump imposes 15% tariff on refined copper imports from January 1 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
+      "published_at": "2026-12-31T03:08:37Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": ""
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -199,21 +215,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NBC 5 Chicago",
-      "title": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds - NBC 5 Chicago",
-      "summary": "Costco cutting prices on fan-favorite products after receiving $489M in tariff refunds NBC 5 Chicago",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUlB3ZVpueEU5S0hnT0VIbzB2NllqYXhtNzJJUnQ2NGVJMEZJYlhMSlZWeDhmWDNLdE1sUTNzVXFmVkJQYk43ZmxvRmNVTjVPTUpYSFlXVk42b0NKUEVQcFZfUDYxanNNb0EweHBETVl0cU1jaklRM1VMWUh1NDVyQl8zaGo1SXZ0aS1rbWRjTUt2Q1RZSEhveXZ4RzZpYlY1VFNYYkhJVENZUEgzZEtBaXVMdDlGQm42b1RJMnNUQUdVdzlhdThTZGd4RmfSAdQBQVVfeXFMUEJJUXZRWm1tZlN5NnI3WE1HNjNqS0tEcDh2Q2pwMHhJOFR6aERGQW9hTE1kQm1BU0RiVnB4bk5WOGZQMHdvam9qWlUzS3R2RkJFc1lrRWpNcnpBT2doQ19kU0xzVW13ZnQwS3FJWkh3cTB4Q0I0SUloX1VEUF81RC1hdHhPa2xOVGdaZTNxN0ZFSzJsb3JzYjNSTEgyTENtR2Y1UXJzRzdHUGxPaHA2M2d2b1M1aGpBYVJpNnRhTkVOeGlTNEpqcDAyR2NGbDVsNm5ieDY?oc=5",
-      "published_at": "2026-12-22T08:00:00Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "Costco 在收到 4.89 亿美元关税退款后对粉丝喜爱的产品降价 - NBC 5 芝加哥"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "The White House (.gov)",
       "title": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel - The White House (.gov)",
       "summary": "President Trump Participates in a Working Visit with the Prime Minister of the State of Israel The White House (.gov)",
@@ -225,21 +226,6 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle - Reuters",
-      "summary": "Canada diversifies trade in tariff-free sectors, while manufacturers struggle Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTRfNVVoSG5EMTRLYklMck5xM2JXVnJ4eS1OSFYwU2MybkNjQmctRXpxOXFJYktkMWs4Ykd3Y24tM2xXLW1fVVZId0hGc3o0dktBOVl4YndpVjhoalNZQ3d6SnpYN01Fby1LLXozdDljQ2Q4TjZTWElpbGVpTGM2VzRsY1VaY1UwWW83TUdQTm8zYlMwTk8za0pBUUNzZzhfV2pfMDh6NFl5akZWLWFwaFZxZ3I0R2VwUS1tUA?oc=5",
-      "published_at": "2026-12-22T08:00:00Z",
-      "date": "2026-12-22",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "加拿大在免税行业实现贸易多元化，而制造商却举步维艰 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
@@ -349,6 +335,21 @@
       ],
       "impact": "high",
       "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "U.S. Chamber of Commerce",
+      "title": "How to Apply for Small Business Tariff Refunds - U.S. Chamber of Commerce",
+      "summary": "How to Apply for Small Business Tariff Refunds U.S. Chamber of Commerce",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQzk0NUtkUE12Y0hrVzMtSlhlaU5zbW04Ty1XN3M4eDJhS3R0ZlNuWnZHSXU2TFBnLUZXVERWRndObkxFQ0swZWY3RmhxOVlaNVRHOC1YcnptZW9rX1otcEotTlNRNGNVOGtmM2VReV9oWllWQVExOFg1Yktpd3FpWDN4S29EbnEyc3dxd0owbFBTcUE3?oc=5",
+      "published_at": "2026-12-17T08:00:00Z",
+      "date": "2026-12-17",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "如何申请小企业关税退款 - 美国商会"
     },
     {
       "category": "sec_regulatory",
