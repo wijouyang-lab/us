@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T04:06:05Z",
+  "generated_at": "2026-12-31T04:21:09Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,9 +16,9 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "货币政策": 12,
     "关税贸易": 11,
-    "白宫财政": 13,
+    "白宫财政": 14,
+    "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
@@ -27,6 +27,22 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
+      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
+      "published_at": "2026-12-30T20:30:00Z",
+      "date": "2026-12-30",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
+    },
     {
       "category": "fed_monetary",
       "source_label": "美联储货币政策决议",
@@ -333,21 +349,6 @@
       ],
       "impact": "high",
       "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "U.S. Chamber of Commerce",
-      "title": "How to Apply for Small Business Tariff Refunds - U.S. Chamber of Commerce",
-      "summary": "How to Apply for Small Business Tariff Refunds U.S. Chamber of Commerce",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQzk0NUtkUE12Y0hrVzMtSlhlaU5zbW04Ty1XN3M4eDJhS3R0ZlNuWnZHSXU2TFBnLUZXVERWRndObkxFQ0swZWY3RmhxOVlaNVRHOC1YcnptZW9rX1otcEotTlNRNGNVOGtmM2VReV9oWllWQVExOFg1Yktpd3FpWDN4S29EbnEyc3dxd0owbFBTcUE3?oc=5",
-      "published_at": "2026-12-17T08:00:00Z",
-      "date": "2026-12-17",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "如何申请小企业关税退款 - 美国商会"
     },
     {
       "category": "sec_regulatory",
