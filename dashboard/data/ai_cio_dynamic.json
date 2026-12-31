@@ -1,14 +1,14 @@
 {
   "schema": "ai_cio_dynamic.v1",
   "strategy_id": "AI_CIO_DYNAMIC",
-  "generated_at": "2026-12-30T22:27:51Z",
-  "asof_date": "2026-12-30",
+  "generated_at": "2026-12-31T22:28:15Z",
+  "asof_date": "2026-12-31",
   "isolated_shadow_only": true,
   "never_mutates_x16_therm": true,
   "playbook_version": 1,
   "llm_co_reasoned": false,
   "latest_decision": {
-    "asof_date": "2026-12-30",
+    "asof_date": "2026-12-31",
     "mode": "baseline_hold",
     "model_id": "ai_cio_dynamic_v1",
     "confidence": 0.84,
@@ -22,14 +22,14 @@
     ],
     "vetoed_tickers": [],
     "baseline_x16_weights": {
-      "UUP": 0.6371,
-      "SHY": 0.3435
+      "UUP": 0.639,
+      "SHY": 0.3417
     },
     "final_weights": {
-      "UUP": 0.6367,
-      "SHY": 0.3433
+      "UUP": 0.6385,
+      "SHY": 0.3415
     },
-    "deviation_vs_x16_pct": 0.03,
+    "deviation_vs_x16_pct": 0.04,
     "envelope_status": "APPROVED",
     "envelope_checks_passed": 10,
     "envelope_violations": []
@@ -38,7 +38,7 @@
     {
       "ticker": "SHY",
       "asset_type": "CASH_ETF",
-      "pnl_pct": 0.02,
+      "pnl_pct": -0.26,
       "action": "CASH_ANCHOR_EXEMPT",
       "dynamic_stop_pct": null,
       "dynamic_stop_price": null,
@@ -48,45 +48,45 @@
     {
       "ticker": "UUP",
       "asset_type": "ETF",
-      "pnl_pct": 0.66,
+      "pnl_pct": 1.19,
       "action": "ETF_BLACKSWAN_GUARD",
       "dynamic_stop_pct": -10.0,
-      "dynamic_stop_price": 26.96,
+      "dynamic_stop_price": 27.11,
       "hard_cage_floor_pct": -10.0,
-      "reason_zh": "宏观防御 ETF 启用黑天鹅 -10% 硬止损保护（20D 年化波动 10.83%）。"
+      "reason_zh": "宏观防御 ETF 启用黑天鹅 -10% 硬止损保护（20D 年化波动 10.93%）。"
     }
   ],
   "vs_x16_comparison": {
     "tracking_start_date": "2026-12-24",
-    "sessions_tracked": 4,
-    "ai_return_pct": 0.22,
+    "sessions_tracked": 5,
+    "ai_return_pct": 0.46,
     "x16_start_equity": 49415.29,
-    "x16_current_equity": 49715.54,
-    "x16_since_return_pct": 0.61,
+    "x16_current_equity": 49836.3,
+    "x16_since_return_pct": 0.85,
     "live_alpha_pct": -0.39
   },
   "ledger": {
-    "last_asof_date": "2026-12-30",
+    "last_asof_date": "2026-12-31",
     "initial_capital": 50000.0,
-    "equity": 50108.5,
+    "equity": 50230.14,
     "cash": 997.3,
-    "market_value": 49111.2,
-    "return_pct": 0.22,
+    "market_value": 49232.84,
+    "return_pct": 0.46,
     "friction_bps_one_way": 15,
     "positions": {
       "UUP": {
         "shares": 1065,
         "avg_price": 29.7647,
-        "last_price": 29.96,
-        "market_value": 31907.4,
-        "unrealized_pnl_pct": 0.66
+        "last_price": 30.12,
+        "market_value": 32077.8,
+        "unrealized_pnl_pct": 1.19
       },
       "SHY": {
         "shares": 212,
         "avg_price": 81.13,
-        "last_price": 81.15,
-        "market_value": 17203.8,
-        "unrealized_pnl_pct": 0.02
+        "last_price": 80.92,
+        "market_value": 17155.04,
+        "unrealized_pnl_pct": -0.26
       }
     },
     "nav_history": [
@@ -124,6 +124,15 @@
         "x16_since_return_pct": 0.61,
         "alpha_vs_x16_pct": -0.39,
         "deviation_pct": 0.03,
+        "playbook_version": 1
+      },
+      {
+        "date": "2026-12-31",
+        "equity": 50230.14,
+        "return_pct": 0.46,
+        "x16_since_return_pct": 0.85,
+        "alpha_vs_x16_pct": -0.39,
+        "deviation_pct": 0.04,
         "playbook_version": 1
       }
     ],

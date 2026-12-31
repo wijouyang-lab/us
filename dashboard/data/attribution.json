@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T22:27:42+00:00",
-  "asof_date": "2026-12-30",
+  "generated_at": "2026-12-31T22:28:06+00:00",
+  "asof_date": "2026-12-31",
   "regime": "BEAR_DEFENSIVE",
   "summary": [
     {
       "id": "P63_C1_SEC_APEX_1X",
-      "ytd_return_pct": 15.63,
-      "ytd_sharpe": 0.954,
+      "ytd_return_pct": 15.58,
+      "ytd_sharpe": 0.946,
       "ytd_mdd_pct": -7.43,
       "win_months": "9/12",
       "best_month_pct": 8.15,
@@ -15,8 +15,8 @@
     },
     {
       "id": "X16_THERM",
-      "ytd_return_pct": 19.67,
-      "ytd_sharpe": 1.187,
+      "ytd_return_pct": 19.96,
+      "ytd_sharpe": 1.205,
       "ytd_mdd_pct": -5.25,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -24,8 +24,8 @@
     },
     {
       "id": "X16_THERM_IBIT5",
-      "ytd_return_pct": 17.89,
-      "ytd_sharpe": 1.041,
+      "ytd_return_pct": 18.17,
+      "ytd_sharpe": 1.058,
       "ytd_mdd_pct": -6.47,
       "win_months": "9/12",
       "best_month_pct": 10.09,
@@ -33,7 +33,7 @@
     },
     {
       "id": "SPY",
-      "ytd_return_pct": 6.8,
+      "ytd_return_pct": 5.89,
       "ytd_sharpe": null,
       "ytd_mdd_pct": -11.62,
       "win_months": "7/12",
@@ -68,7 +68,7 @@
       "2026-09": 2.59,
       "2026-10": 1.23,
       "2026-11": -5.89,
-      "2026-12": 0.92
+      "2026-12": 0.88
     },
     "X16_THERM": {
       "2026-01": 10.09,
@@ -82,7 +82,7 @@
       "2026-09": 2.68,
       "2026-10": 2.59,
       "2026-11": -5.06,
-      "2026-12": 2.21
+      "2026-12": 2.46
     },
     "X16_THERM_IBIT5": {
       "2026-01": 10.09,
@@ -96,7 +96,7 @@
       "2026-09": 2.87,
       "2026-10": 2.29,
       "2026-11": -6.23,
-      "2026-12": 2.05
+      "2026-12": 2.3
     },
     "SPY": {
       "2026-01": 1.4,
@@ -110,7 +110,7 @@
       "2026-09": -0.37,
       "2026-10": 0.71,
       "2026-11": -6.61,
-      "2026-12": 1.51
+      "2026-12": 0.64
     }
   },
   "underwater_curves": {
@@ -366,9 +366,9 @@
         "nav": 57685.92
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -5.75,
-        "nav": 57813.27
+        "date": "2026-12-31",
+        "dd_pct": -5.78,
+        "nav": 57790.27
       }
     ],
     "X16_THERM": [
@@ -623,9 +623,9 @@
         "nav": 59549.56
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -2.96,
-        "nav": 59835.0
+        "date": "2026-12-31",
+        "dd_pct": -2.73,
+        "nav": 59980.38
       }
     ],
     "X16_THERM_AR": [
@@ -880,9 +880,9 @@
         "nav": 59549.56
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -2.96,
-        "nav": 59835.0
+        "date": "2026-12-31",
+        "dd_pct": -2.73,
+        "nav": 59980.38
       }
     ],
     "SPY": [
@@ -1137,9 +1137,9 @@
         "nav": 53752.36
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -6.35,
-        "nav": 53398.86
+        "date": "2026-12-31",
+        "dd_pct": -7.15,
+        "nav": 52945.09
       }
     ]
   },
@@ -1148,56 +1148,56 @@
       "id": "X16_THERM",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 19.67,
+      "ytd_return_pct": 19.96,
       "ytd_mdd_pct": -5.25,
-      "ann_vol_pct": 11.84,
-      "sharpe": 1.187,
-      "sortino": 1.92,
-      "calmar": 3.87,
-      "omega": 1.54,
+      "ann_vol_pct": 11.83,
+      "sharpe": 1.205,
+      "sortino": 1.95,
+      "calmar": 3.91,
+      "omega": 1.55,
       "tail_ratio": 1.42,
       "var_95_pct": -2.52,
       "cvar_95_pct": -2.75,
-      "profit_factor": 1.75,
+      "profit_factor": 1.76,
       "win_period_pct": 60.0,
       "max_consec_loss": 4,
       "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.214,
-      "alpha_ann_pct": 12.83
+      "beta_vs_spy": 0.209,
+      "alpha_ann_pct": 13.23
     },
     {
       "id": "X16_THERM_AR",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 19.67,
+      "ytd_return_pct": 19.96,
       "ytd_mdd_pct": -5.25,
-      "ann_vol_pct": 11.84,
-      "sharpe": 1.187,
-      "sortino": 1.92,
-      "calmar": 3.87,
-      "omega": 1.54,
+      "ann_vol_pct": 11.83,
+      "sharpe": 1.205,
+      "sortino": 1.95,
+      "calmar": 3.91,
+      "omega": 1.55,
       "tail_ratio": 1.42,
       "var_95_pct": -2.52,
       "cvar_95_pct": -2.75,
-      "profit_factor": 1.75,
+      "profit_factor": 1.76,
       "win_period_pct": 60.0,
       "max_consec_loss": 4,
       "best_period_pct": 4.09,
       "worst_period_pct": -3.14,
-      "beta_vs_spy": 0.214,
-      "alpha_ann_pct": 12.83
+      "beta_vs_spy": 0.209,
+      "alpha_ann_pct": 13.23
     },
     {
       "id": "P63_C1_SEC_APEX_1X",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 15.63,
+      "ytd_return_pct": 15.58,
       "ytd_mdd_pct": -7.43,
-      "ann_vol_pct": 10.79,
-      "sharpe": 0.954,
-      "sortino": 1.62,
-      "calmar": 2.17,
+      "ann_vol_pct": 10.77,
+      "sharpe": 0.946,
+      "sortino": 1.61,
+      "calmar": 2.16,
       "omega": 1.42,
       "tail_ratio": 1.35,
       "var_95_pct": -2.0,
@@ -1207,20 +1207,20 @@
       "max_consec_loss": 6,
       "best_period_pct": 4.89,
       "worst_period_pct": -2.79,
-      "beta_vs_spy": 0.338,
-      "alpha_ann_pct": 8.7
+      "beta_vs_spy": 0.335,
+      "alpha_ann_pct": 8.93
     },
     {
       "id": "P55_C1_APEX_US_1X",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 8.87,
+      "ytd_return_pct": 8.83,
       "ytd_mdd_pct": -9.58,
-      "ann_vol_pct": 10.28,
-      "sharpe": 0.39,
-      "sortino": 0.58,
+      "ann_vol_pct": 10.26,
+      "sharpe": 0.384,
+      "sortino": 0.57,
       "calmar": 0.95,
-      "omega": 1.16,
+      "omega": 1.15,
       "tail_ratio": 0.99,
       "var_95_pct": -2.41,
       "cvar_95_pct": -2.85,
@@ -1229,46 +1229,46 @@
       "max_consec_loss": 6,
       "best_period_pct": 3.51,
       "worst_period_pct": -3.05,
-      "beta_vs_spy": 0.324,
-      "alpha_ann_pct": 2.8
+      "beta_vs_spy": 0.32,
+      "alpha_ann_pct": 3.04
     },
     {
       "id": "P63_C3B_SEC_CPPI20",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 27.36,
+      "ytd_return_pct": 27.13,
       "ytd_mdd_pct": -15.85,
-      "ann_vol_pct": 20.34,
-      "sharpe": 0.915,
-      "sortino": 1.8,
-      "calmar": 1.78,
-      "omega": 1.45,
+      "ann_vol_pct": 20.31,
+      "sharpe": 0.902,
+      "sortino": 1.78,
+      "calmar": 1.76,
+      "omega": 1.44,
       "tail_ratio": 1.61,
       "var_95_pct": -3.47,
       "cvar_95_pct": -3.75,
       "profit_factor": 1.57,
-      "win_period_pct": 54.0,
+      "win_period_pct": 52.0,
       "max_consec_loss": 6,
       "best_period_pct": 10.53,
       "worst_period_pct": -4.05,
-      "beta_vs_spy": 0.629,
-      "alpha_ann_pct": 16.61
+      "beta_vs_spy": 0.625,
+      "alpha_ann_pct": 16.93
     },
     {
       "id": "SPY",
       "periods": 50,
       "cadence": "weekly",
-      "ytd_return_pct": 6.8,
+      "ytd_return_pct": 5.89,
       "ytd_mdd_pct": -11.62,
-      "ann_vol_pct": 13.69,
-      "sharpe": 0.269,
-      "sortino": 0.44,
-      "calmar": 0.6,
-      "omega": 1.1,
+      "ann_vol_pct": 13.75,
+      "sharpe": 0.203,
+      "sortino": 0.33,
+      "calmar": 0.52,
+      "omega": 1.08,
       "tail_ratio": 1.36,
       "var_95_pct": -2.47,
       "cvar_95_pct": -3.04,
-      "profit_factor": 1.23,
+      "profit_factor": 1.2,
       "win_period_pct": 44.0,
       "max_consec_loss": 5,
       "best_period_pct": 5.5,
@@ -1293,7 +1293,7 @@
         0.7,
         0.71,
         0.58,
-        0.25
+        0.24
       ],
       [
         1.0,
@@ -1301,7 +1301,7 @@
         0.7,
         0.71,
         0.58,
-        0.25
+        0.24
       ],
       [
         0.7,
@@ -1328,8 +1328,8 @@
         0.42
       ],
       [
-        0.25,
-        0.25,
+        0.24,
+        0.24,
         0.43,
         0.43,
         0.42,
@@ -1343,13 +1343,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 1057.26,
       "entry_date": "2026-12-11",
-      "hold_days": 19,
+      "hold_days": 20,
       "entry_price": 30.12,
-      "last_price": 29.96,
-      "return_pct": -0.55,
-      "market_value": 31675.55,
-      "weight_pct": 63.71,
-      "unrealized_pnl": -206.3,
+      "last_price": 30.12,
+      "return_pct": -0.02,
+      "market_value": 31844.71,
+      "weight_pct": 63.9,
+      "unrealized_pnl": -37.14,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1359,13 +1359,13 @@
       "asset_type": "MACRO/HAVEN ETF",
       "shares": 210.45,
       "entry_date": "2026-12-11",
-      "hold_days": 19,
+      "hold_days": 20,
       "entry_price": 81.44,
-      "last_price": 81.15,
-      "return_pct": -0.36,
-      "market_value": 17078.04,
-      "weight_pct": 34.35,
-      "unrealized_pnl": -78.17,
+      "last_price": 80.92,
+      "return_pct": -0.64,
+      "market_value": 17029.64,
+      "weight_pct": 34.17,
+      "unrealized_pnl": -126.57,
       "stop_price": null,
       "stop_cushion_pct": null,
       "broker_hard_stop_price": null
@@ -1379,7 +1379,7 @@
       "csv_entry_price": 81.44,
       "broker_entry_price": 81.33,
       "slippage_bps": -13.5,
-      "weight_diff_pct": -0.09
+      "weight_diff_pct": -0.07
     },
     {
       "symbol": "UUP",
@@ -1388,22 +1388,22 @@
       "csv_entry_price": 30.125,
       "broker_entry_price": 30.18,
       "slippage_bps": 18.3,
-      "weight_diff_pct": -0.33
+      "weight_diff_pct": -0.35
     }
   ],
   "reconcile_summary": {
     "health_status": "HEALTHY_ALIGNED",
     "equity_parity": {
-      "csv_equity": 49715.54,
+      "csv_equity": 49836.3,
       "csv_cash": 961.94,
-      "broker_equity": 49741.27,
+      "broker_equity": 49875.99,
       "broker_cash": 1171.33,
-      "diff_usd": 25.73,
-      "diff_pct": 0.052
+      "diff_usd": 39.69,
+      "diff_pct": 0.08
     },
-    "weighted_slippage_bps": 7.1,
+    "weighted_slippage_bps": 7.2,
     "rolling_health": {
-      "sessions_tracked": 16,
+      "sessions_tracked": 17,
       "max_abs_equity_diff_pct": 0.596,
       "mean_slippage_bps": 6.7,
       "live_readiness_gates": {

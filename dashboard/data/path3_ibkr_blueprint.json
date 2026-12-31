@@ -1,7 +1,7 @@
 {
   "schema": "path3_ibkr_blueprint.v1",
-  "generated_at": "2026-12-30T22:27:32Z",
-  "asof_date": "2026-12-30",
+  "generated_at": "2026-12-31T22:27:54Z",
+  "asof_date": "2026-12-31",
   "dry_run_only": true,
   "never_submits_orders": true,
   "target_broker": "IBKR_PAPER_CLIENT_PORTAL (DU* + 127.0.0.1:5000)",
@@ -26,10 +26,10 @@
     ]
   },
   "capital_summary": {
-    "reference_equity_usd": 49733.9,
-    "allocated_equity_etf_usd": 30992.45,
-    "cash_reserve_usd": 18741.45,
-    "gross_exposure_pct": 62.32,
+    "reference_equity_usd": 49863.37,
+    "allocated_equity_etf_usd": 31059.64,
+    "cash_reserve_usd": 18803.73,
+    "gross_exposure_pct": 62.29,
     "ticket_count": 6,
     "stock_count": 0,
     "etf_count": 6
@@ -42,7 +42,7 @@
       "11:05"
     ],
     "phase42_empirical_bps_saved_vs_0930": 28.8,
-    "est_usd_saved_this_rebalance": 31.47,
+    "est_usd_saved_this_rebalance": 31.54,
     "rationale_zh": "Phase 42 实测 + Phase 46 IBKR 成本梯度：拒绝高频短线换手，专注低换手主引擎 + 美东 10:05–11:05 ET 三段式 MIDPRICE 限价拆分（平均省 +28.8 bps/笔，规避 09:30 开盘噪声）。"
   },
   "options_vrp_leg": {
@@ -50,52 +50,52 @@
     "status_zh": "🛡️ 门控关闭（吃息待机）· 资金全额暂泊 SHY 赚取无风险短债利息",
     "underlying": "SPY/QQQ/IWM",
     "strategy": "No Options Sold (Wait for Underlying > SMA50 & VIX/VIX3M < 0.96 & IV >= RV)",
-    "allocated_capital_usd": 8454.76,
+    "allocated_capital_usd": 8476.77,
     "max_defined_risk_usd": 0.0,
     "max_defined_risk_pct": 0.0,
     "open_shadow_spreads": 3,
     "ibkr_order_type": "NO_OPTION_ORDER (Park in SHY)",
     "portfolio_greeks": {
-      "net_delta": 26.27,
-      "net_gamma": -0.9506,
-      "net_theta_usd_day": 8.96,
-      "net_vega_usd": -49.59,
-      "avg_pop_pct": 78.5
+      "net_delta": 33.48,
+      "net_gamma": -1.0299,
+      "net_theta_usd_day": 9.27,
+      "net_vega_usd": -51.03,
+      "avg_pop_pct": 73.2
     },
     "multi_index_desk": [
       {
         "symbol": "SPY",
-        "price": 729.61,
+        "price": 723.41,
         "above_sma50": false,
-        "atm_iv_pct": 12.34,
-        "rv20_pct": 20.54,
-        "vrp_spread_pct": -8.2,
-        "put_wall": 695.0,
+        "atm_iv_pct": 13.74,
+        "rv20_pct": 20.74,
+        "vrp_spread_pct": -7.0,
+        "put_wall": 729.0,
         "call_wall": 760.0,
         "gate_open": false,
         "gate_reason": "BELOW_SMA50_TREND_OFF"
       },
       {
         "symbol": "QQQ",
-        "price": 669.63,
-        "above_sma50": true,
-        "atm_iv_pct": 18.72,
-        "rv20_pct": 27.47,
-        "vrp_spread_pct": -8.75,
+        "price": 662.52,
+        "above_sma50": false,
+        "atm_iv_pct": 19.68,
+        "rv20_pct": 27.67,
+        "vrp_spread_pct": -7.99,
         "put_wall": 660.0,
         "call_wall": 680.0,
         "gate_open": false,
-        "gate_reason": "NEGATIVE_VRP (IV 18.72% < RV 27.47%)"
+        "gate_reason": "BELOW_SMA50_TREND_OFF"
       },
       {
         "symbol": "IWM",
-        "price": 262.45,
+        "price": 259.94,
         "above_sma50": false,
-        "atm_iv_pct": 15.33,
-        "rv20_pct": 18.3,
-        "vrp_spread_pct": -2.97,
-        "put_wall": 282.5,
-        "call_wall": 272.0,
+        "atm_iv_pct": 16.21,
+        "rv20_pct": 18.26,
+        "vrp_spread_pct": -2.05,
+        "put_wall": 262.0,
+        "call_wall": 279.0,
         "gate_open": false,
         "gate_reason": "BELOW_SMA50_TREND_OFF"
       }
@@ -111,13 +111,13 @@
         "ibkr_order": "BAG SELL 2x SPY 2027-01-29 703.0P/693.0P LMT $0.72 CREDIT",
         "max_risk_usd": 1856.0,
         "greeks": {
-          "short_delta": -0.201,
-          "net_delta": 10.64,
-          "net_gamma": -0.3669,
-          "net_theta_usd_day": 2.92,
-          "net_vega_usd": -20.91,
-          "short_iv_pct": 17.43,
-          "pop_pct": 78.5
+          "short_delta": -0.252,
+          "net_delta": 13.31,
+          "net_gamma": -0.387,
+          "net_theta_usd_day": 2.86,
+          "net_vega_usd": -21.11,
+          "short_iv_pct": 17.69,
+          "pop_pct": 73.2
         }
       },
       {
@@ -130,13 +130,13 @@
         "ibkr_order": "BAG SELL 2x SPY 2027-01-22 703.0P/693.0P LMT $0.54 CREDIT",
         "max_risk_usd": 1892.0,
         "greeks": {
-          "short_delta": -0.17,
-          "net_delta": 10.52,
-          "net_gamma": -0.4613,
-          "net_theta_usd_day": 4.3,
-          "net_vega_usd": -20.5,
-          "short_iv_pct": 17.06,
-          "pop_pct": 81.8
+          "short_delta": -0.225,
+          "net_delta": 14.09,
+          "net_gamma": -0.5162,
+          "net_theta_usd_day": 4.88,
+          "net_vega_usd": -22.09,
+          "short_iv_pct": 17.29,
+          "pop_pct": 76.2
         }
       },
       {
@@ -149,13 +149,13 @@
         "ibkr_order": "BAG SELL 1x QQQ 2027-01-29 640.0P/630.0P LMT $1.09 CREDIT",
         "max_risk_usd": 891.0,
         "greeks": {
-          "short_delta": -0.228,
-          "net_delta": 5.11,
-          "net_gamma": -0.1224,
-          "net_theta_usd_day": 1.74,
-          "net_vega_usd": -8.18,
-          "short_iv_pct": 23.95,
-          "pop_pct": 75.1
+          "short_delta": -0.276,
+          "net_delta": 6.08,
+          "net_gamma": -0.1267,
+          "net_theta_usd_day": 1.53,
+          "net_vega_usd": -7.83,
+          "short_iv_pct": 24.04,
+          "pop_pct": 70.1
         }
       }
     ]
@@ -165,7 +165,7 @@
       "symbol": "SHY",
       "asset_class": "CASH_ETF",
       "side": "BUY",
-      "qty": 186,
+      "qty": 187,
       "integer_shares_only": true,
       "order_type": "LMT",
       "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
@@ -180,17 +180,17 @@
         },
         {
           "time_et": "11:05",
-          "qty": 56
+          "qty": 57
         }
       ],
       "est_bps_saved_vs_0930_open": 4.0,
-      "est_usd_saved": 6.04,
+      "est_usd_saved": 6.05,
       "tif": "DAY",
-      "ref_price": 81.15,
-      "limit_price": 81.39,
-      "target_weight_pct": 30.39,
+      "ref_price": 80.92,
+      "limit_price": 81.16,
+      "target_weight_pct": 30.4,
       "actual_weight_pct": 30.35,
-      "est_notional_usd": 15093.9,
+      "est_notional_usd": 15132.04,
       "stop_policy": "CASH_EXEMPT",
       "stop_price": null,
       "stop_label_zh": "短债类现金 · 免硬止损",
@@ -203,7 +203,7 @@
       "symbol": "UUP",
       "asset_class": "ETF",
       "side": "BUY",
-      "qty": 458,
+      "qty": 457,
       "integer_shares_only": true,
       "order_type": "LMT",
       "execution_algo": "IBKR_MIDPRICE_TWAP_1005_1105_ET",
@@ -218,19 +218,19 @@
         },
         {
           "time_et": "11:05",
-          "qty": 138
+          "qty": 137
         }
       ],
       "est_bps_saved_vs_0930_open": 16.0,
-      "est_usd_saved": 21.95,
+      "est_usd_saved": 22.02,
       "tif": "DAY",
-      "ref_price": 29.96,
-      "limit_price": 30.05,
-      "target_weight_pct": 27.63,
-      "actual_weight_pct": 27.59,
-      "est_notional_usd": 13721.68,
+      "ref_price": 30.12,
+      "limit_price": 30.21,
+      "target_weight_pct": 27.66,
+      "actual_weight_pct": 27.61,
+      "est_notional_usd": 13764.84,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 26.96,
+      "stop_price": 27.11,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -251,15 +251,15 @@
         }
       ],
       "est_bps_saved_vs_0930_open": 16.0,
-      "est_usd_saved": 1.17,
+      "est_usd_saved": 1.16,
       "tif": "DAY",
-      "ref_price": 729.61,
-      "limit_price": 731.8,
-      "target_weight_pct": 2.12,
-      "actual_weight_pct": 1.47,
-      "est_notional_usd": 729.61,
+      "ref_price": 723.41,
+      "limit_price": 725.58,
+      "target_weight_pct": 2.09,
+      "actual_weight_pct": 1.45,
+      "est_notional_usd": 723.41,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 656.65,
+      "stop_price": 651.07,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -280,15 +280,15 @@
         }
       ],
       "est_bps_saved_vs_0930_open": 16.0,
-      "est_usd_saved": 1.07,
+      "est_usd_saved": 1.06,
       "tif": "DAY",
-      "ref_price": 669.63,
-      "limit_price": 671.64,
-      "target_weight_pct": 1.73,
-      "actual_weight_pct": 1.35,
-      "est_notional_usd": 669.63,
+      "ref_price": 662.52,
+      "limit_price": 664.51,
+      "target_weight_pct": 1.71,
+      "actual_weight_pct": 1.33,
+      "est_notional_usd": 662.52,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 602.67,
+      "stop_price": 596.27,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -317,15 +317,15 @@
         }
       ],
       "est_bps_saved_vs_0930_open": 16.0,
-      "est_usd_saved": 0.76,
+      "est_usd_saved": 0.75,
       "tif": "DAY",
-      "ref_price": 79.17,
-      "limit_price": 79.41,
+      "ref_price": 77.79,
+      "limit_price": 78.02,
       "target_weight_pct": 1.05,
-      "actual_weight_pct": 0.96,
-      "est_notional_usd": 475.02,
+      "actual_weight_pct": 0.94,
+      "est_notional_usd": 466.74,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 71.25,
+      "stop_price": 70.01,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -354,15 +354,15 @@
         }
       ],
       "est_bps_saved_vs_0930_open": 16.0,
-      "est_usd_saved": 0.48,
+      "est_usd_saved": 0.5,
       "tif": "DAY",
-      "ref_price": 27.51,
-      "limit_price": 27.59,
+      "ref_price": 28.19,
+      "limit_price": 28.27,
       "target_weight_pct": 0.62,
-      "actual_weight_pct": 0.61,
-      "est_notional_usd": 302.61,
+      "actual_weight_pct": 0.62,
+      "est_notional_usd": 310.09,
       "stop_policy": "ETF_BLACKSWAN_-10%",
-      "stop_price": 24.76,
+      "stop_price": 25.37,
       "stop_label_zh": "ETF 黑天鹅 -10% GTC 保护止损",
       "source_sleeves": [
         "ENTROPY20(50%)"
@@ -373,7 +373,7 @@
     {
       "name": "1.0x 零杠杆校验 (总仓位 ≤ 98%)",
       "passed": true,
-      "detail": "当前总仓位 62.32% · 留存现金 $18,741.45"
+      "detail": "当前总仓位 62.29% · 留存现金 $18,803.73"
     },
     {
       "name": "IBKR 纯整股约束 (无碎股)",
@@ -398,7 +398,7 @@
     {
       "name": "三指数 VRP 抵押品复用封顶 (≤ 12%)",
       "passed": true,
-      "detail": "当前 VRP 锁定风险 9.30% / 12.0% 上限"
+      "detail": "当前 VRP 锁定风险 9.34% / 12.0% 上限"
     }
   ],
   "all_checks_passed": true,
@@ -406,7 +406,7 @@
     {
       "gate": "20 交易日实盘对账健康观察",
       "done": false,
-      "progress": "16 / 20 交易日"
+      "progress": "17 / 20 交易日"
     },
     {
       "gate": "对账最大净值漂移 ≤ 1.5%",
@@ -416,7 +416,7 @@
     {
       "gate": "SPY 期权 VRP 影子账本前向跟踪",
       "done": false,
-      "progress": "12 / 20 交易日"
+      "progress": "13 / 20 交易日"
     },
     {
       "gate": "所有 Dry-Run 风控预检 100% 通过",
