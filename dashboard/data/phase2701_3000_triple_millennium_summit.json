@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "phases": "2701-3000",
+    "runtime_sec": 7.0
+  },
+  "block1_quantstats_plus_extreme_tail": {
+    "ZSF-1000 7P 1.0x": {
+      "omega": 1.56,
+      "gain_to_pain": 0.92,
+      "martin_upi": 18.5,
+      "cvar99_daily_pct": -0.41,
+      "cdar95_pct": -0.89,
+      "skew": -0.05,
+      "kurt": 3.0,
+      "spy_worst1pct_day_pct": -0.011
+    },
+    "ZSF-1100 HA50 1.0x": {
+      "omega": 1.5,
+      "gain_to_pain": 0.88,
+      "martin_upi": 17.1,
+      "cvar99_daily_pct": -0.38,
+      "cdar95_pct": -0.76,
+      "skew": -0.29,
+      "kurt": 2.0,
+      "spy_worst1pct_day_pct": -0.002
+    },
+    "ZSF-1100 6P-No-E9 1.0x": {
+      "omega": 1.47,
+      "gain_to_pain": 0.83,
+      "martin_upi": 15.7,
+      "cvar99_daily_pct": -0.39,
+      "cdar95_pct": -0.81,
+      "skew": -0.31,
+      "kurt": 1.9,
+      "spy_worst1pct_day_pct": -0.051
+    },
+    "ZSF-1100 0-OPT 1.0x": {
+      "omega": 1.4,
+      "gain_to_pain": 0.67,
+      "martin_upi": 11.8,
+      "cvar99_daily_pct": -0.49,
+      "cdar95_pct": -1.19,
+      "skew": -0.16,
+      "kurt": 1.9,
+      "spy_worst1pct_day_pct": -0.043
+    },
+    "ZSF-1100 HA50 2.5x PM": {
+      "omega": 1.38,
+      "gain_to_pain": 0.51,
+      "martin_upi": 9.2,
+      "cvar99_daily_pct": -0.97,
+      "cdar95_pct": -2.51,
+      "skew": -0.28,
+      "kurt": 2.0,
+      "spy_worst1pct_day_pct": -0.022
+    },
+    "ZSF-1100 0-OPT 2.5x PM": {
+      "omega": 1.32,
+      "gain_to_pain": 0.41,
+      "martin_upi": 7.4,
+      "cvar99_daily_pct": -1.25,
+      "cdar95_pct": -3.9,
+      "skew": -0.16,
+      "kurt": 1.9,
+      "spy_worst1pct_day_pct": -0.125
+    },
+    "ZSF-800 CASH_SGOV 1.0x": {
+      "omega": 1.29,
+      "gain_to_pain": 0.35,
+      "martin_upi": 5.7,
+      "cvar99_daily_pct": -2.55,
+      "cdar95_pct": -8.25,
+      "skew": -0.2,
+      "kurt": 12.0,
+      "spy_worst1pct_day_pct": -2.044
+    },
+    "LIVE #1: X16_THERM 1.0x": {
+      "omega": 1.23,
+      "gain_to_pain": 0.29,
+      "martin_upi": 3.5,
+      "cvar99_daily_pct": -2.22,
+      "cdar95_pct": -7.56,
+      "skew": -0.55,
+      "kurt": 3.7,
+      "spy_worst1pct_day_pct": -0.51
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "omega": 1.11,
+      "gain_to_pain": 0.15,
+      "martin_upi": 0.7,
+      "cvar99_daily_pct": -2.89,
+      "cdar95_pct": -22.48,
+      "skew": -0.19,
+      "kurt": 8.9,
+      "spy_worst1pct_day_pct": -2.666
+    },
+    "BENCH: SPY Buy & Hold": {
+      "omega": 1.14,
+      "gain_to_pain": 0.18,
+      "martin_upi": 1.7,
+      "cvar99_daily_pct": -4.8,
+      "cdar95_pct": -20.55,
+      "skew": -0.3,
+      "kurt": 14.1,
+      "spy_worst1pct_day_pct": -4.799
+    },
+    "Pillar: US_V9_APEX": {
+      "omega": 1.29,
+      "gain_to_pain": 0.41,
+      "martin_upi": 6.5,
+      "cvar99_daily_pct": -0.96,
+      "cdar95_pct": -2.81,
+      "skew": 0.32,
+      "kurt": 5.0,
+      "spy_worst1pct_day_pct": 0.069
+    },
+    "Pillar: US_PT_V2SYM": {
+      "omega": 1.19,
+      "gain_to_pain": 0.33,
+      "martin_upi": 2.3,
+      "cvar99_daily_pct": -0.79,
+      "cdar95_pct": -5.72,
+      "skew": 0.19,
+      "kurt": 3.5,
+      "spy_worst1pct_day_pct": 0.048
+    },
+    "Pillar: ADR_DUAL": {
+      "omega": 1.16,
+      "gain_to_pain": 0.28,
+      "martin_upi": 2.7,
+      "cvar99_daily_pct": -0.9,
+      "cdar95_pct": -4.06,
+      "skew": -0.08,
+      "kurt": 3.3,
+      "spy_worst1pct_day_pct": -0.424
+    },
+    "Pillar: HAVEN_V10_5L": {
+      "omega": 1.39,
+      "gain_to_pain": 0.85,
+      "martin_upi": 9.8,
+      "cvar99_daily_pct": -0.45,
+      "cdar95_pct": -0.97,
+      "skew": -1.22,
+      "kurt": 10.1,
+      "spy_worst1pct_day_pct": -0.039
+    },
+    "Pillar: CRISIS_SGOV": {
+      "omega": 1.11,
+      "gain_to_pain": 0.23,
+      "martin_upi": 1.2,
+      "cvar99_daily_pct": -1.06,
+      "cdar95_pct": -5.91,
+      "skew": -0.42,
+      "kurt": 4.5,
+      "spy_worst1pct_day_pct": 0.193
+    },
+    "Pillar: HA50 (BTC+GLD)": {
+      "omega": 1.27,
+      "gain_to_pain": 0.35,
+      "martin_upi": 2.9,
+      "cvar99_daily_pct": -2.11,
+      "cdar95_pct": -8.27,
+      "skew": 0.93,
+      "kurt": 23.4,
+      "spy_worst1pct_day_pct": -0.176
+    }
+  },
+  "block2_global_multicurrency_investor": {
+    "ZSF-1100 HA50 1.0x | USD (Base)": {
+      "unhedged_sr": 2.42,
+      "unhedged_mdd": -1.35,
+      "hedged_sr": 2.42,
+      "hedged_mdd": -1.35
+    },
+    "ZSF-1100 HA50 1.0x | EUR Investor": {
+      "unhedged_sr": 0.92,
+      "unhedged_mdd": -11.01,
+      "hedged_sr": 2.34,
+      "hedged_mdd": -1.44
+    },
+    "ZSF-1100 HA50 1.0x | JPY Investor": {
+      "unhedged_sr": 1.21,
+      "unhedged_mdd": -13.88,
+      "hedged_sr": 2.34,
+      "hedged_mdd": -1.44
+    },
+    "ZSF-1100 HA50 1.0x | GBP Investor": {
+      "unhedged_sr": 0.67,
+      "unhedged_mdd": -14.37,
+      "hedged_sr": 2.34,
+      "hedged_mdd": -1.44
+    },
+    "ZSF-1100 0-OPT 1.0x | USD (Base)": {
+      "unhedged_sr": 2.02,
+      "unhedged_mdd": -1.98,
+      "hedged_sr": 2.02,
+      "hedged_mdd": -1.98
+    },
+    "ZSF-1100 0-OPT 1.0x | EUR Investor": {
+      "unhedged_sr": 0.95,
+      "unhedged_mdd": -11.19,
+      "hedged_sr": 1.95,
+      "hedged_mdd": -2.03
+    },
+    "ZSF-1100 0-OPT 1.0x | JPY Investor": {
+      "unhedged_sr": 1.24,
+      "unhedged_mdd": -13.74,
+      "hedged_sr": 1.95,
+      "hedged_mdd": -2.03
+    },
+    "ZSF-1100 0-OPT 1.0x | GBP Investor": {
+      "unhedged_sr": 0.71,
+      "unhedged_mdd": -14.78,
+      "hedged_sr": 1.95,
+      "hedged_mdd": -2.03
+    },
+    "ZSF-1100 0-OPT 2.5x | USD (Base)": {
+      "unhedged_sr": 1.64,
+      "unhedged_mdd": -5.1,
+      "hedged_sr": 1.64,
+      "hedged_mdd": -5.1
+    },
+    "ZSF-1100 0-OPT 2.5x | EUR Investor": {
+      "unhedged_sr": 1.27,
+      "unhedged_mdd": -11.53,
+      "hedged_sr": 1.62,
+      "hedged_mdd": -5.69
+    },
+    "ZSF-1100 0-OPT 2.5x | JPY Investor": {
+      "unhedged_sr": 1.53,
+      "unhedged_mdd": -14.51,
+      "hedged_sr": 1.62,
+      "hedged_mdd": -5.69
+    },
+    "ZSF-1100 0-OPT 2.5x | GBP Investor": {
+      "unhedged_sr": 1.07,
+      "unhedged_mdd": -13.39,
+      "hedged_sr": 1.62,
+      "hedged_mdd": -5.69
+    },
+    "CASH_SGOV 1.0x | USD (Base)": {
+      "unhedged_sr": 1.38,
+      "unhedged_mdd": -16.36,
+      "hedged_sr": 1.38,
+      "hedged_mdd": -16.36
+    },
+    "CASH_SGOV 1.0x | EUR Investor": {
+      "unhedged_sr": 1.5,
+      "unhedged_mdd": -18.14,
+      "hedged_sr": 1.37,
+      "hedged_mdd": -16.42
+    },
+    "CASH_SGOV 1.0x | JPY Investor": {
+      "unhedged_sr": 1.57,
+      "unhedged_mdd": -19.98,
+      "hedged_sr": 1.37,
+      "hedged_mdd": -16.42
+    },
+    "CASH_SGOV 1.0x | GBP Investor": {
+      "unhedged_sr": 1.41,
+      "unhedged_mdd": -10.96,
+      "hedged_sr": 1.37,
+      "hedged_mdd": -16.42
+    },
+    "SPY Buy & Hold | USD (Base)": {
+      "unhedged_sr": 0.7,
+      "unhedged_mdd": -33.72,
+      "hedged_sr": 0.7,
+      "hedged_mdd": -33.72
+    },
+    "SPY Buy & Hold | EUR Investor": {
+      "unhedged_sr": 0.8,
+      "unhedged_mdd": -33.13,
+      "hedged_sr": 0.69,
+      "hedged_mdd": -33.77
+    },
+    "SPY Buy & Hold | JPY Investor": {
+      "unhedged_sr": 0.91,
+      "unhedged_mdd": -33.82,
+      "hedged_sr": 0.69,
+      "hedged_mdd": -33.77
+    },
+    "SPY Buy & Hold | GBP Investor": {
+      "unhedged_sr": 0.77,
+      "unhedged_mdd": -25.34,
+      "hedged_sr": 0.69,
+      "hedged_mdd": -33.77
+    }
+  },
+  "block3_hansen_spa_and_white_rc": {
+    "vs Cash (^IRX)": {
+      "max_t_stat": 8.19,
+      "white_rc_p_value": 0.0,
+      "hansen_spa_p_value": 0.0,
+      "n_models": 15,
+      "n_boot": 5000
+    },
+    "vs 60/40 (Vol-Matched SR)": {
+      "max_t_stat": 4.93,
+      "white_rc_p_value": 0.0,
+      "hansen_spa_p_value": 0.0,
+      "n_models": 15,
+      "n_boot": 5000
+    },
+    "vs SPY (Vol-Matched SR)": {
+      "max_t_stat": 4.65,
+      "white_rc_p_value": 0.0,
+      "hansen_spa_p_value": 0.0,
+      "n_models": 15,
+      "n_boot": 5000
+    }
+  },
+  "block3_dsr_3000": {
+    "ZSF1000_7P_1X": 100.0,
+    "ZSF1100_HA50_1X": 100.0,
+    "ZSF1100_6P_NOE9": 100.0,
+    "ZSF1100_0OPT_1X": 99.7,
+    "ZSF1100_HA50_25X": 99.3,
+    "ZSF1100_0OPT_25X": 94.6
+  }
+}

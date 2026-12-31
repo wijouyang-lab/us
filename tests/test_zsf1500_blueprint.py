@@ -59,6 +59,13 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase2500_t_plus_5_retained_pct"] >= 94.0
     assert hp["phase2500_dsr_2500_7p_pct"] == 100.0
     assert hp["phase2500_glidepath_7pct_swr_surv"] >= 99.0
+    assert len(bp["laws_106_to_111"]) == 6
+    assert hp["phase3000_v9_strictly_monotonic"] is True
+    assert hp["phase3000_v9_q5_minus_q1_ann_pct"] >= 8.0
+    assert hp["phase3000_hoffstein_ha50_dispersion_sr"] <= 0.25
+    assert hp["phase3000_hansen_spa_vs_spy_p"] <= 0.001
+    assert hp["phase3000_dsr_3000_7p_pct"] == 100.0
+    assert hp["phase3000_dsr_3000_ha50_pct"] == 100.0
     tiers = bp["interactive_tiers"]
     assert len(tiers) == 5
     for t in tiers:

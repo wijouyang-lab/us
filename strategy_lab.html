@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–2,500 2,500轮终极丰碑 · 105 大实证铁律 · 延迟1周留存95.6%夏普 · 四大联储利率周期全免疫</h2>
-      <div class="muted small" id="p232Meta">2,500 轮实证圆满达成 · DSR(2,500)=100.0% · 40/40季 &amp; 2026全年12/12月全胜 · 联储加息/高利率/降息最差+2.20 · T+5延迟1周保留95.6% · 7%通胀提款100%存活（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–3,000 三千轮终极巅峰 · 111 大实证铁律 · Hansen SPA p=0.0000 · 暴跌-4.8%日仅-0.002%</h2>
+      <div class="muted small" id="p232Meta">3,000 轮实证圆满登顶 · DSR(3,000)=100.0% · 40/40季 &amp; 2026全年12/12月全胜 · V9五分位严格单调+9.20%/年 · T+5晚1周留存95.6% · 联储四大周期最差+2.20（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1839,18 +1839,17 @@ function initCurveChart(race){
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①–㊿ 严PIT(age≥730)·RSP对冲·V9(1.49)+PT_V2SYM(0.97,重叠14.3%)·HAVEN_V10(1.68)·50/50 ENB+DIV',
-      '52–73 SGOV零久期(7P 2.59/纯现金1.68全胜)·0期权2.21·8F Alpha t=+8.02·HA50盲测2.49(PBO 1.35%)',
+      '①–73 严PIT(age≥730)·V9(1.49)+PT(0.97)·SGOV零久期升级(7P 2.59/纯现金1.68全胜)·0期权2.21·HA50盲测2.49(PBO 1.35%)',
       '74–94 40/40季全胜·达里奥四象限+1.90·$10亿容量2.58·CPPI砍63%GFC·1,000随机+6.15σ(p=0.0000)',
-      '95–98 A股0-Beta独立+10.1%·Pre-2017盲测HA50 +2.62·无形加速度(-0.51)败静态值·低离散反为选股黄金期(+2.68)',
-      '99–100 2026实盘四大1.0x架构12/12月全胜+7/7支柱全红(纯现金+21.2%)·百律里程碑达成',
-      '101–102 联储四大周期(ZIRP/加息/高息≥4%/降息)7P最差+2.20(高息HA50反升+2.78!)·PT空Bot50盲测飙+1.50!',
-      '103–105 反Moreira-Muir快波动缩放·T+5晚1周交易仍留95.6%夏普!·50%纯现金+50%0期权2.5x 7%提款100%存活·DSR(2,500)=100%!'
+      '95–100 A股0-Beta独立+10.1%·Pre-2017盲测HA50 +2.62·无形加速度败静态值·2026四大1.0x架构全部12/12月全胜!',
+      '101–105 联储四大周期7P最差+2.20·PT空Bot50盲测飙+1.50·T+5延迟1周留存95.6%夏普·50%现金+50%0期权2.5x 7%提款100%存活!',
+      '106–108 V9 12月IC升至+0.0616且五分位严格单调(+9.20%/yr)·K=5..100全正·Hoffstein五日历调仓极差仅0.15 SR!',
+      '109–111 SPY暴跌-4.80%血洗日HA50仅-0.002%(Martin 18.5)·低波中性需锁汇(EUR/JPY/GBP守2.34)·Hansen SPA p=0.0000 & DSR(3K)=100%!'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 2,500轮终极丰碑 · 12/12月全胜 &amp; 95.6%延迟免疫</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">T+5晚1周 <strong>95.6%</strong> · 联储最差 <strong>+2.20</strong> · DSR(2,500) <strong>100%</strong></div></div>
+      <div class="attr-box"><h3>👑 3,000轮三千巅峰 · Hansen SPA p=0.0000</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">血洗日 <strong>-0.002%</strong> · T+5 <strong>95.6%</strong> · DSR(3,000) <strong>100%</strong></div></div>
       <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($10K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
-      <div class="attr-box"><h3>📜 2,500 轮实证「105 大量化铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 3,000 轮实证「111 大量化铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
     const calcEl=document.getElementById('zsf2250Calc');
     if(calcEl&&bp2250&&Array.isArray(bp2250.interactive_tiers)&&bp2250.interactive_tiers.length){

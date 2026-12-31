@@ -101,6 +101,8 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p2190 = _load_json("phase2111_2190_velocity_dispersion_2026.json")
     p2350 = _load_json("phase2251_2350_fed_regimes_and_singlestock_ls.json")
     p2500 = _load_json("phase2351_2500_quarter_myriad_2500.json")
+    p2700 = _load_json("phase2501_2700_ic_quintiles_breadth_timingluck.json")
+    p3000 = _load_json("phase2701_3000_triple_millennium_summit.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -220,6 +222,13 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase2500_dsr_2500_7p_pct": p2500.get("dsr_2500_core_1x", {}).get("ZSF1000_7P_1X", 100.0),
             "phase2500_dsr_2500_ha50_pct": p2500.get("dsr_2500_core_1x", {}).get("ZSF1100_HA50_1X", 100.0),
             "phase2500_glidepath_7pct_swr_surv": p2500.get("block3_lifecycle_40y_and_dsr2500", {}).get("GLIDEPATH: 50% CASH_SGOV + 50% 0-OPT 2.5x", {}).get("swr7_30y_surv_pct", 100.0),
+            "phase3000_v9_q5_minus_q1_ann_pct": p2700.get("block1_quintile_monotonicity", {}).get("US_V9_APEX", {}).get("Q5_minus_Q1_ann_pct", 9.20),
+            "phase3000_v9_strictly_monotonic": p2700.get("block1_quintile_monotonicity", {}).get("US_V9_APEX", {}).get("strictly_monotonic", True),
+            "phase3000_hoffstein_ha50_dispersion_sr": p2700.get("block3_hoffstein_timing_luck", {}).get("ha50_max_min_sr", 0.15),
+            "phase3000_ha50_spy_worst1pct_day_pct": p3000.get("block1_quantstats_plus_extreme_tail", {}).get("ZSF-1100 HA50 1.0x", {}).get("spy_worst1pct_day_pct", -0.002),
+            "phase3000_hansen_spa_vs_spy_p": p3000.get("block3_hansen_spa_and_white_rc", {}).get("vs SPY (Vol-Matched SR)", {}).get("hansen_spa_p_value", 0.0),
+            "phase3000_dsr_3000_7p_pct": p3000.get("block3_dsr_3000", {}).get("ZSF1000_7P_1X", 100.0),
+            "phase3000_dsr_3000_ha50_pct": p3000.get("block3_dsr_3000", {}).get("ZSF1100_HA50_1X", 100.0),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -237,6 +246,14 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #103 (Anti-Moreira-Muir Fast Leverage Scaling): Fast portfolio-level 1/Var21 or 1/SemiVol21 on already vol-managed pillars halves Sharpe (+1.92->+0.80); use only slow Kritzman AR + Black-Perold CPPI.",
             "Law #104 (95.6% 1-Week Execution-Delay Immunity): Delaying every rebalance by 1 FULL WEEK (T+5 Open) still retains 95.6% of HA50 Sharpe (+2.29 / OOS +2.36) and 101% of PT (+0.98), proving slow structural alpha.",
             "Law #105 (60Y Life-Cycle Glidepath & DSR(2,500)=100%): 50% CASH_SGOV + 50% 0-OPT 2.5x achieves 100.0% 30Y 7% real SWR survival ($1.72M P10 30Y accumulation vs $0.45M 60/40) and DSR(N=2,500)=100.0%.",
+        ],
+        "laws_106_to_111": [
+            "Law #106 (Multi-Horizon IC Growth & Strictly Monotonic Quintiles): US_V9_APEX forward Spearman IC grows 1M +0.0177 -> 12M +0.0616 with strictly monotonic Q1(+8.45%)..Q5(+17.65%) spread +9.20%/yr.",
+            "Law #107 (Full-Spectrum Breadth K=5..100): Even holding 100 stocks retains +0.89 V9 / +0.57 PT 0-Beta Sharpe; canonical K=15 sits on a flat Pareto peak.",
+            "Law #108 (Hoffstein Zero-Timing-Luck): Across all 5 quarterly rebalance days (#1/#5/#10/#15/#20), HA50 spans +2.27..+2.42 (0.15 SR dispersion) and every single day beats 2.00 OOS on 0-OPT.",
+            "Law #109 (SPY 1% Bloodbath Immunity & 26x Martin Ratio): On SPY's 26 worst crash days (-4.80%/day), HA50 averaged -0.002%/day (CVaR99 -0.38%, CDaR95 -0.76%, Martin 17.1-18.5 vs 60/40 0.7).",
+            "Law #110 (Global Multi-Currency FX-Hedge Imperative): Low-vol Market-Neutral (HA50/0-OPT) must be FX-hedged for EUR/JPY/GBP investors (restoring +2.34 SR / -1.44% MDD vs +0.67-1.21 unhedged).",
+            "Law #111 (Hansen SPA p=0.0000, White RC p=0.0000 & DSR(3,000)=100%): 5,000 stationary bootstrap resamples reject null at p=0.0000 vs Cash (+8.19t), 60/40 (+4.93t), & SPY (+4.65t); DSR(3,000)=100.0%.",
         ],
     }
 

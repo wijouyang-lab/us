@@ -1,6 +1,6 @@
 {
   "schema": "zsf2250_centennial_blueprint.v1",
-  "generated_at": "2026-12-31T12:10:42Z",
+  "generated_at": "2026-12-31T12:14:32Z",
   "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
   "phases_completed": 2250,
   "immutable_laws_count": 100,
@@ -32,7 +32,14 @@
     "phase2500_t_plus_5_retained_pct": 95.6,
     "phase2500_dsr_2500_7p_pct": 100.0,
     "phase2500_dsr_2500_ha50_pct": 100.0,
-    "phase2500_glidepath_7pct_swr_surv": 100.0
+    "phase2500_glidepath_7pct_swr_surv": 100.0,
+    "phase3000_v9_q5_minus_q1_ann_pct": 9.2,
+    "phase3000_v9_strictly_monotonic": true,
+    "phase3000_hoffstein_ha50_dispersion_sr": 0.15,
+    "phase3000_ha50_spy_worst1pct_day_pct": -0.002,
+    "phase3000_hansen_spa_vs_spy_p": 0.0,
+    "phase3000_dsr_3000_7p_pct": 100.0,
+    "phase3000_dsr_3000_ha50_pct": 100.0
   },
   "interactive_tiers": [
     {
@@ -393,5 +400,13 @@
     "Law #103 (Anti-Moreira-Muir Fast Leverage Scaling): Fast portfolio-level 1/Var21 or 1/SemiVol21 on already vol-managed pillars halves Sharpe (+1.92->+0.80); use only slow Kritzman AR + Black-Perold CPPI.",
     "Law #104 (95.6% 1-Week Execution-Delay Immunity): Delaying every rebalance by 1 FULL WEEK (T+5 Open) still retains 95.6% of HA50 Sharpe (+2.29 / OOS +2.36) and 101% of PT (+0.98), proving slow structural alpha.",
     "Law #105 (60Y Life-Cycle Glidepath & DSR(2,500)=100%): 50% CASH_SGOV + 50% 0-OPT 2.5x achieves 100.0% 30Y 7% real SWR survival ($1.72M P10 30Y accumulation vs $0.45M 60/40) and DSR(N=2,500)=100.0%."
+  ],
+  "laws_106_to_111": [
+    "Law #106 (Multi-Horizon IC Growth & Strictly Monotonic Quintiles): US_V9_APEX forward Spearman IC grows 1M +0.0177 -> 12M +0.0616 with strictly monotonic Q1(+8.45%)..Q5(+17.65%) spread +9.20%/yr.",
+    "Law #107 (Full-Spectrum Breadth K=5..100): Even holding 100 stocks retains +0.89 V9 / +0.57 PT 0-Beta Sharpe; canonical K=15 sits on a flat Pareto peak.",
+    "Law #108 (Hoffstein Zero-Timing-Luck): Across all 5 quarterly rebalance days (#1/#5/#10/#15/#20), HA50 spans +2.27..+2.42 (0.15 SR dispersion) and every single day beats 2.00 OOS on 0-OPT.",
+    "Law #109 (SPY 1% Bloodbath Immunity & 26x Martin Ratio): On SPY's 26 worst crash days (-4.80%/day), HA50 averaged -0.002%/day (CVaR99 -0.38%, CDaR95 -0.76%, Martin 17.1-18.5 vs 60/40 0.7).",
+    "Law #110 (Global Multi-Currency FX-Hedge Imperative): Low-vol Market-Neutral (HA50/0-OPT) must be FX-hedged for EUR/JPY/GBP investors (restoring +2.34 SR / -1.44% MDD vs +0.67-1.21 unhedged).",
+    "Law #111 (Hansen SPA p=0.0000, White RC p=0.0000 & DSR(3,000)=100%): 5,000 stationary bootstrap resamples reject null at p=0.0000 vs Cash (+8.19t), 60/40 (+4.93t), & SPY (+4.65t); DSR(3,000)=100.0%."
   ]
 }
