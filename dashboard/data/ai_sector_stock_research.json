@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-31T17:06:34Z",
+  "generated_at": "2026-12-31T17:21:43Z",
   "asof_date": "2026-12-30",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "9a8cc7804d44e568",
+  "llm_input_hash": "6180ba2916270c4d",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -85,8 +85,271 @@
       }
     ]
   },
-  "news_sector_catalysts": {},
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.07%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.95%、PCR(OI) 0.48、Put/Call Wall 位于 $670.0 / $750.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 可选消费(XLY 68分)、房地产 (REITs)(VNQ 65分)、金融(XLF 65分)，承压板块为 信息技术 (科技)(XLK 29分)、原材料(XLB 48分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "news_sector_catalysts": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 6,
+    "top_bullish": [
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数",
+            "reason": "房地产利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "New Medicaid work requirements are about to go into effect. Many state",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 2,
+        "bearish_count": 2,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "能源/原油利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
+          }
+        ]
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "New Medicaid work requirements are about to go into effect. Many state",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数",
+            "reason": "房地产利好催化"
+          }
+        ]
+      }
+    }
+  },
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.07%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.95%、PCR(OI) 0.48、Put/Call Wall 位于 $670.0 / $750.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 房地产 (REITs)(VNQ 65分)、金融(XLF 65分)、可选消费(XLY 64分)，承压板块为 信息技术 (科技)(XLK 22分)、原材料(XLB 48分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -342,57 +605,6 @@
   ],
   "sectors": [
     {
-      "ticker": "XLY",
-      "name_zh": "可选消费",
-      "group": "cyclical",
-      "close": 117.68,
-      "ret_5d_pct": -0.34,
-      "ret_20d_pct": -3.07,
-      "ret_63d_pct": 8.12,
-      "rel_spy_63d_pct": 12.45,
-      "above_sma200": true,
-      "composite_score": 67.6,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "结构分化 · 区间震荡",
-      "pillars": {
-        "trend": 80.3,
-        "macro": 52.0,
-        "news": 50.0,
-        "options": 72.0
-      },
-      "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-22",
-        "dte": 22,
-        "atm_iv_pct": 22.99,
-        "implied_move_pct": 5.64,
-        "pcr_oi": 0.14,
-        "iv_skew_pct": -0.67,
-        "put_wall": 105.0,
-        "max_pain": 121.0,
-        "call_wall": 121.0,
-        "options_regime": "CALL_SQUEEZE_BULLISH",
-        "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $105 / Max Pain $121 / Call Wall 阻力 $121"
-      },
-      "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.8%)，63日相对SPY超额 +12.4%；期权看涨占比占优 (PCR 0.14)。",
-      "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±5.64% (IV 22.99%)。",
-      "key_levels": {
-        "close": 117.68,
-        "put_wall": 105.0,
-        "max_pain": 121.0,
-        "call_wall": 121.0,
-        "vs_sma200_pct": 1.8
-      },
-      "ai_analyst_note": null
-    },
-    {
       "ticker": "VNQ",
       "name_zh": "房地产 (REITs)",
       "group": "defensive",
@@ -483,53 +695,64 @@
       "ai_analyst_note": null
     },
     {
-      "ticker": "XLV",
-      "name_zh": "医疗健康",
-      "group": "defensive",
-      "close": 180.7,
-      "ret_5d_pct": 1.21,
-      "ret_20d_pct": -0.05,
-      "ret_63d_pct": 7.29,
-      "rel_spy_63d_pct": 11.62,
+      "ticker": "XLY",
+      "name_zh": "可选消费",
+      "group": "cyclical",
+      "close": 117.68,
+      "ret_5d_pct": -0.34,
+      "ret_20d_pct": -3.07,
+      "ret_63d_pct": 8.12,
+      "rel_spy_63d_pct": 12.45,
       "above_sma200": true,
-      "composite_score": 63.5,
+      "composite_score": 64.0,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "结构分化 · 区间震荡",
       "pillars": {
-        "trend": 83.9,
+        "trend": 80.3,
         "macro": 52.0,
-        "news": 50.0,
-        "options": 44.0
+        "news": 28.0,
+        "options": 72.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
+        "bearish_count": 2,
+        "net_score": -2,
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-22",
         "dte": 22,
-        "atm_iv_pct": 17.54,
-        "implied_move_pct": 4.31,
-        "pcr_oi": 2.78,
-        "iv_skew_pct": 0.54,
-        "put_wall": 175.0,
-        "max_pain": 185.0,
-        "call_wall": 185.0,
-        "options_regime": "INSTITUTIONAL_HEDGING",
-        "signal_zh": "看跌未平仓偏高 (PCR 2.78) · 机构偏防御对冲 · Put Wall 支撑 $175 / Max Pain $185 / Call Wall 阻力 $185"
+        "atm_iv_pct": 22.99,
+        "implied_move_pct": 5.64,
+        "pcr_oi": 0.14,
+        "iv_skew_pct": -0.67,
+        "put_wall": 105.0,
+        "max_pain": 121.0,
+        "call_wall": 121.0,
+        "options_regime": "CALL_SQUEEZE_BULLISH",
+        "signal_zh": "看涨期权主导 (PCR 0.14) · 多头动能/Gamma助推 · Put Wall 支撑 $105 / Max Pain $121 / Call Wall 阻力 $121"
       },
-      "macro_fit_zh": "中性：当前【REFLATION】对 医疗健康 影响相对温和",
-      "bull_thesis_zh": "站稳200日年线上方 (+10.1%)，63日相对SPY超额 +11.6%。",
-      "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±4.31% (IV 17.54%)。",
+      "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.8%)，63日相对SPY超额 +12.4%；期权看涨占比占优 (PCR 0.14)。",
+      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.64% (IV 22.99%)。",
       "key_levels": {
-        "close": 180.7,
-        "put_wall": 175.0,
-        "max_pain": 185.0,
-        "call_wall": 185.0,
-        "vs_sma200_pct": 10.07
+        "close": 117.68,
+        "put_wall": 105.0,
+        "max_pain": 121.0,
+        "call_wall": 121.0,
+        "vs_sma200_pct": 1.8
       },
       "ai_analyst_note": null
     },
@@ -554,10 +777,26 @@
         "options": 38.0
       },
       "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
+        "bullish_count": 2,
+        "bearish_count": 2,
         "net_score": 0,
-        "samples": []
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "能源/原油利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-22",
@@ -573,8 +812,8 @@
         "signal_zh": "看跌未平仓偏高 (PCR 2.21) · 机构偏防御对冲 · Put Wall 支撑 $62.5 / Max Pain $62.5 / Call Wall 阻力 $67.5"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
-      "bull_thesis_zh": "站稳200日年线上方 (+3.6%)，63日相对SPY超额 +6.2%；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "至 2027-01-22 期权隐含双向波动 ±5.53% (IV 22.52%)。",
+      "bull_thesis_zh": "站稳200日年线上方 (+3.6%)，63日相对SPY超额 +6.2%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
+      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.53% (IV 22.52%)。",
       "key_levels": {
         "close": 62.67,
         "put_wall": 62.5,
@@ -632,6 +871,63 @@
         "max_pain": 90.0,
         "call_wall": 91.0,
         "vs_sma200_pct": 3.2
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLV",
+      "name_zh": "医疗健康",
+      "group": "defensive",
+      "close": 180.7,
+      "ret_5d_pct": 1.21,
+      "ret_20d_pct": -0.05,
+      "ret_63d_pct": 7.29,
+      "rel_spy_63d_pct": 11.62,
+      "above_sma200": true,
+      "composite_score": 61.7,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "结构分化 · 区间震荡",
+      "pillars": {
+        "trend": 83.9,
+        "macro": 52.0,
+        "news": 39.0,
+        "options": 44.0
+      },
+      "news_catalyst": {
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "New Medicaid work requirements are about to go into effect. Many state",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-22",
+        "dte": 22,
+        "atm_iv_pct": 17.54,
+        "implied_move_pct": 4.31,
+        "pcr_oi": 2.78,
+        "iv_skew_pct": 0.54,
+        "put_wall": 175.0,
+        "max_pain": 185.0,
+        "call_wall": 185.0,
+        "options_regime": "INSTITUTIONAL_HEDGING",
+        "signal_zh": "看跌未平仓偏高 (PCR 2.78) · 机构偏防御对冲 · Put Wall 支撑 $175 / Max Pain $185 / Call Wall 阻力 $185"
+      },
+      "macro_fit_zh": "中性：当前【REFLATION】对 医疗健康 影响相对温和",
+      "bull_thesis_zh": "站稳200日年线上方 (+10.1%)，63日相对SPY超额 +11.6%。",
+      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.31% (IV 17.54%)。",
+      "key_levels": {
+        "close": 180.7,
+        "put_wall": 175.0,
+        "max_pain": 185.0,
+        "call_wall": 185.0,
+        "vs_sma200_pct": 10.07
       },
       "ai_analyst_note": null
     },
@@ -696,21 +992,37 @@
       "ret_63d_pct": 0.54,
       "rel_spy_63d_pct": 4.87,
       "above_sma200": false,
-      "composite_score": 52.1,
-      "rating": "NEUTRAL",
-      "rating_zh": "标配 Neutral",
-      "resonance_tag": "结构分化 · 区间震荡",
+      "composite_score": 48.6,
+      "rating": "UNDERWEIGHT",
+      "rating_zh": "低配 Underweight",
+      "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 44.2,
         "macro": 76.0,
-        "news": 50.0,
+        "news": 28.0,
         "options": 44.0
       },
       "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-22",
@@ -726,8 +1038,8 @@
         "signal_zh": "看跌未平仓偏高 (PCR 1.51) · 机构偏防御对冲 · Put Wall 支撑 $165 / Max Pain $165 / Call Wall 阻力 $168"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
-      "bull_thesis_zh": "短期5日动能 +0.9%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；至 2027-01-22 期权隐含双向波动 ±4.32% (IV 17.58%)。",
+      "bull_thesis_zh": "短期5日动能 +0.9%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；近24h新闻出现 3 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.32% (IV 17.58%)。",
       "key_levels": {
         "close": 167.89,
         "put_wall": 165.0,
@@ -798,21 +1110,37 @@
       "ret_63d_pct": -15.58,
       "rel_spy_63d_pct": -11.25,
       "above_sma200": false,
-      "composite_score": 29.4,
+      "composite_score": 22.4,
       "rating": "AVOID",
       "rating_zh": "回避 Avoid",
-      "resonance_tag": "结构分化 · 区间震荡",
+      "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 13.8,
         "macro": 32.0,
-        "news": 50.0,
+        "news": 6.0,
         "options": 43.0
       },
       "news_catalyst": {
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "samples": []
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "samples": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
       },
       "options_snapshot": {
         "expiry": "2027-01-22",
@@ -828,8 +1156,8 @@
         "signal_zh": "看跌偏斜陡峭 (+5.4%) · 机构抢购尾部保险 · Put Wall 支撑 $145 / Max Pain $162 / Call Wall 阻力 $175"
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
-      "bull_thesis_zh": "短期5日动能 +0.3%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；期权看跌偏斜偏陡 (+5.42%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±6.52% (IV 26.54%)。",
+      "bull_thesis_zh": "短期5日动能 +0.3%，若收复年线有望触发均值回归；近24h新闻录得 1 条直接利好催化。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 5 条行业利空线索；期权看跌偏斜偏陡 (+5.42%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±6.52% (IV 26.54%)。",
       "key_levels": {
         "close": 165.25,
         "put_wall": 145.0,
@@ -853,18 +1181,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 176.73,
-      "composite_score": 74.5,
+      "composite_score": 74.1,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.7,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 50.0,
         "event_safety": 65.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +24.5%（20日 +0.1%，距200日线 +21.9%），60日年化波动 23.1%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +24.5%（20日 +0.1%，距200日线 +21.9%），60日年化波动 23.1%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "近期无重大 8-K 暴雷或财报地雷，严格遵守 20日理论止损与 -15% 券商硬止损底线。",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $176.73 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -919,13 +1247,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.21,
-      "composite_score": 71.9,
+      "composite_score": 71.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.0,
-        "sector_tailwind": 52.1,
+        "sector_tailwind": 48.6,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -942,7 +1270,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+11.3%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 52 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.1%（ATM IV 25.15%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.21 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1036,18 +1364,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 289.91,
-      "composite_score": 67.5,
+      "composite_score": 66.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.4,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 50.0,
         "event_safety": 65.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +27.0%（20日 +7.2%，距200日线 +20.9%），60日年化波动 20.6%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +27.0%（20日 +7.2%，距200日线 +20.9%），60日年化波动 20.6%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "近期无重大 8-K 暴雷或财报地雷，严格遵守 20日理论止损与 -15% 券商硬止损底线。",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $289.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1063,13 +1391,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 25.8,
-      "composite_score": 66.8,
+      "composite_score": 65.4,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 89.6,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1086,7 +1414,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $30 / Max Pain $31 / Call Wall 阻力 $35"
       },
-      "bull_thesis_zh": "63日相对标普超额 +61.2%（20日 +14.5%，距200日线 +34.0%），60日年化波动 45.7%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +61.2%（20日 +14.5%，距200日线 +34.0%），60日年化波动 45.7%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±8.08%（ATM IV 39.85%，PCR 0.53）；筹码墙参考：Put Wall 支撑 $30.0 / Max Pain $31.0 / Call Wall 阻力 $35.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $25.8 或有效击穿 Put Wall $30.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1102,13 +1430,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 211.67,
-      "composite_score": 65.7,
+      "composite_score": 65.4,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "强股 + 强行业 + 期权顺风",
       "pillars": {
         "momentum": 75.6,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 57.0,
         "event_safety": 55.0
       },
@@ -1125,7 +1453,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $230 / Max Pain $220 / Call Wall 阻力 $280"
       },
-      "bull_thesis_zh": "63日相对标普超额 +3.1%（20日 +4.6%，距200日线 +22.0%），60日年化波动 29.0%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +3.1%（20日 +4.6%，距200日线 +22.0%），60日年化波动 29.0%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±6.94%（ATM IV 34.25%，PCR 0.37）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $220.0 / Call Wall 阻力 $280.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $211.67 或有效击穿 Put Wall $230.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1180,13 +1508,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 140.31,
-      "composite_score": 62.6,
+      "composite_score": 61.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.1,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 42.0,
         "event_safety": 65.0
       },
@@ -1203,7 +1531,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+8.3%) · 机构抢购尾部保险 · Put Wall 支撑 $190 / Max Pain $185 / Call Wall 阻力 $195"
       },
-      "bull_thesis_zh": "63日相对标普超额 +44.1%（20日 +9.7%，距200日线 +32.5%），60日年化波动 51.5%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +44.1%（20日 +9.7%，距200日线 +32.5%），60日年化波动 51.5%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±12.77%（ATM IV 62.98%，PCR 0.46）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $185.0 / Call Wall 阻力 $195.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $140.31 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1219,13 +1547,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 192.31,
-      "composite_score": 61.0,
+      "composite_score": 60.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 65.7,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 43.0,
         "event_safety": 65.0
       },
@@ -1242,7 +1570,7 @@
         "options_regime": "HIGH_IV_EVENT",
         "signal_zh": "隐含波动率高企 (IV 81.5%) · 警惕事件大幅跳空 · Put Wall 支撑 $170 / Max Pain $240 / Call Wall 阻力 $270"
       },
-      "bull_thesis_zh": "63日相对标普超额 +42.0%（20日 +8.9%，距200日线 +105.4%），60日年化波动 85.5%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +42.0%（20日 +8.9%，距200日线 +105.4%），60日年化波动 85.5%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±20.02%（ATM IV 81.54%，PCR 1.15）；筹码墙参考：Put Wall 支撑 $170.0 / Max Pain $240.0 / Call Wall 阻力 $270.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $192.31 或有效击穿 Put Wall $170.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1353,18 +1681,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 176.73,
-      "composite_score": 74.5,
+      "composite_score": 74.1,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.7,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 50.0,
         "event_safety": 65.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +24.5%（20日 +0.1%，距200日线 +21.9%），60日年化波动 23.1%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +24.5%（20日 +0.1%，距200日线 +21.9%），60日年化波动 23.1%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "近期无重大 8-K 暴雷或财报地雷，严格遵守 20日理论止损与 -15% 券商硬止损底线。",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $176.73 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1419,13 +1747,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.21,
-      "composite_score": 71.9,
+      "composite_score": 71.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.0,
-        "sector_tailwind": 52.1,
+        "sector_tailwind": 48.6,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -1442,7 +1770,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+11.3%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 52 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.1%（ATM IV 25.15%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.21 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1536,18 +1864,18 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 289.91,
-      "composite_score": 67.5,
+      "composite_score": 66.1,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.4,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 50.0,
         "event_safety": 65.0
       },
       "options_snapshot": null,
-      "bull_thesis_zh": "63日相对标普超额 +27.0%（20日 +7.2%，距200日线 +20.9%），60日年化波动 20.6%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +27.0%（20日 +7.2%，距200日线 +20.9%），60日年化波动 20.6%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "近期无重大 8-K 暴雷或财报地雷，严格遵守 20日理论止损与 -15% 券商硬止损底线。",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $289.91 或有效击穿 Put Wall $— 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1563,13 +1891,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 25.8,
-      "composite_score": 66.8,
+      "composite_score": 65.4,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 89.6,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 57.0,
         "event_safety": 65.0
       },
@@ -1586,7 +1914,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $30 / Max Pain $31 / Call Wall 阻力 $35"
       },
-      "bull_thesis_zh": "63日相对标普超额 +61.2%（20日 +14.5%，距200日线 +34.0%），60日年化波动 45.7%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +61.2%（20日 +14.5%，距200日线 +34.0%），60日年化波动 45.7%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±8.08%（ATM IV 39.85%，PCR 0.53）；筹码墙参考：Put Wall 支撑 $30.0 / Max Pain $31.0 / Call Wall 阻力 $35.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $25.8 或有效击穿 Put Wall $30.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1602,13 +1930,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 211.67,
-      "composite_score": 65.7,
+      "composite_score": 65.4,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "强股 + 强行业 + 期权顺风",
       "pillars": {
         "momentum": 75.6,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 57.0,
         "event_safety": 55.0
       },
@@ -1625,7 +1953,7 @@
         "options_regime": "NEUTRAL_PINNED",
         "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $230 / Max Pain $220 / Call Wall 阻力 $280"
       },
-      "bull_thesis_zh": "63日相对标普超额 +3.1%（20日 +4.6%，距200日线 +22.0%），60日年化波动 29.0%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +3.1%（20日 +4.6%，距200日线 +22.0%），60日年化波动 29.0%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 2.02: 季度业绩/指引发布 (Earnings 8-K)；期权市场定价至 2027-01-15 预期波动 ±6.94%（ATM IV 34.25%，PCR 0.37）；筹码墙参考：Put Wall 支撑 $230.0 / Max Pain $220.0 / Call Wall 阻力 $280.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $211.67 或有效击穿 Put Wall $230.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1680,13 +2008,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 140.31,
-      "composite_score": 62.6,
+      "composite_score": 61.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 86.1,
-        "sector_tailwind": 29.4,
+        "sector_tailwind": 22.4,
         "options": 42.0,
         "event_safety": 65.0
       },
@@ -1703,7 +2031,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+8.3%) · 机构抢购尾部保险 · Put Wall 支撑 $190 / Max Pain $185 / Call Wall 阻力 $195"
       },
-      "bull_thesis_zh": "63日相对标普超额 +44.1%（20日 +9.7%，距200日线 +32.5%），60日年化波动 51.5%；所属 信息技术 (科技) (XLK) 综合评分为 29 (回避 Avoid)。",
+      "bull_thesis_zh": "63日相对标普超额 +44.1%（20日 +9.7%，距200日线 +32.5%），60日年化波动 51.5%；所属 信息技术 (科技) (XLK) 综合评分为 22 (回避 Avoid)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±12.77%（ATM IV 62.98%，PCR 0.46）；筹码墙参考：Put Wall 支撑 $190.0 / Max Pain $185.0 / Call Wall 阻力 $195.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $140.31 或有效击穿 Put Wall $190.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1719,13 +2047,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 192.31,
-      "composite_score": 61.0,
+      "composite_score": 60.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 65.7,
-        "sector_tailwind": 63.5,
+        "sector_tailwind": 61.7,
         "options": 43.0,
         "event_safety": 65.0
       },
@@ -1742,7 +2070,7 @@
         "options_regime": "HIGH_IV_EVENT",
         "signal_zh": "隐含波动率高企 (IV 81.5%) · 警惕事件大幅跳空 · Put Wall 支撑 $170 / Max Pain $240 / Call Wall 阻力 $270"
       },
-      "bull_thesis_zh": "63日相对标普超额 +42.0%（20日 +8.9%，距200日线 +105.4%），60日年化波动 85.5%；所属 医疗健康 (XLV) 综合评分为 64 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +42.0%（20日 +8.9%，距200日线 +105.4%），60日年化波动 85.5%；所属 医疗健康 (XLV) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-22 预期波动 ±20.02%（ATM IV 81.54%，PCR 1.15）；筹码墙参考：Put Wall 支撑 $170.0 / Max Pain $240.0 / Call Wall 阻力 $270.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $192.31 或有效击穿 Put Wall $170.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },

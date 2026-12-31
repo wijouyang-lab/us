@@ -1,7 +1,153 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T16:51:38Z",
+  "generated_at": "2026-12-31T17:21:40Z",
   "market_news": [
+    {
+      "headline": "Dow tumbles 500 points during final session, S&P 500's 2026 gain cut to less than 6%: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+      "datetime": 1798737565,
+      "summary": "Wall Street set to wrap up a winning 2026 despite heading for a four-day losing streak in the final week of the year.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as Iran Worries Lift Oil and Yields",
+      "source": "Around Prague",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcUFQMWFOU0wzYldPdzZxNjFLTmRtSUVhWDRVWlE5ZzltU2JoQnlmSWM1aDZjOVJtOEM4Tl9aUE0yZ2gtNWVXUGEyY3kyUjNGXy1EcmlOX2F4UTFKNXNGay12TUZjVUU4M2czUmJjVU40RnNuVFAzd1VuZEcwSGdDclJmdlh6VjZWWlJOSGdlTF9VSWZKUWRfSlVRZDRnWGdpNkJidXk4Y0gtX01icWtUV3lNeEg?oc=5",
+      "datetime": 1798737382,
+      "summary": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as Iran Worries Lift Oil and Yields Around Prague",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        }
+      ]
+    },
+    {
+      "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "datetime": 1798736931,
+      "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "特朗普对成品油征收 15% 关税，铜价飙升",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
+      "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+      "datetime": 1798736601,
+      "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "五角大楼称，中国已演练让美军介入台湾冲突",
+      "sector_impacts": [
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Energy investing outlook for 2027: Four themes to watch",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
+      "datetime": 1798736525,
+      "summary": "Can solar, wind, nuclear and battery storage stocks draw buyers back in 2027? A stock screen shows how far selected shares sit below analysts’ median price targets.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "This Overlooked Corner of the Stock Market Beat the S&P 500 Over 35 Years. Is It Time to Buy Again?",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaEZZODR5VUtKeV9UVnJYdGRrUmdmTWRVRGFyWGZFUGM3cThveDJueDNld1M5S0o4Mk9zUWM0WC12RG80VExsTm1uRHVvNW5aME1vTGNnZFZCTDV3S3ZrTXliWVBEblQwUUFQR3VTVnl6Rk85VjF0VnJReHpYalV6UmJiOTBzSEpqSU00alpUSWtQMTFIQ3Z4SnUwZzFuaVpJWEJGaTVsbFVWZVZXeHJwa2lXOHd0eVF1MnphTHRkc0E?oc=5",
+      "datetime": 1798736402,
+      "summary": "This Overlooked Corner of the Stock Market Beat the S&P 500 Over 35 Years. Is It Time to Buy Again? The Motley Fool",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+      "datetime": 1798735974,
+      "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
+    },
+    {
+      "headline": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
+      "datetime": 1798734624,
+      "summary": "Following a warning from the NSA on the need for companies to upgrade their security systems, NEC Director said risks of come down of late.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "New Medicaid work requirements are about to go into effect. Many states are not ready",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
+      "datetime": 1798734058,
+      "summary": "New Medicaid work requirements begin Jan. 1, and states are facing administrative challenges that could put eligible Americans' health coverage at risk.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLV",
+          "name_zh": "医疗健康",
+          "dir": "bearish",
+          "reason": "医疗/医药利空承压"
+        }
+      ]
+    },
     {
       "headline": "Forget AI. This ETF that tracks oil shipping costs was the best trade of 2026",
       "source": "CNBC Investing",
@@ -10,7 +156,27 @@
       "summary": "Freight rates from the Persian Gulf to Asia exploded to more than $1 million per day in the fall as Iran escalated attacks on tankers transiting Hormuz.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易"
+      "headline_cn": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "工业/军工/航空利空承压"
+        }
+      ]
     },
     {
       "headline": "Josh Brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
@@ -20,7 +186,8 @@
       "summary": "Josh Brown explains Verisign’s stock breakout, how the .com and .net registry makes money and the price levels he’s watching.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "乔什·布朗 (Josh Brown) 表示，随着 2026 年结束，“收费站”股票即将爆发"
+      "headline_cn": "乔什·布朗 (Josh Brown) 表示，随着 2026 年结束，“收费站”股票即将爆发",
+      "sector_impacts": []
     },
     {
       "headline": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026",
@@ -30,7 +197,27 @@
       "summary": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026 Boston Herald",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号"
+      "headline_cn": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "油价上行直接增厚油企盈利"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "燃油成本上涨挤压航空/物流利润"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "高油价挤压居民可选消费预算"
+        }
+      ]
     },
     {
       "headline": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
@@ -40,7 +227,21 @@
       "summary": "Experts forecast trends in the housing market for 2027, including how the artificial intelligence boom could reshape all aspects of residential real estate.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数"
+      "headline_cn": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bullish",
+          "reason": "房地产利好催化"
+        }
+      ]
     },
     {
       "headline": "Your boss can put $5,400 toward your student loans in 2027. Here's what to know",
@@ -50,17 +251,8 @@
       "summary": "Your boss could put up to $5,400 toward your student loans in 2027. And if you borrowed for your child’s degree, your loan payments could earn a 401(k) match.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "您的老板可以在 2027 年为您提供 5,400 美元的学生贷款。以下是您需要了解的内容"
-    },
-    {
-      "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-      "datetime": 1798729959,
-      "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大"
+      "headline_cn": "您的老板可以在 2027 年为您提供 5,400 美元的学生贷款。以下是您需要了解的内容",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
@@ -70,7 +262,8 @@
       "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning 24/7 Wall St.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数"
+      "headline_cn": "今日股市：今早焦点为道琼斯指数、标准普尔 500 指数和纳斯达克指数",
+      "sector_impacts": []
     },
     {
       "headline": "US Stock Market Today: Dow, Nasdaq Slip; S&P 500 Eyes Longest Monthly Losing Streak Since 2011",
@@ -80,17 +273,15 @@
       "summary": "US Stock Market Today: Dow, Nasdaq Slip; S&P 500 Eyes Longest Monthly Losing Streak Since 2011 NDTV Profit",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：道指、纳斯达克指数下滑；标准普尔 500 指数自 2011 年以来最长月度连续下跌"
-    },
-    {
-      "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-      "datetime": 1798727939,
-      "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "五角大楼称，中国已演练让美军介入台湾冲突"
+      "headline_cn": "今日美国股市：道指、纳斯达克指数下滑；标准普尔 500 指数自 2011 年以来最长月度连续下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Bank of America sees $1.6 trillion in S&P 500 passive fund outflows by 2030 — and names sectors to buy instead",
@@ -100,7 +291,8 @@
       "summary": "Bank of America sees $1.6 trillion in S&P 500 passive fund outflows by 2030 — and names sectors to buy instead Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国银行预计，到 2030 年，标准普尔 500 指数被动基金将流出 1.6 万亿美元，并指定了可买入的行业"
+      "headline_cn": "美国银行预计，到 2030 年，标准普尔 500 指数被动基金将流出 1.6 万亿美元，并指定了可买入的行业",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks making the biggest moves Thursday: Freeport-McMoRan, ConocoPhillips, United Airlines & more",
@@ -110,7 +302,8 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周四涨幅最大的股票：自由港麦克莫兰公司、康菲石油公司、联合航空等"
+      "headline_cn": "周四涨幅最大的股票：自由港麦克莫兰公司、康菲石油公司、联合航空等",
+      "sector_impacts": []
     },
     {
       "headline": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
@@ -120,7 +313,8 @@
       "summary": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes. Nasdaq",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数并不像大多数投资者想象的那样被动。这是幕后发生的事情。"
+      "headline_cn": "标准普尔 500 指数并不像大多数投资者想象的那样被动。这是幕后发生的事情。",
+      "sector_impacts": []
     },
     {
       "headline": "Nike: Just buy it — for less, says Mike Khouw",
@@ -130,7 +324,8 @@
       "summary": "Mike Khouw thinks the worst might be over for Nike. Here's how he's playing it.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "耐克：迈克·库乌 (Mike Khouw) 表示，只要花更少的钱就买它"
+      "headline_cn": "耐克：迈克·库乌 (Mike Khouw) 表示，只要花更少的钱就买它",
+      "sector_impacts": []
     },
     {
       "headline": "S&P 500 Could Face Further Declines Towards 6,600 as Technical Indicators Point to Continued Market Pressure, BTIG Says",
@@ -140,17 +335,8 @@
       "summary": "S&P 500 Could Face Further Declines Towards 6,600 as Technical Indicators Point to Continued Market Pressure, BTIG Says Yahoo Finance UK",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "BTIG 表示，由于技术指标表明市场压力持续存在，标准普尔 500 指数可能面临进一步跌向 6,600 点的局面"
-    },
-    {
-      "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-      "datetime": 1798722675,
-      "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "特朗普对成品油征收 15% 关税，铜价飙升"
+      "headline_cn": "BTIG 表示，由于技术指标表明市场压力持续存在，标准普尔 500 指数可能面临进一步跌向 6,600 点的局面",
+      "sector_impacts": []
     },
     {
       "headline": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
@@ -160,7 +346,8 @@
       "summary": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：由于收益率上升压力估值，标普 500 指数期货下跌"
+      "headline_cn": "今日美国股市：由于收益率上升压力估值，标普 500 指数期货下跌",
+      "sector_impacts": []
     },
     {
       "headline": "US Stock Market on New Year's eve: S&P 500 on track to hit historic low since 1957, Wall Street heads for",
@@ -170,7 +357,8 @@
       "summary": "US Stock Market on New Year's eve: S&P 500 on track to hit historic low since 1957, Wall Street heads for The Economic Times",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "除夕夜美国股市：标普500指数有望创1957年以来历史新低，华尔街走向"
+      "headline_cn": "除夕夜美国股市：标普500指数有望创1957年以来历史新低，华尔街走向",
+      "sector_impacts": []
     },
     {
       "headline": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed",
@@ -180,7 +368,15 @@
       "summary": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed Investor's Business Daily",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储"
+      "headline_cn": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "U.S. Stock Market Beats Rest Of World In 2026. These Factors Changed The Course.",
@@ -190,17 +386,8 @@
       "summary": "U.S. Stock Market Beats Rest Of World In 2026. These Factors Changed The Course. Investor's Business Daily",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "2026 年美国股市跑赢世界其他地区。这些因素改变了走势。"
-    },
-    {
-      "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
-      "datetime": 1798720044,
-      "summary": "A New York federal judge stayed approvals for single-stock perpetual futures at Kalshi, Coinbase Derivatives and Bitnomial while a legal challenge proceeds.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一"
+      "headline_cn": "2026 年美国股市跑赢世界其他地区。这些因素改变了走势。",
+      "sector_impacts": []
     },
     {
       "headline": "Massive winter storm slams Southern California after bringing blizzard conditions to mountains",
@@ -210,27 +397,8 @@
       "summary": "The wild weather will disrupt New Year's plans across California with several more days of soaking rains and powerful winds.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "大规模冬季风暴袭击南加州，给山区带来暴风雪"
-    },
-    {
-      "headline": "Jobs data could provide early 2027 jolt for US stocks",
-      "source": "Sacramento Bee",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRRV92Tkc2RFk4WlZ6UUJzdkx5U01EazFkZnE1WDFmdS1McFlYRTUtaEN3SFZmdG5FajUyWjdoXzNwcWFWQzVOUVFMUnRzTVNLT0FyTUVQb2RQZEpUanItM2lHSWs1Mnd1R3c?oc=5",
-      "datetime": 1798715528,
-      "summary": "Jobs data could provide early 2027 jolt for US stocks Sacramento Bee",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "就业数据可能会给美国股市带来 2027 年初的震动"
-    },
-    {
-      "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html",
-      "datetime": 1798713189,
-      "summary": "A federal judge rejected Google, Meta and TikTok’s bid to block a California law limiting social media addiction risks for children under 16.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议"
+      "headline_cn": "大规模冬季风暴袭击南加州，给山区带来暴风雪",
+      "sector_impacts": []
     },
     {
       "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
@@ -240,17 +408,8 @@
       "summary": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普签署立法至少到2042年禁止中国汽车"
-    },
-    {
-      "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Fed Minutes Hint at Further Rate Hikes — FCX, NET, CAI in Focus",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPMUhvOHJKX1NlSVJ3WEJHZWZtNlc2QUlqUko4Wl81VENmQlgySWVYN2lyNGswWlkyN243MzZmY1pjUUFadXlZV0tldkxKbHp6QWVvSk0xeGIwWEY2TzR0QnB3MkRBWWFBMGFlQ0NDZDJQQXVfY0ZZME1nQ2hVSzk3VVVOUWYwbDhnTkw4eFNEdWtDVW96bmxqdjh6bzZIZm9EUUFvd2FybTg3TkNBT09XekhwNGgyTklVNjdRYmhRMWJYVk43bmNWVFY5eGVIa3BjX0cyNHpVUFM2ZWxYTDFqbjlpSjFyNTFIVnhja3VGTGdYbnltZ1dSa3FuVzg4dW8zUldFMA?oc=5",
-      "datetime": 1798710819,
-      "summary": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Fed Minutes Hint at Further Rate Hikes — FCX, NET, CAI in Focus TradingView",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点"
+      "headline_cn": "特朗普签署立法至少到2042年禁止中国汽车",
+      "sector_impacts": []
     },
     {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
@@ -260,27 +419,8 @@
       "summary": "Rally or Roller Coaster? What Could Make or Break Markets in 2027. The New York Times",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。"
-    },
-    {
-      "headline": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
-      "datetime": 1798696801,
-      "summary": "Pharma stocks enter 2027 with lofty valuations and looming patent cliffs, as cheaper obesity drugs and promising new cancer treatments put growth to the test.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "蓬勃发展的制药股面临着更便宜的 GLP-1、癌症试验和专利悬崖的考验年"
-    },
-    {
-      "headline": "China's factory activity contracts for a third straight month",
-      "source": "CNBC Economy",
-      "url": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
-      "datetime": 1798684973,
-      "summary": "The non-manufacturing PMI came in at 50, compared with 49.7 in November, snapping two straight months of contraction.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "中国工厂活动连续第三个月萎缩"
+      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -685,5 +825,269 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 6,
+    "top_bullish": [
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数",
+            "reason": "房地产利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "New Medicaid work requirements are about to go into effect. Many state",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 2,
+        "bearish_count": 2,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "Stock Market Today: Dow Falls 251 Points, S&P 500 and Nasdaq Slip as I",
+            "reason": "能源/原油利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
+          }
+        ]
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "New Medicaid work requirements are about to go into effect. Many state",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 3,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普对成品油征收 15% 关税，铜价飙升",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "市场下跌、油价飙升、国债收益率上升，为动荡的 2026 年画上句号",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 1,
+        "bearish_count": 0,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "2027 年房地产市场预测：抵押贷款利率、房价和人工智能变数",
+            "reason": "房地产利好催化"
+          }
+        ]
+      }
+    }
+  }
 }
