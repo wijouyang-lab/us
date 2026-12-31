@@ -1,6 +1,6 @@
 {
   "schema": "zsf2250_centennial_blueprint.v1",
-  "generated_at": "2026-12-31T16:27:25Z",
+  "generated_at": "2026-12-31T16:29:34Z",
   "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
   "phases_completed": 2250,
   "immutable_laws_count": 100,
@@ -105,7 +105,12 @@
     "phase18000_4z16_freeze_sr": 1.41,
     "phase18000_4z16_us_taxable_usd": 420535.0,
     "phase18000_dsr_18000_7p_pct": 100.0,
-    "phase18000_dsr_18000_ha50_herc_pct": 100.0
+    "phase18000_dsr_18000_ha50_herc_pct": 100.0,
+    "phase20000_6p_noe9_herc_oos_record": 2.54,
+    "phase20000_0opt25_stag73_cum_pct": 16.41,
+    "phase20000_dsr_20000_7p_pct": 100.0,
+    "phase20000_dsr_20000_ha50_herc_pct": 100.0,
+    "phase20000_dsr_20000_0opt_herc_pct": 99.3
   },
   "interactive_tiers": [
     {
@@ -620,5 +625,11 @@
     "Law #164 (Liquidity-Freeze Funding Asymmetry): Under extreme 500bp borrow + 400bp margin + 5x panic slippage, leveraged sleeves compress while 1x ZSF stays +1.67..+1.92 and Strict Four-Zero is 98% immune (4Z<=16% +1.43->+1.41).",
     "Law #165 (US Taxable vs NRA Treaty After-Tax Frontier): NRA Treaty retains 98.5%-99.2% of IRA wealth; under harsh 37% STCG / 20% LTCG US Taxable, 4Z<=16% ($420.5K) & 4Z<=20% ($550.0K) crush US Taxable SPY ($317.9K).",
     "Law #166 (18,000-PHASE CERTIFICATION DSR(18,000)=100%): Even penalized for 18,000 cumulative trials, ZSF-1000 7P, HA50 HERC, & 7P 3x Prime ALL hold 100.0% DSR (0-OPT HERC 99.3% vs SPY 3.7%, 60/40 1.4%)."
+  ],
+  "laws_167_to_170": [
+    "Law #167 (3-Epoch Apocalyptic Bear Clean Sweep): Against SPY -45.9% (GFC-08) / -33.0% (Stag73) / -45.8% (3Yr Grind), all 6 ZSF/Graduation architectures finish positive 3/3 (0-OPT HERC 2.5x +6.1%/+16.4%/+12.5%; 7P 3x +6.2%/+10.7%/+6.3%).",
+    "Law #168 (Strictly Monotonic 1->7 Pillar Ladder): Adding each pillar under HERC-WARD monotonically lifts 10Y SR (+1.49->+2.44), cuts MDD (-4.03%->-1.28%), & raises Calmar (2.51->5.58) with zero redundant bloat.",
+    "Law #169 (6P No-E9 HERC All-Time Blind OOS World Record +2.54): Dropping equity-index options (E9_V3) under HERC-WARD hits +2.54 Blind OOS SR (+2.35 10Y, -1.54% MDD, DSR(20K)=100.0%).",
+    "Law #170 (THE 20,000-PHASE DOUBLE-MYRIAD OLYMPUS DSR(20,000)=100%): Penalized for 20,000 cumulative trials, ZSF-1000 7P, HA50 HERC, 6P No-E9 HERC, & 7P 3x Prime ALL hold 100.0% DSR (0-OPT HERC 99.3%, 20/80 Grad 95.7% vs SPY 3.5%, 60/40 1.3%)."
   ]
 }

@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "phases": "18001-20000",
+    "cumulative_phases": 20000,
+    "runtime_sec": 3.3
+  },
+  "block1_3epoch_crisis_replay": {
+    "ZSF-1000 7P 1.0x": {
+      "gfc08_cum_pct": 2.63,
+      "gfc08_mdd_pct": -1.05,
+      "stag73_cum_pct": 6.98,
+      "stag73_mdd_pct": -0.86,
+      "grind3y_cum_pct": 4.76,
+      "grind3y_mdd_pct": -1.05
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "gfc08_cum_pct": 2.92,
+      "gfc08_mdd_pct": -0.99,
+      "stag73_cum_pct": 7.33,
+      "stag73_mdd_pct": -0.98,
+      "grind3y_cum_pct": 4.89,
+      "grind3y_mdd_pct": -1.0
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "gfc08_cum_pct": 3.16,
+      "gfc08_mdd_pct": -0.83,
+      "stag73_cum_pct": 10.9,
+      "stag73_mdd_pct": -1.38,
+      "grind3y_cum_pct": 8.25,
+      "grind3y_mdd_pct": -1.38
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "gfc08_cum_pct": 6.11,
+      "gfc08_mdd_pct": -2.18,
+      "stag73_cum_pct": 16.41,
+      "stag73_mdd_pct": -4.48,
+      "grind3y_cum_pct": 12.49,
+      "grind3y_mdd_pct": -4.48
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "gfc08_cum_pct": 0.52,
+      "gfc08_mdd_pct": -4.61,
+      "stag73_cum_pct": 13.67,
+      "stag73_mdd_pct": -4.55,
+      "grind3y_cum_pct": 6.7,
+      "grind3y_mdd_pct": -4.55
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "gfc08_cum_pct": 6.24,
+      "gfc08_mdd_pct": -3.31,
+      "stag73_cum_pct": 10.68,
+      "stag73_mdd_pct": -3.49,
+      "grind3y_cum_pct": 6.28,
+      "grind3y_mdd_pct": -4.15
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "gfc08_cum_pct": -5.8,
+      "gfc08_mdd_pct": -6.89,
+      "stag73_cum_pct": 3.49,
+      "stag73_mdd_pct": -2.76,
+      "grind3y_cum_pct": -2.29,
+      "grind3y_mdd_pct": -5.85
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "gfc08_cum_pct": -19.51,
+      "gfc08_mdd_pct": -20.5,
+      "stag73_cum_pct": 2.19,
+      "stag73_mdd_pct": -9.65,
+      "grind3y_cum_pct": -14.33,
+      "grind3y_mdd_pct": -16.05
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "gfc08_cum_pct": -9.04,
+      "gfc08_mdd_pct": -10.4,
+      "stag73_cum_pct": -0.13,
+      "stag73_mdd_pct": -10.01,
+      "grind3y_cum_pct": -11.98,
+      "grind3y_mdd_pct": -14.34
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "gfc08_cum_pct": -24.2,
+      "gfc08_mdd_pct": -24.47,
+      "stag73_cum_pct": -40.45,
+      "stag73_mdd_pct": -43.18,
+      "grind3y_cum_pct": -38.06,
+      "grind3y_mdd_pct": -38.48
+    },
+    "BENCH: SPY Buy & Hold": {
+      "gfc08_cum_pct": -45.85,
+      "gfc08_mdd_pct": -46.11,
+      "stag73_cum_pct": -33.05,
+      "stag73_mdd_pct": -38.22,
+      "grind3y_cum_pct": -45.82,
+      "grind3y_mdd_pct": -46.26
+    }
+  },
+  "block2_1to7_pillar_ladder": {
+    "1P: US_V9_APEX (0-Beta Equity)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "calmar": 2.51,
+      "dsr_20000_pct": 75.1
+    },
+    "2P: + US_PT_V2SYM (0-Mom Value)": {
+      "is_sr": 1.58,
+      "oos_sr": 1.81,
+      "full_sr": 1.7,
+      "cagr_pct": 8.29,
+      "mdd_pct": -3.25,
+      "calmar": 2.55,
+      "dsr_20000_pct": 91.1
+    },
+    "3P: + ADR_DUAL (Global Alpha)": {
+      "is_sr": 1.66,
+      "oos_sr": 1.92,
+      "full_sr": 1.79,
+      "cagr_pct": 7.44,
+      "mdd_pct": -2.08,
+      "calmar": 3.57,
+      "dsr_20000_pct": 94.8
+    },
+    "4P: + CRISIS_IVP (Macro Shield)": {
+      "is_sr": 1.59,
+      "oos_sr": 2.02,
+      "full_sr": 1.81,
+      "cagr_pct": 6.82,
+      "mdd_pct": -1.78,
+      "calmar": 3.82,
+      "dsr_20000_pct": 95.3
+    },
+    "5P: + HA50 (= ZSF-1100 0-OPT!)": {
+      "is_sr": 1.8,
+      "oos_sr": 2.3,
+      "full_sr": 2.05,
+      "cagr_pct": 7.47,
+      "mdd_pct": -1.76,
+      "calmar": 4.25,
+      "dsr_20000_pct": 99.2
+    },
+    "6P: + HAVEN_V10_5L (= 6P No-E9)": {
+      "is_sr": 2.16,
+      "oos_sr": 2.54,
+      "full_sr": 2.35,
+      "cagr_pct": 7.36,
+      "mdd_pct": -1.54,
+      "calmar": 4.77,
+      "dsr_20000_pct": 100.0
+    },
+    "7P: + E9_V3 (= FULL HA50 HERC!)": {
+      "is_sr": 2.4,
+      "oos_sr": 2.49,
+      "full_sr": 2.44,
+      "cagr_pct": 7.12,
+      "mdd_pct": -1.28,
+      "calmar": 5.58,
+      "dsr_20000_pct": 100.0
+    }
+  },
+  "block3_dsr_20000": {
+    "ZSF-1000 7P 1.0x": 100.0,
+    "ZSF-1100 HA50 HERC 1.0x": 100.0,
+    "ZSF-1100 0-OPT HERC 1.0x": 99.3,
+    "GRADUATION 20/80 (0-OPT)": 95.7,
+    "ZSF-1000 7P 3.0x Prime": 100.0,
+    "4Z Sweet Spot (<=16%)": 68.7,
+    "BENCH: SPY Buy & Hold": 3.5,
+    "BENCH: 60/40 SPY+TLT": 1.3
+  }
+}

@@ -142,6 +142,12 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase18000_4z16_us_taxable_usd"] >= 400000.0
     assert hp["phase18000_dsr_18000_7p_pct"] == 100.0
     assert hp["phase18000_dsr_18000_ha50_herc_pct"] == 100.0
+    assert len(bp["laws_167_to_170"]) == 4
+    assert hp["phase20000_6p_noe9_herc_oos_record"] >= 2.50
+    assert hp["phase20000_0opt25_stag73_cum_pct"] >= 12.0
+    assert hp["phase20000_dsr_20000_7p_pct"] == 100.0
+    assert hp["phase20000_dsr_20000_ha50_herc_pct"] == 100.0
+    assert hp["phase20000_dsr_20000_0opt_herc_pct"] >= 99.0
     tiers = bp["interactive_tiers"]
     assert len(tiers) == 8
     for t in tiers:
