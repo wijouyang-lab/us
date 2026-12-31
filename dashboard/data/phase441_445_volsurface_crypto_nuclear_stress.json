@@ -1,0 +1,199 @@
+{
+  "schema": "phase441_445.v1",
+  "generated_at": "2026-12-31T05:26:53Z",
+  "phase441_vol_surface": {
+    "BENCH: Law #34 Binary (1.00/0.55)": {
+      "hav_oos": 1.59,
+      "hav_10y": 1.34,
+      "hav_tort": 0.59,
+      "hav_mdd": -3.54,
+      "e9_10y": 0.81,
+      "e9_mdd": -5.56
+    },
+    "V2: 3-Tier Regime (1.00/0.65/0.25)": {
+      "hav_oos": 1.54,
+      "hav_10y": 1.31,
+      "hav_tort": 0.56,
+      "hav_mdd": -3.17,
+      "e9_10y": 0.79,
+      "e9_mdd": -6.04
+    },
+    "V3: Smooth Continuous Sigmoid": {
+      "hav_oos": 1.68,
+      "hav_10y": 1.39,
+      "hav_tort": 0.63,
+      "hav_mdd": -2.57,
+      "e9_10y": 0.72,
+      "e9_mdd": -4.9
+    }
+  },
+  "phase442_crypto_tournament": {
+    "CR1_BTC_CLENOW_R2_SMOOTH": {
+      "w_cry": 0.0391,
+      "is_sr": 2.37,
+      "oos_sr": 2.11,
+      "sr_10y": 2.24,
+      "mdd_pct": -1.66,
+      "calmar": 4.7
+    },
+    "CR2_BTC_ETH_REL_STRENGTH": {
+      "w_cry": 0.0407,
+      "is_sr": 2.49,
+      "oos_sr": 2.04,
+      "sr_10y": 2.28,
+      "mdd_pct": -1.67,
+      "calmar": 4.71
+    },
+    "CR3_HYSTERESIS_DONCHIAN": {
+      "w_cry": 0.0312,
+      "is_sr": 2.43,
+      "oos_sr": 2.05,
+      "sr_10y": 2.25,
+      "mdd_pct": -1.7,
+      "calmar": 4.63
+    },
+    "CR4_BTC_SLOW_INST_TREND": {
+      "w_cry": 0.0375,
+      "is_sr": 2.23,
+      "oos_sr": 2.11,
+      "sr_10y": 2.17,
+      "mdd_pct": -1.67,
+      "calmar": 4.58
+    },
+    "CR5_BTC_CONTINUOUS_R2_SCALE": {
+      "w_cry": 0.0395,
+      "is_sr": 2.35,
+      "oos_sr": 2.06,
+      "sr_10y": 2.21,
+      "mdd_pct": -1.66,
+      "calmar": 4.61
+    },
+    "CR6_CRYPTO_3SIG_ENSEMBLE": {
+      "w_cry": 0.0371,
+      "is_sr": 2.39,
+      "oos_sr": 2.1,
+      "sr_10y": 2.25,
+      "mdd_pct": -1.67,
+      "calmar": 4.7
+    }
+  },
+  "phase445_5crisis_replay": {
+    "2018_Q4_Selloff": {
+      "SPY": -18.7,
+      "V9_RAW": -16.05,
+      "V9_0B": 4.12,
+      "LEAN6_1x": 0.85,
+      "TRAD7_0C": 0.8,
+      "LEAN6_3x": 0.54,
+      "LEAN6_4x": 0.37
+    },
+    "2020_COVID_Crash": {
+      "SPY": -33.4,
+      "V9_RAW": -26.59,
+      "V9_0B": 7.43,
+      "LEAN6_1x": 1.44,
+      "TRAD7_0C": 2.42,
+      "LEAN6_3x": 3.89,
+      "LEAN6_4x": 5.11
+    },
+    "2022_Rate_Bear": {
+      "SPY": -24.06,
+      "V9_RAW": -13.78,
+      "V9_0B": 2.97,
+      "LEAN6_1x": 2.81,
+      "TRAD7_0C": 2.72,
+      "LEAN6_3x": 3.78,
+      "LEAN6_4x": 4.22
+    },
+    "2023_SVB_Panic": {
+      "SPY": -5.24,
+      "V9_RAW": -3.76,
+      "V9_0B": 2.94,
+      "LEAN6_1x": 1.04,
+      "TRAD7_0C": 0.99,
+      "LEAN6_3x": 1.66,
+      "LEAN6_4x": 1.96
+    },
+    "2025_Tariff_Shock": {
+      "SPY": -18.56,
+      "V9_RAW": -19.05,
+      "V9_0B": -0.89,
+      "LEAN6_1x": -0.22,
+      "TRAD7_0C": -0.29,
+      "LEAN6_3x": -2.24,
+      "LEAN6_4x": -3.24
+    }
+  },
+  "phase445_funding_shock": {
+    "LEAN6_3x_+0bp": {
+      "sr_10y": 1.83,
+      "oos_sr": 1.64,
+      "cagr_pct": 16.42,
+      "mdd_pct": -5.29
+    },
+    "LEAN6_3x_+100bp": {
+      "sr_10y": 1.55,
+      "oos_sr": 1.34,
+      "cagr_pct": 14.11,
+      "mdd_pct": -5.38
+    },
+    "LEAN6_3x_+200bp": {
+      "sr_10y": 1.26,
+      "oos_sr": 1.03,
+      "cagr_pct": 11.86,
+      "mdd_pct": -6.7
+    },
+    "LEAN6_3x_+300bp": {
+      "sr_10y": 0.98,
+      "oos_sr": 0.73,
+      "cagr_pct": 9.64,
+      "mdd_pct": -8.33
+    },
+    "LEAN6_4x_+0bp": {
+      "sr_10y": 1.78,
+      "oos_sr": 1.59,
+      "cagr_pct": 20.71,
+      "mdd_pct": -7.05
+    },
+    "LEAN6_4x_+100bp": {
+      "sr_10y": 1.46,
+      "oos_sr": 1.24,
+      "cagr_pct": 17.15,
+      "mdd_pct": -8.23
+    },
+    "LEAN6_4x_+200bp": {
+      "sr_10y": 1.14,
+      "oos_sr": 0.9,
+      "cagr_pct": 13.69,
+      "mdd_pct": -10.62
+    },
+    "LEAN6_4x_+300bp": {
+      "sr_10y": 0.82,
+      "oos_sr": 0.56,
+      "cagr_pct": 10.33,
+      "mdd_pct": -12.96
+    }
+  },
+  "phase445_pm_cushion": {
+    "3x": {
+      "worst_1d_1x_pct": -0.95,
+      "worst_5d_1x_pct": -1.38,
+      "post_2p5x_shock_eq": 0.897,
+      "ibkr_pm_maint": 0.45,
+      "excess_cushion_pct": 44.7
+    },
+    "4x": {
+      "worst_1d_1x_pct": -0.95,
+      "worst_5d_1x_pct": -1.38,
+      "post_2p5x_shock_eq": 0.862,
+      "ibkr_pm_maint": 0.6,
+      "excess_cushion_pct": 26.2
+    }
+  },
+  "phase445_cscv_pbo": {
+    "pbo_pct": 10.9,
+    "p_neg_oos_pct": 0.0,
+    "median_oos_sr": 2.19,
+    "p05_oos_sr": 1.74
+  }
+}

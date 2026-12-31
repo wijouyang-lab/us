@@ -1,0 +1,191 @@
+{
+  "schema": "phase436_444.v1",
+  "generated_at": "2026-12-31T05:26:50Z",
+  "phase436_440_schools": {
+    "BENCH: V9_APEX (80%V8+10%Org+10%Ret)": {
+      "raw_10y": 1.3,
+      "raw_cagr": 32.37,
+      "sr0b_is": 1.42,
+      "sr0b_oos": 1.55,
+      "sr0b_10y": 1.49,
+      "sr0b_3xtc": 1.27,
+      "corr_v9": 1.0
+    },
+    "P436A: PURE RD/MktCap (CLS 2001 JF)": {
+      "raw_10y": 0.84,
+      "raw_cagr": 18.59,
+      "sr0b_is": 0.71,
+      "sr0b_oos": 0.77,
+      "sr0b_10y": 0.74,
+      "sr0b_3xtc": 0.53,
+      "corr_v9": 0.37
+    },
+    "P436B: PURE Peters-Taylor Intang/MC": {
+      "raw_10y": 0.82,
+      "raw_cagr": 19.22,
+      "sr0b_is": 0.93,
+      "sr0b_oos": 0.62,
+      "sr0b_10y": 0.76,
+      "sr0b_3xtc": 0.54,
+      "corr_v9": 0.13
+    },
+    "P436C: PURE Peters-Taylor EconVal/MC": {
+      "raw_10y": 0.83,
+      "raw_cagr": 18.46,
+      "sr0b_is": 0.83,
+      "sr0b_oos": 0.81,
+      "sr0b_10y": 0.81,
+      "sr0b_3xtc": 0.57,
+      "corr_v9": 0.06
+    },
+    "P436D: V9 + 10% RD/MktCap": {
+      "raw_10y": 1.27,
+      "raw_cagr": 30.8,
+      "sr0b_is": 1.24,
+      "sr0b_oos": 1.62,
+      "sr0b_10y": 1.44,
+      "sr0b_3xtc": 1.22,
+      "corr_v9": 0.97
+    },
+    "P436E: V9 + 10% Peters-Taylor EconVal": {
+      "raw_10y": 1.27,
+      "raw_cagr": 30.2,
+      "sr0b_is": 1.33,
+      "sr0b_oos": 1.71,
+      "sr0b_10y": 1.53,
+      "sr0b_3xtc": 1.3,
+      "corr_v9": 0.95
+    },
+    "P437A: PURE Piotroski 8-Pt F-Score": {
+      "raw_10y": 0.67,
+      "raw_cagr": 14.18,
+      "sr0b_is": 1.02,
+      "sr0b_oos": 0.03,
+      "sr0b_10y": 0.51,
+      "sr0b_3xtc": 0.04,
+      "corr_v9": 0.3
+    },
+    "P437B: V9 + 10% Piotroski F-Score": {
+      "raw_10y": 1.19,
+      "raw_cagr": 28.99,
+      "sr0b_is": 1.28,
+      "sr0b_oos": 1.32,
+      "sr0b_10y": 1.3,
+      "sr0b_3xtc": 1.06,
+      "corr_v9": 0.96
+    },
+    "P437C: V9 + Distress Filter (F>=3)": {
+      "raw_10y": 1.16,
+      "raw_cagr": 28.42,
+      "sr0b_is": 1.2,
+      "sr0b_oos": 1.35,
+      "sr0b_10y": 1.28,
+      "sr0b_3xtc": 1.04,
+      "corr_v9": 0.95
+    },
+    "P439A: FM4_0MOM_V9 (0% Price Mom!!)": {
+      "raw_10y": 0.98,
+      "raw_cagr": 23.36,
+      "sr0b_is": 0.99,
+      "sr0b_oos": 1.25,
+      "sr0b_10y": 1.12,
+      "sr0b_3xtc": 0.93,
+      "corr_v9": 0.7
+    },
+    "P440A: PURE Chordia -CV(DollarVol)": {
+      "raw_10y": 0.35,
+      "raw_cagr": 7.42,
+      "sr0b_is": 0.1,
+      "sr0b_oos": -0.81,
+      "sr0b_10y": -0.37,
+      "sr0b_3xtc": -0.81,
+      "corr_v9": -0.06
+    },
+    "P440B: V9 + 10% Chordia -CV(DVol)": {
+      "raw_10y": 1.24,
+      "raw_cagr": 29.81,
+      "sr0b_is": 1.47,
+      "sr0b_oos": 1.46,
+      "sr0b_10y": 1.47,
+      "sr0b_3xtc": 1.23,
+      "corr_v9": 0.95
+    }
+  },
+  "phase443_stock_weighting": {
+    "BENCH: Score^2 / SemiVol63": {
+      "raw_10y": 1.3,
+      "raw_cagr": 32.37,
+      "raw_mdd": -28.12,
+      "sr0b_is": 1.42,
+      "sr0b_oos": 1.55,
+      "sr0b_10y": 1.49,
+      "sr0b_3xtc": 1.27
+    },
+    "W1: 1/15 Equal-Weight": {
+      "raw_10y": 1.2,
+      "raw_cagr": 30.29,
+      "raw_mdd": -28.11,
+      "sr0b_is": 1.45,
+      "sr0b_oos": 1.37,
+      "sr0b_10y": 1.41,
+      "sr0b_3xtc": 1.21
+    },
+    "W2: Pure 1/SemiVol63": {
+      "raw_10y": 1.18,
+      "raw_cagr": 28.11,
+      "raw_mdd": -28.21,
+      "sr0b_is": 1.47,
+      "sr0b_oos": 1.2,
+      "sr0b_10y": 1.33,
+      "sr0b_3xtc": 1.11
+    },
+    "W3: Stock-Level HRP (126d Cov)": {
+      "raw_10y": 1.17,
+      "raw_cagr": 26.22,
+      "raw_mdd": -27.36,
+      "sr0b_is": 1.47,
+      "sr0b_oos": 1.15,
+      "sr0b_10y": 1.31,
+      "sr0b_3xtc": 1.06
+    },
+    "W4: Stock-Level Meucci MAX-ENB (LW25)": {
+      "raw_10y": 1.16,
+      "raw_cagr": 26.06,
+      "raw_mdd": -26.83,
+      "sr0b_is": 1.35,
+      "sr0b_oos": 1.21,
+      "sr0b_10y": 1.28,
+      "sr0b_3xtc": 1.02
+    }
+  },
+  "phase444_sector_hedge": {
+    "BENCH: 100% RSP Hedge (Law #10)": {
+      "sr0b_is": 1.42,
+      "sr0b_oos": 1.55,
+      "sr0b_10y": 1.49,
+      "sr0b_3xtc": 1.27,
+      "mdd_pct": -4.03
+    },
+    "H1: 100% Exact Sector-Matched SPDR": {
+      "sr0b_is": 0.79,
+      "sr0b_oos": 1.56,
+      "sr0b_10y": 1.19,
+      "sr0b_3xtc": 0.91,
+      "mdd_pct": -4.28
+    },
+    "H2: 50% RSP + 50% Sector-Matched SPDR": {
+      "sr0b_is": 1.1,
+      "sr0b_oos": 1.63,
+      "sr0b_10y": 1.38,
+      "sr0b_3xtc": 1.13,
+      "mdd_pct": -3.69
+    },
+    "H3: 100% SPY Cap-Weighted Hedge": {
+      "sr0b_is": 1.07,
+      "sr0b_oos": 1.52,
+      "sr0b_10y": 1.3,
+      "sr0b_3xtc": 1.04,
+      "mdd_pct": -3.87
+    }
+  }
+}
