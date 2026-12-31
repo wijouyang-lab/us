@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T05:36:15Z",
+  "generated_at": "2026-12-31T05:50:57Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,15 +16,15 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 11,
+    "关税贸易": 10,
     "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 22,
+  "high_impact_count": 21,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
     {
@@ -42,22 +42,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普从1月1日起对进口精炼铜征收15%的关税 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "NPR",
-      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
-      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
-      "published_at": "2026-12-30T20:30:00Z",
-      "date": "2026-12-30",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
     },
     {
       "category": "fed_monetary",
@@ -319,6 +303,21 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The American Presidency Project",
+      "title": "Digest of Other White House Announcements - The American Presidency Project",
+      "summary": "Digest of Other White House Announcements The American Presidency Project",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNWpGbi11SWdBTjVuSWNEMHM0TkxkVUdLQU9GSXJGNGR5eWlCM0F0VlpBV0pzUmF1V0U5Q2NhQ3J1Wl9ILTBTNHJFWEpVUWRxdzk4TU1aS3Q4WS1kb1luTGh6djd3cGI4cWlsZWVRQldWNjRDeHN1TXdZTUdVTXpjbmxNNEVtcWVFMmlFTzkxcw?oc=5",
+      "published_at": "2026-12-18T08:00:00Z",
+      "date": "2026-12-18",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "其他白宫公告摘要 - 美国总统项目"
     },
     {
       "category": "whitehouse_tariff",
