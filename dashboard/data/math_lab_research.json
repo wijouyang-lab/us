@@ -275,47 +275,6 @@
       "verdict": "DEFENSIVE_OBSERVE_ONLY"
     },
     {
-      "id": "M7_BLACK_LITTERMAN",
-      "name_zh": "Black-Litterman 贝叶斯后验（RMT-HRP先验 × 卡尔曼宏观观点）",
-      "is_benchmark": false,
-      "is_2007_2021": {
-        "return_pct": 77.48,
-        "cagr_pct": 4.01,
-        "sharpe": 0.695,
-        "mdd_pct": -10.26,
-        "vol_pct": 4.88,
-        "calmar": 0.391,
-        "ann_turnover": 3.56
-      },
-      "oos_2022_2026": {
-        "return_pct": 16.03,
-        "cagr_pct": 3.06,
-        "sharpe": -0.227,
-        "mdd_pct": -6.62,
-        "vol_pct": 3.87,
-        "calmar": 0.462,
-        "ann_turnover": 3.65
-      },
-      "full_2007_2026": {
-        "return_pct": 104.7,
-        "cagr_pct": 3.74,
-        "sharpe": 0.491,
-        "mdd_pct": -10.26,
-        "vol_pct": 4.64,
-        "calmar": 0.364,
-        "ann_turnover": 3.57
-      },
-      "stress_2008_pct": 15.96,
-      "stress_2022_pct": -4.31,
-      "latest_weights_pct": {
-        "GLD": 1.5,
-        "TLT": 34.9,
-        "UUP": 22.7,
-        "SHY": 38.9
-      },
-      "verdict": "DEFENSIVE_OBSERVE_ONLY"
-    },
-    {
       "id": "M8_META_ORTHO",
       "name_zh": "五合一纯数学非价量超级集成（M1+M4+M5+M6+M7 等权）",
       "is_benchmark": false,
@@ -536,20 +495,6 @@
       "calmar": 2.471
     },
     {
-      "combo": "80% X16_THERM + 20% M7_BLACK_LITTERMAN",
-      "math_leg": "M7_BLACK_LITTERMAN",
-      "corr_with_x16": 0.481,
-      "sharpe_delta": -0.063,
-      "mdd_delta": 1.14,
-      "calmar_delta": 0.071,
-      "promoted": false,
-      "return_pct": 76.4,
-      "cagr_pct": 12.02,
-      "sharpe": 0.925,
-      "mdd_pct": -5.07,
-      "calmar": 2.372
-    },
-    {
       "combo": "80% X16_THERM + 20% M8_META_ORTHO",
       "math_leg": "M8_META_ORTHO",
       "corr_with_x16": 0.41,
@@ -563,5 +508,14 @@
       "mdd_pct": -5.21,
       "calmar": 2.431
     }
-  ]
+  ],
+  "inflation_audit": {
+    "audited_at": "2026-12-31T05:54:38Z",
+    "benchmark": "Official BLS US CPI-U (CPIAUCSL)",
+    "cpi_20y_annual_pct": 2.4,
+    "cpi_5y_oos_2022_2026_pct": 4.24,
+    "pruned_strategies": {
+      "M7_BLACK_LITTERMAN": "5Y OOS (2022-2026) CAGR 3.06% < 4.24% CPI"
+    }
+  }
 }

@@ -69,20 +69,6 @@
       "prob_5y_loss": 5.98
     },
     {
-      "name": "ETF3: SPDR_SEC_TOP3_Q (0-Beta BSC)",
-      "is_sr": 0.21,
-      "oos_sr": -0.07,
-      "full_sr": 0.07,
-      "cagr_pct": 2.7,
-      "mdd_pct": -6.4,
-      "calmar": 0.43,
-      "dsr_pct": 0.5,
-      "win_years": "8/10",
-      "std_p_gt20": 0.04,
-      "crisis25x_p95_dd": -10.95,
-      "prob_5y_loss": 5.74
-    },
-    {
       "name": "ETF4: 50% SPDR_SEC_Q + 50% CRISIS",
       "is_sr": 0.76,
       "oos_sr": 0.57,
@@ -194,5 +180,12 @@
       "crisis25x_p95_dd": -11.62,
       "prob_5y_loss": 0.0
     }
-  ]
+  ],
+  "inflation_audit": {
+    "audited_at": "2026-12-31T05:54:38Z",
+    "benchmark": "Official BLS US CPI-U (2017-2026 3.33%/yr)",
+    "pruned_strategies": {
+      "ETF3: SPDR_SEC_TOP3_Q (0-Beta BSC)": "10Y CAGR 2.70% < 3.33% CPI (OOS SR -0.07)"
+    }
+  }
 }

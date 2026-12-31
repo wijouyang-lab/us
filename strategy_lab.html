@@ -105,13 +105,13 @@
 <section class="card" id="schoolsArenaCard">
   <div class="card-h">
     <div>
-      <h2>🏛️ 全球 55 大投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
-      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/马科维茨最小相关/5大传奇官方13F克隆/美债利率曲线宏观/Blitz残差/真零贝塔对冲/实资产防贬值/AQR/塔勒布 vs 自研量化 10 年同口径对比…</div>
+      <h2 id="schoolsArenaHeading">🏛️ 全球 72 大跑赢通胀投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）</h2>
+      <div class="muted small" id="schoolsArenaMeta">正在加载巴菲特/格林布拉特/马科维茨最小相关/5大传奇官方13F克隆/美债利率曲线宏观/Blitz残差/真零贝塔对冲/实资产防贬值/AQR/塔勒布 vs 自研量化 10 年同口径对比（已剔除跑输同期美国 CPI 通胀策略）…</div>
     </div>
     <div id="schoolsArenaTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ctrl-btn on" data-sa="overview">📊 10年全景擂台 (55)</button>
+      <button type="button" class="ctrl-btn on" data-sa="overview" id="saOverviewBtn">📊 10年全景擂台 (72)</button>
       <button type="button" class="ctrl-btn" data-sa="profiles">🧭 打法公式与优缺点</button>
-      <button type="button" class="ctrl-btn" data-sa="synergy">🧩 跨流派融合精选 (16)</button>
+      <button type="button" class="ctrl-btn" data-sa="synergy" id="saSynergyBtn">🧩 跨流派融合精选 (26)</button>
       <button type="button" class="ctrl-btn" data-sa="buffett">💎 八大选股/13F实单 &amp; 60/40</button>
       <button type="button" class="ctrl-btn" data-sa="dcf">📐 12强活公式 DCF 估值台</button>
       <button type="button" class="ctrl-btn" data-sa="allocator">⚖️ 多流派实战分配器</button>
@@ -816,8 +816,16 @@ function initCurveChart(race){
     const bHold=arenaData.buffett_live_holdings||[];
     const cHold=arenaData.cannibal_live_holdings||[];
     const bBlend=arenaData.blend_60_40_live_snapshot||{};
+    const saHead=document.getElementById('schoolsArenaHeading');
+    if(saHead) saHead.textContent=`🏛️ 全球 ${rows.length} 大跑赢通胀投资流派 vs 自研量化 · 10 年同台真实擂台（2017–2026）`;
+    const saOvBtn=document.getElementById('saOverviewBtn');
+    if(saOvBtn) saOvBtn.textContent=`📊 10年全景擂台 (${rows.length})`;
+    const saSynBtn=document.getElementById('saSynergyBtn');
+    if(saSynBtn) saSynBtn.textContent=`🧩 跨流派融合精选 (${syns.length})`;
     if(metaEl){
-      metaEl.textContent=`同口径 10 年真实行情 (${arenaData.window||'2017–2026'}) · 严格 T+1 + 20bps 滑点 + SEC EDGAR PIT 官方财报 · 含巴菲特 Top-20 实时跟踪与 AAPL/MSFT/NVDA 活公式 DCF`;
+      const ia=arenaData.inflation_audit;
+      const cpiNote=ia?` · 已强制淘汰 ${ia.pruned_count||4} 条跑输同期美国 CPI 通胀策略 (10Y≥${ia.cpi_10y_2017_2026_pct||3.33}% & 5Y OOS≥${ia.cpi_5y_oos_2022_2026_pct||4.24}%)`:'';
+      metaEl.textContent=`同口径 10 年真实行情 (${arenaData.window||'2017–2026'}) · 严格 T+1 + 20bps 滑点 + SEC EDGAR PIT 官方财报${cpiNote}`;
     }
     if(kpiEl){
       const bestNonQuant=rows.filter(r=>r.group!=='OUR_QUANT'&&r.group!=='BENCHMARK').sort((a,b)=>(b.full_sharpe||0)-(a.full_sharpe||0))[0]||{};

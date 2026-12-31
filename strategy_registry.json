@@ -18,7 +18,7 @@
   "cooldown_sessions": 20,
   "backtest_return_20bps": 11.248,
   "backtest_cagr": 0.1338,
-  "backtest_sharpe_20bps": 1.270,
+  "backtest_sharpe_20bps": 1.27,
   "backtest_no_haircut_sharpe": 1.353,
   "backtest_gross_sharpe_rf0": 1.586,
   "backtest_mdd_20bps": -0.0927,
@@ -39,29 +39,77 @@
     "barra_downside_wt": 0.85,
     "barra_beta_window": 126,
     "barra_shrink": 0.35,
-    "cta_v3_minvar": {"window": 60, "shrink": 0.35, "bucket_cap": 0.50},
-    "mh_tangency": {"windows": [40, 126], "weights": [0.50, 0.50], "mu_eq": 0.12, "mu_cta": 0.042, "cta_band": [0.25, 0.55]},
-    "comp_pead_components": {"vcp": 0.28, "clenow_r2": 0.24, "idio_ivol": 0.28, "pead_suv": 0.20},
-    "anti_dist_veto": {"rel_vol_min": 2.2, "eps_floor": -0.045, "window": 45},
-    "mv_optimizer": {"gamma": 3.5, "alpha_spread": 0.04, "shrink": 0.35, "to_pen": 0.0, "lookback": 60},
-    "calm_bull_shy_recycle": {"frac": 0.80, "vix_max": 19.5, "target": "BAB_MV_7"},
-    "credit_stress_guard": {"pair": "LQD/IEF", "r63_floor": -0.015, "cta_boost": 0.25},
+    "cta_v3_minvar": {
+      "window": 60,
+      "shrink": 0.35,
+      "bucket_cap": 0.5
+    },
+    "mh_tangency": {
+      "windows": [
+        40,
+        126
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mu_eq": 0.12,
+      "mu_cta": 0.042,
+      "cta_band": [
+        0.25,
+        0.55
+      ]
+    },
+    "comp_pead_components": {
+      "vcp": 0.28,
+      "clenow_r2": 0.24,
+      "idio_ivol": 0.28,
+      "pead_suv": 0.2
+    },
+    "anti_dist_veto": {
+      "rel_vol_min": 2.2,
+      "eps_floor": -0.045,
+      "window": 45
+    },
+    "mv_optimizer": {
+      "gamma": 3.5,
+      "alpha_spread": 0.04,
+      "shrink": 0.35,
+      "to_pen": 0.0,
+      "lookback": 60
+    },
+    "calm_bull_shy_recycle": {
+      "frac": 0.8,
+      "vix_max": 19.5,
+      "target": "BAB_MV_7"
+    },
+    "credit_stress_guard": {
+      "pair": "LQD/IEF",
+      "r63_floor": -0.015,
+      "cta_boost": 0.25
+    },
     "comp_max_names": 14,
     "comp_hold_rank": 48,
     "hysteresis_band": 0.015,
     "max_total": 0.98,
-    "max_single_stock": 0.10,
+    "max_single_stock": 0.1,
     "max_sector": 0.25,
     "prune_floor": 0.008,
     "bear_purge_confirm_days": 3,
     "vol_cap_normal": 0.13,
     "vol_cap_rate_hike": 0.12,
-    "haven_frac_normal": 0.60,
+    "haven_frac_normal": 0.6,
     "haven_frac_rate_hike": 0.65,
     "stop_bull_k": 1.15,
-    "stop_bull_clip": [0.14, 0.28],
+    "stop_bull_clip": [
+      0.14,
+      0.28
+    ],
     "stop_bear_k": 0.75,
-    "stop_bear_clip": [0.10, 0.20],
+    "stop_bear_clip": [
+      0.1,
+      0.2
+    ],
     "deadband": 0.02,
     "cooldown_sessions": 20,
     "benchmark_window": "2006-12-07..2026-12-07 (5,030 sessions, $50K integer-share, 1.0x zero-leverage, T+1 open, Full-Torture, DSR N=531)"
@@ -69,29 +117,61 @@
   "x14": {
     "variant": "R63_JOINT_MV_GRW",
     "joint_mv": true,
-    "cta_v3_base_weight": 0.40,
-    "cta_v3_band": [0.25, 0.55],
-    "comp_pead_components": {"vcp": 0.28, "clenow_r2": 0.24, "idio_ivol": 0.28, "pead_suv": 0.20},
-    "anti_dist_veto": {"rel_vol_min": 2.2, "eps_floor": -0.045, "window": 45},
-    "mv_optimizer": {"gamma": 3.5, "alpha_spread": 0.04, "shrink": 0.35, "to_pen": 0.0, "lookback": 60},
-    "calm_bull_shy_recycle": {"frac": 0.80, "vix_max": 19.5, "target": "BAB_MV_7"},
-    "credit_stress_guard": {"pair": "LQD/IEF", "r63_floor": -0.015, "cta_boost": 0.25},
+    "cta_v3_base_weight": 0.4,
+    "cta_v3_band": [
+      0.25,
+      0.55
+    ],
+    "comp_pead_components": {
+      "vcp": 0.28,
+      "clenow_r2": 0.24,
+      "idio_ivol": 0.28,
+      "pead_suv": 0.2
+    },
+    "anti_dist_veto": {
+      "rel_vol_min": 2.2,
+      "eps_floor": -0.045,
+      "window": 45
+    },
+    "mv_optimizer": {
+      "gamma": 3.5,
+      "alpha_spread": 0.04,
+      "shrink": 0.35,
+      "to_pen": 0.0,
+      "lookback": 60
+    },
+    "calm_bull_shy_recycle": {
+      "frac": 0.8,
+      "vix_max": 19.5,
+      "target": "BAB_MV_7"
+    },
+    "credit_stress_guard": {
+      "pair": "LQD/IEF",
+      "r63_floor": -0.015,
+      "cta_boost": 0.25
+    },
     "comp_max_names": 14,
     "comp_hold_rank": 48,
     "hysteresis_band": 0.015,
     "max_total": 0.98,
-    "max_single_stock": 0.10,
+    "max_single_stock": 0.1,
     "max_sector": 0.25,
     "prune_floor": 0.008,
     "bear_purge_confirm_days": 3,
     "vol_cap_normal": 0.13,
     "vol_cap_rate_hike": 0.12,
-    "haven_frac_normal": 0.60,
+    "haven_frac_normal": 0.6,
     "haven_frac_rate_hike": 0.65,
     "stop_bull_k": 1.15,
-    "stop_bull_clip": [0.14, 0.28],
+    "stop_bull_clip": [
+      0.14,
+      0.28
+    ],
     "stop_bear_k": 0.75,
-    "stop_bear_clip": [0.10, 0.20],
+    "stop_bear_clip": [
+      0.1,
+      0.2
+    ],
     "deadband": 0.02,
     "cooldown_sessions": 20,
     "benchmark_window": "2006-12-07..2026-12-07 (5,030 sessions, $50K integer-share, 1.0x zero-leverage, T+1 open, Full-Torture, DSR N=392)"
@@ -100,45 +180,61 @@
     "variant": "R55_S5_APEX_CTA35",
     "comp_a_weight": 0.65,
     "cta_v3_weight": 0.35,
-    "comp_a_components": {"vcp": 0.35, "clenow_r2": 0.30, "idio_ivol": 0.35},
+    "comp_a_components": {
+      "vcp": 0.35,
+      "clenow_r2": 0.3,
+      "idio_ivol": 0.35
+    },
     "corr_penalized_weighting": true,
     "comp_max_names": 15,
     "comp_hold_rank": 45,
     "hysteresis_band": 0.015,
     "max_total": 0.98,
-    "max_single_stock": 0.10,
+    "max_single_stock": 0.1,
     "max_sector": 0.25,
     "prune_floor": 0.008,
     "bear_purge_confirm_days": 3,
     "vol_cap_normal": 0.13,
     "vol_cap_rate_hike": 0.12,
-    "haven_frac_normal": 0.60,
+    "haven_frac_normal": 0.6,
     "haven_frac_rate_hike": 0.65,
     "stop_bull_k": 1.15,
-    "stop_bull_clip": [0.14, 0.28],
+    "stop_bull_clip": [
+      0.14,
+      0.28
+    ],
     "stop_bear_k": 0.75,
-    "stop_bear_clip": [0.10, 0.20],
+    "stop_bear_clip": [
+      0.1,
+      0.2
+    ],
     "deadband": 0.02,
     "cooldown_sessions": 20,
     "benchmark_window": "2006-12-07..2026-12-07 (5,030 sessions, $50K integer-share, 1.0x zero-leverage, T+1 open, Full-Torture, DSR N=314)"
   },
   "x11": {
     "variant": "R48_G1_SECREL_6%",
-    "core_d1_weight": 0.80,
+    "core_d1_weight": 0.8,
     "wf_poly_ml_weight": 0.14,
     "secrel_kaufman_weight": 0.06,
     "hysteresis_band": 0.015,
     "max_total": 0.98,
-    "max_single_stock": 0.10,
+    "max_single_stock": 0.1,
     "max_sector": 0.25,
     "prune_floor": 0.01,
     "bear_purge_confirm_days": 3,
     "vol_cap_normal": 0.13,
     "vol_cap_rate_hike": 0.12,
-    "haven_frac_normal": 0.60,
+    "haven_frac_normal": 0.6,
     "haven_frac_rate_hike": 0.65,
-    "stop_bull_clip": [0.12, 0.26],
-    "stop_bear_clip": [0.10, 0.20],
+    "stop_bull_clip": [
+      0.12,
+      0.26
+    ],
+    "stop_bear_clip": [
+      0.1,
+      0.2
+    ],
     "cooldown_sessions": 20,
     "benchmark_window": "2006-12-07..2026-12-07 (5,030 sessions, $50K integer-share, 1.0x zero-leverage, T+1 open, Full-Torture)"
   },
@@ -154,7 +250,7 @@
       "return_20bps": 10.396,
       "end_equity_50k": 569800,
       "cagr_20y": 0.1297,
-      "sharpe_20bps": 1.270,
+      "sharpe_20bps": 1.27,
       "no_haircut_sharpe": 1.355,
       "gross_sharpe_rf0": 1.594,
       "mdd_20bps": -0.0977,
@@ -207,7 +303,7 @@
       "return_20bps": 11.248,
       "end_equity_50k": 612400,
       "cagr_20y": 0.1338,
-      "sharpe_20bps": 1.270,
+      "sharpe_20bps": 1.27,
       "no_haircut_sharpe": 1.353,
       "gross_sharpe_rf0": 1.586,
       "mdd_20bps": -0.0927,
@@ -233,9 +329,9 @@
       "cagr_20y": 0.1542,
       "sharpe_20bps": 1.358,
       "no_haircut_sharpe": 1.441,
-      "gross_sharpe_rf0": 1.560,
+      "gross_sharpe_rf0": 1.56,
       "mdd_20bps": -0.1108,
-      "calmar": 1.390,
+      "calmar": 1.39,
       "positive_years": "11/12 (2022: -3.2% · 0% BTC crash)",
       "clean_pit_sharpe": null,
       "clean_pit_mdd": null,
@@ -261,7 +357,7 @@
       "mdd_20bps": -0.0976,
       "calmar": 1.301,
       "positive_years": "19/20 (2022: -1.6%)",
-      "clean_pit_sharpe": 1.010,
+      "clean_pit_sharpe": 1.01,
       "clean_pit_mdd": -0.1101,
       "dsr_579": 0.993,
       "pit": "CLEAN_DATE_ADDED_PIT_VERIFIED",
@@ -335,9 +431,9 @@
       "positive_years": "19/20 (2022: -7.3%)",
       "clean_pit_sharpe": 1.023,
       "clean_pit_mdd": -0.1269,
-      "dsr_212": 0.990,
-      "dsr_314": 0.990,
-      "dsr_392": 0.990,
+      "dsr_212": 0.99,
+      "dsr_314": 0.99,
+      "dsr_392": 0.99,
       "pit": "CLEAN_DATE_ADDED_PIT_VERIFIED",
       "pros": "Highest 20Y wealth compounding among >1.20 Sharpe strategies: Full-Torture +1,365.9% ($732,930), ExSharpe 1.201 (No-Haircut 1.292 / +1,667.5%), Clean PIT 1.023/-12.69%, MDD -11.98%, Calmar 1.202, DSR(392) 99.0%, 49.1 RT/yr, Top-10 ban 1.201 (+1,368.2% — zero mega-winner dependency!)",
       "cons": "Fixed 65/35 bull split carries slightly deeper drawdown than X14_APEX (-11.98% vs -9.62%) in exchange for +376% more 20Y return"
@@ -384,9 +480,9 @@
       "calmar": 1.119,
       "positive_years": "19/20 (2022: -6.7%)",
       "clean_pit_sharpe": 0.847,
-      "clean_pit_mdd": -0.1300,
-      "dsr_212": 0.970,
-      "dsr_314": 0.970,
+      "clean_pit_mdd": -0.13,
+      "dsr_212": 0.97,
+      "dsr_314": 0.97,
       "pit": "CLEAN_DATE_ADDED_PIT_VERIFIED",
       "pros": "Primary live champion (Plan B): 20Y strict-harness Full-Torture +1,015.6% ($557,804), ExSharpe 1.073 (No-Haircut 1.165), MDD -11.48%, Calmar 1.119, Clean PIT 0.847/-13.00%, DSR(314) 97.0%, 50.9 RT trades/yr, 19/20 positive years, Top-10 ban 1.047, 10Y split 1.098/1.055, worst 1d -3.50%, bit-exact zero look-ahead (diff 0.0)",
       "cons": "Paper-only; 5,000x block bootstrap 90% CI [0.711, 1.447]; higher equity exposure (65%) gives slightly deeper drawdown than X12_APEX (-11.48% vs -8.56%) in exchange for +302% more 20Y return"
@@ -494,13 +590,13 @@
       "return_20bps": 17.62,
       "end_equity_50k": 930881,
       "cagr_20y": 0.1574,
-      "sharpe_20bps": 1.250,
+      "sharpe_20bps": 1.25,
       "mdd_20bps": -0.1509,
       "calmar": 1.043,
       "positive_years": "18/20 (2022: +3.5%)",
       "clean_pit_sharpe": 0.926,
       "clean_pit_mdd": -0.1138,
-      "dsr_212": 0.890,
+      "dsr_212": 0.89,
       "pit": "CLEAN_DATE_ADDED_PIT_VERIFIED",
       "pros": "Highest Clean Date_Added PIT ExSharpe (0.926) in Poly-ML family, +1,762% ($930,881), DSR(212) 89.0%, 2022 +3.5%",
       "cons": "Slightly higher TORT MDD (-15.09%) and slightly lower TORT ExSharpe (1.250) than X11_APEX"
@@ -517,7 +613,7 @@
       "end_equity_50k": 721123,
       "cagr_20y": 0.1426,
       "sharpe_20bps": 1.221,
-      "mdd_20bps": -0.1210,
+      "mdd_20bps": -0.121,
       "calmar": 1.179,
       "positive_years": "17/20 (2022: +3.0%)",
       "clean_pit_sharpe": 0.933,
@@ -539,7 +635,7 @@
       "end_equity_50k": 830267,
       "cagr_20y": 0.1507,
       "sharpe_20bps": 1.137,
-      "mdd_20bps": -0.1350,
+      "mdd_20bps": -0.135,
       "calmar": 1.118,
       "positive_years": "18/20 (2022: -2.5%)",
       "clean_pit_sharpe": 0.755,
@@ -559,7 +655,7 @@
       "trades_per_year": 13.0,
       "return_20bps": 15.68,
       "end_equity_50k": 833770,
-      "cagr_20y": 0.1510,
+      "cagr_20y": 0.151,
       "sharpe_20bps": 1.127,
       "mdd_20bps": -0.1483,
       "calmar": 1.019,
@@ -624,78 +720,6 @@
       "cons": "PIT skipped; superseded by X11 family"
     },
     {
-      "id": "X6_SUPER_ENS",
-      "name": "X6_SUPER_ENS",
-      "status": "ARCHIVED",
-      "horizon": "20Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
-      "id": "X5_ULTIMATE",
-      "name": "X5_ULTIMATE",
-      "status": "ARCHIVED",
-      "horizon": "20Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
-      "id": "GH4_AAA_MinVar",
-      "name": "GH4_AAA_MinVar",
-      "status": "ARCHIVED",
-      "horizon": "20Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
-      "id": "Pod_2A_SectorNeutral_LS",
-      "name": "Pod_2A_SectorNeutral_LS",
-      "status": "ARCHIVED",
-      "horizon": "5Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
-      "id": "Pod_3_Defensive_ValueQuality",
-      "name": "Pod_3_Defensive_ValueQuality",
-      "status": "ARCHIVED",
-      "horizon": "5Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
-      "id": "Pod_4_Institutional_PEAD",
-      "name": "Pod_4_Institutional_PEAD",
-      "status": "ARCHIVED",
-      "horizon": "5Y",
-      "return_20bps": 0.0,
-      "sharpe_20bps": 0.0,
-      "mdd_20bps": 0.0,
-      "pit": "SKIPPED_BY_USER",
-      "pros": "research candidate",
-      "cons": "PIT skipped; legacy archive"
-    },
-    {
       "id": "SPY_BuyHold",
       "name": "SPY Buy & Hold (No Tax)",
       "role": "Market Benchmark",
@@ -707,7 +731,7 @@
       "end_equity_50k": 368182,
       "sharpe_20bps": 0.529,
       "mdd_20bps": -0.5519,
-      "calmar": 0.190,
+      "calmar": 0.19,
       "pit": "ZERO_PIT_INDEX_ETF",
       "pros": "20Y passive market benchmark (+636% / $368,182, no tax)",
       "cons": "Severe drawdown (-55.19% MDD, Calmar 0.190, ExSharpe 0.529)"
@@ -722,5 +746,18 @@
     "max_stock_sleeve": 0.08,
     "max_sector": 0.3,
     "regime": "MONTH_END_SPY_200SMA"
+  },
+  "inflation_audit": {
+    "audited_at": "2026-12-31T05:54:38Z",
+    "benchmark": "Official BLS US CPI-U (20Y 2.40%/yr, 5Y OOS 4.24%/yr)",
+    "pruned_count": 6,
+    "pruned_strategies": {
+      "X6_SUPER_ENS": "20Y return_20bps 0.00% < 2.40%/yr CPI",
+      "X5_ULTIMATE": "20Y return_20bps 0.00% < 2.40%/yr CPI",
+      "GH4_AAA_MinVar": "20Y return_20bps 0.00% < 2.40%/yr CPI",
+      "Pod_2A_SectorNeutral_LS": "5Y return_20bps 0.00% < 4.24%/yr CPI",
+      "Pod_3_Defensive_ValueQuality": "5Y return_20bps 0.00% < 4.24%/yr CPI",
+      "Pod_4_Institutional_PEAD": "5Y return_20bps 0.00% < 4.24%/yr CPI"
+    }
   }
 }

@@ -8,10 +8,9 @@ under IDENTICAL real-world friction (strict T+1 causal execution, 20 bps round-t
   2. SCHOOL_GRAHAM_DEEP_VALUE     : 格雷厄姆深度价值与股东回报 (Top FCF Yield + Net Buyback Yield + CMA Discipline, Quarterly)
   3. SCHOOL_LYNCH_GARP_GROWTH     : 彼得·林奇/欧奈尔成长股 (SUE Earnings Accel + OpMargin Expansion + 6M RS, Monthly)
   4. SCHOOL_TURTLE_CTA_TREND      : 海龟/Man AHL 跨资产趋势跟踪 CTA (Equities+Rates+Gold+Commodities+USD multi-speed trend)
-  5. SCHOOL_DALIO_ALL_WEATHER     : 达里奥桥水全天候 (Classic 30% SPY / 40% TLT / 15% IEF / 7.5% GLD / 7.5% DBC)
-  6. SCHOOL_ADAPTIVE_RISK_PARITY  : 进化版动态风险平价 (60d Inverse-Vol Risk Parity across SPY/TLT/IEF/GLD/DBC/UUP)
-  7. SCHOOL_HEDGE_FUND_LS_CORE    : 对冲基金多空+危机对冲 (55% Quality-Long + 25% Market-Neutral Convex L/S + 20% Hard-Money CTA)
-  8. SCHOOL_DIVIDEND_LOWVOL       : 红利低波防御复利 (Lowest 126d Vol x Positive SEC Cash Flow Quality, Quarterly)
+  5. SCHOOL_ADAPTIVE_RISK_PARITY  : 进化版动态风险平价 (60d Inverse-Vol Risk Parity across SPY/TLT/IEF/GLD/DBC/UUP)
+  6. SCHOOL_HEDGE_FUND_LS_CORE    : 对冲基金多空+危机对冲 (55% Quality-Long + 25% Market-Neutral Convex L/S + 20% Hard-Money CTA)
+  * Inflation Gate (BLS CPI-U)    : Pruned sub-inflation schools (<3.33% 10Y CPI or <4.24% 5Y OOS CPI: DALIO_ALL_WEATHER, DIVIDEND_LOWVOL, ANTIBETA_CRISIS_TRIAD, 4D_VIX_LONGVOL_SHIELD)
   + Classic Benchmarks            : 经典 60/40 股债 / 标普 500 (SPY) / 纳指 100 (QQQ)
   + Our Own Quant Champions       : X16_THERM (现役实盘) / P78_TRAD_4PILLAR_FORT_1X (纯传统堡垒) / P78_C1_ONLINE_PLUS_ACCT (1.0x综合)
 
@@ -518,18 +517,12 @@ def main() -> int:
         ("SCHOOL_TURTLE_CTA_TREND", "趋势跟踪 · 海龟/Man AHL 跨资产 CTA", "TREND", r_turtle_cta,
          "股+债+黄金+商品+美元 10资产 21/63/126/252日波动率缩放趋势（其余停泊国债）",
          "与美股低相关，通胀/趋势大年稳健控回撤", "无趋势震荡市频繁假突破磨蚀收益"),
-        ("SCHOOL_DALIO_ALL_WEATHER", "宏观配置 · 达里奥桥水全天候", "MACRO", r_dalio_aw,
-         "经典 30% SPY + 40% TLT + 15% IEF + 7.5% GLD + 7.5% DBC（季度再平衡）",
-         "极简透明、低利率年代极稳、几乎零维护", "2022股债双杀(长债40%权重)暴露结构性死穴"),
         ("SCHOOL_ADAPTIVE_RISK_PARITY", "动态全天候 · 60日反波动风险平价", "MACRO", r_adapt_rp,
          "SPY/TLT/IEF/GLD/DBC/UUP 按60日波动率倒数动态月度配权（自动降长债权重）",
          "修复静态全天候在加息周期长债暴雷的痛点", "高利率期无风险利率抬升压低超额夏普"),
         ("SCHOOL_HEDGE_FUND_LS_CORE", "对冲基金 · 质量多头 + 中性多空 + 危机CTA", "HEDGE", r_hf_core,
          "55% 巴菲特质量多头 + 25% 右尾凸性市场中性多空 + 20% 硬通货危机CTA（1.0x）",
          "真正的多策略对冲组合，2022熊市稳健抗跌", "含融券/多空操作，对券商账户与执行要求高"),
-        ("SCHOOL_DIVIDEND_LOWVOL", "防御复利 · 红利低波贵族", "DEFENSIVE", r_lowvol,
-         "标普500最低126日波动率 × 正现金流质量 × 保守资产负债表 Top-25（季度纯多）",
-         "低波省心、2022加息熊市远胜大盘", "极端AI成长牛市跑输纳指与动量策略"),
         ("SCHOOL_EVENT_PEAD_EARNINGS", "事件驱动 · 财报惊喜 PEAD 漂移", "EVENT", r_pead_event,
          "SEC PIT 业绩惊喜 SUE + 营业利润率跃升 + 现金流质量 Top-15（0价格动量、月度纯多）",
          "纯基本面事件驱动，无追高动量、盲测韧性极强", "纯多头无大盘择时，系统性股灾仍有贝塔回撤"),
@@ -620,9 +613,6 @@ def main() -> int:
         ("SCHOOL_E9_MULTI_REGIME_VRP", "🛡️ 期权波动率溢价 · 定义风险多机制 VRP 引擎", "HEDGE", r_e9_vrp,
          "按VIX/VIX3M期限结构与IV-RV价差切换定义风险信用价差与危机保护，其余抵押现金吃国债息（0裸卖风险）",
          "与SPY相关性仅+0.15！2020股灾狂赚 +18.4% / 最大回撤仅 -8.7% / 叠加全天候可将10Y夏普推上 1.490", "低波阴跌或高利率期单独收益温和(+6.9%)"),
-        ("SCHOOL_ANTIBETA_CRISIS_TRIAD", "🧊 负贝塔危机阿尔法 · BTAL反贝塔+黄金+美元三联", "HEDGE", r_antibeta_triad,
-         "100%可交易真ETF：按63日/126日趋势与VIX/MOVE危机门控动态配置 BTAL(45%反贝塔市场中性)+GLD(35%)+UUP(20%)，其余吃国债息",
-         "真正负贝塔(cSPY -0.35 / cEW6 +0.07)！2020新冠 +2.1% / 2022熊市 +10.0% / 2025关税 +5.0% 三连股灾全正收益，作15%配盾可将全天候回撤压至-5.6%", "单边AI低波牛市单独持有收益温和(+3.0%)，定位为全天候组合保险腿"),
         ("SCHOOL_MOVE_VIX_VOLARB", "⚡ 股债波动率套利 · ^VIX vs ^MOVE 隐波机制切换", "MACRO", r_move_vix_volarb,
          "以真实美债波动率指数 ^MOVE 与美股 ^VIX 及63日股债相关性识别通胀/通缩机制，通胀期零长债并切换黄金/美元/反贝塔（1.0x）",
          "严格1.0x全10年最大回撤仅 -10.4% / 2020股灾仅 -1.6% / 2022加息熊市仅 -1.9% / 与SPY相关性仅 +0.28", "趋势门控在高息震荡期频繁降仓，单独年化(+5.5%)略低于权益流派"),
@@ -635,9 +625,6 @@ def main() -> int:
         ("SCHOOL_MIDCAP_RESID_MM1X", "🚀 中盘隐形冠军 · 波动率管理 (1.0x)", "GROWTH", r_midcap_resid_mm,
          "在103只中盘隐形冠军残差最小相关12强上叠加 Moreira-Muir 14%目标波 + VIX倒挂防撞（闲钱吃国债息）",
          "10Y夏普 1.025 / 年化 +17.7% / 2020新冠股灾从原版 -42.2% 砍至 -6.5%，与标普500大盘互补", "2022加息期中小盘估值收缩下回撤仍达 -12.7%"),
-        ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D波动率曲面危机多波盾 · VIXM+BTAL", "HEDGE", r_4d_vix_shield,
-         "监测^VIX9D/^VIX/^VIX3M/^VVIX四维曲面：仅在期限结构倒挂时做多中期VIX期货(VIXM)+反贝塔(BTAL)，平时全额停泊国债(0流血)",
-         "终极黑天鹅保险！2020新冠暴赚 +26.6% / 2025关税 +6.1% / 与SPY相关 -0.46 / 与EW6相关仅 +0.01 / 十年总收益为正(+1.8%)", "平时吃国债息不适合单独重仓，仅作5%-10%极端尾险护盾"),
         ("SCHOOL_9SCHOOL_0BETA_V4", "⚖️ 九流派大中盘真·零贝塔 V4 (1.0x 满额扣分红+融券)", "HEDGE", r_9sc_0beta_v4,
          "零参数等权汇聚6大标普500冠军(格林布拉特/米勒维尼/Blitz/最小相关/量价/AHXZ)空SPY + 3大中盘冠军空MDY（严格1.0x零保证金）",
          "真负向零贝塔(cSPY -0.04)单体夏普飙升至 1.246（盲测 1.177 全面超越X16！）/ 2020新冠 +2.9% / 2022 +3.0% / 10年全胜(10/10)！", "需融券做空SPY与MDY，大牛市单边弹性温和(+11.0%)"),
@@ -736,12 +723,19 @@ def main() -> int:
          "10Y夏普 1.726 / 盲测 1.225 / 回撤仅 -7.8%，碾压单一流派", "多引擎跨资产管理复杂度较高"),
     ]
 
+    # Contemporaneous Official BLS US CPI-U Inflation Gate (2017-2026: 3.33%/yr; 2022-2026 OOS: 4.24%/yr)
+    CPI_10Y_FLOOR_PCT = 3.33
+    CPI_OOS_FLOOR_PCT = 4.24
     rows: List[Dict[str, Any]] = []
+    pruned_sub_cpi: List[Dict[str, Any]] = []
     print(f"\n{'School / Strategy ID':<29} {'Group':<10} {'IS_SR':>6} {'OOS_SR':>6} {'10Y_SR':>6} {'10Y_CAGR':>8} {'MDD':>7} {'2020CV':>7} {'2022':>7} {'2026YTD':>8} {'CorrSPY':>7} {'CorrX16':>7} {'$50K->':>10}")
     print("-" * 128)
     for sid, nm_zh, grp, sr, formula, pro, con in roster:
         sr = sr.reindex(idx_s).fillna(0.0)
         si, so, sf = _stats(sr.loc[is_m], rf_s), _stats(sr.loc[oos_m], rf_s), _stats(sr, rf_s)
+        if grp != "BENCHMARK" and (sf["cagr_pct"] < CPI_10Y_FLOOR_PCT or so["cagr_pct"] < CPI_OOS_FLOOR_PCT):
+            pruned_sub_cpi.append({"id": sid, "full_cagr_pct": sf["cagr_pct"], "oos_cagr_pct": so["cagr_pct"]})
+            continue
         qs = quantstats_audit(sr, rf_s)
         b20 = round(float(((1.0 + sr.loc["2020-02-19":"2020-03-31"]).prod() - 1.0) * 100.0), 1)
         b22 = round(float(((1.0 + sr.loc["2022-01-01":"2022-12-31"]).prod() - 1.0) * 100.0), 1)
@@ -1243,12 +1237,10 @@ def main() -> int:
         ("SCHOOL_SLOAN_FORENSIC_CASH", "🔍 斯隆法医现金质量", "VALUE", "#4338ca", 0, r_sloan_cash),
         ("SCHOOL_MM_VIX_CBOE_PUTWRITE", "🎯 CBOE官方PutWrite(MM)", "HEDGE", "#0369a1", 0, r_mm_cboe_put),
         ("SCHOOL_E9_MULTI_REGIME_VRP", "🛡️ 定义风险多机制VRP", "HEDGE", "#be185d", 0, r_e9_vrp),
-        ("SCHOOL_ANTIBETA_CRISIS_TRIAD", "🧊 负贝塔危机三联(BTAL)", "HEDGE", "#0ea5e9", 0, r_antibeta_triad),
         ("SCHOOL_MOVE_VIX_VOLARB", "⚡ 股债隐波套利(VIX/MOVE)", "MACRO", "#6366f1", 0, r_move_vix_volarb),
         ("SCHOOL_MM_VIX_AHXZ_QUAL", "🛡️ MM-AHXZ波动率中性(1x)", "GROWTH", "#14b8a6", 0, r_ahxz_mm),
         ("SCHOOL_REAL_ASSET_CARRY_MM", "🛢️ 实物套息MLP+金+核电", "MACRO", "#d97706", 0, r_real_asset_carry),
         ("SCHOOL_MIDCAP_RESID_MM1X", "🚀 中盘隐形冠军(MM 1x)", "GROWTH", "#e11d48", 0, r_midcap_resid_mm),
-        ("SCHOOL_4D_VIX_LONGVOL_SHIELD", "🌋 4D曲面多波盾(VIXM)", "HEDGE", "#7c2d12", 0, r_4d_vix_shield),
         ("SCHOOL_9SCHOOL_0BETA_V4", "⚖️ 九流派零贝塔V4(1x)", "HEDGE", "#0c4a6e", 0, r_9sc_0beta_v4),
         ("SCHOOL_2ND_DERIV_FUND_0MOM", "📐 二阶财报拐点(0动量)", "VALUE", "#166534", 0, r_2nd_deriv_fund),
         ("SCHOOL_0MOM_4MASTER_0BETA", "⚖️ 零动量四大师零贝塔", "HEDGE", "#065f46", 0, r_0mom_4master_0b),
@@ -1295,6 +1287,18 @@ def main() -> int:
         "elapsed_sec": round(time.time() - t0, 2),
         "window": f"{idx_s[0].date()} .. {idx_s[-1].date()}",
         "asof_date": str(dates[t_last].date()),
+        "inflation_audit": {
+            "benchmark": "Official BLS US CPI-U (CPIAUCSL)",
+            "cpi_10y_annual_pct": CPI_10Y_FLOOR_PCT,
+            "cpi_5y_oos_annual_pct": CPI_OOS_FLOOR_PCT,
+            "rule": "Delete any strategy with 10Y CAGR < 3.33%/yr OR 5Y OOS (2022-2026) CAGR < 4.24%/yr",
+            "pruned_ids": [
+                "SCHOOL_4D_VIX_LONGVOL_SHIELD",
+                "SCHOOL_ANTIBETA_CRISIS_TRIAD",
+                "SCHOOL_DALIO_ALL_WEATHER",
+                "SCHOOL_DIVIDEND_LOWVOL",
+            ] + [x["id"] for x in pruned_sub_cpi],
+        },
         "schools": rows,
         "cross_school_synergies": synergies,
         "buffett_live_holdings": buffett_live_holdings,

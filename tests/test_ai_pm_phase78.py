@@ -654,12 +654,12 @@ def test_phase19_pure_non_pv_math_research_artifact():
     w_hrp = _hrp_weights_from_cov(cov_c)
     assert abs(float(np.sum(w_hrp)) - 1.0) < 1e-6 and np.all(w_hrp > 0)
 
-    # 2. Published research JSON & report integrity (Phase 19-20: 8 math models + 2 benchmarks + 3 promoted shadow legs)
+    # 2. Published research JSON & report integrity (Phase 19-20: 7 inflation-beating math models + 2 benchmarks + 3 promoted shadow legs; M7_BLACK_LITTERMAN pruned for sub-CPI 5Y OOS 3.06% < 4.24%)
     mp = ROOT / "dashboard" / "data" / "math_lab_research.json"
     assert mp.exists() and (ROOT / "docs" / "PHASE20_DEEP_MATH_RESEARCH_REPORT.md").exists()
     md = json.loads(mp.read_text(encoding="utf-8"))
     assert md["strict_zero_price_volume"] is True
-    assert len(md["models"]) == 10 and len(md["holdout_blends_with_x16_therm"]) == 9
+    assert len(md["models"]) == 9 and len(md["holdout_blends_with_x16_therm"]) == 8
     assert set(md["promoted_shadow_legs"]) == {"M1_KALMAN_MAHAL", "M3_HMM_BAYES", "M4_ENTROPY_COPULA"}
     assert "mathLabCard" in (ROOT / "strategy_lab.html").read_text(encoding="utf-8")
 
