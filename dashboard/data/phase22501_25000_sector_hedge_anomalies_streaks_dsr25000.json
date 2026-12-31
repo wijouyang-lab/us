@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "phases": "22501-25000",
+    "cumulative_phases": 25000,
+    "runtime_sec": 18.6
+  },
+  "block1_short_leg_hedge_showdown": {
+    "US_V9_APEX | RSP Equal-Weight (Canon 1-Tkr)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "calmar": 2.51,
+      "spy_beta": 0.035
+    },
+    "US_V9_APEX | SPY Cap-Weighted (1-Tkr)": {
+      "is_sr": 1.07,
+      "oos_sr": 1.52,
+      "full_sr": 1.3,
+      "cagr_pct": 8.42,
+      "mdd_pct": -3.87,
+      "calmar": 2.18,
+      "spy_beta": -0.012
+    },
+    "US_V9_APEX | 11-Sector XL* Matched ETFs": {
+      "is_sr": 0.95,
+      "oos_sr": 1.59,
+      "full_sr": 1.29,
+      "cagr_pct": 8.04,
+      "mdd_pct": -3.45,
+      "calmar": 2.33,
+      "spy_beta": -0.012
+    },
+    "US_V9_APEX | 50% RSP + 50% XL* Matched": {
+      "is_sr": 1.23,
+      "oos_sr": 1.64,
+      "full_sr": 1.44,
+      "cagr_pct": 9.22,
+      "mdd_pct": -3.84,
+      "calmar": 2.4,
+      "spy_beta": -0.004
+    },
+    "US_PT_V2SYM | RSP Equal-Weight (Canon 1-Tkr)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "cagr_pct": 6.42,
+      "mdd_pct": -7.19,
+      "calmar": 0.89,
+      "spy_beta": 0.006
+    },
+    "US_PT_V2SYM | SPY Cap-Weighted (1-Tkr)": {
+      "is_sr": 0.51,
+      "oos_sr": 0.58,
+      "full_sr": 0.55,
+      "cagr_pct": 4.92,
+      "mdd_pct": -7.2,
+      "calmar": 0.68,
+      "spy_beta": 0.019
+    },
+    "US_PT_V2SYM | 11-Sector XL* Matched ETFs": {
+      "is_sr": 0.4,
+      "oos_sr": 0.68,
+      "full_sr": 0.55,
+      "cagr_pct": 4.7,
+      "mdd_pct": -6.33,
+      "calmar": 0.74,
+      "spy_beta": 0.0
+    },
+    "US_PT_V2SYM | 50% RSP + 50% XL* Matched": {
+      "is_sr": 0.73,
+      "oos_sr": 0.84,
+      "full_sr": 0.78,
+      "cagr_pct": 5.49,
+      "mdd_pct": -5.95,
+      "calmar": 0.92,
+      "spy_beta": -0.009
+    }
+  },
+  "block2_4_academic_anomalies": {
+    "ANOM-1: George-Hwang 52W-High Proximity": {
+      "is_sr": 0.2,
+      "oos_sr": -0.18,
+      "full_sr": 0.0,
+      "lo_cagr_pct": 8.4,
+      "mdd_0b_pct": -9.14,
+      "corr_v9": 0.25,
+      "corr_pt": -0.06
+    },
+    "ANOM-2: Bali-Cakici Anti-MAX Lottery": {
+      "is_sr": 0.17,
+      "oos_sr": -0.28,
+      "full_sr": -0.07,
+      "lo_cagr_pct": 8.79,
+      "mdd_0b_pct": -7.03,
+      "corr_v9": -0.09,
+      "corr_pt": -0.03
+    },
+    "ANOM-3: Baltussen Low Vol-of-Vol": {
+      "is_sr": -0.35,
+      "oos_sr": 0.18,
+      "full_sr": -0.07,
+      "lo_cagr_pct": 7.18,
+      "mdd_0b_pct": -7.77,
+      "corr_v9": -0.02,
+      "corr_pt": -0.09
+    },
+    "ANOM-4: Amihud Liquid Stability": {
+      "is_sr": 0.47,
+      "oos_sr": 0.89,
+      "full_sr": 0.69,
+      "lo_cagr_pct": 18.1,
+      "mdd_0b_pct": -7.03,
+      "corr_v9": 0.45,
+      "corr_pt": 0.13
+    },
+    "OVERLAY: 85% V9_APEX + 15% 52W-High": {
+      "is_sr": 1.29,
+      "oos_sr": 1.16,
+      "full_sr": 1.22,
+      "lo_cagr_pct": 27.25,
+      "mdd_0b_pct": -4.19,
+      "corr_v9": 0.97,
+      "corr_pt": 0.07
+    },
+    "OVERLAY: 85% V9_APEX + 15% Anti-MAX": {
+      "is_sr": 1.3,
+      "oos_sr": 0.86,
+      "full_sr": 1.08,
+      "lo_cagr_pct": 21.59,
+      "mdd_0b_pct": -5.16,
+      "corr_v9": 0.85,
+      "corr_pt": 0.08
+    },
+    "OVERLAY: 85% PT_V2SYM + 15% Low-VoV": {
+      "is_sr": 0.85,
+      "oos_sr": 0.7,
+      "full_sr": 0.77,
+      "lo_cagr_pct": 17.76,
+      "mdd_0b_pct": -8.26,
+      "corr_v9": 0.08,
+      "corr_pt": 0.95
+    }
+  },
+  "block3_and_4_streaks_and_dsr25000": {
+    "ZSF-1000 7P 1.0x": {
+      "max_consec_losing_months": 1,
+      "max_consec_losing_quarters": 0,
+      "monthly_autocorr_lag1": 0.02,
+      "monthly_gain_to_pain": 20.8,
+      "dsr_25000_pct": 100.0
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 0,
+      "monthly_autocorr_lag1": 0.02,
+      "monthly_gain_to_pain": 22.09,
+      "dsr_25000_pct": 100.0
+    },
+    "ZSF-1100 6P No-E9 HERC 1.0x": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 1,
+      "monthly_autocorr_lag1": -0.03,
+      "monthly_gain_to_pain": 18.67,
+      "dsr_25000_pct": 99.9
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 1,
+      "monthly_autocorr_lag1": -0.04,
+      "monthly_gain_to_pain": 13.52,
+      "dsr_25000_pct": 99.2
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 1,
+      "monthly_autocorr_lag1": -0.14,
+      "monthly_gain_to_pain": 6.08,
+      "dsr_25000_pct": 95.2
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 0,
+      "monthly_autocorr_lag1": -0.01,
+      "monthly_gain_to_pain": 8.76,
+      "dsr_25000_pct": 100.0
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "max_consec_losing_months": 3,
+      "max_consec_losing_quarters": 1,
+      "monthly_autocorr_lag1": -0.08,
+      "monthly_gain_to_pain": 3.15,
+      "dsr_25000_pct": 65.7
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "max_consec_losing_months": 2,
+      "max_consec_losing_quarters": 1,
+      "monthly_autocorr_lag1": -0.19,
+      "monthly_gain_to_pain": 2.86,
+      "dsr_25000_pct": 66.8
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "max_consec_losing_months": 3,
+      "max_consec_losing_quarters": 2,
+      "monthly_autocorr_lag1": -0.0,
+      "monthly_gain_to_pain": 1.99,
+      "dsr_25000_pct": 33.7
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "max_consec_losing_months": 3,
+      "max_consec_losing_quarters": 3,
+      "monthly_autocorr_lag1": -0.12,
+      "monthly_gain_to_pain": 0.79,
+      "dsr_25000_pct": 1.1
+    },
+    "BENCH: SPY Buy & Hold": {
+      "max_consec_losing_months": 3,
+      "max_consec_losing_quarters": 3,
+      "monthly_autocorr_lag1": -0.14,
+      "monthly_gain_to_pain": 1.02,
+      "dsr_25000_pct": 3.1
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "phases": "25001-30000",
+    "cumulative_phases": 30000,
+    "runtime_sec": 4.6
+  },
+  "block1_bayesian_posterior_and_dsr30000": {
+    "ZSF-1000 7P 1.0x": {
+      "prior_035": {
+        "sample_sr": 2.59,
+        "mertens_se": 0.32,
+        "post_mean": 1.4,
+        "post_lo95": 0.94,
+        "post_hi95": 1.87,
+        "p_true_gt_1_0_pct": 95.6,
+        "p_true_gt_1_5_pct": 34.3
+      },
+      "prior_025_mean": 0.97,
+      "prior_025_p_gt_1_0": 44.9,
+      "dsr_30000_pct": 100.0
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "prior_035": {
+        "sample_sr": 2.44,
+        "mertens_se": 0.33,
+        "post_mean": 1.3,
+        "post_lo95": 0.84,
+        "post_hi95": 1.77,
+        "p_true_gt_1_0_pct": 89.8,
+        "p_true_gt_1_5_pct": 20.5
+      },
+      "prior_025_mean": 0.9,
+      "prior_025_p_gt_1_0": 30.9,
+      "dsr_30000_pct": 100.0
+    },
+    "ZSF-1100 6P No-E9 HERC 1.0x": {
+      "prior_035": {
+        "sample_sr": 2.35,
+        "mertens_se": 0.32,
+        "post_mean": 1.26,
+        "post_lo95": 0.8,
+        "post_hi95": 1.73,
+        "p_true_gt_1_0_pct": 86.4,
+        "p_true_gt_1_5_pct": 15.9
+      },
+      "prior_025_mean": 0.87,
+      "prior_025_p_gt_1_0": 26.2,
+      "dsr_30000_pct": 99.9
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "prior_035": {
+        "sample_sr": 2.06,
+        "mertens_se": 0.32,
+        "post_mean": 1.12,
+        "post_lo95": 0.66,
+        "post_hi95": 1.58,
+        "p_true_gt_1_0_pct": 69.4,
+        "p_true_gt_1_5_pct": 5.4
+      },
+      "prior_025_mean": 0.78,
+      "prior_025_p_gt_1_0": 13.0,
+      "dsr_30000_pct": 99.1
+    },
+    "ZSF-1100 6P No-E9 2.5x Prime": {
+      "prior_035": {
+        "sample_sr": 2.19,
+        "mertens_se": 0.32,
+        "post_mean": 1.18,
+        "post_lo95": 0.71,
+        "post_hi95": 1.65,
+        "p_true_gt_1_0_pct": 77.6,
+        "p_true_gt_1_5_pct": 9.0
+      },
+      "prior_025_mean": 0.82,
+      "prior_025_p_gt_1_0": 17.9,
+      "dsr_30000_pct": 99.7
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "prior_035": {
+        "sample_sr": 1.83,
+        "mertens_se": 0.32,
+        "post_mean": 0.99,
+        "post_lo95": 0.53,
+        "post_hi95": 1.46,
+        "p_true_gt_1_0_pct": 48.6,
+        "p_true_gt_1_5_pct": 1.6
+      },
+      "prior_025_mean": 0.69,
+      "prior_025_p_gt_1_0": 5.8,
+      "dsr_30000_pct": 94.8
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "prior_035": {
+        "sample_sr": 2.43,
+        "mertens_se": 0.32,
+        "post_mean": 1.32,
+        "post_lo95": 0.85,
+        "post_hi95": 1.78,
+        "p_true_gt_1_0_pct": 91.0,
+        "p_true_gt_1_5_pct": 22.0
+      },
+      "prior_025_mean": 0.92,
+      "prior_025_p_gt_1_0": 33.3,
+      "dsr_30000_pct": 100.0
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "prior_035": {
+        "sample_sr": 1.42,
+        "mertens_se": 0.32,
+        "post_mean": 0.77,
+        "post_lo95": 0.3,
+        "post_hi95": 1.23,
+        "p_true_gt_1_0_pct": 16.4,
+        "p_true_gt_1_5_pct": 0.1
+      },
+      "prior_025_mean": 0.53,
+      "prior_025_p_gt_1_0": 0.9,
+      "dsr_30000_pct": 64.1
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "prior_035": {
+        "sample_sr": 1.43,
+        "mertens_se": 0.32,
+        "post_mean": 0.78,
+        "post_lo95": 0.31,
+        "post_hi95": 1.24,
+        "p_true_gt_1_0_pct": 17.4,
+        "p_true_gt_1_5_pct": 0.1
+      },
+      "prior_025_mean": 0.54,
+      "prior_025_p_gt_1_0": 1.0,
+      "dsr_30000_pct": 65.3
+    },
+    "4Z Max Growth (<=20%)": {
+      "prior_035": {
+        "sample_sr": 1.39,
+        "mertens_se": 0.32,
+        "post_mean": 0.76,
+        "post_lo95": 0.29,
+        "post_hi95": 1.22,
+        "p_true_gt_1_0_pct": 15.1,
+        "p_true_gt_1_5_pct": 0.1
+      },
+      "prior_025_mean": 0.53,
+      "prior_025_p_gt_1_0": 0.8,
+      "dsr_30000_pct": 60.3
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "prior_035": {
+        "sample_sr": 1.16,
+        "mertens_se": 0.32,
+        "post_mean": 0.62,
+        "post_lo95": 0.16,
+        "post_hi95": 1.09,
+        "p_true_gt_1_0_pct": 5.6,
+        "p_true_gt_1_5_pct": 0.0
+      },
+      "prior_025_mean": 0.43,
+      "prior_025_p_gt_1_0": 0.2,
+      "dsr_30000_pct": 32.2
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "prior_035": {
+        "sample_sr": 0.57,
+        "mertens_se": 0.32,
+        "post_mean": 0.31,
+        "post_lo95": -0.15,
+        "post_hi95": 0.77,
+        "p_true_gt_1_0_pct": 0.2,
+        "p_true_gt_1_5_pct": 0.0
+      },
+      "prior_025_mean": 0.22,
+      "prior_025_p_gt_1_0": 0.0,
+      "dsr_30000_pct": 1.0
+    },
+    "BENCH: SPY Buy & Hold": {
+      "prior_035": {
+        "sample_sr": 0.7,
+        "mertens_se": 0.32,
+        "post_mean": 0.38,
+        "post_lo95": -0.08,
+        "post_hi95": 0.84,
+        "p_true_gt_1_0_pct": 0.4,
+        "p_true_gt_1_5_pct": 0.0
+      },
+      "prior_025_mean": 0.26,
+      "prior_025_p_gt_1_0": 0.0,
+      "dsr_30000_pct": 2.9
+    }
+  },
+  "block2_herc_cadence_topology": {
+    "6P No-E9 HERC | Monthly": {
+      "ann_to_pct": 0.0,
+      "full_20bp": 2.35,
+      "oos_20bp": 2.55,
+      "full_100bp": 2.35,
+      "mdd_pct": -1.54
+    },
+    "6P No-E9 HERC | Quarterly (Canon)": {
+      "ann_to_pct": 0.0,
+      "full_20bp": 2.35,
+      "oos_20bp": 2.55,
+      "full_100bp": 2.35,
+      "mdd_pct": -1.54
+    },
+    "6P No-E9 HERC | Semi-Annual": {
+      "ann_to_pct": 0.0,
+      "full_20bp": 2.35,
+      "oos_20bp": 2.55,
+      "full_100bp": 2.35,
+      "mdd_pct": -1.54
+    },
+    "6P No-E9 HERC | Annual Lazy": {
+      "ann_to_pct": 0.0,
+      "full_20bp": 2.35,
+      "oos_20bp": 2.55,
+      "full_100bp": 2.35,
+      "mdd_pct": -1.54
+    },
+    "7P HA50 HERC | Monthly": {
+      "ann_to_pct": 8.0,
+      "full_20bp": 2.43,
+      "oos_20bp": 2.49,
+      "full_100bp": 2.39,
+      "mdd_pct": -1.29
+    },
+    "7P HA50 HERC | Quarterly (Canon)": {
+      "ann_to_pct": 5.2,
+      "full_20bp": 2.43,
+      "oos_20bp": 2.48,
+      "full_100bp": 2.41,
+      "mdd_pct": -1.28
+    },
+    "7P HA50 HERC | Semi-Annual": {
+      "ann_to_pct": 4.2,
+      "full_20bp": 2.43,
+      "oos_20bp": 2.48,
+      "full_100bp": 2.41,
+      "mdd_pct": -1.28
+    },
+    "7P HA50 HERC | Annual Lazy": {
+      "ann_to_pct": 3.1,
+      "full_20bp": 2.43,
+      "oos_20bp": 2.48,
+      "full_100bp": 2.42,
+      "mdd_pct": -1.27
+    },
+    "5P 0-OPT HERC | Monthly": {
+      "ann_to_pct": 12.8,
+      "full_20bp": 2.05,
+      "oos_20bp": 2.3,
+      "full_100bp": 2.01,
+      "mdd_pct": -1.95
+    },
+    "5P 0-OPT HERC | Quarterly (Canon)": {
+      "ann_to_pct": 8.5,
+      "full_20bp": 2.06,
+      "oos_20bp": 2.29,
+      "full_100bp": 2.03,
+      "mdd_pct": -1.95
+    },
+    "5P 0-OPT HERC | Semi-Annual": {
+      "ann_to_pct": 5.8,
+      "full_20bp": 2.05,
+      "oos_20bp": 2.28,
+      "full_100bp": 2.03,
+      "mdd_pct": -1.98
+    },
+    "5P 0-OPT HERC | Annual Lazy": {
+      "ann_to_pct": 3.4,
+      "full_20bp": 2.06,
+      "oos_20bp": 2.29,
+      "full_100bp": 2.04,
+      "mdd_pct": -1.98
+    }
+  },
+  "block3_10_investor_archetypes": {
+    "1. $10K-$50K Strict 4-Zero Conservative": {
+      "architecture": "4Z-APEX WF-4P (<=5%)",
+      "full_sr": 1.42,
+      "oos_sr": 1.61,
+      "cagr_pct": 9.42,
+      "mdd_pct": -4.65,
+      "dsr_30000_pct": 64.1
+    },
+    "2. $50K-$250K Strict 4-Zero Core Growth": {
+      "architecture": "4Z Sweet Spot (<=16%)",
+      "full_sr": 1.43,
+      "oos_sr": 1.59,
+      "cagr_pct": 19.65,
+      "mdd_pct": -15.17,
+      "dsr_30000_pct": 65.3
+    },
+    "3. $50K-$250K Strict 4-Zero Max (<20%DD)": {
+      "architecture": "4Z Max Growth (<=20%)",
+      "full_sr": 1.39,
+      "oos_sr": 1.48,
+      "cagr_pct": 23.46,
+      "mdd_pct": -19.12,
+      "dsr_30000_pct": 60.3
+    },
+    "4. $100K Live Frozen Paper Benchmark": {
+      "architecture": "X16_THERM (Frozen 1x)",
+      "full_sr": 1.16,
+      "oos_sr": 1.01,
+      "cagr_pct": 13.59,
+      "mdd_pct": -8.82,
+      "dsr_30000_pct": 32.2
+    },
+    "5. $100K-$300K Cash/Bond Replacement": {
+      "architecture": "0-OPT HERC 1.0x",
+      "full_sr": 2.06,
+      "oos_sr": 2.3,
+      "cagr_pct": 7.66,
+      "mdd_pct": -1.95,
+      "dsr_30000_pct": 99.1
+    },
+    "6. $150K-$500K Retail Graduation (0-Opt)": {
+      "architecture": "20% 4Z + 80% 0-OPT 2.5x",
+      "full_sr": 1.83,
+      "oos_sr": 2.1,
+      "cagr_pct": 14.49,
+      "mdd_pct": -4.61,
+      "dsr_30000_pct": 94.8
+    },
+    "7. $300K-$1M Pure 0-Opt Leveraged": {
+      "architecture": "0-OPT HERC 2.5x IBKR",
+      "full_sr": 1.69,
+      "oos_sr": 1.92,
+      "cagr_pct": 13.13,
+      "mdd_pct": -4.96,
+      "dsr_30000_pct": 88.2
+    },
+    "8. $500K-$5M Zero-Equity-Opt Institutional": {
+      "architecture": "6P No-E9 HERC 2.5x Prime",
+      "full_sr": 2.19,
+      "oos_sr": 2.39,
+      "cagr_pct": 13.78,
+      "mdd_pct": -3.99,
+      "dsr_30000_pct": 99.7
+    },
+    "9. $1M-$10M Ultra-Low-Vol Core Vault": {
+      "architecture": "HA50 HERC 1.0x",
+      "full_sr": 2.44,
+      "oos_sr": 2.49,
+      "cagr_pct": 7.05,
+      "mdd_pct": -1.28,
+      "dsr_30000_pct": 100.0
+    },
+    "10. $10M+ Perpetual University Endowment": {
+      "architecture": "7P 3.0x Prime",
+      "full_sr": 2.43,
+      "oos_sr": 2.16,
+      "cagr_pct": 18.63,
+      "mdd_pct": -4.38,
+      "dsr_30000_pct": 100.0
+    }
+  }
+}

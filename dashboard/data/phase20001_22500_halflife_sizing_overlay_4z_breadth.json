@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "phases": "20001-22500",
+    "cumulative_phases": 22500,
+    "runtime_sec": 40.4
+  },
+  "block1_signal_halflife_cadence": {
+    "US_V9_APEX | 1M Monthly": {
+      "is_20bp": 1.26,
+      "oos_20bp": 1.55,
+      "full_20bp": 1.41,
+      "full_60bp": 1.17,
+      "lo_cagr_pct": 30.12
+    },
+    "US_V9_APEX | 2M Bi-Monthly": {
+      "is_20bp": 1.26,
+      "oos_20bp": 1.56,
+      "full_20bp": 1.41,
+      "full_60bp": 1.22,
+      "lo_cagr_pct": 30.62
+    },
+    "US_V9_APEX | 3M Quarterly (Canon)": {
+      "is_20bp": 1.42,
+      "oos_20bp": 1.55,
+      "full_20bp": 1.49,
+      "full_60bp": 1.33,
+      "lo_cagr_pct": 32.37
+    },
+    "US_V9_APEX | 6M Semi-Annual": {
+      "is_20bp": 1.19,
+      "oos_20bp": 1.32,
+      "full_20bp": 1.26,
+      "full_60bp": 1.13,
+      "lo_cagr_pct": 27.46
+    },
+    "US_V9_APEX | 12M Annual (LTCG!)": {
+      "is_20bp": 1.17,
+      "oos_20bp": 0.77,
+      "full_20bp": 0.96,
+      "full_60bp": 0.86,
+      "lo_cagr_pct": 20.6
+    },
+    "US_PT_V2SYM | 1M Monthly": {
+      "is_20bp": 0.44,
+      "oos_20bp": 0.81,
+      "full_20bp": 0.64,
+      "full_60bp": 0.41,
+      "lo_cagr_pct": 18.02
+    },
+    "US_PT_V2SYM | 2M Bi-Monthly": {
+      "is_20bp": 0.56,
+      "oos_20bp": 0.89,
+      "full_20bp": 0.73,
+      "full_60bp": 0.54,
+      "lo_cagr_pct": 18.58
+    },
+    "US_PT_V2SYM | 3M Quarterly (Canon)": {
+      "is_20bp": 0.96,
+      "oos_20bp": 1.0,
+      "full_20bp": 0.97,
+      "full_60bp": 0.82,
+      "lo_cagr_pct": 19.87
+    },
+    "US_PT_V2SYM | 6M Semi-Annual": {
+      "is_20bp": 0.9,
+      "oos_20bp": 0.83,
+      "full_20bp": 0.86,
+      "full_60bp": 0.74,
+      "lo_cagr_pct": 18.45
+    },
+    "US_PT_V2SYM | 12M Annual (LTCG!)": {
+      "is_20bp": 0.72,
+      "oos_20bp": 0.88,
+      "full_20bp": 0.81,
+      "full_60bp": 0.72,
+      "lo_cagr_pct": 16.88
+    },
+    "OP_LEV_ACCEL | 1M Monthly": {
+      "is_20bp": 1.0,
+      "oos_20bp": 0.69,
+      "full_20bp": 0.83,
+      "full_60bp": 0.56,
+      "lo_cagr_pct": 20.42
+    },
+    "OP_LEV_ACCEL | 2M Bi-Monthly": {
+      "is_20bp": 0.86,
+      "oos_20bp": 0.83,
+      "full_20bp": 0.84,
+      "full_60bp": 0.6,
+      "lo_cagr_pct": 20.4
+    },
+    "OP_LEV_ACCEL | 3M Quarterly (Canon)": {
+      "is_20bp": 1.02,
+      "oos_20bp": 0.84,
+      "full_20bp": 0.93,
+      "full_60bp": 0.71,
+      "lo_cagr_pct": 21.17
+    },
+    "OP_LEV_ACCEL | 6M Semi-Annual": {
+      "is_20bp": 0.43,
+      "oos_20bp": 0.94,
+      "full_20bp": 0.69,
+      "full_60bp": 0.53,
+      "lo_cagr_pct": 17.7
+    },
+    "OP_LEV_ACCEL | 12M Annual (LTCG!)": {
+      "is_20bp": 0.96,
+      "oos_20bp": 0.26,
+      "full_20bp": 0.6,
+      "full_60bp": 0.49,
+      "lo_cagr_pct": 15.62
+    }
+  },
+  "block2_tail_hedge_overlays": {
+    "4Z <=16% | Unmodified (Canon)": {
+      "full_sr": 1.43,
+      "oos_sr": 1.59,
+      "cagr_pct": 19.65,
+      "mdd_pct": -15.17,
+      "calmar": 1.3,
+      "ret_2026_pct": 34.21
+    },
+    "4Z <=16% | CPPI 90% Floor (m=5)": {
+      "full_sr": 1.45,
+      "oos_sr": 1.56,
+      "cagr_pct": 9.51,
+      "mdd_pct": -6.08,
+      "calmar": 1.56,
+      "ret_2026_pct": 16.16
+    },
+    "4Z <=16% | CPPI 85% Floor (m=4)": {
+      "full_sr": 1.44,
+      "oos_sr": 1.56,
+      "cagr_pct": 11.27,
+      "mdd_pct": -7.69,
+      "calmar": 1.47,
+      "ret_2026_pct": 19.42
+    },
+    "4Z <=16% | VIX>VIX3M 50% Throttle": {
+      "full_sr": 1.4,
+      "oos_sr": 1.51,
+      "cagr_pct": 17.09,
+      "mdd_pct": -9.78,
+      "calmar": 1.75,
+      "ret_2026_pct": 27.09
+    },
+    "GRAD 20/80 | Unmodified (Canon)": {
+      "full_sr": 1.83,
+      "oos_sr": 2.1,
+      "cagr_pct": 14.49,
+      "mdd_pct": -4.61,
+      "calmar": 3.14,
+      "ret_2026_pct": 14.4
+    },
+    "GRAD 20/80 | CPPI 90% Floor (m=5)": {
+      "full_sr": 1.82,
+      "oos_sr": 2.11,
+      "cagr_pct": 8.28,
+      "mdd_pct": -2.29,
+      "calmar": 3.62,
+      "ret_2026_pct": 9.03
+    },
+    "GRAD 20/80 | CPPI 85% Floor (m=4)": {
+      "full_sr": 1.83,
+      "oos_sr": 2.1,
+      "cagr_pct": 9.6,
+      "mdd_pct": -2.76,
+      "calmar": 3.48,
+      "ret_2026_pct": 10.1
+    },
+    "GRAD 20/80 | VIX>VIX3M 50% Throttle": {
+      "full_sr": 1.68,
+      "oos_sr": 1.98,
+      "cagr_pct": 12.75,
+      "mdd_pct": -4.45,
+      "calmar": 2.86,
+      "ret_2026_pct": 12.01
+    },
+    "7P 3.0x Prime | Unmodified (Canon)": {
+      "full_sr": 2.43,
+      "oos_sr": 2.16,
+      "cagr_pct": 18.63,
+      "mdd_pct": -4.38,
+      "calmar": 4.25,
+      "ret_2026_pct": 9.94
+    },
+    "7P 3.0x Prime | CPPI 90% Floor (m=5)": {
+      "full_sr": 2.43,
+      "oos_sr": 2.16,
+      "cagr_pct": 10.34,
+      "mdd_pct": -2.16,
+      "calmar": 4.77,
+      "ret_2026_pct": 6.87
+    },
+    "7P 3.0x Prime | CPPI 85% Floor (m=4)": {
+      "full_sr": 2.43,
+      "oos_sr": 2.16,
+      "cagr_pct": 11.96,
+      "mdd_pct": -2.61,
+      "calmar": 4.58,
+      "ret_2026_pct": 7.48
+    },
+    "7P 3.0x Prime | VIX>VIX3M 50% Throttle": {
+      "full_sr": 2.25,
+      "oos_sr": 2.02,
+      "cagr_pct": 16.8,
+      "mdd_pct": -4.38,
+      "calmar": 3.84,
+      "ret_2026_pct": 8.53
+    }
+  },
+  "block3_position_sizing_geometry": {
+    "US_V9_APEX | Equal-Weight (1/15)": {
+      "is_sr": 1.45,
+      "oos_sr": 1.37,
+      "full_sr": 1.41,
+      "lo_cagr_pct": 30.29,
+      "mdd_0b_pct": -4.13
+    },
+    "US_V9_APEX | Inverse-Vol (1/RV63)": {
+      "is_sr": 1.49,
+      "oos_sr": 1.16,
+      "full_sr": 1.32,
+      "lo_cagr_pct": 27.68,
+      "mdd_0b_pct": -4.0
+    },
+    "US_V9_APEX | Inverse-SemiVol (1/SV63)": {
+      "is_sr": 1.47,
+      "oos_sr": 1.2,
+      "full_sr": 1.33,
+      "lo_cagr_pct": 28.11,
+      "mdd_0b_pct": -4.03
+    },
+    "US_V9_APEX | Rank-Linear (15..1)": {
+      "is_sr": 1.41,
+      "oos_sr": 1.66,
+      "full_sr": 1.54,
+      "lo_cagr_pct": 33.97,
+      "mdd_0b_pct": -4.17
+    },
+    "US_V9_APEX | Score^2 / SemiVol (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "lo_cagr_pct": 32.37,
+      "mdd_0b_pct": -4.03
+    },
+    "US_PT_V2SYM | Equal-Weight (1/15)": {
+      "is_sr": 0.82,
+      "oos_sr": 0.55,
+      "full_sr": 0.67,
+      "lo_cagr_pct": 16.87,
+      "mdd_0b_pct": -5.05
+    },
+    "US_PT_V2SYM | Inverse-Vol (1/RV63)": {
+      "is_sr": 0.7,
+      "oos_sr": 0.48,
+      "full_sr": 0.59,
+      "lo_cagr_pct": 15.72,
+      "mdd_0b_pct": -3.4
+    },
+    "US_PT_V2SYM | Inverse-SemiVol (1/SV63)": {
+      "is_sr": 0.73,
+      "oos_sr": 0.57,
+      "full_sr": 0.65,
+      "lo_cagr_pct": 16.2,
+      "mdd_0b_pct": -3.53
+    },
+    "US_PT_V2SYM | Rank-Linear (15..1)": {
+      "is_sr": 0.97,
+      "oos_sr": 0.9,
+      "full_sr": 0.93,
+      "lo_cagr_pct": 19.61,
+      "mdd_0b_pct": -6.65
+    },
+    "US_PT_V2SYM | Score^2 / SemiVol (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "lo_cagr_pct": 19.87,
+      "mdd_0b_pct": -7.19
+    }
+  },
+  "block4_fourzero_breadth_and_dsr22500": {
+    "breadth": {
+      "4Z-16% | V9 Top- 5 Stocks": {
+        "full_sr": 1.45,
+        "oos_sr": 1.63,
+        "cagr_pct": 21.77,
+        "mdd_pct": -16.01,
+        "calmar": 1.36,
+        "win_yrs": "10/10",
+        "ret_2026_pct": 43.28
+      },
+      "4Z-16% | V9 Top-10 Stocks": {
+        "full_sr": 1.45,
+        "oos_sr": 1.66,
+        "cagr_pct": 20.56,
+        "mdd_pct": -15.63,
+        "calmar": 1.32,
+        "win_yrs": "10/10",
+        "ret_2026_pct": 38.4
+      },
+      "4Z-16% | V9 Top-15 Stocks": {
+        "full_sr": 1.43,
+        "oos_sr": 1.59,
+        "cagr_pct": 19.65,
+        "mdd_pct": -15.17,
+        "calmar": 1.3,
+        "win_yrs": "10/10",
+        "ret_2026_pct": 34.21
+      },
+      "4Z-16% | V9 Top-20 Stocks": {
+        "full_sr": 1.36,
+        "oos_sr": 1.53,
+        "cagr_pct": 18.1,
+        "mdd_pct": -15.49,
+        "calmar": 1.17,
+        "win_yrs": "10/10",
+        "ret_2026_pct": 29.78
+      },
+      "4Z-16% | V9 Top-30 Stocks": {
+        "full_sr": 1.29,
+        "oos_sr": 1.45,
+        "cagr_pct": 16.66,
+        "mdd_pct": -16.05,
+        "calmar": 1.04,
+        "win_yrs": "9/10",
+        "ret_2026_pct": 25.4
+      },
+      "4Z-16% | V9 Top-50 Stocks": {
+        "full_sr": 1.17,
+        "oos_sr": 1.26,
+        "cagr_pct": 14.79,
+        "mdd_pct": -16.8,
+        "calmar": 0.88,
+        "win_yrs": "9/10",
+        "ret_2026_pct": 20.59
+      }
+    },
+    "dsr_22500": {
+      "ZSF-1000 7P 1.0x": 100.0,
+      "ZSF-1100 HA50 HERC 1.0x": 100.0,
+      "ZSF-1100 6P No-E9 HERC 1.0x": 100.0,
+      "ZSF-1100 0-OPT HERC 1.0x": 99.2,
+      "GRADUATION 20/80": 95.5
+    }
+  }
+}
