@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T05:06:41Z",
+  "generated_at": "2026-12-31T05:21:47Z",
   "market_news": [
+    {
+      "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html",
+      "datetime": 1798693629,
+      "summary": "Trump signed legislation Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security and job concerns.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普签署立法至少到2042年禁止中国汽车"
+    },
     {
       "headline": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
       "source": "Bloomberg.com",
@@ -10,14 +20,7 @@
       "summary": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap Bloomberg.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
+      "headline_cn": "亚洲股市下跌，伊朗报告布伦特原油上涨：市场总结"
     },
     {
       "headline": "Stock futures are flat as traders limp into final trading day of 2026: Live updates",
@@ -27,15 +30,7 @@
       "summary": "The S&P 500 and Nasdaq Composite both dropped 0.8% during the regular session, while the Dow slid nearly 1%.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货持平：实时更新",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货持平：实时更新"
     },
     {
       "headline": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
@@ -45,8 +40,7 @@
       "summary": "Crypto hack losses than tripled to a record $9.1 billion in 2026. Binance accounted for most of the total, though losses also rose beyond the biggest hacks.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2026 年加密货币黑客损失增加两倍多，创历史新高，盗窃总额达 100 亿美元",
-      "sector_impacts": []
+      "headline_cn": "2026 年加密货币黑客损失增加两倍多，创历史新高，盗窃总额达 100 亿美元"
     },
     {
       "headline": "Fundstrat anticipates a loosening of Federal Reserve policy, with the S&P 500 projected to reach 8,900 points next year.",
@@ -56,7 +50,7 @@
       "summary": "Fundstrat anticipates a loosening of Federal Reserve policy, with the S&P 500 projected to reach 8,900 points next year. Moomoo",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "Fundstrat 预计美联储政策将放松，标普 500 指数明年将达到 8,900 点。"
     },
     {
       "headline": "Here's How Fast You Could Get $100,000 With the S&P 500 vs. Cash Savings Accounts",
@@ -66,7 +60,7 @@
       "summary": "Here's How Fast You Could Get $100,000 With the S&P 500 vs. Cash Savings Accounts The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "以下是您可以通过标准普尔 500 指数账户与现金储蓄账户快速获得 100,000 美元的对比"
     },
     {
       "headline": "China's factory activity contracts for a third straight month",
@@ -76,8 +70,7 @@
       "summary": "The non-manufacturing PMI came in at 50, compared with 49.7 in November, snapping two straight months of contraction.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "中国工厂活动连续第三个月萎缩",
-      "sector_impacts": []
+      "headline_cn": "中国工厂活动连续第三个月萎缩"
     },
     {
       "headline": "U.S. stock futures steady after Wall Street’s third straight decline",
@@ -87,15 +80,7 @@
       "summary": "U.S. stock futures steady after Wall Street’s third straight decline Yahoo Finance",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "华尔街连续第三次下跌后，美国股指期货持稳",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "华尔街连续第三次下跌后，美国股指期货持稳"
     },
     {
       "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
@@ -105,15 +90,7 @@
       "summary": "A federal judge rejected Google, Meta and TikTok’s bid to block a California law limiting social media addiction risks for children under 16.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bearish",
-          "reason": "通信/互联网利空承压"
-        }
-      ]
+      "headline_cn": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议"
     },
     {
       "headline": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
@@ -123,21 +100,7 @@
       "summary": "Bain Capital, Blackstone and Japanese financial behemoth MUFG invested in Indian shadow lenders earlier this year to get a slice of the growing demand for gold loans.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        },
-        {
-          "ticker": "XLB",
-          "name_zh": "原材料",
-          "dir": "bearish",
-          "reason": "原材料/金属利空承压"
-        }
-      ]
+      "headline_cn": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险"
     },
     {
       "headline": "Stocks drop as AI uncertainty mounts",
@@ -147,15 +110,7 @@
       "summary": "Stocks drop as AI uncertainty mounts Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "随着人工智能不确定性的增加，股市下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
+      "headline_cn": "随着人工智能不确定性的增加，股市下跌"
     },
     {
       "headline": "This tiny Asian country is set to be the first to fly tourists in air taxis",
@@ -165,8 +120,7 @@
       "summary": "Chinese air taxi company Ehang on Wednesday received an air operator certificate from Sri Lanka, the first outside of China.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "这个亚洲小国将成为第一个为游客提供空中出租车的国家",
-      "sector_impacts": []
+      "headline_cn": "这个亚洲小国将成为第一个为游客提供空中出租车的国家"
     },
     {
       "headline": "The Fed Hiked Rates Again, and History Says Stocks Often Wobble. Here's What the Smartest Investors Are Doing Right Now.",
@@ -176,27 +130,7 @@
       "summary": "The Fed Hiked Rates Again, and History Says Stocks Often Wobble. Here's What the Smartest Investors Are Doing Right Now. The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。"
     },
     {
       "headline": "Thursday's big stock stories: What’s likely to move the market in the next trading session",
@@ -206,8 +140,7 @@
       "summary": "The S&P 500 fell for a third straight session Wednesday, turning negative for December and careening toward its fourth consecutive losing month.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周四的重大股票故事：下一个交易日可能会影响市场的因素",
-      "sector_impacts": []
+      "headline_cn": "周四的重大股票故事：下一个交易日可能会影响市场的因素"
     },
     {
       "headline": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
@@ -217,8 +150,7 @@
       "summary": "Four months after Meta's landmark agreement with state attorneys general, Snap settled its case with a coalition of 38 AGs.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "Snap 同意就儿童社交媒体使用问题与州 AG 支付高达 5 亿美元的和解金",
-      "sector_impacts": []
+      "headline_cn": "Snap 同意就儿童社交媒体使用问题与州 AG 支付高达 5 亿美元的和解金"
     },
     {
       "headline": "World shares stay down after hawkish Fed minutes, oil drops",
@@ -228,27 +160,7 @@
       "summary": "World shares stay down after hawkish Fed minutes, oil drops Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌"
     },
     {
       "headline": "US stocks fall sharply as Fed signals further rate hikes",
@@ -258,27 +170,7 @@
       "summary": "US stocks fall sharply as Fed signals further rate hikes Anadolu Ajansı",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美联储暗示进一步加息 美股大幅下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "美联储暗示进一步加息 美股大幅下跌"
     },
     {
       "headline": "US stock market today: Dow Jones and S&P 500 declined as Fed signals more rate hikes in 2027",
@@ -288,27 +180,7 @@
       "summary": "US stock market today: Dow Jones and S&P 500 declined as Fed signals more rate hikes in 2027 Beinsure",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日美国股市：道琼斯指数和标准普尔 500 指数下跌，因美联储暗示 2027 年将进一步加息",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "今日美国股市：道琼斯指数和标准普尔 500 指数下跌，因美联储暗示 2027 年将进一步加息"
     },
     {
       "headline": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
@@ -318,15 +190,7 @@
       "summary": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day Santa Maria Times",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大"
     },
     {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
@@ -336,8 +200,7 @@
       "summary": "Rally or Roller Coaster? What Could Make or Break Markets in 2027. The New York Times",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。",
-      "sector_impacts": []
+      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。"
     },
     {
       "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
@@ -347,8 +210,7 @@
       "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
-      "sector_impacts": []
+      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结"
     },
     {
       "headline": "Bank of America's Subramanian kept her head while many around her lost theirs calling the S&P 500 in 2026",
@@ -358,15 +220,7 @@
       "summary": "In mid-September, the strategist raised her S&P 500 forecast to 7,400, almost exactly where the index closed (7,393.4) on Dec. 29.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "美国银行 (Bank of America) 的萨勃拉曼尼安 (Subramanian) 保持头脑清醒，而她周围的许多人则失去了理智，预计 2026 年标准普尔 500 指数将大涨",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "金融/券商利好催化"
-        }
-      ]
+      "headline_cn": "美国银行 (Bank of America) 的萨勃拉曼尼安 (Subramanian) 保持头脑清醒，而她周围的许多人则失去了理智，预计 2026 年标准普尔 500 指数将大涨"
     },
     {
       "headline": "Prediction market traders are split on rate outlook for 2027",
@@ -376,15 +230,7 @@
       "summary": "Traders see similar odds that the bank raises rates by exactly 25, 50 or 75 basis points next year.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "预测市场交易者对 2027 年利率前景存在分歧",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
+      "headline_cn": "预测市场交易者对 2027 年利率前景存在分歧"
     },
     {
       "headline": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
@@ -394,27 +240,17 @@
       "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "会议纪要显示，美联储官员预计未来将有更多加息，其中一些官员愿意采取更大幅度的举措",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "会议纪要显示，美联储官员预计未来将有更多加息，其中一些官员愿意采取更大幅度的举措"
+    },
+    {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1798656838,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE"
     },
     {
       "headline": "Google says the Gemini hack was material. It hasn’t said why",
@@ -424,15 +260,7 @@
       "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因",
-      "sector_impacts": [
-        {
-          "ticker": "XLC",
-          "name_zh": "通信服务",
-          "dir": "bearish",
-          "reason": "通信/互联网利空承压"
-        }
-      ]
+      "headline_cn": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因"
     },
     {
       "headline": "The market is shifting away from growth stocks. Here's what to watch in 2027",
@@ -442,8 +270,7 @@
       "summary": "Todd Gordon examines the shift from growth to value stocks and the key factors that could determine whether the trend continues in 2027.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "市场正在从成长型股票转向。这是 2027 年值得关注的内容",
-      "sector_impacts": []
+      "headline_cn": "市场正在从成长型股票转向。这是 2027 年值得关注的内容"
     },
     {
       "headline": "Restaurant bankruptcies hit record high in 2026",
@@ -453,30 +280,7 @@
       "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "2026年餐馆破产数量创历史新高",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
-      "datetime": 1798648740,
-      "summary": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”",
-      "sector_impacts": []
-    },
-    {
-      "headline": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
-      "datetime": 1798648548,
-      "summary": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普如何利用委内瑞拉的石油推动古巴政权更迭",
-      "sector_impacts": []
+      "headline_cn": "2026年餐馆破产数量创历史新高"
     }
   ],
   "ticker_news": {
@@ -1040,293 +844,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
-    "top_bullish": [
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 6,
-        "bearish_count": 4,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "华尔街连续第三次下跌后，美国股指期货持稳",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货持平：实时更新",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着人工智能不确定性的增加，股市下跌",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "高利率压制高估值科技久期"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储暗示进一步加息 美股大幅下跌",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议",
-            "reason": "通信/互联网利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因",
-            "reason": "通信/互联网利空承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货持平：实时更新",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "随着人工智能不确定性的增加，股市下跌",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "高利率压制高估值科技久期"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议",
-            "reason": "通信/互联网利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因",
-            "reason": "通信/互联网利空承压"
-          }
-        ]
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 6,
-        "bearish_count": 4,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "华尔街连续第三次下跌后，美国股指期货持稳",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
-            "reason": "金融/券商利空承压"
-          },
-          {
-            "dir": "bullish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "印度内部通讯：金价自 2013 年以来最严重的跌幅使印度蓬勃发展的贷款行业面临风险",
-            "reason": "原材料/金属利空承压"
-          }
-        ]
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
-            "reason": "利率上行抬升地产融资成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "美联储暗示进一步加息 美股大幅下跌",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
