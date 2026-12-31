@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "phases": "15001-18000",
+    "cumulative_phases": 18000,
+    "runtime_sec": 3.1
+  },
+  "block1_7yr_sequential_blind_wf": {
+    "ZSF-1000 7P 1.0x": {
+      "annual_pct": {
+        "2020": 9.11,
+        "2021": 4.27,
+        "2022": 3.43,
+        "2023": 10.83,
+        "2024": 12.66,
+        "2025": 9.71,
+        "2026": 6.2
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 3.43
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "annual_pct": {
+        "2020": 7.84,
+        "2021": 3.68,
+        "2022": 3.6,
+        "2023": 10.08,
+        "2024": 11.96,
+        "2025": 10.68,
+        "2026": 6.71
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 3.6
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "annual_pct": {
+        "2020": 7.34,
+        "2021": 2.85,
+        "2022": 5.31,
+        "2023": 10.93,
+        "2024": 14.54,
+        "2025": 11.33,
+        "2026": 7.14
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 2.85
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "annual_pct": {
+        "2020": 15.9,
+        "2021": 4.76,
+        "2022": 7.89,
+        "2023": 17.46,
+        "2024": 27.33,
+        "2025": 20.23,
+        "2026": 9.75
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 4.76
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "annual_pct": {
+        "2020": 18.43,
+        "2021": 6.52,
+        "2022": 6.62,
+        "2023": 18.62,
+        "2024": 28.07,
+        "2025": 22.18,
+        "2026": 14.4
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 6.52
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "annual_pct": {
+        "2020": 27.49,
+        "2021": 12.02,
+        "2022": 5.21,
+        "2023": 21.81,
+        "2024": 28.06,
+        "2025": 20.52,
+        "2026": 9.94
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 5.21
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "annual_pct": {
+        "2020": 7.04,
+        "2021": 5.44,
+        "2022": 1.73,
+        "2023": 9.48,
+        "2024": 18.36,
+        "2025": 21.34,
+        "2026": 10.56
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 1.73
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "annual_pct": {
+        "2020": 27.92,
+        "2021": 13.65,
+        "2022": 1.09,
+        "2023": 23.09,
+        "2024": 30.79,
+        "2025": 29.74,
+        "2026": 34.21
+      },
+      "win_of_7": "7/7",
+      "min_year_pct": 1.09
+    },
+    "4Z Max Growth (<=20%)": {
+      "annual_pct": {
+        "2020": 33.49,
+        "2021": 21.23,
+        "2022": -0.55,
+        "2023": 29.06,
+        "2024": 34.89,
+        "2025": 29.34,
+        "2026": 43.8
+      },
+      "win_of_7": "6/7",
+      "min_year_pct": -0.55
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "annual_pct": {
+        "2020": 14.42,
+        "2021": 22.01,
+        "2022": -0.07,
+        "2023": 5.02,
+        "2024": 36.32,
+        "2025": 19.3,
+        "2026": 12.78
+      },
+      "win_of_7": "6/7",
+      "min_year_pct": -0.07
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "annual_pct": {
+        "2020": 21.54,
+        "2021": 14.76,
+        "2022": -22.83,
+        "2023": 16.86,
+        "2024": 10.94,
+        "2025": 12.76,
+        "2026": 4.1
+      },
+      "win_of_7": "6/7",
+      "min_year_pct": -22.83
+    },
+    "BENCH: SPY Buy & Hold": {
+      "annual_pct": {
+        "2020": 18.33,
+        "2021": 28.73,
+        "2022": -18.18,
+        "2023": 26.18,
+        "2024": 24.89,
+        "2025": 17.72,
+        "2026": 9.36
+      },
+      "win_of_7": "6/7",
+      "min_year_pct": -18.18
+    }
+  },
+  "block2_extreme_liquidity_freeze": {
+    "ZSF-1000 7P 1.0x": {
+      "base_sr": 2.59,
+      "freeze_sr": 1.92,
+      "base_cagr_pct": 8.05,
+      "freeze_cagr_pct": 6.59,
+      "base_mdd_pct": -1.4,
+      "freeze_mdd_pct": -1.47
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "base_sr": 2.44,
+      "freeze_sr": 1.67,
+      "base_cagr_pct": 7.05,
+      "freeze_cagr_pct": 5.6,
+      "base_mdd_pct": -1.28,
+      "freeze_mdd_pct": -1.33
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "base_sr": 2.06,
+      "freeze_sr": 1.34,
+      "base_cagr_pct": 7.66,
+      "freeze_cagr_pct": 5.81,
+      "base_mdd_pct": -1.95,
+      "freeze_mdd_pct": -2.05
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "base_sr": 1.69,
+      "freeze_sr": 0.32,
+      "base_cagr_pct": 13.13,
+      "freeze_cagr_pct": 4.35,
+      "base_mdd_pct": -4.96,
+      "freeze_mdd_pct": -9.82
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "base_sr": 1.83,
+      "freeze_sr": 0.83,
+      "base_cagr_pct": 14.49,
+      "freeze_cagr_pct": 7.66,
+      "base_mdd_pct": -4.61,
+      "freeze_mdd_pct": -7.22
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "base_sr": 2.43,
+      "freeze_sr": 0.94,
+      "base_cagr_pct": 18.63,
+      "freeze_cagr_pct": 8.34,
+      "base_mdd_pct": -4.38,
+      "freeze_mdd_pct": -8.79
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "base_sr": 1.42,
+      "freeze_sr": 1.37,
+      "base_cagr_pct": 9.42,
+      "freeze_cagr_pct": 9.17,
+      "base_mdd_pct": -4.65,
+      "freeze_mdd_pct": -4.83
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "base_sr": 1.43,
+      "freeze_sr": 1.41,
+      "base_cagr_pct": 19.65,
+      "freeze_cagr_pct": 19.37,
+      "base_mdd_pct": -15.17,
+      "freeze_mdd_pct": -15.4
+    },
+    "4Z Max Growth (<=20%)": {
+      "base_sr": 1.39,
+      "freeze_sr": 1.37,
+      "base_cagr_pct": 23.46,
+      "freeze_cagr_pct": 23.17,
+      "base_mdd_pct": -19.12,
+      "freeze_mdd_pct": -19.34
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "base_sr": 1.16,
+      "freeze_sr": 1.13,
+      "base_cagr_pct": 13.59,
+      "freeze_cagr_pct": 13.33,
+      "base_mdd_pct": -8.82,
+      "freeze_mdd_pct": -8.89
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "base_sr": 0.57,
+      "freeze_sr": 0.55,
+      "base_cagr_pct": 8.8,
+      "freeze_cagr_pct": 8.55,
+      "base_mdd_pct": -27.24,
+      "freeze_mdd_pct": -27.76
+    },
+    "BENCH: SPY Buy & Hold": {
+      "base_sr": 0.7,
+      "freeze_sr": 0.68,
+      "base_cagr_pct": 14.49,
+      "freeze_cagr_pct": 14.22,
+      "base_mdd_pct": -33.72,
+      "freeze_mdd_pct": -33.9
+    }
+  },
+  "block3_and_4_aftertax_and_dsr18000": {
+    "ZSF-1000 7P 1.0x": {
+      "ira_usd": 216289.0,
+      "nra_treaty_usd": 213303.0,
+      "us_taxable_usd": 167545.0,
+      "us_tax_retention_pct": 77.5,
+      "dsr_18000_pct": 100.0
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "ira_usd": 197181.0,
+      "nra_treaty_usd": 194434.0,
+      "us_taxable_usd": 156932.0,
+      "us_tax_retention_pct": 79.6,
+      "dsr_18000_pct": 100.0
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "ira_usd": 208660.0,
+      "nra_treaty_usd": 205768.0,
+      "us_taxable_usd": 164905.0,
+      "us_tax_retention_pct": 79.0,
+      "dsr_18000_pct": 99.3
+    },
+    "ZSF-1100 0-OPT HERC 2.5x": {
+      "ira_usd": 341965.0,
+      "nra_treaty_usd": 337449.0,
+      "us_taxable_usd": 238827.0,
+      "us_tax_retention_pct": 69.8,
+      "dsr_18000_pct": 90.4
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "ira_usd": 385382.0,
+      "nra_treaty_usd": 380686.0,
+      "us_taxable_usd": 269108.0,
+      "us_tax_retention_pct": 69.8,
+      "dsr_18000_pct": 95.9
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "ira_usd": 549002.0,
+      "nra_treaty_usd": 542075.0,
+      "us_taxable_usd": 334659.0,
+      "us_tax_retention_pct": 61.0,
+      "dsr_18000_pct": 100.0
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "ira_usd": 245395.0,
+      "nra_treaty_usd": 242713.0,
+      "us_taxable_usd": 194978.0,
+      "us_tax_retention_pct": 79.5,
+      "dsr_18000_pct": 68.4
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "ira_usd": 597687.0,
+      "nra_treaty_usd": 592689.0,
+      "us_taxable_usd": 420535.0,
+      "us_tax_retention_pct": 70.4,
+      "dsr_18000_pct": 69.5
+    },
+    "4Z Max Growth (<=20%)": {
+      "ira_usd": 817146.0,
+      "nra_treaty_usd": 810513.0,
+      "us_taxable_usd": 549960.0,
+      "us_tax_retention_pct": 67.3,
+      "dsr_18000_pct": 64.8
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "ira_usd": 356207.0,
+      "nra_treaty_usd": 352448.0,
+      "us_taxable_usd": 256514.0,
+      "us_tax_retention_pct": 72.0,
+      "dsr_18000_pct": 36.5
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "ira_usd": 231805.0,
+      "nra_treaty_usd": 227115.0,
+      "us_taxable_usd": 195528.0,
+      "us_tax_retention_pct": 84.4,
+      "dsr_18000_pct": 1.4
+    },
+    "BENCH: SPY Buy & Hold": {
+      "ira_usd": 385345.0,
+      "nra_treaty_usd": 380606.0,
+      "us_taxable_usd": 317855.0,
+      "us_tax_retention_pct": 82.5,
+      "dsr_18000_pct": 3.7
+    }
+  }
+}
