@@ -1,0 +1,224 @@
+{
+  "schema": "phase601_620_new_schools.v1",
+  "generated_at": "2026-12-31T11:05:22Z",
+  "elapsed_sec": 16.11,
+  "schools": {
+    "BASE: US_V9_APEX (RSP 0-Beta)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "sr_10y": 1.49,
+      "sr_3xtc": 1.49,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "hac_t": 4.96,
+      "corr_v9": 1.0,
+      "corr_spy": 0.13
+    },
+    "P601A: V9 Top15/Bot15 Dollar-Neutral!": {
+      "is_sr": 1.39,
+      "oos_sr": 1.33,
+      "sr_10y": 1.36,
+      "sr_3xtc": 1.34,
+      "cagr_pct": 10.19,
+      "mdd_pct": -5.37,
+      "hac_t": 4.26,
+      "corr_v9": 0.84,
+      "corr_spy": 0.06
+    },
+    "P601B: V9 Pure Short Alpha (RSP-Bot15)": {
+      "is_sr": 0.99,
+      "oos_sr": 0.34,
+      "sr_10y": 0.67,
+      "sr_3xtc": 0.67,
+      "cagr_pct": 5.52,
+      "mdd_pct": -5.04,
+      "hac_t": 1.8,
+      "corr_v9": 0.41,
+      "corr_spy": 0.05
+    },
+    "P601C: 50% V9_RSP + 50% V9_TopBot_LS": {
+      "is_sr": 1.47,
+      "oos_sr": 1.49,
+      "sr_10y": 1.48,
+      "sr_3xtc": 1.47,
+      "cagr_pct": 10.16,
+      "mdd_pct": -4.16,
+      "hac_t": 4.81,
+      "corr_v9": 0.96,
+      "corr_spy": 0.1
+    },
+    "P601D: PT_V2 Top15/Bot15 Dollar-Neut": {
+      "is_sr": 0.51,
+      "oos_sr": 1.09,
+      "sr_10y": 0.82,
+      "sr_3xtc": 0.82,
+      "cagr_pct": 6.48,
+      "mdd_pct": -7.04,
+      "hac_t": 2.6,
+      "corr_v9": 0.09,
+      "corr_spy": 0.1
+    },
+    "P602A: TOM Equity Liquidity Flow (1x)": {
+      "is_sr": 0.8,
+      "oos_sr": -0.25,
+      "sr_10y": 0.28,
+      "sr_3xtc": 0.28,
+      "cagr_pct": 4.67,
+      "mdd_pct": -14.05,
+      "hac_t": -0.19,
+      "corr_v9": 0.11,
+      "corr_spy": 0.48
+    },
+    "P602B: Month-End TLT Pension Flow (1x)": {
+      "is_sr": 0.75,
+      "oos_sr": -0.01,
+      "sr_10y": 0.32,
+      "sr_3xtc": 0.32,
+      "cagr_pct": 4.61,
+      "mdd_pct": -11.87,
+      "hac_t": 1.44,
+      "corr_v9": 0.03,
+      "corr_spy": -0.04
+    },
+    "P602C: CAL_FLOW_1X Combined (TOM+TLT)": {
+      "is_sr": 1.24,
+      "oos_sr": -0.31,
+      "sr_10y": 0.41,
+      "sr_3xtc": 0.41,
+      "cagr_pct": 4.38,
+      "mdd_pct": -7.14,
+      "hac_t": 0.67,
+      "corr_v9": 0.12,
+      "corr_spy": 0.35
+    },
+    "BASE: E9_V3 (Synthetic PutWrite VRP)": {
+      "is_sr": 1.2,
+      "oos_sr": 0.29,
+      "sr_10y": 0.81,
+      "sr_3xtc": 0.81,
+      "cagr_pct": 6.49,
+      "mdd_pct": -5.56,
+      "hac_t": 1.5,
+      "corr_v9": 0.2,
+      "corr_spy": 0.2
+    },
+    "P603A: Real Listed PUTW ETF (0B Gate)": {
+      "is_sr": -2.26,
+      "oos_sr": -5.44,
+      "sr_10y": -3.85,
+      "sr_3xtc": -3.85,
+      "cagr_pct": -0.14,
+      "mdd_pct": -2.84,
+      "hac_t": -13.25,
+      "corr_v9": -0.18,
+      "corr_spy": -0.98
+    },
+    "P603B: Real Listed PBP ETF (0B Gate)": {
+      "is_sr": -0.58,
+      "oos_sr": -0.23,
+      "sr_10y": -0.41,
+      "sr_3xtc": -0.41,
+      "cagr_pct": 0.91,
+      "mdd_pct": -12.07,
+      "hac_t": -2.03,
+      "corr_v9": 0.06,
+      "corr_spy": 0.13
+    },
+    "P604A: V9 Quality StatArb Weekly 0B!": {
+      "is_sr": -0.76,
+      "oos_sr": -0.47,
+      "sr_10y": -0.61,
+      "sr_3xtc": -2.57,
+      "cagr_pct": -0.78,
+      "mdd_pct": -20.01,
+      "hac_t": -2.81,
+      "corr_v9": 0.43,
+      "corr_spy": 0.18
+    },
+    "P604B: V9 Quality StatArb Weekly Raw": {
+      "is_sr": 0.23,
+      "oos_sr": 0.12,
+      "sr_10y": 0.18,
+      "sr_3xtc": -0.95,
+      "cagr_pct": 4.1,
+      "mdd_pct": -49.18,
+      "hac_t": -2.61,
+      "corr_v9": 0.18,
+      "corr_spy": 0.85
+    },
+    "P605A: Static 50% V9 + 50% PT_V2": {
+      "is_sr": 1.58,
+      "oos_sr": 1.81,
+      "sr_10y": 1.7,
+      "sr_3xtc": 1.7,
+      "cagr_pct": 8.29,
+      "mdd_pct": -3.25,
+      "hac_t": 5.64,
+      "corr_v9": 0.8,
+      "corr_spy": 0.11
+    },
+    "P605B: Arnott FactorMom V9/PT (70/30)": {
+      "is_sr": 1.28,
+      "oos_sr": 1.56,
+      "sr_10y": 1.42,
+      "sr_3xtc": 1.42,
+      "cagr_pct": 7.78,
+      "mdd_pct": -3.25,
+      "hac_t": 4.88,
+      "corr_v9": 0.85,
+      "corr_spy": 0.13
+    }
+  },
+  "zsf620_8p_integration": {
+    "BASE: ZSF600_META_7P": {
+      "is_sr": 2.81,
+      "oos_sr": 2.33,
+      "sr_10y": 2.58,
+      "cagr_pct": 8.03,
+      "mdd_pct": -1.37,
+      "calmar": 5.88,
+      "hac_t": 7.13,
+      "dsr_n620": 100.0
+    },
+    "ZSF620_8P (+CAL_FLOW_1X!)": {
+      "is_sr": 2.9,
+      "oos_sr": 2.06,
+      "sr_10y": 2.5,
+      "cagr_pct": 7.33,
+      "mdd_pct": -1.27,
+      "calmar": 5.8,
+      "hac_t": 6.8,
+      "dsr_n620": 100.0
+    },
+    "ZSF620_8P (+V9_STATARB_0B!)": {
+      "is_sr": 2.52,
+      "oos_sr": 2.08,
+      "sr_10y": 2.31,
+      "cagr_pct": 7.24,
+      "mdd_pct": -1.33,
+      "calmar": 5.45,
+      "hac_t": 6.39,
+      "dsr_n620": 100.0
+    },
+    "ZSF620_8P (+V9_SHORT_ONLY!)": {
+      "is_sr": 2.84,
+      "oos_sr": 2.2,
+      "sr_10y": 2.54,
+      "cagr_pct": 7.63,
+      "mdd_pct": -1.27,
+      "calmar": 5.98,
+      "hac_t": 6.96,
+      "dsr_n620": 100.0
+    },
+    "ZSF620_REAL_ETF_E9 (PUTW replaces E9)": {
+      "is_sr": 2.49,
+      "oos_sr": 2.09,
+      "sr_10y": 2.3,
+      "cagr_pct": 7.07,
+      "mdd_pct": -1.38,
+      "calmar": 5.11,
+      "hac_t": 6.22,
+      "dsr_n620": 100.0
+    }
+  }
+}
