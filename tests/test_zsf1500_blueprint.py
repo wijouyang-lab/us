@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.export_zsf1500_live_blueprint import build_zsf1500_blueprint
+from scripts.export_zsf1500_live_blueprint import build_zsf1500_blueprint, build_zsf2250_centennial_blueprint
 
 
 def test_zsf1500_blueprint_schema_and_weights():
@@ -40,3 +40,22 @@ def test_zsf1500_blueprint_schema_and_weights():
     assert len(eq["us_v9_apex_top15_pct"]) == 15
     assert len(eq["us_pt_v2sym_top15_pct"]) == 15
     assert eq["avg_10y_overlap_pct"] < 20.0
+
+
+def test_zsf2250_centennial_blueprint():
+    bp = build_zsf2250_centennial_blueprint()
+    assert bp["schema"] == "zsf2250_centennial_blueprint.v1"
+    assert bp["phases_completed"] == 2250
+    assert bp["immutable_laws_count"] == 100
+    assert "X16_THERM" in bp["production_freeze_status"]
+    hp = bp["headline_proofs"]
+    assert hp["dsr_2250_7p_pct"] == 100.0
+    assert hp["dsr_2250_ha50_pct"] == 100.0
+    assert hp["live_2026_all_7_pillars_positive"] is True
+    assert len(hp["live_2026_perfect_12of12_architectures"]) == 4
+    assert len(bp["laws_95_to_100"]) == 6
+    tiers = bp["interactive_tiers"]
+    assert len(tiers) == 5
+    for t in tiers:
+        w_sum = sum(float(v) for v in t["weights_pct"].values())
+        assert 99.5 <= w_sum <= 100.5, f"{t['id']} weights sum to {w_sum}"

@@ -39,13 +39,14 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–2,000 终极丰碑 · 1,000随机组合 +6.15σ (p=0.0000) · 30年8%抗通胀提款99.9%存活 · 九十四大铁律</h2>
-      <div class="muted small" id="p232Meta">2,000 轮实证圆满收官 · DSR(2,000)=100.0% · 40/40季 &amp; 12/12月全胜 · $10亿真实容量2.58 · CPPI砍63%GFC回撤 · 衰减40%+相关性飙13倍仍胜SPY（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–2,250 百年百律终极丰碑 · 100 大实证铁律 · 2026 实盘 12/12 月全胜 &amp; 7/7 支柱全红</h2>
+      <div class="muted small" id="p232Meta">2,250 轮实证圆满收官 · DSR(2,250)=100.0% · 40/40季 &amp; 2026全年12/12月全胜 · Pre-2017盲测HA50 +2.62 · 1,000随机+6.15σ · $10亿容量2.58（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
-  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 1–2,000 终极审计数据…</div></div>
+  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 1–2,250 百年百律终极审计数据…</div></div>
   <div class="attr-grid" id="p232Grid"></div>
+  <div id="zsf2250Calc" style="padding:0 16px 14px"></div>
 </section>
 <section class="card" id="path3TrackerCard">
   <div class="card-h">
@@ -1692,7 +1693,8 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase681_700_zsf700_grand_monument.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase701_760_inplace_pillar_upgrades.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase761_800_zsf800_grand_monument.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460,p480,p500,p600,p645,p680,p700,p760,p800])=>{
+    fetch('./dashboard/data/zsf2250_centennial_blueprint.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460,p480,p500,p600,p645,p680,p700,p760,p800,bp2250])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
@@ -1838,19 +1840,55 @@ function initCurveChart(race){
 
     const laws=[
       '①–㊿ 严PIT(age≥730)·RSP对冲·V9(1.49)+PT_V2SYM(0.97,重叠仅14.3%)·HAVEN_V10(+IEI 1.68)·50/50 ENB+DIV',
-      '52–66 GFC 2.5x安全上限·零期权破2.21·SGOV零久期现金全面升级(纯现金1.68全胜)·25格超平高原(5倍成本2.55)',
-      '67–73 六大配置理论全收敛·8F纯Alpha t=+8.02·+160bp折损全胜·硬资产HA50盲测2.49(PBO 1.35%/斜率+0.06/yr)',
-      '74–80 反截断·40/40季全胜!达里奥四象限最差+1.90·股灾日零传染(+0.057)·3年滞胀模拟0.0%亏损率',
-      '81–85 同行图谱/分形/反彩票股(-MAX5)在标普失效·$10亿AUM冲击仅13bp仍守2.58·12/12自然月全胜!',
-      '86–88 隔夜日内拉锯/VoV/轻资产现金股(0.68)反证V9无形资本独特性；季度自然止损完胜年末强制TLH',
-      '89–90 Black-Perold CPPI砍63% GFC回撤且提Calmar(3.89)；30年8%/yr通胀提款99.9%存活(60/40仅20.9%!)',
-      '91–94 NRA免资本利得留存95–99%·衰减40%+相关13倍仍胜SPY·1,000随机检验+6.15σ(p=0.0000)·DSR(2K)=100%!'
+      '52–73 SGOV零久期升级(7P 2.59/纯现金1.68全胜)·0期权2.21·8F Alpha t=+8.02·HA50盲测2.49(PBO 1.35%)',
+      '74–85 40/40季全胜!达里奥四象限最差+1.90·股灾日零传染(+0.057)·$10亿容量仍2.58·12/12自然月全胜!',
+      '86–94 CPPI砍63%GFC回撤·30年8%抗通胀提款99.9%存活·1,000随机+6.15σ(p=0.0000)·衰减40%+相关13倍仍胜SPY',
+      '95–96 中美跨洋A股0-Beta(CN2/5独立+10.1-11.2%,降0期权回撤但难过HA50门槛)·Pre-2017盲测HA50 +2.62!',
+      '97–98 SEC无形资产二阶加速度(-0.51 OOS)完败静态水平值；横截面低离散反而是选股黄金期(+2.68 vs +1.69)!',
+      '99–100 2026实盘四大1.0x架构全部12/12月全胜+7/7支柱全红(纯现金+21.2%) · DSR(2,250)=100.0% 百年百律定格!'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 2,000轮终极丰碑 · 12/12月 &amp; 40/40季全胜</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">1,000随机 <strong>+6.15σ</strong> · 30年8%提款 <strong>99.9%</strong> · DSR(2K) <strong>100%</strong></div></div>
-      <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($50K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
-      <div class="attr-box"><h3>📜 2,000 轮实证「九十四大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 2,250轮终极丰碑 · 2026全年12/12月全胜</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">1,000随机 <strong>+6.15σ</strong> · 2026 <strong>12/12月</strong> · DSR(2,250) <strong>100%</strong></div></div>
+      <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($10K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
+      <div class="attr-box"><h3>📜 2,250 轮实证「百年百律 (100 大铁律)」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
+    const calcEl=document.getElementById('zsf2250Calc');
+    if(calcEl&&bp2250&&Array.isArray(bp2250.interactive_tiers)&&bp2250.interactive_tiers.length){
+      const tiers=bp2250.interactive_tiers;
+      let selIdx=1;
+      let capVal=tiers[selIdx].default_capital_usd||100000;
+      const renderCalc=()=>{
+        const t=tiers[selIdx]||tiers[0];
+        const cap=Math.max(1000,Number(capVal)||t.default_capital_usd||50000);
+        const gross=cap*Number(t.leverage||1);
+        const wEnt=Object.entries(t.weights_pct||{});
+        const rows=wEnt.map(([k,pct])=>{
+          const usd=gross*(Number(pct)/100);
+          return `<tr><td><strong>${esc(k)}</strong></td><td style="text-align:right">${Number(pct).toFixed(1)}%</td><td style="text-align:right;font-weight:700">$${Math.round(usd).toLocaleString()}</td></tr>`;
+        }).join('');
+        const opts=tiers.map((x,i)=>`<option value="${i}" ${i===selIdx?'selected':''}>${esc(x.label)}</option>`).join('');
+        calcEl.innerHTML=`<div class="attr-box" style="padding:10px 14px">`
+          +`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">`
+          +`<div><strong style="font-size:13.5px">🧮 ZSF-2250 交互式多规模实盘配置计算器（只读推演 · 不改 X16_THERM 冻结主户）</strong><div class="muted small">选择实盘层级与资金规模，即时核算各正交支柱名义金额、2026实盘12月战绩与30年抗通胀提款存活率</div></div>`
+          +`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">`
+          +`<select id="z2250TierSel" class="hist-select" style="font-size:12px">${opts}</select>`
+          +`<input id="z2250CapIn" class="hist-select" type="number" min="1000" step="10000" value="${Math.round(cap)}" style="width:126px;font-size:12px" aria-label="Equity USD"/>`
+          +`</div></div>`
+          +`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:8px">`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">总名义敞口 (${t.leverage}x)</div><div class="v" style="font-size:14px">$${Math.round(gross).toLocaleString()}</div><div class="muted small">期权:${t.options_required?'需要':'0%免期权'} · 做空:${t.shorting_required?'对冲':'0%纯多'}</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">10Y / 盲测夏普</div><div class="v" style="font-size:14px">${Number(t.full_sr).toFixed(2)} / ${Number(t.oos_sr).toFixed(2)}</div><div class="muted small">10Y年化 +${t.cagr_pct}% · MDD ${t.mdd_pct}%</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">2026 实盘月胜率</div><div class="v" style="font-size:14px">+${Number(t.ret_2026_pct).toFixed(2)}% (${esc(t.win_months_2026)})</div><div class="muted small">同期 SPY +9.36% (6/12月)</div></div>`
+          +`<div class="kpi" style="padding:7px 9px"><div class="k">30年抗通胀提款 / GFC</div><div class="v" style="font-size:14px">${esc(t.swr_30y_survival)}</div><div class="muted small">GFC 2008 核压爆仓率 ${t.gfc_wipeout_pct}%</div></div>`
+          +`</div>`
+          +`<div style="overflow-x:auto"><table><thead><tr><th>正交支柱</th><th style="text-align:right">目标权重</th><th style="text-align:right">名义配置金额 (USD)</th></tr></thead><tbody>${rows}</tbody></table></div>`
+          +`</div>`;
+        const sel=document.getElementById('z2250TierSel');
+        const inp=document.getElementById('z2250CapIn');
+        if(sel) sel.onchange=()=>{ selIdx=Number(sel.value)||0; capVal=tiers[selIdx].default_capital_usd||100000; renderCalc(); };
+        if(inp) inp.onchange=()=>{ capVal=Math.max(1000,Number(inp.value)||50000); renderCalc(); };
+      };
+      renderCalc();
+    }
   }).catch(()=>{});
 })();
 </script></body></html>
