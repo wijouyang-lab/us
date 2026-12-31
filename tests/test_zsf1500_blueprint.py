@@ -89,6 +89,12 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase5600_fourzero_10y_record_sr"] >= 1.40
     assert hp["phase5600_v9_widebuf_trade_win_pct"] >= 70.0
     assert hp["phase5600_v9_widebuf_trade_rr"] >= 4.50
+    assert len(bp["laws_131_to_133"]) == 3
+    assert hp["phase6000_4z_wf4p_mdd_pct"] >= -5.5
+    assert hp["phase6000_4z_wf4p_calmar"] >= 1.95
+    assert hp["phase6000_4z_hansen_spa_vs_spy_p"] <= 0.05
+    assert hp["phase6000_dsr_6000_7p_pct"] == 100.0
+    assert hp["phase6000_dsr_6000_ha50_pct"] == 100.0
     tiers = bp["interactive_tiers"]
     assert len(tiers) == 5
     for t in tiers:

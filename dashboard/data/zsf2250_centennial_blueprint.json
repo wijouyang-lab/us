@@ -1,6 +1,6 @@
 {
   "schema": "zsf2250_centennial_blueprint.v1",
-  "generated_at": "2026-12-31T12:36:34Z",
+  "generated_at": "2026-12-31T15:55:40Z",
   "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
   "phases_completed": 2250,
   "immutable_laws_count": 100,
@@ -59,7 +59,12 @@
     "phase5600_fourzero_oos_record_sr": 1.65,
     "phase5600_fourzero_10y_record_sr": 1.43,
     "phase5600_v9_widebuf_trade_win_pct": 72.9,
-    "phase5600_v9_widebuf_trade_rr": 4.95
+    "phase5600_v9_widebuf_trade_rr": 4.95,
+    "phase6000_4z_wf4p_mdd_pct": -4.65,
+    "phase6000_4z_wf4p_calmar": 2.03,
+    "phase6000_4z_hansen_spa_vs_spy_p": 0.0276,
+    "phase6000_dsr_6000_7p_pct": 100.0,
+    "phase6000_dsr_6000_ha50_pct": 100.0
   },
   "interactive_tiers": [
     {
@@ -455,5 +460,10 @@
     "Law #128 (V9 Single-Trade Asymmetry Holy Grail): V9 Wide-Buf60 + SGOV Shield delivers 72.9% single-trade win rate, 4.95:1 payoff R/R (OOS 69.2% / 5.31:1), PF 13.33, +18.4% CAGR, and -17.1% MDD under strict Four-Zero!",
     "Law #129 (All-Time Four-Zero OOS Record 1.65): Pure Four-Zero (0-Lev/0-Cry/0-Short/0-Opt) 4Z-TRIAD hits +1.65 Blind OOS SR (+12.6% CAGR, -8.94% MDD, 10/10 win yrs); 4Z-BARBELL hits 1.43 10Y / 1.61 OOS.",
     "Law #130 (Static ROIC Compounder Rejection): Traditional high-ROIC 'Three-Legged Stool' (GP/A+FCF/A) collapses to +0.25 0B SR (-0.05 OOS), proving GAAP-expensed intangible capital (V9) is uniquely mispriced."
+  ],
+  "laws_131_to_133": [
+    "Law #131 (Four-Zero Dual-Gate SGOV Shield -4.65% MDD): Adding VIX<VIX3M + SMA200 Dual-Gate slashes Four-Zero 4Z-APEX WF-4P 10Y MDD to -4.65% (Calmar 2.03, COVID -3.36%, 2022 +1.73%, 10/10 win yrs); 4Z-APEX GROWTH hits +13.6% CAGR / -7.92% MDD / 99.8% 6% SWR.",
+    "Law #132 (Strict Four-Zero Econometric Proof): Even with 0-Lev/0-Cry/0-Short/0-Opt, 4Z-APEX achieves 10F HAC t=+3.19 and passes 5,000-Bootstrap Hansen SPA vs Cash (p=0.0000), 60/40 (p=0.014), & SPY (p=0.028).",
+    "Law #133 (Six-Millennium DSR(6,000)=100%): Penalized for 6,000 cumulative trials, ZSF-1000 7P and ZSF-1100 HA50 retain 100.0% DSR significance (0-OPT 99.5% vs SPY 6.4%)."
   ]
 }

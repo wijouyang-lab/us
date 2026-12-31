@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "phases": "5601-6000",
+    "runtime_sec": 13.1
+  },
+  "block1_fourzero_vix_term_shield": {
+    "SINGLE: V9_LO + S1 (SMA200 10v)": {
+      "is_sr": 1.24,
+      "oos_sr": 1.26,
+      "full_sr": 1.25,
+      "cagr_pct": 15.32,
+      "mdd_pct": -13.58,
+      "calmar": 1.13,
+      "mon_win_pct": 71.7,
+      "mon_rr": 1.29,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 22.12,
+      "dsr_6000_pct": 58.2
+    },
+    "SINGLE: V9_LO + S2 (VIX<VIX3M 10v)": {
+      "is_sr": 1.16,
+      "oos_sr": 1.11,
+      "full_sr": 1.13,
+      "cagr_pct": 13.97,
+      "mdd_pct": -14.75,
+      "calmar": 0.95,
+      "mon_win_pct": 70.8,
+      "mon_rr": 1.11,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 17.42,
+      "dsr_6000_pct": 43.9
+    },
+    "SINGLE: V9_LO + S3 (DUAL_GATE 10v!)": {
+      "is_sr": 1.18,
+      "oos_sr": 1.18,
+      "full_sr": 1.18,
+      "cagr_pct": 13.99,
+      "mdd_pct": -13.51,
+      "calmar": 1.04,
+      "mon_win_pct": 70.0,
+      "mon_rr": 1.25,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 18.21,
+      "dsr_6000_pct": 49.4
+    },
+    "SINGLE: V9_WideBuf60 + DUAL_GATE 12v!": {
+      "is_sr": 0.89,
+      "oos_sr": 1.2,
+      "full_sr": 1.05,
+      "cagr_pct": 14.37,
+      "mdd_pct": -19.13,
+      "calmar": 0.75,
+      "mon_win_pct": 67.5,
+      "mon_rr": 1.26,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 24.54,
+      "dsr_6000_pct": 33.5
+    },
+    "4Z-S2 TRIAD (VIX_Term + GLD + CRISIS)": {
+      "is_sr": 1.05,
+      "oos_sr": 1.57,
+      "full_sr": 1.32,
+      "cagr_pct": 10.09,
+      "mdd_pct": -5.24,
+      "calmar": 1.92,
+      "mon_win_pct": 72.5,
+      "mon_rr": 1.36,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 11.06,
+      "dsr_6000_pct": 66.4
+    },
+    "4Z-APEX TRIAD (DUAL_GATE + GLD + CRISIS!)": {
+      "is_sr": 1.07,
+      "oos_sr": 1.61,
+      "full_sr": 1.35,
+      "cagr_pct": 10.08,
+      "mdd_pct": -5.08,
+      "calmar": 1.99,
+      "mon_win_pct": 73.3,
+      "mon_rr": 1.39,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 11.38,
+      "dsr_6000_pct": 69.3
+    },
+    "4Z-APEX TRIAD (3x HARSH 60bp TC!)": {
+      "is_sr": 0.64,
+      "oos_sr": 1.38,
+      "full_sr": 1.02,
+      "cagr_pct": 8.17,
+      "mdd_pct": -5.98,
+      "calmar": 1.37,
+      "mon_win_pct": 70.0,
+      "mon_rr": 1.26,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 9.94,
+      "dsr_6000_pct": 30.3
+    },
+    "4Z-APEX WIDEBUF60 (72.9%Win+4.95RR+SGOV!)": {
+      "is_sr": 0.86,
+      "oos_sr": 1.61,
+      "full_sr": 1.25,
+      "cagr_pct": 10.29,
+      "mdd_pct": -5.99,
+      "calmar": 1.72,
+      "mon_win_pct": 70.0,
+      "mon_rr": 1.5,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 14.08,
+      "dsr_6000_pct": 57.8
+    },
+    "4Z-APEX WF-4P (Zero-Hindsight EWMA-504!)": {
+      "is_sr": 1.23,
+      "oos_sr": 1.61,
+      "full_sr": 1.42,
+      "cagr_pct": 9.42,
+      "mdd_pct": -4.65,
+      "calmar": 2.03,
+      "mon_win_pct": 79.2,
+      "mon_rr": 1.09,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 10.56,
+      "dsr_6000_pct": 77.1
+    },
+    "4Z-APEX GROWTH (55%V9_16v + 25%GLD + 20%C)": {
+      "is_sr": 1.16,
+      "oos_sr": 1.47,
+      "full_sr": 1.32,
+      "cagr_pct": 13.59,
+      "mdd_pct": -7.92,
+      "calmar": 1.72,
+      "mon_win_pct": 70.8,
+      "mon_rr": 1.38,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 17.4,
+      "dsr_6000_pct": 66.8
+    },
+    "LIVE #1: X16_THERM (Frozen)": {
+      "is_sr": 1.31,
+      "oos_sr": 1.01,
+      "full_sr": 1.16,
+      "cagr_pct": 13.59,
+      "mdd_pct": -8.82,
+      "calmar": 1.54,
+      "mon_win_pct": 65.0,
+      "mon_rr": 1.61,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 12.78,
+      "dsr_6000_pct": 46.7
+    },
+    "BENCH:   SPY Buy & Hold": {
+      "is_sr": 0.93,
+      "oos_sr": 0.44,
+      "full_sr": 0.7,
+      "cagr_pct": 14.49,
+      "mdd_pct": -33.72,
+      "calmar": 0.43,
+      "mon_win_pct": 69.2,
+      "mon_rr": 0.9,
+      "win_yrs": "8/10",
+      "ret_2026_pct": 9.36,
+      "dsr_6000_pct": 6.4
+    }
+  },
+  "block2_fourzero_torture_audit": {
+    "4Z-APEX TRIAD (DUAL_GATE)": {
+      "hac_t_10f": 2.97,
+      "covid_crash_pct": -3.57,
+      "yr2022_pct": 1.2,
+      "wave_21_23_real_pct": -0.32,
+      "swr6_30y_surv_pct": 93.7,
+      "swr7_30y_surv_pct": 66.8
+    },
+    "4Z-APEX WIDEBUF60 (72.9%Win)": {
+      "hac_t_10f": 2.55,
+      "covid_crash_pct": -3.96,
+      "yr2022_pct": 0.93,
+      "wave_21_23_real_pct": 0.58,
+      "swr6_30y_surv_pct": 94.1,
+      "swr7_30y_surv_pct": 72.2
+    },
+    "4Z-APEX WF-4P (EWMA-504)": {
+      "hac_t_10f": 3.19,
+      "covid_crash_pct": -3.36,
+      "yr2022_pct": 1.73,
+      "wave_21_23_real_pct": -0.2,
+      "swr6_30y_surv_pct": 88.5,
+      "swr7_30y_surv_pct": 48.1
+    },
+    "4Z-APEX GROWTH (55%V9_16v)": {
+      "hac_t_10f": 3.18,
+      "covid_crash_pct": -5.96,
+      "yr2022_pct": -2.36,
+      "wave_21_23_real_pct": 10.83,
+      "swr6_30y_surv_pct": 99.8,
+      "swr7_30y_surv_pct": 98.5
+    },
+    "LIVE #1: X16_THERM": {
+      "hac_t_10f": 2.63,
+      "covid_crash_pct": -4.05,
+      "yr2022_pct": -0.07,
+      "wave_21_23_real_pct": 8.83,
+      "swr6_30y_surv_pct": 99.7,
+      "swr7_30y_surv_pct": 97.9
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "hac_t_10f": 0.0,
+      "covid_crash_pct": -16.02,
+      "yr2022_pct": -22.83,
+      "wave_21_23_real_pct": -12.05,
+      "swr6_30y_surv_pct": 63.7,
+      "swr7_30y_surv_pct": 43.5
+    },
+    "BENCH: SPY Buy & Hold": {
+      "hac_t_10f": 0.0,
+      "covid_crash_pct": -33.4,
+      "yr2022_pct": -18.18,
+      "wave_21_23_real_pct": 12.95,
+      "swr6_30y_surv_pct": 97.3,
+      "swr7_30y_surv_pct": 93.2
+    }
+  },
+  "block2_fourzero_hansen_spa": {
+    "4Z vs Cash (^IRX)": {
+      "max_t_stat": 4.49,
+      "white_rc_p_value": 0.0,
+      "hansen_spa_p_value": 0.0,
+      "n_models": 6,
+      "n_boot": 5000
+    },
+    "4Z vs 60/40 (Vol-Matched)": {
+      "max_t_stat": 2.56,
+      "white_rc_p_value": 0.0126,
+      "hansen_spa_p_value": 0.0142,
+      "n_models": 6,
+      "n_boot": 5000
+    },
+    "4Z vs SPY (Vol-Matched)": {
+      "max_t_stat": 2.16,
+      "white_rc_p_value": 0.0244,
+      "hansen_spa_p_value": 0.0276,
+      "n_models": 6,
+      "n_boot": 5000
+    }
+  },
+  "block3_dsr_6000": {
+    "ZSF1000_7P_1X": 100.0,
+    "ZSF1100_HA50_1X": 100.0,
+    "ZSF1100_0OPT_1X": 99.5,
+    "4Z_APEX_TRIAD": 69.3,
+    "4Z_APEX_WF4P": 77.1,
+    "4Z_APEX_GROWTH": 66.8,
+    "X16_THERM_LIVE": 46.7,
+    "SPY_BH": 6.4
+  },
+  "latest_weights_4z_wf4p_pct": {
+    "V9_DUAL_SGOV": 30.2,
+    "PT_DUAL_SGOV": 12.5,
+    "GLD_SGOV": 22.3,
+    "CRISIS_SGOV": 35.0
+  }
+}
