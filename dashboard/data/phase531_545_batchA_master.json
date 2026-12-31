@@ -1,0 +1,259 @@
+{
+  "schema": "phase531_545_batchA_master.v1",
+  "generated_at": "2026-12-31T10:57:46Z",
+  "elapsed_sec": 16.62,
+  "phase531_532_nonlinear_and_stability": {
+    "BASE: US_V9_APEX (Linear MAD-Z)": {
+      "raw_10y": 1.3,
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "sr_10y": 1.49,
+      "sr_3xtc": 1.27,
+      "cagr_pct": 10.11,
+      "hac_t": 4.96
+    },
+    "INT1: V9 + 10% R&D_Eff (RD*GP/SGA)": {
+      "raw_10y": 1.2,
+      "is_sr": 1.36,
+      "oos_sr": 1.37,
+      "sr_10y": 1.36,
+      "sr_3xtc": 1.16,
+      "cagr_pct": 9.42,
+      "hac_t": 4.26
+    },
+    "INT2: V9 + 10% SelfFund OrgCap": {
+      "raw_10y": 1.23,
+      "is_sr": 1.44,
+      "oos_sr": 1.49,
+      "sr_10y": 1.46,
+      "sr_3xtc": 1.23,
+      "cagr_pct": 9.71,
+      "hac_t": 4.61
+    },
+    "INT4: V9 Concave Utility (-exp(-z/2))": {
+      "raw_10y": 1.16,
+      "is_sr": 1.39,
+      "oos_sr": 1.33,
+      "sr_10y": 1.36,
+      "sr_3xtc": 1.13,
+      "cagr_pct": 9.26,
+      "hac_t": 4.33
+    },
+    "P532A: Fundsmith 3Y Stability Only": {
+      "raw_10y": 0.35,
+      "is_sr": -0.5,
+      "oos_sr": -0.38,
+      "sr_10y": -0.43,
+      "sr_3xtc": -0.66,
+      "cagr_pct": 0.67,
+      "hac_t": -1.43
+    },
+    "P532B: V9 + 10% 3Y Stability": {
+      "raw_10y": 1.28,
+      "is_sr": 1.4,
+      "oos_sr": 1.46,
+      "sr_10y": 1.43,
+      "sr_3xtc": 1.2,
+      "cagr_pct": 9.73,
+      "hac_t": 4.62
+    },
+    "BASE: US_PT_V2SYM (Linear MAD-Z)": {
+      "raw_10y": 0.89,
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "sr_10y": 0.97,
+      "sr_3xtc": 0.73,
+      "cagr_pct": 6.42,
+      "hac_t": 3.35
+    },
+    "INT3: PT_V2 x QuietDVol Interaction!": {
+      "raw_10y": 0.92,
+      "is_sr": 1.16,
+      "oos_sr": 0.78,
+      "sr_10y": 0.97,
+      "sr_3xtc": 0.7,
+      "cagr_pct": 6.23,
+      "hac_t": 3.43
+    },
+    "P532C: PT_V2 + 15% 3Y Stability": {
+      "raw_10y": 0.85,
+      "is_sr": 0.95,
+      "oos_sr": 0.82,
+      "sr_10y": 0.88,
+      "sr_3xtc": 0.63,
+      "cagr_pct": 5.99,
+      "hac_t": 2.99
+    }
+  },
+  "phase533_global_cta21": {
+    "BASE: CRISIS_IVP (ZSF-500 Pillar)": {
+      "is_sr": 0.17,
+      "oos_sr": 0.67,
+      "sr_10y": 0.44,
+      "sr_3xtc": 0.44,
+      "cagr_pct": 4.48,
+      "mdd_pct": -8.15,
+      "covid20": 2.9,
+      "bear22": 9.1,
+      "hac_t": 1.27,
+      "corr_spy": -0.25
+    },
+    "P533A: CTA_GLOBAL_21 L/S (1.0x)": {
+      "is_sr": -0.27,
+      "oos_sr": -0.61,
+      "sr_10y": -0.45,
+      "sr_3xtc": -1.28,
+      "cagr_pct": 0.15,
+      "mdd_pct": -13.17,
+      "covid20": -2.0,
+      "bear22": 11.2,
+      "hac_t": -1.87,
+      "corr_spy": 0.05
+    },
+    "P533B: CTA_GLOBAL_21 LongOnly (1x)": {
+      "is_sr": -0.05,
+      "oos_sr": -0.84,
+      "sr_10y": -0.45,
+      "sr_3xtc": -1.05,
+      "cagr_pct": -0.07,
+      "mdd_pct": -19.59,
+      "covid20": -6.2,
+      "bear22": -5.2,
+      "hac_t": -3.25,
+      "corr_spy": 0.41
+    },
+    "P533C: 50% CRISIS_IVP + 50% CTA_LS": {
+      "is_sr": -0.09,
+      "oos_sr": 0.01,
+      "sr_10y": -0.03,
+      "sr_3xtc": -0.6,
+      "cagr_pct": 2.34,
+      "mdd_pct": -6.55,
+      "covid20": 0.4,
+      "bear22": 10.2,
+      "hac_t": -0.61,
+      "corr_spy": -0.12
+    }
+  },
+  "phase534_8p_cta_integration": {
+    "BASE: ZSF530_7P_EWMA504_3%B": {
+      "is_sr": 2.63,
+      "oos_sr": 2.38,
+      "sr_10y": 2.51,
+      "cagr_pct": 8.07,
+      "mdd_pct": -1.5,
+      "calmar": 5.39,
+      "hac_t": 6.97,
+      "dsr_n545": 100.0
+    },
+    "P534A: ZSF545_8P (+CTA_GLOBAL_21!)": {
+      "is_sr": 2.6,
+      "oos_sr": 2.18,
+      "sr_10y": 2.4,
+      "cagr_pct": 7.87,
+      "mdd_pct": -1.6,
+      "calmar": 4.91,
+      "hac_t": 6.82,
+      "dsr_n545": 100.0
+    },
+    "P534B: ZSF545_0CRY_7P (+CTA_21!)": {
+      "is_sr": 2.0,
+      "oos_sr": 2.19,
+      "sr_10y": 2.09,
+      "cagr_pct": 6.5,
+      "mdd_pct": -1.47,
+      "calmar": 4.41,
+      "hac_t": 6.73,
+      "dsr_n545": 99.97
+    }
+  },
+  "phase535_integer_share_v9": {
+    "fractional": {
+      "sr": 1.3,
+      "cagr_pct": 32.37,
+      "mdd_pct": -28.12
+    },
+    "int_50k": {
+      "sr": 1.27,
+      "cagr_pct": 31.62,
+      "mdd_pct": -27.99
+    },
+    "int_250k": {
+      "sr": 1.26,
+      "cagr_pct": 31.85,
+      "mdd_pct": -28.4
+    }
+  },
+  "phase535_after_tax_100k": {
+    "US_V9_APEX_LO (Quarterly Int $50K)": {
+      "IRA_0TAX": {
+        "end_usd": 1546432,
+        "after_tax_cagr_pct": 31.5
+      },
+      "NRA_0CG_30DIV": {
+        "end_usd": 1518081,
+        "after_tax_cagr_pct": 31.26
+      },
+      "US_TAXABLE": {
+        "end_usd": 880909,
+        "after_tax_cagr_pct": 24.31
+      }
+    },
+    "ZSF530_3X_PM (IBKR ^IRX+1.50%)": {
+      "IRA_0TAX": {
+        "end_usd": 451898,
+        "after_tax_cagr_pct": 16.28
+      },
+      "NRA_0CG_30DIV": {
+        "end_usd": 434651,
+        "after_tax_cagr_pct": 15.83
+      },
+      "US_TAXABLE": {
+        "end_usd": 301471,
+        "after_tax_cagr_pct": 11.67
+      }
+    },
+    "ZSF530_1X_FORTRESS (7P EWMA504)": {
+      "IRA_0TAX": {
+        "end_usd": 216690,
+        "after_tax_cagr_pct": 8.04
+      },
+      "NRA_0CG_30DIV": {
+        "end_usd": 202101,
+        "after_tax_cagr_pct": 7.29
+      },
+      "US_TAXABLE": {
+        "end_usd": 170225,
+        "after_tax_cagr_pct": 5.46
+      }
+    },
+    "X16_THERM (Frozen Live Acct #1)": {
+      "IRA_0TAX": {
+        "end_usd": 356207,
+        "after_tax_cagr_pct": 13.55
+      },
+      "NRA_0CG_30DIV": {
+        "end_usd": 339570,
+        "after_tax_cagr_pct": 13.0
+      },
+      "US_TAXABLE": {
+        "end_usd": 252135,
+        "after_tax_cagr_pct": 9.69
+      }
+    },
+    "SPY (Passive Buy & Hold)": {
+      "IRA_0TAX": {
+        "end_usd": 385345,
+        "after_tax_cagr_pct": 14.44
+      },
+      "NRA_0CG_30DIV": {
+        "end_usd": 370299,
+        "after_tax_cagr_pct": 13.99
+      },
+      "US_TAXABLE": {
+        "end_usd": 308304,
+        "after_tax_cagr_pct": 11.92
+      }
+    }
+  }
+}
