@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T04:36:47Z",
+  "generated_at": "2026-12-31T04:51:36Z",
   "market_news": [
     {
       "headline": "Stock futures are flat as traders limp into final trading day of 2026: Live updates",
@@ -350,24 +350,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5",
-      "datetime": 1798664744,
-      "summary": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry Bloomberg.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "由于人工智能担忧加剧，科技股下跌，美国股市连续第三天下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Bank of America's Subramanian kept her head while many around her lost theirs calling the S&P 500 in 2026",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/30/savita-subramanian-bank-of-america-sp-500-2026-forecast.html",
@@ -482,6 +464,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "联合国秘书长谴责美国空袭，特朗普表示对“古巴独裁政权的耐心不是无限的”",
+      "sector_impacts": []
+    },
+    {
+      "headline": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+      "datetime": 1798648548,
+      "summary": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普如何利用委内瑞拉的石油推动古巴政权更迭",
       "sector_impacts": []
     }
   ],
@@ -1095,8 +1088,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 8,
-        "net_score": -8,
+        "bearish_count": 7,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1178,8 +1171,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 8,
-        "net_score": -8,
+        "bearish_count": 7,
+        "net_score": -7,
         "sample_headlines": [
           {
             "dir": "bearish",
