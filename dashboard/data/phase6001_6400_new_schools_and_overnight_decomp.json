@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "phases": "6001-6400",
+    "runtime_sec": 17.2
+  },
+  "block1_4_new_pit_schools": {
+    "BASE: US_V9_APEX (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "sr_3xtc": 1.27,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "corr_v9": 1.0,
+      "corr_pt": 0.09,
+      "lo_sr": 1.3,
+      "lo_cagr_pct": 32.37,
+      "lo_mdd_pct": -28.12
+    },
+    "BASE: US_PT_V2SYM (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "sr_3xtc": 0.73,
+      "cagr_pct": 6.42,
+      "mdd_pct": -7.19,
+      "corr_v9": 0.09,
+      "corr_pt": 1.0,
+      "lo_sr": 0.89,
+      "lo_cagr_pct": 19.87,
+      "lo_mdd_pct": -36.28
+    },
+    "SCH-A: OP_LEV_ACCEL (0-Mom OpLev)": {
+      "is_sr": 1.02,
+      "oos_sr": 0.84,
+      "full_sr": 0.93,
+      "sr_3xtc": 0.64,
+      "cagr_pct": 7.02,
+      "mdd_pct": -5.47,
+      "corr_v9": 0.55,
+      "corr_pt": -0.01,
+      "lo_sr": 0.91,
+      "lo_cagr_pct": 21.17,
+      "lo_mdd_pct": -28.9
+    },
+    "SCH-B: NEG_NWC_FLOAT (Amazon/Costco!)": {
+      "is_sr": 0.47,
+      "oos_sr": 0.43,
+      "full_sr": 0.45,
+      "sr_3xtc": 0.17,
+      "cagr_pct": 4.42,
+      "mdd_pct": -6.52,
+      "corr_v9": 0.4,
+      "corr_pt": 0.04,
+      "lo_sr": 0.72,
+      "lo_cagr_pct": 15.26,
+      "lo_mdd_pct": -34.71
+    },
+    "SCH-C: ALTMAN_INTANG (Solvency+PT)": {
+      "is_sr": 0.49,
+      "oos_sr": 0.54,
+      "full_sr": 0.52,
+      "sr_3xtc": 0.3,
+      "cagr_pct": 4.63,
+      "mdd_pct": -5.52,
+      "corr_v9": 0.4,
+      "corr_pt": 0.31,
+      "lo_sr": 0.73,
+      "lo_cagr_pct": 16.01,
+      "lo_mdd_pct": -33.48
+    },
+    "SCH-D1: ACX DownBeta-Protected V9!": {
+      "is_sr": 0.99,
+      "oos_sr": 0.51,
+      "full_sr": 0.75,
+      "sr_3xtc": 0.46,
+      "cagr_pct": 6.09,
+      "mdd_pct": -6.12,
+      "corr_v9": 0.65,
+      "corr_pt": 0.06,
+      "lo_sr": 0.85,
+      "lo_cagr_pct": 16.5,
+      "lo_mdd_pct": -30.08
+    },
+    "SCH-D2: Low-SemiVol252 Protected V9!": {
+      "is_sr": 1.17,
+      "oos_sr": 0.66,
+      "full_sr": 0.91,
+      "sr_3xtc": 0.62,
+      "cagr_pct": 6.88,
+      "mdd_pct": -3.69,
+      "corr_v9": 0.76,
+      "corr_pt": 0.05,
+      "lo_sr": 0.94,
+      "lo_cagr_pct": 19.23,
+      "lo_mdd_pct": -29.49
+    }
+  },
+  "block2_overnight_vs_intraday_alpha_decomp": {
+    "BENCH: SPY Buy & Hold": {
+      "overnight_cagr_pct": 11.11,
+      "overnight_sr": 0.96,
+      "intraday_cagr_pct": 3.08,
+      "intraday_sr": 0.29,
+      "overnight_share_pct": 78.3,
+      "intraday_share_pct": 21.7
+    },
+    "LONG-ONLY: US_V9_APEX": {
+      "overnight_cagr_pct": 18.07,
+      "overnight_sr": 1.33,
+      "intraday_cagr_pct": 12.58,
+      "intraday_sr": 0.79,
+      "overnight_share_pct": 59.0,
+      "intraday_share_pct": 41.0
+    },
+    "LONG-ONLY: US_PT_V2SYM": {
+      "overnight_cagr_pct": 9.97,
+      "overnight_sr": 0.83,
+      "intraday_cagr_pct": 9.53,
+      "intraday_sr": 0.69,
+      "overnight_share_pct": 51.1,
+      "intraday_share_pct": 48.9
+    },
+    "LONG-ONLY: NEG_NWC_FLOAT (Amazon/Costco)": {
+      "overnight_cagr_pct": 7.47,
+      "overnight_sr": 0.67,
+      "intraday_cagr_pct": 7.79,
+      "intraday_sr": 0.6,
+      "overnight_share_pct": 49.0,
+      "intraday_share_pct": 51.0
+    },
+    "EXCESS vs SPY: US_V9_APEX - SPY (Pure \u03b1!)": {
+      "overnight_cagr_pct": 6.24,
+      "overnight_sr": 1.0,
+      "intraday_cagr_pct": 9.28,
+      "intraday_sr": 1.03,
+      "overnight_share_pct": 40.2,
+      "intraday_share_pct": 59.8
+    },
+    "EXCESS vs SPY: US_PT_V2SYM - SPY (Pure \u03b1!)": {
+      "overnight_cagr_pct": -1.12,
+      "overnight_sr": -0.16,
+      "intraday_cagr_pct": 6.07,
+      "intraday_sr": 0.77,
+      "overnight_share_pct": -22.6,
+      "intraday_share_pct": 122.6
+    }
+  }
+}

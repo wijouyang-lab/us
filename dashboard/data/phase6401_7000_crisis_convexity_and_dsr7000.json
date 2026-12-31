@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "phases": "6401-7000",
+    "runtime_sec": 3.2
+  },
+  "block1_crisis_convexity_matrix": {
+    "RAW ETF: BTAL (Anti-Beta Market-Neut)": {
+      "crash_avg_day_pct": 1.488,
+      "crash_cum_pct": 275.21,
+      "calm_ann_pct": -15.2,
+      "sr_10y": -0.2,
+      "crash_beta": -0.07,
+      "positive_carry_convex": false
+    },
+    "RAW ETF: TLT (20Y+ US Treasuries)": {
+      "crash_avg_day_pct": 0.442,
+      "crash_cum_pct": 46.66,
+      "calm_ann_pct": -5.04,
+      "sr_10y": -0.17,
+      "crash_beta": -0.3,
+      "positive_carry_convex": false
+    },
+    "RAW ETF: UUP (US Dollar Index)": {
+      "crash_avg_day_pct": 0.079,
+      "crash_cum_pct": 7.13,
+      "calm_ann_pct": 2.32,
+      "sr_10y": 0.09,
+      "crash_beta": 0.11,
+      "positive_carry_convex": false
+    },
+    "RAW ETF: GLD (Physical Gold)": {
+      "crash_avg_day_pct": -0.089,
+      "crash_cum_pct": -8.75,
+      "calm_ann_pct": 13.1,
+      "sr_10y": 0.59,
+      "crash_beta": 0.27,
+      "positive_carry_convex": false
+    },
+    "RAW ETF: TIP (Inflation-Linked Bonds)": {
+      "crash_avg_day_pct": -0.02,
+      "crash_cum_pct": -2.07,
+      "calm_ann_pct": 2.63,
+      "sr_10y": -0.01,
+      "crash_beta": 0.09,
+      "positive_carry_convex": false
+    },
+    "RAW ETF: SHY (1-3Y Treasuries)": {
+      "crash_avg_day_pct": 0.033,
+      "crash_cum_pct": 3.02,
+      "calm_ann_pct": 1.55,
+      "sr_10y": -0.45,
+      "crash_beta": -0.01,
+      "positive_carry_convex": false
+    },
+    "SLEEVE:  GLD_SGOV_126D (Trend->T-Bill)": {
+      "crash_avg_day_pct": 0.09,
+      "crash_cum_pct": 7.72,
+      "calm_ann_pct": 10.9,
+      "sr_10y": 0.66,
+      "crash_beta": 0.21,
+      "positive_carry_convex": true
+    },
+    "SLEEVE:  CRISIS_SGOV (Zero-Duration!)": {
+      "crash_avg_day_pct": 0.229,
+      "crash_cum_pct": 22.73,
+      "calm_ann_pct": 3.19,
+      "sr_10y": 0.6,
+      "crash_beta": 0.09,
+      "positive_carry_convex": true
+    },
+    "SLEEVE:  HAVEN_V10_5L (Haven Put-VRP)": {
+      "crash_avg_day_pct": -0.02,
+      "crash_cum_pct": -1.8,
+      "calm_ann_pct": 5.7,
+      "sr_10y": 1.68,
+      "crash_beta": 0.01,
+      "positive_carry_convex": true
+    },
+    "SLEEVE:  E9_V3 (Equity Index Put-VRP)": {
+      "crash_avg_day_pct": -0.15,
+      "crash_cum_pct": -13.02,
+      "calm_ann_pct": 8.3,
+      "sr_10y": 0.81,
+      "crash_beta": -0.34,
+      "positive_carry_convex": false
+    },
+    "SLEEVE:  HA50 (50% BTC + 50% GLD 10v)": {
+      "crash_avg_day_pct": 0.017,
+      "crash_cum_pct": 1.24,
+      "calm_ann_pct": 13.48,
+      "sr_10y": 1.17,
+      "crash_beta": 0.16,
+      "positive_carry_convex": true
+    },
+    "PORT:    ZSF-1000 7P 1.0x": {
+      "crash_avg_day_pct": -0.037,
+      "crash_cum_pct": -3.33,
+      "calm_ann_pct": 8.74,
+      "sr_10y": 2.59,
+      "crash_beta": -0.01,
+      "positive_carry_convex": true
+    },
+    "PORT:    ZSF-1100 HA50 1.0x": {
+      "crash_avg_day_pct": -0.031,
+      "crash_cum_pct": -2.78,
+      "calm_ann_pct": 7.64,
+      "sr_10y": 2.42,
+      "crash_beta": -0.01,
+      "positive_carry_convex": true
+    },
+    "PORT:    ZSF-1100 0-OPT 1.0x": {
+      "crash_avg_day_pct": 0.001,
+      "crash_cum_pct": 0.06,
+      "calm_ann_pct": 7.88,
+      "sr_10y": 2.02,
+      "crash_beta": 0.04,
+      "positive_carry_convex": true
+    },
+    "LIVE #1: X16_THERM 1.0x (Frozen)": {
+      "crash_avg_day_pct": -0.562,
+      "crash_cum_pct": -40.06,
+      "calm_ann_pct": 20.37,
+      "sr_10y": 1.16,
+      "crash_beta": -0.05,
+      "positive_carry_convex": false
+    }
+  },
+  "block2_live_6account_arena_snapshot": {
+    "unknown": {
+      "equity_usd": 49075.03,
+      "return_pct": -1.85,
+      "n_positions": null,
+      "status": "CONNECTED_LIVE"
+    }
+  },
+  "block3_dsr_7000": {
+    "ZSF1000_7P_1X": 100.0,
+    "ZSF1100_HA50_1X": 100.0,
+    "ZSF1100_0OPT_1X": 99.5,
+    "HAVEN_V10_5L": 92.0,
+    "US_V9_APEX": 82.5,
+    "X16_THERM_LIVE": 45.2,
+    "SPY_BH": 6.0
+  }
+}
