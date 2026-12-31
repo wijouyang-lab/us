@@ -1,7 +1,37 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T10:06:41Z",
+  "generated_at": "2026-12-31T10:36:41Z",
   "market_news": [
+    {
+      "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+      "datetime": 1798713264,
+      "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "有报道称特朗普正在考虑对伊朗实施新的重大打击，油价上涨 6%，年度涨幅有望创 5 年来最大"
+    },
+    {
+      "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html",
+      "datetime": 1798713189,
+      "summary": "A federal judge rejected Google, Meta and TikTok’s bid to block a California law limiting social media addiction risks for children under 16.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议"
+    },
+    {
+      "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html",
+      "datetime": 1798712247,
+      "summary": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "特朗普签署立法至少到2042年禁止中国汽车"
+    },
     {
       "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Fed Minutes Hint at Further Rate Hikes — FCX, N",
       "source": "Benzinga",
@@ -23,16 +53,6 @@
       "headline_cn": "2027 年市场展望：为什么我们看好每一个主要资产类别和投资机会"
     },
     {
-      "headline": "Stock futures fall as traders limp into final trading day of 2026: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
-      "datetime": 1798707771,
-      "summary": "The S&P 500 and Nasdaq Composite both dropped 0.8% during the regular session, while the Dow slid nearly 1%.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货下跌：实时更新"
-    },
-    {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
       "source": "The New York Times",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQODZSNG42amVNQUpZcTdmN0FRNHF1RmQ0YkN5QWNPcDBJUXRSbnRjcnR5b1oyTzE4TjZjSzVOS2ZhYndCNzJVaVBxVkRYb2Z3Tm1XY090TlJxSzRfTmZ5cW8wWUEtYjBOMERvNTV4dThJMldtZldHNDUyd0ZFNDJyd1NvSnBZT2lFam9qUTVR?oc=5",
@@ -41,26 +61,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。"
-    },
-    {
-      "headline": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
-      "datetime": 1798707545,
-      "summary": "The key benchmark for U.S. loans is set to end the year above 5% for the first time since 2001 as investors weigh inflation, rate hikes and political risk.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上"
-    },
-    {
-      "headline": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-      "datetime": 1798706401,
-      "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "特朗普正在考虑对伊朗实施新的重大打击，油价上涨，年度涨幅将创五年来最大"
     },
     {
       "headline": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
@@ -83,6 +83,16 @@
       "headline_cn": "蓬勃发展的制药股面临着更便宜的 GLP-1、癌症试验和专利悬崖的考验年"
     },
     {
+      "headline": "U.S. stock futures tick down after Wall Street’s third straight decline",
+      "source": "Investing.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbWkzNWkwa2RCNEF1Z29JOUoyRDdSZkJjVG50YkNPZlJTYi1TRE9YenBBUV9YVldvT296OWJQM3pXYXJRYldDX0Q5OHNSZFhOSWwyMUJaVGxwa0VYQXI0MU5peFRObHM0UGphV3Zyc0Fub3l1UXdxUnJuU2JubXl1SUY1WG1YdlB1ay1yVUh6WGFENEQtbEZVbjVBTUlOWi1Ta0Y4S05GM0FLeEhGZ1UtbjYzd0tCaGdoYUpkd0xGMA?oc=5",
+      "datetime": 1798696743,
+      "summary": "U.S. stock futures tick down after Wall Street’s third straight decline Investing.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "华尔街连续第三次下跌后，美国股指期货下跌"
+    },
+    {
       "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
@@ -101,16 +111,6 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "施瓦布 (Schwab) 的股息 ETF 以其有史以来最大的年度利润率击败了标准普尔 500 指数。这是我预计 2027 年会赢得的奖项。"
-    },
-    {
-      "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html",
-      "datetime": 1798693629,
-      "summary": "Trump signed legislation Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security and job concerns.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普签署立法至少到2042年禁止中国汽车"
     },
     {
       "headline": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
@@ -161,16 +161,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "华尔街连续第三次下跌后，美国股指期货持稳"
-    },
-    {
-      "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html",
-      "datetime": 1798677617,
-      "summary": "A federal judge rejected Google, Meta and TikTok’s bid to block a California law limiting social media addiction risks for children under 16.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "法官驳回谷歌、Meta、TikTok 阻止加州青少年社交媒体法的提议"
     },
     {
       "headline": "Stocks drop as AI uncertainty mounts",
@@ -233,16 +223,6 @@
       "headline_cn": "今日美国股市：道琼斯指数和标准普尔 500 指数下跌，因美联储暗示 2027 年将进一步加息"
     },
     {
-      "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
-      "datetime": 1798665199,
-      "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结"
-    },
-    {
       "headline": "Bank of America's Subramanian kept her head while many around her lost theirs calling the S&P 500 in 2026",
       "source": "CNBC Investing",
       "url": "https://www.cnbc.com/2026/12/30/savita-subramanian-bank-of-america-sp-500-2026-forecast.html",
@@ -281,6 +261,26 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "谷歌表示，双子座黑客事件具有重大意义。并没有说明原因"
+    },
+    {
+      "headline": "In-person career fairs in the age of AI: Why college kids will wait hours to talk to a human",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/2026/12/30/gen-z-college-career-fairs.html",
+      "datetime": 1798654478,
+      "summary": "As college students vie for internships and entry-level jobs, they're increasingly willing to wait in long lines to speak with humans at in-person career fairs.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "人工智能时代的面对面招聘会：为什么大学生会等待几个小时才能与人交谈"
+    },
+    {
+      "headline": "The market is shifting away from growth stocks. Here's what to watch in 2027",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/30/the-market-is-shifting-away-from-growth-stocks-heres-what-to-watch-in-2027.html",
+      "datetime": 1798653601,
+      "summary": "Todd Gordon examines the shift from growth to value stocks and the key factors that could determine whether the trend continues in 2027.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "市场正在从成长型股票转向。这是 2027 年值得关注的内容"
     }
   ],
   "ticker_news": {
