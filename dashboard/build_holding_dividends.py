@@ -196,19 +196,24 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
             cash_csv = round(sh_csv * amt, 2)
             # Determine whether the broker snapshot has actually received this cash payout yet:
             # 1) Before pay_date (in NY calendar or in broker_paper's session_date_ny) -> still PENDING_PAYOUT
-            # 2) Within [pay_date, pay_date + 5d], if broker_eq hasn't jumped ahead of csv_eq by >=50% of the
-            #    expected payout, Alpaca cash settlement hasn't posted yet -> keep PENDING_PAYOUT (no false drop!)
+            # 2) Within [pay_date, pay_date + 45d], if broker_eq hasn't jumped ahead of csv_eq by >=50% of the
+            #    expected payout, Alpaca Paper sandbox hasn't credited the cash yet -> keep PENDING_PAYOUT
+            #    and flag paper_delay_notice=True so real total equity NEVER suffers a phantom drop!
+            #    The exact session Alpaca credits the cash, (broker_eq - csv_eq) >= 0.50 * cash_br -> PAID_RECENT.
             eff_broker_d = min(today_d, broker_session_d) if broker_session_d else today_d
+            paper_delay_notice = False
+            days_past_pay = max(0, (eff_broker_d - pay_d).days)
             if eff_broker_d < pay_d:
                 status = "PENDING_PAYOUT"
             elif (
-                eff_broker_d <= pay_d + timedelta(days=5)
+                eff_broker_d <= pay_d + timedelta(days=45)
                 and broker_eq is not None
                 and csv_eq is not None
                 and cash_br >= 25.0
                 and (broker_eq - csv_eq) < (0.50 * cash_br)
             ):
                 status = "PENDING_PAYOUT"
+                paper_delay_notice = True
             else:
                 status = "PAID_RECENT"
             events_out.append({
@@ -221,6 +226,8 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
                 "cash_broker_usd": cash_br,
                 "cash_csv_usd": cash_csv,
                 "status": status,
+                "paper_delay_notice": paper_delay_notice,
+                "days_past_pay_date": days_past_pay,
                 "source": ev.get("source", "yfinance"),
                 "note": ev.get("note", ""),
             })
@@ -233,11 +240,23 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
     broker_with_div = round(broker_eq + pending_div_broker, 2) if broker_eq is not None else None
     csv_with_div = round(csv_eq + total_div_csv, 2) if csv_eq is not None else None
 
+    has_paper_delay = any(bool(e.get("paper_delay_notice")) for e in events_out)
+    expl_zh = (
+        "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，属正常除息机制而非交易亏损。"
+        + (
+            " 监测到 Alpaca 模拟盘（Paper 沙盒）现金余额尚未入账上述已过派息日的分红（模拟盘常延迟或漏发年度 ETF 资本返还/派息，真实实盘账户通过 DTC 清算会正常入账）；"
+            "看板已持续将其计入含息真实净值，待券商现金真正入账后将自动核销为「近期已派息」，绝不重复计算。"
+            if has_paper_delay
+            else " 在途现金分红将于派息日（Pay Date）自动入账。"
+        )
+    )
+
     payload = {
         "schema": "holding_dividends.v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asof_date": today_d.isoformat(),
         "has_active_notice": bool(events_out or upcoming_out),
+        "has_paper_delay_notice": has_paper_delay,
         "events": events_out,
         "upcoming": upcoming_out,
         "summary": {
@@ -251,10 +270,7 @@ def build_holding_dividends(root: Path = ROOT, output_path: Optional[Path] = Non
             "csv_equity_with_total_div": csv_with_div,
             "total_return_with_div_pct": round((broker_with_div / 50000.0 - 1.0) * 100.0, 2) if broker_with_div else None,
         },
-        "explanation_zh": (
-            "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；"
-            "在途现金分红将于派息日（Pay Date）自动入账。"
-        ),
+        "explanation_zh": expl_zh,
     }
     _atomic_write(out_p, payload)
     return payload

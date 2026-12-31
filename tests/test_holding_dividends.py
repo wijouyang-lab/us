@@ -129,5 +129,19 @@ def test_build_holding_dividends_pay_date_settlement_guard(tmp_path: Path, monke
     )
     res_post = build_holding_dividends(root=tmp_path, output_path=out_p, today=date(2026, 12, 28))
     assert res_post["events"][0]["status"] == "PAID_RECENT"
+    assert res_post["events"][0]["paper_delay_notice"] is False
     assert res_post["summary"]["pending_payout_broker_usd"] == 0.0
     assert res_post["summary"]["broker_equity_with_pending_div"] == 50237.95
+
+    # Case 3: 15 days past pay_date (2027-01-12), Alpaca Paper STILL hasn't credited cash -> keep PENDING_PAYOUT + paper_delay_notice=True!
+    (dd / "broker_paper.json").write_text(
+        json.dumps({"session_date_ny": "2027-01-12", "account": {"equity": 49440.00}, "positions": [{"symbol": "UUP", "qty": 1130, "avg_entry_price": 30.18, "current_price": 29.7}]}),
+        encoding="utf-8",
+    )
+    res_delay = build_holding_dividends(root=tmp_path, output_path=out_p, today=date(2027, 1, 12))
+    assert res_delay["has_paper_delay_notice"] is True
+    assert res_delay["events"][0]["status"] == "PENDING_PAYOUT"
+    assert res_delay["events"][0]["paper_delay_notice"] is True
+    assert res_delay["events"][0]["days_past_pay_date"] == 15
+    assert res_delay["summary"]["pending_payout_broker_usd"] == 805.96
+    assert res_delay["summary"]["broker_equity_with_pending_div"] == 50245.96

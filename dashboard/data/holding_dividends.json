@@ -1,8 +1,9 @@
 {
   "schema": "holding_dividends.v1",
-  "generated_at": "2026-12-31T10:51:04Z",
+  "generated_at": "2026-12-31T10:52:16Z",
   "asof_date": "2026-12-31",
   "has_active_notice": true,
+  "has_paper_delay_notice": true,
   "events": [
     {
       "ticker": "SHY",
@@ -14,6 +15,8 @@
       "cash_broker_usd": 55.86,
       "cash_csv_usd": 55.98,
       "status": "PENDING_PAYOUT",
+      "paper_delay_notice": true,
+      "days_past_pay_date": 5,
       "source": "yfinance_dividends",
       "note": "yfinance 官方除息记录"
     },
@@ -27,6 +30,8 @@
       "cash_broker_usd": 750.33,
       "cash_csv_usd": 754.08,
       "status": "PENDING_PAYOUT",
+      "paper_delay_notice": true,
+      "days_past_pay_date": 2,
       "source": "invesco_official_verified",
       "note": "Invesco DB US Dollar Index Bullish Fund 年度大额派息（一年一次）"
     }
@@ -43,5 +48,5 @@
     "csv_equity_with_total_div": 50525.6,
     "total_return_with_div_pct": 1.09
   },
-  "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，前复权看盘软件也会同步将历史价格下调，属正常除息机制而非交易亏损；在途现金分红将于派息日（Pay Date）自动入账。"
+  "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，属正常除息机制而非交易亏损。 监测到 Alpaca 模拟盘（Paper 沙盒）现金余额尚未入账上述已过派息日的分红（模拟盘常延迟或漏发年度 ETF 资本返还/派息，真实实盘账户通过 DTC 清算会正常入账）；看板已持续将其计入含息真实净值，待券商现金真正入账后将自动核销为「近期已派息」，绝不重复计算。"
 }

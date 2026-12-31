@@ -305,7 +305,9 @@ function renderX16TopPanel(d,rankIdx,totalAccts){
           var evs=dv.events||[], sm=dv.summary||{};
           if(!evs.length) return;
           var itemsHtml=evs.map(function(e){
-            var stLbl=e.status==='PENDING_PAYOUT'?'在途待派息 ('+esc(e.pay_date)+' 到账)':'近期已派息';
+            var stLbl=e.status==='PENDING_PAYOUT'
+              ?(e.paper_delay_notice?'⏳ Alpaca 模拟盘延迟未入账 (原派息日 '+esc(e.pay_date)+' · 已计入含息净值)':'在途待派息 ('+esc(e.pay_date)+' 到账)')
+              :'近期已派息';
             return '<strong>'+esc(e.ticker)+'</strong>（'+esc(e.ex_date)+' 除息 $'+Number(e.dividend_per_share||0).toFixed(4)+'/股 × '+Number(e.shares_broker||0).toFixed(0)+'股 ≈ <strong style="color:#b91c1c">+$'+Number(e.cash_broker_usd||0).toFixed(2)+'</strong> · '+stLbl+'）';
           }).join(' &nbsp;|&nbsp; ');
           var eqReal=sm.broker_equity_with_pending_div;
