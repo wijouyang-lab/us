@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T14:07:11Z",
-  "market_updated_at": "2026-12-31T14:07:09Z",
-  "technical_updated_at": "2026-12-31T14:07:11Z",
+  "generated_at": "2026-12-31T14:22:00Z",
+  "market_updated_at": "2026-12-31T14:21:58Z",
+  "technical_updated_at": "2026-12-31T14:22:00Z",
   "network_status": "ok",
   "quote_backends": [
     "yfinance",
@@ -46,22 +46,22 @@
   "runtimes": {
     "scan": {
       "latest": {
-        "run_id": 52766353399,
+        "run_id": 52978667968,
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-30T14:07:03Z",
-        "started_at": "2026-12-30T14:07:03Z",
-        "updated_at": "2026-12-30T14:11:09Z",
-        "head_sha": "943251a79101",
+        "created_at": "2026-12-31T14:07:01Z",
+        "started_at": "2026-12-31T14:07:01Z",
+        "updated_at": "2026-12-31T14:10:55Z",
+        "head_sha": "8e6dca1282d7",
         "event": "workflow_dispatch",
-        "run_number": 240,
+        "run_number": 241,
         "run_attempt": 1,
-        "html_url": "https://github.com/wijouyang-lab/us/actions/runs/52766353399"
+        "html_url": "https://github.com/wijouyang-lab/us/actions/runs/52978667968"
       },
       "last_success": {
-        "run_id": 52766353399,
-        "completed_at": "2026-12-30T14:11:09Z",
-        "head_sha": "943251a79101"
+        "run_id": 52978667968,
+        "completed_at": "2026-12-31T14:10:55Z",
+        "head_sha": "8e6dca1282d7"
       },
       "error": null
     },
