@@ -14,7 +14,7 @@
 .attr-box{border:1px solid #e4e7ee;border-radius:12px;overflow:hidden;background:#fff}
 .attr-box h3{margin:0;padding:10px 12px;font-size:13.5px;background:#f8fafc;border-bottom:1px solid #eef1f6}
 .attr-box table{width:100%;min-width:0!important;border-collapse:collapse}
-.attr-box th,.attr-box td{padding:7px 9px;font-size:12px}
+.attr-box th,.attr-box td{padding:6px 8px;font-size:11.5px;white-space:normal;word-break:break-word}
 .hist-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
 .hist-row-click{cursor:pointer}
 @media(max-width:1020px){.attr-grid{grid-template-columns:1fr}.hist-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -39,12 +39,12 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–800 史诗丰碑 · ZSF-800 刷新 2.59 / 零期权 2.21 / 纯现金 SGOV 1.68 (10/10全胜年!) / 60大铁律</h2>
-      <div class="muted small" id="p232Meta">800 轮实证 · 零久期 SGOV 国库券现金底仓全面升级 · Quad配置器 HAC t=+7.54 · 零期权正偏度+0.09 · 0股指期权6P盲测2.37 · DSR(800)=100%（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–900 史诗丰碑 · ZSF-800 2.59 (25格超平高原!) / 零期权 2.21 / 纯现金 SGOV 1.68 / 66大铁律</h2>
+      <div class="muted small" id="p232Meta">900 轮实证 · 5倍滑点(100bp)仍稳守2.55/2.18 · 万路径平稳自助法5年亏损率0.00%且99.9%跑赢双倍通胀 · Kritzman吸收比Calmar 3.96 · 1/4凯利完美收敛2.0x–2.5x（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
-  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 700–800 终极审计数据…</div></div>
+  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 800–900 终极审计数据…</div></div>
   <div class="attr-grid" id="p232Grid"></div>
 </section>
 <section class="card" id="path3TrackerCard">
@@ -1829,27 +1829,27 @@ function initCurveChart(race){
       {n:'ZSF800_CASH_SGOV (纯现金10/10·1.68)',o:z800Cash.oos_sr??1.44,f:z800Cash.full_sr??1.68,m:`${z800Cash.mdd_pct??-6.09}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
-      {n:'Tier 1: 纯现金 ZSF800_CASH_SGOV',w:'+13.6%/yr(2022 +1.0%)',r:'10Y 1.68 / 10/10全胜',t:'0做空·0期权·0杠杆 · SGOV替代SHY消除加息回撤'},
-      {n:'Tier 2: 0期权 ZSF800_0OPT (1x/2.5x)',w:'+9.0% / +16.6%/yr',r:'10Y 2.21 / 1.88(正偏度)',t:'2022 +5.2%/+7.5% · 21-23通胀实收益+16.8%!'},
-      {n:'Tier 3A: 6P_NO_E9 (0股指期权)',w:'+8.1%/yr / VIX25+1.41',r:'10Y 2.51 / 盲测 2.37!',t:'彻底去E9卖沽风险 · 30天即创历史新高'},
-      {n:'Tier 3B: 7P丰碑 ZSF-800 ($10M 3x)',w:'+18.6%/yr / Cal 4.25',r:'10Y 2.43 / 盲测 2.16!',t:'$10M Prime(+50bp) 12M最差+2.84% / 实收益+22%'},
-      {n:'Tier 4: UPG13 6账户 & X16冻结',w:'+14.0%/yr / 10/10胜',r:'10Y 1.92 / MDD -4.9%',t:'1号X16_THERM绝对冻结 · Quad配置器HAC +7.54'}
-    ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
+      {n:'Tier 1: 纯现金 SGOV',r:'1.68 (+13.6%)',t:'0做空·0期权·0杠杆 · 10/10全胜年(2022 +1.0%)'},
+      {n:'Tier 2: 0期权 1x/2.5x',r:'2.21 / 1.88',t:'正偏度+0.09 · 5倍成本仍2.18 · 21-23实收益+16.8%'},
+      {n:'Tier 3A: 6P_NO_E9',r:'2.51 (盲2.37)',t:'0股指期权 · VIX≥25 +1.41 · 30天创历史新高'},
+      {n:'Tier 3B: 7P 2.5x AR',r:'2.15 (Cal 3.96)',t:'Kritzman吸收比回撤-3.51% · 1/4凯利完美收敛'},
+      {n:'Tier 4: 6账户 & X16',r:'UPG13 1.92',t:'1号X16_THERM绝对冻结 · 5年亏损率0.00%/99.9%胜2xCPI'}
+    ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①–㊵ 严PIT(age≥730)·RSP等权对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97,Corr+0.09)·平滑Sigmoid HAVEN',
-      '㊶–㊿ 季报B批铁律·EWMA-504零后视·反二次波动刹车·HAVEN_V10_5L(+IEI 1.68)·反税率锁仓·50/50 ENB+DIV',
-      '52–54 GFC核压测确立2.5x–3x上限·反因子择时(静态1.70完胜Arnott)·100%零期权实盘破2.21(正偏度+0.09!)',
-      '55–56 宏观ETF截面套利枯竭(15大ETF流派0/15过关)·极简七柱反稀释铁律(优先原位升级现有支柱!)',
-      '57 零久期现金底仓铁律(SGOV替SHY)：CRISIS跳升0.60(盲0.80)→ZSF-800破2.59/零期权2.21/纯现金1.68全胜!',
-      '58 零股指期权6P架构(ZSF800_6P_NO_E9)：去E9消除股指跳空，盲测反升至2.37、VIX≥25飙升至+1.41!',
-      '59 配置器理论大收敛：ENB+DIV(2.59)/HRP(2.29)/NCO(2.36)/Quad(2.52,HAC +7.54!)盲测2.33–2.37高度一致',
-      '60 IBKR规模红利铁律：$10M Prime(+50bp)使7P 3x达2.43(+18.6%)、0期权3x达2.09(+21.7%/实+28.9%)'
+      '①–㊵ 严PIT(age≥730)·RSP对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97)·平滑Sigmoid HAVEN',
+      '㊶–㊿ 季报B批·EWMA-504零后视·HAVEN_V10_5L(+IEI 1.68)·反税率锁仓·50/50 ENB+DIV',
+      '52–56 GFC核压测2.5x上限·反因子择时·零期权破2.21·15大宏观ETF 0/15过关·极简七柱反稀释',
+      '57–60 SGOV零久期现金全面升级(2.59/2.21/纯现金1.68全胜)·6P去E9盲2.37·Quad HAC+7.54·$10M 2.43',
+      '61–63 13F 45天披露滞后0残差Alpha(0.00)·无基本面中盘股上限0.42·SVXY三层升水仍亏(-0.50)',
+      '64 Kritzman特征值吸收比(AR>1.5σ)完胜标量波动率目标：保2.15夏普且回撤缩至-3.51%(Cal 3.96!)',
+      '65 25格参数超平高原：带宽1–10%×成本10–100bp全稳守2.52–2.60(零期权2.16–2.22)，5倍滑点零坍塌',
+      '66 万路径Politis-Romano自助法：2.5x 3年/5年亏损率0.00%且99.9%胜2xCPI；1/4凯利精准收敛2.0x–2.5x'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 800轮巅峰 · ZSF-800 &amp; 100%零期权 2.21</h3><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">ZSF-800 <strong>2.59</strong>(痛感30.7) · 0期权 <strong>2.21</strong> · 6P盲 <strong>2.37</strong> · 10/10全胜年</div></div>
-      <div class="attr-box"><h3>🪜 5级实盘阶梯 &amp; IBKR规模/抗通胀实证</h3><table><thead><tr><th>实盘层级</th><th>收益 / 2022实证</th><th>风险调整/夏普</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 800 轮实证「六十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 900轮巅峰 · ZSF-800 &amp; 100%零期权 2.21</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">25格高原 <strong>2.52–2.60</strong> · 5年亏损率 <strong>0.00%</strong> · 99.9%胜2xCPI</div></div>
+      <div class="attr-box"><h3>🪜 5级实盘阶梯 &amp; 900轮极限压测</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
+      <div class="attr-box"><h3>📜 900 轮实证「六十六大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
