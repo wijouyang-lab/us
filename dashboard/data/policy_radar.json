@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T05:50:57Z",
+  "generated_at": "2026-12-31T06:06:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,15 +16,15 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 10,
+    "关税贸易": 11,
     "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 21,
+  "high_impact_count": 22,
   "zh_translated_count": 48,
-  "zh_newly_translated": 1,
+  "zh_newly_translated": 0,
   "count": 48,
   "items": [
     {
@@ -34,7 +34,7 @@
       "title": "Trump imposes 15% tariff on refined copper imports from January 1 - Reuters",
       "summary": "Trump imposes 15% tariff on refined copper imports from January 1 Reuters",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
-      "published_at": "2026-12-31T03:39:01Z",
+      "published_at": "2026-12-31T06:00:53Z",
       "date": "2026-12-31",
       "tags": [
         "关税贸易",
@@ -42,6 +42,22 @@
       ],
       "impact": "high",
       "title_zh": "特朗普从1月1日起对进口精炼铜征收15%的关税 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
+      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
+      "published_at": "2026-12-30T20:30:00Z",
+      "date": "2026-12-30",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
     },
     {
       "category": "fed_monetary",
@@ -73,21 +89,6 @@
       ],
       "impact": "high",
       "title_zh": "超过 1,000 家小企业要求民主党领导的新国会减免关税 - NPR"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The Washington Post",
-      "title": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom - The Washington Post",
-      "summary": "Speed, secrecy and subterfuge: How Trump upended Washington to get his ballroom The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMXZJQk5xaWFQVS0zY0tMNnF3ZDV0bjA1TzhYa3VZN0N3TXlWSmtJTk1SX05sTmpKMm5RUlAtXy1DdkhwTHJYYzljV1BEMGxQTHFsRHVKdllXRG5fckxxb1dzYmJkZmRJN25FZHd1R2dhQk9iLUhIRDRwTnZWSnB0Nzl5TUJPcjA0c1hEeFVjUmZ4dFlTZVY3MktTTWVZdjV2cXBtYUQyeGp1VVJkRWZsdEJqVnZaODBiVngzRHlnbnE2UUs2TDFj?oc=5",
-      "published_at": "2026-12-29T18:00:00Z",
-      "date": "2026-12-29",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "normal",
-      "title_zh": "速度、秘密和诡计：特朗普如何颠覆华盛顿以获得他的舞厅 - 《华盛顿邮报》"
     },
     {
       "category": "whitehouse_tariff",
