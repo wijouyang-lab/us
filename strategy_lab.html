@@ -39,12 +39,12 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–900 史诗丰碑 · ZSF-800 2.59 (25格超平高原!) / 零期权 2.21 / 纯现金 SGOV 1.68 / 66大铁律</h2>
-      <div class="muted small" id="p232Meta">900 轮实证 · 5倍滑点(100bp)仍稳守2.55/2.18 · 万路径平稳自助法5年亏损率0.00%且99.9%跑赢双倍通胀 · Kritzman吸收比Calmar 3.96 · 1/4凯利完美收敛2.0x–2.5x（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–1,000 千轮史诗丰碑 · ZSF-1000 巅峰 2.59 (8因子纯Alpha t=+8.02!) / 零期权 2.21 / 七十大铁律</h2>
+      <div class="muted small" id="p232Meta">1,000 轮实证完结 · 六大配置理论全收敛 · DSR(1,000)=100.0% · 5,000拆分CSCV最差5%盲测2.06 · 极端+160bp滑点借券压测仍10/10全胜年（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
-  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 800–900 终极审计数据…</div></div>
+  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 1–1,000 千轮终极审计数据…</div></div>
   <div class="attr-grid" id="p232Grid"></div>
 </section>
 <section class="card" id="path3TrackerCard">
@@ -1837,19 +1837,19 @@ function initCurveChart(race){
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①–㊵ 严PIT(age≥730)·RSP对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97)·平滑Sigmoid HAVEN',
-      '㊶–㊿ 季报B批·EWMA-504零后视·HAVEN_V10_5L(+IEI 1.68)·反税率锁仓·50/50 ENB+DIV',
+      '①–㊵ 严PIT(age≥730)·RSP对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97,8F R²仅1.2%)·平滑Sigmoid HAVEN',
+      '㊶–㊿ 季报B批·EWMA-504零后视·HAVEN_V10_5L(+IEI 1.68,t=+6.56)·反税率锁仓·50/50 ENB+DIV',
       '52–56 GFC核压测2.5x上限·反因子择时·零期权破2.21·15大宏观ETF 0/15过关·极简七柱反稀释',
-      '57–60 SGOV零久期现金全面升级(2.59/2.21/纯现金1.68全胜)·6P去E9盲2.37·Quad HAC+7.54·$10M 2.43',
-      '61–63 13F 45天披露滞后0残差Alpha(0.00)·无基本面中盘股上限0.42·SVXY三层升水仍亏(-0.50)',
-      '64 Kritzman特征值吸收比(AR>1.5σ)完胜标量波动率目标：保2.15夏普且回撤缩至-3.51%(Cal 3.96!)',
-      '65 25格参数超平高原：带宽1–10%×成本10–100bp全稳守2.52–2.60(零期权2.16–2.22)，5倍滑点零坍塌',
-      '66 万路径Politis-Romano自助法：2.5x 3年/5年亏损率0.00%且99.9%胜2xCPI；1/4凯利精准收敛2.0x–2.5x'
+      '57–60 SGOV零久期现金全面升级(2.59/2.21/纯现金1.68全胜)·6P去E9盲2.37·$10M Prime 3x 2.43',
+      '61–64 13F滞后0Alpha·中盘无基本面上限0.42·SVXY升水陷阱·Kritzman吸收比Calmar 3.96胜标量控波',
+      '65–66 25格超平高原(2.52–2.60/5倍成本2.55)·万路径5年亏损0.00%/99.9%胜2xCPI·1/4凯利=2.0–2.5x',
+      '67–68 六大理论(ENB/DIV/HRP/NCO/ES/RMT)全收敛！8因子纯Alpha IR 2.91(t=+8.02 · 0%币+8.26!)',
+      '69–70 极端+160bp执行折损仍10/10全胜(1.81/0期权1.63) · DSR(1,000)=100% · 5,000拆CSCV P05=2.06!'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 900轮巅峰 · ZSF-800 &amp; 100%零期权 2.21</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">25格高原 <strong>2.52–2.60</strong> · 5年亏损率 <strong>0.00%</strong> · 99.9%胜2xCPI</div></div>
-      <div class="attr-box"><h3>🪜 5级实盘阶梯 &amp; 900轮极限压测</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
-      <div class="attr-box"><h3>📜 900 轮实证「六十六大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 千轮巅峰 · ZSF-1000 &amp; 100%零期权 2.21</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">8F纯Alpha <strong>t=+8.02</strong> · DSR(1K) <strong>100%</strong> · 5K CSCV P05 <strong>2.06</strong></div></div>
+      <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($50K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
+      <div class="attr-box"><h3>📜 1,000 轮实证「七十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
