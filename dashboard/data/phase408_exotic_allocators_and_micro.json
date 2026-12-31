@@ -1,0 +1,130 @@
+{
+  "schema": "phase408.v1",
+  "generated_at": "2026-12-31T05:06:32Z",
+  "phase403_micro": {
+    "BENCH: V8_APEX_DUAL_AB": {
+      "raw_10y": 1.27,
+      "sr0b_is": 1.26,
+      "sr0b_oos": 1.5,
+      "sr0b_10y": 1.38,
+      "sr0b_3xtc": 1.17
+    },
+    "P403A: PURE Quiet Vol-Ret Corr Standalone": {
+      "raw_10y": 0.71,
+      "sr0b_is": 0.78,
+      "sr0b_oos": 0.2,
+      "sr0b_10y": 0.49,
+      "sr0b_3xtc": 0.07
+    },
+    "P403B: PURE Red-Open Dip-Buying Standalone": {
+      "raw_10y": 0.66,
+      "sr0b_is": 0.62,
+      "sr0b_oos": 0.14,
+      "sr0b_10y": 0.37,
+      "sr0b_3xtc": -0.0
+    },
+    "P403C: V8 + 10% Quiet Vol-Ret Correlation": {
+      "raw_10y": 1.22,
+      "sr0b_is": 1.26,
+      "sr0b_oos": 1.45,
+      "sr0b_10y": 1.35,
+      "sr0b_3xtc": 1.12
+    },
+    "P403D: V8 + 10% Red-Open Institutional Floor": {
+      "raw_10y": 1.23,
+      "sr0b_is": 1.28,
+      "sr0b_oos": 1.35,
+      "sr0b_10y": 1.32,
+      "sr0b_3xtc": 1.08
+    },
+    "P403E: V8 + 5% VolRetCorr + 5% RedOpenFloor": {
+      "raw_10y": 1.23,
+      "sr0b_is": 1.24,
+      "sr0b_oos": 1.4,
+      "sr0b_10y": 1.32,
+      "sr0b_3xtc": 1.09
+    }
+  },
+  "phase408_exotic_allocators": {
+    "ALL_8P: HERC_CVAR95 (Bench)": {
+      "is_sr": 2.4,
+      "oos_sr": 1.9,
+      "sr_10y": 2.16,
+      "cagr_pct": 7.97,
+      "mdd_pct": -1.74,
+      "calmar": 4.57
+    },
+    "ALL_8P: Choueifaty MDP (Max Diversif.)": {
+      "is_sr": 2.43,
+      "oos_sr": 1.84,
+      "sr_10y": 2.15,
+      "cagr_pct": 7.74,
+      "mdd_pct": -1.74,
+      "calmar": 4.45
+    },
+    "ALL_8P: Meucci MAX-ENB (Max PCA Entropy)": {
+      "is_sr": 2.35,
+      "oos_sr": 2.02,
+      "sr_10y": 2.19,
+      "cagr_pct": 7.91,
+      "mdd_pct": -1.78,
+      "calmar": 4.45
+    },
+    "ALL_8P: Varadi MCA (Min-Corr Algo)": {
+      "is_sr": 2.35,
+      "oos_sr": 1.89,
+      "sr_10y": 2.13,
+      "cagr_pct": 7.73,
+      "mdd_pct": -1.71,
+      "calmar": 4.52
+    },
+    "ALL_8P: Empirical MIN-CVaR95": {
+      "is_sr": 2.23,
+      "oos_sr": 1.89,
+      "sr_10y": 2.06,
+      "cagr_pct": 7.3,
+      "mdd_pct": -1.69,
+      "calmar": 4.32
+    },
+    "TRAD_0%Cry: HRP_WARD (Bench)": {
+      "is_sr": 1.98,
+      "oos_sr": 1.91,
+      "sr_10y": 1.94,
+      "cagr_pct": 6.88,
+      "mdd_pct": -1.53,
+      "calmar": 4.5
+    },
+    "TRAD_0%Cry: Choueifaty MDP": {
+      "is_sr": 1.92,
+      "oos_sr": 1.85,
+      "sr_10y": 1.88,
+      "cagr_pct": 6.49,
+      "mdd_pct": -1.49,
+      "calmar": 4.34
+    },
+    "TRAD_0%Cry: Meucci MAX-ENB": {
+      "is_sr": 1.82,
+      "oos_sr": 2.08,
+      "sr_10y": 1.94,
+      "cagr_pct": 6.79,
+      "mdd_pct": -1.71,
+      "calmar": 3.97
+    },
+    "TRAD_0%Cry: Varadi MCA": {
+      "is_sr": 1.99,
+      "oos_sr": 1.89,
+      "sr_10y": 1.94,
+      "cagr_pct": 6.9,
+      "mdd_pct": -1.53,
+      "calmar": 4.51
+    },
+    "TRAD_0%Cry: Empirical MIN-CVaR95": {
+      "is_sr": 1.91,
+      "oos_sr": 1.91,
+      "sr_10y": 1.91,
+      "cagr_pct": 6.62,
+      "mdd_pct": -1.57,
+      "calmar": 4.21
+    }
+  }
+}
