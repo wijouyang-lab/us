@@ -1,7 +1,36 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T13:06:32Z",
+  "generated_at": "2026-12-31T13:21:44Z",
   "market_news": [
+    {
+      "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "datetime": 1798722675,
+      "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
     {
       "headline": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
       "source": "CNBC Top News",
@@ -31,35 +60,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Copper prices surge as Trump puts 15% tariff on refined product",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-      "datetime": 1798721538,
-      "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
       "headline": "Stocks making the biggest moves premarket: Freeport-McMoRan, ConocoPhillips, United Airlines & more",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/stocks-moving-the-most-today-live-updates.html",
@@ -79,6 +79,17 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "伊朗警告称已准备好重返战争，特朗普表示考虑恢复袭击",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Bombshell court ruling takes down one of crypto’s hottest trades",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
+      "datetime": 1798720044,
+      "summary": "A New York federal judge stayed approvals for single-stock perpetual futures at Kalshi, Coinbase Derivatives and Bitnomial while a legal challenge proceeds.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "爆炸性的法院裁决取消了加密货币最热门的交易之一",
       "sector_impacts": []
     },
     {
@@ -123,6 +134,35 @@
       ]
     },
     {
+      "headline": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copper Stocks",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVnhUUUp1a1dTQ2pBV2hLWmhXQmRZekg3ZHpGRmMwRzFwa1FPaUc0Nk9OelQ3U19zRzBXdWhQQU5vbVZMMXZwRFBRMDZwMUo0Q1ppWW1DNWNvenFmN0RZVUlCbWRJLTJ0b2dRTUdsdmV3S1piWlBlOU1TNURZSlRGWDhKVHhSU280aXZKN0ExSGpnOWstZFpORV9SOXFUM2hURjJjZTVVZjZPd0ZWM0lHNW5QZGxDSXVpNnVIN0p5QVRSeXY4cG40WDlIU1N6VC11REZUdlpzdw?oc=5",
+      "datetime": 1798717922,
+      "summary": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copper Stocks NewsBreak: Local News & Alerts",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
+    },
+    {
       "headline": "U.S. stocks outperformed the rest of the world in 2026. Will they keep dominating in 2027?",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/us-stocks-outperformed-in-2026-will-they-dominate-in-2027-.html",
@@ -134,6 +174,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "Jobs data could provide early 2027 jolt for US stocks",
+      "source": "The Mighty 790 KFGO",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQaEFzWXBQLUJkc05ncnpSZmhKSTJxdV81ZDBuQzhxRlZ0ZDJFV21QQ1RkZ3pfVElNa01IMV9GLVlVYzRDUnBHR29qa0lNSEpNUDczMWVtMDJFYVE3RmR1bnRVS1lYZzhCOGhJYnZPMGd2bUJqc3hYcXptYUt4X1dOdm5pY3Zrd1E0NVE?oc=5",
+      "datetime": 1798716758,
+      "summary": "Jobs data could provide early 2027 jolt for US stocks The Mighty 790 KFGO",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "就业数据可能会给美国股市带来 2027 年初的震动",
+      "sector_impacts": []
+    },
+    {
       "headline": "Massive winter storm slams Southern California after bringing blizzard conditions to mountains",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/winter-storm-slams-southern-california.html",
@@ -142,17 +193,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "大规模冬季风暴袭击南加州，给山区带来暴风雪",
-      "sector_impacts": []
-    },
-    {
-      "headline": "Jobs data could provide early 2027 jolt for US stocks",
-      "source": "Sacramento Bee",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRRV92Tkc2RFk4WlZ6UUJzdkx5U01EazFkZnE1WDFmdS1McFlYRTUtaEN3SFZmdG5FajUyWjdoXzNwcWFWQzVOUVFMUnRzTVNLT0FyTUVQb2RQZEpUanItM2lHSWs1Mnd1R3c?oc=5",
-      "datetime": 1798715528,
-      "summary": "Jobs data could provide early 2027 jolt for US stocks Sacramento Bee",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "就业数据可能会给美国股市带来 2027 年初的震动",
       "sector_impacts": []
     },
     {
@@ -235,36 +275,6 @@
       "market_relevant": true,
       "headline_cn": "2027 年市场展望：为什么我们看好每一个主要资产类别和投资机会",
       "sector_impacts": []
-    },
-    {
-      "headline": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
-      "datetime": 1798707545,
-      "summary": "The key benchmark for U.S. loans is set to end the year above 5% for the first time since 2001 as investors weigh inflation, rate hikes and political risk.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
     },
     {
       "headline": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
@@ -432,36 +442,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
-    },
-    {
-      "headline": "US stock market today: Dow Jones and S&P 500 declined as Fed signals more rate hikes in 2027",
-      "source": "Beinsure",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU0hfcXpmYkt4TjNBTXNycFlMQjJZamJ5bHFydWpvOW9MMHUzTlp0Yk4wdGtCNHFyQTFCZlhWUWItQ29XeTFUNW9DSy1oSUxRYlNUb09VdGVxb1h5Y1FTRzJkc0ZJV1JxcGhYVXVaem0tLWx1ZnBJWkJQeDBNNXRoTmN0QjRkY2FRMjlRa0pLRloyWTVmLTZjbmpGdnRiNlE?oc=5",
-      "datetime": 1798665837,
-      "summary": "US stock market today: Dow Jones and S&P 500 declined as Fed signals more rate hikes in 2027 Beinsure",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "今日美国股市：道琼斯指数和标准普尔 500 指数下跌，因美联储暗示 2027 年将进一步加息",
       "sector_impacts": [
         {
           "ticker": "XLK",
@@ -1053,9 +1033,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1063,14 +1043,14 @@
             "reason": "利率偏高支撑银行净息差"
           },
           {
-            "dir": "bullish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
             "title": "华尔街连续第三次下跌后，美国股指期货持稳",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1113,8 +1093,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
+        "bearish_count": 6,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1123,12 +1103,12 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
-            "reason": "高利率压制高估值科技久期"
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
             "reason": "高利率压制高估值科技久期"
           }
         ]
@@ -1137,8 +1117,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1147,12 +1127,12 @@
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
@@ -1161,8 +1141,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1173,6 +1153,11 @@
             "dir": "bearish",
             "title": "伊朗报告推动油价上涨，关税推动铜价飙升：市场结束",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -1180,8 +1165,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1194,9 +1179,9 @@
             "reason": "燃油成本上涨挤压航空/物流利润"
           },
           {
-            "dir": "bullish",
-            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
-            "reason": "工业/军工/航空利好催化"
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       }
@@ -1206,8 +1191,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
+        "bearish_count": 6,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1216,12 +1201,12 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
-            "reason": "高利率压制高估值科技久期"
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
             "reason": "高利率压制高估值科技久期"
           }
         ]
@@ -1243,9 +1228,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1253,14 +1238,14 @@
             "reason": "利率偏高支撑银行净息差"
           },
           {
-            "dir": "bullish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
             "title": "华尔街连续第三次下跌后，美国股指期货持稳",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -1301,8 +1286,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1315,9 +1300,9 @@
             "reason": "燃油成本上涨挤压航空/物流利润"
           },
           {
-            "dir": "bullish",
-            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
-            "reason": "工业/军工/航空利好催化"
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
@@ -1325,8 +1310,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1337,6 +1322,11 @@
             "dir": "bearish",
             "title": "伊朗报告推动油价上涨，关税推动铜价飙升：市场结束",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -1368,8 +1358,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -1378,12 +1368,12 @@
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
             "reason": "利率上行抬升地产融资成本"
           }
         ]

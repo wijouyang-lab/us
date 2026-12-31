@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-31T13:06:34Z",
+  "generated_at": "2026-12-31T13:21:46Z",
   "asof_date": "2026-12-30",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "bc18d1d57f877abe",
+  "llm_input_hash": "4b2dd1590a2a7644",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -86,9 +86,9 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -96,14 +96,14 @@
             "reason": "利率偏高支撑银行净息差"
           },
           {
-            "dir": "bullish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
             "title": "华尔街连续第三次下跌后，美国股指期货持稳",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -146,8 +146,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
+        "bearish_count": 6,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -156,12 +156,12 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
-            "reason": "高利率压制高估值科技久期"
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
             "reason": "高利率压制高估值科技久期"
           }
         ]
@@ -170,8 +170,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -180,12 +180,12 @@
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
@@ -194,8 +194,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -206,6 +206,11 @@
             "dir": "bearish",
             "title": "伊朗报告推动油价上涨，关税推动铜价飙升：市场结束",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -213,8 +218,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -227,9 +232,9 @@
             "reason": "燃油成本上涨挤压航空/物流利润"
           },
           {
-            "dir": "bullish",
-            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
-            "reason": "工业/军工/航空利好催化"
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       }
@@ -239,8 +244,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
+        "bearish_count": 6,
+        "net_score": -6,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -249,12 +254,12 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
-            "reason": "高利率压制高估值科技久期"
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
             "reason": "高利率压制高估值科技久期"
           }
         ]
@@ -276,9 +281,9 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 2,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -286,14 +291,14 @@
             "reason": "利率偏高支撑银行净息差"
           },
           {
-            "dir": "bullish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
             "title": "华尔街连续第三次下跌后，美国股指期货持稳",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -334,8 +339,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -348,9 +353,9 @@
             "reason": "燃油成本上涨挤压航空/物流利润"
           },
           {
-            "dir": "bullish",
-            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
-            "reason": "工业/军工/航空利好催化"
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
@@ -358,8 +363,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -370,6 +375,11 @@
             "dir": "bearish",
             "title": "伊朗报告推动油价上涨，关税推动铜价飙升：市场结束",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -401,8 +411,8 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 5,
-        "net_score": -5,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -411,19 +421,19 @@
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
             "reason": "利率上行抬升地产融资成本"
           },
           {
             "dir": "bearish",
-            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "title": "美联储鹰派会议纪要后世界股市保持下跌，油价下跌",
             "reason": "利率上行抬升地产融资成本"
           }
         ]
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.07%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.68%、PCR(OI) 0.48、Put/Call Wall 位于 $670.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 金融(XLF 72分)、能源(XLE 67分)、房地产 (REITs)(VNQ 65分)，承压板块为 信息技术 (科技)(XLK 21分)、原材料(XLB 48分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.07%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 13.68%、PCR(OI) 0.48、Put/Call Wall 位于 $670.0 / $755.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 金融(XLF 69分)、能源(XLE 67分)、房地产 (REITs)(VNQ 65分)，承压板块为 信息技术 (科技)(XLK 21分)、原材料(XLB 48分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -688,20 +698,20 @@
       "ret_63d_pct": 3.8,
       "rel_spy_63d_pct": 8.13,
       "above_sma200": true,
-      "composite_score": 72.4,
+      "composite_score": 68.9,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "宏观顺风 + 资金轮入",
       "pillars": {
         "trend": 75.3,
         "macro": 76.0,
-        "news": 94.0,
+        "news": 72.0,
         "options": 45.0
       },
       "news_catalyst": {
-        "bullish_count": 5,
+        "bullish_count": 3,
         "bearish_count": 1,
-        "net_score": 4,
+        "net_score": 2,
         "samples": [
           {
             "dir": "bullish",
@@ -709,14 +719,14 @@
             "reason": "利率偏高支撑银行净息差"
           },
           {
-            "dir": "bullish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
-            "reason": "利率偏高支撑银行净息差"
-          },
-          {
             "dir": "bearish",
             "title": "华尔街连续第三次下跌后，美国股指期货持稳",
             "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "美联储再次加息，历史表明股市经常波动。以下是最聪明的投资者现在正在做的事情。",
+            "reason": "利率偏高支撑银行净息差"
           }
         ]
       },
@@ -734,7 +744,7 @@
         "signal_zh": "看跌未平仓偏高 (PCR 1.27) · 机构偏防御对冲 · Put Wall 支撑 $55 / Max Pain $55 / Call Wall 阻力 $57"
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 金融",
-      "bull_thesis_zh": "站稳200日年线上方 (+1.6%)，63日相对SPY超额 +8.1%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 5 条直接利好催化。",
+      "bull_thesis_zh": "站稳200日年线上方 (+1.6%)，63日相对SPY超额 +8.1%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 3 条直接利好催化。",
       "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±3.94% (IV 16.03%)。",
       "key_levels": {
         "close": 55.43,
@@ -964,20 +974,20 @@
       "ret_63d_pct": 8.12,
       "rel_spy_63d_pct": 12.45,
       "above_sma200": true,
-      "composite_score": 58.4,
+      "composite_score": 56.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "结构分化 · 区间震荡",
       "pillars": {
         "trend": 80.3,
         "macro": 52.0,
-        "news": 28.0,
+        "news": 17.0,
         "options": 44.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 3,
+        "net_score": -3,
         "samples": [
           {
             "dir": "bearish",
@@ -988,6 +998,11 @@
             "dir": "bearish",
             "title": "伊朗报告推动油价上涨，关税推动铜价飙升：市场结束",
             "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
@@ -1006,7 +1021,7 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+1.8%)，63日相对SPY超额 +12.4%。",
-      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.64% (IV 22.99%)。",
+      "bear_risk_zh": "近24h新闻出现 3 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±5.64% (IV 22.99%)。",
       "key_levels": {
         "close": 117.68,
         "put_wall": 105.0,
@@ -1026,20 +1041,20 @@
       "ret_63d_pct": 0.54,
       "rel_spy_63d_pct": 4.87,
       "above_sma200": false,
-      "composite_score": 55.9,
+      "composite_score": 54.2,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 44.2,
         "macro": 76.0,
-        "news": 39.0,
+        "news": 28.0,
         "options": 72.0
       },
       "news_catalyst": {
         "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bearish_count": 3,
+        "net_score": -2,
         "samples": [
           {
             "dir": "bearish",
@@ -1052,9 +1067,9 @@
             "reason": "燃油成本上涨挤压航空/物流利润"
           },
           {
-            "dir": "bullish",
-            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
-            "reason": "工业/军工/航空利好催化"
+            "dir": "bearish",
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "跨境制造与全球贸易成本上升"
           }
         ]
       },
@@ -1073,7 +1088,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
       "bull_thesis_zh": "短期5日动能 +0.9%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化；期权看涨占比占优 (PCR 0.57)。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；近24h新闻出现 2 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.32% (IV 17.58%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-2.6%)，趋势资金尚未全面回流；近24h新闻出现 3 条行业利空线索；至 2027-01-22 期权隐含双向波动 ±4.32% (IV 17.58%)。",
       "key_levels": {
         "close": 167.89,
         "put_wall": 164.0,
@@ -1207,8 +1222,8 @@
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 7,
-        "net_score": -7,
+        "bearish_count": 6,
+        "net_score": -6,
         "samples": [
           {
             "dir": "bearish",
@@ -1217,12 +1232,12 @@
           },
           {
             "dir": "bearish",
-            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
-            "reason": "高利率压制高估值科技久期"
+            "title": "US Stock Futures Fall as Copper Tariffs Drive Pre-Market Surge in Copp",
+            "reason": "出口管制/供应链摩擦承压"
           },
           {
             "dir": "bearish",
-            "title": "伊朗报告推动油价上涨，10年期国债收益率跃升至5.1%以上",
+            "title": "今日股市：美联储会议纪要暗示进一步加息后，道琼斯、标准普尔 500 指数期货下跌 — FCX、NET、CAI 成为焦点",
             "reason": "高利率压制高估值科技久期"
           }
         ]
@@ -1242,7 +1257,7 @@
       },
       "macro_fit_zh": "逆风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】往往压制 信息技术 (科技) 估值或利润率",
       "bull_thesis_zh": "短期5日动能 +0.3%，若收复年线有望触发均值回归。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 7 条行业利空线索；期权看跌偏斜偏陡 (+5.42%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±6.52% (IV 26.54%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-5.1%)，趋势资金尚未全面回流；面临【REFLATION】宏观利率/通胀逆风压制；近24h新闻出现 6 条行业利空线索；期权看跌偏斜偏陡 (+5.42%)，机构买入尾部保护；至 2027-01-22 期权隐含双向波动 ±6.52% (IV 26.54%)。",
       "key_levels": {
         "close": 165.25,
         "put_wall": 145.0,
@@ -1293,13 +1308,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 90.38,
-      "composite_score": 74.2,
+      "composite_score": 73.5,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.6,
-        "sector_tailwind": 72.4,
+        "sector_tailwind": 68.9,
         "options": 50.0,
         "event_safety": 55.0
       },
@@ -1316,7 +1331,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+24.7%) · 机构抢购尾部保险 · Put Wall 支撑 $111 / Max Pain $113 / Call Wall 阻力 $125"
       },
-      "bull_thesis_zh": "63日相对标普超额 +30.6%（20日 +3.9%，距200日线 +21.5%），60日年化波动 26.0%；所属 金融 (XLF) 综合评分为 72 (超配 Overweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +30.6%（20日 +3.9%，距200日线 +21.5%），60日年化波动 26.0%；所属 金融 (XLF) 综合评分为 69 (超配 Overweight)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±8.18%（ATM IV 33.33%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $111.0 / Max Pain $113.0 / Call Wall 阻力 $125.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $90.38 或有效击穿 Put Wall $111.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1332,13 +1347,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.21,
-      "composite_score": 72.7,
+      "composite_score": 72.3,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.0,
-        "sector_tailwind": 55.9,
+        "sector_tailwind": 54.2,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -1355,7 +1370,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+11.3%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 56 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 54 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.1%（ATM IV 25.15%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.21 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1371,13 +1386,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 71.9,
+      "composite_score": 71.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 95.2,
-        "sector_tailwind": 72.4,
+        "sector_tailwind": 68.9,
         "options": 36.0,
         "event_safety": 55.0
       },
@@ -1394,7 +1409,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+5.5%) · 机构抢购尾部保险 · Put Wall 支撑 $340 / Max Pain $370 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +42.4%（20日 +5.1%，距200日线 +23.1%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 72 (超配 Overweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +42.4%（20日 +5.1%，距200日线 +23.1%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 69 (超配 Overweight)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±7.58%（ATM IV 30.88%，PCR 1.32）；筹码墙参考：Put Wall 支撑 $340.0 / Max Pain $370.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $340.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1793,13 +1808,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 90.38,
-      "composite_score": 74.2,
+      "composite_score": 73.5,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.6,
-        "sector_tailwind": 72.4,
+        "sector_tailwind": 68.9,
         "options": 50.0,
         "event_safety": 55.0
       },
@@ -1816,7 +1831,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+24.7%) · 机构抢购尾部保险 · Put Wall 支撑 $111 / Max Pain $113 / Call Wall 阻力 $125"
       },
-      "bull_thesis_zh": "63日相对标普超额 +30.6%（20日 +3.9%，距200日线 +21.5%），60日年化波动 26.0%；所属 金融 (XLF) 综合评分为 72 (超配 Overweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +30.6%（20日 +3.9%，距200日线 +21.5%），60日年化波动 26.0%；所属 金融 (XLF) 综合评分为 69 (超配 Overweight)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±8.18%（ATM IV 33.33%，PCR 0.54）；筹码墙参考：Put Wall 支撑 $111.0 / Max Pain $113.0 / Call Wall 阻力 $125.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $90.38 或有效击穿 Put Wall $111.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1832,13 +1847,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 97.21,
-      "composite_score": 72.7,
+      "composite_score": 72.3,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "X16 动量达标候选",
       "pillars": {
         "momentum": 94.0,
-        "sector_tailwind": 55.9,
+        "sector_tailwind": 54.2,
         "options": 50.0,
         "event_safety": 65.0
       },
@@ -1855,7 +1870,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+11.3%) · 机构抢购尾部保险 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
       },
-      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 56 (标配 Neutral)。",
+      "bull_thesis_zh": "63日相对标普超额 +28.4%（20日 -0.0%，距200日线 +20.1%），60日年化波动 22.6%；所属 工业 (XLI) 综合评分为 54 (标配 Neutral)。",
       "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±5.1%（ATM IV 25.15%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.21 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
@@ -1871,13 +1886,13 @@
       "passes_x16_filter": true,
       "earnings_minefield_14d": false,
       "theoretical_stop_price": 287.67,
-      "composite_score": 71.9,
+      "composite_score": 71.2,
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 Overweight",
       "resonance_tag": "量价强势但期权偏斜偏高",
       "pillars": {
         "momentum": 95.2,
-        "sector_tailwind": 72.4,
+        "sector_tailwind": 68.9,
         "options": 36.0,
         "event_safety": 55.0
       },
@@ -1894,7 +1909,7 @@
         "options_regime": "ELEVATED_SKEW_WARN",
         "signal_zh": "看跌偏斜陡峭 (+5.5%) · 机构抢购尾部保险 · Put Wall 支撑 $340 / Max Pain $370 / Call Wall 阻力 $400"
       },
-      "bull_thesis_zh": "63日相对标普超额 +42.4%（20日 +5.1%，距200日线 +23.1%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 72 (超配 Overweight)。",
+      "bull_thesis_zh": "63日相对标普超额 +42.4%（20日 +5.1%，距200日线 +23.1%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 69 (超配 Overweight)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-22 预期波动 ±7.58%（ATM IV 30.88%，PCR 1.32）；筹码墙参考：Put Wall 支撑 $340.0 / Max Pain $370.0 / Call Wall 阻力 $400.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $340.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
