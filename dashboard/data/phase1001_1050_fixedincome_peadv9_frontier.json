@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "phases": "1001-1050",
+    "runtime_sec": 14.3
+  },
+  "block1_fixed_income_desk": {
+    "FI1001_CURVE_TLT_SHY": {
+      "is_sr": 0.06,
+      "oos_sr": -0.51,
+      "full_sr": -0.22,
+      "sr_3xtc": -0.87,
+      "cagr_pct": 1.3,
+      "mdd_pct": -9.74,
+      "hac_t": -0.41,
+      "c_spy": -0.15,
+      "c_v9": 0.05,
+      "vix25_sr": 1.83
+    },
+    "FI1002_BREAKEVEN_TIP_IEF": {
+      "is_sr": 0.17,
+      "oos_sr": -1.42,
+      "full_sr": -0.67,
+      "sr_3xtc": -1.69,
+      "cagr_pct": 0.97,
+      "mdd_pct": -6.18,
+      "hac_t": -2.07,
+      "c_spy": -0.08,
+      "c_v9": 0.02,
+      "vix25_sr": -0.62
+    },
+    "FI1003_BOND_TSMOM_LS": {
+      "is_sr": -0.35,
+      "oos_sr": -0.86,
+      "full_sr": -0.61,
+      "sr_3xtc": -1.76,
+      "cagr_pct": -0.5,
+      "mdd_pct": -14.75,
+      "hac_t": -1.81,
+      "c_spy": -0.11,
+      "c_v9": 0.05,
+      "vix25_sr": 0.1
+    },
+    "FI1004_BOND_TSMOM_SGOV": {
+      "is_sr": 0.23,
+      "oos_sr": -0.93,
+      "full_sr": -0.31,
+      "sr_3xtc": -0.88,
+      "cagr_pct": 1.44,
+      "mdd_pct": -6.27,
+      "hac_t": -0.91,
+      "c_spy": -0.12,
+      "c_v9": 0.07,
+      "vix25_sr": 0.19
+    }
+  },
+  "block2_v9_quality_pead": {
+    "PEAD1016_NAIVE_42D": {
+      "is_sr": -1.59,
+      "oos_sr": -1.88,
+      "full_sr": -1.74,
+      "sr_3xtc": -4.1,
+      "cagr_pct": -2.41,
+      "mdd_pct": -25.06,
+      "hac_t": -5.49,
+      "c_spy": -0.07,
+      "c_v9": 0.07,
+      "vix25_sr": -1.31
+    },
+    "PEAD1017_V9QUAL_21D": {
+      "is_sr": -1.16,
+      "oos_sr": -1.12,
+      "full_sr": -1.14,
+      "sr_3xtc": -2.6,
+      "cagr_pct": -2.8,
+      "mdd_pct": -30.45,
+      "hac_t": -4.04,
+      "c_spy": 0.06,
+      "c_v9": 0.13,
+      "vix25_sr": -0.12
+    },
+    "PEAD1018_V9QUAL_42D": {
+      "is_sr": -1.16,
+      "oos_sr": -1.52,
+      "full_sr": -1.34,
+      "sr_3xtc": -3.11,
+      "cagr_pct": -2.15,
+      "mdd_pct": -25.02,
+      "hac_t": -4.09,
+      "c_spy": 0.03,
+      "c_v9": 0.17,
+      "vix25_sr": -0.68
+    },
+    "PEAD1019_V9QUAL_63D": {
+      "is_sr": -0.75,
+      "oos_sr": -0.72,
+      "full_sr": -0.74,
+      "sr_3xtc": -1.88,
+      "cagr_pct": 0.58,
+      "mdd_pct": -12.04,
+      "hac_t": -2.53,
+      "c_spy": 0.05,
+      "c_v9": 0.19,
+      "vix25_sr": -0.17
+    }
+  },
+  "block3_hard_asset_and_integration": {
+    "HA1036_GLD_SGOV_TREND": {
+      "is_sr": 0.33,
+      "oos_sr": 0.9,
+      "full_sr": 0.66,
+      "sr_3xtc": 0.66,
+      "cagr_pct": 11.31,
+      "mdd_pct": -22.6,
+      "hac_t": 1.09,
+      "c_spy": 0.05,
+      "c_v9": 0.11,
+      "vix25_sr": 0.34
+    },
+    "HA1037_BTC_GLD_DEBASEMENT": {
+      "is_sr": 1.14,
+      "oos_sr": 1.2,
+      "full_sr": 1.17,
+      "sr_3xtc": 1.17,
+      "cagr_pct": 13.1,
+      "mdd_pct": -10.59,
+      "hac_t": 3.38,
+      "c_spy": 0.07,
+      "c_v9": 0.09,
+      "vix25_sr": 0.57
+    },
+    "BASE: ZSF1000_7P_1X (2.59 Monument)": {
+      "is_sr": 2.82,
+      "oos_sr": 2.34,
+      "full_sr": 2.59,
+      "cagr_pct": 8.05,
+      "mdd_pct": -1.4,
+      "vix25_sr": 0.97
+    },
+    "BASE: ZSF1000_0OPT_5P (2.21 0-Opt)": {
+      "is_sr": 2.31,
+      "oos_sr": 2.1,
+      "full_sr": 2.21,
+      "cagr_pct": 9.0,
+      "mdd_pct": -2.03,
+      "vix25_sr": 1.51
+    },
+    "7P_SWAP: CR1_BTC -> Hard-Asset (BTC+GLD)": {
+      "is_sr": 2.36,
+      "oos_sr": 2.49,
+      "full_sr": 2.42,
+      "cagr_pct": 7.06,
+      "mdd_pct": -1.35,
+      "vix25_sr": 0.92
+    },
+    "0OPT_SWAP: CR1_BTC -> Hard-Asset (BTC+GLD)": {
+      "is_sr": 1.83,
+      "oos_sr": 2.2,
+      "full_sr": 2.02,
+      "cagr_pct": 7.59,
+      "mdd_pct": -1.98,
+      "vix25_sr": 1.55
+    },
+    "7P_PLUS: PEAD1019_V9QUAL_63D": {
+      "is_sr": 2.52,
+      "oos_sr": 2.0,
+      "full_sr": 2.27,
+      "cagr_pct": 6.63,
+      "mdd_pct": -1.2,
+      "vix25_sr": 0.78
+    }
+  }
+}
