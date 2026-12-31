@@ -1,0 +1,153 @@
+{
+  "schema": "zsf1500_live_blueprint.v1",
+  "generated_at": "2026-12-31T11:49:22Z",
+  "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
+  "phases_completed": 1500,
+  "immutable_laws_count": 85,
+  "headline_proofs": {
+    "zsf1000_7p_10y_sr": 2.59,
+    "zsf1100_ha50_blind_oos_sr": 2.49,
+    "zsf1000_0opt_10y_sr": 2.21,
+    "zsf1100_0opt_ha50_oos_sr": 2.2,
+    "zsf800_pure_cash_sgov_sr": 1.68,
+    "cscv_pbo_lowest_pct": 1.35,
+    "dsr_1500_7p_pct": 100.0,
+    "quarters_positive_7p": "40/40",
+    "calendar_months_positive_7p": "12/12",
+    "dalio_min_quadrant_sr_ha50": 1.9,
+    "almgren_chriss_1b_aum_7p_sr": 2.58,
+    "v9_median_adv_usd_m": 373.6
+  },
+  "live_2026_equity_holdings": {
+    "us_v9_apex_top15_pct": {
+      "EBAY": 12.77,
+      "GRMN": 12.77,
+      "WST": 11.4,
+      "CRWD": 11.1,
+      "MRNA": 9.97,
+      "FTNT": 7.66,
+      "HUM": 7.26,
+      "PANW": 4.52,
+      "JNJ": 4.43,
+      "NTAP": 4.39,
+      "FFIV": 4.32,
+      "INCY": 4.18,
+      "LRCX": 2.28,
+      "AMD": 2.13,
+      "WDC": 0.83
+    },
+    "us_pt_v2sym_top15_pct": {
+      "HON": 12.0,
+      "IBM": 12.0,
+      "PPG": 12.0,
+      "HUM": 11.56,
+      "TSN": 11.21,
+      "CMCSA": 10.36,
+      "LEN": 10.31,
+      "DOW": 10.14,
+      "BG": 3.5,
+      "F": 3.35,
+      "EMR": 1.01,
+      "RL": 0.8,
+      "MMM": 0.78,
+      "EL": 0.59,
+      "GD": 0.4
+    },
+    "overlap_tickers": [
+      "HUM"
+    ],
+    "avg_10y_overlap_pct": 14.3
+  },
+  "multiscale_execution_sheets": {
+    "tier1_50k_pure_cash_sgov": {
+      "name": "ZSF800_CASH_SGOV (0-Short / 0-Opt / 0-Margin)",
+      "equity_capital_usd": 50000,
+      "target_leverage": 1.0,
+      "gross_notional_usd": 50000.0,
+      "pillar_weights_pct": {
+        "V9_MM14": 22.0,
+        "PT_MM14": 18.0,
+        "ADR_MM14": 15.0,
+        "CRISIS_SGOV": 18.0,
+        "GLD_SGOV": 10.0,
+        "X16_THERM": 12.0,
+        "BTC_IBIT": 5.0
+      },
+      "pillar_notional_usd": {
+        "V9_MM14": 11000.0,
+        "PT_MM14": 9000.0,
+        "ADR_MM14": 7500.0,
+        "CRISIS_SGOV": 9000.0,
+        "GLD_SGOV": 5000.0,
+        "X16_THERM": 6000.0,
+        "BTC_IBIT": 2500.0
+      }
+    },
+    "tier2_300k_zero_options_2x": {
+      "name": "ZSF1100_0OPT_HA50_2X (0% Options! GFC Wipeout 0.10%)",
+      "equity_capital_usd": 300000,
+      "target_leverage": 2.0,
+      "gross_notional_usd": 600000.0,
+      "pillar_weights_pct": {
+        "US_V9_APEX": 21.99,
+        "US_PT_V2SYM": 24.0,
+        "ADR_DUAL": 24.0,
+        "CRISIS_IVP": 24.0,
+        "CR1_BTC": 6.01
+      },
+      "pillar_notional_usd": {
+        "US_V9_APEX": 131940.0,
+        "US_PT_V2SYM": 144000.0,
+        "ADR_DUAL": 144000.0,
+        "CRISIS_IVP": 144000.0,
+        "CR1_BTC": 36060.0
+      }
+    },
+    "tier3a_1m_6p_no_e9_25x": {
+      "name": "ZSF1100_6P_NO_E9_HA50_2.5X (0% Equity-Options!)",
+      "equity_capital_usd": 1000000,
+      "target_leverage": 2.5,
+      "gross_notional_usd": 2500000.0,
+      "pillar_weights_pct": {
+        "US_V9_APEX": 15.97,
+        "US_PT_V2SYM": 16.0,
+        "ADR_DUAL": 18.0,
+        "HAVEN_V10_5L": 30.0,
+        "CRISIS_IVP": 16.0,
+        "CR1_BTC": 4.03
+      },
+      "pillar_notional_usd": {
+        "US_V9_APEX": 399250.0,
+        "US_PT_V2SYM": 400000.0,
+        "ADR_DUAL": 450000.0,
+        "HAVEN_V10_5L": 750000.0,
+        "CRISIS_IVP": 400000.0,
+        "CR1_BTC": 100750.0
+      }
+    },
+    "tier3b_10m_7p_prime_3x": {
+      "name": "ZSF1000_7P_3.0X ($10M IBKR Prime +50bp)",
+      "equity_capital_usd": 10000000,
+      "target_leverage": 3.0,
+      "gross_notional_usd": 30000000.0,
+      "pillar_weights_pct": {
+        "US_V9_APEX": 14.47,
+        "US_PT_V2SYM": 14.0,
+        "ADR_DUAL": 16.0,
+        "HAVEN_V10_5L": 28.0,
+        "E9_V3": 12.0,
+        "CRISIS_IVP": 12.0,
+        "CR1_BTC": 3.53
+      },
+      "pillar_notional_usd": {
+        "US_V9_APEX": 4341000.0,
+        "US_PT_V2SYM": 4200000.0,
+        "ADR_DUAL": 4800000.0,
+        "HAVEN_V10_5L": 8400000.0,
+        "E9_V3": 3600000.0,
+        "CRISIS_IVP": 3600000.0,
+        "CR1_BTC": 1059000.0
+      }
+    }
+  }
+}

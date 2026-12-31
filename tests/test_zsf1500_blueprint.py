@@ -1,0 +1,42 @@
+"""Unit tests for the read-only ZSF-1500 Multi-Scale Execution Blueprint Exporter."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.export_zsf1500_live_blueprint import build_zsf1500_blueprint
+
+
+def test_zsf1500_blueprint_schema_and_weights():
+    bp = build_zsf1500_blueprint()
+    assert bp["schema"] == "zsf1500_live_blueprint.v1"
+    assert bp["phases_completed"] == 1500
+    assert bp["immutable_laws_count"] == 85
+    assert "X16_THERM" in bp["production_freeze_status"]
+
+    hp = bp["headline_proofs"]
+    assert hp["zsf1000_7p_10y_sr"] >= 2.55
+    assert hp["zsf1100_ha50_blind_oos_sr"] >= 2.45
+    assert hp["zsf1000_0opt_10y_sr"] >= 2.20
+    assert hp["dsr_1500_7p_pct"] == 100.0
+    assert hp["quarters_positive_7p"] == "40/40"
+    assert hp["calendar_months_positive_7p"] == "12/12"
+    assert hp["almgren_chriss_1b_aum_7p_sr"] >= 2.50
+
+    sheets = bp["multiscale_execution_sheets"]
+    assert len(sheets) == 4
+    for key, tier in sheets.items():
+        w_sum = sum(float(v) for v in tier["pillar_weights_pct"].values())
+        assert 99.5 <= w_sum <= 100.5, f"{key} weights sum to {w_sum}"
+        notional_sum = sum(float(v) for v in tier["pillar_notional_usd"].values())
+        expected = tier["equity_capital_usd"] * tier["target_leverage"]
+        assert abs(notional_sum - expected) / expected < 0.01
+
+    eq = bp["live_2026_equity_holdings"]
+    assert len(eq["us_v9_apex_top15_pct"]) == 15
+    assert len(eq["us_pt_v2sym_top15_pct"]) == 15
+    assert eq["avg_10y_overlap_pct"] < 20.0
