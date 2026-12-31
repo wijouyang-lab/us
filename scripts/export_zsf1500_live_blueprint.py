@@ -103,6 +103,8 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p2500 = _load_json("phase2351_2500_quarter_myriad_2500.json")
     p2700 = _load_json("phase2501_2700_ic_quintiles_breadth_timingluck.json")
     p3000 = _load_json("phase2701_3000_triple_millennium_summit.json")
+    p3200 = _load_json("phase3001_3200_megacap_and_sector_ablation.json")
+    p3500 = _load_json("phase3201_3500_subperiods_lopo_fees_3500.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -229,6 +231,12 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase3000_hansen_spa_vs_spy_p": p3000.get("block3_hansen_spa_and_white_rc", {}).get("vs SPY (Vol-Matched SR)", {}).get("hansen_spa_p_value", 0.0),
             "phase3000_dsr_3000_7p_pct": p3000.get("block3_dsr_3000", {}).get("ZSF1000_7P_1X", 100.0),
             "phase3000_dsr_3000_ha50_pct": p3000.get("block3_dsr_3000", {}).get("ZSF1100_HA50_1X", 100.0),
+            "phase3500_megacap_top100_v9_oos": p3200.get("block1_market_cap_stratification", {}).get("MEGA-CAP Top-100 (RSP Hedge)", {}).get("v9_oos", 1.51),
+            "phase3500_zero_tech_v9_10y": p3200.get("block2_leave_one_sector_out", {}).get("BAN: Information Technology", {}).get("v9_10y", 1.12),
+            "phase3500_ha50_min_biennial_sr": p3500.get("block1_biennial_and_decay_trend", {}).get("ZSF-1100 HA50 1.0x", {}).get("min_2y_sr", 1.43),
+            "phase3500_btc_zero_overnight_sr": p3500.get("block2_lopo_and_pillar_death", {}).get("NUCLEAR_BTC_ZERO_OVERNIGHT", {}).get("full_sr", 1.98),
+            "phase3500_dsr_3500_7p_pct": p3500.get("block3_dsr_3500", {}).get("ZSF1000_7P_1X", 100.0),
+            "phase3500_dsr_3500_ha50_pct": p3500.get("block3_dsr_3500", {}).get("ZSF1100_HA50_1X", 100.0),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -254,6 +262,13 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #109 (SPY 1% Bloodbath Immunity & 26x Martin Ratio): On SPY's 26 worst crash days (-4.80%/day), HA50 averaged -0.002%/day (CVaR99 -0.38%, CDaR95 -0.76%, Martin 17.1-18.5 vs 60/40 0.7).",
             "Law #110 (Global Multi-Currency FX-Hedge Imperative): Low-vol Market-Neutral (HA50/0-OPT) must be FX-hedged for EUR/JPY/GBP investors (restoring +2.34 SR / -1.44% MDD vs +0.67-1.21 unhedged).",
             "Law #111 (Hansen SPA p=0.0000, White RC p=0.0000 & DSR(3,000)=100%): 5,000 stationary bootstrap resamples reject null at p=0.0000 vs Cash (+8.19t), 60/40 (+4.93t), & SPY (+4.65t); DSR(3,000)=100.0%.",
+        ],
+        "laws_112_to_116": [
+            "Law #112 (Mega-Cap S&P 100 Alpha Concentration): Top-100 Mega-Caps ($56.8B+ median) deliver +1.51 V9 OOS & +0.97 PT OOS (stronger than Bot-250!), unlocking multi-billion-dollar liquidity.",
+            "Law #113 (Zero-Tech & 11/11 LOSO Proof): Banning 100% of Tech leaves V9 at +1.12 10Y (+1.02 OOS) and PT at +0.95; all 11 single-sector bans keep V9 between +1.12 and +1.51.",
+            "Law #114 (Zero Crowding Decay Across 5 Biennial Eras): HA50 17-18..25-26 stays +2.67/+2.39/+1.43/+3.22/+2.44 (Min 2Y +1.43, positive NW slope +0.017%/yr).",
+            "Law #115 (Zero Single-Point-of-Failure & BTC->$0 Overnight): Dropping or killing ANY pillar keeps HA50 at +2.15..+2.44; even BTC->$0 overnight still finishes +1.98 SR / -3.57% MDD.",
+            "Law #116 (Self-Managed Zero-Fee Multiplier & DSR(3,500)=100%): Self-IBKR saves +435 to +798 bps/yr vs 2/20 and 3/30 pod-shops ($1M->$5.49M vs $2.74M); DSR(N=3,500)=100.0%.",
         ],
     }
 

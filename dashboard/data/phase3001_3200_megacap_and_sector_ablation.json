@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "phases": "3001-3200",
+    "runtime_sec": 29.2
+  },
+  "block1_market_cap_stratification": {
+    "FULL S&P 500 (Canon, RSP)": {
+      "median_cap_usd_b": 59.3,
+      "v9_is": 1.42,
+      "v9_oos": 1.55,
+      "v9_10y": 1.49,
+      "v9_mdd": -4.03,
+      "pt_is": 0.96,
+      "pt_oos": 1.0,
+      "pt_10y": 0.97,
+      "pt_mdd": -7.19
+    },
+    "MEGA-CAP Top-100 (SPY Hedge)": {
+      "median_cap_usd_b": 56.8,
+      "v9_is": 0.39,
+      "v9_oos": 1.28,
+      "v9_10y": 0.87,
+      "v9_mdd": -4.66,
+      "pt_is": 0.49,
+      "pt_oos": 0.55,
+      "pt_10y": 0.52,
+      "pt_mdd": -7.11
+    },
+    "MEGA-CAP Top-100 (RSP Hedge)": {
+      "median_cap_usd_b": 56.8,
+      "v9_is": 0.88,
+      "v9_oos": 1.51,
+      "v9_10y": 1.21,
+      "v9_mdd": -5.18,
+      "pt_is": 0.94,
+      "pt_oos": 0.97,
+      "pt_10y": 0.96,
+      "pt_mdd": -7.12
+    },
+    "LARGE-CAP Top-250 (RSP Hedge)": {
+      "median_cap_usd_b": 56.8,
+      "v9_is": 0.88,
+      "v9_oos": 1.51,
+      "v9_10y": 1.21,
+      "v9_mdd": -5.18,
+      "pt_is": 0.94,
+      "pt_oos": 0.97,
+      "pt_10y": 0.95,
+      "pt_mdd": -7.12
+    },
+    "MID-LARGE Bot-250 (RSP Hedge)": {
+      "median_cap_usd_b": 25.5,
+      "v9_is": 0.64,
+      "v9_oos": 1.01,
+      "v9_10y": 0.83,
+      "v9_mdd": -5.14,
+      "pt_is": 0.57,
+      "pt_oos": 0.39,
+      "pt_10y": 0.48,
+      "pt_mdd": -6.19
+    }
+  },
+  "block2_leave_one_sector_out": {
+    "NONE (All 11 Sectors Canon)": {
+      "v9_is": 1.42,
+      "v9_oos": 1.55,
+      "v9_10y": 1.49,
+      "v9_mdd": -4.03,
+      "pt_is": 0.96,
+      "pt_oos": 1.0,
+      "pt_10y": 0.97,
+      "pt_mdd": -7.19
+    },
+    "BAN: Communication Services": {
+      "v9_is": 1.38,
+      "v9_oos": 1.51,
+      "v9_10y": 1.44,
+      "v9_mdd": -4.15,
+      "pt_is": 0.21,
+      "pt_oos": 0.63,
+      "pt_10y": 0.43,
+      "pt_mdd": -6.59
+    },
+    "BAN: Consumer Discretionary": {
+      "v9_is": 1.34,
+      "v9_oos": 1.39,
+      "v9_10y": 1.36,
+      "v9_mdd": -4.48,
+      "pt_is": 1.1,
+      "pt_oos": 0.78,
+      "pt_10y": 0.92,
+      "pt_mdd": -7.58
+    },
+    "BAN: Consumer Staples": {
+      "v9_is": 1.34,
+      "v9_oos": 1.61,
+      "v9_10y": 1.47,
+      "v9_mdd": -4.21,
+      "pt_is": 0.91,
+      "pt_oos": 0.94,
+      "pt_10y": 0.93,
+      "pt_mdd": -7.84
+    },
+    "BAN: Energy": {
+      "v9_is": 1.35,
+      "v9_oos": 1.52,
+      "v9_10y": 1.44,
+      "v9_mdd": -4.04,
+      "pt_is": 1.0,
+      "pt_oos": 0.96,
+      "pt_10y": 0.97,
+      "pt_mdd": -7.88
+    },
+    "BAN: Financials": {
+      "v9_is": 1.41,
+      "v9_oos": 1.61,
+      "v9_10y": 1.51,
+      "v9_mdd": -4.24,
+      "pt_is": 0.97,
+      "pt_oos": 0.78,
+      "pt_10y": 0.87,
+      "pt_mdd": -7.12
+    },
+    "BAN: Health Care": {
+      "v9_is": 1.41,
+      "v9_oos": 1.42,
+      "v9_10y": 1.41,
+      "v9_mdd": -4.99,
+      "pt_is": 0.81,
+      "pt_oos": 0.8,
+      "pt_10y": 0.8,
+      "pt_mdd": -7.15
+    },
+    "BAN: Industrials": {
+      "v9_is": 1.32,
+      "v9_oos": 1.48,
+      "v9_10y": 1.4,
+      "v9_mdd": -4.29,
+      "pt_is": 0.71,
+      "pt_oos": 0.33,
+      "pt_10y": 0.5,
+      "pt_mdd": -7.66
+    },
+    "BAN: Information Technology": {
+      "v9_is": 1.23,
+      "v9_oos": 1.02,
+      "v9_10y": 1.12,
+      "v9_mdd": -6.66,
+      "pt_is": 1.15,
+      "pt_oos": 0.78,
+      "pt_10y": 0.95,
+      "pt_mdd": -7.08
+    },
+    "BAN: Materials": {
+      "v9_is": 1.29,
+      "v9_oos": 1.54,
+      "v9_10y": 1.42,
+      "v9_mdd": -3.85,
+      "pt_is": 0.87,
+      "pt_oos": 0.93,
+      "pt_10y": 0.9,
+      "pt_mdd": -6.9
+    },
+    "BAN: Real Estate": {
+      "v9_is": 1.41,
+      "v9_oos": 1.53,
+      "v9_10y": 1.47,
+      "v9_mdd": -4.0,
+      "pt_is": 0.95,
+      "pt_oos": 0.96,
+      "pt_10y": 0.95,
+      "pt_mdd": -7.22
+    },
+    "BAN: Utilities": {
+      "v9_is": 1.37,
+      "v9_oos": 1.53,
+      "v9_10y": 1.45,
+      "v9_mdd": -4.07,
+      "pt_is": 0.7,
+      "pt_oos": 0.9,
+      "pt_10y": 0.8,
+      "pt_mdd": -8.31
+    },
+    "BAN BOTH: Tech + Health Care!": {
+      "v9_is": 0.82,
+      "v9_oos": 0.5,
+      "v9_10y": 0.65,
+      "v9_mdd": -7.91,
+      "pt_is": 1.02,
+      "pt_oos": 0.61,
+      "pt_10y": 0.8,
+      "pt_mdd": -8.65
+    },
+    "BAN TOP-3: Tech + HC + CommSvcs!": {
+      "v9_is": 0.4,
+      "v9_oos": 0.17,
+      "v9_10y": 0.28,
+      "v9_mdd": -7.09,
+      "pt_is": 0.2,
+      "pt_oos": 0.44,
+      "pt_10y": 0.32,
+      "pt_mdd": -6.0
+    }
+  }
+}

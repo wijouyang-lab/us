@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "phases": "3201-3500",
+    "runtime_sec": 5.2
+  },
+  "block1_biennial_and_decay_trend": {
+    "ZSF-1000 7P 1.0x": {
+      "eras": {
+        "17-18": 3.23,
+        "19-20": 2.82,
+        "21-22": 1.52,
+        "23-24": 3.18,
+        "25-26": 2.09
+      },
+      "min_2y_sr": 1.52,
+      "slope_pct_per_yr": -0.399,
+      "nw_t_slope": -1.54
+    },
+    "ZSF-1100 HA50 1.0x": {
+      "eras": {
+        "17-18": 2.67,
+        "19-20": 2.39,
+        "21-22": 1.43,
+        "23-24": 3.22,
+        "25-26": 2.44
+      },
+      "min_2y_sr": 1.43,
+      "slope_pct_per_yr": 0.017,
+      "nw_t_slope": 0.1
+    },
+    "ZSF-1100 0-OPT 1.0x": {
+      "eras": {
+        "17-18": 2.38,
+        "19-20": 1.65,
+        "21-22": 1.33,
+        "23-24": 2.95,
+        "25-26": 1.95
+      },
+      "min_2y_sr": 1.33,
+      "slope_pct_per_yr": 0.073,
+      "nw_t_slope": 0.32
+    },
+    "ZSF-1100 HA50 2.5x PM": {
+      "eras": {
+        "17-18": 2.11,
+        "19-20": 1.95,
+        "21-22": 0.9,
+        "23-24": 2.71,
+        "25-26": 1.94
+      },
+      "min_2y_sr": 0.9,
+      "slope_pct_per_yr": 0.043,
+      "nw_t_slope": 0.1
+    },
+    "ZSF-1100 0-OPT 2.5x PM": {
+      "eras": {
+        "17-18": 1.94,
+        "19-20": 1.33,
+        "21-22": 0.92,
+        "23-24": 2.57,
+        "25-26": 1.58
+      },
+      "min_2y_sr": 0.92,
+      "slope_pct_per_yr": 0.183,
+      "nw_t_slope": 0.32
+    },
+    "ZSF-800 CASH_SGOV 1.0x": {
+      "eras": {
+        "17-18": 1.17,
+        "19-20": 1.42,
+        "21-22": 0.49,
+        "23-24": 2.04,
+        "25-26": 1.86
+      },
+      "min_2y_sr": 0.49,
+      "slope_pct_per_yr": 1.132,
+      "nw_t_slope": 1.27
+    },
+    "LIVE #1: X16_THERM 1.0x": {
+      "eras": {
+        "17-18": 0.97,
+        "19-20": 1.35,
+        "21-22": 0.97,
+        "23-24": 1.55,
+        "25-26": 1.04
+      },
+      "min_2y_sr": 0.97,
+      "slope_pct_per_yr": 0.428,
+      "nw_t_slope": 0.45
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "eras": {
+        "17-18": 0.67,
+        "19-20": 1.53,
+        "21-22": -0.45,
+        "23-24": 0.81,
+        "25-26": 0.41
+      },
+      "min_2y_sr": -0.45,
+      "slope_pct_per_yr": -1.03,
+      "nw_t_slope": -1.14
+    },
+    "BENCH: SPY Buy & Hold": {
+      "eras": {
+        "17-18": 0.53,
+        "19-20": 0.95,
+        "21-22": 0.18,
+        "23-24": 1.46,
+        "25-26": 0.58
+      },
+      "min_2y_sr": 0.18,
+      "slope_pct_per_yr": -0.415,
+      "nw_t_slope": -0.29
+    }
+  },
+  "block2_lopo_and_pillar_death": {
+    "BASE_7P_HA50": {
+      "lopo_10y": 2.42,
+      "lopo_oos": 2.49,
+      "lopo_mdd": -1.35
+    },
+    "DROP_US_V9_APEX": {
+      "lopo_10y": 2.22,
+      "lopo_oos": 2.12,
+      "lopo_mdd": -1.04,
+      "oos_dead_10y": 2.25,
+      "oos_dead_oos": 2.15
+    },
+    "DROP_US_PT_V2SYM": {
+      "lopo_10y": 2.2,
+      "lopo_oos": 2.19,
+      "lopo_mdd": -1.6,
+      "oos_dead_10y": 2.27,
+      "oos_dead_oos": 2.18
+    },
+    "DROP_ADR_DUAL": {
+      "lopo_10y": 2.33,
+      "lopo_oos": 2.3,
+      "lopo_mdd": -1.33,
+      "oos_dead_10y": 2.31,
+      "oos_dead_oos": 2.26
+    },
+    "DROP_HAVEN_V10_5L": {
+      "lopo_10y": 2.15,
+      "lopo_oos": 2.19,
+      "lopo_mdd": -1.61,
+      "oos_dead_10y": 2.29,
+      "oos_dead_oos": 2.22
+    },
+    "DROP_E9_V3": {
+      "lopo_10y": 2.34,
+      "lopo_oos": 2.51,
+      "lopo_mdd": -1.41,
+      "oos_dead_10y": 2.43,
+      "oos_dead_oos": 2.52
+    },
+    "DROP_CRISIS_IVP": {
+      "lopo_10y": 2.44,
+      "lopo_oos": 2.47,
+      "lopo_mdd": -1.24,
+      "oos_dead_10y": 2.4,
+      "oos_dead_oos": 2.46
+    },
+    "DROP_CR1_BTC": {
+      "lopo_10y": 2.3,
+      "lopo_oos": 2.34,
+      "lopo_mdd": -1.25,
+      "oos_dead_10y": 2.33,
+      "oos_dead_oos": 2.31
+    },
+    "NUCLEAR_BTC_ZERO_OVERNIGHT": {
+      "full_sr": 1.98,
+      "oos_sr": 1.68,
+      "mdd_pct": -3.57
+    }
+  },
+  "block3_hedgefund_fee_drag": {
+    "ZSF-1100 HA50 2.5x PM | 0/0 Self-IBKR": {
+      "net_sr": 1.92,
+      "net_cagr_pct": 11.61,
+      "net_mdd_pct": -3.58,
+      "end_1m_10y_usd": 2988494.0,
+      "fee_drag_ann_pct": 0.0
+    },
+    "ZSF-1100 HA50 2.5x PM | 1/10 Emerging": {
+      "net_sr": 1.44,
+      "net_cagr_pct": 9.46,
+      "net_mdd_pct": -3.95,
+      "end_1m_10y_usd": 2462120.0,
+      "fee_drag_ann_pct": 2.15
+    },
+    "ZSF-1100 HA50 2.5x PM | 2/20 ClassicHF": {
+      "net_sr": 1.0,
+      "net_cagr_pct": 7.54,
+      "net_mdd_pct": -4.33,
+      "end_1m_10y_usd": 2063978.0,
+      "fee_drag_ann_pct": 4.07
+    },
+    "ZSF-1100 HA50 2.5x PM | 3/30 Pod-Shop": {
+      "net_sr": 0.63,
+      "net_cagr_pct": 5.85,
+      "net_mdd_pct": -5.26,
+      "end_1m_10y_usd": 1761697.0,
+      "fee_drag_ann_pct": 5.76
+    },
+    "ZSF-1100 0-OPT 2.5x PM | 0/0 Self-IBKR": {
+      "net_sr": 1.64,
+      "net_cagr_pct": 12.95,
+      "net_mdd_pct": -5.1,
+      "end_1m_10y_usd": 3365856.0,
+      "fee_drag_ann_pct": 0.0
+    },
+    "ZSF-1100 0-OPT 2.5x PM | 1/10 Emerging": {
+      "net_sr": 1.28,
+      "net_cagr_pct": 10.66,
+      "net_mdd_pct": -5.93,
+      "end_1m_10y_usd": 2743930.0,
+      "fee_drag_ann_pct": 2.29
+    },
+    "ZSF-1100 0-OPT 2.5x PM | 2/20 ClassicHF": {
+      "net_sr": 0.93,
+      "net_cagr_pct": 8.6,
+      "net_mdd_pct": -6.57,
+      "end_1m_10y_usd": 2275096.0,
+      "fee_drag_ann_pct": 4.35
+    },
+    "ZSF-1100 0-OPT 2.5x PM | 3/30 Pod-Shop": {
+      "net_sr": 0.63,
+      "net_cagr_pct": 6.76,
+      "net_mdd_pct": -7.03,
+      "end_1m_10y_usd": 1919929.0,
+      "fee_drag_ann_pct": 6.19
+    },
+    "ZSF-1000 7P 3.0x Prime | 0/0 Self-IBKR": {
+      "net_sr": 2.43,
+      "net_cagr_pct": 18.63,
+      "net_mdd_pct": -4.38,
+      "end_1m_10y_usd": 5490017.0,
+      "fee_drag_ann_pct": 0.0
+    },
+    "ZSF-1000 7P 3.0x Prime | 1/10 Emerging": {
+      "net_sr": 1.95,
+      "net_cagr_pct": 15.73,
+      "net_mdd_pct": -4.43,
+      "end_1m_10y_usd": 4290588.0,
+      "fee_drag_ann_pct": 2.9
+    },
+    "ZSF-1000 7P 3.0x Prime | 2/20 ClassicHF": {
+      "net_sr": 1.47,
+      "net_cagr_pct": 13.07,
+      "net_mdd_pct": -6.19,
+      "end_1m_10y_usd": 3403656.0,
+      "fee_drag_ann_pct": 5.56
+    },
+    "ZSF-1000 7P 3.0x Prime | 3/30 Pod-Shop": {
+      "net_sr": 1.05,
+      "net_cagr_pct": 10.65,
+      "net_mdd_pct": -8.51,
+      "end_1m_10y_usd": 2743019.0,
+      "fee_drag_ann_pct": 7.98
+    },
+    "ZSF-800 CASH_SGOV 1.0x | 0/0 Self-IBKR": {
+      "net_sr": 1.38,
+      "net_cagr_pct": 17.58,
+      "net_mdd_pct": -16.36,
+      "end_1m_10y_usd": 5025216.0,
+      "fee_drag_ann_pct": 0.0
+    },
+    "ZSF-800 CASH_SGOV 1.0x | 1/10 Emerging": {
+      "net_sr": 1.14,
+      "net_cagr_pct": 14.8,
+      "net_mdd_pct": -16.43,
+      "end_1m_10y_usd": 3959898.0,
+      "fee_drag_ann_pct": 2.78
+    },
+    "ZSF-800 CASH_SGOV 1.0x | 2/20 ClassicHF": {
+      "net_sr": 0.9,
+      "net_cagr_pct": 12.26,
+      "net_mdd_pct": -16.51,
+      "end_1m_10y_usd": 3167432.0,
+      "fee_drag_ann_pct": 5.32
+    },
+    "ZSF-800 CASH_SGOV 1.0x | 3/30 Pod-Shop": {
+      "net_sr": 0.68,
+      "net_cagr_pct": 9.95,
+      "net_mdd_pct": -16.59,
+      "end_1m_10y_usd": 2574105.0,
+      "fee_drag_ann_pct": 7.63
+    }
+  },
+  "block3_dsr_3500": {
+    "ZSF1000_7P_1X": 100.0,
+    "ZSF1100_HA50_1X": 100.0,
+    "ZSF1100_0OPT_1X": 99.7,
+    "ZSF1100_HA50_25X": 99.2
+  }
+}
