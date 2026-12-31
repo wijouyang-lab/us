@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T22:27:38+00:00",
-  "session_date_ny": "2026-12-30",
+  "generated_at": "2026-12-31T14:45:16+00:00",
+  "session_date_ny": "2026-12-31",
   "broker": "alpaca_paper",
   "is_paper": true,
-  "market_open": false,
+  "market_open": true,
   "target_source": "open_positions_sync (2 open)",
   "kill_switch": {
     "triggered": false,
@@ -28,8 +28,8 @@
       "equity_drift": {
         "ok": true,
         "csv_equity": 49715.54,
-        "broker_equity": 49741.27,
-        "dividend_adjusted_usd": 25.73,
+        "broker_equity": 49788.23,
+        "dividend_adjusted_usd": 72.69,
         "drift_pct": 0.0,
         "limit_pct": 1.5
       }
@@ -58,17 +58,17 @@
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 49741.27,
+    "equity": 49788.23,
     "cash": 1171.33,
-    "buying_power": 50912.6,
+    "buying_power": 50959.56,
     "initial_capital": 50000.0,
-    "return_pct": -0.52,
+    "return_pct": -0.42,
     "positions_count": 2
   },
   "guardrails": {
     "macro_shock_active": false,
-    "spy_change_pct": -0.89,
-    "vix_level": 16.82,
+    "spy_change_pct": -0.61,
+    "vix_level": 17.62,
     "reasons": [],
     "buy_gap_up_max_pct": 3.0,
     "buy_gap_down_min_pct": -7.0,
@@ -90,27 +90,27 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 29.97,
-      "market_value": 31528.44,
-      "weight_pct": 63.38,
-      "unrealized_pl": -220.92,
-      "unrealized_plpc": -0.7,
+      "current_price": 30.0266,
+      "market_value": 31587.98,
+      "weight_pct": 63.44,
+      "unrealized_pl": -161.38,
+      "unrealized_plpc": -0.51,
       "is_etf": true,
       "is_cash_proxy": false,
       "stop_policy": "ETF_BLACKSWAN_-10%",
       "open_stop_price": 27.16,
       "open_stop_qty": 1052,
-      "stop_cushion_pct": 9.38
+      "stop_cushion_pct": 9.55
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 81.15,
-      "market_value": 17041.5,
-      "weight_pct": 34.26,
-      "unrealized_pl": -37.8,
-      "unrealized_plpc": -0.22,
+      "current_price": 81.0901,
+      "market_value": 17028.92,
+      "weight_pct": 34.2,
+      "unrealized_pl": -50.38,
+      "unrealized_plpc": -0.29,
       "is_etf": true,
       "is_cash_proxy": true,
       "stop_policy": "CASH_EXEMPT",
@@ -169,10 +169,5 @@
       "status": "FILLED"
     }
   ],
-  "last_run_actions": [
-    {
-      "action": "SYNC_ONLY",
-      "detail": "Read-only broker state refresh"
-    }
-  ]
+  "last_run_actions": []
 }
