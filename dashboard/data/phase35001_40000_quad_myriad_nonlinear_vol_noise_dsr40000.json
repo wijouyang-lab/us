@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "phases": "35001-40000",
+    "cumulative_phases": 40000,
+    "runtime_sec": 41.1
+  },
+  "block1_nonlinear_rank_geometry": {
+    "US_V9_APEX  | Additive Z-Score (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "lo_cagr_pct": 32.37,
+      "mdd_0b_pct": -4.03
+    },
+    "US_V9_APEX  | Geometric Rank-Product": {
+      "is_sr": 1.19,
+      "oos_sr": 1.04,
+      "full_sr": 1.11,
+      "lo_cagr_pct": 26.0,
+      "mdd_0b_pct": -4.52
+    },
+    "US_V9_APEX  | Soft-Min Weakest-Link": {
+      "is_sr": 1.09,
+      "oos_sr": 0.91,
+      "full_sr": 1.0,
+      "lo_cagr_pct": 24.1,
+      "mdd_0b_pct": -6.83
+    },
+    "US_PT_V2SYM | Additive Z-Score (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "lo_cagr_pct": 19.87,
+      "mdd_0b_pct": -7.19
+    },
+    "US_PT_V2SYM | Geometric Rank-Product": {
+      "is_sr": 0.64,
+      "oos_sr": 0.25,
+      "full_sr": 0.43,
+      "lo_cagr_pct": 14.42,
+      "mdd_0b_pct": -6.23
+    }
+  },
+  "block2_asymmetric_vol_targeting": {
+    "US_V9_APEX | Symmetric RV63 (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "cagr_pct": 10.11,
+      "mdd_pct": -4.03,
+      "calmar": 2.51
+    },
+    "US_V9_APEX | Downside SemiVol63": {
+      "is_sr": 1.37,
+      "oos_sr": 1.41,
+      "full_sr": 1.39,
+      "cagr_pct": 10.1,
+      "mdd_pct": -4.08,
+      "calmar": 2.47
+    },
+    "US_V9_APEX | Fast-Brake max(RV21,RV63)": {
+      "is_sr": 1.38,
+      "oos_sr": 1.59,
+      "full_sr": 1.49,
+      "cagr_pct": 9.55,
+      "mdd_pct": -3.86,
+      "calmar": 2.47
+    },
+    "US_V9_APEX | Slow Structural RV126": {
+      "is_sr": 1.39,
+      "oos_sr": 1.54,
+      "full_sr": 1.47,
+      "cagr_pct": 10.22,
+      "mdd_pct": -4.17,
+      "calmar": 2.45
+    },
+    "US_PT_V2SYM | Symmetric RV63 (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "cagr_pct": 6.42,
+      "mdd_pct": -7.19,
+      "calmar": 0.89
+    },
+    "US_PT_V2SYM | Downside SemiVol63": {
+      "is_sr": 0.95,
+      "oos_sr": 1.0,
+      "full_sr": 0.98,
+      "cagr_pct": 6.42,
+      "mdd_pct": -6.94,
+      "calmar": 0.93
+    },
+    "US_PT_V2SYM | Fast-Brake max(RV21,RV63)": {
+      "is_sr": 0.93,
+      "oos_sr": 0.98,
+      "full_sr": 0.95,
+      "cagr_pct": 6.19,
+      "mdd_pct": -7.43,
+      "calmar": 0.83
+    },
+    "US_PT_V2SYM | Slow Structural RV126": {
+      "is_sr": 0.96,
+      "oos_sr": 0.93,
+      "full_sr": 0.94,
+      "cagr_pct": 6.34,
+      "mdd_pct": -7.72,
+      "calmar": 0.82
+    }
+  },
+  "block3_noise_perturbation_plateau": {
+    "US_V9_APEX | Noise =   0% of Signal SD": {
+      "full_sr": 1.49,
+      "oos_sr": 1.55,
+      "retained_pct": 99.9,
+      "lo_cagr_pct": 32.37
+    },
+    "US_V9_APEX | Noise =  15% of Signal SD": {
+      "full_sr": 1.45,
+      "oos_sr": 1.55,
+      "retained_pct": 97.5,
+      "lo_cagr_pct": 31.18
+    },
+    "US_V9_APEX | Noise =  30% of Signal SD": {
+      "full_sr": 1.39,
+      "oos_sr": 1.47,
+      "retained_pct": 93.6,
+      "lo_cagr_pct": 29.84
+    },
+    "US_V9_APEX | Noise =  50% of Signal SD": {
+      "full_sr": 1.34,
+      "oos_sr": 1.39,
+      "retained_pct": 90.0,
+      "lo_cagr_pct": 27.89
+    },
+    "US_V9_APEX | Noise = 100% of Signal SD": {
+      "full_sr": 1.06,
+      "oos_sr": 1.0,
+      "retained_pct": 71.1,
+      "lo_cagr_pct": 22.04
+    },
+    "US_PT_V2SYM | Noise =   0% of Signal SD": {
+      "full_sr": 0.97,
+      "oos_sr": 1.0,
+      "retained_pct": 100.4,
+      "lo_cagr_pct": 19.87
+    },
+    "US_PT_V2SYM | Noise =  15% of Signal SD": {
+      "full_sr": 0.92,
+      "oos_sr": 0.93,
+      "retained_pct": 94.6,
+      "lo_cagr_pct": 19.52
+    },
+    "US_PT_V2SYM | Noise =  30% of Signal SD": {
+      "full_sr": 0.94,
+      "oos_sr": 0.94,
+      "retained_pct": 97.3,
+      "lo_cagr_pct": 19.77
+    },
+    "US_PT_V2SYM | Noise =  50% of Signal SD": {
+      "full_sr": 0.87,
+      "oos_sr": 0.86,
+      "retained_pct": 90.1,
+      "lo_cagr_pct": 19.02
+    },
+    "US_PT_V2SYM | Noise = 100% of Signal SD": {
+      "full_sr": 0.83,
+      "oos_sr": 0.84,
+      "retained_pct": 85.3,
+      "lo_cagr_pct": 18.47
+    }
+  },
+  "block4_dsr_40000": {
+    "ZSF-1000 7P 1.0x": 100.0,
+    "ZSF-1100 HA50 HERC 1.0x": 100.0,
+    "ZSF-1100 6P No-E9 HERC 1.0x": 99.9,
+    "ZSF-1100 0-OPT HERC 1.0x": 98.9,
+    "ZSF-1000 7P 3.0x Prime": 100.0,
+    "BENCH: SPY Buy & Hold": 2.5
+  }
+}

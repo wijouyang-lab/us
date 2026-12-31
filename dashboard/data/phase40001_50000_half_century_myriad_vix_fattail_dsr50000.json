@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "phases": "40001-50000",
+    "cumulative_phases": 50000,
+    "runtime_sec": 3.5
+  },
+  "block1_calendar_folklore_audit": {
+    "ZSF-1000 7P 1.0x": {
+      "tom_sr": 2.9,
+      "mid_month_sr": 2.52,
+      "nov_apr_sr": 2.48,
+      "may_oct_sr": 2.71,
+      "all_calendar_positive": true
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "tom_sr": 2.32,
+      "mid_month_sr": 2.47,
+      "nov_apr_sr": 2.36,
+      "may_oct_sr": 2.51,
+      "all_calendar_positive": true
+    },
+    "ZSF-1100 6P No-E9 HERC 1.0x": {
+      "tom_sr": 2.4,
+      "mid_month_sr": 2.34,
+      "nov_apr_sr": 2.22,
+      "may_oct_sr": 2.48,
+      "all_calendar_positive": true
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "tom_sr": 1.97,
+      "mid_month_sr": 2.09,
+      "nov_apr_sr": 1.99,
+      "may_oct_sr": 2.14,
+      "all_calendar_positive": true
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "tom_sr": 1.95,
+      "mid_month_sr": 1.8,
+      "nov_apr_sr": 1.74,
+      "may_oct_sr": 1.92,
+      "all_calendar_positive": true
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "tom_sr": 2.73,
+      "mid_month_sr": 2.36,
+      "nov_apr_sr": 2.32,
+      "may_oct_sr": 2.54,
+      "all_calendar_positive": true
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "tom_sr": 1.29,
+      "mid_month_sr": 1.46,
+      "nov_apr_sr": 1.25,
+      "may_oct_sr": 1.61,
+      "all_calendar_positive": true
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "tom_sr": 2.02,
+      "mid_month_sr": 1.29,
+      "nov_apr_sr": 1.28,
+      "may_oct_sr": 1.62,
+      "all_calendar_positive": true
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "tom_sr": 1.15,
+      "mid_month_sr": 1.16,
+      "nov_apr_sr": 1.12,
+      "may_oct_sr": 1.2,
+      "all_calendar_positive": true
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "tom_sr": 0.95,
+      "mid_month_sr": 0.48,
+      "nov_apr_sr": 0.57,
+      "may_oct_sr": 0.57,
+      "all_calendar_positive": false
+    },
+    "BENCH: SPY Buy & Hold": {
+      "tom_sr": 1.04,
+      "mid_month_sr": 0.62,
+      "nov_apr_sr": 0.57,
+      "may_oct_sr": 0.89,
+      "all_calendar_positive": true
+    }
+  },
+  "block2_10_vix_deciles": {
+    "ZSF-1000 7P 1.0x": {
+      "decile_sharpes": [
+        3.83,
+        3.12,
+        3.8,
+        1.33,
+        2.15,
+        -0.11,
+        4.38,
+        1.9,
+        1.33,
+        4.24
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.11
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "decile_sharpes": [
+        3.47,
+        2.86,
+        3.68,
+        1.1,
+        2.22,
+        0.08,
+        4.16,
+        1.92,
+        1.1,
+        4.26
+      ],
+      "positive_deciles_of_10": 10,
+      "min_decile_sr": 0.08
+    },
+    "ZSF-1100 6P No-E9 HERC 1.0x": {
+      "decile_sharpes": [
+        3.31,
+        2.53,
+        3.45,
+        1.72,
+        2.03,
+        0.5,
+        4.28,
+        1.59,
+        1.1,
+        3.48
+      ],
+      "positive_deciles_of_10": 10,
+      "min_decile_sr": 0.5
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "decile_sharpes": [
+        2.5,
+        2.86,
+        3.03,
+        1.55,
+        1.73,
+        0.29,
+        4.2,
+        1.21,
+        0.78,
+        3.09
+      ],
+      "positive_deciles_of_10": 10,
+      "min_decile_sr": 0.29
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "decile_sharpes": [
+        2.15,
+        2.32,
+        2.73,
+        1.23,
+        1.41,
+        -0.18,
+        3.99,
+        1.28,
+        0.74,
+        3.06
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.18
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "decile_sharpes": [
+        3.69,
+        2.93,
+        3.63,
+        1.16,
+        1.97,
+        -0.29,
+        4.2,
+        1.74,
+        1.19,
+        4.08
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.29
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "decile_sharpes": [
+        2.23,
+        1.88,
+        1.93,
+        0.38,
+        1.78,
+        -0.83,
+        3.02,
+        1.59,
+        0.84,
+        1.88
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.83
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "decile_sharpes": [
+        1.96,
+        1.11,
+        2.02,
+        0.86,
+        1.14,
+        -0.33,
+        2.92,
+        1.72,
+        1.05,
+        2.33
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.33
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "decile_sharpes": [
+        1.73,
+        0.21,
+        2.55,
+        -0.65,
+        2.39,
+        -1.12,
+        1.85,
+        2.03,
+        1.45,
+        1.91
+      ],
+      "positive_deciles_of_10": 8,
+      "min_decile_sr": -1.12
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "decile_sharpes": [
+        2.67,
+        1.56,
+        0.34,
+        0.07,
+        0.13,
+        -0.94,
+        0.8,
+        0.72,
+        0.43,
+        1.03
+      ],
+      "positive_deciles_of_10": 9,
+      "min_decile_sr": -0.94
+    },
+    "BENCH: SPY Buy & Hold": {
+      "decile_sharpes": [
+        2.32,
+        2.19,
+        1.43,
+        -0.56,
+        -0.23,
+        -0.98,
+        1.6,
+        0.83,
+        0.77,
+        1.21
+      ],
+      "positive_deciles_of_10": 7,
+      "min_decile_sr": -0.98
+    }
+  },
+  "block3_and_4_student_t_fattail_and_dsr50000": {
+    "ZSF-1000 7P 1.0x": {
+      "p_loss_1y_pct": 0.1,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 98.2,
+      "p_mdd_breach_20pct": 0.0,
+      "median_10y_mult": 2.16,
+      "dsr_50000_pct": 100.0
+    },
+    "ZSF-1100 HA50 HERC 1.0x": {
+      "p_loss_1y_pct": 0.1,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 86.3,
+      "p_mdd_breach_20pct": 0.0,
+      "median_10y_mult": 1.97,
+      "dsr_50000_pct": 100.0
+    },
+    "ZSF-1100 6P No-E9 HERC 1.0x": {
+      "p_loss_1y_pct": 0.1,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 90.8,
+      "p_mdd_breach_20pct": 0.0,
+      "median_10y_mult": 2.01,
+      "dsr_50000_pct": 99.9
+    },
+    "ZSF-1100 0-OPT HERC 1.0x": {
+      "p_loss_1y_pct": 0.2,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 94.5,
+      "p_mdd_breach_20pct": 0.0,
+      "median_10y_mult": 2.09,
+      "dsr_50000_pct": 98.8
+    },
+    "GRADUATION 20/80 (0-OPT)": {
+      "p_loss_1y_pct": 1.1,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 100.0,
+      "p_mdd_breach_20pct": 0.6,
+      "median_10y_mult": 3.86,
+      "dsr_50000_pct": 93.5
+    },
+    "ZSF-1000 7P 3.0x Prime": {
+      "p_loss_1y_pct": 0.9,
+      "p_loss_3y_pct": 0.0,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 100.0,
+      "p_mdd_breach_20pct": 1.2,
+      "median_10y_mult": 5.5,
+      "dsr_50000_pct": 100.0
+    },
+    "4Z-APEX WF-4P (<=5%)": {
+      "p_loss_1y_pct": 2.9,
+      "p_loss_3y_pct": 0.2,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 96.6,
+      "p_mdd_breach_20pct": 0.4,
+      "median_10y_mult": 2.46,
+      "dsr_50000_pct": 59.8
+    },
+    "4Z Sweet Spot (<=16%)": {
+      "p_loss_1y_pct": 3.1,
+      "p_loss_3y_pct": 0.3,
+      "p_loss_5y_pct": 0.0,
+      "p_beat_2xcpi_10y_pct": 99.9,
+      "p_mdd_breach_20pct": 5.4,
+      "median_10y_mult": 6.0,
+      "dsr_50000_pct": 61.0
+    },
+    "LIVE #1: X16_THERM (Frz)": {
+      "p_loss_1y_pct": 7.9,
+      "p_loss_3y_pct": 1.3,
+      "p_loss_5y_pct": 0.3,
+      "p_beat_2xcpi_10y_pct": 98.1,
+      "p_mdd_breach_20pct": 7.1,
+      "median_10y_mult": 3.58,
+      "dsr_50000_pct": 28.3
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "p_loss_1y_pct": 21.1,
+      "p_loss_3y_pct": 9.8,
+      "p_loss_5y_pct": 4.7,
+      "p_beat_2xcpi_10y_pct": 74.4,
+      "p_mdd_breach_20pct": 32.6,
+      "median_10y_mult": 2.33,
+      "dsr_50000_pct": 0.7
+    },
+    "BENCH: SPY Buy & Hold": {
+      "p_loss_1y_pct": 16.9,
+      "p_loss_3y_pct": 6.5,
+      "p_loss_5y_pct": 2.5,
+      "p_beat_2xcpi_10y_pct": 93.6,
+      "p_mdd_breach_20pct": 51.6,
+      "median_10y_mult": 3.9,
+      "dsr_50000_pct": 2.2
+    }
+  }
+}
