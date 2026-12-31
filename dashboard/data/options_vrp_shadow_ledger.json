@@ -18,7 +18,7 @@
       "entry_date": "2026-12-24",
       "entry_spy": 739.82,
       "entry_credit": 0.72,
-      "current_debit": 0.71,
+      "current_debit": 1.53,
       "max_profit_usd": 144.0,
       "max_risk_usd": 1856.0,
       "collateral_usd": 2000.0,
@@ -26,16 +26,16 @@
       "long_oi": 264,
       "quote_source": "live_bid_ask",
       "dte": 30,
-      "unrealized_pnl_usd": 2.0,
-      "last_quote_source": "after_hours_last_est",
+      "unrealized_pnl_usd": -162.0,
+      "last_quote_source": "live_bid_ask",
       "greeks": {
-        "short_delta": -0.2,
-        "net_delta": 7.98,
-        "net_gamma": -0.3696,
-        "net_theta_usd_day": -0.51,
-        "net_vega_usd": -15.3,
-        "short_iv_pct": 17.37,
-        "pop_pct": 78.6
+        "short_delta": -0.219,
+        "net_delta": 11.02,
+        "net_gamma": -0.3193,
+        "net_theta_usd_day": 3.24,
+        "net_vega_usd": -20.14,
+        "short_iv_pct": 18.97,
+        "pop_pct": 76.5
       }
     },
     {
@@ -58,15 +58,15 @@
       "quote_source": "live_bid_ask",
       "dte": 23,
       "unrealized_pnl_usd": -154.0,
-      "last_quote_source": "after_hours_last_est",
+      "last_quote_source": "live_bid_ask",
       "greeks": {
-        "short_delta": -0.188,
-        "net_delta": 11.72,
-        "net_gamma": -0.4198,
-        "net_theta_usd_day": 5.69,
-        "net_vega_usd": -21.51,
-        "short_iv_pct": 18.42,
-        "pop_pct": 79.9
+        "short_delta": -0.192,
+        "net_delta": 11.25,
+        "net_gamma": -0.4053,
+        "net_theta_usd_day": 4.91,
+        "net_vega_usd": -20.19,
+        "short_iv_pct": 18.78,
+        "pop_pct": 79.5
       }
     },
     {
@@ -82,7 +82,7 @@
       "entry_spot": 680.84,
       "entry_spy": null,
       "entry_credit": 1.09,
-      "current_debit": 1.84,
+      "current_debit": 2.07,
       "max_profit_usd": 109.0,
       "max_risk_usd": 891.0,
       "collateral_usd": 1000.0,
@@ -92,16 +92,16 @@
       "long_oi": 1775,
       "quote_source": "after_hours_last_est",
       "greeks": {
-        "short_delta": -0.228,
-        "net_delta": 5.34,
-        "net_gamma": -0.1214,
-        "net_theta_usd_day": 2.1,
-        "net_vega_usd": -8.59,
-        "short_iv_pct": 23.94,
-        "pop_pct": 75.1
+        "short_delta": -0.244,
+        "net_delta": 5.16,
+        "net_gamma": -0.1051,
+        "net_theta_usd_day": 1.87,
+        "net_vega_usd": -7.73,
+        "short_iv_pct": 25.89,
+        "pop_pct": 73.2
       },
-      "unrealized_pnl_usd": -75.0,
-      "last_quote_source": "after_hours_last_est"
+      "unrealized_pnl_usd": -98.0,
+      "last_quote_source": "live_bid_ask"
     }
   ],
   "closed_trades": [],
@@ -196,11 +196,11 @@
     },
     {
       "date": "2026-12-30",
-      "nav": 49867.28,
-      "return_pct": -0.265,
+      "nav": 49680.28,
+      "return_pct": -0.639,
       "open_spreads": 3,
-      "vix": 17.76,
-      "vix_ratio": 0.9289
+      "vix": 17.95,
+      "vix_ratio": 0.9388
     }
   ],
   "rules": {
@@ -210,7 +210,7 @@
     "entry_gate": "VIX/VIX3M < 0.96 AND VIX < 26 AND Underlying > SMA50 AND ATM_IV >= RV20",
     "exit_gate": "50% profit target OR DTE <= 7 (zero assignment) OR VIX/VIX3M > 1.04 OR loss >= 2x credit"
   },
-  "updated_at": "2026-12-31T09:28:58Z",
+  "updated_at": "2026-12-31T13:36:52Z",
   "asof_date": "2026-12-30",
   "last_action": "GATE_CLOSED_CASH_TBILLS",
   "regime": {
@@ -218,23 +218,23 @@
     "spy_price": 729.61,
     "spy_sma50": 734.66,
     "spy_above_sma50": false,
-    "vix": 17.76,
+    "vix": 17.95,
     "vix3m": 19.12,
-    "vix_ratio": 0.9289,
-    "irx_pct": 4.3,
+    "vix_ratio": 0.9388,
+    "irx_pct": 4.31,
     "source": "yfinance_live",
     "entry_gate_open": false,
     "panic_stop_triggered": false
   },
   "summary": {
-    "nav": 49867.28,
-    "total_return_pct": -0.265,
+    "nav": 49680.28,
+    "total_return_pct": -0.639,
     "realized_pnl_usd": 0.0,
-    "unrealized_pnl_usd": -227.0,
+    "unrealized_pnl_usd": -414.0,
     "tbill_interest_usd": 94.28,
     "collateral_locked_usd": 5000.0,
     "max_portfolio_risk_usd": 4639.0,
-    "max_portfolio_risk_pct": 9.3,
+    "max_portfolio_risk_pct": 9.34,
     "open_spreads_count": 3,
     "closed_trades_count": 0,
     "win_rate_pct": null,
@@ -248,11 +248,11 @@
       "sma50": 734.66,
       "above_sma50": false,
       "rv20_pct": 20.54,
-      "atm_iv_pct": 14.03,
-      "vrp_spread_pct": -6.51,
-      "put_wall": 695.0,
+      "atm_iv_pct": 14.58,
+      "vrp_spread_pct": -5.96,
+      "put_wall": 729.0,
       "call_wall": 760.0,
-      "put_call_oi_ratio": 0.57,
+      "put_call_oi_ratio": 0.68,
       "target_expiry": "2027-02-05",
       "target_dte": 37,
       "gate_open": false,
@@ -266,15 +266,15 @@
       "sma50": 669.18,
       "above_sma50": true,
       "rv20_pct": 27.47,
-      "atm_iv_pct": 20.57,
-      "vrp_spread_pct": -6.9,
+      "atm_iv_pct": 21.97,
+      "vrp_spread_pct": -5.5,
       "put_wall": 660.0,
       "call_wall": 680.0,
-      "put_call_oi_ratio": 1.54,
+      "put_call_oi_ratio": 1.21,
       "target_expiry": "2027-02-05",
       "target_dte": 37,
       "gate_open": false,
-      "gate_reason": "NEGATIVE_VRP (IV 20.57% < RV 27.47%)",
+      "gate_reason": "NEGATIVE_VRP (IV 21.97% < RV 27.47%)",
       "candidate_spread": null
     },
     {
@@ -284,11 +284,11 @@
       "sma50": 271.08,
       "above_sma50": false,
       "rv20_pct": 18.3,
-      "atm_iv_pct": 17.18,
-      "vrp_spread_pct": -1.12,
-      "put_wall": 282.5,
-      "call_wall": 272.0,
-      "put_call_oi_ratio": 0.69,
+      "atm_iv_pct": 17.73,
+      "vrp_spread_pct": -0.57,
+      "put_wall": 262.0,
+      "call_wall": 279.0,
+      "put_call_oi_ratio": 0.15,
       "target_expiry": "2027-02-05",
       "target_dte": 37,
       "gate_open": false,
@@ -297,46 +297,46 @@
     }
   ],
   "portfolio_greeks": {
-    "net_delta": 25.04,
-    "net_gamma": -0.9108,
-    "net_theta_usd_day": 7.28,
-    "net_vega_usd": -45.4,
-    "avg_pop_pct": 77.9
+    "net_delta": 27.43,
+    "net_gamma": -0.8297,
+    "net_theta_usd_day": 10.02,
+    "net_vega_usd": -48.06,
+    "avg_pop_pct": 76.4
   },
   "crash_stress_tests": [
     {
       "scenario_zh": "温和回调 (-5% / IV+8pt)",
       "spot_shock_pct": -5.0,
       "iv_shock_pts": 8.0,
-      "est_pnl_usd": -1662.12,
-      "est_nav_impact_pct": -3.33,
+      "est_pnl_usd": -1661.35,
+      "est_nav_impact_pct": -3.34,
       "within_12pct_hard_cap": true
     },
     {
       "scenario_zh": "急跌冲击 (-10% / IV+15pt)",
       "spot_shock_pct": -10.0,
       "iv_shock_pts": 15.0,
-      "est_pnl_usd": -2994.42,
-      "est_nav_impact_pct": -6.0,
+      "est_pnl_usd": -2956.1,
+      "est_nav_impact_pct": -5.95,
       "within_12pct_hard_cap": true
     },
     {
       "scenario_zh": "黑天鹅闪崩 (-15% / IV+25pt)",
       "spot_shock_pct": -15.0,
       "iv_shock_pts": 25.0,
-      "est_pnl_usd": -3653.05,
-      "est_nav_impact_pct": -7.33,
+      "est_pnl_usd": -3616.45,
+      "est_nav_impact_pct": -7.28,
       "within_12pct_hard_cap": true
     }
   ],
   "collateral_stacking": {
     "x16_idle_defensive_collateral_usd": 49715.54,
     "vrp_collateral_locked_usd": 5000.0,
-    "collateral_utilization_pct": 10.03,
-    "gross_theta_ann_pct": 5.33,
-    "conservative_net_stacking_alpha_pct": 2.93,
-    "tbill_base_yield_pct": 4.3,
-    "combined_stacked_yield_est_pct": 7.23,
+    "collateral_utilization_pct": 10.06,
+    "gross_theta_ann_pct": 7.36,
+    "conservative_net_stacking_alpha_pct": 4.05,
+    "tbill_base_yield_pct": 4.31,
+    "combined_stacked_yield_est_pct": 8.36,
     "rationale_zh": "在 IBKR 组合保证金/现金抵押框架下，利用 X16_THERM 既有短债/防御 ETF 闲置抵押品叠加定义风险 Put Credit Spread（风险严格封顶 ≤12%），在不削减主策略仓位的前提下叠加正 Theta 收益。"
   }
 }
