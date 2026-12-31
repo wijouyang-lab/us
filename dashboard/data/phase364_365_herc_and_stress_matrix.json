@@ -1,0 +1,149 @@
+{
+  "schema": "phase364_365.v1",
+  "generated_at": "2026-12-31T04:25:26Z",
+  "allocators_zsf360": {
+    "ALL_8P: SEMI_ERC (Benchmark)": {
+      "is_sr": 2.41,
+      "oos_sr": 1.89,
+      "sr_10y": 2.16,
+      "cagr_pct": 7.96,
+      "mdd_pct": -1.75,
+      "calmar": 4.56
+    },
+    "ALL_8P: HRP_WARD": {
+      "is_sr": 2.14,
+      "oos_sr": 1.9,
+      "sr_10y": 2.02,
+      "cagr_pct": 7.34,
+      "mdd_pct": -1.67,
+      "calmar": 4.4
+    },
+    "ALL_8P: HERC_SEMIVAR (Raffinot 2018)": {
+      "is_sr": 2.41,
+      "oos_sr": 1.9,
+      "sr_10y": 2.16,
+      "cagr_pct": 8.03,
+      "mdd_pct": -1.75,
+      "calmar": 4.58
+    },
+    "ALL_8P: HERC_CVAR95 (Tail-Cluster)": {
+      "is_sr": 2.4,
+      "oos_sr": 1.91,
+      "sr_10y": 2.16,
+      "cagr_pct": 8.03,
+      "mdd_pct": -1.75,
+      "calmar": 4.58
+    },
+    "ALL_8P: INV_CVAR95 (Diagonal Tail)": {
+      "is_sr": 2.35,
+      "oos_sr": 1.88,
+      "sr_10y": 2.12,
+      "cagr_pct": 7.94,
+      "mdd_pct": -1.79,
+      "calmar": 4.43
+    },
+    "TRAD_0%Cry: HRP_WARD (Benchmark)": {
+      "is_sr": 1.99,
+      "oos_sr": 1.91,
+      "sr_10y": 1.95,
+      "cagr_pct": 6.97,
+      "mdd_pct": -1.61,
+      "calmar": 4.32
+    },
+    "TRAD_0%Cry: SEMI_ERC": {
+      "is_sr": 2.0,
+      "oos_sr": 1.89,
+      "sr_10y": 1.95,
+      "cagr_pct": 6.97,
+      "mdd_pct": -1.6,
+      "calmar": 4.37
+    },
+    "TRAD_0%Cry: HERC_SEMIVAR (Raffinot 2018)": {
+      "is_sr": 2.0,
+      "oos_sr": 1.89,
+      "sr_10y": 1.95,
+      "cagr_pct": 7.03,
+      "mdd_pct": -1.59,
+      "calmar": 4.42
+    },
+    "TRAD_0%Cry: HERC_CVAR95 (Tail-Cluster)": {
+      "is_sr": 1.99,
+      "oos_sr": 1.91,
+      "sr_10y": 1.95,
+      "cagr_pct": 7.0,
+      "mdd_pct": -1.61,
+      "calmar": 4.35
+    },
+    "TRAD_0%Cry: INV_CVAR95": {
+      "is_sr": 1.99,
+      "oos_sr": 1.86,
+      "sr_10y": 1.93,
+      "cagr_pct": 7.14,
+      "mdd_pct": -1.64,
+      "calmar": 4.36
+    }
+  },
+  "crisis_stress_matrix": {
+    "ZSF360_ALL_SEMI_1X": {
+      "2018_Q4_Taper": -0.46,
+      "2020_COVID": 1.75,
+      "2022_RateBear": 1.73,
+      "2023_SVB_Bank": 0.9,
+      "2025_Tariff": -0.87
+    },
+    "ZSF360_TRAD_HRP_1X": {
+      "2018_Q4_Taper": -0.6,
+      "2020_COVID": 1.79,
+      "2022_RateBear": 1.94,
+      "2023_SVB_Bank": 0.68,
+      "2025_Tariff": -0.85
+    },
+    "ZSF360_ALL_SEMI_3X": {
+      "2018_Q4_Taper": -3.15,
+      "2020_COVID": 4.86,
+      "2022_RateBear": 0.54,
+      "2023_SVB_Bank": 1.33,
+      "2025_Tariff": -4.15
+    },
+    "ZSF360_3X (+400bp Shock)": {
+      "2018_Q4_Taper": -4.28,
+      "2020_COVID": 4.37,
+      "2022_RateBear": -3.29,
+      "2023_SVB_Bank": 0.79,
+      "2025_Tariff": -4.82
+    },
+    "CASH_ALL_SEMI_V8 (0M)": {
+      "2018_Q4_Taper": -2.47,
+      "2020_COVID": -7.48,
+      "2022_RateBear": 1.99,
+      "2023_SVB_Bank": -1.39,
+      "2025_Tariff": -3.75
+    },
+    "GLB6_V8_BARBELL (0M)": {
+      "2018_Q4_Taper": -7.36,
+      "2020_COVID": -13.07,
+      "2022_RateBear": -1.17,
+      "2023_SVB_Bank": -2.04,
+      "2025_Tariff": -8.25
+    },
+    "V8_APEX_DUAL_AB_LO": {
+      "2018_Q4_Taper": -18.92,
+      "2020_COVID": -24.77,
+      "2022_RateBear": -11.13,
+      "2023_SVB_Bank": -3.69,
+      "2025_Tariff": -19.5
+    },
+    "SPY_BUY_HOLD": {
+      "2018_Q4_Taper": -18.92,
+      "2020_COVID": -33.4,
+      "2022_RateBear": -24.06,
+      "2023_SVB_Bank": -6.19,
+      "2025_Tariff": -18.56
+    }
+  },
+  "funding_shock_400bp_3x": {
+    "cagr_pct": 10.28,
+    "sr_10y": 1.05,
+    "mdd_pct": -9.55
+  }
+}
