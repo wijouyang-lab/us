@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T19:06:29Z",
+  "generated_at": "2026-12-31T19:21:06Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,12 +12,12 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
     "关税贸易": 13,
-    "白宫财政": 14,
+    "白宫财政": 15,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
@@ -81,7 +81,7 @@
       "title": "Copper surges after Trump imposes new tariff - Financial Times",
       "summary": "Copper surges after Trump imposes new tariff Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
-      "published_at": "2026-12-31T09:57:46Z",
+      "published_at": "2026-12-31T04:26:46Z",
       "date": "2026-12-31",
       "tags": [
         "关税贸易",
@@ -89,6 +89,22 @@
       ],
       "impact": "high",
       "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "NPR",
+      "title": "Looking back: The lasting effects of Trump's tariff war with China - NPR",
+      "summary": "Looking back: The lasting effects of Trump's tariff war with China NPR",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
+      "published_at": "2026-12-30T20:30:00Z",
+      "date": "2026-12-30",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "回顾：特朗普对华关税战的持久影响 - NPR"
     },
     {
       "category": "fed_monetary",
@@ -275,21 +291,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普以国家安全为由宣布对美国无烟煤进口征收100%关税 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "National Association of Home Builders | NAHB",
-      "title": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes - National Association of Home Builders | NAHB",
-      "summary": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes National Association of Home Builders | NAHB",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50QTNLTUJwWVUwWnc0MHhKTlphRjFYd3RTQzVQTm9kZTZFSTVwUUxyUV9jSm5nQWNhYnNjTkJlNXpRM01TbmlCcU9KUXpQWWVCakVCcWIxQjA0QQ?oc=5",
-      "published_at": "2026-12-18T22:00:06Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "NAHB 联盟敦促政府推迟 1 月 1 日加息 - 全国住宅建筑商协会NAHB"
     },
     {
       "category": "sec_regulatory",
