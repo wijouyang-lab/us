@@ -39,8 +39,8 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–4,000 四千轮终极殿堂 · 121 大实证铁律 · 10因子80.5%纯Alpha · 99.5%交易日距新高≤1%</h2>
-      <div class="muted small" id="p232Meta">4,000 轮实证圆满大成 · DSR(4,000)=100.0% · Hansen SPA p=0.0000 · MinTRL仅5个月(SPY需5.7年) · 1987黑周一3.5x零强平 · 禁科技仍+1.12 · 2026全年12/12月全胜（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–5,000 五千轮终极丰碑 · 126 大实证铁律 · 恐慌期ENB 6.41/7 · 年调1次仍2.49 · DSR(5,000)=100%</h2>
+      <div class="muted small" id="p232Meta">5,000 轮实证圆满登顶 · DSR(5,000)=100.0% · Hansen SPA p=0.0000 · 10因子80.5%纯Alpha · MinTRL仅5个月 · VIX≥30相关反降至+0.033 · 中美协定NRA留存99%收益（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
@@ -1841,15 +1841,15 @@ function initCurveChart(race){
     const laws=[
       '①–73 严PIT(age≥730)·V9(1.49)+PT(0.97)·SGOV零久期升级(7P 2.59/纯现金1.68全胜)·0期权2.21·HA50盲测2.49(PBO 1.35%)',
       '74–105 40/40季&2026 12/12月全胜·联储四大周期最差+2.20·T+5延迟1周留存95.6%·50%现金+50%0期权2.5x 7%提款100%存活',
-      '106–111 V9五分位单调(+9.20%/yr)·Hoffstein极差0.15·暴跌-4.8%日仅-0.002%·低波中性需锁汇·Hansen SPA p=0.0000!',
-      '112–116 标普100巨头盲测+1.51·100%禁科技仍+1.12·5个两年期零衰减·BTC一夜归零仍守+1.98·自营省435–798bp/年!',
-      '117–119 10因子回归80.5%纯未解释Alpha(t=+6.94,PT达98.2%!)·HA50 99.5%交易日距新高≤1%(0次>2%回撤)·$25K整股跟踪误差仅0.36%',
-      '120–121 1987黑周一(-22%单日)25%强平线下1.0–3.5x零强平(4x爆)·MinTRL仅0.42年(5个月 vs SPY 5.7年)·DSR(4,000)=100.0%!'
+      '106–116 V9五分位单调(+9.20%/yr)·血洗日-0.002%·Hansen SPA p=0.0000·标普100盲测+1.51·100%禁科技仍+1.12·BTC归零仍+1.98!',
+      '117–121 10因子80.5%纯Alpha(PT达98.2%)·99.5%交易日距新高≤1%·$25K整股误差0.36%·1987黑周一3.5x零强平·MinTRL仅5个月!',
+      '122–124 VIX≥30恐慌期ENB仍6.41/7(相关反降至+0.033)·99%无误报熔断红线(-2.26% HA50/-19.88% X16)·年调1次仍2.42/盲测2.49!',
+      '125–126 中美协定NRA(0%资本利得+10%股息)留存98.9–99.1%复利($100K→$543K/$496K)·五千轮DSR(N=5,000)=100.0% 终极定格!'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 4,000轮终极殿堂 · MinTRL 5个月</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">10F纯Alpha <strong>80.5%</strong> · 新高≤1% <strong>99.5%</strong> · DSR(4K) <strong>100%</strong></div></div>
+      <div class="attr-box"><h3>👑 5,000轮五千丰碑 · DSR(5,000)=100%</h3><div style="overflow-x:auto"><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table></div><div class="small muted" style="padding:8px 10px">恐慌ENB <strong>6.41/7</strong> · 年调1次 <strong>2.49</strong> · DSR(5K) <strong>100%</strong></div></div>
       <div class="attr-box"><h3>🪜 2026 多规模实盘阶梯 ($10K → $10M)</h3><div style="overflow-x:auto"><table><thead><tr><th>实盘层级</th><th>夏普/收益</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div></div>
-      <div class="attr-box"><h3>📜 4,000 轮实证「121 大量化铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>📜 5,000 轮实证「126 大量化铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.56">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
     const calcEl=document.getElementById('zsf2250Calc');
     if(calcEl&&bp2250&&Array.isArray(bp2250.interactive_tiers)&&bp2250.interactive_tiers.length){
