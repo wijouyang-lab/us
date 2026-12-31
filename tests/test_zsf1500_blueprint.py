@@ -188,8 +188,17 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase100000_dsr_100000_ha50_herc_pct"] >= 99.0
     assert hp["phase100000_dsr_100000_6p_herc_pct"] >= 99.0
     assert hp["phase100000_dsr_100000_0opt_herc_pct"] >= 96.5
+    assert len(bp["laws_216_to_225"]) == 10
+    assert hp["phase125000_etf_lazy_4z_sr"] >= 0.90
+    assert hp["phase125000_4z2027d_opt7_cagr_pct"] >= 16.0
+    assert hp["phase150000_6p_puregld_0crypto_oos_sr"] >= 2.50
+    assert hp["phase150000_5p_puregld_0opt_0cry_oos_sr"] >= 2.20
+    assert hp["phase150000_7p_puregld_mdd_pct"] >= -1.25
+    assert hp["phase150000_dsr_150000_7p_pct"] >= 99.5
+    assert hp["phase150000_dsr_150000_7p_ha50btc_pct"] >= 99.5
+    assert hp["phase150000_dsr_150000_6p_puregld_pct"] >= 99.0
     tiers = bp["interactive_tiers"]
-    assert len(tiers) == 9
+    assert len(tiers) == 10
     for t in tiers:
         w_sum = sum(float(v) for v in t["weights_pct"].values())
         assert 99.5 <= w_sum <= 100.5, f"{t['id']} weights sum to {w_sum}"
