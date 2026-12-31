@@ -39,12 +39,12 @@
 <section class="card" id="phase232HallOfFame">
   <div class="card-h">
     <div>
-      <h2>🏛️ Phase 1–700 史诗丰碑 · ZSF-600 首破 2.58 / 100%零期权 ZSF-645 达 2.14 (盲测 2.03!) / 56大铁律</h2>
-      <div class="muted small" id="p232Meta">700 轮实证 · 零后视 EWMA-504 (MAX-ENB+MAX-DIV) · 0%期权纯股票ETF实盘仍达 2.14(Cal 4.40) · 2021–2023 高通胀期实际购买力+15.3% · DSR(700)=100%（现役 X16_THERM 绝对冻结）</div>
+      <h2>🏛️ Phase 1–800 史诗丰碑 · ZSF-800 刷新 2.59 / 零期权 2.21 / 纯现金 SGOV 1.68 (10/10全胜年!) / 60大铁律</h2>
+      <div class="muted small" id="p232Meta">800 轮实证 · 零久期 SGOV 国库券现金底仓全面升级 · Quad配置器 HAC t=+7.54 · 零期权正偏度+0.09 · 0股指期权6P盲测2.37 · DSR(800)=100%（现役 X16_THERM 绝对冻结）</div>
     </div>
     <span class="badge active" id="p232SkewBadge">CBOE ^SKEW 加载中…</span>
   </div>
-  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 600–700 终极审计数据…</div></div>
+  <div class="hist-kpis" id="p232Kpis"><div class="muted small" style="padding:8px">正在加载 Phase 700–800 终极审计数据…</div></div>
   <div class="attr-grid" id="p232Grid"></div>
 </section>
 <section class="card" id="path3TrackerCard">
@@ -1690,7 +1690,9 @@ function initCurveChart(race){
     fetch('./dashboard/data/phase621_645_zero_options_5tier_ladder.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase646_680_inflation_global_sector_credit.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/phase681_700_zsf700_grand_monument.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460,p480,p500,p600,p645,p680,p700])=>{
+    fetch('./dashboard/data/phase701_760_inplace_pillar_upgrades.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/phase761_800_zsf800_grand_monument.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([p225,p228,p221,p213,p237,p249,p265,p275,p285,p291,p300,p320,p340,p360,p410,p435,p450,p460,p480,p500,p600,p645,p680,p700,p760,p800])=>{
     const fMap={}; ((p225&&p225.frontier_results)||[]).forEach(x=>{fMap[x.name]=x;});
     const z9Map={}; ((p249&&p249.frontier_results)||[]).forEach(x=>{z9Map[x.name]=x;});
     const z5Map={}; ((p265&&p265.frontier_results_mc10k)||[]).forEach(x=>{z5Map[x.name]=x;});
@@ -1795,58 +1797,59 @@ function initCurveChart(race){
     const z500Tr=z500Lb['ZSF500_TRAD_WF_0HIND (0%Cry Daily!!)']||{};
     const z500Upg=z500Lb['UPG11A_SHIELD_6ACCT (Acct#1 X16 Frz!!)']||{};
 
-    const z600Lb=(p600&&p600.leaderboard)||{};
-    const z600M=z600Lb['ZSF600_META_1X (50%ENB+50%DIV, 3%B!!)']||z600Lb['ZSF600_META_1X']||{};
-    const z6000c=z600Lb['ZSF600_0CRY_META_1X (0% Crypto!!)']||z600Lb['ZSF600_0CRY_META_1X']||{};
-    const z6003x=z600Lb['ZSF600_META_3X (IBKR PM ^IRX+1.5%!!)']||z600Lb['ZSF600_META_3X']||{};
-    const l645=(p645&&p645.ladder_5tier)||{};
-    const z0opt=l645['T2C: ZSF645_0OPT_5P_1X (0% OPTIONS!!)']||{};
-    const z0opt4=l645['T2D: ZSF645_0OPT_0CRY_4P (0Opt/0Cry!!)']||{};
-    const z0opt25=l645['T2F: ZSF645_0OPT_5P_2.5X (Safe Cap!!)']||{};
-    const zCash=l645['T1 : ZSF645_CASH_ALL (0Sh/0Opt/0M!!)']||{};
-    const zUpg13=l645['T4 : UPG13_6ACCT_0OPT (Acct#1 X16 Frz)']||{};
-    const ra680=(p680&&p680.block_a_real_return_audit)||{};
-    const ra0opt25=ra680['T2F: ZSF645_0OPT_5P_2.5X (Cap)']||{};
-    const ra6040=ra680['BENCH: Classic 60/40 (SPY/TLT)']||{};
+    const b760=(p760&&p760.block5_zsf760_integration)||{};
+    const z800M=b760['ZSF760_META_1X']||{};
+    const z8000c=b760['ZSF760_0CRY_1X']||{};
+    const z8003x=b760['ZSF760_META_3.0X']||{};
+    const z8000o=b760['ZSF760_0OPT_5P_1X']||{};
+    const z8000o4=b760['ZSF760_0OPT_0CRY_4P']||{};
+    const z8000o25=b760['ZSF760_0OPT_5P_2.5X']||{};
+    const a800=(p800&&p800.block_a_cash_sgov_and_6p_noe9)||{};
+    const z800Cash=a800['CASH_NEW_SGOV']||{};
+    const z8006p=a800['ZSF800_6P_NO_E9']||{};
+    const b800=(p800&&p800.block_b_allocator_theory_frontier)||{};
+    const z800Quad=b800['7P_QUAD_ENB_DIV_HRP_NCO']||{};
+    const d800=(p800&&p800.block_d_ibkr_scale_tiers)||{};
+    const z80010m=d800['ZSF800_7P_3.0X_$10M(+50bp)']||{};
 
     kpiEl.innerHTML=[
-      {k:'👑 700轮巅峰 · ZSF-600 零后视7柱',v:`10Y ${Number(z600M.sr_10y||2.58).toFixed(2)} · 盲测 ${Number(z600M.oos_sr||2.33).toFixed(2)}!`,s:`Calmar 5.88 · MDD -1.37% · 12M最差+1.81% · 4大宏观全正(VIX≥25 +0.93) · CSCV 5%最差盲测 2.08`},
-      {k:'🛡️ 100%零期权实证 · ZSF-645_0OPT',v:`10Y ${Number(z0opt.sr_10y||2.14).toFixed(2)} · 盲测 ${Number(z0opt.oos_sr||2.03).toFixed(2)}!`,s:`0%期权纯股票ETF · Calmar 4.40 · MDD -2.01% · VIX≥25 +1.46! · 0期权0币盲测仍2.00(10Y 1.76)`},
-      {k:'🔥 抗高通胀实证 · BLS CPI-U 实际收益',v:`0期权2.5x 实际+${ra0opt25.real_cagr_pct??12.44}%/yr (3.22x!)`,s:`2021–23大通胀波实际+${ra0opt25.wave_21_23_real_pct??15.29}%（碾压60/40的${ra6040.wave_21_23_real_pct??-12.05}%与现金-8.82%！）`},
-      {k:'🏦 3倍安全杠杆 · ZSF-600_3X / 0%币',v:`3x 10Y ${Number(z6003x.sr_10y||2.09).toFixed(2)} (+16.2% / -4.42%)`,s:`0%加密2.23(残酷成本仍2.01/+0.065/yr零衰减!) · 2.5x GFC核压测破产率仅0.43% · 6%退休100%存活`},
-      {k:'💵 纯现金户 & 6账户零期权升级蓝图',v:`纯现金 10Y ${Number(zCash.sr_10y||1.62).toFixed(2)} (+13.3% / -6.09%)`,s:`UPG13 6账户0期权10Y ${Number(zUpg13.sr_10y||1.92).toFixed(2)}(+14.0%/-4.94%) · 1号X16_THERM绝对冻结`}
+      {k:'👑 800轮新巅峰 · ZSF-800 (SGOV 7柱)',v:`10Y ${Number(z800M.full_sr||2.59).toFixed(2)} · 盲测 ${Number(z800M.oos_sr||2.34).toFixed(2)}!`,s:`MDD -1.40% · 痛感比30.74(11x SPY) · 水下仅91天 · 10/10全胜年(2022 +3.4%) · CSCV P05盲测2.13!`},
+      {k:'🛡️ 100%零期权新巅峰 · ZSF-800_0OPT',v:`10Y ${Number(z8000o.full_sr||2.21).toFixed(2)} · 盲测 ${Number(z8000o.oos_sr||2.10).toFixed(2)}!`,s:`0%期权纯股票ETF · 正偏度+0.09! · VIX≥25 +1.51 · 2022 +5.2% · 0期权0币盲测2.08(10Y 1.85)`},
+      {k:'💵 纯现金户首破10/10全胜 · CASH_SGOV',v:`10Y ${Number(z800Cash.full_sr||1.68).toFixed(2)} (+${z800Cash.cagr_pct??13.6}% / -6.09%)`,s:`0做空·0期权·0杠杆 · 2022年+1.0%全胜! · 0%加密纯现金亦10/10全胜(1.41) · 现役X16冻结`},
+      {k:'⚡ 零股指期权6P & Quad配置器巅峰',v:`6P盲测 ${Number(z8006p.oos_sr||2.37).toFixed(2)} · Quad HAC t=+${z800Quad.hac_t??7.54}!`,s:`6P去E9彻底消弭股指卖沽跳空(VIX≥25 +1.41) · ENB/DIV/HRP/NCO四大理论盲测2.33–2.37全收敛`},
+      {k:'🏦 IBKR规模阶梯 & 抗通胀实证',v:`$10M 3x 10Y ${Number(z80010m.full_sr||2.43).toFixed(2)} (+18.6% / -4.38%)`,s:`$100K 3x ${Number(z8003x.full_sr||2.10).toFixed(2)}(+16.3%) · 0期权2.5x 21–23大通胀实收益+${z8000o25.wave_21_23_real_pct??16.8}%(60/40为-12.1%)`}
     ].map(c=>`<div class="kpi"><div class="k">${esc(c.k)}</div><div class="v" style="font-size:15.5px">${esc(c.v)}</div><div class="muted small" style="margin-top:4px">${esc(c.s)}</div></div>`).join('');
 
     const b1Rows=[
-      {n:'ZSF600_META_1X (7柱巅峰·2.58!)',o:z600M.oos_sr??2.33,f:z600M.sr_10y??2.58,m:`${z600M.mdd_pct??-1.37}%`},
-      {n:'ZSF645_0OPT_5P (100%零期权·2.14!)',o:z0opt.oos_sr??2.03,f:z0opt.sr_10y??2.14,m:`${z0opt.mdd_pct??-2.01}%`},
-      {n:'ZSF600_0CRY_1X (0%加密·2.23!)',o:z6000c.oos_sr??2.27,f:z6000c.sr_10y??2.23,m:`${z6000c.mdd_pct??-1.22}%`},
-      {n:'ZSF600_META_3X (3x +16.2%·2.09!)',o:z6003x.oos_sr??1.78,f:z6003x.sr_10y??2.09,m:`${z6003x.mdd_pct??-4.42}%`},
-      {n:'ZSF645_0OPT_0CRY (0期权0币·盲2.00)',o:z0opt4.oos_sr??2.00,f:z0opt4.sr_10y??1.76,m:`${z0opt4.mdd_pct??-2.08}%`},
-      {n:'ZSF645_CASH_ALL (纯现金0杠杆·1.62)',o:zCash.oos_sr??1.35,f:zCash.sr_10y??1.62,m:`${zCash.mdd_pct??-6.09}%`}
+      {n:'ZSF800_7P_1X (7柱SGOV巅峰·2.59!)',o:z800M.oos_sr??2.34,f:z800M.full_sr??2.59,m:`${z800M.mdd_pct??-1.40}%`},
+      {n:'ZSF800_6P_NO_E9 (0股指期权·盲2.37!)',o:z8006p.oos_sr??2.37,f:z8006p.full_sr??2.51,m:`${z8006p.mdd_pct??-1.54}%`},
+      {n:'ZSF800_0CRY_1X (0%加密·水下71天!)',o:z8000c.oos_sr??2.25,f:z8000c.full_sr??2.25,m:`${z8000c.mdd_pct??-1.27}%`},
+      {n:'ZSF800_0OPT_5P (100%零期权·2.21!)',o:z8000o.oos_sr??2.10,f:z8000o.full_sr??2.21,m:`${z8000o.mdd_pct??-2.03}%`},
+      {n:'ZSF800_7P_3.0X ($100K/+16.3%·2.10)',o:z8003x.oos_sr??1.80,f:z8003x.full_sr??2.10,m:`${z8003x.mdd_pct??-4.47}%`},
+      {n:'ZSF800_CASH_SGOV (纯现金10/10·1.68)',o:z800Cash.oos_sr??1.44,f:z800Cash.full_sr??1.68,m:`${z800Cash.mdd_pct??-6.09}%`}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${Number(x.o).toFixed(2)}</td><td>${Number(x.f).toFixed(2)}</td><td>${esc(x.m)}</td></tr>`).join('');
     const b2Rows=[
-      {n:'Tier 0: 30股 V9+PT 纯多头(0 ETF)',w:'+26.4%/yr(实+22.3%)',r:'10Y 1.20 / 7.42x实值',t:'$5万整股实盘+31.6% · 税后完胜366天锁仓'},
-      {n:'Tier 1: 纯现金户 ZSF645_CASH',w:'+13.3%/yr(实+9.6%)',r:'10Y 1.62 / MDD -6.1%',t:'0做空·0期权·0融资 · 21-23通胀实收益+3.1%'},
-      {n:'Tier 2: 0期权 ZSF645_0OPT (2.5x)',w:'+16.2%/yr(实+12.4%)',r:'10Y 1.82 / VIX25+1.18',t:'21-23大通胀实际+15.3%(碾压60/40的-12.1%!)'},
-      {n:'Tier 3: 7柱丰碑 ZSF-600 (+IEI)',w:'Cal 5.88 / DSR 100%',r:'10Y 2.58 / 盲测 2.33',t:'HAVEN_V10_5L升至1.68 · 抽任意1柱仍≥2.21'},
-      {n:'Tier 4: UPG13 6账户0期权升级',w:'+14.0%/yr / 10/10胜',r:'10Y 1.92 / MDD -4.9%',t:'1号X16_THERM绝对冻结 · P687新柱HAC t=+2.11'}
+      {n:'Tier 1: 纯现金 ZSF800_CASH_SGOV',w:'+13.6%/yr(2022 +1.0%)',r:'10Y 1.68 / 10/10全胜',t:'0做空·0期权·0杠杆 · SGOV替代SHY消除加息回撤'},
+      {n:'Tier 2: 0期权 ZSF800_0OPT (1x/2.5x)',w:'+9.0% / +16.6%/yr',r:'10Y 2.21 / 1.88(正偏度)',t:'2022 +5.2%/+7.5% · 21-23通胀实收益+16.8%!'},
+      {n:'Tier 3A: 6P_NO_E9 (0股指期权)',w:'+8.1%/yr / VIX25+1.41',r:'10Y 2.51 / 盲测 2.37!',t:'彻底去E9卖沽风险 · 30天即创历史新高'},
+      {n:'Tier 3B: 7P丰碑 ZSF-800 ($10M 3x)',w:'+18.6%/yr / Cal 4.25',r:'10Y 2.43 / 盲测 2.16!',t:'$10M Prime(+50bp) 12M最差+2.84% / 实收益+22%'},
+      {n:'Tier 4: UPG13 6账户 & X16冻结',w:'+14.0%/yr / 10/10胜',r:'10Y 1.92 / MDD -4.9%',t:'1号X16_THERM绝对冻结 · Quad配置器HAC +7.54'}
     ].map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.w)}</td><td>${esc(x.r)}</td><td>${esc(x.t)}</td></tr>`).join('');
 
     const laws=[
-      '①–⑳ RSP对冲完胜做空个股/行业；严禁<2Y新股；T+10零衰减；5/5股灾全正；平滑Sigmoid升级HAVEN',
-      '㉑–㊵ V9无形资本+留存收益(0B 1.49) + PT_V2SYM防陷阱价值(0.97, Corr+0.09)构筑双正交美股底座',
-      '㊶–㊽ 季报披露周期铁律(B批1.50胜C批1.09)；EWMA-504零后视；反二次波动刹车；线性MAD-Z完胜非线性',
-      '㊾–㊿ HAVEN_V10_5L(+IEI)跃升1.68(HAC+5.92)；反税率锁仓(季换胜366天锁仓)；50/50 ENB+DIV首破2.58',
-      '52–53 GFC核压测确立2.5x–3.0x安全上限；反因子择时铁律(静态V9+PT 1.70/盲1.81完胜Arnott择时1.42)',
-      '54 100%零期权纯股票ETF实盘仍破2.14(盲2.03/VIX25+1.46/0期权0币盲2.00)，彻底击碎模型依赖质疑',
-      '55 宏观ETF截面套利枯竭铁律：15大商品/18国/FX/11行业/堕落天使ETF 0/15过关(低广度已被套利殆尽)',
-      '56 极简七柱反稀释铁律：新柱须≥0.85–1.10夏普方不稀释2.58协方差配置器；优先原位升级现有支柱！'
+      '①–㊵ 严PIT(age≥730)·RSP等权对冲·T+10零衰减·V9(1.49)+PT_V2SYM(0.97,Corr+0.09)·平滑Sigmoid HAVEN',
+      '㊶–㊿ 季报B批铁律·EWMA-504零后视·反二次波动刹车·HAVEN_V10_5L(+IEI 1.68)·反税率锁仓·50/50 ENB+DIV',
+      '52–54 GFC核压测确立2.5x–3x上限·反因子择时(静态1.70完胜Arnott)·100%零期权实盘破2.21(正偏度+0.09!)',
+      '55–56 宏观ETF截面套利枯竭(15大ETF流派0/15过关)·极简七柱反稀释铁律(优先原位升级现有支柱!)',
+      '57 零久期现金底仓铁律(SGOV替SHY)：CRISIS跳升0.60(盲0.80)→ZSF-800破2.59/零期权2.21/纯现金1.68全胜!',
+      '58 零股指期权6P架构(ZSF800_6P_NO_E9)：去E9消除股指跳空，盲测反升至2.37、VIX≥25飙升至+1.41!',
+      '59 配置器理论大收敛：ENB+DIV(2.59)/HRP(2.29)/NCO(2.36)/Quad(2.52,HAC +7.54!)盲测2.33–2.37高度一致',
+      '60 IBKR规模红利铁律：$10M Prime(+50bp)使7P 3x达2.43(+18.6%)、0期权3x达2.09(+21.7%/实+28.9%)'
     ];
     gridEl.innerHTML=`
-      <div class="attr-box"><h3>👑 700轮巅峰 · ZSF-600 &amp; 100%零期权 ZSF-645</h3><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">ZSF-600 <strong>2.58</strong>(Cal 5.88) · 0期权 <strong>2.14</strong> · 0%币 <strong>2.23</strong> · CSCV <strong>3.15%</strong></div></div>
-      <div class="attr-box"><h3>🪜 5级实盘阶梯 &amp; BLS CPI-U 抗通胀实证</h3><table><thead><tr><th>实盘层级</th><th>名义/实际收益</th><th>风险调整/夏普</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
-      <div class="attr-box"><h3>📜 700 轮实证「五十六大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
+      <div class="attr-box"><h3>👑 800轮巅峰 · ZSF-800 &amp; 100%零期权 2.21</h3><table><thead><tr><th>冠军架构</th><th>盲测</th><th>10Y</th><th>回撤</th></tr></thead><tbody>${b1Rows}</tbody></table><div class="small muted" style="padding:8px 10px">ZSF-800 <strong>2.59</strong>(痛感30.7) · 0期权 <strong>2.21</strong> · 6P盲 <strong>2.37</strong> · 10/10全胜年</div></div>
+      <div class="attr-box"><h3>🪜 5级实盘阶梯 &amp; IBKR规模/抗通胀实证</h3><table><thead><tr><th>实盘层级</th><th>收益 / 2022实证</th><th>风险调整/夏普</th><th>核心实证结论</th></tr></thead><tbody>${b2Rows}</tbody></table></div>
+      <div class="attr-box"><h3>📜 800 轮实证「六十大铁律」</h3><div style="padding:8px 12px;font-size:11.5px;line-height:1.58">${laws.map(x=>`<div style="margin-bottom:3px">• ${esc(x)}</div>`).join('')}</div></div>
     `;
   }).catch(()=>{});
 })();
