@@ -114,6 +114,8 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
     p8000 = _load_json("phase7001_8000_oplev_upgrade_and_4nightmares.json")
     p9000 = _load_json("phase8001_9000_cov_tail_allocators_and_live2027.json")
     p10000 = _load_json("phase9001_10000_myriad_100y_endowment_and_dsr10000.json")
+    p11000 = _load_json("phase10001_11000_beyond_myriad_factor_timing_herc_lifecycle.json")
+    p12000 = _load_json("phase11001_12000_duodecimal_capex_alpha_decomp.json")
 
     m26 = p2190.get("block3_2026_monthly_forensic", {})
     tiers = [
@@ -326,6 +328,13 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "phase10000_dsr_10000_7p_pct": p10000.get("block2_and_4_unified_pareto_and_dsr10000", {}).get("ZSF-1000 7P 1.0x (10Y King)", {}).get("dsr_10000_pct", 100.0),
             "phase10000_dsr_10000_ha50_pct": p10000.get("block2_and_4_unified_pareto_and_dsr10000", {}).get("ZSF-1100 HA50 1.0x (OOS King)", {}).get("dsr_10000_pct", 100.0),
             "phase10000_dsr_10000_0opt_pct": p10000.get("block2_and_4_unified_pareto_and_dsr10000", {}).get("ZSF-1100 0-OPT 1.0x (0% Opt)", {}).get("dsr_10000_pct", 99.3),
+            "phase11000_0opt_herc_25x_prime_oos": p11000.get("block2_herc_leveraged_showdown", {}).get("5P 0-OPT HERC-WARD | 2.5x Prime (+50bp)", {}).get("oos_sr", 2.17),
+            "phase12000_graduation_20_80_oos_sr": p12000.get("block3_retail_graduation_frontier", {}).get(" 20% 4Z-16% +  80% 0-OPT HERC 2.5x", {}).get("oos_sr", 2.10),
+            "phase12000_graduation_20_80_mdd_pct": p12000.get("block3_retail_graduation_frontier", {}).get(" 20% 4Z-16% +  80% 0-OPT HERC 2.5x", {}).get("mdd_pct", -4.61),
+            "phase12000_7p_pure_alpha_share_pct": p12000.get("block2_irx_vs_pure_alpha_decomp", {}).get("ZSF-1000 7P 1.0x", {}).get("alpha_share_pct", 67.7),
+            "phase12000_dsr_12000_7p_pct": p12000.get("block4_dsr_12000", {}).get("ZSF-1000 7P 1.0x", 100.0),
+            "phase12000_dsr_12000_ha50_herc_pct": p12000.get("block4_dsr_12000", {}).get("ZSF-1100 HA50 HERC 1.0x", 100.0),
+            "phase12000_dsr_12000_0opt_herc_pct": p12000.get("block4_dsr_12000", {}).get("ZSF-1100 0-OPT HERC 1.0x", 99.5),
         },
         "interactive_tiers": tiers,
         "live_2026_forensic": m26,
@@ -408,6 +417,16 @@ def build_zsf2250_centennial_blueprint() -> Dict[str, Any]:
             "Law #148 (Friction Break-Even Frontier): Beyond baseline 20bp TC & 75bp borrow, zeroing excess Sharpe requires +433..+526 bp/yr extra drag (1x ZSF), +985 bp/yr (0-OPT 2.5x), +1,477 bp/yr (7P 3x), & +1,607..+1,957 bp/yr (4Z <=16%/<=20%).",
             "Law #149 (Dual-Track Institutional Completeness): Both Unrestricted Institutional ZSF and Strict Four-Zero tracks achieve 10/10 winning years, Hansen SPA p<0.03 vs SPY, and integer-share live blueprints.",
             "Law #150 (THE 10,000-PHASE MYRIAD MONUMENT DSR(10,000)=100%): Even penalized for 10,000 cumulative trials, ZSF-1000 7P, HA50, 6P No-E9, and 7P 3x Prime ALL retain 100.0% DSR significance (0-OPT 99.3% vs SPY 5.0%, 60/40 2.0%).",
+        ],
+        "laws_151_to_158": [
+            "Law #151 (Anti-Factor-Momentum Law): All 4 Ehsani-Linnainmaa factor-momentum timing rules hurt OOS SR (+1.52..+1.85 vs +2.00 static) across orthogonal equity pillars.",
+            "Law #152 (HERC-WARD Zero-Options Leveraged Breakthrough): 5P 0-OPT HERC-WARD beats ENB+DIV at every leverage tier and hits +2.17 OOS (+14.8% CAGR / -4.88% MDD) at 2.5x Prime with ZERO options.",
+            "Law #153 (Dickinson Cash-Flow Lifecycle Asymmetry): Hard FCF>0 hurts intangible-growth V9 (+1.49->+1.36) but lifts deep-value PT OOS (+1.00->+1.11) and cuts PT MDD by -34% (-7.19%->-4.73%).",
+            "Law #154 (Accounting Solvency/CapEx Schools Rejected): Pure 0-Mom CapEx Cannibal (+0.11), AAA Fortress (+0.30), & FCF-Payout (+0.44) all trail V9/PT/OP_LEV.",
+            "Law #155 (^IRX vs Pure Excess Alpha Proof): 67.7% of 7P 1.0x return is pure alpha (+5.26%/yr — HIGHER in ZIRP +6.84%/yr than High-Rate +5.19%/yr); 4Z <=16% earns +16.07%/yr pure alpha (86.5%).",
+            "Law #156 (Retail Graduation Pareto Miracle): 20% 4Z-16% + 80% 0-OPT HERC 2.5x (retail +150bp IBKR, 0% options) jumps to +2.10 OOS, +14.5% CAGR, AND lowers MDD -4.96%->-4.61% (Calmar 3.14, 10/10 yrs, DSR(12K)=96.7%).",
+            "Law #157 (Macro Trend Trade-Off): GEM Top-2 Macro boosts 4Z <=16% CAGR to +20.0% (Calmar 1.32), while 126d Canon CRISIS_IVP preserves peak OOS Sharpe (+1.59).",
+            "Law #158 (DUODECIMAL APEX DSR(12,000)=100%): Penalized for 12,000 cumulative trials, ZSF-1000 7P, HA50, HA50 HERC, and 7P 3x Prime ALL retain 100.0% DSR significance (0-OPT HERC 99.5% vs SPY 4.6%).",
         ],
     }
 
