@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "phases": "7001-8000",
+    "runtime_sec": 17.0
+  },
+  "block1_oplev_upgrade_and_integration": {
+    "PILLAR BASE: US_PT_V2SYM (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "cagr_pct": 6.42,
+      "mdd_pct": -7.19,
+      "calmar": 0.89,
+      "corr_v9": 0.09
+    },
+    "PILLAR NEW:  OP_LEV_ACCEL (0-Mom)": {
+      "is_sr": 1.02,
+      "oos_sr": 0.84,
+      "full_sr": 0.93,
+      "cagr_pct": 7.02,
+      "mdd_pct": -5.47,
+      "calmar": 1.29,
+      "corr_v9": 0.55
+    },
+    "SCORE-BLEND: 70% PT + 30% OP_LEV": {
+      "is_sr": 0.94,
+      "oos_sr": 0.85,
+      "full_sr": 0.89,
+      "cagr_pct": 6.11,
+      "mdd_pct": -8.39,
+      "calmar": 0.73,
+      "corr_v9": 0.14
+    },
+    "SCORE-BLEND: 50% PT + 50% OP_LEV": {
+      "is_sr": 1.03,
+      "oos_sr": 1.07,
+      "full_sr": 1.05,
+      "cagr_pct": 6.88,
+      "mdd_pct": -8.36,
+      "calmar": 0.82,
+      "corr_v9": 0.34
+    },
+    "RET-DUO:     50% PT + 50% OP_LEV (20bp!!)": {
+      "is_sr": 1.34,
+      "oos_sr": 1.35,
+      "full_sr": 1.35,
+      "cagr_pct": 6.77,
+      "mdd_pct": -3.01,
+      "calmar": 2.25,
+      "corr_v9": 0.48
+    },
+    "RET-DUO:     50% PT + 50% OP_LEV (60bp 3xTC)": {
+      "is_sr": 0.96,
+      "oos_sr": 0.97,
+      "full_sr": 0.96,
+      "cagr_pct": 5.54,
+      "mdd_pct": -3.89,
+      "calmar": 1.43,
+      "corr_v9": 0.48
+    },
+    "PORT BASE:   ZSF-1100 HA50 (Canon 7P)": {
+      "is_sr": 2.36,
+      "oos_sr": 2.49,
+      "full_sr": 2.42,
+      "cagr_pct": 7.06,
+      "mdd_pct": -1.35,
+      "calmar": 5.24,
+      "corr_v9": 0.63
+    },
+    "PORT IN-PLC: ZSF-1100 HA50 + PT_OP_DUO!": {
+      "is_sr": 2.28,
+      "oos_sr": 2.32,
+      "full_sr": 2.3,
+      "cagr_pct": 6.96,
+      "mdd_pct": -1.47,
+      "calmar": 4.74,
+      "corr_v9": 0.65
+    },
+    "PORT 8P:     ZSF-1100 HA50 + 8th OP_LEV": {
+      "is_sr": 2.4,
+      "oos_sr": 2.37,
+      "full_sr": 2.39,
+      "cagr_pct": 6.74,
+      "mdd_pct": -1.11,
+      "calmar": 6.07,
+      "corr_v9": 0.54
+    },
+    "PORT BASE:   ZSF-1100 0-OPT (Canon 5P)": {
+      "is_sr": 1.83,
+      "oos_sr": 2.2,
+      "full_sr": 2.02,
+      "cagr_pct": 7.59,
+      "mdd_pct": -1.98,
+      "calmar": 3.84,
+      "corr_v9": 0.59
+    },
+    "PORT IN-PLC: ZSF-1100 0-OPT + PT_OP_DUO!": {
+      "is_sr": 1.78,
+      "oos_sr": 2.14,
+      "full_sr": 1.96,
+      "cagr_pct": 7.62,
+      "mdd_pct": -2.25,
+      "calmar": 3.38,
+      "corr_v9": 0.66
+    },
+    "PORT 6P:     ZSF-1100 0-OPT + 6th OP_LEV": {
+      "is_sr": 1.86,
+      "oos_sr": 2.1,
+      "full_sr": 1.98,
+      "cagr_pct": 7.22,
+      "mdd_pct": -1.84,
+      "calmar": 3.92,
+      "corr_v9": 0.51
+    }
+  },
+  "block2_earnings_blackout_rebal": {
+    "US_V9_APEX | Normal Rebalance (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "mdd_pct": -4.03
+    },
+    "US_V9_APEX | Earnings-Blackout (\u00b15d Skip)": {
+      "is_sr": 1.4,
+      "oos_sr": 1.5,
+      "full_sr": 1.45,
+      "mdd_pct": -4.02
+    },
+    "US_PT_V2SYM | Normal Rebalance (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "mdd_pct": -7.19
+    },
+    "US_PT_V2SYM | Earnings-Blackout (\u00b15d Skip)": {
+      "is_sr": 1.0,
+      "oos_sr": 0.91,
+      "full_sr": 0.95,
+      "mdd_pct": -8.84
+    }
+  },
+  "block3_fourzero_mdd_budget_menu": {
+    "Budget <=5%  | 4Z-APEX WF-4P (Dual-Gate)": {
+      "full_sr": 1.42,
+      "oos_sr": 1.61,
+      "cagr_pct": 9.42,
+      "mdd_pct": -4.65,
+      "calmar": 2.03,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 10.56
+    },
+    "Budget <=8%  | 55% V9_16v + 25% GLD + 20% CR": {
+      "full_sr": 1.32,
+      "oos_sr": 1.47,
+      "cagr_pct": 13.59,
+      "mdd_pct": -7.92,
+      "calmar": 1.72,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 17.4
+    },
+    "Budget <=12% | 50% V9_18 + 20% OP_12 + 30%G/C": {
+      "full_sr": 1.29,
+      "oos_sr": 1.35,
+      "cagr_pct": 15.31,
+      "mdd_pct": -11.74,
+      "calmar": 1.3,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 21.59
+    },
+    "Budget <=16% | 50% V9_LO + 30% GLD + 20% CRI": {
+      "full_sr": 1.43,
+      "oos_sr": 1.59,
+      "cagr_pct": 19.65,
+      "mdd_pct": -15.17,
+      "calmar": 1.3,
+      "win_yrs": "10/10",
+      "ret_2026_pct": 34.21
+    },
+    "Budget <=20% | 65% V9_LO + 20% GLD + 15% CRI": {
+      "full_sr": 1.39,
+      "oos_sr": 1.48,
+      "cagr_pct": 23.46,
+      "mdd_pct": -19.12,
+      "calmar": 1.23,
+      "win_yrs": "9/10",
+      "ret_2026_pct": 43.8
+    }
+  },
+  "block4_4nightmares_and_dsr8000": {
+    "ZSF-1000 7P 1.0x": {
+      "q4_2018_pct": 1.29,
+      "covid_2020_pct": 1.32,
+      "bear_2022_pct": 3.43,
+      "shock_2025_pct": -0.01,
+      "dsr_8000_pct": 100.0
+    },
+    "ZSF-1100 HA50 1.0x": {
+      "q4_2018_pct": 1.36,
+      "covid_2020_pct": 1.32,
+      "bear_2022_pct": 3.53,
+      "shock_2025_pct": 0.07,
+      "dsr_8000_pct": 100.0
+    },
+    "ZSF-1100 HA50 + PT_OP_DUO!": {
+      "q4_2018_pct": 1.08,
+      "covid_2020_pct": 1.77,
+      "bear_2022_pct": 3.78,
+      "shock_2025_pct": -0.18,
+      "dsr_8000_pct": 100.0
+    },
+    "ZSF-1100 0-OPT + PT_OP_DUO!": {
+      "q4_2018_pct": 2.46,
+      "covid_2020_pct": 1.14,
+      "bear_2022_pct": 5.75,
+      "shock_2025_pct": -0.04,
+      "dsr_8000_pct": 99.0
+    },
+    "4Z-APEX WF-4P (Strict 4-Zero)": {
+      "q4_2018_pct": -2.53,
+      "covid_2020_pct": -3.36,
+      "bear_2022_pct": 1.73,
+      "shock_2025_pct": -1.45,
+      "dsr_8000_pct": 74.9
+    },
+    "4Z Budget <=16% (50% V9_LO+G/C)": {
+      "q4_2018_pct": -6.29,
+      "covid_2020_pct": -14.1,
+      "bear_2022_pct": 1.09,
+      "shock_2025_pct": -9.56,
+      "dsr_8000_pct": 75.9
+    },
+    "LIVE #1: X16_THERM (Frozen)": {
+      "q4_2018_pct": -5.2,
+      "covid_2020_pct": -4.05,
+      "bear_2022_pct": -0.07,
+      "shock_2025_pct": -7.08,
+      "dsr_8000_pct": 43.9
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "q4_2018_pct": -9.74,
+      "covid_2020_pct": -16.02,
+      "bear_2022_pct": -22.83,
+      "shock_2025_pct": -11.08,
+      "dsr_8000_pct": 2.2
+    },
+    "BENCH: SPY Buy & Hold": {
+      "q4_2018_pct": -18.7,
+      "covid_2020_pct": -33.4,
+      "bear_2022_pct": -18.18,
+      "shock_2025_pct": -18.56,
+      "dsr_8000_pct": 5.6
+    }
+  }
+}

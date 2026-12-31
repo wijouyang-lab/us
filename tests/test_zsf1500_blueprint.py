@@ -100,8 +100,29 @@ def test_zsf2250_centennial_blueprint():
     assert hp["phase7000_v9_intraday_alpha_sr"] >= 0.95
     assert hp["phase7000_dsr_7000_7p_pct"] == 100.0
     assert hp["phase7000_dsr_7000_ha50_pct"] == 100.0
+    assert len(bp["laws_138_to_141"]) == 4
+    assert hp["phase8000_pt_op_duo_oos_sr"] >= 1.25
+    assert hp["phase8000_8p_ha50_mdd_pct"] >= -1.30
+    assert hp["phase8000_4z_budget16_cagr_pct"] >= 18.0
+    assert hp["phase8000_4z_budget20_cagr_pct"] >= 22.0
+    assert hp["phase8000_ha50_4nightmares_all_pos"] is True
+    assert hp["phase8000_dsr_8000_7p_pct"] == 100.0
+    assert hp["phase8000_dsr_8000_ha50_pct"] == 100.0
+    assert len(bp["laws_142_to_145"]) == 4
+    assert hp["phase9000_herc_0opt_oos_sr"] >= 2.25
+    assert hp["phase9000_herc_ha50_10y_sr"] >= 2.42
+    assert hp["phase9000_rolling_1y_win_7p_pct"] == 100.0
+    assert hp["phase9000_dsr_9000_7p_pct"] == 100.0
+    assert len(bp["laws_146_to_150"]) == 5
+    assert hp["phase10000_100y_8pct_surv_7p3x"] == 100.0
+    assert hp["phase10000_100y_8pct_surv_4z16"] == 100.0
+    assert hp["phase10000_ha50_monthly_win_pct"] >= 88.0
+    assert hp["phase10000_0opt_monthly_rr"] >= 3.0
+    assert hp["phase10000_dsr_10000_7p_pct"] == 100.0
+    assert hp["phase10000_dsr_10000_ha50_pct"] == 100.0
+    assert hp["phase10000_dsr_10000_0opt_pct"] >= 99.0
     tiers = bp["interactive_tiers"]
-    assert len(tiers) == 5
+    assert len(tiers) == 7
     for t in tiers:
         w_sum = sum(float(v) for v in t["weights_pct"].values())
         assert 99.5 <= w_sum <= 100.5, f"{t['id']} weights sum to {w_sum}"

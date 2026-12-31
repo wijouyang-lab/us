@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "phases": "8001-9000",
+    "runtime_sec": 16.6
+  },
+  "block1_cov_tail_allocators": {
+    "7P HA50 | CANON EWMA-504 ENB+DIV": {
+      "is_sr": 2.36,
+      "oos_sr": 2.49,
+      "full_sr": 2.42,
+      "cagr_pct": 7.06,
+      "mdd_pct": -1.35,
+      "calmar": 5.24,
+      "cvar99_daily_pct": -0.381,
+      "ret_2026_pct": 6.68
+    },
+    "7P HA50 | LW-ERC (Ledoit-Wolf 2004)": {
+      "is_sr": 2.35,
+      "oos_sr": 2.43,
+      "full_sr": 2.39,
+      "cagr_pct": 7.14,
+      "mdd_pct": -1.33,
+      "calmar": 5.36,
+      "cvar99_daily_pct": -0.382,
+      "ret_2026_pct": 6.77
+    },
+    "7P HA50 | HERC-WARD (Raffinot 2018)": {
+      "is_sr": 2.39,
+      "oos_sr": 2.49,
+      "full_sr": 2.44,
+      "cagr_pct": 7.05,
+      "mdd_pct": -1.28,
+      "calmar": 5.5,
+      "cvar99_daily_pct": -0.37,
+      "ret_2026_pct": 6.71
+    },
+    "7P HA50 | CVaR95-PARITY (Tail Budget)": {
+      "is_sr": 2.36,
+      "oos_sr": 2.46,
+      "full_sr": 2.41,
+      "cagr_pct": 7.18,
+      "mdd_pct": -1.33,
+      "calmar": 5.39,
+      "cvar99_daily_pct": -0.383,
+      "ret_2026_pct": 6.77
+    },
+    "7P HA50 | ULCER-PARITY (Pain Budget)": {
+      "is_sr": 2.36,
+      "oos_sr": 2.46,
+      "full_sr": 2.41,
+      "cagr_pct": 7.18,
+      "mdd_pct": -1.33,
+      "calmar": 5.39,
+      "cvar99_daily_pct": -0.383,
+      "ret_2026_pct": 6.77
+    },
+    "7P HA50 | META-QUINTET (5-Theory Blend)": {
+      "is_sr": 2.37,
+      "oos_sr": 2.47,
+      "full_sr": 2.42,
+      "cagr_pct": 7.12,
+      "mdd_pct": -1.32,
+      "calmar": 5.38,
+      "cvar99_daily_pct": -0.379,
+      "ret_2026_pct": 6.74
+    },
+    "5P 0-OPT | CANON EWMA-504 ENB+DIV": {
+      "is_sr": 1.83,
+      "oos_sr": 2.2,
+      "full_sr": 2.02,
+      "cagr_pct": 7.59,
+      "mdd_pct": -1.98,
+      "calmar": 3.84,
+      "cvar99_daily_pct": -0.492,
+      "ret_2026_pct": 6.78
+    },
+    "5P 0-OPT | LW-ERC (Ledoit-Wolf 2004)": {
+      "is_sr": 1.82,
+      "oos_sr": 2.29,
+      "full_sr": 2.06,
+      "cagr_pct": 7.73,
+      "mdd_pct": -2.04,
+      "calmar": 3.79,
+      "cvar99_daily_pct": -0.49,
+      "ret_2026_pct": 7.31
+    },
+    "5P 0-OPT | HERC-WARD (Raffinot 2018)": {
+      "is_sr": 1.83,
+      "oos_sr": 2.3,
+      "full_sr": 2.06,
+      "cagr_pct": 7.66,
+      "mdd_pct": -1.95,
+      "calmar": 3.93,
+      "cvar99_daily_pct": -0.476,
+      "ret_2026_pct": 7.14
+    },
+    "5P 0-OPT | CVaR95-PARITY (Tail Budget)": {
+      "is_sr": 1.82,
+      "oos_sr": 2.27,
+      "full_sr": 2.05,
+      "cagr_pct": 7.72,
+      "mdd_pct": -2.04,
+      "calmar": 3.79,
+      "cvar99_daily_pct": -0.491,
+      "ret_2026_pct": 7.31
+    },
+    "5P 0-OPT | ULCER-PARITY (Pain Budget)": {
+      "is_sr": 1.82,
+      "oos_sr": 2.27,
+      "full_sr": 2.05,
+      "cagr_pct": 7.72,
+      "mdd_pct": -2.04,
+      "calmar": 3.79,
+      "cvar99_daily_pct": -0.491,
+      "ret_2026_pct": 7.31
+    },
+    "5P 0-OPT | META-QUINTET (5-Theory Blend)": {
+      "is_sr": 1.83,
+      "oos_sr": 2.27,
+      "full_sr": 2.05,
+      "cagr_pct": 7.68,
+      "mdd_pct": -2.01,
+      "calmar": 3.83,
+      "cvar99_daily_pct": -0.487,
+      "ret_2026_pct": 7.17
+    }
+  },
+  "block2_sector_norm_and_new_schools": {
+    "V9_APEX | 100% Market-Wide Z-Score": {
+      "is_sr": 1.15,
+      "oos_sr": 1.44,
+      "full_sr": 1.3,
+      "lo_cagr_pct": 30.55,
+      "mdd_0b_pct": -4.89,
+      "corr_v9": 0.91,
+      "corr_pt": 0.13
+    },
+    "V9_APEX | 50/50 Hybrid Z-Score (Canon)": {
+      "is_sr": 1.42,
+      "oos_sr": 1.55,
+      "full_sr": 1.49,
+      "lo_cagr_pct": 32.37,
+      "mdd_0b_pct": -4.03,
+      "corr_v9": 1.0,
+      "corr_pt": 0.09
+    },
+    "V9_APEX | 100% Within-GICS-Sector": {
+      "is_sr": 1.34,
+      "oos_sr": 1.3,
+      "full_sr": 1.32,
+      "lo_cagr_pct": 23.62,
+      "mdd_0b_pct": -4.52,
+      "corr_v9": 0.86,
+      "corr_pt": 0.09
+    },
+    "PT_V2SYM | 100% Market-Wide Z-Score": {
+      "is_sr": 0.7,
+      "oos_sr": 0.83,
+      "full_sr": 0.77,
+      "lo_cagr_pct": 19.11,
+      "mdd_0b_pct": -6.76,
+      "corr_v9": 0.04,
+      "corr_pt": 0.91
+    },
+    "PT_V2SYM | 50/50 Hybrid Z-Score (Canon)": {
+      "is_sr": 0.96,
+      "oos_sr": 1.0,
+      "full_sr": 0.97,
+      "lo_cagr_pct": 19.87,
+      "mdd_0b_pct": -7.19,
+      "corr_v9": 0.09,
+      "corr_pt": 1.0
+    },
+    "PT_V2SYM | 100% Within-GICS-Sector": {
+      "is_sr": 0.93,
+      "oos_sr": 0.77,
+      "full_sr": 0.84,
+      "lo_cagr_pct": 18.57,
+      "mdd_0b_pct": -8.47,
+      "corr_v9": 0.11,
+      "corr_pt": 0.9
+    },
+    "SCH-G: SHORT_DUR_CASHCOW (0-Mom)": {
+      "is_sr": 1.04,
+      "oos_sr": 0.27,
+      "full_sr": 0.65,
+      "lo_cagr_pct": 14.92,
+      "mdd_0b_pct": -5.99,
+      "corr_v9": 0.38,
+      "corr_pt": -0.02
+    },
+    "SCH-H: SMOOTH_LOWBETA_QUAL (0-Mom)": {
+      "is_sr": 0.64,
+      "oos_sr": -0.34,
+      "full_sr": 0.14,
+      "lo_cagr_pct": 8.42,
+      "mdd_0b_pct": -12.54,
+      "corr_v9": 0.18,
+      "corr_pt": -0.01
+    }
+  },
+  "block3_live_2027_execution_sheet": {
+    "signal_date": "2026-12-30",
+    "live_gates": {
+      "vix": 15.55,
+      "vix3m": 18.25,
+      "spy_close": 737.53,
+      "spy_sma200": 734.04,
+      "dual_gate_risk_on": true,
+      "gld_close": 322.23,
+      "gld_sma126": 373.17,
+      "gld_above_sma126": false,
+      "crisis_sleeves": [
+        {
+          "ticker": "GLD",
+          "price": 329.02,
+          "above_sma126": false
+        },
+        {
+          "ticker": "UUP",
+          "price": 29.78,
+          "above_sma126": true
+        },
+        {
+          "ticker": "DBC",
+          "price": 28.07,
+          "above_sma126": false
+        },
+        {
+          "ticker": "TLT",
+          "price": 79.67,
+          "above_sma126": false
+        }
+      ]
+    },
+    "us_v9_apex_top15": [
+      {
+        "ticker": "VRSN",
+        "weight_pct": 12.0,
+        "price": 351.45,
+        "sector": "Information Technology",
+        "score": 1.123
+      },
+      {
+        "ticker": "GRMN",
+        "weight_pct": 12.0,
+        "price": 287.82,
+        "sector": "Consumer Discretionary",
+        "score": 1.073
+      },
+      {
+        "ticker": "MRNA",
+        "weight_pct": 11.73,
+        "price": 259.88,
+        "sector": "Health Care",
+        "score": 1.426
+      },
+      {
+        "ticker": "REGN",
+        "weight_pct": 11.73,
+        "price": 1038.25,
+        "sector": "Health Care",
+        "score": 1.198
+      },
+      {
+        "ticker": "IDXX",
+        "weight_pct": 7.88,
+        "price": 726.3,
+        "sector": "Health Care",
+        "score": 0.897
+      },
+      {
+        "ticker": "PLTR",
+        "weight_pct": 7.12,
+        "price": 212.92,
+        "sector": "Information Technology",
+        "score": 1.022
+      },
+      {
+        "ticker": "CHD",
+        "weight_pct": 6.96,
+        "price": 107.33,
+        "sector": "Consumer Staples",
+        "score": 0.81
+      },
+      {
+        "ticker": "ABNB",
+        "weight_pct": 6.88,
+        "price": 181.71,
+        "sector": "Consumer Discretionary",
+        "score": 0.891
+      },
+      {
+        "ticker": "EBAY",
+        "weight_pct": 5.44,
+        "price": 95.34,
+        "sector": "Consumer Discretionary",
+        "score": 0.874
+      },
+      {
+        "ticker": "FTNT",
+        "weight_pct": 4.85,
+        "price": 214.82,
+        "sector": "Information Technology",
+        "score": 1.018
+      },
+      {
+        "ticker": "RMD",
+        "weight_pct": 3.66,
+        "price": 237.79,
+        "sector": "Health Care",
+        "score": 0.815
+      },
+      {
+        "ticker": "FFIV",
+        "weight_pct": 3.51,
+        "price": 465.82,
+        "sector": "Information Technology",
+        "score": 0.928
+      },
+      {
+        "ticker": "CRWD",
+        "weight_pct": 2.7,
+        "price": 272.1,
+        "sector": "Information Technology",
+        "score": 0.861
+      },
+      {
+        "ticker": "NTAP",
+        "weight_pct": 2.17,
+        "price": 206.05,
+        "sector": "Information Technology",
+        "score": 0.833
+      },
+      {
+        "ticker": "ANET",
+        "weight_pct": 1.37,
+        "price": 233.24,
+        "sector": "Information Technology",
+        "score": 0.777
+      }
+    ],
+    "us_pt_v2sym_top15": [
+      {
+        "ticker": "PPG",
+        "weight_pct": 12.0,
+        "price": 115.49,
+        "sector": "Materials",
+        "score": 2.525
+      },
+      {
+        "ticker": "DOW",
+        "weight_pct": 12.0,
+        "price": 26.21,
+        "sector": "Materials",
+        "score": 2.396
+      },
+      {
+        "ticker": "IBM",
+        "weight_pct": 12.0,
+        "price": 285.59,
+        "sector": "Information Technology",
+        "score": 2.209
+      },
+      {
+        "ticker": "CMCSA",
+        "weight_pct": 11.76,
+        "price": 27.37,
+        "sector": "Communication Services",
+        "score": 1.992
+      },
+      {
+        "ticker": "LEN",
+        "weight_pct": 11.62,
+        "price": 60.63,
+        "sector": "Consumer Discretionary",
+        "score": 2.566
+      },
+      {
+        "ticker": "VZ",
+        "weight_pct": 9.16,
+        "price": 51.23,
+        "sector": "Communication Services",
+        "score": 2.066
+      },
+      {
+        "ticker": "HON",
+        "weight_pct": 9.04,
+        "price": 233.21,
+        "sector": "Industrials",
+        "score": 1.94
+      },
+      {
+        "ticker": "HUM",
+        "weight_pct": 6.8,
+        "price": 442.23,
+        "sector": "Health Care",
+        "score": 2.091
+      },
+      {
+        "ticker": "TSN",
+        "weight_pct": 5.86,
+        "price": 63.76,
+        "sector": "Consumer Staples",
+        "score": 1.503
+      },
+      {
+        "ticker": "SKYD",
+        "weight_pct": 3.64,
+        "price": 8.13,
+        "sector": "Communication Services",
+        "score": 2.112
+      },
+      {
+        "ticker": "BG",
+        "weight_pct": 2.86,
+        "price": 87.88,
+        "sector": "Consumer Staples",
+        "score": 1.565
+      },
+      {
+        "ticker": "REGN",
+        "weight_pct": 1.57,
+        "price": 1038.25,
+        "sector": "Health Care",
+        "score": 1.225
+      },
+      {
+        "ticker": "HRL",
+        "weight_pct": 0.8,
+        "price": 18.55,
+        "sector": "Consumer Staples",
+        "score": 1.192
+      },
+      {
+        "ticker": "AOS",
+        "weight_pct": 0.45,
+        "price": 60.77,
+        "sector": "Industrials",
+        "score": 1.021
+      },
+      {
+        "ticker": "F",
+        "weight_pct": 0.44,
+        "price": 12.43,
+        "sector": "Consumer Discretionary",
+        "score": 1.048
+      }
+    ],
+    "op_lev_accel_top15": [
+      {
+        "ticker": "STLD",
+        "weight_pct": 12.63,
+        "price": 223.48,
+        "sector": "Materials",
+        "score": 1.789
+      },
+      {
+        "ticker": "EXPD",
+        "weight_pct": 12.63,
+        "price": 203.85,
+        "sector": "Industrials",
+        "score": 1.391
+      },
+      {
+        "ticker": "WST",
+        "weight_pct": 12.63,
+        "price": 377.15,
+        "sector": "Health Care",
+        "score": 1.268
+      },
+      {
+        "ticker": "EBAY",
+        "weight_pct": 12.63,
+        "price": 95.34,
+        "sector": "Consumer Discretionary",
+        "score": 1.13
+      },
+      {
+        "ticker": "NDAQ",
+        "weight_pct": 12.63,
+        "price": 115.62,
+        "sector": "Financials",
+        "score": 1.008
+      },
+      {
+        "ticker": "SMCI",
+        "weight_pct": 9.36,
+        "price": 26.07,
+        "sector": "Information Technology",
+        "score": 2.631
+      },
+      {
+        "ticker": "WDC",
+        "weight_pct": 9.36,
+        "price": 352.82,
+        "sector": "Information Technology",
+        "score": 2.594
+      },
+      {
+        "ticker": "STX",
+        "weight_pct": 6.25,
+        "price": 606.58,
+        "sector": "Information Technology",
+        "score": 1.902
+      },
+      {
+        "ticker": "CSCO",
+        "weight_pct": 4.2,
+        "price": 137.38,
+        "sector": "Information Technology",
+        "score": 1.317
+      },
+      {
+        "ticker": "MU",
+        "weight_pct": 4.05,
+        "price": 698.22,
+        "sector": "Information Technology",
+        "score": 1.646
+      },
+      {
+        "ticker": "LRCX",
+        "weight_pct": 1.17,
+        "price": 175.84,
+        "sector": "Information Technology",
+        "score": 1.179
+      },
+      {
+        "ticker": "TXN",
+        "weight_pct": 0.99,
+        "price": 287.08,
+        "sector": "Information Technology",
+        "score": 1.051
+      },
+      {
+        "ticker": "CRM",
+        "weight_pct": 0.55,
+        "price": 152.95,
+        "sector": "Information Technology",
+        "score": 0.918
+      },
+      {
+        "ticker": "AVGO",
+        "weight_pct": 0.51,
+        "price": 393.69,
+        "sector": "Information Technology",
+        "score": 0.95
+      },
+      {
+        "ticker": "NTAP",
+        "weight_pct": 0.4,
+        "price": 206.05,
+        "sector": "Information Technology",
+        "score": 0.92
+      }
+    ],
+    "pairwise_overlaps": {
+      "v9_pt": [
+        "REGN"
+      ],
+      "v9_oplev": [
+        "EBAY",
+        "NTAP"
+      ],
+      "pt_oplev": []
+    },
+    "sample_100k_fourzero_budget16_orders": [
+      {
+        "ticker": "VRSN",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 351.45,
+        "target_usd": 6000.0,
+        "shares": 17,
+        "actual_usd": 5974.65
+      },
+      {
+        "ticker": "GRMN",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Consumer Discretionary",
+        "price": 287.82,
+        "target_usd": 6000.0,
+        "shares": 20,
+        "actual_usd": 5756.4
+      },
+      {
+        "ticker": "MRNA",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Health Care",
+        "price": 259.88,
+        "target_usd": 5865.0,
+        "shares": 22,
+        "actual_usd": 5717.36
+      },
+      {
+        "ticker": "REGN",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Health Care",
+        "price": 1038.25,
+        "target_usd": 5865.0,
+        "shares": 5,
+        "actual_usd": 5191.25
+      },
+      {
+        "ticker": "IDXX",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Health Care",
+        "price": 726.3,
+        "target_usd": 3940.0,
+        "shares": 5,
+        "actual_usd": 3631.5
+      },
+      {
+        "ticker": "PLTR",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 212.92,
+        "target_usd": 3560.0,
+        "shares": 16,
+        "actual_usd": 3406.72
+      },
+      {
+        "ticker": "CHD",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Consumer Staples",
+        "price": 107.33,
+        "target_usd": 3480.0,
+        "shares": 32,
+        "actual_usd": 3434.56
+      },
+      {
+        "ticker": "ABNB",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Consumer Discretionary",
+        "price": 181.71,
+        "target_usd": 3440.0,
+        "shares": 18,
+        "actual_usd": 3270.78
+      },
+      {
+        "ticker": "EBAY",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Consumer Discretionary",
+        "price": 95.34,
+        "target_usd": 2720.0,
+        "shares": 28,
+        "actual_usd": 2669.52
+      },
+      {
+        "ticker": "FTNT",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 214.82,
+        "target_usd": 2425.0,
+        "shares": 11,
+        "actual_usd": 2363.02
+      },
+      {
+        "ticker": "RMD",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Health Care",
+        "price": 237.79,
+        "target_usd": 1830.0,
+        "shares": 7,
+        "actual_usd": 1664.53
+      },
+      {
+        "ticker": "FFIV",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 465.82,
+        "target_usd": 1755.0,
+        "shares": 3,
+        "actual_usd": 1397.46
+      },
+      {
+        "ticker": "CRWD",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 272.1,
+        "target_usd": 1350.0,
+        "shares": 4,
+        "actual_usd": 1088.4
+      },
+      {
+        "ticker": "NTAP",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 206.05,
+        "target_usd": 1085.0,
+        "shares": 5,
+        "actual_usd": 1030.25
+      },
+      {
+        "ticker": "ANET",
+        "sleeve": "V9_APEX (50%)",
+        "sector": "Information Technology",
+        "price": 233.24,
+        "target_usd": 685.0,
+        "shares": 2,
+        "actual_usd": 466.48
+      },
+      {
+        "ticker": "SGOV",
+        "sleeve": "GLD_SGOV (30%)",
+        "sector": "Commodity/Cash",
+        "price": 100.5,
+        "target_usd": 30000.0,
+        "shares": 298,
+        "actual_usd": 29949.0
+      },
+      {
+        "ticker": "SGOV",
+        "sleeve": "CRISIS_SGOV (GLD)",
+        "sector": "Macro/Cash",
+        "price": 100.5,
+        "target_usd": 5000.0,
+        "shares": 49,
+        "actual_usd": 4924.5
+      },
+      {
+        "ticker": "UUP",
+        "sleeve": "CRISIS_SGOV (UUP)",
+        "sector": "Macro/Cash",
+        "price": 29.78,
+        "target_usd": 5000.0,
+        "shares": 167,
+        "actual_usd": 4973.26
+      },
+      {
+        "ticker": "SGOV",
+        "sleeve": "CRISIS_SGOV (DBC)",
+        "sector": "Macro/Cash",
+        "price": 100.5,
+        "target_usd": 5000.0,
+        "shares": 49,
+        "actual_usd": 4924.5
+      },
+      {
+        "ticker": "SGOV",
+        "sleeve": "CRISIS_SGOV (TLT)",
+        "sector": "Macro/Cash",
+        "price": 100.5,
+        "target_usd": 5000.0,
+        "shares": 49,
+        "actual_usd": 4924.5
+      }
+    ]
+  },
+  "block4_rolling_winrates_and_dsr9000": {
+    "ZSF-1000 7P 1.0x (Canon)": {
+      "win_1y_pct": 100.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": 1.95,
+      "worst_3y_pct": 15.33,
+      "dsr_9000_pct": 100.0
+    },
+    "ZSF-1100 HA50 1.0x (Canon)": {
+      "win_1y_pct": 100.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": 2.03,
+      "worst_3y_pct": 12.98,
+      "dsr_9000_pct": 100.0
+    },
+    "ZSF-1100 HA50 META-QUINTET": {
+      "win_1y_pct": 100.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": 2.18,
+      "worst_3y_pct": 13.65,
+      "dsr_9000_pct": 100.0
+    },
+    "ZSF-1100 0-OPT 1.0x (Canon)": {
+      "win_1y_pct": 100.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": 1.99,
+      "worst_3y_pct": 11.71,
+      "dsr_9000_pct": 99.3
+    },
+    "ZSF-1100 0-OPT META-QUINTET": {
+      "win_1y_pct": 100.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": 2.1,
+      "worst_3y_pct": 12.27,
+      "dsr_9000_pct": 99.5
+    },
+    "4Z-APEX WF-4P (Strict 4-Zero <=5%)": {
+      "win_1y_pct": 99.7,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": -1.18,
+      "worst_3y_pct": 10.23,
+      "dsr_9000_pct": 74.0
+    },
+    "4Z Budget <=16% (Strict 4-Zero)": {
+      "win_1y_pct": 99.4,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": -1.67,
+      "worst_3y_pct": 30.51,
+      "dsr_9000_pct": 75.0
+    },
+    "BENCH: 60/40 SPY+TLT": {
+      "win_1y_pct": 85.4,
+      "win_3y_pct": 96.9,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": -25.31,
+      "worst_3y_pct": -6.68,
+      "dsr_9000_pct": 2.1
+    },
+    "BENCH: SPY Buy & Hold": {
+      "win_1y_pct": 86.0,
+      "win_3y_pct": 100.0,
+      "win_5y_pct": 100.0,
+      "worst_1y_pct": -19.73,
+      "worst_3y_pct": 1.12,
+      "dsr_9000_pct": 5.3
+    }
+  }
+}

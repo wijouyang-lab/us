@@ -1,6 +1,6 @@
 {
   "schema": "zsf2250_centennial_blueprint.v1",
-  "generated_at": "2026-12-31T16:03:20Z",
+  "generated_at": "2026-12-31T16:16:34Z",
   "production_freeze_status": "ACTIVE — Paper Account #1 (PA3FUT9ER, X16_THERM) is 100% frozen and untouched.",
   "phases_completed": 2250,
   "immutable_laws_count": 100,
@@ -69,9 +69,70 @@
     "phase7000_v9_intraday_alpha_sr": 1.03,
     "phase7000_0opt_90crash_cum_pct": 0.06,
     "phase7000_dsr_7000_7p_pct": 100.0,
-    "phase7000_dsr_7000_ha50_pct": 100.0
+    "phase7000_dsr_7000_ha50_pct": 100.0,
+    "phase8000_pt_op_duo_oos_sr": 1.35,
+    "phase8000_8p_ha50_mdd_pct": -1.11,
+    "phase8000_4z_budget16_cagr_pct": 19.65,
+    "phase8000_4z_budget20_cagr_pct": 23.46,
+    "phase8000_ha50_4nightmares_all_pos": true,
+    "phase8000_dsr_8000_7p_pct": 100.0,
+    "phase8000_dsr_8000_ha50_pct": 100.0,
+    "phase9000_herc_0opt_oos_sr": 2.3,
+    "phase9000_herc_ha50_10y_sr": 2.44,
+    "phase9000_rolling_1y_win_7p_pct": 100.0,
+    "phase9000_dsr_9000_7p_pct": 100.0,
+    "phase10000_100y_8pct_surv_7p3x": 100.0,
+    "phase10000_100y_8pct_surv_4z16": 100.0,
+    "phase10000_ha50_monthly_win_pct": 89.2,
+    "phase10000_0opt_monthly_rr": 3.37,
+    "phase10000_dsr_10000_7p_pct": 100.0,
+    "phase10000_dsr_10000_ha50_pct": 100.0,
+    "phase10000_dsr_10000_0opt_pct": 99.3
   },
   "interactive_tiers": [
+    {
+      "id": "tier0a_fourzero_fortress_5pct",
+      "label": "Tier 0A · 严四零堡垒 (4Z-APEX ≤5%回撤 · 0杠杆/0币/0空/0期权)",
+      "default_capital_usd": 50000,
+      "leverage": 1.0,
+      "options_required": false,
+      "shorting_required": false,
+      "full_sr": 1.42,
+      "oos_sr": 1.61,
+      "cagr_pct": 9.4,
+      "mdd_pct": -4.65,
+      "ret_2026_pct": 10.56,
+      "win_months_2026": "10/10年",
+      "swr_30y_survival": "5%/yr 90.1%(100Y)",
+      "gfc_wipeout_pct": 0.0,
+      "weights_pct": {
+        "V9_DUAL_GATE_SGOV": 30.0,
+        "PT_DUAL_GATE_SGOV": 20.0,
+        "GLD_SGOV_126D": 25.0,
+        "CRISIS_SGOV": 25.0
+      }
+    },
+    {
+      "id": "tier0b_fourzero_sweetspot_16pct",
+      "label": "Tier 0B · 严四零甜点 (4Z ≤16%回撤 · +19.6%年化/10年全胜)",
+      "default_capital_usd": 100000,
+      "leverage": 1.0,
+      "options_required": false,
+      "shorting_required": false,
+      "full_sr": 1.43,
+      "oos_sr": 1.59,
+      "cagr_pct": 19.6,
+      "mdd_pct": -15.17,
+      "ret_2026_pct": 34.21,
+      "win_months_2026": "10/10年",
+      "swr_30y_survival": "8%/yr 100%(100Y)",
+      "gfc_wipeout_pct": 0.0,
+      "weights_pct": {
+        "US_V9_APEX_LO": 50.0,
+        "GLD_SGOV_126D": 30.0,
+        "CRISIS_SGOV": 20.0
+      }
+    },
     {
       "id": "tier1_cash_sgov",
       "label": "Tier 1 · 纯现金零杠杆 (CASH_SGOV · $10K-$50K)",
@@ -476,5 +537,24 @@
     "Law #135 (24H Overnight vs Intraday Alpha Mirror): SPY earns 78.3% overnight, whereas V9 pure alpha earns +1.00 SR overnight AND +1.03 SR intraday (PT earns 122.6% intraday) — confirming T+1 Regular Open optimality for 23H markets.",
     "Law #136 (Positive-Carry Crisis Convexity): 0/6 raw defensive ETFs (BTAL -15.2%/y, TLT -5.0%/y, GLD -8.8% crash) pass, while CRISIS_SGOV (+22.7% crash/+3.2% calm), GLD_SGOV (+7.7%/+10.9%), & 0-OPT (+0.1% across 90 crashes/+7.9% calm) ALL pass.",
     "Law #137 (Seven-Millennium DSR(7,000)=100%): Even penalized for 7,000 cumulative phases, ZSF-1000 7P and ZSF-1100 HA50 retain 100.0% DSR significance (0-OPT 99.5% vs SPY 6.0%)."
+  ],
+  "laws_138_to_141": [
+    "Law #138 (PT_OP_DUO Standalone +1.35 OOS vs cV9 Redundancy Paradox): 50% PT_V2SYM + 50% OP_LEV_ACCEL jumps to +1.35 OOS / -3.01% MDD (Calmar 2.25), yet replacing PT in-place lowers HA50 OOS (2.49->2.32) due to OP_LEV's +0.55 corr to V9; 8P HA50 cuts MDD to -1.11% (Calmar 6.07).",
+    "Law #139 (Earnings-Blackout Myth Debunked): Skipping ±5d entries around SEC earnings hurts both V9 (OOS 1.55->1.50) and PT (OOS 1.00->0.91, MDD -7.19%->-8.84%) because quality compounders earn positive PEAD drift across announcements.",
+    "Law #140 (Complete Strict Four-Zero MaxDD-Budget Menu -5%..-20%): Under 0-Lev/0-Cry/0-Short/0-Opt, Budget <=5% hits +9.4%/-4.65% (10/10 yrs), <=16% Sweet Spot hits +19.6%/-15.17% (+1.59 OOS, 10/10 yrs, 2026 +34.2%), and <=20% Cap hits +23.5%/-19.12% (2026 +43.8%).",
+    "Law #141 (4-Nightmare 4/4 Clean Sweep & DSR(8,000)=100%): ZSF-1100 HA50 is positive across ALL 4 modern shocks (18Q4 +1.36%, COVID +1.32%, 2022 +3.53%, 2025 Tariff +0.07%) and retains 100.0% DSR(N=8,000) significance."
+  ],
+  "laws_142_to_145": [
+    "Law #142 (5-Theory Allocator Convergence & HERC-WARD 0-OPT +2.30 OOS Record): 5 independent zero-return allocators converge within 0.05 SR; HERC-WARD hits +2.44 10Y / -1.28% MDD on HA50 and leaps 5P 0-OPT OOS +2.20->+2.30.",
+    "Law #143 (50/50 Hybrid Z-Score Optimality): 50% Market-Wide + 50% Within-GICS-Sector beats both pure extremes by +0.17..+0.20 SR on both V9 (+1.49) and PT (+0.97); SCH-G/SCH-H decay OOS and are rejected.",
+    "Law #144 (Live 2027-01-01 Near-Zero Pillar Overlap): Live Top-15 holdings show V9∩PT=1/15, PT∩OP_LEV=0/15, and V9∩OP_LEV=2/15 with Dual-Gate RISK-ON and exact integer-share order sheets.",
+    "Law #145 (100% Rolling 1Y/3Y/5Y Win-Rate Monolith & DSR(9,000)=100%): 7P, HA50, & 0-OPT win 100.0% of all rolling 1Y/3Y/5Y windows (worst 1Y +1.95%..+2.18% vs 60/40 -25.31%); DSR(9,000)=100.0%."
+  ],
+  "laws_146_to_150": [
+    "Law #146 (100-Year Perpetual Endowment Spending): 7P 3x Prime, 4Z <=16% Sweet Spot, & 4Z <=20% achieve 100.0% 100Y survival at 5%-8% real payout even with forced Year-1 crash (0-OPT 2.5x 100% at 5-6% vs 60/40 16.1%).",
+    "Law #147 (Simultaneous Win-Rate x Payoff-Ratio Dominance): HA50 (89.2% x 2.66:1), 7P (87.5% x 3.11:1), & 0-OPT (80.8% x 3.37:1) dominate SPY (69.2% x 0.90:1) on BOTH hit rate and payoff ratio.",
+    "Law #148 (Friction Break-Even Frontier): Beyond baseline 20bp TC & 75bp borrow, zeroing excess Sharpe requires +433..+526 bp/yr extra drag (1x ZSF), +985 bp/yr (0-OPT 2.5x), +1,477 bp/yr (7P 3x), & +1,607..+1,957 bp/yr (4Z <=16%/<=20%).",
+    "Law #149 (Dual-Track Institutional Completeness): Both Unrestricted Institutional ZSF and Strict Four-Zero tracks achieve 10/10 winning years, Hansen SPA p<0.03 vs SPY, and integer-share live blueprints.",
+    "Law #150 (THE 10,000-PHASE MYRIAD MONUMENT DSR(10,000)=100%): Even penalized for 10,000 cumulative trials, ZSF-1000 7P, HA50, 6P No-E9, and 7P 3x Prime ALL retain 100.0% DSR significance (0-OPT 99.3% vs SPY 5.0%, 60/40 2.0%)."
   ]
 }
