@@ -1,6 +1,6 @@
 {
   "schema": "options_intel.v1",
-  "generated_at": "2026-12-31T09:21:50Z",
+  "generated_at": "2026-12-31T09:28:56Z",
   "asof_date": "2026-12-31",
   "read_only_signal": true,
   "opex": {
@@ -38,7 +38,7 @@
       {
         "ticker": "UUP",
         "iv_skew_pct": 9.67,
-        "pcr_oi": 1.11,
+        "pcr_oi": 1.08,
         "signal_zh": "看跌偏斜陡峭 (+9.7%) · 机构抢购尾部保险 · Put Wall 支撑 $27 / Max Pain $30 / Call Wall 阻力 $30"
       },
       {
@@ -50,7 +50,7 @@
       {
         "ticker": "XLRE",
         "iv_skew_pct": 9.23,
-        "pcr_oi": 2.9,
+        "pcr_oi": 2.91,
         "signal_zh": "看跌偏斜陡峭 (+9.2%) · 机构抢购尾部保险 · Put Wall 支撑 $43 / Max Pain $43 / Call Wall 阻力 $44"
       }
     ],
@@ -312,8 +312,8 @@
       "atm_iv_pct": 17.75,
       "implied_move_pct": 3.6,
       "pcr_volume": 0.28,
-      "pcr_oi": 2.9,
-      "call_oi": 7528,
+      "pcr_oi": 2.91,
+      "call_oi": 7524,
       "put_oi": 21858,
       "iv_skew_pct": 9.23,
       "call_wall": 44.0,
@@ -331,9 +331,9 @@
       "atm_iv_pct": 7.43,
       "implied_move_pct": 1.51,
       "pcr_volume": 0.44,
-      "pcr_oi": 1.11,
+      "pcr_oi": 1.08,
       "call_oi": 11186,
-      "put_oi": 12448,
+      "put_oi": 12057,
       "iv_skew_pct": 9.67,
       "call_wall": 30.0,
       "put_wall": 27.0,
@@ -352,7 +352,7 @@
       "pcr_volume": 0.06,
       "pcr_oi": 6.57,
       "call_oi": 4583,
-      "put_oi": 30131,
+      "put_oi": 30127,
       "iv_skew_pct": 5.28,
       "call_wall": 84.0,
       "put_wall": 81.0,
@@ -387,7 +387,7 @@
       "dte": 22,
       "atm_iv_pct": 51.77,
       "implied_move_pct": 12.71,
-      "pcr_volume": 0.17,
+      "pcr_volume": 0.18,
       "pcr_oi": 0.53,
       "call_oi": 1913,
       "put_oi": 1008,
@@ -444,7 +444,7 @@
       "dte": 22,
       "atm_iv_pct": 30.88,
       "implied_move_pct": 7.58,
-      "pcr_volume": 1.18,
+      "pcr_volume": 1.21,
       "pcr_oi": 1.32,
       "call_oi": 71,
       "put_oi": 94,
@@ -485,7 +485,7 @@
       "pcr_volume": 0.04,
       "pcr_oi": 0.39,
       "call_oi": 16470,
-      "put_oi": 6395,
+      "put_oi": 6390,
       "iv_skew_pct": -3.01,
       "call_wall": 90.0,
       "put_wall": 82.5,

@@ -1,6 +1,6 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2026-12-31T09:21:52Z",
+  "generated_at": "2026-12-31T09:28:58Z",
   "asof_date": "2026-12-30",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
@@ -42,7 +42,7 @@
       {
         "ticker": "UUP",
         "iv_skew_pct": 9.67,
-        "pcr_oi": 1.11,
+        "pcr_oi": 1.08,
         "signal_zh": "看跌偏斜陡峭 (+9.7%) · 机构抢购尾部保险 · Put Wall 支撑 $27 / Max Pain $30 / Call Wall 阻力 $30"
       },
       {
@@ -54,7 +54,7 @@
       {
         "ticker": "XLRE",
         "iv_skew_pct": 9.23,
-        "pcr_oi": 2.9,
+        "pcr_oi": 2.91,
         "signal_zh": "看跌偏斜陡峭 (+9.2%) · 机构抢购尾部保险 · Put Wall 支撑 $43 / Max Pain $43 / Call Wall 阻力 $44"
       }
     ],
@@ -100,10 +100,10 @@
       "rating": "OVERWEIGHT",
       "rating_zh": "超配 / 强势",
       "bull_thesis_zh": "现役 X16_THERM 实盘持仓 63.7%；价格稳居 200 日年线上方，中长期趋势健康；63日动量 +4.1%（相对 SPY +8.5%）",
-      "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 7.43% · PCR(OI) 1.11",
+      "bear_risk_zh": "近期除息 2026-12-21 ($0.7132/股，派息日 2026-12-28)，注意未复权现价跳空；期权 ATM IV 7.43% · PCR(OI) 1.08",
       "options_snapshot": {
         "atm_iv_pct": 7.43,
-        "pcr_oi": 1.11,
+        "pcr_oi": 1.08,
         "put_wall": 27.0,
         "call_wall": 30.0
       }
