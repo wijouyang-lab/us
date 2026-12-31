@@ -1,7 +1,25 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T07:21:31Z",
+  "generated_at": "2026-12-31T07:36:43Z",
   "market_news": [
+    {
+      "headline": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTVpucy1uMWxGRkFKOWg5QlRoN1hteWhaakMwTFZlYjN0b2J4YUcwQVppSlp0Z2pSVFBKejdXX1lYc1VfNERyUWZ4cW12YWMxU1dIeDduRnNaTVdOQndsRVlGNk01NzF4a1F6NFk0LWdUT3dLOFpPMUlxY1QzVUMybFNMMUpPU09JSVk2dk11UHV6aWVE?oc=5",
+      "datetime": 1798700700,
+      "summary": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap Bloomberg.com",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "亚洲股市下跌，伊朗报告布伦特原油上涨：市场总结",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
+    },
     {
       "headline": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
       "source": "The Motley Fool",
@@ -38,24 +56,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
-    },
-    {
-      "headline": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTVpucy1uMWxGRkFKOWg5QlRoN1hteWhaakMwTFZlYjN0b2J4YUcwQVppSlp0Z2pSVFBKejdXX1lYc1VfNERyUWZ4cW12YWMxU1dIeDduRnNaTVdOQndsRVlGNk01NzF4a1F6NFk0LWdUT3dLOFpPMUlxY1QzVUMybFNMMUpPU09JSVk2dk11UHV6aWVE?oc=5",
-      "datetime": 1798696631,
-      "summary": "Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap Bloomberg.com",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "亚洲股市下跌，伊朗报告布伦特原油上涨：市场总结",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
     },
     {
       "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
@@ -363,24 +363,6 @@
       ]
     },
     {
-      "headline": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
-      "source": "Santa Maria Times",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPX0E1d2Q3R3d1d3FqV2toRW1iaFVBbDMtc0ROdHBVcktDNnFod0xiX0pvUFdfbXdjU25PTzVYYXFidzQwMVNGRmtJdmlrbm5TOF9XX0Q2dUYtckplaW01ZFVFV0pzVzdHQkxGU1FUa0tXMzdPU3pJOUVKY0EyWnp1MFc3VnZJX25NbEdnVGd2VVhCQi1DUnNZMEFwUjlhYzlydFdQRVdMSFpSQkpXY1FYUXk2bEtCMFdNQXlFOV9tc2hyUE5PaDc0ODRLXzNnc2NUUXhiQTQ0UmE2UEItTGlEdlAwOWNJZV9DTTQxUVFzZzJRQQ?oc=5",
-      "datetime": 1798665540,
-      "summary": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day Santa Maria Times",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着美国股市连续第三天下跌，华尔街在 2026 年最后阶段的损失不断扩大",
-      "sector_impacts": [
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bearish",
-          "reason": "金融/券商利空承压"
-        }
-      ]
-    },
-    {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
       "source": "The New York Times",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQODZSNG42amVNQUpZcTdmN0FRNHF1RmQ0YkN5QWNPcDBJUXRSbnRjcnR5b1oyTzE4TjZjSzVOS2ZhYndCNzJVaVBxVkRYb2Z3Tm1XY090TlJxSzRfTmZ5cW8wWUEtYjBOMERvNTV4dThJMldtZldHNDUyd0ZFNDJyd1NvSnBZT2lFam9qUTVR?oc=5",
@@ -389,6 +371,17 @@
       "sentiment": "bullish",
       "market_relevant": true,
       "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
+      "datetime": 1798665199,
+      "summary": "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap Bloomberg.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "随着美联储会议纪要临近，股市临近年底：市场总结",
       "sector_impacts": []
     },
     {
@@ -1057,8 +1050,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 6,
-        "bearish_count": 4,
-        "net_score": 2,
+        "bearish_count": 3,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -1251,8 +1244,8 @@
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 6,
-        "bearish_count": 4,
-        "net_score": 2,
+        "bearish_count": 3,
+        "net_score": 3,
         "sample_headlines": [
           {
             "dir": "bullish",
