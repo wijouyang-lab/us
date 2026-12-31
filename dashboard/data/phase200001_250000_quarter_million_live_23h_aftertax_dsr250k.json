@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "phases": "200001-250000",
+    "cumulative_phases": 250000,
+    "runtime_sec": 3.1
+  },
+  "block1_live_2027_4z2027e_sheet": {
+    "as_of_date": "2026-12-30",
+    "vix": 15.6,
+    "vix3m": 18.36,
+    "vix_backwardation": false,
+    "hyg_lqd_ratio": 0.7413,
+    "hyg_lqd_sma63": 0.741,
+    "credit_stress": false,
+    "double_confirmation_state": "RISK_ON_100PCT",
+    "gld_126d_mom_pct": -11.22,
+    "comm6_126d_mom_pct": {
+      "GLD": -11.22,
+      "SLV": -29.6,
+      "USO": 31.21,
+      "DBC": 6.12,
+      "DBB": -12.24,
+      "DBA": -5.06
+    },
+    "comm6_top3_picks": [
+      "USO",
+      "DBC"
+    ],
+    "capital_100k_sleeves_usd": {
+      "V9_LO_EQUITY_15STOCKS": 40000.0,
+      "SGOV_GATE_RESERVE": 0.0,
+      "GLD_SGOV_10V": 20000.0,
+      "CRISIS_IVP_CTA": 25000.0,
+      "COMM6_TOP3": 15000.0
+    },
+    "v9_top15_weights_pct": {}
+  },
+  "block2_23h_overnight_vs_regular": {
+    "dbl_gate_flips_10y": 68,
+    "dbl_gate_flips_per_yr": 6.8,
+    "dbl_gate_pct_days_riskoff": 5.0,
+    "sp500_eqw_overnight_ann_vol_pct": 11.17,
+    "sp500_eqw_intraday_ann_vol_pct": 13.64,
+    "execution_modes": {
+      "EXEC-1: Regular 9:30 ET Open (20bp RT!)": {
+        "is_sr": 1.46,
+        "oos_sr": 1.58,
+        "full_sr": 1.52,
+        "cagr_pct": 16.89,
+        "mdd_pct": -9.33,
+        "calmar": 1.81
+      },
+      "EXEC-2: Patient T+2 Regular Open (Late!)": {
+        "is_sr": 1.49,
+        "oos_sr": 1.53,
+        "full_sr": 1.51,
+        "cagr_pct": 16.87,
+        "mdd_pct": -7.98,
+        "calmar": 2.11
+      },
+      "EXEC-3: 23h Overnight Thin Book (60bp)": {
+        "is_sr": 1.39,
+        "oos_sr": 1.55,
+        "full_sr": 1.47,
+        "cagr_pct": 16.42,
+        "mdd_pct": -9.54,
+        "calmar": 1.72
+      },
+      "EXEC-4: 23h Panic Spread (120bp RT)": {
+        "is_sr": 1.29,
+        "oos_sr": 1.51,
+        "full_sr": 1.4,
+        "cagr_pct": 15.7,
+        "mdd_pct": -9.87,
+        "calmar": 1.59
+      }
+    }
+  },
+  "block3_and_4_underwater_aftertax_dsr250k": {
+    "4Z-2027E DblConf (Strict 4-Zero King)": {
+      "full_sr": 1.52,
+      "max_underwater_days": 192,
+      "pct_days_within_1pct_ath": 51.1,
+      "pct_days_within_3pct_ath": 80.5,
+      "ira_10y_usd": 473939.0,
+      "nra_treaty_10y_usd": 465465.0,
+      "us_taxable_10y_usd": 313304.0,
+      "nra_retention_pct": 98.2,
+      "us_tax_retention_pct": 66.1,
+      "dsr_250k_pct": 58.2
+    },
+    "4Z-16-DBL25 (Strict 4-Zero Cal 1.92)": {
+      "full_sr": 1.5,
+      "max_underwater_days": 190,
+      "pct_days_within_1pct_ath": 50.3,
+      "pct_days_within_3pct_ath": 78.4,
+      "ira_10y_usd": 536719.0,
+      "nra_treaty_10y_usd": 527229.0,
+      "us_taxable_10y_usd": 349236.0,
+      "nra_retention_pct": 98.2,
+      "us_tax_retention_pct": 65.1,
+      "dsr_250k_pct": 56.3
+    },
+    "GRAD-0CRY 30/70 (0% Opt + 0% Cry!)": {
+      "full_sr": 1.87,
+      "max_underwater_days": 156,
+      "pct_days_within_1pct_ath": 67.2,
+      "pct_days_within_3pct_ath": 95.8,
+      "ira_10y_usd": 355742.0,
+      "nra_treaty_10y_usd": 351061.0,
+      "us_taxable_10y_usd": 239825.0,
+      "nra_retention_pct": 98.7,
+      "us_tax_retention_pct": 67.4,
+      "dsr_250k_pct": 89.9
+    },
+    "6P No-E9 PURE-GLD 1.0x (0% Crypto)": {
+      "full_sr": 2.2,
+      "max_underwater_days": 96,
+      "pct_days_within_1pct_ath": 99.6,
+      "pct_days_within_3pct_ath": 100.0,
+      "ira_10y_usd": 187047.0,
+      "nra_treaty_10y_usd": 184948.0,
+      "us_taxable_10y_usd": 151553.0,
+      "nra_retention_pct": 98.9,
+      "us_tax_retention_pct": 81.0,
+      "dsr_250k_pct": 98.9
+    },
+    "7P FULL HERC | HA50-BTC 1.0x": {
+      "full_sr": 2.37,
+      "max_underwater_days": 78,
+      "pct_days_within_1pct_ath": 99.2,
+      "pct_days_within_3pct_ath": 100.0,
+      "ira_10y_usd": 188835.0,
+      "nra_treaty_10y_usd": 186718.0,
+      "us_taxable_10y_usd": 152487.0,
+      "nra_retention_pct": 98.9,
+      "us_tax_retention_pct": 80.8,
+      "dsr_250k_pct": 99.7
+    },
+    "ZSF-1000 7P 1.0x (10Y Record)": {
+      "full_sr": 2.48,
+      "max_underwater_days": 80,
+      "pct_days_within_1pct_ath": 98.6,
+      "pct_days_within_3pct_ath": 100.0,
+      "ira_10y_usd": 212565.0,
+      "nra_treaty_10y_usd": 210210.0,
+      "us_taxable_10y_usd": 165142.0,
+      "nra_retention_pct": 98.9,
+      "us_tax_retention_pct": 77.7,
+      "dsr_250k_pct": 99.9
+    },
+    "ZSF-1000 7P 3.0x Prime ($10M)": {
+      "full_sr": 2.2,
+      "max_underwater_days": 112,
+      "pct_days_within_1pct_ath": 66.6,
+      "pct_days_within_3pct_ath": 98.4,
+      "ira_10y_usd": 485872.0,
+      "nra_treaty_10y_usd": 480901.0,
+      "us_taxable_10y_usd": 291853.0,
+      "nra_retention_pct": 99.0,
+      "us_tax_retention_pct": 60.1,
+      "dsr_250k_pct": 99.0
+    },
+    "X16_THERM (Frozen Live Account #1)": {
+      "full_sr": 1.16,
+      "max_underwater_days": 217,
+      "pct_days_within_1pct_ath": 37.6,
+      "pct_days_within_3pct_ath": 67.0,
+      "ira_10y_usd": 356207.0,
+      "nra_treaty_10y_usd": 350581.0,
+      "us_taxable_10y_usd": 245871.0,
+      "nra_retention_pct": 98.4,
+      "us_tax_retention_pct": 69.0,
+      "dsr_250k_pct": 18.0
+    },
+    "SPY (Passive US Benchmark)": {
+      "full_sr": 0.7,
+      "max_underwater_days": 488,
+      "pct_days_within_1pct_ath": 40.6,
+      "pct_days_within_3pct_ath": 58.8,
+      "ira_10y_usd": 385345.0,
+      "nra_treaty_10y_usd": 377755.0,
+      "us_taxable_10y_usd": 300294.0,
+      "nra_retention_pct": 98.0,
+      "us_tax_retention_pct": 77.9,
+      "dsr_250k_pct": 0.9
+    }
+  }
+}
