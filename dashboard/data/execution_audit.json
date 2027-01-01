@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T21:16:11+00:00",
-  "session_date_ny": "2026-12-31",
+  "generated_at": "2027-01-01T14:41:03+00:00",
+  "session_date_ny": "2027-01-01",
   "execution_quality": {
     "rebalance_orders_seen": 2,
     "filled_count": 2,
@@ -10,11 +10,11 @@
     "mean_collar_improvement_bps": 27.3,
     "weighted_arrival_slippage_bps": 7.2,
     "rolling_mean_slippage_bps": 6.7,
-    "sessions_tracked": 17
+    "sessions_tracked": 18
   },
   "kill_switch_audit": {
     "current_status": "ARMED_OK",
-    "sessions_audited": 6,
+    "sessions_audited": 7,
     "triggers_total": 0,
     "last_reasons": []
   },
@@ -94,6 +94,15 @@
     {
       "session_date": "2026-12-31",
       "checked_at": "2026-12-31T21:16:08+00:00",
+      "kill_switch_triggered": false,
+      "kill_switch_reasons": [],
+      "macro_shock_active": false,
+      "execution_mode": "limit",
+      "blocked_actions_count": 0
+    },
+    {
+      "session_date": "2027-01-01",
+      "checked_at": "2027-01-01T14:40:59+00:00",
       "kill_switch_triggered": false,
       "kill_switch_reasons": [],
       "macro_shock_active": false,

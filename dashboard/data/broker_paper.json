@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T22:28:01+00:00",
-  "session_date_ny": "2026-12-31",
+  "generated_at": "2027-01-01T14:40:59+00:00",
+  "session_date_ny": "2027-01-01",
   "broker": "alpaca_paper",
   "is_paper": true,
   "market_open": false,
@@ -28,8 +28,8 @@
       "equity_drift": {
         "ok": true,
         "csv_equity": 49836.3,
-        "broker_equity": 49875.99,
-        "dividend_adjusted_usd": 39.69,
+        "broker_equity": 49850.77,
+        "dividend_adjusted_usd": 14.47,
         "drift_pct": 0.0,
         "limit_pct": 1.5
       }
@@ -58,11 +58,11 @@
   "account": {
     "account_id": "PA3FUT9ER",
     "status": "ACTIVE",
-    "equity": 49875.99,
+    "equity": 49850.77,
     "cash": 1171.33,
-    "buying_power": 51047.32,
+    "buying_power": 51022.1,
     "initial_capital": 50000.0,
-    "return_pct": -0.25,
+    "return_pct": -0.3,
     "positions_count": 2
   },
   "guardrails": {
@@ -90,27 +90,27 @@
       "symbol": "UUP",
       "qty": 1052,
       "avg_entry_price": 30.18,
-      "current_price": 30.13,
-      "market_value": 31696.76,
-      "weight_pct": 63.55,
-      "unrealized_pl": -52.6,
-      "unrealized_plpc": -0.17,
+      "current_price": 30.12,
+      "market_value": 31686.24,
+      "weight_pct": 63.56,
+      "unrealized_pl": -63.12,
+      "unrealized_plpc": -0.2,
       "is_etf": true,
       "is_cash_proxy": false,
       "stop_policy": "ETF_BLACKSWAN_-10%",
       "open_stop_price": 27.16,
       "open_stop_qty": 1052,
-      "stop_cushion_pct": 9.86
+      "stop_cushion_pct": 9.83
     },
     {
       "symbol": "SHY",
       "qty": 210,
       "avg_entry_price": 81.33,
-      "current_price": 80.99,
-      "market_value": 17007.9,
-      "weight_pct": 34.1,
-      "unrealized_pl": -71.4,
-      "unrealized_plpc": -0.42,
+      "current_price": 80.92,
+      "market_value": 16993.2,
+      "weight_pct": 34.09,
+      "unrealized_pl": -86.1,
+      "unrealized_plpc": -0.5,
       "is_etf": true,
       "is_cash_proxy": true,
       "stop_policy": "CASH_EXEMPT",
@@ -171,8 +171,8 @@
   ],
   "last_run_actions": [
     {
-      "action": "SYNC_ONLY",
-      "detail": "Read-only broker state refresh"
+      "action": "SKIP_MARKET_CLOSED",
+      "detail": "US market closed on 2027-01-01; no orders submitted"
     }
   ]
 }
