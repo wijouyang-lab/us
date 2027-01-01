@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-01T22:36:36Z",
+  "generated_at": "2027-01-01T22:51:36Z",
   "market_news": [
     {
       "headline": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022",
@@ -76,23 +76,6 @@
       "market_relevant": true,
       "headline_cn": "OpenAI、Anthropic、Google、Meta 和其他人工智能公司将受到纽约 RAISE 法案的监管，该法案于 1 月 1 日生效",
       "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTEhUckhPaXczbVdXeFdfbmJUdXlWWXdLejFpT2d6a3FHODM4OWFNS2VQTFdsY2M2b0RLYmJydmJMYnhIVTBjZGVyR3dmVG8wRloyUk84Z2hLYkFVQTdYdVBZR2lDTTY3UUNadjFlX18ySWlHLW5YdmZTY0p4a2MzVHJGbE9TTDdKcjFUU3ZQdjFWanlScWJQSUg4akJNaDF6dGlMZ1NWeFBINnNvdlZZZkJTVjBNaXJnTm5FSVVLRzhKbjRlWmVQRVVCc0dhOFBDN0RfQVRUUTR0cnRIREhV?oc=5",
-      "datetime": 1798819656,
-      "summary": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus Stocktwits",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
     },
     {
       "headline": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market",
@@ -193,6 +176,17 @@
           "reason": "通信/互联网利空承压"
         }
       ]
+    },
+    {
+      "headline": "S&P 500 Snapshot: Index Posts 6.1% Annual Gain",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYVNQUXllTUpCWHl6a3J3YU9VcUFqMERnbEhja0FaTThSTW4weFlJNGZ0MHZrRk1xbTRPcEwwN0tIbi1mRGM2cnoxQi04bkxEUm5IOFM5QUMwSHowVU9lTEJUTnZySThDNGc2a2lLLUdGd3paa3U1ZXF1WWx6UjdFT3hyZklsMXoyQ1JEZkJfN0NMVTBBdnc?oc=5",
+      "datetime": 1798801500,
+      "summary": "S&P 500 Snapshot: Index Posts 6.1% Annual Gain Seeking Alpha",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数快照：该指数年涨幅为 6.1%",
+      "sector_impacts": []
     },
     {
       "headline": "China's BYD posts weakest sales growth in six years as competition intensifies",
@@ -813,30 +807,6 @@
         ]
       },
       {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 3,
-        "bearish_count": 2,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST ",
-            "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bullish",
-            "title": "自蒂姆·库克 (Tim Cook) 卸任以来，苹果股价跑赢标准普尔 500 指数 12 点",
-            "reason": "科技/半导体利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 2,
@@ -923,15 +893,10 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 3,
+        "bullish_count": 2,
         "bearish_count": 2,
-        "net_score": 1,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST ",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
@@ -941,6 +906,11 @@
             "dir": "bullish",
             "title": "自蒂姆·库克 (Tim Cook) 卸任以来，苹果股价跑赢标准普尔 500 指数 12 点",
             "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bullish",
+            "title": "Alphabet 盈利弱于预期，标准普尔 500 指数和纳斯达克期货下跌，重新引发人工智能支出担忧——GOOGL、MSFT、ORCL、NVD",
+            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
