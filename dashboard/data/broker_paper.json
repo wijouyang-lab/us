@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T14:40:59+00:00",
+  "generated_at": "2027-01-01T21:16:09+00:00",
   "session_date_ny": "2027-01-01",
   "broker": "alpaca_paper",
   "is_paper": true,
@@ -171,8 +171,8 @@
   ],
   "last_run_actions": [
     {
-      "action": "SKIP_MARKET_CLOSED",
-      "detail": "US market closed on 2027-01-01; no orders submitted"
+      "action": "SYNC_ONLY",
+      "detail": "Read-only broker state refresh"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "schema": "multi_school_broker_arena.v1",
-  "generated_at": "2027-01-01T14:41:01.598142+00:00",
+  "generated_at": "2027-01-01T21:16:11.654192+00:00",
   "asof_date": "2027-01-01",
-  "mode": "execute",
+  "mode": "sync_only",
   "accounts": [
     {
       "slot": "ACCT1_X16_THERM_LIVE",
@@ -138,7 +138,7 @@
       "status_zh": "🟢 Alpaca 纸盘实盘联机",
       "account_id": "PA38PWKHT",
       "inception_date": "2026-12-28",
-      "rebal_reason": "MARKET_CLOSED_SYNC_ONLY",
+      "rebal_reason": "SYNC_ONLY",
       "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 49187.11,
@@ -856,7 +856,7 @@
         }
       ],
       "recent_actions": [],
-      "execution_note_zh": "独立纸盘账户 PA38PWKHT · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: execute / MARKET_CLOSED_SYNC_ONLY）"
+      "execution_note_zh": "独立纸盘账户 PA38PWKHT · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     },
     {
       "slot": "ACCT3_MUNGER_CANNIBAL",
@@ -882,7 +882,7 @@
       "status_zh": "🟢 Alpaca 纸盘实盘联机",
       "account_id": "PA3RA4G25",
       "inception_date": "2026-12-28",
-      "rebal_reason": "MARKET_CLOSED_SYNC_ONLY",
+      "rebal_reason": "SYNC_ONLY",
       "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 49188.36,
@@ -1765,7 +1765,7 @@
         }
       ],
       "recent_actions": [],
-      "execution_note_zh": "独立纸盘账户 PA3RA4G25 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: execute / MARKET_CLOSED_SYNC_ONLY）"
+      "execution_note_zh": "独立纸盘账户 PA3RA4G25 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     },
     {
       "slot": "ACCT4_EW6_ALLWEATHER",
@@ -1791,7 +1791,7 @@
       "status_zh": "🟢 Alpaca 纸盘实盘联机",
       "account_id": "PA39TISZ9",
       "inception_date": "2026-12-29",
-      "rebal_reason": "MARKET_CLOSED_SYNC_ONLY",
+      "rebal_reason": "SYNC_ONLY",
       "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 49867.07,
@@ -2974,7 +2974,7 @@
         }
       ],
       "recent_actions": [],
-      "execution_note_zh": "独立纸盘账户 PA39TISZ9 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: execute / MARKET_CLOSED_SYNC_ONLY）"
+      "execution_note_zh": "独立纸盘账户 PA39TISZ9 · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     },
     {
       "slot": "ACCT5_MIN_CORR_ALPHA",
@@ -3000,7 +3000,7 @@
       "status_zh": "🟢 Alpaca 纸盘实盘联机",
       "account_id": "PA3TN7JFL",
       "inception_date": "2026-12-29",
-      "rebal_reason": "MARKET_CLOSED_SYNC_ONLY",
+      "rebal_reason": "SYNC_ONLY",
       "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 49601.03,
@@ -3751,7 +3751,7 @@
         }
       ],
       "recent_actions": [],
-      "execution_note_zh": "独立纸盘账户 PA3TN7JFL · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: execute / MARKET_CLOSED_SYNC_ONLY）"
+      "execution_note_zh": "独立纸盘账户 PA3TN7JFL · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     },
     {
       "slot": "ACCT6_GREENBLATT_MAGIC",
@@ -3777,7 +3777,7 @@
       "status_zh": "🟢 Alpaca 纸盘实盘联机",
       "account_id": "PA3AS6E8R",
       "inception_date": "2026-12-29",
-      "rebal_reason": "MARKET_CLOSED_SYNC_ONLY",
+      "rebal_reason": "SYNC_ONLY",
       "market_open": false,
       "initial_equity_usd": 50000.0,
       "equity_usd": 48961.53,
@@ -4660,7 +4660,7 @@
         }
       ],
       "recent_actions": [],
-      "execution_note_zh": "独立纸盘账户 PA3AS6E8R · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: execute / MARKET_CLOSED_SYNC_ONLY）"
+      "execution_note_zh": "独立纸盘账户 PA3AS6E8R · 严格 1.0x 整数股 + -15% GTC 硬止损（本次模式: sync_only / SYNC_ONLY）"
     }
   ],
   "history_sessions": 5
