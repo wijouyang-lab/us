@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T05:20:59Z",
+  "generated_at": "2027-01-01T05:36:02Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,14 +17,14 @@
   },
   "tag_counts": {
     "关税贸易": 12,
-    "白宫财政": 13,
+    "白宫财政": 14,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
   "high_impact_count": 23,
   "zh_translated_count": 48,
-  "zh_newly_translated": 0,
+  "zh_newly_translated": 1,
   "count": 48,
   "items": [
     {
@@ -76,6 +76,22 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "AP News",
+      "title": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech - AP News",
+      "summary": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech AP News",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc3VMS1RpaVBfQ1NWYmJKSmRTZHRlOXhQVVhKQzdHNzRwQURqb0hEazZleldxWmJTTjBQMTBJVUNDQTBoc2NPNUtWUjZwb3JPSklHRUxFdWs0WWktSk12UFlPeFlKYWZKWk5CME1NZUpPSDZUc2RlTmN4ZTZaTlJ4VXZaanFPQzA?oc=5",
+      "published_at": "2026-12-31T17:51:00Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普对铜征收 15% 的关税，可能会增加住房和科技行业的通胀压力 - 美联社新闻"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "CNBC",
       "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff - CNBC",
       "summary": "Copper prices jump the most since July 2025 after Trump’s 15% tariff CNBC",
@@ -88,22 +104,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅 - CNBC"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Financial Times",
-      "title": "Copper surges after Trump imposes new tariff - Financial Times",
-      "summary": "Copper surges after Trump imposes new tariff Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
-      "published_at": "2026-12-31T04:26:46Z",
-      "date": "2026-12-31",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
     },
     {
       "category": "fed_monetary",
@@ -119,6 +119,22 @@
       ],
       "impact": "high",
       "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Hill",
+      "title": "Trump signs documents imposing 100 percent tariff on anthracite coal - The Hill",
+      "summary": "Trump signs documents imposing 100 percent tariff on anthracite coal The Hill",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYzRLSnV6c2NRaGhpclJpRC1BdkVkS1l5N2tpMm1FMWtORzlLcHBHdlJNRnYzcE9NZ3hJdXdsUmRmaUlYM0tqSXBiTzVzSG5sYTAwdTVfMkdITm11UjRiN0htRVFXZUEwdWN1ZHZ3UDg0N1RtMmdQVTJsUEhWZkFoTkJScGtob2hEUXR6ajVVWGxGODZT0gGaAUFVX3lxTE9NLXdCOWNEWUFpN3VVdEppTEhfcXRCUlVKVC1PR1hvRWdGMWpqSm1fVTQ2OEVqeVlXMmFZVUwtT3dBTW0wVjZraEdzZEh6Q192UFB1Rk5GZnpXaW1OeEo4LVRaOWgwYkRHUkxHend2WDZtTzY0a1dSV2wtbzBvSkFtT3hSRC16LTN3Z0h6ZW5McDdTYWh6NWE4R0E?oc=5",
+      "published_at": "2026-12-25T00:38:00Z",
+      "date": "2026-12-25",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普签署文件对无烟煤征收 100% 关税 - The Hill"
     },
     {
       "category": "whitehouse_tariff",
@@ -273,21 +289,6 @@
       ],
       "impact": "high",
       "title_zh": "索尼击败了寻求分享特朗普关税退款的消费者诉讼 - 路透中文网"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "National Association of Home Builders | NAHB",
-      "title": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes - National Association of Home Builders | NAHB",
-      "summary": "NAHB, Coalition Urge Administration to Delay Jan. 1 Tariff Hikes National Association of Home Builders | NAHB",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50QTNLTUJwWVUwWnc0MHhKTlphRjFYd3RTQzVQTm9kZTZFSTVwUUxyUV9jSm5nQWNhYnNjTkJlNXpRM01TbmlCcU9KUXpQWWVCakVCcWIxQjA0QQ?oc=5",
-      "published_at": "2026-12-18T22:00:06Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易"
-      ],
-      "impact": "high",
-      "title_zh": "NAHB 联盟敦促政府推迟 1 月 1 日加息 - 全国住宅建筑商协会NAHB"
     },
     {
       "category": "sec_regulatory",
