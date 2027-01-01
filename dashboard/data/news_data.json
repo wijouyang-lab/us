@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-01T22:51:36Z",
+  "generated_at": "2027-01-01T23:06:38Z",
   "market_news": [
     {
       "headline": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022",
@@ -76,6 +76,23 @@
       "market_relevant": true,
       "headline_cn": "OpenAI、Anthropic、Google、Meta 和其他人工智能公司将受到纽约 RAISE 法案的监管，该法案于 1 月 1 日生效",
       "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTEhUckhPaXczbVdXeFdfbmJUdXlWWXdLejFpT2d6a3FHODM4OWFNS2VQTFdsY2M2b0RLYmJydmJMYnhIVTBjZGVyR3dmVG8wRloyUk84Z2hLYkFVQTdYdVBZR2lDTTY3UUNadjFlX18ySWlHLW5YdmZTY0p4a2MzVHJGbE9TTDdKcjFUU3ZQdjFWanlScWJQSUg4akJNaDF6dGlMZ1NWeFBINnNvdlZZZkJTVjBNaXJnTm5FSVVLRzhKbjRlWmVQRVVCc0dhOFBDN0RfQVRUUTR0cnRIREhV?oc=5",
+      "datetime": 1798819656,
+      "summary": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus Stocktwits",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market",
@@ -208,17 +225,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "今日股市 - 标准普尔 500 指数、行业和主要走势",
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 at 9,000 or a crash to 6,000: Freedom Broker’s Scenarios for 2027",
-      "source": "Oninvest",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT09VT21qdkxnUTFqY25mcnAyQ3Q4T09fc0JHR3EtUmZUaVNsTFd1OE5mc1l5SWtSX0h1OXhPR0doN3ZLZ1lBTnYtb1hVR256SUlXOEpKOFIwYWM1Z0NVNjRMUkFFanpjcENKYi1mVzNwZ05WS1pZbXQxUlVYNGUtNEtCLXN5QWlPczN5dS1PVzRJSDhuNDJmSkY2bjk2aWtYVVkzckNUUXg1S2Y1VWRISE1R?oc=5",
-      "datetime": 1798797660,
-      "summary": "S&P 500 at 9,000 or a crash to 6,000: Freedom Broker’s Scenarios for 2027 Oninvest",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数涨至 9,000 点或跌至 6,000 点：自由经纪人的 2027 年情景",
       "sector_impacts": []
     },
     {
@@ -807,6 +813,30 @@
         ]
       },
       {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 3,
+        "bearish_count": 2,
+        "net_score": 1,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST ",
+            "reason": "科技/半导体利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
+            "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bullish",
+            "title": "自蒂姆·库克 (Tim Cook) 卸任以来，苹果股价跑赢标准普尔 500 指数 12 点",
+            "reason": "科技/半导体利好催化"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 2,
@@ -893,10 +923,15 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 2,
+        "bullish_count": 3,
         "bearish_count": 2,
-        "net_score": 0,
+        "net_score": 1,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST ",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
@@ -906,11 +941,6 @@
             "dir": "bullish",
             "title": "自蒂姆·库克 (Tim Cook) 卸任以来，苹果股价跑赢标准普尔 500 指数 12 点",
             "reason": "科技/半导体利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "Alphabet 盈利弱于预期，标准普尔 500 指数和纳斯达克期货下跌，重新引发人工智能支出担忧——GOOGL、MSFT、ORCL、NVD",
-            "reason": "AI 算力与半导体资本开支扩张"
           }
         ]
       },
