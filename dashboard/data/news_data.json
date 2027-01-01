@@ -1,18 +1,7 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-01T12:36:48Z",
+  "generated_at": "2027-01-01T12:51:33Z",
   "market_news": [
-    {
-      "headline": "META_TITLE_QUOTE",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
-      "datetime": 1798803156,
-      "summary": "META_TITLE_QUOTE Yahoo Finance",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "META_TITLE_QUOTE",
-      "sector_impacts": []
-    },
     {
       "headline": "10 Stock Market Predictions for 2027",
       "source": "The Motley Fool",
@@ -54,6 +43,24 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
+    },
+    {
+      "headline": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall",
+      "source": "Coinpaper",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZDNfLWpXaTVQb3pKUmk3WG1PVThKUWc1WGJDZ1VWQnJZeGZ4bFdGSkxyUVA0QU01dW96X0RzekRNNmFsbG44aC0xWmJCM3NWS3Z0Nnd3Vy1fdC1qeF95cEtZcXVETVhwZVFOaTNoemNTOHhqWDZsbHhNSUJLcERraVlFOVJKaVBNX1hsV3BTOGpweG5WbWl0Ukw1QlVSb2JlTkFjYTdn?oc=5",
+      "datetime": 1798796547,
+      "summary": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall Coinpaper",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
@@ -859,9 +866,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 4,
+        "net_score": -4,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
@@ -870,11 +882,6 @@
           {
             "dir": "bearish",
             "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -928,9 +935,14 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 4,
+        "net_score": -4,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
+            "reason": "科技/半导体利空承压"
+          },
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
@@ -939,11 +951,6 @@
           {
             "dir": "bearish",
             "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
             "reason": "科技/半导体利空承压"
           }
         ]
