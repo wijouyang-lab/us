@@ -1,7 +1,18 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-01T12:28:39Z",
+  "generated_at": "2027-01-01T12:36:48Z",
   "market_news": [
+    {
+      "headline": "META_TITLE_QUOTE",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+      "datetime": 1798803156,
+      "summary": "META_TITLE_QUOTE Yahoo Finance",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "META_TITLE_QUOTE",
+      "sector_impacts": []
+    },
     {
       "headline": "10 Stock Market Predictions for 2027",
       "source": "The Motley Fool",
@@ -42,35 +53,6 @@
       "summary": "Should Invesco S&P 500 GARP ETF (SPGP) Be on Your Investing Radar? Yahoo Finance",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall",
-      "source": "Coinpaper",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZDNfLWpXaTVQb3pKUmk3WG1PVThKUWc1WGJDZ1VWQnJZeGZ4bFdGSkxyUVA0QU01dW96X0RzekRNNmFsbG44aC0xWmJCM3NWS3Z0Nnd3Vy1fdC1qeF95cEtZcXVETVhwZVFOaTNoemNTOHhqWDZsbHhNSUJLcERraVlFOVJKaVBNX1hsV3BTOGpweG5WbWl0Ukw1QlVSb2JlTkFjYTdn?oc=5",
-      "datetime": 1798796547,
-      "summary": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall Coinpaper",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
-    },
-    {
-      "headline": "Most U.S. Stocks Have Lost to Treasury Bills Since 1926. Here's Whether I Think Picking 25 of Them Beats 1 Index Fund.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQcDlpcVgwdTV6T0c3X2J2MkdNLTV6YnBUUEcxZVdrZi1BRHRYaWZlUkdKQmJNV096S0MwdmVobEFEbUdjWGgtaFgxZEF4VGtUMjBIWVB3aVdEVi1wdDNWenpDcXBIQ2hpNEl3dzJRbUNnbUE5TWV1TUFfOXpJT1BXdDk2cnlMSUluc0xsRFlLU1I4akx0Rnl4cmVKZXhGb2NmdTFfSHh1TDFBTk10aGlXbFQ4cDdaNjdUUmd5LU4zekl4SkZvdVNSb0NYUUlIUlRlQmdDOFI2SWlmNENrcVg3MGs2d01aZ2JKWWM4amxVRQ?oc=5",
-      "datetime": 1798790822,
-      "summary": "Most U.S. Stocks Have Lost to Treasury Bills Since 1926. Here's Whether I Think Picking 25 of Them Beats 1 Index Fund. The Motley Fool",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "自 1926 年以来，大多数美国股票都输给了国库券。以下是我认为选择其中 25 支指数基金是否胜过 1 支指数基金的情况。",
       "sector_impacts": []
     },
     {
@@ -413,6 +395,17 @@
           "reason": "工业/军工/航空利空承压"
         }
       ]
+    },
+    {
+      "headline": "Josh Brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/31/josh-brown-verisign-stock-breakout.html",
+      "datetime": 1798732801,
+      "summary": "Josh Brown explains Verisign’s stock breakout, how the .com and .net registry makes money and the price levels he’s watching.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "乔什·布朗 (Josh Brown) 表示，随着 2026 年结束，“收费站”股票即将爆发",
+      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -866,14 +859,9 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 4,
-        "net_score": -4,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
-            "reason": "科技/半导体利空承压"
-          },
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
@@ -882,6 +870,11 @@
           {
             "dir": "bearish",
             "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
             "reason": "科技/半导体利空承压"
           }
         ]
@@ -935,14 +928,9 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 4,
-        "net_score": -4,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "随着标准普尔 500 指数和纳斯达克指数下跌，美国股市在 2026 年结束时连续四次下跌",
-            "reason": "科技/半导体利空承压"
-          },
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
@@ -951,6 +939,11 @@
           {
             "dir": "bearish",
             "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
             "reason": "科技/半导体利空承压"
           }
         ]
