@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2026-12-31T23:51:25Z",
+  "generated_at": "2027-01-01T00:21:40Z",
   "market_news": [
     {
       "headline": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
@@ -10,7 +10,18 @@
       "summary": "The New Year's Eve vote allows Trump's proposal to move forward just before the new Democratic Congress is sworn in",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "尽管公众强烈反对，规划委员会还是批准了特朗普的华盛顿高尔夫球场项目"
+      "headline_cn": "尽管公众强烈反对，规划委员会还是批准了特朗普的华盛顿高尔夫球场项目",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 advances for 2026 despite losses in final four months",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5",
+      "datetime": 1798760858,
+      "summary": "S&P 500 advances for 2026 despite losses in final four months Reuters",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
     },
     {
       "headline": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
@@ -20,7 +31,27 @@
       "summary": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026 Boston Herald",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年"
+      "headline_cn": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "油价上行直接增厚油企盈利"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "燃油成本上涨挤压航空/物流利润"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "高油价挤压居民可选消费预算"
+        }
+      ]
     },
     {
       "headline": "Trump hikes Canada auto tariffs to 35%",
@@ -30,7 +61,27 @@
       "summary": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普将加拿大汽车关税提高至35%"
+      "headline_cn": "特朗普将加拿大汽车关税提高至35%",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "Wall Street closes 2026 with weakest gains in four years as S&P 500 logs rare losing streak",
@@ -40,7 +91,15 @@
       "summary": "Wall Street closes 2026 with weakest gains in four years as S&P 500 logs rare losing streak CEO Economy",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标普 500 指数罕见连跌，华尔街以四年来最弱涨幅结束 2026 年"
+      "headline_cn": "标普 500 指数罕见连跌，华尔街以四年来最弱涨幅结束 2026 年",
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bearish",
+          "reason": "金融/券商利空承压"
+        }
+      ]
     },
     {
       "headline": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026",
@@ -50,7 +109,8 @@
       "summary": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026 CNN",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "华尔街刚刚经历了 2022 年以来最糟糕的一年。但 2026 年市场赢家不少"
+      "headline_cn": "华尔街刚刚经历了 2022 年以来最糟糕的一年。但 2026 年市场赢家不少",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks end year on four-month losing streak for first time since 1941",
@@ -60,7 +120,8 @@
       "summary": "Stocks end year on four-month losing streak for first time since 1941 NBC Bay Area",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "股市自 1941 年以来首次连续四个月下跌"
+      "headline_cn": "股市自 1941 年以来首次连续四个月下跌",
+      "sector_impacts": []
     },
     {
       "headline": "Wall St Week Ahead Jobs data could provide early 2027 jolt for US stocks",
@@ -70,7 +131,8 @@
       "summary": "Wall St Week Ahead Jobs data could provide early 2027 jolt for US stocks Reuters",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "华尔街未来一周就业数据可能会给美国股市带来 2027 年初的震动"
+      "headline_cn": "华尔街未来一周就业数据可能会给美国股市带来 2027 年初的震动",
+      "sector_impacts": []
     },
     {
       "headline": "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day",
@@ -80,7 +142,27 @@
       "summary": "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day Nasdaq",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌"
+      "headline_cn": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "油价上行直接增厚油企盈利"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "燃油成本上涨挤压航空/物流利润"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "高油价挤压居民可选消费预算"
+        }
+      ]
     },
     {
       "headline": "Rally or Roller Coaster? What Could Make or Break Markets in 2027.",
@@ -90,7 +172,8 @@
       "summary": "Rally or Roller Coaster? What Could Make or Break Markets in 2027. The New York Times",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。"
+      "headline_cn": "拉力赛还是过山车？ 2027 年市场的成败将取决于什么。",
+      "sector_impacts": []
     },
     {
       "headline": "US stocks stumble to end 2026, down for fourth straight day",
@@ -100,7 +183,8 @@
       "summary": "US stocks stumble to end 2026, down for fourth straight day Reuters",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "美股2026年底跌跌撞撞，连续第四天下跌"
+      "headline_cn": "美股2026年底跌跌撞撞，连续第四天下跌",
+      "sector_impacts": []
     },
     {
       "headline": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed",
@@ -110,7 +194,15 @@
       "summary": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed Investor's Business Daily",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储"
+      "headline_cn": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
@@ -120,17 +212,8 @@
       "summary": "The FAA announced on Thursday that it's struck a deal with an aviation AI firm to improve air travel and modernize current infrastructure.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国联邦航空管理局 (FAA) 就人工智能公司航空航天情报公司 (Air Space Intelligence) 的潜在股权达成交易"
-    },
-    {
-      "headline": "Stock Investors Survived 2026, but Few of Their Early Assumptions Did",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZUVtTGR2cV9aemVVRGlfTEJINnJnc1gyUzc2V2I4Ui11ZXJDN0NiLTV2d25zanJDUjFPVlNMOXRROUYzR05HeTR5RGpaZThqR2hkZlVtb1BrWkl0dnFvN3VZNkxQSDdUR3RrNlRGM0JzX3NzSW91TmNQNW5nb0xubUZoelc?oc=5",
-      "datetime": 1798751300,
-      "summary": "Stock Investors Survived 2026, but Few of Their Early Assumptions Did The New York Times",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "股票投资者挺过了 2026 年，但他们早期的假设很少能挺过 2026 年"
+      "headline_cn": "美国联邦航空管理局 (FAA) 就人工智能公司航空航天情报公司 (Air Space Intelligence) 的潜在股权达成交易",
+      "sector_impacts": []
     },
     {
       "headline": "No Santa and a death cross: 2027 trading kicks off next week on tough footing",
@@ -140,7 +223,25 @@
       "summary": "Investors are bracing themselves for a rough start to the new year, until they get some clarity on a few fronts.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "没有圣诞老人和死亡十字架：2027 年交易将于下周开始，基础艰难"
+      "headline_cn": "没有圣诞老人和死亡十字架：2027 年交易将于下周开始，基础艰难",
+      "sector_impacts": []
+    },
+    {
+      "headline": "US stocks post slim gains in worst year since 2022",
+      "source": "Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTkRGdEhDR0RKdkZ1TnVZTDVVZ2xKUTVkbUtMTEtfUGh0eTgwSTJuekNTR1FrMUlJZ3N3N2tPRFlPemdqcklFbEx5cTNQbWYwMjZCN2ZVYWpHVWJVMWVKS3Y5Qy1Pa09DUWNheHlYVFdzNTdRYWFiLXRpcXdCN0NubzRRRGc?oc=5",
+      "datetime": 1798750997,
+      "summary": "US stocks post slim gains in worst year since 2022 Financial Times",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "sector_impacts": [
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "金融/券商利好催化"
+        }
+      ]
     },
     {
       "headline": "The S&P 500 gained 6% in 2026. Here's how stocks, the dollar, oil, bitcoin, and Treasury yields fared.",
@@ -150,7 +251,15 @@
       "summary": "The S&P 500 gained 6% in 2026. Here's how stocks, the dollar, oil, bitcoin, and Treasury yields fared. Business Insider",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。"
+      "headline_cn": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
     },
     {
       "headline": "Kalshi held in contempt for violating Washington state gambling law injunction",
@@ -160,7 +269,8 @@
       "summary": "The case marks the first time a prediction markets operator has been sanctioned for violating an injunction to enforce state gambling laws",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "卡尔希因违反华盛顿州赌博法禁令而被判藐视法庭"
+      "headline_cn": "卡尔希因违反华盛顿州赌博法禁令而被判藐视法庭",
+      "sector_impacts": []
     },
     {
       "headline": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
@@ -170,7 +280,15 @@
       "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "特朗普考虑重新打击伊朗，油价录得五年来最大年度涨幅"
+      "headline_cn": "特朗普考虑重新打击伊朗，油价录得五年来最大年度涨幅",
+      "sector_impacts": [
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bullish",
+          "reason": "能源/原油利好催化"
+        }
+      ]
     },
     {
       "headline": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
@@ -180,7 +298,27 @@
       "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅"
+      "headline_cn": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "出口管制/供应链摩擦承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "跨境制造与全球贸易成本上升"
+        },
+        {
+          "ticker": "XLY",
+          "name_zh": "可选消费",
+          "dir": "bearish",
+          "reason": "进口商品关税推高零售成本"
+        }
+      ]
     },
     {
       "headline": "Investor Dan Niles likes these four stocks in 2027 — and cash. Here's why",
@@ -190,7 +328,8 @@
       "summary": "Niles Investment Management founder Dan Niles recommends investors buy some three-month T-bills and pick up shares of Google, Apple, Amazon and Meta.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "投资者 Dan Niles 在 2027 年看好这四只股票，并且看好现金。这就是为什么"
+      "headline_cn": "投资者 Dan Niles 在 2027 年看好这四只股票，并且看好现金。这就是为什么",
+      "sector_impacts": []
     },
     {
       "headline": "Stocks making the biggest moves Thursday: Moderna, Freeport-McMoRan, Anthropic, United Airlines & more",
@@ -200,7 +339,8 @@
       "summary": "Follow along as CNBC highlights the biggest moves of the day.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "周四涨幅最大的股票：Moderna、Freeport-McMoRan、Anthropic、联合航空等"
+      "headline_cn": "周四涨幅最大的股票：Moderna、Freeport-McMoRan、Anthropic、联合航空等",
+      "sector_impacts": []
     },
     {
       "headline": "A way to generate extra income as Magnificent Seven stocks lose momentum",
@@ -210,7 +350,8 @@
       "summary": "Todd Gordon shares a way to generate income from tech stocks without having to predict the market's next move.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着七大股票失去动力而产生额外收入的方法"
+      "headline_cn": "随着七大股票失去动力而产生额外收入的方法",
+      "sector_impacts": []
     },
     {
       "headline": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
@@ -220,7 +361,8 @@
       "summary": "The Saudi-led coalition fighting the Houthis has discovered and removed 26 naval mines so far, said a spokesman for the coalition in a statement.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "沙特军方表示，胡塞武装在红海南部石油阻塞点部署了水雷"
+      "headline_cn": "沙特军方表示，胡塞武装在红海南部石油阻塞点部署了水雷",
+      "sector_impacts": []
     },
     {
       "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
@@ -230,7 +372,15 @@
       "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "五角大楼称，中国已演练让美军介入台湾冲突"
+      "headline_cn": "五角大楼称，中国已演练让美军介入台湾冲突",
+      "sector_impacts": [
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bullish",
+          "reason": "工业/军工/航空利好催化"
+        }
+      ]
     },
     {
       "headline": "Energy investing outlook for 2027: Four themes to watch",
@@ -240,7 +390,8 @@
       "summary": "Can solar, wind, nuclear and battery storage stocks draw buyers back in 2027? A stock screen shows how far selected shares sit below analysts’ median price targets.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "2027 年能源投资展望：值得关注的四大主题"
+      "headline_cn": "2027 年能源投资展望：值得关注的四大主题",
+      "sector_impacts": []
     },
     {
       "headline": "This Overlooked Corner of the Stock Market Beat the S&P 500 Over 35 Years. Is It Time to Buy Again?",
@@ -250,7 +401,8 @@
       "summary": "This Overlooked Corner of the Stock Market Beat the S&P 500 Over 35 Years. Is It Time to Buy Again? The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "股市这个被忽视的角落在 35 年内击败了标准普尔 500 指数。是时候再次购买了吗？"
+      "headline_cn": "股市这个被忽视的角落在 35 年内击败了标准普尔 500 指数。是时候再次购买了吗？",
+      "sector_impacts": []
     },
     {
       "headline": "New Medicaid work requirements are about to go into effect. Many states are not ready",
@@ -260,7 +412,15 @@
       "summary": "New Medicaid work requirements begin Jan. 1, and states are facing administrative challenges that could put eligible Americans' health coverage at risk.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "新的医疗补助工作要求即将生效。许多州还没有准备好"
+      "headline_cn": "新的医疗补助工作要求即将生效。许多州还没有准备好",
+      "sector_impacts": [
+        {
+          "ticker": "XLV",
+          "name_zh": "医疗健康",
+          "dir": "bearish",
+          "reason": "医疗/医药利空承压"
+        }
+      ]
     },
     {
       "headline": "Forget AI. This ETF that tracks oil shipping costs was the best trade of 2026",
@@ -270,17 +430,27 @@
       "summary": "Freight rates from the Persian Gulf to Asia exploded to more than $1 million per day in the fall as Iran escalated attacks on tankers transiting Hormuz.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易"
-    },
-    {
-      "headline": "Josh Brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
-      "source": "CNBC Investing",
-      "url": "https://www.cnbc.com/2026/12/31/josh-brown-verisign-stock-breakout.html",
-      "datetime": 1798732801,
-      "summary": "Josh Brown explains Verisign’s stock breakout, how the .com and .net registry makes money and the price levels he’s watching.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "乔什·布朗 (Josh Brown) 表示，随着 2026 年结束，“收费站”股票即将爆发"
+      "headline_cn": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "工业/军工/航空利空承压"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -685,5 +855,294 @@
       }
     ]
   },
-  "error": null
+  "error": null,
+  "sector_impact_summary": {
+    "schema": "news_sector_catalysts.v1",
+    "sectors_covered": 6,
+    "top_bullish": [
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 4,
+        "bearish_count": 1,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "油价上行直接增厚油企盈利"
+          },
+          {
+            "dir": "bullish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "油价上行直接增厚油企盈利"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
+            "reason": "能源/原油利好催化"
+          }
+        ]
+      }
+    ],
+    "top_bearish": [
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          }
+        ]
+      },
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 0,
+        "bearish_count": 4,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 4,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "新的医疗补助工作要求即将生效。许多州还没有准备好",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      }
+    ],
+    "by_sector": {
+      "XLK": {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "bullish_count": 0,
+        "bearish_count": 4,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "出口管制/供应链摩擦承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "2027 年股市展望：主要取决于人工智能、盈利、通胀——当然还有美联储",
+            "reason": "科技/半导体利空承压"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普征收 15% 关税后，铜价创 2025 年 7 月以来最大涨幅",
+            "reason": "出口管制/供应链摩擦承压"
+          }
+        ]
+      },
+      "XLC": {
+        "ticker": "XLC",
+        "name_zh": "通信服务",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLF": {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标普 500 指数罕见连跌，华尔街以四年来最弱涨幅结束 2026 年",
+            "reason": "金融/券商利空承压"
+          },
+          {
+            "dir": "bullish",
+            "title": "US stocks post slim gains in worst year since 2022",
+            "reason": "金融/券商利好催化"
+          }
+        ]
+      },
+      "XLE": {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "bullish_count": 4,
+        "bearish_count": 1,
+        "net_score": 3,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "油价上行直接增厚油企盈利"
+          },
+          {
+            "dir": "bullish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "油价上行直接增厚油企盈利"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
+            "reason": "能源/原油利好催化"
+          }
+        ]
+      },
+      "XLV": {
+        "ticker": "XLV",
+        "name_zh": "医疗健康",
+        "bullish_count": 0,
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "新的医疗补助工作要求即将生效。许多州还没有准备好",
+            "reason": "医疗/医药利空承压"
+          }
+        ]
+      },
+      "XLI": {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 1,
+        "bearish_count": 5,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "燃油成本上涨挤压航空/物流利润"
+          }
+        ]
+      },
+      "XLY": {
+        "ticker": "XLY",
+        "name_zh": "可选消费",
+        "bullish_count": 0,
+        "bearish_count": 4,
+        "net_score": -4,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
+            "reason": "高油价挤压居民可选消费预算"
+          },
+          {
+            "dir": "bearish",
+            "title": "特朗普将加拿大汽车关税提高至35%",
+            "reason": "进口商品关税推高零售成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "今日股市，12 月 31 日：2026 年最后一个交易日，石油价格飙升和铜关税震动华尔街，道指、标准普尔 500 指数和纳斯达克指数暴跌",
+            "reason": "高油价挤压居民可选消费预算"
+          }
+        ]
+      },
+      "XLP": {
+        "ticker": "XLP",
+        "name_zh": "必选消费",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLU": {
+        "ticker": "XLU",
+        "name_zh": "公用事业",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLB": {
+        "ticker": "XLB",
+        "name_zh": "原材料",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      },
+      "XLRE": {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 0,
+        "net_score": 0,
+        "sample_headlines": []
+      }
+    }
+  }
 }
