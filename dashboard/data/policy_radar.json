@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T22:06:00Z",
+  "generated_at": "2027-01-01T22:20:57Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,13 +17,13 @@
   },
   "tag_counts": {
     "关税贸易": 14,
-    "白宫财政": 14,
+    "白宫财政": 13,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
   "high_impact_count": 25,
-  "zh_translated_count": 48,
+  "zh_translated_count": 47,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
@@ -61,6 +61,21 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Prime Minister of Canada",
+      "title": "Statement by Prime Minister Carney on proposed U.S. auto tariffs - Prime Minister of Canada",
+      "summary": "Statement by Prime Minister Carney on proposed U.S. auto tariffs Prime Minister of Canada",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUEgtLUNvU21qMloyamY5eTcyeHhBekVuaHlDUXJrU2pqaVU5azU4YURhSWZNLVFTYURydWxhaFZhaUZ1cktHY2FsWHY5alBOZWVKSU1PNjVZUDhCcWx6WUNtdWgwSlRMSi1uNV85VHdIUTROdFhJYlVPRWt5X3dnRzNRd2RETzVyclRHQnM2ZHBDMUVTTmlZYjNjQktfcXA4QVhrWXNzN2ktMVU?oc=5",
+      "published_at": "2027-01-01T00:31:36Z",
+      "date": "2027-01-01",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": ""
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "NBC News",
       "title": "Trump to slap 35% tariff on Canadian cars and auto parts - NBC News",
       "summary": "Trump to slap 35% tariff on Canadian cars and auto parts NBC News",
@@ -88,22 +103,6 @@
       ],
       "impact": "high",
       "title_zh": "美国征收新关税后铜价上涨 - 华尔街日报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "Trump hits refined copper imports with 15% tariff - Reuters",
-      "summary": "Trump hits refined copper imports with 15% tariff Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
-      "published_at": "2026-12-31T18:51:58Z",
-      "date": "2026-12-31",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普对精炼铜进口征收15%关税 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
