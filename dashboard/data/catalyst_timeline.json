@@ -1,31 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T04:51:43Z",
-  "asof_date": "2026-12-31",
+  "generated_at": "2027-01-01T05:06:30Z",
+  "asof_date": "2027-01-01",
   "horizon_days": 45,
-  "count": 9,
+  "count": 8,
   "events": [
     {
-      "date": "2027-01-04",
-      "days_until": 4,
-      "category": "macro",
-      "impact": "high",
-      "title": "📊 ISM制造业PMI",
-      "time_bj": "2027-01-04 23:00 北京",
-      "detail": "前值 52.2（2026-11-01）· 每月首个工作日 美东10:00 (ISM)"
-    },
-    {
       "date": "2027-01-06",
-      "days_until": 6,
-      "category": "macro",
-      "impact": "medium",
-      "title": "📊 ADP就业人数",
-      "time_bj": "2027-01-06 21:15 北京",
-      "detail": "前值 76.0K（2026-11-01）· 每月首个周三 美东08:15 (ADP)"
-    },
-    {
-      "date": "2027-01-06",
-      "days_until": 6,
+      "days_until": 5,
       "category": "macro",
       "impact": "medium",
       "title": "📊 每周EIA原油库存",
@@ -34,7 +16,7 @@
     },
     {
       "date": "2027-01-07",
-      "days_until": 7,
+      "days_until": 6,
       "category": "macro",
       "impact": "medium",
       "title": "📊 每周初请失业金人数",
@@ -42,26 +24,8 @@
       "detail": "前值 188.0K（2026-12-25）· 每周四 美东08:30 (DOL)"
     },
     {
-      "date": "2027-01-08",
-      "days_until": 8,
-      "category": "macro",
-      "impact": "high",
-      "title": "📊 美国非农就业 & 失业率报告",
-      "time_bj": "2027-01-08 21:30 北京",
-      "detail": "前值 -6.0K（2026-11-01）· 每月首个周五 美东08:30 (BLS)"
-    },
-    {
-      "date": "2027-01-13",
-      "days_until": 13,
-      "category": "macro",
-      "impact": "high",
-      "title": "📊 美国 CPI 通胀全套数据（名义/核心/环比）",
-      "time_bj": "2027-01-13 21:30 北京",
-      "detail": "前值 3.7%（2026-11-01）· 每月约12日/次周三 美东08:30 (BLS)"
-    },
-    {
       "date": "2027-01-15",
-      "days_until": 15,
+      "days_until": 14,
       "category": "opex",
       "impact": "medium",
       "title": "📑 美股月度期权到期日（OpEx）",
@@ -70,7 +34,7 @@
     },
     {
       "date": "2027-01-27",
-      "days_until": 27,
+      "days_until": 26,
       "category": "fomc",
       "impact": "high",
       "title": "🏛️ 美联储 FOMC 利率决议",
@@ -78,13 +42,40 @@
       "detail": "美联储货币政策声明与主席新闻发布会，直接影响全球估值与美元利率"
     },
     {
-      "date": "2027-01-29",
-      "days_until": 29,
+      "date": "2027-02-01",
+      "days_until": 31,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 ISM制造业PMI",
+      "time_bj": "2027-02-01 23:00 北京",
+      "detail": "前值 52.2（2026-12-01）· 每月首个工作日 美东10:00 (ISM)"
+    },
+    {
+      "date": "2027-02-03",
+      "days_until": 33,
       "category": "macro",
       "impact": "medium",
-      "title": "📊 密歇根大学消费者信心指数终值",
-      "time_bj": "2027-01-29 23:00 北京",
-      "detail": "前值 56.4（2026-11-01）· 每月最后一个周五 美东10:00 (密歇根终值)"
+      "title": "📊 ADP就业人数",
+      "time_bj": "2027-02-03 21:15 北京",
+      "detail": "前值 76.0K（2026-12-01）· 每月首个周三 美东08:15 (ADP)"
+    },
+    {
+      "date": "2027-02-05",
+      "days_until": 35,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 美国非农就业 & 失业率报告",
+      "time_bj": "2027-02-05 21:30 北京",
+      "detail": "前值 -6.0K（2026-12-01）· 每月首个周五 美东08:30 (BLS)"
+    },
+    {
+      "date": "2027-02-10",
+      "days_until": 40,
+      "category": "macro",
+      "impact": "high",
+      "title": "📊 美国 CPI 通胀全套数据（名义/核心/环比）",
+      "time_bj": "2027-02-10 21:30 北京",
+      "detail": "前值 3.7%（2026-12-01）· 每月约12日/次周三 美东08:30 (BLS)"
     }
   ]
 }
