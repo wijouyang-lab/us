@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T13:28:02Z",
+  "generated_at": "2027-01-01T13:36:12Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,7 +12,7 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
@@ -108,22 +108,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Financial Times",
-      "title": "Copper surges after Trump imposes new tariff - Financial Times",
-      "summary": "Copper surges after Trump imposes new tariff Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
-      "published_at": "2026-12-31T04:27:27Z",
-      "date": "2026-12-31",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Reuters",
       "title": "Trump hits refined copper imports with 15% tariff - Reuters",
       "summary": "Trump hits refined copper imports with 15% tariff Reuters",
@@ -211,6 +195,22 @@
       ],
       "impact": "medium",
       "title_zh": "白宫要求各机构执行现有的人工智能法律 - Nextgov/FCW"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Drovers Magazine",
+      "title": "JBS Under Investigation: Did Trump Inauguration Donation Buy Tariff Break for Brazilian Beef? - Drovers Magazine",
+      "summary": "JBS Under Investigation: Did Trump Inauguration Donation Buy Tariff Break for Brazilian Beef? Drovers Magazine",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbFUyUWVlR1ptdFBsdDRaRkhxX3RadC15RkRDelh4alFtQXp3Z0lYRV9wcHpGd2xQZGJLMjVqZGpiNXhNdllQRVc5MXpKSjVyTGZiQ24wTFZ5MEJkWUZ1ODNPc20wX3pySzFwMTZsZzA0c0pidkVqUXFib2poVzItMkpkRUQ0TmpzU1pJUDR5VzJnVHlRQ044U1NySVN2MDJnbm1lejQ4SXljT1lobFBRYVRMX2JSQVhLT245cjRR?oc=5",
+      "published_at": "2026-12-22T18:27:13Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "JBS正在接受调查：特朗普就职捐款是否为巴西牛肉换来了关税减免？ - 牧民杂志"
     },
     {
       "category": "whitehouse_tariff",
