@@ -1,7 +1,27 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-01T23:21:31Z",
+  "generated_at": "2027-01-01T23:51:36Z",
   "market_news": [
+    {
+      "headline": "JetBlue flight lands in Florida with nose gear up",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/01/jetblue-flight-lands-in-florida-with-nose-gear-up-us-faa-says.html",
+      "datetime": 1798847434,
+      "summary": "",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "捷蓝航空航班降落在佛罗里达州，前起落架已升起"
+    },
+    {
+      "headline": "Trump says the U.S. has launched airstrikes against Iran",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+      "datetime": 1798847323,
+      "summary": "",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "特朗普称美国已对伊朗发动空袭"
+    },
     {
       "headline": "Iranian state media reports explosions in Tehran and other cities as US-Iran tensions ratchet up",
       "source": "CNBC Top News",
@@ -23,14 +43,14 @@
       "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？"
     },
     {
-      "headline": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
-      "datetime": 1798837308,
-      "summary": "President Donald Trump is expected to meet with his national security team Friday to discuss Iran, a U.S. official told Axios.",
-      "sentiment": "neutral",
+      "headline": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022",
+      "source": "immigration-analytics.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdV9iNlFrcFV2cUdLRjE2WmRKQ2RHbUpTRUc1U3FqUXF4TVFldFlyVnZualdoMFRGLWVGTlp6UmR1b2N0NE9TLWkxOWJiWE4ySXJmbXBsTnZ3X29HNVQtc01sTVQ2T001OTRqdEFhR0o3Y09EMHduYmtVRXk5RVNQVF9iV2tpajJkV2x0dmFjZWM0MDFJLTdDaQ?oc=5",
+      "datetime": 1798839039,
+      "summary": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022 immigration-analytics.com",
+      "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "特朗普考虑实施重大军事打击，英国从伊朗撤回使馆工作人员"
+      "headline_cn": "标准普尔 500 指数 2026 年末上涨 6.1%，为 2022 年以来的最小年度涨幅"
     },
     {
       "headline": "S&P 500 ends 2026 up 6.1% despite four straight monthly losses",
@@ -133,14 +153,14 @@
       "headline_cn": "美联储经济学家发现，股票是一种缓冲，而不是消费狂潮（SP500）"
     },
     {
-      "headline": "S&P 500, Nasdaq Futures Dip As Weaker-Than-Expected Alphabet Earnings Reignite AI Spending Worries — GOOGL, MSFT, ORCL, NVDA, MRVL In Focus",
+      "headline": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’",
       "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOZkZxbTlaRlJuYVhsa0V4em5uNWJVMXJJSjNha0R3VlMwNzRrVFlQbVJyXzA2RUMxU1hkSDhEWFJiTV9ERjZKR0otd0lZZDF1SjVVUjlta1NweEJSVHp1UmZzX0RFcWVKQUNSUGMwVW1FM2p5dU4ta2RFNFI2c05nZWdlcFdiUlQ2VzZzZnh2YUhPeldlcndLTkJtQkpwNkNqWTZsdFNMYnBCRmlwVFhBZUxveVBZRGh5QWZRajJjRDZXNXB2S2NCQmREMlVHZmVrOGdxS1FvRExpbFAxcG1iRTB4cTYyTHd1TzFDZmxKNkhIUncwYllnVWdRVEJOZGtsWFRSWFczUHIzb2ItejA1Q0szSndLT2FuSHdkV1dncEFQU09zUWxj?oc=5",
-      "datetime": 1798804472,
-      "summary": "S&P 500, Nasdaq Futures Dip As Weaker-Than-Expected Alphabet Earnings Reignite AI Spending Worries — GOOGL, MSFT, ORCL, NVDA, MRVL In Focus Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPVzJvM1VETFFERTdRWnptQlgwQ2tZNlNNVFVzeV91N2N3VWlXSWpVUjNEMUFQNF92TDNPdjljQnVJdFQ2Z0JuSFRyZEdNMjkzTjU0cTBGUWE2WjVablRGSFRmYzZSXzFCTENTcVhTOVBhbXI2elBqNTdrODBtd2ViTUlDRFJCWVpmNC1wdE5xQThXQXpmME91UzBseEFKNk1JeGlXeU1mTG83eWpEWnFCZ2RQWTBpVXdmTVdoTFdsTWR0UHpFMU9sSlVBcG1RUHZRZGVGT3d2YVlGLVdFZ05MMV9UTl9nU3o3ZTBXSV9KX05MQ3BUM3VXM1FtVUFWbENjZlB1UGpGOA?oc=5",
+      "datetime": 1798810521,
+      "summary": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’ Stocktwits",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "Alphabet 盈利弱于预期，标准普尔 500 指数和纳斯达克期货下跌，重新引发人工智能支出担忧——GOOGL、MSFT、ORCL、NVDA、MRVL 成为焦点"
+      "headline_cn": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”"
     },
     {
       "headline": "S&P 500 Snapshot: Index Posts 6.1% Annual Gain",
@@ -171,16 +191,6 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "今日股市 - 标准普尔 500 指数、行业和主要走势"
-    },
-    {
-      "headline": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
-      "datetime": 1798790730,
-      "summary": "A June deal unraveled. The U.S. and Iran are at odds over sanctions and a naval blockade, and analysts differ on the prospects for a ceasefire in 2027",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "伊朗战争会在2027年结束吗？为什么专家认为僵局会持续很长时间"
     },
     {
       "headline": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
@@ -221,16 +231,6 @@
       "sentiment": "bearish",
       "market_relevant": true,
       "headline_cn": "尽管公众强烈反对，规划委员会还是批准了特朗普的华盛顿高尔夫球场项目"
-    },
-    {
-      "headline": "S&P 500 advances for 2026 despite losses in final four months",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5",
-      "datetime": 1798760858,
-      "summary": "S&P 500 advances for 2026 despite losses in final four months Reuters",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "尽管最后四个月下跌，标普 500 指数 2026 年仍上涨"
     },
     {
       "headline": "Trump hikes Canada auto tariffs to 35%",
