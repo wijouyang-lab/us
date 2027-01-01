@@ -1,6 +1,6 @@
 {
   "schema": "holding_dividends.v1",
-  "generated_at": "2027-01-01T14:36:20Z",
+  "generated_at": "2027-01-01T14:51:17Z",
   "asof_date": "2027-01-01",
   "has_active_notice": true,
   "has_paper_delay_notice": true,
@@ -14,9 +14,9 @@
       "shares_csv": 210.45,
       "cash_broker_usd": 55.86,
       "cash_csv_usd": 55.98,
-      "status": "PAID_RECENT",
-      "paper_delay_notice": false,
-      "days_past_pay_date": 6,
+      "status": "PENDING_PAYOUT",
+      "paper_delay_notice": true,
+      "days_past_pay_date": 7,
       "source": "yfinance_dividends",
       "note": "yfinance 官方除息记录"
     },
@@ -31,7 +31,7 @@
       "cash_csv_usd": 754.08,
       "status": "PENDING_PAYOUT",
       "paper_delay_notice": true,
-      "days_past_pay_date": 3,
+      "days_past_pay_date": 4,
       "source": "invesco_official_verified",
       "note": "Invesco DB US Dollar Index Bullish Fund 年度大额派息（一年一次）"
     }
@@ -40,13 +40,13 @@
   "summary": {
     "total_recent_div_broker_usd": 806.19,
     "total_recent_div_csv_usd": 810.06,
-    "pending_payout_broker_usd": 750.33,
-    "paid_recent_broker_usd": 55.86,
-    "broker_equity_reported": 49875.99,
+    "pending_payout_broker_usd": 806.19,
+    "paid_recent_broker_usd": 0,
+    "broker_equity_reported": 49850.77,
     "csv_equity_reported": 49836.3,
-    "broker_equity_with_pending_div": 50626.32,
+    "broker_equity_with_pending_div": 50656.96,
     "csv_equity_with_total_div": 50646.36,
-    "total_return_with_div_pct": 1.25
+    "total_return_with_div_pct": 1.31
   },
   "explanation_zh": "ETF/股票在除息日（Ex-Dividend Date）开盘会自然扣除每股派息金额，属正常除息机制而非交易亏损。 监测到 Alpaca 模拟盘（Paper 沙盒）现金余额尚未入账上述已过派息日的分红（模拟盘常延迟或漏发年度 ETF 资本返还/派息，真实实盘账户通过 DTC 清算会正常入账）；看板已持续将其计入含息真实净值，待券商现金真正入账后将自动核销为「近期已派息」，绝不重复计算。"
 }
