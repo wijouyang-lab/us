@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T07:50:59Z",
+  "generated_at": "2027-01-01T08:06:01Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
+    "关税贸易": 13,
     "白宫财政": 14,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -61,6 +61,22 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Financial Times",
+      "title": "Copper surges after Trump imposes new tariff - Financial Times",
+      "summary": "Copper surges after Trump imposes new tariff Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
+      "published_at": "2026-12-31T20:31:21Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "WSJ",
       "title": "Copper Jumps After U.S. Imposes New Tariff - WSJ",
       "summary": "Copper Jumps After U.S. Imposes New Tariff WSJ",
@@ -76,18 +92,18 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "AP News",
-      "title": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech - AP News",
-      "summary": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech AP News",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc3VMS1RpaVBfQ1NWYmJKSmRTZHRlOXhQVVhKQzdHNzRwQURqb0hEazZleldxWmJTTjBQMTBJVUNDQTBoc2NPNUtWUjZwb3JPSklHRUxFdWs0WWktSk12UFlPeFlKYWZKWk5CME1NZUpPSDZUc2RlTmN4ZTZaTlJ4VXZaanFPQzA?oc=5",
-      "published_at": "2026-12-31T17:17:47Z",
+      "publisher": "Reuters",
+      "title": "Trump hits refined copper imports with 15% tariff - Reuters",
+      "summary": "Trump hits refined copper imports with 15% tariff Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
+      "published_at": "2026-12-31T18:51:58Z",
       "date": "2026-12-31",
       "tags": [
         "关税贸易",
         "白宫财政"
       ],
       "impact": "high",
-      "title_zh": "特朗普对铜征收 15% 的关税，可能会增加住房和科技行业的通胀压力 - 美联社新闻"
+      "title_zh": "特朗普对精炼铜进口征收15%关税 - 路透中文网"
     },
     {
       "category": "whitehouse_tariff",
@@ -169,21 +185,6 @@
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "The Crossing: Washington at the Delaware - The White House (.gov)",
-      "summary": "The Crossing: Washington at the Delaware The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1WaU5LYUxqdXdpRHJEcjFaVWJSRTFVSi1jUFVsdVhXc1pXMkZ6UUxzUFBBbGlEaXNpMGsxMDFfQmV0WGd6SzVpTUpMaHJJc1Z3dThhVUg4Nmg?oc=5",
-      "published_at": "2026-12-24T09:22:32Z",
-      "date": "2026-12-24",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "穿越：特拉华州的华盛顿 - 白宫 (.gov)"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
       "publisher": "Nextgov/FCW",
       "title": "White House tells agencies to enforce existing laws on AI - Nextgov/FCW",
       "summary": "White House tells agencies to enforce existing laws on AI Nextgov/FCW",
@@ -241,6 +242,22 @@
       ],
       "impact": "medium",
       "title_zh": "特朗普总统对以色列国总理进行工作访问 - 白宫 (.gov)"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Hill",
+      "title": "Trump imposes 100 percent tariff on coal used in steelmaking - The Hill",
+      "summary": "Trump imposes 100 percent tariff on coal used in steelmaking The Hill",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT1FwS084MElOTzhpNW15dGVONEhOalMwWVhZRkdHdnRqMlRUUlczUXF3alozTWxJdS05UnRpZlgtME1tMDFJbW5FMzdxd280RkRMR3pXR3RJdUM3U0ZjT2ZfQ01PM3kwSE5IZ2JMQ2ozdEttd2lFYVlVZXB4OTYwWkN2WDdmQi1aeXJuSUhOOWVDNEJCSEVuM2hB0gGfAUFVX3lxTE02dm4tdWdHaEVHUXA4NktiMDUyRElXNnVlWFJBNnpWWkpWdHZuR3dGMGJwbmtkVXNVLVhEampXQWNZeU8xcXZqeWM0eWdrNjREVDdyT0wzeEJxdGVqUmRqdHpSa2NHQi13eEdOMmI4VzA1LUxVc3VOOFE1Tlg3WThCdkt6NjhpRkQ1WGNLckRmbW12ZjhudW96RnFYR0dEWQ?oc=5",
+      "published_at": "2026-12-22T08:00:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
     },
     {
       "category": "sec_regulatory",
@@ -334,22 +351,6 @@
       ],
       "impact": "medium",
       "title_zh": "美国证券交易委员会 (SEC) 发布最新市场统计数据，强调 IPO 和后续发行募集资金的增长"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Reuters",
-      "title": "US agrees to extend Trump tariff refunds for smaller importers - Reuters",
-      "summary": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
-      "published_at": "2026-12-18T08:00:00Z",
-      "date": "2026-12-18",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "美国同意延长特朗普对小型进口商的关税退款 - 路透中文网"
     },
     {
       "category": "sec_regulatory",
