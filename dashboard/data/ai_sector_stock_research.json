@@ -1,10 +1,10 @@
 {
   "schema": "ai_sector_stock_research.v1",
-  "generated_at": "2027-01-01T12:51:36Z",
+  "generated_at": "2027-01-01T13:06:32Z",
   "asof_date": "2026-12-31",
   "read_only_research": true,
   "analyst_engine": "deterministic_quant_v1",
-  "llm_input_hash": "5133aa21dc0f3075",
+  "llm_input_hash": "be06c3df483c5cca",
   "macro_quadrant": "REFLATION",
   "macro_quadrant_zh": "再通胀扩张（增长强 + 通胀偏热）",
   "opex": {
@@ -96,30 +96,6 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "油价上行直接增厚油企盈利"
-          },
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "特朗普考虑重新打击伊朗，油价录得五年来最大年度涨幅",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      {
         "ticker": "XLF",
         "name_zh": "金融",
         "bullish_count": 1,
@@ -163,42 +139,13 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
             "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "高油价挤压居民可选消费预算"
-          }
-        ]
-      },
-      {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "燃油成本上涨挤压航空/物流利润"
           }
         ]
       }
@@ -253,24 +200,19 @@
       "XLE": {
         "ticker": "XLE",
         "name_zh": "能源",
-        "bullish_count": 3,
+        "bullish_count": 1,
         "bearish_count": 1,
-        "net_score": 2,
+        "net_score": 0,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "油价上行直接增厚油企盈利"
-          },
           {
             "dir": "bullish",
             "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
             "reason": "能源/原油利好催化"
           },
           {
-            "dir": "bullish",
-            "title": "特朗普考虑重新打击伊朗，油价录得五年来最大年度涨幅",
-            "reason": "能源/原油利好催化"
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
           }
         ]
       },
@@ -286,8 +228,8 @@
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": 0,
         "sample_headlines": [
           {
             "dir": "bullish",
@@ -300,9 +242,9 @@
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "燃油成本上涨挤压航空/物流利润"
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
           }
         ]
       },
@@ -310,18 +252,13 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
             "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "高油价挤压居民可选消费预算"
           }
         ]
       },
@@ -359,7 +296,7 @@
       }
     }
   },
-  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.53%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.96%、PCR(OI) 1.2、Put/Call Wall 位于 $605.0 / $794.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 能源(XLE 68分)、医疗健康(XLV 65分)、金融(XLF 62分)，承压板块为 信息技术 (科技)(XLK 22分)、公用事业(XLU 46分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
+  "executive_brief_zh": "当前处于【REFLATION·再通胀扩张（增长强 + 通胀偏热）】宏观象限，跨资产吸收率 77.53%（🟢 跨资产分散度健康 (< +0.75σ)）。期权市场方面，SPY 隐含波动率 14.96%、PCR(OI) 1.2、Put/Call Wall 位于 $605.0 / $794.0；综合量价相对强弱、新闻催化与期权持仓结构，综合得分领先板块为 医疗健康(XLV 65分)、能源(XLE 65分)、金融(XLF 62分)，承压板块为 信息技术 (科技)(XLK 22分)、公用事业(XLU 46分)。（只读投研参考，冻结主策略 X16_THERM 维持原纪律不变。）",
   "etfs": [
     {
       "ticker": "UUP",
@@ -615,73 +552,6 @@
   ],
   "sectors": [
     {
-      "ticker": "XLE",
-      "name_zh": "能源",
-      "group": "cyclical",
-      "close": 62.74,
-      "ret_5d_pct": 1.95,
-      "ret_20d_pct": -1.41,
-      "ret_63d_pct": 0.06,
-      "rel_spy_63d_pct": 5.37,
-      "above_sma200": true,
-      "composite_score": 68.5,
-      "rating": "OVERWEIGHT",
-      "rating_zh": "超配 Overweight",
-      "resonance_tag": "宏观顺风 + 资金轮入",
-      "pillars": {
-        "trend": 71.0,
-        "macro": 76.0,
-        "news": 72.0,
-        "options": 52.0
-      },
-      "news_catalyst": {
-        "bullish_count": 3,
-        "bearish_count": 1,
-        "net_score": 2,
-        "samples": [
-          {
-            "dir": "bullish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "油价上行直接增厚油企盈利"
-          },
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
-            "reason": "能源/原油利好催化"
-          },
-          {
-            "dir": "bullish",
-            "title": "特朗普考虑重新打击伊朗，油价录得五年来最大年度涨幅",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-29",
-        "dte": 28,
-        "atm_iv_pct": 25.28,
-        "implied_move_pct": 7.0,
-        "pcr_oi": 1.0,
-        "iv_skew_pct": 1.86,
-        "put_wall": 59.5,
-        "max_pain": 59.5,
-        "call_wall": 64.0,
-        "options_regime": "NEUTRAL_PINNED",
-        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $59.5 / Max Pain $59.5 / Call Wall 阻力 $64"
-      },
-      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
-      "bull_thesis_zh": "站稳200日年线上方 (+3.7%)，63日相对SPY超额 +5.4%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 3 条直接利好催化。",
-      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-29 期权隐含双向波动 ±7.0% (IV 25.28%)。",
-      "key_levels": {
-        "close": 62.74,
-        "put_wall": 59.5,
-        "max_pain": 59.5,
-        "call_wall": 64.0,
-        "vs_sma200_pct": 3.71
-      },
-      "ai_analyst_note": null
-    },
-    {
       "ticker": "XLV",
       "name_zh": "医疗健康",
       "group": "defensive",
@@ -729,6 +599,68 @@
         "max_pain": 175.0,
         "call_wall": 185.0,
         "vs_sma200_pct": 9.34
+      },
+      "ai_analyst_note": null
+    },
+    {
+      "ticker": "XLE",
+      "name_zh": "能源",
+      "group": "cyclical",
+      "close": 62.74,
+      "ret_5d_pct": 1.95,
+      "ret_20d_pct": -1.41,
+      "ret_63d_pct": 0.06,
+      "rel_spy_63d_pct": 5.37,
+      "above_sma200": true,
+      "composite_score": 64.9,
+      "rating": "NEUTRAL",
+      "rating_zh": "标配 Neutral",
+      "resonance_tag": "宏观顺风 + 资金轮入",
+      "pillars": {
+        "trend": 71.0,
+        "macro": 76.0,
+        "news": 50.0,
+        "options": 52.0
+      },
+      "news_catalyst": {
+        "bullish_count": 1,
+        "bearish_count": 1,
+        "net_score": 0,
+        "samples": [
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数在 2026 年上涨了 6%。以下是股票、美元、石油、比特币和国债收益率的表现。",
+            "reason": "能源/原油利好催化"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
+          }
+        ]
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-29",
+        "dte": 28,
+        "atm_iv_pct": 25.28,
+        "implied_move_pct": 7.0,
+        "pcr_oi": 1.0,
+        "iv_skew_pct": 1.86,
+        "put_wall": 59.5,
+        "max_pain": 59.5,
+        "call_wall": 64.0,
+        "options_regime": "NEUTRAL_PINNED",
+        "signal_zh": "期权结构均衡 · 关注 Call/Put Wall 区间牵引 · Put Wall 支撑 $59.5 / Max Pain $59.5 / Call Wall 阻力 $64"
+      },
+      "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 能源",
+      "bull_thesis_zh": "站稳200日年线上方 (+3.7%)，63日相对SPY超额 +5.4%；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 1 条直接利好催化。",
+      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-29 期权隐含双向波动 ±7.0% (IV 25.28%)。",
+      "key_levels": {
+        "close": 62.74,
+        "put_wall": 59.5,
+        "max_pain": 59.5,
+        "call_wall": 64.0,
+        "vs_sma200_pct": 3.71
       },
       "ai_analyst_note": null
     },
@@ -850,30 +782,25 @@
       "ret_63d_pct": 7.37,
       "rel_spy_63d_pct": 12.68,
       "above_sma200": true,
-      "composite_score": 56.9,
+      "composite_score": 58.7,
       "rating": "NEUTRAL",
       "rating_zh": "标配 Neutral",
       "resonance_tag": "价强期权警惕（防回调）",
       "pillars": {
         "trend": 79.5,
         "macro": 52.0,
-        "news": 28.0,
+        "news": 39.0,
         "options": 38.0
       },
       "news_catalyst": {
         "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
+        "bearish_count": 1,
+        "net_score": -1,
         "samples": [
           {
             "dir": "bearish",
             "title": "特朗普将加拿大汽车关税提高至35%",
             "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "高油价挤压居民可选消费预算"
           }
         ]
       },
@@ -892,7 +819,7 @@
       },
       "macro_fit_zh": "中性：当前【REFLATION】对 可选消费 影响相对温和",
       "bull_thesis_zh": "站稳200日年线上方 (+1.1%)，63日相对SPY超额 +12.7%。",
-      "bear_risk_zh": "近24h新闻出现 2 条行业利空线索；至 2027-01-29 期权隐含双向波动 ±5.47% (IV 19.76%)。",
+      "bear_risk_zh": "近24h新闻出现 1 条行业利空线索；至 2027-01-29 期权隐含双向波动 ±5.47% (IV 19.76%)。",
       "key_levels": {
         "close": 116.83,
         "put_wall": 111.0,
@@ -1002,20 +929,20 @@
       "ret_63d_pct": -1.93,
       "rel_spy_63d_pct": 3.38,
       "above_sma200": false,
-      "composite_score": 47.5,
+      "composite_score": 49.3,
       "rating": "UNDERWEIGHT",
       "rating_zh": "低配 Underweight",
       "resonance_tag": "趋势与情绪双承压",
       "pillars": {
         "trend": 38.9,
         "macro": 76.0,
-        "news": 39.0,
+        "news": 50.0,
         "options": 41.0
       },
       "news_catalyst": {
         "bullish_count": 2,
-        "bearish_count": 3,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": 0,
         "samples": [
           {
             "dir": "bullish",
@@ -1028,9 +955,9 @@
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
-            "dir": "bearish",
-            "title": "市场下滑、油价飙升、国债收益率走高，结束动荡的 2026 年",
-            "reason": "燃油成本上涨挤压航空/物流利润"
+            "dir": "bullish",
+            "title": "五角大楼称，中国已演练让美军介入台湾冲突",
+            "reason": "工业/军工/航空利好催化"
           }
         ]
       },
@@ -1049,7 +976,7 @@
       },
       "macro_fit_zh": "顺风：当前【REFLATION·再通胀扩张（增长强 + 通胀偏热）】历史上显著利好 工业",
       "bull_thesis_zh": "短期5日动能 -1.9%，若收复年线有望触发均值回归；契合【REFLATION】宏观象限轮动主线；近24h新闻录得 2 条直接利好催化。",
-      "bear_risk_zh": "仍运行于200日年线下方 (-4.1%)，趋势资金尚未全面回流；近24h新闻出现 3 条行业利空线索；期权看跌偏斜偏陡 (+6.02%)，机构买入尾部保护；至 2027-01-29 期权隐含双向波动 ±5.13% (IV 18.51%)。",
+      "bear_risk_zh": "仍运行于200日年线下方 (-4.1%)，趋势资金尚未全面回流；近24h新闻出现 2 条行业利空线索；期权看跌偏斜偏陡 (+6.02%)，机构买入尾部保护；至 2027-01-29 期权隐含双向波动 ±5.13% (IV 18.51%)。",
       "key_levels": {
         "close": 165.39,
         "put_wall": 155.0,
@@ -1258,6 +1185,45 @@
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $90.28 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
+      "ticker": "VLTO",
+      "sector": "Industrials",
+      "sector_etf": "XLI",
+      "close": 115.96,
+      "ret_20d_pct": -3.41,
+      "ret_63d_pct": 22.48,
+      "rel_spy_63d_pct": 28.49,
+      "vol60_pct": 22.7,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 97.11,
+      "composite_score": 74.0,
+      "rating": "OVERWEIGHT",
+      "rating_zh": "超配 Overweight",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 93.4,
+        "sector_tailwind": 49.3,
+        "options": 66.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 14,
+        "atm_iv_pct": 21.88,
+        "implied_move_pct": 4.29,
+        "pcr_oi": 0.29,
+        "iv_skew_pct": 2.38,
+        "put_wall": 110.0,
+        "max_pain": 105.0,
+        "call_wall": 120.0,
+        "options_regime": "CALL_SQUEEZE_BULLISH",
+        "signal_zh": "看涨期权主导 (PCR 0.29) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +28.5%（20日 -3.4%，距200日线 +18.6%），60日年化波动 22.7%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±4.29%（ATM IV 21.88%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.11 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
+    {
       "ticker": "CBOE",
       "sector": "Financials",
       "sector_etf": "XLF",
@@ -1295,45 +1261,6 @@
       "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +4.3%，距200日线 +23.7%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-29 预期波动 ±9.11%（ATM IV 32.9%，PCR 0.55）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $350.0 / Call Wall 阻力 $405.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    {
-      "ticker": "VLTO",
-      "sector": "Industrials",
-      "sector_etf": "XLI",
-      "close": 115.96,
-      "ret_20d_pct": -3.41,
-      "ret_63d_pct": 22.48,
-      "rel_spy_63d_pct": 28.49,
-      "vol60_pct": 22.7,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 97.11,
-      "composite_score": 73.6,
-      "rating": "OVERWEIGHT",
-      "rating_zh": "超配 Overweight",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 93.4,
-        "sector_tailwind": 47.5,
-        "options": 66.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 14,
-        "atm_iv_pct": 21.88,
-        "implied_move_pct": 4.29,
-        "pcr_oi": 0.29,
-        "iv_skew_pct": 2.38,
-        "put_wall": 110.0,
-        "max_pain": 105.0,
-        "call_wall": 120.0,
-        "options_regime": "CALL_SQUEEZE_BULLISH",
-        "signal_zh": "看涨期权主导 (PCR 0.29) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +28.5%（20日 -3.4%，距200日线 +18.6%），60日年化波动 22.7%；所属 工业 (XLI) 综合评分为 48 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±4.29%（ATM IV 21.88%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.11 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     {
       "ticker": "VEEV",
@@ -1742,6 +1669,45 @@
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-29 预期波动 ±7.62%（ATM IV 27.5%，PCR 0.65）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $110.0 / Call Wall 阻力 $120.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $90.28 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
+    "VLTO": {
+      "ticker": "VLTO",
+      "sector": "Industrials",
+      "sector_etf": "XLI",
+      "close": 115.96,
+      "ret_20d_pct": -3.41,
+      "ret_63d_pct": 22.48,
+      "rel_spy_63d_pct": 28.49,
+      "vol60_pct": 22.7,
+      "passes_x16_filter": true,
+      "earnings_minefield_14d": false,
+      "theoretical_stop_price": 97.11,
+      "composite_score": 74.0,
+      "rating": "OVERWEIGHT",
+      "rating_zh": "超配 Overweight",
+      "resonance_tag": "X16 动量达标候选",
+      "pillars": {
+        "momentum": 93.4,
+        "sector_tailwind": 49.3,
+        "options": 66.0,
+        "event_safety": 65.0
+      },
+      "options_snapshot": {
+        "expiry": "2027-01-15",
+        "dte": 14,
+        "atm_iv_pct": 21.88,
+        "implied_move_pct": 4.29,
+        "pcr_oi": 0.29,
+        "iv_skew_pct": 2.38,
+        "put_wall": 110.0,
+        "max_pain": 105.0,
+        "call_wall": 120.0,
+        "options_regime": "CALL_SQUEEZE_BULLISH",
+        "signal_zh": "看涨期权主导 (PCR 0.29) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
+      },
+      "bull_thesis_zh": "63日相对标普超额 +28.5%（20日 -3.4%，距200日线 +18.6%），60日年化波动 22.7%；所属 工业 (XLI) 综合评分为 49 (低配 Underweight)。",
+      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±4.29%（ATM IV 21.88%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
+      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.11 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
+    },
     "CBOE": {
       "ticker": "CBOE",
       "sector": "Financials",
@@ -1780,45 +1746,6 @@
       "bull_thesis_zh": "63日相对标普超额 +47.9%（20日 +4.3%，距200日线 +23.7%），60日年化波动 33.5%；所属 金融 (XLF) 综合评分为 62 (标配 Neutral)。",
       "bear_options_risk_zh": "⚠️ 近30天披露 SEC 8-K：Item 5.02: CEO/CFO 或核心高管变动；期权市场定价至 2027-01-29 预期波动 ±9.11%（ATM IV 32.9%，PCR 0.55）；筹码墙参考：Put Wall 支撑 $360.0 / Max Pain $350.0 / Call Wall 阻力 $405.0",
       "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $287.67 或有效击穿 Put Wall $360.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
-    },
-    "VLTO": {
-      "ticker": "VLTO",
-      "sector": "Industrials",
-      "sector_etf": "XLI",
-      "close": 115.96,
-      "ret_20d_pct": -3.41,
-      "ret_63d_pct": 22.48,
-      "rel_spy_63d_pct": 28.49,
-      "vol60_pct": 22.7,
-      "passes_x16_filter": true,
-      "earnings_minefield_14d": false,
-      "theoretical_stop_price": 97.11,
-      "composite_score": 73.6,
-      "rating": "OVERWEIGHT",
-      "rating_zh": "超配 Overweight",
-      "resonance_tag": "X16 动量达标候选",
-      "pillars": {
-        "momentum": 93.4,
-        "sector_tailwind": 47.5,
-        "options": 66.0,
-        "event_safety": 65.0
-      },
-      "options_snapshot": {
-        "expiry": "2027-01-15",
-        "dte": 14,
-        "atm_iv_pct": 21.88,
-        "implied_move_pct": 4.29,
-        "pcr_oi": 0.29,
-        "iv_skew_pct": 2.38,
-        "put_wall": 110.0,
-        "max_pain": 105.0,
-        "call_wall": 120.0,
-        "options_regime": "CALL_SQUEEZE_BULLISH",
-        "signal_zh": "看涨期权主导 (PCR 0.29) · 多头动能/Gamma助推 · Put Wall 支撑 $110 / Max Pain $105 / Call Wall 阻力 $120"
-      },
-      "bull_thesis_zh": "63日相对标普超额 +28.5%（20日 -3.4%，距200日线 +18.6%），60日年化波动 22.7%；所属 工业 (XLI) 综合评分为 48 (低配 Underweight)。",
-      "bear_options_risk_zh": "期权市场定价至 2027-01-15 预期波动 ±4.29%（ATM IV 21.88%，PCR 0.29）；筹码墙参考：Put Wall 支撑 $110.0 / Max Pain $105.0 / Call Wall 阻力 $120.0",
-      "trigger_and_invalidation_zh": "防守底线：跌破20日理论止损 $97.11 或有效击穿 Put Wall $110.0 即破坏多头结构；大盘熊市期间主策略 X16_THERM 保持 0% 个股纪律，本研报仅作只读观察与未来牛市备选。"
     },
     "VEEV": {
       "ticker": "VEEV",
