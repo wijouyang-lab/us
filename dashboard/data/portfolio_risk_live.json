@@ -1,13 +1,13 @@
 {
   "schema": "ai_portfolio_risk_analysis.v1",
   "lookback_days": 60,
-  "equity_usd": 49875.99,
+  "equity_usd": 49850.77,
   "gross_exposure_pct": 98.07,
   "ann_vol_pct": 5.01,
   "var_95_1d_pct": -0.324,
-  "var_95_1d_usd": -161.68,
+  "var_95_1d_usd": -161.6,
   "cvar_95_1d_pct": -0.821,
-  "cvar_95_1d_usd": -409.57,
+  "cvar_95_1d_usd": -409.36,
   "beta_vs_spy": -0.029,
   "high_correlation_warnings": [],
   "euler_risk_contributions": [
@@ -25,6 +25,6 @@
     }
   ],
   "missing_tickers": [],
-  "generated_at": "2026-12-31T22:28:15Z",
+  "generated_at": "2027-01-01T22:28:57Z",
   "asof_date": "2026-12-31"
 }

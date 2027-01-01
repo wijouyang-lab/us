@@ -1,6 +1,6 @@
 {
   "schema": "path3_ibkr_blueprint.v1",
-  "generated_at": "2026-12-31T22:27:54Z",
+  "generated_at": "2027-01-01T22:28:37Z",
   "asof_date": "2026-12-31",
   "dry_run_only": true,
   "never_submits_orders": true,
@@ -26,10 +26,10 @@
     ]
   },
   "capital_summary": {
-    "reference_equity_usd": 49863.37,
+    "reference_equity_usd": 49850.77,
     "allocated_equity_etf_usd": 31059.64,
-    "cash_reserve_usd": 18803.73,
-    "gross_exposure_pct": 62.29,
+    "cash_reserve_usd": 18791.13,
+    "gross_exposure_pct": 62.31,
     "ticket_count": 6,
     "stock_count": 0,
     "etf_count": 6
@@ -50,7 +50,7 @@
     "status_zh": "🛡️ 门控关闭（吃息待机）· 资金全额暂泊 SHY 赚取无风险短债利息",
     "underlying": "SPY/QQQ/IWM",
     "strategy": "No Options Sold (Wait for Underlying > SMA50 & VIX/VIX3M < 0.96 & IV >= RV)",
-    "allocated_capital_usd": 8476.77,
+    "allocated_capital_usd": 8474.63,
     "max_defined_risk_usd": 0.0,
     "max_defined_risk_pct": 0.0,
     "open_shadow_spreads": 3,
@@ -67,9 +67,9 @@
         "symbol": "SPY",
         "price": 723.41,
         "above_sma50": false,
-        "atm_iv_pct": 13.74,
+        "atm_iv_pct": 13.93,
         "rv20_pct": 20.74,
-        "vrp_spread_pct": -7.0,
+        "vrp_spread_pct": -6.81,
         "put_wall": 729.0,
         "call_wall": 760.0,
         "gate_open": false,
@@ -79,9 +79,9 @@
         "symbol": "QQQ",
         "price": 662.52,
         "above_sma50": false,
-        "atm_iv_pct": 19.68,
+        "atm_iv_pct": 19.95,
         "rv20_pct": 27.67,
-        "vrp_spread_pct": -7.99,
+        "vrp_spread_pct": -7.72,
         "put_wall": 660.0,
         "call_wall": 680.0,
         "gate_open": false,
@@ -91,9 +91,9 @@
         "symbol": "IWM",
         "price": 259.94,
         "above_sma50": false,
-        "atm_iv_pct": 16.21,
+        "atm_iv_pct": 16.43,
         "rv20_pct": 18.26,
-        "vrp_spread_pct": -2.05,
+        "vrp_spread_pct": -1.83,
         "put_wall": 262.0,
         "call_wall": 279.0,
         "gate_open": false,
@@ -373,7 +373,7 @@
     {
       "name": "1.0x 零杠杆校验 (总仓位 ≤ 98%)",
       "passed": true,
-      "detail": "当前总仓位 62.29% · 留存现金 $18,803.73"
+      "detail": "当前总仓位 62.31% · 留存现金 $18,791.13"
     },
     {
       "name": "IBKR 纯整股约束 (无碎股)",
@@ -406,7 +406,7 @@
     {
       "gate": "20 交易日实盘对账健康观察",
       "done": false,
-      "progress": "17 / 20 交易日"
+      "progress": "18 / 20 交易日"
     },
     {
       "gate": "对账最大净值漂移 ≤ 1.5%",
@@ -416,7 +416,7 @@
     {
       "gate": "SPY 期权 VRP 影子账本前向跟踪",
       "done": false,
-      "progress": "13 / 20 交易日"
+      "progress": "14 / 20 交易日"
     },
     {
       "gate": "所有 Dry-Run 风控预检 100% 通过",

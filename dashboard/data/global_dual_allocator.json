@@ -1,6 +1,6 @@
 {
   "schema": "global_dual_allocator.v1",
-  "generated_at": "2026-12-31T22:27:54Z",
+  "generated_at": "2027-01-01T22:28:37Z",
   "read_only_telemetry": true,
   "never_mutates_live_ledgers": true,
   "fx": {
@@ -12,9 +12,9 @@
     "portfolio_id": "US-50000-001",
     "asof_date": "2026-12-31",
     "regime": "BEAR_DEFENSIVE",
-    "equity_usd": 50613.7,
-    "return_pct": 1.23,
-    "actual_share_pct": 40.3,
+    "equity_usd": 50656.96,
+    "return_pct": 1.31,
+    "actual_share_pct": 40.4,
     "positions_count": 2,
     "monetary_cycle": "Fed 美联储周期"
   },
@@ -26,19 +26,19 @@
     "equity_cny": 499333.2,
     "equity_usd_equiv": 74842.35,
     "return_pct": -0.13,
-    "actual_share_pct": 59.7,
+    "actual_share_pct": 59.6,
     "positions_count": 4,
     "monetary_cycle": "PBOC 中国央行周期",
     "data_source": "CACHED_CN_SNAPSHOT"
   },
   "combined_dual_book": {
-    "total_equity_usd_equiv": 125456.05,
+    "total_equity_usd_equiv": 125499.31,
     "oos_corr_fed_vs_pboc": 0.08,
     "recommended_risk_parity_live": {
       "us_weight_pct": 29.2,
       "cn_weight_pct": 70.8,
-      "us_target_usd": 36633.17,
-      "cn_target_cny": 592608.51,
+      "us_target_usd": 36645.8,
+      "cn_target_cny": 592812.86,
       "verified_oos_sharpe": 1.623,
       "verified_mdd_pct": -5.05,
       "verified_2022_pct": 2.4
@@ -60,7 +60,7 @@
   },
   "vrp_capital_stacking": {
     "open_spreads_count": 3,
-    "nav_usd": 49649.83,
+    "nav_usd": 49658.4,
     "max_portfolio_risk_pct": 9.34,
     "net_theta_usd_day": 9.27,
     "avg_pop_pct": 73.2,
