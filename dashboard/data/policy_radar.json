@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T11:06:06Z",
+  "generated_at": "2027-01-02T11:21:19Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,13 +16,13 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 12,
+    "关税贸易": 13,
     "白宫财政": 14,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 23,
+  "high_impact_count": 24,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
@@ -42,21 +42,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普提高自动关税将促进与加拿大的更多谈判 - 华尔街日报"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "The White House (.gov)",
-      "title": "President Trump Attends a New Year’s Eve Celebration - The White House (.gov)",
-      "summary": "President Trump Attends a New Year’s Eve Celebration The White House (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWWEtdTk0SktDb1hxY0l5bW15YTZ5Y1hEcEdzd2hQc0pQUzBvZGt4WEQyWkJSQjRDbngxVGNxNkV6clVoOHhLend5TEQzS3dLQWNyWjVoM1ZXYnN5TThfdmdxb3ZKT0pMOTVPalRiLTAyaF9vREFTSHl3VHJ0SW52RThKanVzYkRZYlFQOFVkcw?oc=5",
-      "published_at": "2027-01-01T12:33:39Z",
-      "date": "2027-01-01",
-      "tags": [
-        "白宫财政"
-      ],
-      "impact": "medium",
-      "title_zh": "特朗普总统出席除夕庆祝活动 - 白宫 (.gov)"
     },
     {
       "category": "whitehouse_tariff",
@@ -135,6 +120,22 @@
       ],
       "impact": "high",
       "title_zh": "特朗普对精炼铜进口征收15%关税 - 路透中文网"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Kotaku",
+      "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Back - Kotaku",
+      "summary": "Sony Sues Trump Government To Get Its Full Tariff Refund Back Kotaku",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWVN2MUhOU2d4MHlLQ2lCZTFVWWFFM0JNaFl1emQ1LTRGckx1UFhIN3Q2M0ppMTFybTBscng1UFhFWFhiMEtud25ZdXdXdGZvOENETExuaGhLeFFnT2VycmFIaFd2YXNwdUZvSFAtR0I5Ny14RkxjWG5oNjBCZ0ZxdVdoSHp6Y3lhOTlRbXJIMA?oc=5",
+      "published_at": "2026-12-31T15:15:46Z",
+      "date": "2026-12-31",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "索尼起诉特朗普政府要求全额退还关税 - Kotaku"
     },
     {
       "category": "whitehouse_tariff",
