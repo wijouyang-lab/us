@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-02T16:43:44Z",
+  "generated_at": "2027-01-02T16:52:50Z",
   "market_news": [
+    {
+      "headline": "Iran war will continue until U.S. has ‘total victory,’ Trump says",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/02/trump-iran-war-strikes.html",
+      "datetime": 1798908460,
+      "summary": "\"We will keep going until all military objectives are completed,\" Trump said at a press conference at his Florida home Mar-a-Lago.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Berkshire beats S&P 500 in 2026 by biggest margin in four years",
       "source": "CNBC Top News",
@@ -19,16 +29,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRFU4dndKNnJoQWg5QjlHbTRjMFZmNXVhTWJhSUl5bzJKY2xJc2oxUlJjcDlKZDBZb2xaTzFGaVU5T0g2X1dPaFM0RGItb0ZzWkZTZ29nTHp1UVdVb3Fnb2ljSVUwTjRub2xwUTJxc1BhZU9CQzc1dnU0cVpEU2JERVFEbGNkaWMxQWo5ekdtS1JtUWtpUFNZWWk0OGh0SGZtMjk4RUM3VWhIUQ?oc=5",
       "datetime": 1798905924,
       "summary": "Healthcare ranks as second-best S&P 500 sector in 2026, led by Moderna (BSX) Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "Iran war will continue until U.S. has ‘total victory,’ Trump says",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/02/trump-iran-war-strikes.html",
-      "datetime": 1798905104,
-      "summary": "\"We will keep going until all military objectives are completed,\" Trump said at a press conference at his Florida home Mar-a-Lago.",
       "sentiment": "neutral",
       "market_relevant": true,
       "sector_impacts": []
@@ -62,17 +62,6 @@
       "summary": "\"January creates a false sense of urgency,\" writes psychologist Sabrina Romanoff. To really make a change in the new year, she says that the key is to do less.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
-    },
-    {
-      "headline": "S&P 500 Forecast: Is Market Weakness Taking Over Again?",
-      "source": "www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONS1VSGRXRnU5MVhjSVZMMEZJYVBtNWJaRnBoUDBZWWZ3OVJ6MHBGN3AwbEg0M0QzQXpmNEVfU0tZMmwtNzlqd2w0a3lJb1pyVFRZU19RTWhFTkZ0VVVTWjMtWGVLZ2M2MXh3VjBud3pVdzFyYlJ0cXR6VHdPa2JVUlNFMTcxdnVfcHA5SHc3a1dWWW85cERVa3pRTFlHaTJVemZwVy13?oc=5",
-      "datetime": 1798901851,
-      "summary": "S&P 500 Forecast: Is Market Weakness Taking Over Again? www.stonex.com",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？",
       "sector_impacts": []
     },
     {
@@ -164,6 +153,36 @@
       "sector_impacts": []
     },
     {
+      "headline": "A 6,000-job drop caught markets off guard in November. Now jobs data and Fed rate hikes could test stocks in 2027",
+      "source": "MoneyWise.com",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9WNG1BMGZOSG5mMWJqcGw4RlY2dURQcHBCNW52ckJrcmxpWjA1eFJFNWg4dV81Q1pURVFnVW9SN212WUtyUWN2N3pRRXMwNzlKNVJlX1R3SEZwbHVIRUZWREJMSUpLQUlMR19kR2tENy1WSy1OQ0dtSWJUaw?oc=5",
+      "datetime": 1798891725,
+      "summary": "A 6,000-job drop caught markets off guard in November. Now jobs data and Fed rate hikes could test stocks in 2027 MoneyWise.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
       "headline": "The Bond Market Did Something in 2026 It Hadn’t Done Since 1994. Here’s What It Could Mean for Stocks in 2027.",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNWF9URUhmUk1LZklwOVFRRlZUMzM5SFR0SHNVNmY5RW14LWNJSVlvUFB1M21pcGtxenFQZjNVYjJKc0ZZdGc4T3hOT29kRGRpS3BuVHZLd0VpYTlkTWs4UjZzWU15cTFsT3dZblhoeVlRczAyNE9waHhUNzVoeURGQktCRFJFeGpQcnc1YmwtMXdrZi0xVl9Melhldk1CdXJUeE9EWWIxT3VKc3pkYy1EZlIzUzN2ZjlpRWF1VmoybWY2cHhMZHBtLWxJdjAtcFl0aUNYQUppUS1KOXdnazVmQjYyOHphQQ?oc=5",
@@ -238,28 +257,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Expensive, Euphoric, And Fragile: What 101 Years Of Stocks And Bonds Say About 2027",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM0lxLU9URVBySHc3VnNOLXhxRHB0SmFacmNIMEY4RHo3a0JVZzQ4YnJrc2o5UXVNMWRaU1hfVUtUcFZYZTkyNFhMTTEwMHhaU1p2ZG9XTzdyRS1GMjRzT3N4VGpZNncwN0loQjY5WF9sT0tnNGN6X3otQTY4ZE82ZzhBVkZESVZqY1B5VGNQQ2lYa2k0bXFGcEdySGcwRGJYMXVHcjZscVB6ZDBMUFVhdGFUZWw4YTJTRllIcFBB?oc=5",
-      "datetime": 1798865100,
-      "summary": "Expensive, Euphoric, And Fragile: What 101 Years Of Stocks And Bonds Say About 2027 Seeking Alpha",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "昂贵、欣快且脆弱：101 年的股票和债券对 2027 年的看法",
-      "sector_impacts": []
-    },
-    {
-      "headline": "The Iran War Reignites. Markets Face a Rocky Start to 2027.",
-      "source": "Barron's",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OZXl2dDZ6YmxGTHBIZHFqTXZucFdPUXFMWk15LVVFdnlpZ1BjdE5VRDM4T0xqRjJZVEJSQUZsQXhIeVU3eGp3T3l4WW1RVmVjaVB2V1VTM1BDdHlaRHdmUFVzREl0djVNTDduRG9MWE0?oc=5",
-      "datetime": 1798850280,
-      "summary": "The Iran War Reignites. Markets Face a Rocky Start to 2027. Barron's",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "伊朗战争重燃。 2027 年市场开局不利。",
-      "sector_impacts": []
-    },
-    {
       "headline": "JetBlue flight lands in Florida with nose gear up",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2027/01/01/jetblue-flight-lands-in-florida-with-nose-gear-up-us-faa-says.html",
@@ -271,6 +268,17 @@
       "sector_impacts": []
     },
     {
+      "headline": "S&P 500 Forecast: Is Market Weakness Taking Over Again?",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONS1VSGRXRnU5MVhjSVZMMEZJYVBtNWJaRnBoUDBZWWZ3OVJ6MHBGN3AwbEg0M0QzQXpmNEVfU0tZMmwtNzlqd2w0a3lJb1pyVFRZU19RTWhFTkZ0VVVTWjMtWGVLZ2M2MXh3VjBud3pVdzFyYlJ0cXR6VHdPa2JVUlNFMTcxdnVfcHA5SHc3a1dWWW85cERVa3pRTFlHaTJVemZwVy13?oc=5",
+      "datetime": 1798839941,
+      "summary": "S&P 500 Forecast: Is Market Weakness Taking Over Again? www.stonex.com",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？",
+      "sector_impacts": []
+    },
+    {
       "headline": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
@@ -279,6 +287,17 @@
       "sentiment": "neutral",
       "market_relevant": true,
       "headline_cn": "特朗普考虑实施重大军事打击，英国从伊朗撤回使馆工作人员",
+      "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500 Analysis: Is Caution Returning to Markets?",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUWJQVHlvRE1mb19OWnNLYThObzY5ZWhvSEtrRW1KakV1X3hDVGV1TnZQV3BEdnBlZjc3Q1ZFWFluY29DcVBIUERMYkpfN3JhUEZXNVh1QXZnXzRpX1F3UFI0S244cmpHXzhmMkttSHc0V0lKZU02TFBtS0Vyd3E3b2ZrZ2FlQjdQcmFGeXNZeWlUMmhfZzV0cW1SY1NmQnM?oc=5",
+      "datetime": 1798832987,
+      "summary": "S&P 500 Analysis: Is Caution Returning to Markets? www.stonex.com",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数分析：市场是否回归谨慎？",
       "sector_impacts": []
     },
     {
@@ -763,10 +782,15 @@
       {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
+            "reason": "利率偏高支撑银行净息差"
+          },
           {
             "dir": "bullish",
             "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
@@ -780,8 +804,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 4,
+        "net_score": -4,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -790,13 +814,13 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
             "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bearish",
-            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
-            "reason": "科技/半导体利空承压"
+            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
+            "reason": "高利率压制高估值科技久期"
           }
         ]
       },
@@ -820,6 +844,25 @@
         ]
       },
       {
+        "ticker": "XLRE",
+        "name_zh": "房地产",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
+            "reason": "利率上行抬升地产融资成本"
+          },
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
+            "reason": "利率上行抬升地产融资成本"
+          }
+        ]
+      },
+      {
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
@@ -837,20 +880,6 @@
             "reason": "进口商品关税推高零售成本"
           }
         ]
-      },
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
-            "reason": "能源/原油利空承压"
-          }
-        ]
       }
     ],
     "by_sector": {
@@ -858,8 +887,8 @@
         "ticker": "XLK",
         "name_zh": "科技",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 4,
+        "net_score": -4,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -868,13 +897,13 @@
           },
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
             "reason": "高利率压制高估值科技久期"
           },
           {
             "dir": "bearish",
-            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
-            "reason": "科技/半导体利空承压"
+            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
+            "reason": "高利率压制高估值科技久期"
           }
         ]
       },
@@ -889,10 +918,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
+            "reason": "利率偏高支撑银行净息差"
+          },
           {
             "dir": "bullish",
             "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
@@ -988,9 +1022,14 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "11 月份就业岗位减少 6,000 人，令市场措手不及。现在就业数据和美联储加息可能会在 2027 年考验股市",
+            "reason": "利率上行抬升地产融资成本"
+          },
           {
             "dir": "bearish",
             "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
