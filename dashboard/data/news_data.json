@@ -1,7 +1,38 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-02T15:21:52Z",
+  "generated_at": "2027-01-02T15:36:36Z",
   "market_news": [
+    {
+      "headline": "Trump says Iran war will continue until U.S. has ‘total victory’",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/02/trump-iran-war-strikes.html",
+      "datetime": 1798904095,
+      "summary": "\"We will keep going until all military objectives are completed,\" Trump said at a press conference at his Florida home Mar-a-Lago.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
+    {
+      "headline": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+      "datetime": 1798903328,
+      "summary": "Emirates airline temporarily suspended check-in for flights departing from Dubai, with several UAE-bound flights landing in neighboring Muscat in Oman.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "headline_cn": "美国和以色列恢复对伊朗的打击后，中东各地的航班中断",
+      "sector_impacts": []
+    },
+    {
+      "headline": "Highly successful people achieve more by ‘doing less,’ says Harvard-trained psychologist",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/make-it/2027/01/02/new-years-resolutions-how-to-stick-with-them.html",
+      "datetime": 1798902001,
+      "summary": "\"January creates a false sense of urgency,\" writes psychologist Sabrina Romanoff. To really make a change in the new year, she says that the key is to do less.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Tesla reports deliveries of 511,000 for fourth quarter and 1.84 million for 2026",
       "source": "CNBC Top News",
@@ -102,17 +133,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
-      "datetime": 1798897750,
-      "summary": "President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "特朗普称美国对伊朗发动新的空袭，德黑兰予以报复",
-      "sector_impacts": []
-    },
-    {
       "headline": "Berkshire beats S&P 500 in 2026 by biggest margin in four years",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2027/01/02/berkshire-beats-sp-500-in-2026-by-biggest-margin-in-four-years.html",
@@ -163,17 +183,6 @@
           "reason": "利率偏高支撑银行净息差"
         }
       ]
-    },
-    {
-      "headline": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
-      "datetime": 1798886520,
-      "summary": "Emirates airline temporarily suspended check-in for flights departing from Dubai, with several UAE-bound flights landing in neighboring Muscat in Oman.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "美国和以色列恢复对伊朗的打击后，中东各地的航班中断",
-      "sector_impacts": []
     },
     {
       "headline": "Warren Buffett Said Buy This Vanguard Index Fund -- It Could Turn $500 Per Month Into $961,000",
@@ -308,54 +317,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html",
-      "datetime": 1798779661,
-      "summary": "The strongest El Niño since 1950 could raise shipping costs and food prices in 2027 as weather disrupts crop production and complicates freight routes.",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-      "sector_impacts": [
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        }
-      ]
-    },
-    {
-      "headline": "Trump hikes Canada auto tariffs to 35%",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
-      "datetime": 1798759328,
-      "summary": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "特朗普将加拿大汽车关税提高至35%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
-    },
-    {
       "headline": "No Santa and a death cross: 2027 trading kicks off next week on tough footing",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2026/12/31/stock-market-next-week-outlook-for-jan-4-8-2027.html",
@@ -376,6 +337,36 @@
       "market_relevant": true,
       "headline_cn": "随着七大股票失去动力而产生额外收入的方法",
       "sector_impacts": []
+    },
+    {
+      "headline": "Forget AI. This ETF that tracks oil shipping costs was the best trade of 2026",
+      "source": "CNBC Investing",
+      "url": "https://www.cnbc.com/2026/12/31/bwet-oil-tanker-etf-hormuz-freight-rates-2026.html",
+      "datetime": 1798733169,
+      "summary": "Freight rates from the Persian Gulf to Asia exploded to more than $1 million per day in the fall as Iran escalated attacks on tankers transiting Hormuz.",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        },
+        {
+          "ticker": "XLE",
+          "name_zh": "能源",
+          "dir": "bearish",
+          "reason": "能源/原油利空承压"
+        },
+        {
+          "ticker": "XLI",
+          "name_zh": "工业",
+          "dir": "bearish",
+          "reason": "工业/军工/航空利空承压"
+        }
+      ]
     }
   ],
   "ticker_news": {
@@ -769,7 +760,7 @@
   "error": null,
   "sector_impact_summary": {
     "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 5,
+    "sectors_covered": 6,
     "top_bullish": [
       {
         "ticker": "XLF",
@@ -806,8 +797,27 @@
           },
           {
             "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
+          }
+        ]
+      },
+      {
+        "ticker": "XLI",
+        "name_zh": "工业",
+        "bullish_count": 0,
+        "bearish_count": 2,
+        "net_score": -2,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "标准普尔 500 指数和道琼斯预测：特朗普的关税可能会限制 2027 年的涨幅",
+            "reason": "跨境制造与全球贸易成本上升"
+          },
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
           }
         ]
       },
@@ -815,8 +825,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -827,49 +837,20 @@
             "dir": "bearish",
             "title": "标准普尔 500 指数和道琼斯预测：特朗普的关税可能会限制 2027 年的涨幅",
             "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "进口商品关税推高零售成本"
           }
         ]
       },
       {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "标准普尔 500 指数和道琼斯预测：特朗普的关税可能会限制 2027 年的涨幅",
-            "reason": "跨境制造与全球贸易成本上升"
-          },
-          {
-            "dir": "bullish",
-            "title": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
+        "ticker": "XLE",
+        "name_zh": "能源",
         "bullish_count": 0,
         "bearish_count": 1,
         "net_score": -1,
         "sample_headlines": [
           {
             "dir": "bearish",
-            "title": "标准普尔 500 指数预测：鹰派美联储，股市坚韧",
-            "reason": "利率上行抬升地产融资成本"
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
           }
         ]
       }
@@ -894,8 +875,8 @@
           },
           {
             "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "科技/半导体利空承压"
           }
         ]
       },
@@ -925,9 +906,15 @@
         "ticker": "XLE",
         "name_zh": "能源",
         "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
+        "bearish_count": 1,
+        "net_score": -1,
+        "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "能源/原油利空承压"
+          }
+        ]
       },
       "XLV": {
         "ticker": "XLV",
@@ -940,9 +927,9 @@
       "XLI": {
         "ticker": "XLI",
         "name_zh": "工业",
-        "bullish_count": 1,
+        "bullish_count": 0,
         "bearish_count": 2,
-        "net_score": -1,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -950,14 +937,9 @@
             "reason": "跨境制造与全球贸易成本上升"
           },
           {
-            "dir": "bullish",
-            "title": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
             "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "跨境制造与全球贸易成本上升"
+            "title": "忘记人工智能吧。该追踪石油运输成本的 ETF 是 2026 年最佳交易",
+            "reason": "工业/军工/航空利空承压"
           }
         ]
       },
@@ -965,8 +947,8 @@
         "ticker": "XLY",
         "name_zh": "可选消费",
         "bullish_count": 0,
-        "bearish_count": 3,
-        "net_score": -3,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
           {
             "dir": "bearish",
@@ -976,11 +958,6 @@
           {
             "dir": "bearish",
             "title": "标准普尔 500 指数和道琼斯预测：特朗普的关税可能会限制 2027 年的涨幅",
-            "reason": "进口商品关税推高零售成本"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
             "reason": "进口商品关税推高零售成本"
           }
         ]
