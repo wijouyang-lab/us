@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-02T13:21:45Z",
+  "generated_at": "2027-01-02T13:36:37Z",
   "market_news": [
     {
       "headline": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
@@ -10,8 +10,7 @@
       "summary": "President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "特朗普称美国对伊朗发动新的空袭，德黑兰予以报复",
-      "sector_impacts": []
+      "headline_cn": "特朗普称美国对伊朗发动新的空袭，德黑兰予以报复"
     },
     {
       "headline": "The Bond Market Did Something in 2026 It Hadn’t Done Since 1994. Here’s What It Could Mean for Stocks in 2027.",
@@ -21,8 +20,7 @@
       "summary": "The Bond Market Did Something in 2026 It Hadn’t Done Since 1994. Here’s What It Could Mean for Stocks in 2027. The Motley Fool",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "债券市场在 2026 年做了一些自 1994 年以来从未做过的事情。这对 2027 年的股票意味着什么。",
-      "sector_impacts": []
+      "headline_cn": "债券市场在 2026 年做了一些自 1994 年以来从未做过的事情。这对 2027 年的股票意味着什么。"
     },
     {
       "headline": "S&P 500 forecast: Hawkish Fed, resilient equities",
@@ -32,26 +30,7 @@
       "summary": "S&P 500 forecast: Hawkish Fed, resilient equities Forex.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "高利率压制高估值科技久期"
-        },
-        {
-          "ticker": "XLRE",
-          "name_zh": "房地产",
-          "dir": "bearish",
-          "reason": "利率上行抬升地产融资成本"
-        },
-        {
-          "ticker": "XLF",
-          "name_zh": "金融",
-          "dir": "bullish",
-          "reason": "利率偏高支撑银行净息差"
-        }
-      ]
+      "headline_cn": "标准普尔 500 指数预测：鹰派美联储，股市坚韧"
     },
     {
       "headline": "65% of Berkshire Hathaway's Stock Portfolio Sits in 5 Companies, and 2 of Them Beat the S&P 500 in 2026. Which One Is the Best Buy Now?",
@@ -61,8 +40,7 @@
       "summary": "65% of Berkshire Hathaway's Stock Portfolio Sits in 5 Companies, and 2 of Them Beat the S&P 500 in 2026. Which One Is the Best Buy Now? The Motley Fool",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "伯克希尔哈撒韦公司 65% 的股票投资组合分布在 5 家公司，其中 2 家将在 2026 年击败标准普尔 500 指数。现在哪一家是最值得购买的？",
-      "sector_impacts": []
+      "headline_cn": "伯克希尔哈撒韦公司 65% 的股票投资组合分布在 5 家公司，其中 2 家将在 2026 年击败标准普尔 500 指数。现在哪一家是最值得购买的？"
     },
     {
       "headline": "Dow closes up 1,500 points as Democrats take control of Congress - ABC News - Breaking News, Latest News and Videos",
@@ -72,7 +50,7 @@
       "summary": "Dow closes up 1,500 points as Democrats take control of Congress ABC News - Breaking News, Latest News and Videos",
       "sentiment": "neutral",
       "market_relevant": true,
-      "sector_impacts": []
+      "headline_cn": "民主党控制国会，道指收涨 1,500 点 - ABC 新闻 - 突发新闻、最新新闻和视频"
     },
     {
       "headline": "Buffett's S&P 500 Index Fund Blueprint: $500 Monthly Could Grow to $961,100",
@@ -82,8 +60,7 @@
       "summary": "Buffett's S&P 500 Index Fund Blueprint: $500 Monthly Could Grow to $961,100 BigGo Finance",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "巴菲特的标准普尔 500 指数基金蓝图：每月 500 美元可能增长至 961,100 美元",
-      "sector_impacts": []
+      "headline_cn": "巴菲特的标准普尔 500 指数基金蓝图：每月 500 美元可能增长至 961,100 美元"
     },
     {
       "headline": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
@@ -93,8 +70,7 @@
       "summary": "Emirates airline temporarily suspended check-in for flights departing from Dubai, with several UAE-bound flights landing in neighboring Muscat in Oman.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国和以色列恢复对伊朗的打击后，中东各地的航班中断",
-      "sector_impacts": []
+      "headline_cn": "美国和以色列恢复对伊朗的打击后，中东各地的航班中断"
     },
     {
       "headline": "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran",
@@ -104,26 +80,17 @@
       "summary": "Oil prices jumped on Thursday, after The New York Times reported President Donald Trump was considering a fresh wave of major strikes on Iran.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "分析师称，美国对伊朗实施新一轮打击，油价可能再次突破 100 美元",
-      "sector_impacts": [
-        {
-          "ticker": "XLE",
-          "name_zh": "能源",
-          "dir": "bullish",
-          "reason": "能源/原油利好催化"
-        }
-      ]
+      "headline_cn": "分析师称，美国对伊朗实施新一轮打击，油价可能再次突破 100 美元"
     },
     {
       "headline": "Warren Buffett Said Buy This Vanguard Index Fund -- It Could Turn $500 Per Month Into $961,000",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRjJLa3Y2UzlGWERFTW5GMC03RFp3UlNsS0FrNGg5WnJaZXZGSEdTZ3JTNDFpRW8zN2VIT2JJdUs4S2lFVDdOZTRsZDlFVTIzSXNvSkZYQVlJQmc2T3ZFblpvZTNpNjJlbXJxdVF3SkxUbGkza004bEIzSHByNmVVZWJKdDd4Q1FVS25QRHRrdl9CQ3RvYnhVaXhwamdRQQ?oc=5",
-      "datetime": 1798884782,
-      "summary": "Warren Buffett Said Buy This Vanguard Index Fund -- It Could Turn $500 Per Month Into $961,000 Yahoo Finance",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOakNIY0ZIZDNDcEpUM1hsZzZVWVMydkRYNy1iSXZWakhBRXI1cVU0TVk1Q1d2WFRReFc4aFhHdXR3S3c0bDI3STVUUjBaUDlPcURvbTJJSGpzdWM0R1o0N0V1SS1VaVNTVko4YVQ5N3ptVjczM2lRVDZ0TW1XVU1qWk1wTk85R2NmN3Zod256ZXNxSWZOMWJ5cHdkTlBfcktfU3ZGd2ZBMmVQc21IS0VDWjRFQzgyTjhJZWRGazAtQnlfUnpGWWZrTFVwcWkyVXQ0S205UVBWMzRxYUphbDhFczB4dGZpVjBGMkZjYzBial9OS3o1dmZGQ0lTLUs2eEFoam9VaWV5WQ?oc=5",
+      "datetime": 1798884976,
+      "summary": "Warren Buffett Said Buy This Vanguard Index Fund -- It Could Turn $500 Per Month Into $961,000 The Globe and Mail",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "沃伦·巴菲特表示购买这只先锋指数基金——它可以将每月 500 美元变成 961,000 美元",
-      "sector_impacts": []
+      "headline_cn": "沃伦·巴菲特表示购买这只先锋指数基金——它可以将每月 500 美元变成 961,000 美元"
     },
     {
       "headline": "Domain experts: How industry experience can help you land your dream AI job",
@@ -133,8 +100,7 @@
       "summary": "AI startups are hiring for industry know-how, not just engineering skills.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "领域专家：行业经验如何帮助您找到梦想的人工智能工作",
-      "sector_impacts": []
+      "headline_cn": "领域专家：行业经验如何帮助您找到梦想的人工智能工作"
     },
     {
       "headline": "S&P500 Forecast: SPX slips ahead of the FOMC rate decision & Nvidia filing deadline",
@@ -144,8 +110,7 @@
       "summary": "S&P500 Forecast: SPX slips ahead of the FOMC rate decision & Nvidia filing deadline Forex.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：标准普尔指数 (SPX) 在 FOMC 利率决定和 Nvidia 提交截止日期之前下滑",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数预测：标准普尔指数 (SPX) 在 FOMC 利率决定和 Nvidia 提交截止日期之前下滑"
     },
     {
       "headline": "Expensive, Euphoric, And Fragile: What 101 Years Of Stocks And Bonds Say About 2027",
@@ -155,8 +120,7 @@
       "summary": "Expensive, Euphoric, And Fragile: What 101 Years Of Stocks And Bonds Say About 2027 Seeking Alpha",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "昂贵、欣快且脆弱：101 年的股票和债券对 2027 年的看法",
-      "sector_impacts": []
+      "headline_cn": "昂贵、欣快且脆弱：101 年的股票和债券对 2027 年的看法"
     },
     {
       "headline": "U.S., Israel Launch Iran Attacks; How Will Futures Open?",
@@ -166,8 +130,7 @@
       "summary": "U.S., Israel Launch Iran Attacks; How Will Futures Open? Investor's Business Daily",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国、以色列对伊朗发动袭击；期货将如何开盘？",
-      "sector_impacts": []
+      "headline_cn": "美国、以色列对伊朗发动袭击；期货将如何开盘？"
     },
     {
       "headline": "The Iran War Reignites. Markets Face a Rocky Start to 2027.",
@@ -177,8 +140,7 @@
       "summary": "The Iran War Reignites. Markets Face a Rocky Start to 2027. Barron's",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "伊朗战争重燃。 2027 年市场开局不利。",
-      "sector_impacts": []
+      "headline_cn": "伊朗战争重燃。 2027 年市场开局不利。"
     },
     {
       "headline": "JetBlue flight lands in Florida with nose gear up",
@@ -188,8 +150,7 @@
       "summary": "",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "捷蓝航空航班降落在佛罗里达州，前起落架已升起",
-      "sector_impacts": []
+      "headline_cn": "捷蓝航空航班降落在佛罗里达州，前起落架已升起"
     },
     {
       "headline": "Iranian state media reports explosions in Tehran and other cities as US-Iran tensions ratchet up",
@@ -199,8 +160,7 @@
       "summary": "Iranian state media reported explosions across the nation early Saturday, as tensions between the U.S. and Iran have ratcheted up.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "伊朗官方媒体报道称，随着美伊紧张局势加剧，德黑兰和其他城市发生爆炸",
-      "sector_impacts": []
+      "headline_cn": "伊朗官方媒体报道称，随着美伊紧张局势加剧，德黑兰和其他城市发生爆炸"
     },
     {
       "headline": "S&P 500 Forecast: Is Market Weakness Taking Over Again?",
@@ -210,8 +170,7 @@
       "summary": "S&P 500 Forecast: Is Market Weakness Taking Over Again? www.stonex.com",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数预测：市场是否再次疲软？"
     },
     {
       "headline": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022",
@@ -221,8 +180,7 @@
       "summary": "S&P 500 Ends 2026 Up 6.1%, Its Smallest Yearly Gain Since 2022 immigration-analytics.com",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数 2026 年末上涨 6.1%，为 2022 年以来的最小年度涨幅",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数 2026 年末上涨 6.1%，为 2022 年以来的最小年度涨幅"
     },
     {
       "headline": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941",
@@ -232,8 +190,7 @@
       "summary": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941 The Motley Fool",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数在年底连续 4 个月下跌。自 1941 年以来，这种情况从未发生过",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数在年底连续 4 个月下跌。自 1941 年以来，这种情况从未发生过"
     },
     {
       "headline": "S&P 500 Analysis: Is Caution Returning to Markets?",
@@ -243,8 +200,7 @@
       "summary": "S&P 500 Analysis: Is Caution Returning to Markets? www.stonex.com",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数分析：市场是否回归谨慎？",
-      "sector_impacts": []
+      "headline_cn": "标准普尔 500 指数分析：市场是否回归谨慎？"
     },
     {
       "headline": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
@@ -254,8 +210,7 @@
       "summary": "Democrats have questioned the threat posed by Cuba after Trump ordered strikes this week against what he called Havana's \"offensive drone and missile program.\"",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "美国情报称古巴、尼加拉瓜依赖中国的无人机系统",
-      "sector_impacts": []
+      "headline_cn": "美国情报称古巴、尼加拉瓜依赖中国的无人机系统"
     },
     {
       "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
@@ -265,8 +220,7 @@
       "summary": "The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter safety incident reporting requirements.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "OpenAI、Anthropic、Google、Meta 和其他人工智能公司将受到纽约 RAISE 法案的监管，该法案于 1 月 1 日生效",
-      "sector_impacts": []
+      "headline_cn": "OpenAI、Anthropic、Google、Meta 和其他人工智能公司将受到纽约 RAISE 法案的监管，该法案于 1 月 1 日生效"
     },
     {
       "headline": "Gold had a terrible year in 2026. What the Street expects in 2027",
@@ -276,8 +230,7 @@
       "summary": "The precious metal could recover in the back half of next year if some of the current pressures abate.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "黄金在 2026 年经历了糟糕的一年。华尔街对 2027 年的预期",
-      "sector_impacts": []
+      "headline_cn": "黄金在 2026 年经历了糟糕的一年。华尔街对 2027 年的预期"
     },
     {
       "headline": "China's BYD posts weakest sales growth in six years as competition intensifies",
@@ -287,8 +240,7 @@
       "summary": "A broader push abroad by Chinese automakers is intensifying competition in international markets, while rising trade barriers threaten a key source of growth.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "随着竞争加剧，中国比亚迪销量增长六年来最弱",
-      "sector_impacts": []
+      "headline_cn": "随着竞争加剧，中国比亚迪销量增长六年来最弱"
     },
     {
       "headline": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
@@ -298,15 +250,7 @@
       "summary": "The strongest El Niño since 1950 could raise shipping costs and food prices in 2027 as weather disrupts crop production and complicates freight routes.",
       "sentiment": "bullish",
       "market_relevant": true,
-      "headline_cn": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-      "sector_impacts": [
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bullish",
-          "reason": "工业/军工/航空利好催化"
-        }
-      ]
+      "headline_cn": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格"
     },
     {
       "headline": "Trump hikes Canada auto tariffs to 35%",
@@ -316,27 +260,7 @@
       "summary": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
       "sentiment": "bearish",
       "market_relevant": true,
-      "headline_cn": "特朗普将加拿大汽车关税提高至35%",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "出口管制/供应链摩擦承压"
-        },
-        {
-          "ticker": "XLI",
-          "name_zh": "工业",
-          "dir": "bearish",
-          "reason": "跨境制造与全球贸易成本上升"
-        },
-        {
-          "ticker": "XLY",
-          "name_zh": "可选消费",
-          "dir": "bearish",
-          "reason": "进口商品关税推高零售成本"
-        }
-      ]
+      "headline_cn": "特朗普将加拿大汽车关税提高至35%"
     },
     {
       "headline": "No Santa and a death cross: 2027 trading kicks off next week on tough footing",
@@ -346,8 +270,7 @@
       "summary": "Investors are bracing themselves for a rough start to the new year, until they get some clarity on a few fronts.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "没有圣诞老人和死亡十字架：2027 年交易将于下周开始，基础艰难",
-      "sector_impacts": []
+      "headline_cn": "没有圣诞老人和死亡十字架：2027 年交易将于下周开始，基础艰难"
     },
     {
       "headline": "A way to generate extra income as Magnificent Seven stocks lose momentum",
@@ -357,8 +280,7 @@
       "summary": "Todd Gordon shares a way to generate income from tech stocks without having to predict the market's next move.",
       "sentiment": "neutral",
       "market_relevant": true,
-      "headline_cn": "随着七大股票失去动力而产生额外收入的方法",
-      "sector_impacts": []
+      "headline_cn": "随着七大股票失去动力而产生额外收入的方法"
     }
   ],
   "ticker_news": {
@@ -749,224 +671,5 @@
       }
     ]
   },
-  "error": null,
-  "sector_impact_summary": {
-    "schema": "news_sector_catalysts.v1",
-    "sectors_covered": 6,
-    "top_bullish": [
-      {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "分析师称，美国对伊朗实施新一轮打击，油价可能再次突破 100 美元",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      }
-    ],
-    "top_bearish": [
-      {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      },
-      {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      }
-    ],
-    "by_sector": {
-      "XLK": {
-        "ticker": "XLK",
-        "name_zh": "科技",
-        "bullish_count": 0,
-        "bearish_count": 2,
-        "net_score": -2,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
-          }
-        ]
-      },
-      "XLC": {
-        "ticker": "XLC",
-        "name_zh": "通信服务",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
-      },
-      "XLE": {
-        "ticker": "XLE",
-        "name_zh": "能源",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "分析师称，美国对伊朗实施新一轮打击，油价可能再次突破 100 美元",
-            "reason": "能源/原油利好催化"
-          }
-        ]
-      },
-      "XLV": {
-        "ticker": "XLV",
-        "name_zh": "医疗健康",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLI": {
-        "ticker": "XLI",
-        "name_zh": "工业",
-        "bullish_count": 1,
-        "bearish_count": 1,
-        "net_score": 0,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "数十年来最强烈的厄尔尼诺现象将在 2027 年推高航运和食品价格",
-            "reason": "工业/军工/航空利好催化"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "跨境制造与全球贸易成本上升"
-          }
-        ]
-      },
-      "XLY": {
-        "ticker": "XLY",
-        "name_zh": "可选消费",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "进口商品关税推高零售成本"
-          }
-        ]
-      },
-      "XLP": {
-        "ticker": "XLP",
-        "name_zh": "必选消费",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLU": {
-        "ticker": "XLU",
-        "name_zh": "公用事业",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLB": {
-        "ticker": "XLB",
-        "name_zh": "原材料",
-        "bullish_count": 0,
-        "bearish_count": 0,
-        "net_score": 0,
-        "sample_headlines": []
-      },
-      "XLRE": {
-        "ticker": "XLRE",
-        "name_zh": "房地产",
-        "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
-        "sample_headlines": [
-          {
-            "dir": "bearish",
-            "title": "S&P 500 forecast: Hawkish Fed, resilient equities",
-            "reason": "利率上行抬升地产融资成本"
-          }
-        ]
-      }
-    }
-  }
+  "error": null
 }
