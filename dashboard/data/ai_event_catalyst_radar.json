@@ -1,25 +1,12 @@
 {
   "schema": "ai_event_catalyst_radar.v1",
-  "generated_at": "2027-01-01T02:42:44.627660+00:00",
+  "generated_at": "2027-01-02T02:40:55.703736+00:00",
   "asof_date": "2026-12-31",
   "data_mode": "yfinance_live_2y",
-  "status_flips_latest": [
-    {
-      "ticker": "WMB",
-      "name_zh": "威廉姆斯管道 (Williams Companies)",
-      "direction": "UPGRADE",
-      "from_code": "CATALYST_TREND_OK",
-      "to_code": "DUAL_LOCK_RESONANCE",
-      "from_zh": "🟢 催化成立 · 趋势健康",
-      "to_zh": "🟢 催化+量化双锁共振",
-      "close_usd": 72.65,
-      "dist_sma200_pct": 1.8,
-      "event_title_zh": "科技巨头绕开传统电网自建燃气电厂，天然气骨干管道吃下长期稳健现金流"
-    }
-  ],
+  "status_flips_latest": [],
   "wechat_flip_notify": {
-    "sent": true,
-    "detail": "HTTP 200 code=200 msg=执行成功"
+    "sent": false,
+    "reason": "no_flips_or_disabled"
   },
   "empirical_backtest_verdict_zh": "Phase 105 10年实证诚实结论：单纯追逐利好暴涨（尤其 MA200 下方故事股，最大回撤 -43.7% / 盲测 0.11）会大幅跑输量化母组合；仅当「硬日期真实事件催化（Bigdata.com 研报/财报/合同/分拆/FDA）」与「量化双锁（站稳 MA200 + 正残差信息比 + SEC 盈利质量 / 大师13F共振）」同时成立时（S65C 盲测 0.649 / 2026 +39.1%），事件催化才具备真实超额价值——建议作为 10%–15% 卫星进攻仓，严守每笔证伪红线！",
   "phase105_backtest_summary": [
