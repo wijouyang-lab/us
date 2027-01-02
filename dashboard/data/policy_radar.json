@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T14:51:03Z",
+  "generated_at": "2027-01-02T15:06:12Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -16,17 +16,32 @@
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
-    "关税贸易": 13,
     "白宫财政": 14,
+    "关税贸易": 12,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
   },
-  "high_impact_count": 24,
+  "high_impact_count": 23,
   "zh_translated_count": 48,
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The White House (.gov)",
+      "title": "President Trump Attends a New Year’s Eve Celebration - The White House (.gov)",
+      "summary": "President Trump Attends a New Year’s Eve Celebration The White House (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWWEtdTk0SktDb1hxY0l5bW15YTZ5Y1hEcEdzd2hQc0pQUzBvZGt4WEQyWkJSQjRDbngxVGNxNkV6clVoOHhLend5TEQzS3dLQWNyWjVoM1ZXYnN5TThfdmdxb3ZKT0pMOTVPalRiLTAyaF9vREFTSHl3VHJ0SW52RThKanVzYkRZYlFQOFVkcw?oc=5",
+      "published_at": "2027-01-01T12:33:39Z",
+      "date": "2027-01-01",
+      "tags": [
+        "白宫财政"
+      ],
+      "impact": "medium",
+      "title_zh": "特朗普总统出席除夕庆祝活动 - 白宫 (.gov)"
+    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -73,22 +88,6 @@
       ],
       "impact": "high",
       "title_zh": "特朗普将对加拿大汽车和汽车零部件征收 35% 关税 - NBC News"
-    },
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "Financial Times",
-      "title": "Copper surges after Trump imposes new tariff - Financial Times",
-      "summary": "Copper surges after Trump imposes new tariff Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1M1OUVWb2VEVXRRVGJzUnVsaWpaeUV5eVVwVFNKaWZPZ0JIenVLeHg4ZUdQOFUxOUU1LW11R3QtZTBpNm5IX2UtRldOZ3RIY2I0YXNGUDBTZmQ0M2x0LVBXcHFQa3FOaUpMV3B4X1BJMjI0al8wWEtwc3Q5REttbXZfb2k?oc=5",
-      "published_at": "2026-12-31T20:31:21Z",
-      "date": "2026-12-31",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普征收新关税后铜价飙升 - 金融时报"
     },
     {
       "category": "whitehouse_tariff",
