@@ -1,6 +1,6 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-02T08:36:34Z",
+  "generated_at": "2027-01-02T08:51:27Z",
   "market_news": [
     {
       "headline": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
@@ -176,24 +176,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTEhUckhPaXczbVdXeFdfbmJUdXlWWXdLejFpT2d6a3FHODM4OWFNS2VQTFdsY2M2b0RLYmJydmJMYnhIVTBjZGVyR3dmVG8wRloyUk84Z2hLYkFVQTdYdVBZR2lDTTY3UUNadjFlX18ySWlHLW5YdmZTY0p4a2MzVHJGbE9TTDdKcjFUU3ZQdjFWanlScWJQSUg4akJNaDF6dGlMZ1NWeFBINnNvdlZZZkJTVjBNaXJnTm5FSVVLRzhKbjRlWmVQRVVCc0dhOFBDN0RfQVRUUTR0cnRIREhV?oc=5",
-      "datetime": 1798819656,
-      "summary": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus Stocktwits",
-      "sentiment": "bullish",
-      "market_relevant": true,
-      "headline_cn": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bullish",
-          "reason": "科技/半导体利好催化"
-        }
-      ]
-    },
-    {
       "headline": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRzZ4TEktTHgxUEV4c2lzaldRSnJWN21zd1ZKdVR4bklJdGtYQWZuNTF4SmhRcVlZcGJVR3pFWEdzdjZJcV9MdC10eHB3Y2FncXhISmZoZW93X2lISzU5SmZyaXNvZ1VFVk1TWWM2YURqdW10S3dkSHBaSC1uWVNJR0xiZHhlMk1qelhyY1dYcFdzVmpFa1dSdElVYmlNTUJkN0swYzF2WjNsUjcyS3BZaTdMMTBTVnJQUS1qQVhfanRpNXJKcFN4Mk5qWQ?oc=5",
@@ -233,6 +215,24 @@
       "market_relevant": true,
       "headline_cn": "黄金在 2026 年经历了糟糕的一年。华尔街对 2027 年的预期",
       "sector_impacts": []
+    },
+    {
+      "headline": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPVzJvM1VETFFERTdRWnptQlgwQ2tZNlNNVFVzeV91N2N3VWlXSWpVUjNEMUFQNF92TDNPdjljQnVJdFQ2Z0JuSFRyZEdNMjkzTjU0cTBGUWE2WjVablRGSFRmYzZSXzFCTENTcVhTOVBhbXI2elBqNTdrODBtd2ViTUlDRFJCWVpmNC1wdE5xQThXQXpmME91UzBseEFKNk1JeGlXeU1mTG83eWpEWnFCZ2RQWTBpVXdmTVdoTFdsTWR0UHpFMU9sSlVBcG1RUHZRZGVGT3d2YVlGLVdFZ05MMV9UTl9nU3o3ZTBXSV9KX05MQ3BUM3VXM1FtVUFWbENjZlB1UGpGOA?oc=5",
+      "datetime": 1798810521,
+      "summary": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’ Stocktwits",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "科技/半导体利空承压"
+        }
+      ]
     },
     {
       "headline": "10 Stock Market Predictions for 2027",
@@ -803,19 +803,19 @@
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bullish_count": 0,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
             "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bearish",
+            "title": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
+            "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
@@ -857,19 +857,19 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 1,
-        "bearish_count": 2,
-        "net_score": -1,
+        "bullish_count": 0,
+        "bearish_count": 3,
+        "net_score": -3,
         "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
-            "reason": "科技/半导体利好催化"
-          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
             "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bearish",
+            "title": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
+            "reason": "科技/半导体利空承压"
           },
           {
             "dir": "bearish",
