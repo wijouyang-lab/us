@@ -1,7 +1,17 @@
 {
   "schema_version": "news.v1",
-  "generated_at": "2027-01-02T08:51:27Z",
+  "generated_at": "2027-01-02T09:06:28Z",
   "market_news": [
+    {
+      "headline": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+      "datetime": 1798880180,
+      "summary": "Emirates airline temporarily suspended check-in for flights departing from Dubai, with several UAE-bound flights landing in neighboring Muscat in Oman.",
+      "sentiment": "neutral",
+      "market_relevant": true,
+      "sector_impacts": []
+    },
     {
       "headline": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
       "source": "CNBC Top News",
@@ -110,17 +120,6 @@
       "sector_impacts": []
     },
     {
-      "headline": "S&P 500 ends 2026 up 6.1% despite four straight monthly losses",
-      "source": "PrimeXBT",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORjlja1JuTERCM3Jkc0J1ZklyeWtVcVlpZFR6bXRSdUhKUWtoUjIzWDZHcm5hNjluN0VsYzg5cVFaeG0wMk03cHlONUNqY25UaVpVRFQySDI5MXRHX2ZZRFFsUVB4VzZNMndpVEJVRkxQMFZsUnQ1Z2x5UjAyYk00bmRlQzJ1cmZObjEwYkZkTQ?oc=5",
-      "datetime": 1798833725,
-      "summary": "S&P 500 ends 2026 up 6.1% despite four straight monthly losses PrimeXBT",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "尽管连续四个月下跌，标准普尔 500 指数 2026 年仍上涨 6.1%",
-      "sector_impacts": []
-    },
-    {
       "headline": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941",
       "source": "The Motley Fool",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQVFRMkljcC1FUWk5UWZLSXdCalRQRlhnTUlfOV9heGRUN1N3ekZEWjBRVjhaN3hLZ281elRvQi1rUzJLUi1GMW04Z1hGOHJTUE03YkJveEZ1Q1diTVNzYXgyV21kMkNRTXJtYVRZZ2toN3QteUFyX0JCbEk0X2V3X2lncEtFaTI4N1lVQmFQTFc0d1ZkelI2UzdBUFU2ZzNFaUpoSkdkWHNIZ2JFb05YcXgtZXdTWjVERW9NQ1pqd1ZHSWlqelAwR0dqSzRXM0U?oc=5",
@@ -154,6 +153,36 @@
       "sector_impacts": []
     },
     {
+      "headline": "S&P 500, Nasdaq, Dow End Week Higher As Weak Jobs Report Cools Rate Hike Bets — NVDA, BA, SPCX, RIVN, APLD In Focus",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNVVMwa3NVNFA0UUwxeks2OGtoTkl3UmFfX1czT0ZIRFhiSEx5UjBHc0V4MWZQMGxLb3lpVE42cnpYVXJxLUlRY1JjYjZvdlFhLXBhUVZDd2N4T0owQ0MzcDdXRGdNS3JRbk5FQnRXajQzZl9HU0ltNkZYOGlIQ1BXckwyWnczT0VqRjlhSzRsT3UzNEI3VG5WcFcwRVdyd1dYbjVmUFJxQlhjOE5pTWVGYmxoX0ZXNVNkQ3dCV2N0S0F2Um1KTjlVcHc5LW9nb2JSZng0OHBXaTZLdkxkbi1GbGpVWFVJekQwblpuUTVmbHZIM0ZOS1J0UmVuX0kzVWtwN3ppc0x3?oc=5",
+      "datetime": 1798829788,
+      "summary": "S&P 500, Nasdaq, Dow End Week Higher As Weak Jobs Report Cools Rate Hike Bets — NVDA, BA, SPCX, RIVN, APLD In Focus Stocktwits",
+      "sentiment": "bearish",
+      "market_relevant": true,
+      "headline_cn": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD 成为焦点",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bearish",
+          "reason": "高利率压制高估值科技久期"
+        },
+        {
+          "ticker": "XLRE",
+          "name_zh": "房地产",
+          "dir": "bearish",
+          "reason": "利率上行抬升地产融资成本"
+        },
+        {
+          "ticker": "XLF",
+          "name_zh": "金融",
+          "dir": "bullish",
+          "reason": "利率偏高支撑银行净息差"
+        }
+      ]
+    },
+    {
       "headline": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
       "source": "CNBC Top News",
       "url": "https://www.cnbc.com/2027/01/01/cuba-nicaragua-depending-on-china-for-drone-systems-us-intelligence-says.html",
@@ -174,6 +203,24 @@
       "market_relevant": true,
       "headline_cn": "OpenAI、Anthropic、Google、Meta 和其他人工智能公司将受到纽约 RAISE 法案的监管，该法案于 1 月 1 日生效",
       "sector_impacts": []
+    },
+    {
+      "headline": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTEhUckhPaXczbVdXeFdfbmJUdXlWWXdLejFpT2d6a3FHODM4OWFNS2VQTFdsY2M2b0RLYmJydmJMYnhIVTBjZGVyR3dmVG8wRloyUk84Z2hLYkFVQTdYdVBZR2lDTTY3UUNadjFlX18ySWlHLW5YdmZTY0p4a2MzVHJGbE9TTDdKcjFUU3ZQdjFWanlScWJQSUg4akJNaDF6dGlMZ1NWeFBINnNvdlZZZkJTVjBNaXJnTm5FSVVLRzhKbjRlWmVQRVVCc0dhOFBDN0RfQVRUUTR0cnRIREhV?oc=5",
+      "datetime": 1798819656,
+      "summary": "S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus Stocktwits",
+      "sentiment": "bullish",
+      "market_relevant": true,
+      "headline_cn": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
+      "sector_impacts": [
+        {
+          "ticker": "XLK",
+          "name_zh": "科技",
+          "dir": "bullish",
+          "reason": "科技/半导体利好催化"
+        }
+      ]
     },
     {
       "headline": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market",
@@ -215,24 +262,6 @@
       "market_relevant": true,
       "headline_cn": "黄金在 2026 年经历了糟糕的一年。华尔街对 2027 年的预期",
       "sector_impacts": []
-    },
-    {
-      "headline": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPVzJvM1VETFFERTdRWnptQlgwQ2tZNlNNVFVzeV91N2N3VWlXSWpVUjNEMUFQNF92TDNPdjljQnVJdFQ2Z0JuSFRyZEdNMjkzTjU0cTBGUWE2WjVablRGSFRmYzZSXzFCTENTcVhTOVBhbXI2elBqNTdrODBtd2ViTUlDRFJCWVpmNC1wdE5xQThXQXpmME91UzBseEFKNk1JeGlXeU1mTG83eWpEWnFCZ2RQWTBpVXdmTVdoTFdsTWR0UHpFMU9sSlVBcG1RUHZRZGVGT3d2YVlGLVdFZ05MMV9UTl9nU3o3ZTBXSV9KX05MQ3BUM3VXM1FtVUFWbENjZlB1UGpGOA?oc=5",
-      "datetime": 1798810521,
-      "summary": "Dow, S&P 500, Nasdaq Futures Slip Ahead Of Fed Rate Decision — Trump Demands ‘Lowest Interest Rate Of Any Country’ Stocktwits",
-      "sentiment": "bearish",
-      "market_relevant": true,
-      "headline_cn": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
-      "sector_impacts": [
-        {
-          "ticker": "XLK",
-          "name_zh": "科技",
-          "dir": "bearish",
-          "reason": "科技/半导体利空承压"
-        }
-      ]
     },
     {
       "headline": "10 Stock Market Predictions for 2027",
@@ -354,17 +383,6 @@
           "reason": "工业/军工/航空利好催化"
         }
       ]
-    },
-    {
-      "headline": "Energy investing outlook for 2027: Four themes to watch",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
-      "datetime": 1798736525,
-      "summary": "Can solar, wind, nuclear and battery storage stocks draw buyers back in 2027? A stock screen shows how far selected shares sit below analysts’ median price targets.",
-      "sentiment": "neutral",
-      "market_relevant": true,
-      "headline_cn": "2027 年能源投资展望：值得关注的四大主题",
-      "sector_impacts": []
     }
   ],
   "ticker_news": {
@@ -761,6 +779,25 @@
     "sectors_covered": 5,
     "top_bullish": [
       {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "bullish_count": 2,
+        "bearish_count": 0,
+        "net_score": 2,
+        "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "利率偏高支撑银行净息差"
+          },
+          {
+            "dir": "bullish",
+            "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
+            "reason": "利率偏高支撑银行净息差"
+          }
+        ]
+      },
+      {
         "ticker": "XLI",
         "name_zh": "工业",
         "bullish_count": 2,
@@ -783,44 +820,30 @@
             "reason": "工业/军工/航空利好催化"
           }
         ]
-      },
-      {
-        "ticker": "XLF",
-        "name_zh": "金融",
-        "bullish_count": 1,
-        "bearish_count": 0,
-        "net_score": 1,
-        "sample_headlines": [
-          {
-            "dir": "bullish",
-            "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
-            "reason": "利率偏高支撑银行净息差"
-          }
-        ]
       }
     ],
     "top_bearish": [
       {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 3,
-        "net_score": -3,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -828,9 +851,14 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "利率上行抬升地产融资成本"
+          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
@@ -857,24 +885,24 @@
       "XLK": {
         "ticker": "XLK",
         "name_zh": "科技",
-        "bullish_count": 0,
+        "bullish_count": 1,
         "bearish_count": 3,
-        "net_score": -3,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "高利率压制高估值科技久期"
+          },
+          {
+            "dir": "bullish",
+            "title": "标准普尔 500 指数、纳斯达克期货盘前上涨 — CRWV、GPRO、SPCX、NVDA、NLST 股票成为焦点",
+            "reason": "科技/半导体利好催化"
+          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
             "reason": "高利率压制高估值科技久期"
-          },
-          {
-            "dir": "bearish",
-            "title": "道琼斯指数、标准普尔 500 指数和纳斯达克期货在美联储利率决定之前下跌——特朗普要求“所有国家中的最低利率”",
-            "reason": "科技/半导体利空承压"
-          },
-          {
-            "dir": "bearish",
-            "title": "特朗普将加拿大汽车关税提高至35%",
-            "reason": "出口管制/供应链摩擦承压"
           }
         ]
       },
@@ -889,10 +917,15 @@
       "XLF": {
         "ticker": "XLF",
         "name_zh": "金融",
-        "bullish_count": 1,
+        "bullish_count": 2,
         "bearish_count": 0,
-        "net_score": 1,
+        "net_score": 2,
         "sample_headlines": [
+          {
+            "dir": "bullish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "利率偏高支撑银行净息差"
+          },
           {
             "dir": "bullish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
@@ -982,9 +1015,14 @@
         "ticker": "XLRE",
         "name_zh": "房地产",
         "bullish_count": 0,
-        "bearish_count": 1,
-        "net_score": -1,
+        "bearish_count": 2,
+        "net_score": -2,
         "sample_headlines": [
+          {
+            "dir": "bearish",
+            "title": "由于疲弱的就业报告冷却了加息押注，标准普尔 500 指数、纳斯达克指数和道琼斯指数本周收高——NVDA、BA、SPCX、RIVN、APLD ",
+            "reason": "利率上行抬升地产融资成本"
+          },
           {
             "dir": "bearish",
             "title": "如果美联储一月份再次加息，历史上股市将面临以下情况",
