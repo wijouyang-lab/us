@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T05:35:58Z",
+  "generated_at": "2027-01-02T05:50:56Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -17,7 +17,7 @@
   },
   "tag_counts": {
     "关税贸易": 13,
-    "白宫财政": 14,
+    "白宫财政": 13,
     "货币政策": 12,
     "金融监管": 10,
     "央行讲话": 12
@@ -27,22 +27,6 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada - WSJ",
-      "summary": "Trump Auto-Tariff Increase Tees Up More Talks With Canada WSJ",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMnpwNjhDbnRUWFZIc2VfQzFaN09laVFvQTZudGRnN2ZXamFvUG5LQnh1OGtGd0FuckxjYWFhMGRPOVpiaGdTM05tYjdocHFodVUtMTkxUFZEMHJIZ3ZUV2FSLVdSMzc5ZTY3akJXZHBDS1hob1Vxc01pVTZYdmNjb0daY1ZRYXRlTF8zM21qc1Y?oc=5",
-      "published_at": "2027-01-01T23:59:00Z",
-      "date": "2027-01-01",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普提高自动关税将促进与加拿大的更多谈判 - 华尔街日报"
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -58,6 +42,21 @@
       ],
       "impact": "high",
       "title_zh": "特朗普宣布对美国铜进口征收15%关税"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "Prime Minister of Canada",
+      "title": "Statement by Prime Minister Carney on proposed U.S. auto tariffs - Prime Minister of Canada",
+      "summary": "Statement by Prime Minister Carney on proposed U.S. auto tariffs Prime Minister of Canada",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUEgtLUNvU21qMloyamY5eTcyeHhBekVuaHlDUXJrU2pqaVU5azU4YURhSWZNLVFTYURydWxhaFZhaUZ1cktHY2FsWHY5alBOZWVKSU1PNjVZUDhCcWx6WUNtdWgwSlRMSi1uNV85VHdIUTROdFhJYlVPRWt5X3dnRzNRd2RETzVyclRHQnM2ZHBDMUVTTmlZYjNjQktfcXA4QVhrWXNzN2ktMVU?oc=5",
+      "published_at": "2027-01-01T00:31:36Z",
+      "date": "2027-01-01",
+      "tags": [
+        "关税贸易"
+      ],
+      "impact": "high",
+      "title_zh": "卡尼总理关于拟议的美国汽车关税的声明 - 加拿大总理"
     },
     {
       "category": "whitehouse_tariff",
