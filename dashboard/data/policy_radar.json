@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T18:05:58Z",
+  "generated_at": "2027-01-02T18:21:03Z",
   "read_only": true,
   "fomc": {
     "next_date": "2027-01-27",
@@ -12,7 +12,7 @@
   "source_status": {
     "fed_monetary": "ok (10)",
     "fed_speeches": "ok (12)",
-    "whitehouse_tariff": "cached (16)",
+    "whitehouse_tariff": "ok (16)",
     "sec_regulatory": "ok (10)"
   },
   "tag_counts": {
@@ -27,22 +27,6 @@
   "zh_newly_translated": 0,
   "count": 48,
   "items": [
-    {
-      "category": "whitehouse_tariff",
-      "source_label": "白宫 / 财政 / 关税政策",
-      "publisher": "WSJ",
-      "title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada - WSJ",
-      "summary": "Trump Auto-Tariff Increase Tees Up More Talks With Canada WSJ",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMnpwNjhDbnRUWFZIc2VfQzFaN09laVFvQTZudGRnN2ZXamFvUG5LQnh1OGtGd0FuckxjYWFhMGRPOVpiaGdTM05tYjdocHFodVUtMTkxUFZEMHJIZ3ZUV2FSLVdSMzc5ZTY3akJXZHBDS1hob1Vxc01pVTZYdmNjb0daY1ZRYXRlTF8zM21qc1Y?oc=5",
-      "published_at": "2027-01-01T23:59:00Z",
-      "date": "2027-01-01",
-      "tags": [
-        "关税贸易",
-        "白宫财政"
-      ],
-      "impact": "high",
-      "title_zh": "特朗普提高自动关税将促进与加拿大的更多谈判 - 华尔街日报"
-    },
     {
       "category": "whitehouse_tariff",
       "source_label": "白宫 / 财政 / 关税政策",
@@ -243,6 +227,22 @@
       ],
       "impact": "high",
       "title_zh": "美国将对无烟煤进口征收100%关税 - S&P Global"
+    },
+    {
+      "category": "whitehouse_tariff",
+      "source_label": "白宫 / 财政 / 关税政策",
+      "publisher": "The Hill",
+      "title": "Trump imposes 100 percent tariff on coal used in steelmaking - The Hill",
+      "summary": "Trump imposes 100 percent tariff on coal used in steelmaking The Hill",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT1FwS084MElOTzhpNW15dGVONEhOalMwWVhZRkdHdnRqMlRUUlczUXF3alozTWxJdS05UnRpZlgtME1tMDFJbW5FMzdxd280RkRMR3pXR3RJdUM3U0ZjT2ZfQ01PM3kwSE5IZ2JMQ2ozdEttd2lFYVlVZXB4OTYwWkN2WDdmQi1aeXJuSUhOOWVDNEJCSEVuM2hB0gGfAUFVX3lxTE02dm4tdWdHaEVHUXA4NktiMDUyRElXNnVlWFJBNnpWWkpWdHZuR3dGMGJwbmtkVXNVLVhEampXQWNZeU8xcXZqeWM0eWdrNjREVDdyT0wzeEJxdGVqUmRqdHpSa2NHQi13eEdOMmI4VzA1LUxVc3VOOFE1Tlg3WThCdkt6NjhpRkQ1WGNLckRmbW12ZjhudW96RnFYR0dEWQ?oc=5",
+      "published_at": "2026-12-22T08:00:00Z",
+      "date": "2026-12-22",
+      "tags": [
+        "关税贸易",
+        "白宫财政"
+      ],
+      "impact": "high",
+      "title_zh": "特朗普对炼钢用煤炭征收 100% 关税 - The Hill"
     },
     {
       "category": "whitehouse_tariff",
