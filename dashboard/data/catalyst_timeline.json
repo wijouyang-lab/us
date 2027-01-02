@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T04:51:32Z",
-  "asof_date": "2027-01-01",
+  "generated_at": "2027-01-02T05:06:44Z",
+  "asof_date": "2027-01-02",
   "horizon_days": 45,
   "count": 8,
   "events": [
     {
       "date": "2027-01-06",
-      "days_until": 5,
+      "days_until": 4,
       "category": "macro",
       "impact": "medium",
       "title": "📊 每周EIA原油库存",
       "time_bj": "2027-01-06 23:30 北京",
-      "detail": "前值 待公布（2026-12-25）· 每周三 美东10:30 (EIA)"
+      "detail": "前值 待公布（2027-01-01）· 每周三 美东10:30 (EIA)"
     },
     {
       "date": "2027-01-07",
-      "days_until": 6,
+      "days_until": 5,
       "category": "macro",
       "impact": "medium",
       "title": "📊 每周初请失业金人数",
       "time_bj": "2027-01-07 21:30 北京",
-      "detail": "前值 188.0K（2026-12-25）· 每周四 美东08:30 (DOL)"
+      "detail": "前值 188.0K（2027-01-01）· 每周四 美东08:30 (DOL)"
     },
     {
       "date": "2027-01-15",
-      "days_until": 14,
+      "days_until": 13,
       "category": "opex",
       "impact": "medium",
       "title": "📑 美股月度期权到期日（OpEx）",
@@ -34,7 +34,7 @@
     },
     {
       "date": "2027-01-27",
-      "days_until": 26,
+      "days_until": 25,
       "category": "fomc",
       "impact": "high",
       "title": "🏛️ 美联储 FOMC 利率决议",
@@ -43,7 +43,7 @@
     },
     {
       "date": "2027-02-01",
-      "days_until": 31,
+      "days_until": 30,
       "category": "macro",
       "impact": "high",
       "title": "📊 ISM制造业PMI",
@@ -52,7 +52,7 @@
     },
     {
       "date": "2027-02-03",
-      "days_until": 33,
+      "days_until": 32,
       "category": "macro",
       "impact": "medium",
       "title": "📊 ADP就业人数",
@@ -61,7 +61,7 @@
     },
     {
       "date": "2027-02-05",
-      "days_until": 35,
+      "days_until": 34,
       "category": "macro",
       "impact": "high",
       "title": "📊 美国非农就业 & 失业率报告",
@@ -70,7 +70,7 @@
     },
     {
       "date": "2027-02-10",
-      "days_until": 40,
+      "days_until": 39,
       "category": "macro",
       "impact": "high",
       "title": "📊 美国 CPI 通胀全套数据（名义/核心/环比）",
